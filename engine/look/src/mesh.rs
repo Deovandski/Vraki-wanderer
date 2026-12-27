@@ -91,6 +91,11 @@ impl Mesh {
             Stand::BrickCastle => self.brick_castle(t),
             Stand::BrickTower => self.brick_tower(t),
             Stand::TastyleafTree => self.tastyleaf_tree(t),
+            Stand::Hive => self.hive(t),
+            Stand::Pyramid => self.pyramid(t),
+            Stand::SmartLadies => self.smart_ladies(t),
+            Stand::Arch => self.arch(t),
+            Stand::MillWheel => self.mill_wheel(t),
             Stand::CastleHouse => self.castle_house(t),
             Stand::CastleTower => self.castle_tower(t),
             Stand::Chimney => self.chimney(t),
@@ -740,6 +745,151 @@ impl Mesh {
         }
     }
 
+    /// Spires like a termite mound's: narrower towards the top, and never quite even.
+    fn hive(&mut self, t: &Thing) {
+        /// Where each spire stands and how thick it is, as parts of the width, and its part of the height.
+        const SPIRES: [(f32, f32, f32, f32); 5] = [
+            (0.06, -0.08, 0.36, 1.0),
+            (-0.28, 0.02, 0.27, 0.64),
+            (0.33, 0.1, 0.22, 0.42),
+            (-0.05, 0.3, 0.26, 0.3),
+            (0.1, -0.36, 0.2, 0.5),
+        ];
+        const STEP: f32 = 1.6;
+        for (n, (x, z, wide, high)) in SPIRES.into_iter().enumerate() {
+            let m = [t.x + x * t.w, t.z + z * t.w];
+            let (r, high) = (wide * t.w, high * t.high);
+            let steps = (high / STEP).round().max(2.0) as usize;
+            let at = |k: usize| {
+                let up = k as f32 / steps as f32;
+                let wobble = 1.0 + 0.14 * (k as f32 * 1.7 + n as f32).sin();
+                (r * (0.3 + 0.7 * (1.0 - up)) * wobble, high * up)
+            };
+            for k in 0..steps {
+                let ((r0, y0), (r1, y1)) = (at(k), at(k + 1));
+                self.ring(m, [r0, r1], [y0, y1], Layer::Hive, 1.0, 7);
+            }
+            let (r0, y0) = at(steps);
+            self.ring(m, [r0, 0.05], [y0, y0 + r0], Layer::Hive, 0.4, 7);
+        }
+    }
+
+    fn pyramid(&mut self, t: &Thing) {
+        let own = Own::of(t);
+        let half = t.w / 2.0;
+        let p =
+            [(-half, -half), (half, -half), (half, half), (-half, half)].map(|(u, v)| own.at(u, v));
+        let (over, up) = (t.w / 6.0, t.high / 5.0);
+        for k in 0..4 {
+            let (a, b) = (p[k], p[(k + 1) % 4]);
+            // A point, as a very short edge, so that the courses of stone stay level.
+            let top = |q: [f32; 2]| [0, 1].map(|i| own.m[i] + (q[i] - own.m[i]) * 0.004);
+            let (c, d) = (top(b), top(a));
+            self.quad(
+                [
+                    ([a[0], 0.0, a[1]], [0.0, up]),
+                    ([b[0], 0.0, b[1]], [over, up]),
+                    ([c[0], t.high, c[1]], [over / 2.0, 0.0]),
+                    ([d[0], t.high, d[1]], [over / 2.0, 0.0]),
+                ],
+                Layer::Sandstone,
+                [1.0, 0.8, 0.9, 0.72][k],
+            );
+        }
+        // The way in stands out a little on the side of the street.
+        let porch = [0.0, 1.8 - half];
+        self.oblong(&own, porch, [3.0, 2.4], [0.0, 5.0], Layer::Sandstone, 4.0);
+        let front = -half - 0.65;
+        let (a, b) = (own.at(-1.5, front), own.at(1.5, front));
+        self.wall(a, b, [0.0, 3.6], Layer::Boards, [1.0, 1.0], 0.6);
+    }
+
+    /// "A statue of three fat ladies (Evedyn, Everyn & Evelyn.)" (the World Lore, City.md).
+    fn smart_ladies(&mut self, t: &Thing) {
+        const FOOT: f32 = 1.5;
+        const SIDES: usize = 9;
+        let own = Own::of(t);
+        let half = [t.w / 2.0, t.d / 2.0];
+        self.oblong(&own, [0.0; 2], half, [0.0, FOOT], Layer::Stone, 3.0);
+        for (n, u) in [-3.2, 3.2, 0.0].into_iter().enumerate() {
+            let m = own.at(u, 0.0);
+            let y = FOOT + if n == 2 { 0.4 } else { 0.0 };
+            // The dress, the shoulders and the head, each round.
+            for (wide, up, layer) in [
+                ([1.5, 1.75], [0.0, 1.0], Layer::Cloth),
+                ([1.75, 1.1], [1.0, 2.5], Layer::Cloth),
+                ([1.1, 0.45], [2.5, 3.1], Layer::Clay),
+                ([0.45, 0.8], [3.1, 3.5], Layer::Clay),
+                ([0.8, 0.7], [3.5, 4.1], Layer::Clay),
+            ] {
+                self.ring(m, wide, [y + up[0], y + up[1]], layer, 1.0, SIDES);
+            }
+            let (brim, hat) = if n == 2 {
+                (1.6, Layer::Hat)
+            } else {
+                (0.75, Layer::Clay)
+            };
+            self.ring(m, [brim, brim * 0.9], [y + 4.1, y + 4.3], hat, 0.3, SIDES);
+            self.ring(m, [brim * 0.9, 0.05], [y + 4.3, y + 5.0], hat, 1.0, SIDES);
+            // The two outer ones wave.
+            if n < 2 {
+                let arm = own.at(u + u.signum() * 1.6, 0.0);
+                self.ring(arm, [0.28, 0.24], [y + 2.0, y + 4.2], Layer::Clay, 1.0, 6);
+            }
+        }
+    }
+
+    fn arch(&mut self, t: &Thing) {
+        let own = Own::of(t);
+        let (half, deep) = (t.w / 2.0, t.d / 2.0);
+        for side in [-1.0, 1.0] {
+            let m = [side * (half - 0.9), 0.0];
+            let up = [0.0, t.high - 1.4];
+            self.oblong(&own, m, [0.9, deep], up, Layer::Stone, 3.0);
+        }
+        let beam = [t.high - 1.4, t.high];
+        self.oblong(
+            &own,
+            [0.0; 2],
+            [half + 0.4, deep + 0.2],
+            beam,
+            Layer::Stone,
+            3.0,
+        );
+    }
+
+    /// Two wheels side by side, with the boards between them.
+    fn mill_wheel(&mut self, t: &Thing) {
+        const BOARDS: usize = 12;
+        let own = Own::of(t);
+        let (thin, r) = (t.w / 2.0, t.high / 2.0);
+        for u in [-thin, thin] {
+            let (a, b) = (own.at(u, -r), own.at(u, r));
+            self.wall(a, b, [0.0, t.high], Layer::Wheel, [1.0, 1.0], 0.95);
+        }
+        for k in 0..BOARDS {
+            let spot = |k: usize| {
+                let (s, c) = (k as f32 / BOARDS as f32 * TAU).sin_cos();
+                (c * r * 0.85, r + s * r * 0.85)
+            };
+            let ((v0, y0), (v1, y1)) = (spot(k), spot(k + 1));
+            let corner = |u: f32, v: f32, y: f32, uv: [f32; 2]| {
+                let p = own.at(u, v);
+                ([p[0], y, p[1]], uv)
+            };
+            self.quad(
+                [
+                    corner(-thin, v0, y0, [0.0, 0.0]),
+                    corner(thin, v0, y0, [0.5, 0.0]),
+                    corner(thin, v1, y1, [0.5, 0.5]),
+                    corner(-thin, v1, y1, [0.0, 0.5]),
+                ],
+                Layer::Boards,
+                0.8,
+            );
+        }
+    }
+
     fn chimney(&mut self, t: &Thing) {
         let r = t.w / 2.0;
         self.ring([t.x, t.z], [r, r], [0.0, t.high], Layer::Stone, 5.0, 4);
@@ -839,6 +989,11 @@ mod tests {
             Stand::BrickCastle,
             Stand::BrickTower,
             Stand::TastyleafTree,
+            Stand::Hive,
+            Stand::Pyramid,
+            Stand::SmartLadies,
+            Stand::Arch,
+            Stand::MillWheel,
             Stand::Fountain,
             Stand::Sprite(Sprite::Pine),
         ] {

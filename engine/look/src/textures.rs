@@ -61,6 +61,18 @@ pub enum Layer {
     Leaves,
     /// The same leaves from below.
     LeavesBelow,
+    /// The red earth of a hive of Sweet Stings, with a hole that drips honey.
+    Hive,
+    /// Courses of sandstone.
+    Sandstone,
+    /// The red clay of the Smart Ladies.
+    Clay,
+    /// Their pale dresses.
+    Cloth,
+    /// The hat of the one in the middle.
+    Hat,
+    /// A mill wheel. One sees through it.
+    Wheel,
     /// A flat picture.
     Sprite(Sprite),
 }
@@ -70,7 +82,7 @@ const ROOFS: usize = Roof::ALL.len();
 const PLAIN: usize = 3 * WALLS + ROOFS;
 
 /// How many textures there are.
-pub const LAYERS: usize = PLAIN + 25 + Sprite::ALL.len();
+pub const LAYERS: usize = PLAIN + 31 + Sprite::ALL.len();
 
 impl Layer {
     /// Its place in [`textures`].
@@ -102,7 +114,13 @@ impl Layer {
             Layer::Bark => PLAIN + 22,
             Layer::Leaves => PLAIN + 23,
             Layer::LeavesBelow => PLAIN + 24,
-            Layer::Sprite(s) => PLAIN + 25 + s as usize,
+            Layer::Hive => PLAIN + 25,
+            Layer::Sandstone => PLAIN + 26,
+            Layer::Clay => PLAIN + 27,
+            Layer::Cloth => PLAIN + 28,
+            Layer::Hat => PLAIN + 29,
+            Layer::Wheel => PLAIN + 30,
+            Layer::Sprite(s) => PLAIN + 31 + s as usize,
         }
     }
 }
@@ -282,6 +300,7 @@ pub fn textures() -> Vec<u8> {
         });
     });
     tastyleaf(&mut on);
+    landmarks(&mut on);
     for s in Sprite::ALL {
         on(Layer::Sprite(s), &|p| sprite(p, s));
     }
@@ -319,6 +338,46 @@ fn tastyleaf(on: &mut Draw<'_>) {
     });
     on(Layer::LeavesBelow, &|p| {
         leaves(p, [0x3a8fb7, 0x5cb8dc, 0x2f7596]);
+    });
+}
+
+/// Smaller landmarks, in the colours of the Atlas's `landmarks.ts` and `sprites.ts`.
+fn landmarks(on: &mut Draw<'_>) {
+    on(Layer::Hive, &|p| {
+        p.each(|x, y| {
+            Some(match (x * 5 + y * 3) % 17 {
+                0..=2 => 0xe08a50,
+                3 | 4 => 0x8a4224,
+                5 => 0xa8532e,
+                _ => 0xc4683a,
+            })
+        });
+        p.block(13, 8, 18, 15, DARK);
+        p.block(14, 16, 16, 21, 0xfee761);
+        p.block(15, 22, 15, 26, 0xf7a622);
+    });
+    on(Layer::Sandstone, &|p| {
+        stones(p, 0xe4c078, 0xc79a6b, 0xf6d79a)
+    });
+    on(Layer::Clay, &|p| {
+        p.each(|x, y| Some([0xc9623f, 0xe58a62][usize::from((x + y * 3) % 13 == 0)]));
+    });
+    on(Layer::Cloth, &|p| {
+        p.each(|x, _| Some([0xf7dfe2, 0xd9a9b4][usize::from(x % 8 == 0)]));
+    });
+    on(Layer::Hat, &|p| {
+        p.each(|_, y| Some([0xe85f86, 0xff9ab4, 0xf6757a][(y / 6 % 3) as usize]));
+    });
+    on(Layer::Wheel, &|p| {
+        p.each(|x, y| {
+            let (u, v) = (x as f32 - 15.5, y as f32 - 15.5);
+            let far = u.hypot(v);
+            let turn = v.atan2(u) / std::f32::consts::TAU * 8.0;
+            let spoke = (turn - turn.round()).abs() * far < 1.1;
+            let rim = (12.0..14.0).contains(&far) || far < 3.0;
+            let paddle = (14.0..15.8).contains(&far) && spoke;
+            (rim || paddle || (spoke && far < 12.0)).then_some(if rim { WOOD } else { TIMBER })
+        });
     });
 }
 

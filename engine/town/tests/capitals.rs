@@ -72,3 +72,21 @@ fn a_walk_in_tastyleaf_begins_in_sight_of_its_tree() {
         "one can't walk into its trunk"
     );
 }
+
+#[test]
+fn smaller_landmarks_stand_as_the_atlas_draws_them() {
+    for (id, stand) in [
+        ("sweetlake", Stand::Hive),
+        ("sundeath", Stand::Pyramid),
+        ("tolerideme", Stand::SmartLadies),
+        ("freeish", Stand::Arch),
+        ("freeish", Stand::MillWheel),
+        ("waterfall", Stand::MillWheel),
+    ] {
+        let town = town(id);
+        let thing = find(&town, stand);
+        let spot = town.spots.iter().find(|s| s.source == thing.source);
+        let spot = spot.expect("it is one of the town's places");
+        assert!(town.visit(&spot.id).is_some(), "{} in {id}", spot.id);
+    }
+}

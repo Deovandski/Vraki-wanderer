@@ -1,0 +1,12 @@
+# Decisions
+
+One file for each choice that shapes the engine: what was asked, what was weighed, what was chosen, and what would change it. Deovandski's own words are quoted with their date. A choice Claude made says so, and he can overturn it.
+
+| # | Decision | Who |
+|---|---|---|
+| [1](01-own-engine-in-rust.md) | An engine of its own, in Rust, on WebGL 2 | Deovandski |
+| [2](02-data-flows-one-way.md) | Data flows one way: copied, checked, never run | Deovandski |
+| [3](03-raised-in-the-browser.md) | Towns are raised in the browser, not stored | Claude |
+| [4](04-names-not-dice.md) | Everything has a name, and chance comes from the name | Claude |
+| [5](05-two-painters.md) | Two painters behind one scene | Claude |
+| [6](06-room-to-leave-the-town.md) | Room to leave the town later | Deovandski |

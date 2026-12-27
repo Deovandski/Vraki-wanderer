@@ -9,6 +9,7 @@ export interface Wanderer {
   go(seconds: number, ahead: number, aside: number, turn: number, run: boolean): void;
   steady(steady: boolean): void;
   paint(): void;
+  show_weather(name: string): boolean;
   debug(): string;
   on_picture(): Float64Array;
   on_ground_map(): Float64Array;

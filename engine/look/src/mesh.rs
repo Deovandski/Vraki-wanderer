@@ -920,13 +920,18 @@ impl Mesh {
 
     /// A flat picture that turns to whoever looks.
     fn picture(&mut self, m: [f32; 2], wide: f32, high: f32, layer: Layer) {
+        self.hang(m, 0.0, [wide, high], layer);
+    }
+
+    /// The same, some way above the ground.
+    pub(crate) fn hang(&mut self, m: [f32; 2], low: f32, [wide, high]: [f32; 2], layer: Layer) {
         let w = wide / 2.0;
         let layer = layer.index() as u8;
         let q = [
-            (0.0, [0.0, 1.0], -w),
-            (0.0, [1.0, 1.0], w),
-            (high, [1.0, 0.0], w),
-            (high, [0.0, 0.0], -w),
+            (low, [0.0, 1.0], -w),
+            (low, [1.0, 1.0], w),
+            (low + high, [1.0, 0.0], w),
+            (low + high, [0.0, 0.0], -w),
         ];
         for k in [0, 1, 2, 0, 2, 3] {
             let (y, uv, side) = q[k];

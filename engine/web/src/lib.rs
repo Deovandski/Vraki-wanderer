@@ -4,9 +4,9 @@
 mod debug;
 mod gl;
 
-use atlas::{Calendar, Layout, Looks, Scenery, Sky, View};
+use atlas::{Calendar, Climate, Layout, Looks, Scenery, Sky, Sort, View, Weather, Weathers};
 use gl::GlPainter;
-use look::{Camera, LINES, Light, Mesh, Scene, textures};
+use look::{Air, Camera, LINES, Light, Mesh, Scene, textures};
 use soft::Soft;
 use std::collections::HashMap;
 use town::{Country, Mark};
@@ -37,6 +37,10 @@ pub struct Wanderer {
     steady: bool,
     /// Seconds since the visit began, which the people in the street go by.
     lived: f64,
+    /// Where the town is on the world map, and its climate.
+    climate: Option<([f64; 2], Climate)>,
+    /// A weather to look at instead of the day's.
+    asked: Option<Sort>,
 }
 
 /// What `inspect pack` wrote about the whole world, `country.json`.
@@ -46,6 +50,9 @@ struct Heavens {
     calendar: Calendar,
     names: HashMap<String, String>,
     metres_per_pixel: f64,
+    weathers: Weathers,
+    /// Where every town is on the world map, and in which zone.
+    spots: HashMap<String, ([f64; 2], String)>,
     /// The day the visit began.
     #[serde(skip)]
     first: f64,
@@ -95,6 +102,8 @@ impl Wanderer {
             far: FAR,
             steady: false,
             lived: 0.0,
+            climate: None,
+            asked: None,
         })
     }
 
@@ -122,6 +131,13 @@ impl Wanderer {
         let town = town::raise(&layout, view.as_ref(), &self.country).map_err(words)?;
         let (at, yaw) = door.and_then(|d| town.arrive(&d)).unwrap_or(town.start);
         self.walker = Walker::new(at.map(f64::from), f64::from(yaw));
+        self.climate = match self.heavens.spots.get(&town.id) {
+            Some((at, zone)) => Some((
+                *at,
+                self.heavens.weathers.place(&town.id, zone).map_err(words)?,
+            )),
+            None => None,
+        };
         let scene = Scene::new(town);
         match &mut self.painter {
             Painter::Gl(gl) => gl.open(&scene)?,
@@ -162,6 +178,13 @@ impl Wanderer {
         self.steady = steady;
     }
 
+    /// Shows one weather all the time, by its name in the Atlas's files, to look at it. Any other word gives the day's
+    /// own weather back. Says whether it knows the word.
+    pub fn show_weather(&mut self, name: &str) -> bool {
+        self.asked = Sort::ALL.into_iter().find(|s| s.name() == name);
+        self.asked.is_some()
+    }
+
     /// Lets some seconds go by.
     pub fn go(&mut self, seconds: f64, ahead: f64, aside: f64, turn: f64, run: bool) {
         let Some(scene) = &self.scene else { return };
@@ -178,16 +201,19 @@ impl Wanderer {
 
     /// Paints a picture.
     pub fn paint(&mut self) -> Result<(), JsValue> {
-        let camera = self.camera();
-        let light = Light::of(&self.heavens.sky, &self.over());
+        let air = self.air();
+        let mut camera = self.camera();
+        camera.far *= air.far;
+        let light = Light::of(&self.heavens.sky, &self.over(), &air, self.date());
         let Some(scene) = &self.scene else {
             return Ok(());
         };
-        let people = Mesh::of_people(&self.people(), self.walker.at.map(|v| v as f32));
+        let mut moving = Mesh::of_people(&self.people(), self.walker.at.map(|v| v as f32));
+        moving.falling(&air, camera.eye, self.lived);
         match &mut self.painter {
-            Painter::Gl(gl) => gl.paint(scene, &people, &camera, &light),
+            Painter::Gl(gl) => gl.paint(scene, &moving, &camera, &light),
             Painter::Soft(soft, canvas) => {
-                soft.paint(scene, &people, &camera, &light);
+                soft.paint(scene, &moving, &camera, &light);
                 let picture = wasm_bindgen::Clamped(&soft.picture[..]);
                 let image = ImageData::new_with_u8_clamped_array(picture, soft.width as u32)?;
                 canvas.put_image_data(&image, 0.0, 0.0)
@@ -383,6 +409,24 @@ impl Wanderer {
     /// What day it is, on the Atlas's count.
     fn date(&self) -> f64 {
         self.heavens.first + f64::from(self.clock.day) + self.clock.hour / 24.0
+    }
+
+    /// The weather of the town on a day.
+    fn weather(&self, day: f64) -> Option<Weather> {
+        let (at, climate) = self.climate.as_ref()?;
+        Some(self.heavens.weathers.over(day, *at, climate))
+    }
+
+    /// What the weather does to the picture now.
+    fn air(&self) -> Air {
+        if let Some(sort) = self.asked {
+            return Air::of(sort, false);
+        }
+        let Some((at, climate)) = &self.climate else {
+            return Air::CLEAR;
+        };
+        let weathers = &self.heavens.weathers;
+        Air::over(self.date(), |day| weathers.over(day, *at, climate))
     }
 
     /// Where the sun and the moon are for the walker.

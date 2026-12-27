@@ -69,6 +69,8 @@ class Walk {
   async start(): Promise<void> {
     const made = await library.engine(stage.dataset.engine!, () => this.fresh(), true);
     [this.wanderer, this.webgl] = [made.wanderer, made.why === undefined];
+    // `?weather=storm#sanbi` shows one weather all the time, to look at it.
+    this.wanderer.show_weather(new URLSearchParams(location.search).get('weather') ?? '');
     this.map = new Minimap(this.wanderer);
     this.debug = new DebugScreen({ whole: $('debug'), left: $('debug-left'), right: $('debug-right') }, this.world.atlas, this.wanderer);
     if (made.why !== undefined) this.debug.notes.set('no WebGL 2', String(made.why));

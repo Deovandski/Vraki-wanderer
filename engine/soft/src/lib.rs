@@ -4,7 +4,9 @@
 //! can through `look`. What they can't share is small and marked: the ground's pattern, the sky and the haze are here in
 //! Rust and in `web/src/shaders/` in GLSL. Change both.
 
-use look::{Camera, LINES, Light, Mesh, Scene, Square, TEXELS, Vertex, palette, textures};
+use look::{
+    Camera, LINES, Light, Mesh, RAINLIT, Scene, Square, TEXELS, Vertex, chance, palette, textures,
+};
 use std::collections::HashMap;
 use town::Kind;
 
@@ -112,11 +114,11 @@ impl Soft {
                 } else {
                     // The pattern of the ground: `ground.frag` in the web crate does the same. Change both.
                     let texel = [(at[0] * 4.0).floor(), (at[1] * 4.0).floor()];
-                    let chance = hash(texel[0] as i32, texel[1] as i32);
-                    let wobble = [((chance >> 8) & 255) as f32, ((chance >> 16) & 255) as f32]
+                    let dice = chance(texel[0] as i32, texel[1] as i32);
+                    let wobble = [((dice >> 8) & 255) as f32, ((dice >> 16) & 255) as f32]
                         .map(|v| (v / 255.0 - 0.5) * 1.2 * ground.cell);
                     let kind = ground.at(texel[0] / 4.0 + wobble[0], texel[1] / 4.0 + wobble[1]);
-                    let blade = hash((at[0] * 2.0).floor() as i32, texel[1] as i32) & 255;
+                    let blade = chance((at[0] * 2.0).floor() as i32, texel[1] as i32) & 255;
                     let tone = if deep > 90.0 {
                         0
                     } else if blade < 22 {
@@ -231,9 +233,14 @@ impl Soft {
                 let c = [0, 1, 2].map(|n| f32::from(paint[n]) / 255.0);
                 let mut lit = lit(c, light.sun, v.shade);
                 let mut faded = fade(deep, camera.far);
-                if paint[3] < 255 && light.lamps > 0.0 {
+                let shines = match paint[3] {
+                    255 => None,
+                    RAINLIT => (light.wet > 0.0).then(|| mix(c, [1.0; 3], 0.25)),
+                    _ => (light.lamps > 0.0).then_some(palette::rgb(palette::LAMPLIGHT)),
+                };
+                if let Some(own) = shines {
                     // A lit window shines through the haze.
-                    lit = palette::rgb(palette::LAMPLIGHT);
+                    lit = own;
                     faded *= faded;
                 }
                 let c = bytes(mix(lit, light.haze, faded));
@@ -258,13 +265,4 @@ fn mix(a: [f32; 3], b: [f32; 3], t: f32) -> [f32; 3] {
 
 fn bytes(c: [f32; 3]) -> [u8; 3] {
     c.map(|v| (v * 255.0 + 0.5) as u8)
-}
-
-/// Chance from a spot of the ground. The shader has the same one.
-fn hash(x: i32, y: i32) -> u32 {
-    let h = x
-        .wrapping_mul(374_761_393)
-        .wrapping_add(y.wrapping_mul(668_265_263)) as u32;
-    let h = (h ^ (h >> 13)).wrapping_mul(1_274_126_177);
-    h ^ (h >> 16)
 }

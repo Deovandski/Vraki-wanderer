@@ -1,6 +1,7 @@
 //! The debug screen: how the engine is doing, where one is, and where the thing one looks at comes from.
 
 use crate::Wanderer;
+use atlas::Sort;
 use look::{Hit, pick};
 use town::{Source, Stand, Town};
 
@@ -64,6 +65,23 @@ pub fn screen(w: &Wanderer) -> String {
             let (sun, moon, lit) = (h.sun.height, h.moon.height, h.lit * 100.0);
             format!("sun {sun:.0}° high, moon {moon:.0}° high and {lit:.0}% lit")
         }),
+        (
+            "weather",
+            w.weather(w.date())
+                .map_or("not on the world map".to_string(), |now| {
+                    let fog = now.fog && now.sort != Sort::Fog;
+                    format!(
+                        "{}{}, {:.0} °C, {:.0}% humid",
+                        now.sort.name(),
+                        if fog { " and fog" } else { "" },
+                        now.degrees,
+                        now.humidity
+                    )
+                })
+                + &w.asked.map_or(String::new(), |s| {
+                    format!(" (shown: {}, from the address)", s.name())
+                }),
+        ),
         ("things", format!("{}", town.things.len())),
         ("people", format!("{} within 160 m", w.people().len())),
     ];

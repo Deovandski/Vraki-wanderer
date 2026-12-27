@@ -48,7 +48,9 @@ pub struct GlPainter {
 
 const VIEW: [&str; 3] = ["eye", "ways", "view"];
 const LIGHT: [&str; 2] = ["haze", "sun"];
-const SKY: [&str; 5] = ["sky", "sun_at", "moon_at", "moon", "heavens"];
+const SKY: [&str; 7] = [
+    "sky", "sun_at", "moon_at", "moon", "heavens", "clouds", "drift",
+];
 
 impl GlPainter {
     pub fn new(canvas: HtmlCanvasElement) -> Result<GlPainter, JsValue> {
@@ -185,6 +187,9 @@ impl GlPainter {
         }
         let heavens = at.get("heavens");
         gl.uniform4f(heavens, light.night, light.halo, MOON_SIZE, SUN_SIZE);
+        let [r, g, b] = light.cloud;
+        gl.uniform4f(at.get("clouds"), r, g, b, light.covers);
+        gl.uniform2f(at.get("drift"), light.drift[0], light.drift[1]);
         gl.active_texture(Gl::TEXTURE0);
         gl.bind_texture(Gl::TEXTURE_2D, self.kinds.as_ref());
         gl.bind_vertex_array(Some(&self.empty));
@@ -192,7 +197,7 @@ impl GlPainter {
 
         gl.enable(Gl::DEPTH_TEST);
         self.things.look_through(&gl, camera, light);
-        gl.uniform1f(self.things.at.get("lamps"), light.lamps);
+        gl.uniform2f(self.things.at.get("lamps"), light.lamps, light.wet);
         gl.active_texture(Gl::TEXTURE1);
         gl.bind_texture(Gl::TEXTURE_2D_ARRAY, Some(&self.textures));
         let seen = scene.in_sight(camera);

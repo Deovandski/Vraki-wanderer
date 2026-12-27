@@ -69,6 +69,16 @@ Metres. x to the east, z to the south, y up. A turn of 0 looks north and goes cl
 | Add a key | One line in `src/scripts/walk/keys.ts`, and what it does in `main.ts`. The list on the screen follows by itself |
 | Add a button or anything else around the picture | `src/pages/walk.astro` and `src/scripts/walk/`. The engine has no words and knows no keys |
 
+## The weather
+
+`atlas::Weathers` works out the weather of any spot on any day, from the date alone. The rules and the steps are the Atlas's (`weather/`), and a test holds this version to all 400 of the Atlas's worked examples, to the last digit they show. So a town here has the weather that the Atlas and the games give it on that day.
+
+`look::Air` says what a weather does to the picture: how much of the sky the clouds cover, how much light comes through, how far one sees, and how much falls. The rain and the snow are in the same mesh as the people, so both painters draw them alike. The clouds are part of the sky, which each painter has its own version of. In a storm the lamps are lit by day, and the Tastyleaf Tree shines whenever it rains.
+
+To look at one weather, whatever the day's is, add it to the address: `/walk/?weather=storm#sanbi`. The names are `clear`, `cloudy`, `rain`, `storm`, `fog` and `snow`.
+
+[Decision 9](decisions/09-the-weather-is-the-atlass.md) says what is the Atlas's and what is this engine's own.
+
 ## People and lamps
 
 Nobody in the street is stored. Everybody has a name (their street and a number), and `Town::people` works out from it and from the seconds gone by where they are, so the same second always finds the same people in the same places. Only those within 160 metres are worked out. Few are out at night. The painters get them as one more mesh, made anew for every picture (`Mesh::of_people`), and everything else stays in its squares.

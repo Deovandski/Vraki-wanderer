@@ -5,6 +5,7 @@ use crate::check::{Raised, every};
 use crate::files::Files;
 use roads::Roads;
 use serde_json::{Value, json};
+use std::collections::BTreeMap;
 use std::fs;
 use std::path::Path;
 
@@ -59,7 +60,16 @@ pub fn pack(atlas: &Path, to: &Path) -> Result<(), String> {
         })
         .collect();
     write(to, "days.json", &json!({ "places": ready, "days": days }))?;
+    let zones = files.zones()?;
+    let spots: BTreeMap<&str, _> = world
+        .places
+        .iter()
+        .chain(&world.unnamed)
+        .map(|p| (p.id.as_str(), json!([[p.x, p.y], zones.at([p.x, p.y])])))
+        .collect();
     let country = json!({
+        "weathers": files.weathers()?,
+        "spots": spots,
         "sky": files.sky()?,
         "calendar": files.calendar()?,
         "names": world.names(),

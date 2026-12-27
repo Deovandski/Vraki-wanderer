@@ -1,7 +1,8 @@
 //! Pictures of a town, painted without a graphics card.
 
 use crate::files::Files;
-use look::{Camera, LINES, Light, Mesh, Scene};
+use atlas::Sort;
+use look::{Air, Camera, LINES, Light, Mesh, Scene};
 use soft::Soft;
 use std::fs::File;
 use std::io::BufWriter;
@@ -38,7 +39,7 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
             .and_then(|v| v.parse().ok())
             .unwrap_or(usual)
     };
-    let camera = Camera {
+    let mut camera = Camera {
         eye: [x, env("EYE", 1.7), z],
         yaw,
         pitch: env("PITCH", 0.0),
@@ -52,16 +53,29 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
     let sky = files.sky()?;
     let per_pixel = files.world()?.metres_per_pixel();
     let day = sky.full_moon + f64::from(env("DAYS", 0.0) + env("HOUR", 12.0) / 24.0);
+    // A clear day, unless WEATHER names another one.
+    let air = match std::env::var("WEATHER") {
+        Ok(word) => Sort::ALL
+            .into_iter()
+            .find(|s| s.name() == word)
+            .map(|s| Air::of(s, false))
+            .ok_or(format!("there is no weather called {word}"))?,
+        Err(_) => Air::CLEAR,
+    };
+    camera.far *= air.far;
     let light = Light::of(
         &sky,
         &sky.over(day, plan.on_map(f64::from(x), f64::from(z), per_pixel)),
+        &air,
+        day,
     );
     let seconds = f64::from(env("SECONDS", 0.0));
     let people = scene.town.people([x, z], 160.0, seconds, env("HOUR", 12.0));
-    let people = Mesh::of_people(&people, [x, z]);
-    soft.paint(&scene, &people, &camera, &light);
+    let mut moving = Mesh::of_people(&people, [x, z]);
+    moving.falling(&air, camera.eye, seconds);
+    soft.paint(&scene, &moving, &camera, &light);
     let started = Instant::now();
-    soft.paint(&scene, &people, &camera, &light);
+    soft.paint(&scene, &moving, &camera, &light);
     println!(
         "{file}: {id} from {x:.0}, {z:.0}, {} triangles in sight, painted in {:.1} ms",
         soft.triangles,

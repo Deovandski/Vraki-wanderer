@@ -12,6 +12,8 @@ uniform vec4 field;   // the raster's west edge, its north edge, the size of a c
 uniform vec3 sky, haze, sun;
 uniform vec3 sun_at, moon_at, moon;  // the ways to them, and the moon's colour
 uniform vec4 heavens;                // how much night, the halo of the moon, the size of the moon, the size of the sun
+uniform vec4 clouds;                 // their colour, and how much of the sky they cover
+uniform vec2 drift;                  // how far they have drifted
 uniform vec3 tones[72];
 uniform usampler2D kinds;
 out vec4 colour;
@@ -28,6 +30,30 @@ vec4 disc(vec3 way, vec3 at, float size) {
   vec3 off = (way - at * c) / size;
   float far = dot(off, off);
   return c > 0.0 && far < 1.0 ? vec4(off - at * sqrt(1.0 - far), 1.0) : vec4(0.0);
+}
+
+// Smooth chance between the corners of a grid, 0 to 1. `lumps` in the look crate.
+float lumps(vec2 p) {
+  ivec2 at = ivec2(floor(p));
+  vec2 t = p - floor(p);
+  t = t * t * (3.0 - 2.0 * t);
+  vec4 c = vec4(
+    float(chance(at) & 255u),
+    float(chance(at + ivec2(1, 0)) & 255u),
+    float(chance(at + ivec2(0, 1)) & 255u),
+    float(chance(at + ivec2(1, 1)) & 255u)) / 255.0;
+  return mix(mix(c.x, c.y, t.x), mix(c.z, c.w, t.x), t.y);
+}
+
+// `Light::clouds` in the look crate does the same in Rust: change both.
+vec3 clouded(vec3 c, vec3 way) {
+  if (clouds.w <= 0.0 || way.y <= 0.0) return c;
+  vec2 p = floor((way.xz * (2.2 / (way.y + 0.12)) + drift) * 6.0) / 6.0;
+  float thick = 0.65 * lumps(p) + 0.35 * lumps(p * 2.7);
+  float edge = mix(0.2, 0.85, clouds.w);
+  if (thick >= edge) return c;
+  float dark = thick < edge - 0.12 ? 0.93 : 1.0;
+  return mix(c, clouds.rgb * dark, 0.92 * min(4.0, ceil(way.y * 24.0)) / 4.0);
 }
 
 // `Light::sky_at` in the look crate does the same in Rust: change both.
@@ -47,7 +73,7 @@ vec3 sky_at(float up, vec3 way) {
     float bright = dot(face.xyz, sun_at) <= 0.0 ? 0.12 : sea > 1.1 ? 0.78 : 1.0;
     c = mix(c, moon, bright * (0.4 + 0.6 * heavens.x));
   }
-  return c;
+  return clouded(c, way);
 }
 
 void main() {

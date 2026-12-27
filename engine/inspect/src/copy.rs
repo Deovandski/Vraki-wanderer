@@ -11,10 +11,12 @@ use std::path::Path;
 use std::process::Command;
 
 /// What is copied: a folder of the Atlas, and which files in it.
-const WANTED: [(&str, Which); 6] = [
+const WANTED: [(&str, Which); 7] = [
     ("drafts/layouts", Which::Ending(".json")),
     ("drafts", Which::Named(&["scenery.json", "pixel.json"])),
     ("daylight", Which::Named(&["daylight.json"])),
+    // The examples are what this engine's own version of the steps is held to.
+    ("weather", Which::Named(&["weather.json", "examples.json"])),
     ("views", Which::Ending(".json")),
     ("views/pixel", Which::Ending(".png")),
     (
@@ -24,6 +26,7 @@ const WANTED: [(&str, Which); 6] = [
             "paths.json",
             "travel.json",
             "calendar.json",
+            "zones.json",
         ]),
     ),
 ];
@@ -55,10 +58,11 @@ pub fn copy(from: &Path, to: &Path) -> Result<(), String> {
 
     // Read before anything is written: a file nobody can read ends it here.
     let after = ready(from)?;
+    // Only its towns: a copy from before this engine read some new file lacks that file.
     let before = if old.is_empty() {
         BTreeSet::new()
     } else {
-        ready(to)?
+        towns(&Files::open(to)?)?
     };
 
     for name in &changed {
@@ -126,7 +130,13 @@ fn ready(folder: &Path) -> Result<BTreeSet<String>, String> {
     files.travel_rules()?;
     files.sky()?;
     files.calendar()?;
-    let all = every(&files, |_, r| r.ready())?;
+    files.weathers()?;
+    files.zones()?;
+    towns(&files)
+}
+
+fn towns(files: &Files) -> Result<BTreeSet<String>, String> {
+    let all = every(files, |_, r| r.ready())?;
     Ok(all
         .into_iter()
         .filter_map(|(id, yes)| yes.then_some(id))

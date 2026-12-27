@@ -1,5 +1,6 @@
 //! The light of a moment, from where the sun and the moon stand.
 
+use crate::Air;
 use crate::palette::rgb;
 use atlas::{Heavens, Seen, Sky};
 
@@ -26,6 +27,14 @@ pub struct Light {
     pub night: f32,
     /// How strongly the moon lights the sky around it.
     pub halo: f32,
+    /// The colour of the clouds in this light.
+    pub cloud: Rgb,
+    /// How much of the sky they cover, 0 to 1.
+    pub covers: f32,
+    /// How far they have drifted.
+    pub drift: [f32; 2],
+    /// Whether what shines in the rain does so: 1 or 0.
+    pub wet: f32,
 }
 
 /// How large the sun and the moon look, as the sine of half their width. Larger than ours, because the picture has only
@@ -35,8 +44,8 @@ pub const MOON_SIZE: f32 = 0.055;
 pub const SUN_SIZE: f32 = 0.05;
 
 impl Light {
-    /// The light under these heavens.
-    pub fn of(sky: &Sky, h: &Heavens) -> Light {
+    /// The light under these heavens and through this air. `day_of` is the day, which moves the clouds.
+    pub fn of(sky: &Sky, h: &Heavens, air: &Air, day_of: f64) -> Light {
         // The two steps of the Atlas's src/atlas/sun.ts: how much night there is, and how much of a sunrise.
         let sun = h.sun.height as f32;
         let night = ease((4.0 - sun) / 14.0);
@@ -48,16 +57,32 @@ impl Light {
         let day = |colour: Rgb, much: f32| mix(colour, sky.glow, glow * much);
         // What lies in the moonlight keeps some of its own colour, or one couldn't tell a red roof from a blue one.
         let moonlit = mix([1.0; 3], sky.moon, 0.62).map(|c| c * by(0.3, 0.62, moonlight));
+        let above = mix(day(rgb(0x3f9fdc), 0.2), green(0.09, 0.26), night);
+        let haze = mix(day(rgb(0xbfe3f2), 0.8), green(0.17, 0.44), night);
+        let sun = mix(mix([1.0; 3], [1.0, 0.82, 0.64], glow), moonlit, night);
+        // Clouds take the light of the moment. Where they leave no gaps, the sky and the haze are theirs.
+        let cloud = [0, 1, 2].map(|i| air.cloud[i] * sun[i] * by(1.0, 0.8, night));
+        let shut = ease((air.covers - 0.55) / 0.4);
+        // They drift to the north west, as the Atlas's fronts do. The count starts anew every few months.
+        let drift = (day_of * 24.0 * 1.2).rem_euclid(4096.0) as f32;
         Light {
-            sky: mix(day(rgb(0x3f9fdc), 0.2), green(0.09, 0.26), night),
-            haze: mix(day(rgb(0xbfe3f2), 0.8), green(0.17, 0.44), night),
-            sun: mix(mix([1.0; 3], [1.0, 0.82, 0.64], glow), moonlit, night),
-            lamps: if night > 0.3 { 1.0 } else { 0.0 },
+            sky: mix(above, cloud, shut),
+            haze: mix(haze, cloud, shut),
+            sun: sun.map(|c| c * air.light),
+            lamps: if night > 0.3 || air.light < 0.7 {
+                1.0
+            } else {
+                0.0
+            },
             sun_at: way(h.sun),
             moon_at: way(h.moon),
             moon: sky.moon,
             night,
             halo: 0.35 * moonlight * night,
+            cloud,
+            covers: air.covers,
+            drift: [drift; 2],
+            wet: if air.wet() { 1.0 } else { 0.0 },
         }
     }
 
@@ -90,8 +115,48 @@ impl Light {
             };
             c = mix(c, self.moon, bright * (0.4 + 0.6 * self.night));
         }
-        c
+        self.clouds(c, way)
     }
+
+    /// The clouds over a colour of the sky. `ground.frag` does the same: change both.
+    fn clouds(&self, c: Rgb, way: [f32; 3]) -> Rgb {
+        if self.covers <= 0.0 || way[1] <= 0.0 {
+            return c;
+        }
+        // The spot of a flat roof of clouds that one looks at, in coarse pixels.
+        let far = 2.2 / (way[1] + 0.12);
+        let p = [way[0] * far + self.drift[0], way[2] * far + self.drift[1]]
+            .map(|v| (v * 6.0).floor() / 6.0);
+        let thick = 0.65 * lumps(p) + 0.35 * lumps(p.map(|v| v * 2.7));
+        let edge = by(0.2, 0.85, self.covers);
+        if thick >= edge {
+            return c;
+        }
+        let dark = if thick < edge - 0.12 { 0.93 } else { 1.0 };
+        let near = (way[1] * 24.0).ceil().min(4.0) / 4.0;
+        mix(c, self.cloud.map(|v| v * dark), 0.92 * near)
+    }
+}
+
+/// Smooth chance between the corners of a grid, 0 to 1.
+fn lumps(p: [f32; 2]) -> f32 {
+    let at = p.map(f32::floor);
+    let [a, b] = [p[0] - at[0], p[1] - at[1]].map(ease);
+    let corner = |i: i32, j: i32| (chance(at[0] as i32 + i, at[1] as i32 + j) & 255) as f32 / 255.0;
+    by(
+        by(corner(0, 0), corner(1, 0), a),
+        by(corner(0, 1), corner(1, 1), a),
+        b,
+    )
+}
+
+/// Chance from a spot of the ground or the sky. The shader has the same one.
+pub fn chance(x: i32, y: i32) -> u32 {
+    let h = x
+        .wrapping_mul(374_761_393)
+        .wrapping_add(y.wrapping_mul(668_265_263)) as u32;
+    let h = (h ^ (h >> 13)).wrapping_mul(1_274_126_177);
+    h ^ (h >> 16)
 }
 
 /// Where on a ball's near side one looks, if one looks at it: the way its ground faces there.
@@ -144,10 +209,20 @@ mod tests {
     #[test]
     fn noon_is_bright_and_midnight_has_the_colour_of_the_moon() {
         let sky = sky();
-        let noon = Light::of(&sky, &sky.over(sky.full_moon + 0.5, SANBI));
+        let noon = Light::of(
+            &sky,
+            &sky.over(sky.full_moon + 0.5, SANBI),
+            &Air::CLEAR,
+            0.5,
+        );
         assert_eq!((noon.lamps, noon.sun), (0.0, [1.0; 3]));
         for day in [0.0, 15.0] {
-            let l = Light::of(&sky, &sky.over(sky.full_moon + day, SANBI));
+            let l = Light::of(
+                &sky,
+                &sky.over(sky.full_moon + day, SANBI),
+                &Air::CLEAR,
+                day,
+            );
             assert_eq!(l.lamps, 1.0);
             for c in [l.sky, l.haze] {
                 assert!(c[1] > 1.9 * c[2] && c[1] > 2.3 * c[0], "a green sky: {c:?}");
@@ -160,11 +235,31 @@ mod tests {
         let sky = sky();
         let at = |m: u32| {
             let day = sky.full_moon + f64::from(m) / 1440.0;
-            Light::of(&sky, &sky.over(day, SANBI))
+            Light::of(&sky, &sky.over(day, SANBI), &Air::CLEAR, day)
         };
         for m in 0..1440 {
             let (a, b) = (at(m), at(m + 1));
             assert!((a.haze[0] - b.haze[0]).abs() < 0.03, "minute {m}");
         }
+    }
+
+    #[test]
+    fn clouds_cover_as_much_of_the_sky_as_the_weather_says() {
+        let sky = sky();
+        let h = sky.over(sky.full_moon + 0.5, SANBI);
+        let share = |sort| {
+            let l = Light::of(&sky, &h, &Air::of(sort, false), 12.3);
+            let looks = (0..2000).map(|n| {
+                let turn = n as f32 * 0.618_034 * std::f32::consts::TAU;
+                let up: f32 = 0.2 + 0.7 * (n as f32 / 2000.0);
+                let flat = (1.0 - up * up).sqrt();
+                [flat * turn.sin(), up, flat * turn.cos()]
+            });
+            let bare = [0.3, 0.2, 0.1];
+            looks.filter(|w| l.clouds(bare, *w) != bare).count() as f32 / 2000.0
+        };
+        assert!(share(atlas::Sort::Clear) < 0.12);
+        assert!((0.35..0.75).contains(&share(atlas::Sort::Cloudy)));
+        assert!(share(atlas::Sort::Storm) > 0.95);
     }
 }

@@ -63,12 +63,16 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
         Err(_) => Air::CLEAR,
     };
     camera.far *= air.far;
-    let light = Light::of(
-        &sky,
-        &sky.over(day, plan.on_map(f64::from(x), f64::from(z), per_pixel)),
-        &air,
-        day,
-    );
+    let light = if plan.indoors([x, z]) {
+        Light::indoors()
+    } else {
+        Light::of(
+            &sky,
+            &sky.over(day, plan.on_map(f64::from(x), f64::from(z), per_pixel)),
+            &air,
+            day,
+        )
+    };
     let seconds = f64::from(env("SECONDS", 0.0));
     let people = scene.town.people([x, z], 160.0, seconds, env("HOUR", 12.0));
     let mut moving = Mesh::of_people(&people, [x, z]);

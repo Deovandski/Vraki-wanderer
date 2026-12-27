@@ -154,6 +154,37 @@ fn gandew_has_three_steps_around_its_mountain() {
 }
 
 #[test]
+fn one_gets_from_step_to_step_inside_the_mountain() {
+    let town = town("gandew");
+    let ways = |kind: &'static str| town.passages.iter().filter(move |p| p.kind == kind);
+    let count = |kind: &'static str| ways(kind).count();
+    assert_eq!((count("into"), count("out")), (12, 12));
+    assert_eq!(count("elevator"), 12);
+    // Two stairs up from each of the two lower steps, and two down from each of the higher ones.
+    assert_eq!((count("stairs-up"), count("stairs-down")), (4, 4));
+    for p in &town.passages {
+        // One can get over its line, and stands clear of every other line then.
+        let on = |far: f32| [p.at[0] + p.way[0] * far, p.at[1] + p.way[1] * far];
+        for far in [-2.0, -0.5, 0.1] {
+            assert!(town.solids.clear(on(far), 0.35), "{} to {}", p.kind, p.name);
+        }
+        assert!(p.takes(on(0.1)));
+        assert!(town.solids.clear(p.to.0, 0.35), "{} to {}", p.kind, p.name);
+        assert!(town.through(p.to.0).is_none(), "{} to {}", p.kind, p.name);
+        // Every way has a way back to where it began.
+        let back = town
+            .passages
+            .iter()
+            .any(|q| town.plan.in_reach(q.at, p.to.0) && town.plan.in_reach(q.to.0, on(-0.5)));
+        assert!(back, "{} to {}", p.kind, p.name);
+        assert_eq!(town.plan.indoors(p.to.0), p.kind != "out");
+    }
+    let minutes = |kind: &'static str| ways(kind).map(|p| p.hours * 60.0).fold(0.0, f32::max);
+    assert!((3.0..8.0).contains(&minutes("elevator")));
+    assert!((30.0..60.0).contains(&minutes("stairs-up")));
+}
+
+#[test]
 fn smaller_landmarks_stand_as_the_atlas_draws_them() {
     for (id, stand) in [
         ("sweetlake", Stand::Hive),

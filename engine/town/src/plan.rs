@@ -154,11 +154,16 @@ impl Plan {
         ]
     }
 
-    /// Could somebody at one spot see the other at all? Not from one step of a mountain to another.
+    /// Is this spot under a roof, or inside a mountain, where neither the sky nor the weather comes?
+    pub fn indoors(&self, p: V2) -> bool {
+        self.terraces.is_some() && crate::halls::hall_at(p).is_some()
+    }
+
+    /// Could somebody at one spot see the other at all? Not from one step of a mountain to another, nor into it.
     pub fn in_reach(&self, a: V2, b: V2) -> bool {
         self.terraces
             .as_ref()
-            .is_none_or(|t| t.level(a) == t.level(b))
+            .is_none_or(|t| t.part(a) == t.part(b))
     }
 
     /// Is the layout measured in metres already? True for every village.

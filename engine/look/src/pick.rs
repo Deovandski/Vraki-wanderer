@@ -67,6 +67,7 @@ impl Ray {
 
     fn meets(&self, t: &Thing, camera: &Camera, textures: &[u8]) -> Option<f32> {
         let high = match t.stand {
+            Stand::Atrium => return None,
             Stand::Sprite(s) => return self.meets_picture(t, Layer::Sprite(s), camera, textures),
             Stand::Building(b) => {
                 let foot = if b.stilts { 1.6 } else { 0.0 };
@@ -86,6 +87,9 @@ impl Ray {
             | Stand::MillWheel
             | Stand::Crag { .. }
             | Stand::MountainDoor
+            | Stand::HallWall
+            | Stand::Lift
+            | Stand::Stairs { .. }
             | Stand::GrandHall => {
                 return self.within(&box_planes(t, [t.w / 2.0, t.d / 2.0], [0.0, t.high]));
             }
@@ -95,6 +99,7 @@ impl Ray {
             Stand::CastleTower
             | Stand::GateTower
             | Stand::BrickTower
+            | Stand::LiftShaft
             | Stand::Fountain
             | Stand::Hive => t.high,
             Stand::TastyleafTree | Stand::GreatTree => {

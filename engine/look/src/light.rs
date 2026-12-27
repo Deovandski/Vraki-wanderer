@@ -86,6 +86,26 @@ impl Light {
         }
     }
 
+    /// The light inside a mountain: lamps, and nothing of the sky. It is the same at every hour and in every weather.
+    pub fn indoors() -> Light {
+        let dark = rgb(0x2a1f1c);
+        Light {
+            sky: dark,
+            haze: dark,
+            sun: [0.92, 0.8, 0.66],
+            lamps: 1.0,
+            sun_at: [0.0, -1.0, 0.0],
+            moon_at: [0.0, -1.0, 0.0],
+            moon: dark,
+            night: 0.0,
+            halo: 0.0,
+            cloud: dark,
+            covers: 0.0,
+            drift: [0.0; 2],
+            wet: 0.0,
+        }
+    }
+
     /// The colour of the sky in one direction, `up` half pictures above the horizon. `ground.frag` in the web crate does
     /// the same: change both.
     pub fn sky_at(&self, up: f32, way: [f32; 3]) -> Rgb {

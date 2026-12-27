@@ -73,6 +73,8 @@ Metres. x to the east, z to the south, y up. A turn of 0 looks north and goes cl
 
 Gandew's layout is drawn from the front, as a mountainside. `town/src/terraces.rs` raises each of its three steps as a ring around the mountain: [decision 10](decisions/10-gandew-is-three-rings.md). All three lie at the same height, and one never sees one from another, so the painters still have a single flat ground. What is beyond an edge is `Kind::Air`, which both painters show as haze.
 
+Behind the doors of every step is a hall inside the mountain (`town/src/halls.rs`), and its elevators and stairs lead to the other two. They are `town::Passage`s: a line to walk over, where one stands then, and how long the way takes. A hall lies beside everything else on the same flat ground, so any place with something above or below it can be made this way: [decision 11](decisions/11-passages.md). Inside, `Plan::indoors` says so, and `Light::indoors` takes the place of the sky.
+
 ## The weather
 
 `atlas::Weathers` works out the weather of any spot on any day, from the date alone. The rules and the steps are the Atlas's (`weather/`), and a test holds this version to all 400 of the Atlas's worked examples, to the last digit they show. So a town here has the weather that the Atlas and the games give it on that day.

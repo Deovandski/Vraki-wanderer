@@ -89,6 +89,12 @@ pub enum Layer {
     Crag,
     /// The same under snow.
     ColdCrag,
+    /// An elevator behind its lattice door, with a lamp in it.
+    LiftDoor,
+    /// Stairs that go up into the rock.
+    StairsUp,
+    /// Stairs that go down into it.
+    StairsDown,
     /// Somebody in the street: which look they have, which foot is in front, and whether one sees their back.
     Person(u8, bool, bool),
     /// A flat picture.
@@ -102,7 +108,7 @@ const PLAIN: usize = 3 * WALLS + ROOFS;
 const PEOPLE: usize = 4 * LOOKS as usize;
 
 /// How many textures there are.
-pub const LAYERS: usize = PLAIN + 39 + PEOPLE + Sprite::ALL.len();
+pub const LAYERS: usize = PLAIN + 42 + PEOPLE + Sprite::ALL.len();
 
 impl Layer {
     /// Its place in [`textures`].
@@ -148,10 +154,13 @@ impl Layer {
             Layer::GreenBelow => PLAIN + 36,
             Layer::Crag => PLAIN + 37,
             Layer::ColdCrag => PLAIN + 38,
+            Layer::LiftDoor => PLAIN + 39,
+            Layer::StairsUp => PLAIN + 40,
+            Layer::StairsDown => PLAIN + 41,
             Layer::Person(look, step, back) => {
-                PLAIN + 39 + 4 * (look % LOOKS) as usize + 2 * back as usize + step as usize
+                PLAIN + 42 + 4 * (look % LOOKS) as usize + 2 * back as usize + step as usize
             }
-            Layer::Sprite(s) => PLAIN + 39 + PEOPLE + s as usize,
+            Layer::Sprite(s) => PLAIN + 42 + PEOPLE + s as usize,
         }
     }
 }
@@ -416,6 +425,46 @@ fn tastyleaf(on: &mut Draw<'_>) {
     });
     on(Layer::ColdCrag, &|p| {
         ribs(p, [0xdfe8f2, 0xffffff, 0xb8c8da, 0x8f9cb4])
+    });
+    on(Layer::LiftDoor, &|p| {
+        // The cage: boards behind, a lamp above, and a brass lattice that closes in the middle.
+        p.block(0, 0, 31, 31, 0x3a2a22);
+        p.block(3, 3, 28, 31, 0x8a6238);
+        for x in [8, 13, 18, 23] {
+            p.block(x, 3, x, 31, 0x75522e);
+        }
+        p.block(3, 26, 28, 31, 0x5c4028);
+        p.block_of(12, 4, 19, 6, 0xfee761, SHINES);
+        p.each(|x, y| {
+            let bar = (x + y).rem_euclid(8) == 0 || (x - y).rem_euclid(8) == 0;
+            ((3..=28).contains(&x) && y > 7 && bar).then_some(0xc9973a)
+        });
+        p.block(15, 7, 16, 31, 0xe8b84c);
+    });
+    on(Layer::StairsUp, &|p| {
+        // Every step up is a little farther away: narrower, and nearer to the lamp at the top.
+        p.block(0, 0, 31, 31, 0x2a2024);
+        const TREADS: [i32; 9] = [31, 27, 23, 19, 16, 13, 10, 8, 6];
+        for (n, s) in TREADS.windows(2).enumerate() {
+            let n = n as i32;
+            p.block(1 + n, s[1] + 1, 30 - n, s[0], 0x8b8172);
+            p.block(1 + n, s[1] + 1, 30 - n, s[1] + 1, 0xd2ccbc);
+        }
+        p.block_of(13, 1, 18, 4, 0xfee761, SHINES);
+    });
+    on(Layer::StairsDown, &|p| {
+        // One sees the first steps from above and then the dark, under a slanting roof with a lamp.
+        p.block(0, 0, 31, 31, 0x181425);
+        for n in 0..5 {
+            p.block(1 + n, 31 - n * 3, 30 - n, 31 - n * 3, 0xd2ccbc);
+            let shade = [0x9a9080, 0x7a7266, 0x5c564e, 0x403c3a][(n as usize).min(3)];
+            p.block(1 + n, 29 - n * 3, 30 - n, 30 - n * 3, shade);
+        }
+        for n in 0..6 {
+            p.block(n * 2, n, 31 - n * 2, n, 0x5c4028);
+        }
+        p.block_of(3, 9, 5, 12, 0xfee761, SHINES);
+        p.block_of(26, 9, 28, 12, 0xfee761, SHINES);
     });
     on(Layer::OldBark, &|p| {
         p.each(|x, y| {

@@ -80,7 +80,7 @@ impl Mesh {
     pub fn of_people(people: &[Person], eye: [f32; 2]) -> Mesh {
         const HIGH: f32 = 1.75;
         /// Nearer than this, somebody's coat would fill the picture.
-        const NEAR: f32 = 0.9;
+        const NEAR: f32 = 2.4;
         let mut mesh = Mesh::default();
         for p in people {
             let to = [p.at[0] - eye[0], p.at[1] - eye[1]];
@@ -116,7 +116,13 @@ impl Mesh {
             Stand::Castle(roof) => self.castle(t, roof),
             Stand::GrandHall => self.grand_hall(t),
             Stand::Crag { cold } => self.crag(t, cold),
-            Stand::MountainDoor => self.mountain_door(t),
+            Stand::MountainDoor => self.way_in(t, Layer::BlackDoor),
+            Stand::Atrium => self.atrium(t),
+            Stand::HallWall => self.hall_wall(t),
+            Stand::LiftShaft => self.lift_shaft(t),
+            Stand::Lift => self.way_in(t, Layer::LiftDoor),
+            Stand::Stairs { up: true } => self.way_in(t, Layer::StairsUp),
+            Stand::Stairs { up: false } => self.way_in(t, Layer::StairsDown),
             Stand::Hive => self.hive(t),
             Stand::Pyramid => self.pyramid(t),
             Stand::SmartLadies => self.smart_ladies(t),
@@ -743,14 +749,53 @@ impl Mesh {
         );
     }
 
-    fn mountain_door(&mut self, t: &Thing) {
+    /// The galleries of the hall inside the mountain, one over the other around the opening in the middle, and its roof.
+    fn atrium(&mut self, t: &Thing) {
+        const GALLERY: f32 = 7.0;
+        const SIDES: usize = 48;
+        let (m, wall, open) = ([t.x, t.z], t.w / 2.0, t.d / 2.0);
+        for n in 1..(t.high / GALLERY) as u8 {
+            let y = f32::from(n) * GALLERY;
+            // Its floor from below, its edge, the rail on that, and lit windows behind it.
+            self.ring(m, [open, wall], [y, y], Layer::Boards, 5.0, SIDES);
+            self.ring(m, [open; 2], [y, y + 0.7], Layer::Stone, 0.5, SIDES);
+            self.ring(m, [open; 2], [y + 0.7, y + 1.8], Layer::Rail, 1.0, SIDES);
+            let row = Layer::Window(Wall::Cream);
+            self.ring(m, [wall; 2], [y, y + GALLERY / 2.0], row, 1.0, SIDES);
+            let up = [y + GALLERY / 2.0, y + GALLERY];
+            self.ring(m, [wall; 2], up, Layer::Crag, 0.5, SIDES);
+        }
+        let roof = [t.high, t.high + 9.0];
+        self.ring(m, [wall, 0.05], roof, Layer::Crag, 3.0, SIDES / 2);
+    }
+
+    fn hall_wall(&mut self, t: &Thing) {
+        let own = Own::of(t);
+        let front = -t.d / 2.0;
+        let (a, b) = (own.at(-t.w / 2.0, front), own.at(t.w / 2.0, front));
+        self.wall(a, b, [0.0, t.high], Layer::Crag, [1.0, 1.0], 0.9);
+    }
+
+    fn lift_shaft(&mut self, t: &Thing) {
+        const SIDES: usize = 16;
+        let (m, r) = ([t.x, t.z], t.w / 2.0);
+        self.ring(m, [r; 2], [0.0, t.high], Layer::Stone, t.high / 4.0, SIDES);
+        // A lit band at every gallery.
+        for n in 1..(t.high / 7.0) as u8 {
+            let y = f32::from(n) * 7.0;
+            self.ring(m, [r + 0.3; 2], [y, y + 1.2], Layer::LampGlass, 1.0, SIDES);
+        }
+    }
+
+    /// A stone frame around a door, an elevator or a stairway. Its front is where one comes from.
+    fn way_in(&mut self, t: &Thing, layer: Layer) {
         self.arch(t);
         let own = Own::of(t);
         let half = t.w / 2.0 - 1.8;
         let v = t.d / 2.0 - 0.2;
         let (a, b) = (own.at(-half, v), own.at(half, v));
         let up = [0.0, t.high - 1.4];
-        self.wall(a, b, up, Layer::BlackDoor, [1.0, 1.0], 1.0);
+        self.wall(a, b, up, layer, [1.0, 1.0], 1.0);
     }
 
     fn castle(&mut self, t: &Thing, roof: Roof) {
@@ -1179,6 +1224,12 @@ mod tests {
             Stand::GrandHall,
             Stand::Crag { cold: true },
             Stand::MountainDoor,
+            Stand::Atrium,
+            Stand::HallWall,
+            Stand::LiftShaft,
+            Stand::Lift,
+            Stand::Stairs { up: true },
+            Stand::Stairs { up: false },
             Stand::Hive,
             Stand::Pyramid,
             Stand::SmartLadies,

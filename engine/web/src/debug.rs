@@ -80,7 +80,8 @@ pub fn screen(w: &Wanderer) -> String {
                 })
                 + &w.asked.map_or(String::new(), |s| {
                     format!(" (shown: {}, from the address)", s.name())
-                }),
+                })
+                + if w.indoors() { ", outside" } else { "" },
         ),
         ("things", format!("{}", town.things.len())),
         ("people", format!("{} within 160 m", w.people().len())),
@@ -122,6 +123,11 @@ fn looked_at(town: &Town, hit: Hit) -> Vec<Line> {
                 Stand::GrandHall => "the Grand Hall".into(),
                 Stand::Crag { .. } => "the mountain".into(),
                 Stand::MountainDoor => "a way into the mountain".into(),
+                Stand::Atrium | Stand::HallWall => "the inside of the mountain".into(),
+                Stand::LiftShaft => "the shaft of the elevators".into(),
+                Stand::Lift => "an elevator".into(),
+                Stand::Stairs { up: true } => "stairs up".into(),
+                Stand::Stairs { up: false } => "stairs down".into(),
                 Stand::GreatTree => "a great tree".into(),
                 Stand::Castle(roof) => format!("a castle, {} roofs", roof.name()),
                 Stand::TastyleafTree => "the Tastyleaf Tree".into(),

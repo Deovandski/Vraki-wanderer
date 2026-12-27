@@ -83,18 +83,24 @@ fn walk_everywhere(town: &Town) -> Vec<bool> {
         ]
     };
     let mut reached = vec![false; w * h];
-    // Between the steps of a mountain one goes inside it, so each of them has a start of its own.
-    let levels = town.spots.iter().filter(|s| s.kind == "level");
-    let mut next = vec![];
-    for at in levels.map(|s| s.at).chain([town.start.0]) {
+    let square = |at: V2| {
         let (i, j) = ((at[0] - g.x0) / STEP, (at[1] - g.z0) / STEP);
-        if i >= 0.0 && j >= 0.0 && (i as usize) < w && (j as usize) < h {
-            let first = j as usize * w + i as usize;
-            reached[first] = true;
-            next.push(first);
-        }
+        (i >= 0.0 && j >= 0.0 && (i as usize) < w && (j as usize) < h)
+            .then_some(j as usize * w + i as usize)
+    };
+    let mut next: Vec<usize> = square(town.start.0).into_iter().collect();
+    if let Some(first) = next.first() {
+        reached[*first] = true;
     }
     while let Some(i) = next.pop() {
+        // Whoever comes to a passage goes on at its other end.
+        if let Some(there) = town.through(spot(i)).and_then(|p| square(p.to.0)) {
+            if !reached[there] {
+                reached[there] = true;
+                next.push(there);
+            }
+            continue;
+        }
         let (x, y) = (i % w, i / w);
         for (ok, n) in [
             (x > 0, i.wrapping_sub(1)),

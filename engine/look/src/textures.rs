@@ -27,6 +27,12 @@ pub enum Layer {
     Boards,
     /// A fountain's water.
     Basin,
+    /// White plaster with a broad blue stripe: a tower of Sanbi Castle.
+    Stripes,
+    /// The same with a window in it.
+    StripesWindow,
+    /// The red doors of Sanbi Castle, under their arch.
+    RedGate,
     /// A flat picture.
     Sprite(Sprite),
 }
@@ -36,7 +42,7 @@ const ROOFS: usize = Roof::ALL.len();
 const PLAIN: usize = 3 * WALLS + ROOFS;
 
 /// How many textures there are.
-pub const LAYERS: usize = PLAIN + 5 + Sprite::ALL.len();
+pub const LAYERS: usize = PLAIN + 8 + Sprite::ALL.len();
 
 impl Layer {
     /// Its place in [`textures`].
@@ -51,7 +57,10 @@ impl Layer {
             Layer::LampGlass => PLAIN + 2,
             Layer::Boards => PLAIN + 3,
             Layer::Basin => PLAIN + 4,
-            Layer::Sprite(s) => PLAIN + 5 + s as usize,
+            Layer::Stripes => PLAIN + 5,
+            Layer::StripesWindow => PLAIN + 6,
+            Layer::RedGate => PLAIN + 7,
+            Layer::Sprite(s) => PLAIN + 8 + s as usize,
         }
     }
 }
@@ -163,6 +172,46 @@ pub fn textures() -> Vec<u8> {
                 0x2ce8f5
             })
         });
+    });
+    let stripes = |p: &mut Page<'_>| {
+        p.block(0, 0, 31, 31, 0xf3f1e6);
+        p.block(16, 0, 31, 31, 0x4f86c6);
+        p.block(16, 0, 16, 31, 0x3f70a3);
+        for y in [10, 21] {
+            p.block(2, y, 13, y, 0xdcd8ca);
+        }
+    };
+    on(Layer::Stripes, &stripes);
+    on(Layer::StripesWindow, &|p| {
+        stripes(p);
+        p.block(3, 9, 12, 23, 0xc9d3d8);
+        p.block_of(4, 10, 11, 22, WINDOW, SHINES);
+        p.block(7, 10, 8, 22, 0xc9d3d8);
+    });
+    on(Layer::RedGate, &|p| {
+        stones(p, 0xc2bcab, 0x8e8878, 0xd2ccbc);
+        for y in 0..32 {
+            // Two doors under a round arch.
+            let half = if y >= 14 {
+                13.0
+            } else {
+                (169.0 - ((14 - y) * (14 - y)) as f32).max(0.0).sqrt()
+            };
+            let half = half as i32;
+            if half > 0 {
+                p.block(16 - half, y, 15 + half, y, 0x7a1f2c);
+                p.block(
+                    18 - half,
+                    y,
+                    13 + half,
+                    y,
+                    if y % 8 == 7 { 0x7a1f2c } else { 0xb0303c },
+                );
+            }
+        }
+        p.block(15, 3, 16, 31, 0x5a1420);
+        p.block(12, 19, 13, 21, LAMPLIGHT);
+        p.block(18, 19, 19, 21, LAMPLIGHT);
     });
     for s in Sprite::ALL {
         on(Layer::Sprite(s), &|p| sprite(p, s));

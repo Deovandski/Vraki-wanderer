@@ -1,15 +1,23 @@
-//! Moves one street of Sanbi and counts what else changed (docs/decisions/04-names-not-dice.md).
+//! Sanbi, raised from the Atlas's own file: where every walk begins, and what changes when one of its streets moves
+//! (docs/decisions/04-names-not-dice.md).
 
 use atlas::{Layout, Looks, Scenery};
 use std::collections::HashMap;
 use std::path::PathBuf;
-use town::{Country, Thing, Town, raise};
+use town::{Country, Stand, Thing, Town, raise};
 
 fn read(file: &str) -> String {
     let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
         .join("../../atlas")
         .join(file);
     std::fs::read_to_string(&path).unwrap_or_else(|e| panic!("{}: {e}", path.display()))
+}
+
+fn country() -> Country {
+    Country {
+        scenery: Scenery::read("scenery", &read("drafts/scenery.json")).unwrap(),
+        looks: Looks::read("looks", &read("drafts/pixel.json")).unwrap(),
+    }
 }
 
 fn sanbi(layout: &str, country: &Country) -> Town {
@@ -28,10 +36,7 @@ fn houses(t: &Town) -> HashMap<String, String> {
 
 #[test]
 fn moving_a_street_leaves_the_rest_of_the_city_alone() {
-    let country = Country {
-        scenery: Scenery::read("scenery", &read("drafts/scenery.json")).unwrap(),
-        looks: Looks::read("looks", &read("drafts/pixel.json")).unwrap(),
-    };
+    let country = country();
     let text = read("drafts/layouts/sanbi.json");
     let mut json: serde_json::Value = serde_json::from_str(&text).unwrap();
     let before = houses(&sanbi(&json.to_string(), &country));
@@ -44,7 +49,7 @@ fn moving_a_street_leaves_the_rest_of_the_city_alone() {
         .min_by_key(|w| w["points"].as_array().map_or(0, Vec::len))
         .unwrap();
     for p in street["points"].as_array_mut().unwrap() {
-        p[0] = (p[0].as_f64().unwrap() + 3.0).into();
+        p[0] = (p[0].as_f64().unwrap() + 0.3).into();
     }
     let street = street["id"].as_str().unwrap().to_string();
     let after = houses(&sanbi(&json.to_string(), &country));
@@ -60,4 +65,27 @@ fn moving_a_street_leaves_the_rest_of_the_city_alone() {
         before.len()
     );
     assert!(share < 0.1, "{changed} of {} houses changed", before.len());
+}
+
+/// Every walk begins here (Deovandski, 2026-12-27), so it has to stay a good place to begin.
+#[test]
+fn one_comes_out_of_the_castle_and_sees_the_fountain() {
+    let town = sanbi(&read("drafts/layouts/sanbi.json"), &country());
+    let ([x, z], yaw) = town
+        .arrive("sanbi-sanbi-castle")
+        .expect("Sanbi has a castle");
+    let fountain = town
+        .things
+        .iter()
+        .find(|t| t.stand == Stand::Fountain)
+        .expect("Sanbi has a fountain");
+    let (dx, dz) = (fountain.x - x, fountain.z - z);
+    assert!(
+        dx.hypot(dz) < 80.0,
+        "the fountain is {} m away",
+        dx.hypot(dz)
+    );
+    assert!((dx.atan2(-dz) - yaw).abs() < 0.2, "one looks at it");
+    let gate = town.things.iter().find(|t| t.stand == Stand::Gatehouse);
+    assert!(gate.is_some_and(|g| (g.x - x).hypot(g.z - z) < 8.0));
 }

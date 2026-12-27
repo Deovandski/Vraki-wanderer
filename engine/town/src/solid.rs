@@ -39,9 +39,13 @@ impl Solid {
         };
         match t.stand {
             Stand::Building(b) if b.stilts => None,
-            Stand::Building(_) | Stand::Rampart => oblong(t.w, t.d),
+            Stand::Building(_) | Stand::Rampart | Stand::Gatehouse | Stand::Chimney => {
+                oblong(t.w, t.d)
+            }
             Stand::Ruin => oblong(t.w, 0.6),
-            Stand::Lighthouse | Stand::Tower(_) => round(t.w / 2.0),
+            Stand::Lighthouse | Stand::Tower(_) | Stand::CastleTower | Stand::Fountain => {
+                round(t.w / 2.0)
+            }
             Stand::Sprite(Sprite::Stall) => round(1.1),
             Stand::Sprite(Sprite::Lamp) => round(0.15),
             Stand::Sprite(Sprite::Bush) => None,

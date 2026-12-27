@@ -2,7 +2,7 @@
 // engine/web/src/lib.rs; this file only says the same in TypeScript.
 
 export interface Wanderer {
-  open(layout: string, view: string | undefined, from: string | undefined, now: () => number): void;
+  open(layout: string, view: string | undefined, door: string | undefined, now: () => number): void;
   repaint(canvas: HTMLCanvasElement, webgl: boolean): void;
   resize(width: number): void;
   look(clockwise: number, up: number): void;

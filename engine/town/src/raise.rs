@@ -29,6 +29,8 @@ pub struct Mark {
     pub kind: String,
     /// Where one stands to be at it: always a spot one can walk to, when [`crate::check`] found nothing.
     pub at: V2,
+    /// What one faces who comes out of it, when that isn't simply the way out.
+    pub sight: Option<V2>,
     /// Where it leads, for a way out: ids of places.
     pub leads: Vec<String>,
     /// Where it comes from.
@@ -107,7 +109,11 @@ impl Town {
         }
         let spot = self.spots.iter().find(|s| s.id == door)?;
         let house = self.things.iter().find(|t| t.source == spot.source);
-        let yaw = house.map_or(self.start.1, |t| facing([t.x, t.z], spot.at));
+        let yaw = match (spot.sight, house) {
+            (Some(sight), _) => facing(spot.at, sight),
+            (None, Some(t)) => facing([t.x, t.z], spot.at),
+            (None, None) => self.start.1,
+        };
         Some((spot.at, yaw))
     }
 
@@ -150,6 +156,10 @@ const AROUND_VILLAGE: f32 = 130.0;
 const AROUND_CITY: f32 = 260.0;
 /// No side of a ground raster is longer: a texture of 4096 is the most every phone can hold.
 const MOST_CELLS: f32 = 4096.0;
+/// A large city has larger cells, so that it takes little memory and a phone raises it quickly. They grow until its ground
+/// is this many cells long, but not past the size where a street is no longer a street.
+const ENOUGH_CELLS: f32 = 2560.0;
+const LARGEST_CELL: f32 = 2.0;
 
 /// Raises a town.
 pub fn raise(layout: &Layout, view: Option<&View>, country: &Country) -> Result<Town, Refused> {
@@ -161,7 +171,9 @@ pub fn raise(layout: &Layout, view: Option<&View>, country: &Country) -> Result<
     let low = [low[0] - around, low[1] - around];
     let high = [high[0] + around, high[1] + around];
     let long = (high[0] - low[0]).max(high[1] - low[1]);
-    let cell = (if village { 0.75f32 } else { 1.0 }).max(long / (MOST_CELLS - 1.0));
+    let cell = (if village { 0.75 } else { 1.0f32 })
+        .max((long / (ENOUGH_CELLS - 1.0)).min(LARGEST_CELL))
+        .max(long / (MOST_CELLS - 1.0));
 
     let look = country.looks.of(&layout.id);
     let mut roofs: Vec<Roof> = look.roofs.iter().filter_map(|r| Roof::named(r)).collect();
@@ -280,15 +292,28 @@ impl Raising<'_> {
         let far = if self.village() { 16.0 } else { 30.0 };
         let wander = Drift::new(&format!("{}/edges", self.layout.id));
         let g = &mut self.ground;
+        let (x0, z0, cell) = (g.x0, g.z0, g.cell);
+        let kind = |i: usize, j: usize| {
+            let x = x0 + (i as f32 + 0.5) * cell;
+            let z = z0 + (j as f32 + 0.5) * cell;
+            let [u, v] = wander.at(x, z, far * 1.7);
+            let spot = [x + (u - 0.5) * far, z + (v - 0.5) * far];
+            Kind::of_letter(swap(scenery.at(self.plan.country(spot))))
+        };
+        // Most of a country is the same for many metres. Only a block whose corners differ is looked at cell by cell.
+        const BLOCK: usize = 6;
+        let (across, down) = (g.w.div_ceil(BLOCK) + 1, g.h.div_ceil(BLOCK) + 1);
+        let corners: Vec<Kind> = (0..across * down)
+            .map(|n| kind(n % across * BLOCK, n / across * BLOCK))
+            .collect();
         for j in 0..g.h {
             for i in 0..g.w {
-                let [x, z] = [
-                    g.x0 + (i as f32 + 0.5) * g.cell,
-                    g.z0 + (j as f32 + 0.5) * g.cell,
-                ];
-                let [u, v] = wander.at(x, z, far * 1.7);
-                let spot = [x + (u - 0.5) * far, z + (v - 0.5) * far];
-                g.kinds[j * g.w + i] = Kind::of_letter(swap(scenery.at(self.plan.country(spot))));
+                let n = j / BLOCK * across + i / BLOCK;
+                let k = corners[n];
+                let same = [n + 1, n + across, n + across + 1]
+                    .iter()
+                    .all(|m| corners[*m] == k);
+                g.kinds[j * g.w + i] = if same { k } else { kind(i, j) };
             }
         }
     }
@@ -425,12 +450,18 @@ impl Raising<'_> {
         });
     }
 
-    fn lay_area(&mut self, source: SourceId, area: &[V2], kind: Kind, on: &impl Fn(Kind) -> bool) {
+    pub(crate) fn lay_area(
+        &mut self,
+        source: SourceId,
+        area: &[V2],
+        kind: Kind,
+        on: &impl Fn(Kind) -> bool,
+    ) {
         self.ground.area(area, &|k| on(k).then_some(kind));
         self.keep(source, area.to_vec(), None, kind);
     }
 
-    fn lay_line(
+    pub(crate) fn lay_line(
         &mut self,
         source: SourceId,
         line: &[V2],
@@ -659,12 +690,16 @@ impl Raising<'_> {
             let drawn = self.looks.drawn_as(&layout.id, &p.id);
             let roof = self.looks.roof_of(&layout.id, &p.id).and_then(Roof::named);
             let what = Place::of(drawn, &p.kind, &p.id);
+            let sight = matches!(what, Place::SanbiCastle)
+                .then(|| crate::castle::sight(self))
+                .flatten();
             let at = self.stand_place(what, at, source, roof, &p.id);
             marks.push(Mark {
                 id: p.id.clone(),
                 name: p.name.clone().unwrap_or_else(|| p.kind.replace('-', " ")),
                 kind: p.kind.clone(),
                 at,
+                sight,
                 leads: vec![],
                 source,
             });
@@ -696,6 +731,7 @@ impl Raising<'_> {
         };
         match what {
             Place::Nothing => at,
+            Place::SanbiCastle => crate::castle::build(self, at, source),
             Place::Market => {
                 const STALLS: [V2; 5] = [
                     [-7.0, 2.0],
@@ -715,6 +751,12 @@ impl Raising<'_> {
                 let roof = roof.unwrap_or(self.roofs[0]);
                 push(self, Stand::Tower(roof), at, wide, wide, 0.0, high);
                 [at[0], at[1] + wide / 2.0 + 1.5]
+            }
+            Place::Fountain => {
+                const WIDE: f32 = 9.0;
+                let at = self.settle(at, WIDE / 2.0);
+                push(self, Stand::Fountain, at, WIDE, WIDE, 0.0, 5.5);
+                [at[0], at[1] + WIDE / 2.0 + 1.5]
             }
             Place::House {
                 size: [w, d],
@@ -836,6 +878,7 @@ impl Raising<'_> {
                     name: e.kind.clone(),
                     kind: e.kind.clone(),
                     at,
+                    sight: None,
                     leads: e.leads.clone(),
                     source,
                 }
@@ -891,8 +934,17 @@ fn standing_room(ground: &Ground, solids: &Solids, at: V2) -> V2 {
 enum Place {
     Nothing,
     Market,
-    Round { wide: f32, high: f32 },
-    House { size: V2, floors: u8 },
+    Round {
+        wide: f32,
+        high: f32,
+    },
+    House {
+        size: V2,
+        floors: u8,
+    },
+    Fountain,
+    /// `castle.rs`.
+    SanbiCastle,
 }
 
 impl Place {
@@ -909,8 +961,10 @@ impl Place {
                 "market" => Place::Market,
                 "inn" | "hostel" | "hotel" => house(14.0, 10.0, 2),
                 "embassy" => house(24.0, 18.0, 7),
-                "castle" | "palace" | "sanbi-castle" | "tolerideme-castle" | "moody"
-                | "grand-hall" => house(56.0, 30.0, 5),
+                "sanbi-castle" => Place::SanbiCastle,
+                "castle" | "palace" | "tolerideme-castle" | "moody" | "grand-hall" => {
+                    house(56.0, 30.0, 5)
+                }
                 "workshop" | "lender" | "restaurant" | "scientist" | "tailor" | "hall" => {
                     house(13.0, 10.0, 2)
                 }
@@ -925,7 +979,8 @@ impl Place {
                     wide: 8.0,
                     high: 16.0,
                 },
-                "fountain" | "well" | "geyser" => Place::Round {
+                "fountain" => Place::Fountain,
+                "well" | "geyser" => Place::Round {
                     wide: 5.0,
                     high: 1.6,
                 },

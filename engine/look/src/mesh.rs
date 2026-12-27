@@ -84,6 +84,10 @@ impl Mesh {
             Stand::Tower(roof) => self.tower(t, roof),
             Stand::Ruin => self.ruin(t),
             Stand::Rampart => self.rampart(t),
+            Stand::Gatehouse => self.gatehouse(t),
+            Stand::CastleTower => self.castle_tower(t),
+            Stand::Chimney => self.chimney(t),
+            Stand::Fountain => self.fountain(t),
             Stand::Sprite(s) => self.sprite(t, s),
         }
     }
@@ -350,6 +354,102 @@ impl Mesh {
             layer,
             1.0,
         );
+    }
+
+    fn gatehouse(&mut self, t: &Thing) {
+        let own = Own::of(t);
+        let (w, d) = (t.w / 2.0, t.d / 2.0);
+        let r = 2.4;
+        let doors = w - 2.0 * r + 0.6;
+        for u in [-w + r, w - r] {
+            let m = own.at(u, 0.0);
+            self.ring(m, [r, r], [0.0, t.high], Layer::Stone, 2.0, 10);
+            self.ring(
+                m,
+                [r * 1.2, 0.05],
+                [t.high, t.high + 4.0],
+                Layer::Roof(Roof::Navy),
+                1.0,
+                10,
+            );
+        }
+        let top = t.high - 1.4;
+        for v in [-d * 0.5, d * 0.5] {
+            let (a, b) = (own.at(-doors, v), own.at(doors, v));
+            self.wall(a, b, [0.0, top], Layer::RedGate, [1.0, 1.0], 1.0);
+        }
+        let p = [(-doors, -1.0), (doors, -1.0), (doors, 1.0), (-doors, 1.0)];
+        self.quad(
+            p.map(|(u, v)| {
+                let q = own.at(u, v * d * 0.5);
+                ([q[0], top, q[1]], [u / 4.0, v * 0.3])
+            }),
+            Layer::Stone,
+            1.0,
+        );
+    }
+
+    fn castle_tower(&mut self, t: &Thing) {
+        const STRIPES: usize = 9;
+        let (m, r) = ([t.x, t.z], t.w / 2.0);
+        let ledge = t.high * 0.62;
+        let floors = [
+            (r, [0.0, ledge * 0.5], Layer::Stripes),
+            (r, [ledge * 0.5, ledge], Layer::StripesWindow),
+            (r * 0.68, [ledge, t.high], Layer::StripesWindow),
+        ];
+        for (r, y, layer) in floors {
+            self.ring(m, [r, r], y, layer, 1.0, STRIPES);
+        }
+        let brim = [ledge - 0.5, ledge + 0.3];
+        self.ring(m, [r * 1.07, r * 1.07], brim, Layer::Stone, 0.1, STRIPES);
+        let flat = [ledge + 0.3, ledge + 0.3];
+        self.ring(m, [r * 1.07, r * 0.6], flat, Layer::Stone, 0.3, STRIPES);
+        self.ring(
+            m,
+            [r * 0.82, 0.05],
+            [t.high, t.high + r * 1.25],
+            Layer::Roof(Roof::Teal),
+            2.0,
+            STRIPES * 2,
+        );
+    }
+
+    fn fountain(&mut self, t: &Thing) {
+        const SIDES: usize = 12;
+        let (m, r) = ([t.x, t.z], t.w / 2.0);
+        self.ring(m, [r, r], [0.0, 0.9], Layer::Stone, 0.3, SIDES);
+        self.ring(m, [r, r * 0.88], [0.9, 0.9], Layer::Stone, 0.1, SIDES);
+        self.ring(m, [r * 0.88, 0.05], [0.7, 0.7], Layer::Basin, 2.0, SIDES);
+        self.ring(m, [0.8, 0.7], [0.0, t.high - 1.2], Layer::Stone, 1.5, 8);
+        // Water falls from a bowl halfway up, and from the top.
+        for (wide, y) in [(0.52, t.high * 0.5), (0.3, t.high - 1.2)] {
+            self.ring(
+                m,
+                [r * wide, r * wide * 0.9],
+                [0.7, y],
+                Layer::Basin,
+                1.5,
+                SIDES,
+            );
+            self.ring(
+                m,
+                [r * wide * 0.9, 0.05],
+                [y, y + 0.25],
+                Layer::Basin,
+                0.5,
+                SIDES,
+            );
+        }
+        let cap = [t.high - 1.2, t.high];
+        self.ring(m, [0.7, 0.7], cap, Layer::Roof(Roof::Blue), 0.3, 8);
+    }
+
+    fn chimney(&mut self, t: &Thing) {
+        let r = t.w / 2.0;
+        self.ring([t.x, t.z], [r, r], [0.0, t.high], Layer::Stone, 5.0, 4);
+        let top = [t.high, t.high + 0.6];
+        self.ring([t.x, t.z], [r * 1.2, r * 1.2], top, Layer::Stone, 0.2, 4);
     }
 
     fn sprite(&mut self, t: &Thing, s: Sprite) {

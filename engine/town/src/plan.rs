@@ -10,6 +10,8 @@ use atlas::{Layout, Point, Refused, Space, View};
 pub struct Plan {
     /// Metres in one unit of the layout.
     pub metres: f64,
+    /// Who said so, when it isn't the Atlas's number.
+    pub ruled: Option<&'static str>,
     /// The layout point that is the town's middle.
     pub origin: Point,
     /// The middle of the town's picture in town metres, and how far that picture reaches to the side.
@@ -18,6 +20,22 @@ pub struct Plan {
     /// A village's spot on the world map.
     at: Point,
 }
+
+/// A scale that Deovandski has settled and the Atlas doesn't have yet: the place, what the Atlas still says, and his
+/// number. It counts only as long as the Atlas says the old one, so it goes away by itself when the Atlas changes.
+struct Ruling {
+    place: &'static str,
+    instead_of: f64,
+    metres: f64,
+    words: &'static str,
+}
+
+const RULINGS: [Ruling; 1] = [Ruling {
+    place: "sanbi",
+    instead_of: 2.6,
+    metres: 26.9,
+    words: "Deovandski, 2026-12-27: about 26.9. The Atlas still has 2.6 (vraki-atlas issue 92)",
+}];
 
 /// How far a village's picture reaches when the Atlas has none of it: what its named villages have.
 const USUAL_REACH: f64 = 255.0;
@@ -34,10 +52,16 @@ impl Plan {
         let Some(metres) = f.metres_per_unit.filter(|m| *m > 0.0) else {
             return refuse("the Atlas has no scale for it yet (frame.metres_per_unit is empty)");
         };
+        let ruling = RULINGS
+            .iter()
+            .find(|r| r.place == layout.id && r.instead_of == metres);
+        let metres = ruling.map_or(metres, |r| r.metres);
+        let ruled = ruling.map(|r| r.words);
         match f.space {
             Space::Picture => refuse("its layout is measured on a picture, not on the map"),
             Space::World => Ok(Plan {
                 metres,
+                ruled,
                 origin: [(x0 + x1) / 2.0, (y0 + y1) / 2.0],
                 country: ([0.0, 0.0], USUAL_REACH),
                 space: f.space,
@@ -54,6 +78,7 @@ impl Plan {
                 });
                 Ok(Plan {
                     metres,
+                    ruled,
                     origin: [0.0, 0.0],
                     country,
                     space: f.space,

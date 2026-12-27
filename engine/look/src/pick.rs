@@ -72,7 +72,10 @@ impl Ray {
             Stand::Lighthouse => 1.04 * t.high,
             Stand::Tower(_) if t.high < 3.0 || t.w > 60.0 => t.high,
             Stand::Tower(_) => t.high + (t.w * 0.7).min(16.0) * 0.5,
-            Stand::Rampart => return self.meets_house(t, 0.0),
+            Stand::Rampart | Stand::Gatehouse | Stand::Chimney => {
+                return self.within(&box_planes(t, [t.w / 2.0, t.d / 2.0], [0.0, t.high]));
+            }
+            Stand::CastleTower | Stand::Fountain => t.high,
             Stand::Ruin => {
                 return self.within(&box_planes(t, [t.w / 2.0, t.d / 2.0], [0.0, t.high * 0.7]));
             }
@@ -89,9 +92,6 @@ impl Ray {
         let half = [t.w / 2.0, t.d / 2.0];
         let top = foot + t.high;
         let walls = self.within(&box_planes(t, half, [foot, top]));
-        if matches!(t.stand, Stand::Rampart) {
-            return walls;
-        }
         let along = half[0] >= half[1];
         let short = if along { half[1] } else { half[0] };
         let rise = (short * 0.84).min(6.0);

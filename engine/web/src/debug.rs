@@ -36,7 +36,14 @@ pub fn screen(w: &Wanderer) -> String {
         ("position", format!("{x:.1} east, {z:.1} south")),
         ("in the layout", format!("{:.2}, {:.2}", unit[0], unit[1])),
         ("on the map", format!("{:.3}, {:.3}", map[0], map[1])),
-        ("scale", format!("{} m a unit", town.plan.metres)),
+        (
+            "scale",
+            format!(
+                "{} m a unit{}",
+                town.plan.metres,
+                town.plan.ruled.map_or(String::new(), |r| format!(" ({r})"))
+            ),
+        ),
         ("facing", format!("{} ({degrees:.0}°)", compass(degrees))),
         ("pace", format!("{:.1} m/s", w.walker.pace())),
         (
@@ -74,6 +81,10 @@ fn looked_at(town: &Town, hit: Hit) -> Vec<Line> {
                 Stand::Tower(_) => "a tower".into(),
                 Stand::Ruin => "a ruin".into(),
                 Stand::Rampart => "a stretch of wall".into(),
+                Stand::Gatehouse => "a gatehouse".into(),
+                Stand::CastleTower => "a castle tower".into(),
+                Stand::Chimney => "a chimney".into(),
+                Stand::Fountain => "a fountain".into(),
                 Stand::Sprite(s) => format!("a flat picture, {s:?}").to_lowercase(),
             };
             (t.source, what, far, t.lot.map(|l| l.to_string()))

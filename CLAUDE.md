@@ -24,7 +24,7 @@ Read [docs/ENGINE.md](docs/ENGINE.md) before touching `engine/`, and [docs/decis
 - **Nothing is invented.** A name, a sign or a story comes from the Atlas or isn't there. Volume 4 of the novels isn't out: nothing from it goes in this public repository, a file name or a commit message included.
 - **`unsafe` is forbidden,** and every public item has a line that says what it is.
 - **Both painters draw the same.** A change to the ground's pattern, the haze or the light goes in `soft` and in the shader in the same pull request.
-- **Before a pull request that touches it:** `cargo fmt`, `cargo clippy --all-targets`, `cargo test` and `npm run engine`, all in `engine/`. When a picture changes, put `inspect picture` of before and after in the pull request.
+- **Before a pull request that touches it:** `cargo fmt`, `cargo clippy --all-targets` and `cargo test` in `engine/`, then `npm run engine` and `npm run engine:test`, which walks through a few towns with the built engine. WebGL needs a real browser: open `/walk/` after `npm run preview`. When a picture changes, put `inspect picture` of before and after in the pull request.
 - **A choice that shapes the engine** is a file in `docs/decisions/`, in the same pull request. "Decided" by Deovandski needs his words.
 
 ## Rules

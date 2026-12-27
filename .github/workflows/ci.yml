@@ -42,6 +42,8 @@ jobs:
         run: npm run check
       - name: Build the engine, then the site in every language
         run: npm run build
+      - name: Walk through a few towns with what was built
+        run: npm run engine:test
       # What each page costs a visitor (perf-budget.json; CLAUDE.md › Performance). It only reports: over budget warns.
       - name: Performance budget
         run: node tools/perf-budget.ts --markdown >> "$GITHUB_STEP_SUMMARY" || echo "::warning::A page is over its performance budget. See the run summary and perf-budget.json."

@@ -11,6 +11,7 @@
     "dev": "astro dev",
     "check": "astro sync && tsc --noEmit --runExternalCode",
     "engine": "node tools/engine.ts",
+    "engine:test": "node tools/engine-test.ts",
     "build": "npm run engine && astro build && node tools/prune-originals.ts && node tools/i18n.ts build && node tools/llms.ts && node tools/stats.ts",
     "preview": "node tools/i18n.ts serve",
     "perf": "node tools/perf-budget.ts",

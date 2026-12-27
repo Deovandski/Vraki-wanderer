@@ -1,0 +1,65 @@
+// The debug screen, in the manner of Minecraft's F3. The engine writes the lines (engine/web/src/debug.rs), and this puts
+// them on the screen, with the frame rate and a link to the very line of the Atlas's file that made what one looks at.
+import type { Wanderer, World } from './engine';
+
+interface Parts { left: HTMLElement; right: HTMLElement; whole: HTMLElement }
+
+export class DebugScreen {
+  private el: Parts;
+  private atlas: World['atlas'];
+  private wanderer: Wanderer;
+  private frames = 0;
+  private slowest = 0;
+  private since = performance.now();
+  private told = '';
+
+  constructor(el: Parts, atlas: World['atlas'], wanderer: Wanderer) {
+    [this.el, this.atlas, this.wanderer] = [el, atlas, wanderer];
+  }
+
+  get on(): boolean { return !this.el.whole.hidden; }
+  set on(on: boolean) {
+    this.el.whole.hidden = !on;
+    this.told = '';
+    this.since = 0; // now
+  }
+
+  /** Once a frame: `spent` is how long the engine took for it, in milliseconds. */
+  frame(now: number, spent: number): void {
+    this.frames++;
+    this.slowest = Math.max(this.slowest, spent);
+    if (!this.on || now - this.since < 250) return;
+    const rate = this.since ? `${Math.round((this.frames * 1000) / (now - this.since))} a second, ${this.slowest.toFixed(1)} ms of work at most` : '…';
+    [this.frames, this.slowest, this.since] = [0, 0, now];
+    const words = `left\tframes\t${rate}\n${this.wanderer.debug()}left\t\t\nleft\tAtlas\t${this.atlas.commit.slice(0, 7)} of ${this.atlas.date}\n`;
+    if (words === this.told) return;
+    this.told = words;
+    const sides = { left: [] as Node[], right: [] as Node[] };
+    for (const line of words.split('\n')) {
+      const [side, name, text] = line.split('\t');
+      if (side === 'left' || side === 'right') sides[side].push(this.line(name, text));
+    }
+    this.el.left.replaceChildren(...sides.left);
+    // A link that is replaced while it is pressed or has the focus is a link nobody can open.
+    if (!this.el.right.matches(':hover, :focus-within')) this.el.right.replaceChildren(...sides.right);
+  }
+
+  private line(name: string, text: string): HTMLElement {
+    const p = document.createElement('p');
+    if (!name) return p;
+    const span = document.createElement('span');
+    const key = document.createElement('b');
+    key.textContent = name;
+    span.append(key, ' ');
+    if (name === 'file') {
+      const a = document.createElement('a');
+      a.href = `${this.atlas.repo}/blob/${this.atlas.commit}/${text}`;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = text;
+      span.append(a);
+    } else span.append(text);
+    p.append(span);
+    return p;
+  }
+}

@@ -113,10 +113,11 @@ impl Walker {
         }
     }
 
-    /// Where its eyes are: east, up and south.
-    pub fn eyes(&self, land: &impl Land) -> [f64; 3] {
+    /// Where its eyes are: east, up and south. With `bob` they rise and fall with every step.
+    pub fn eyes(&self, land: &impl Land, bob: bool) -> [f64; 3] {
         let sway = (self.walked / self.gait.stride * TAU).cos() as f32;
-        let up = land.height(self.at) + self.gait.eyes - BOB * (1.0 - sway) / 2.0;
+        let dip = if bob { BOB * (1.0 - sway) / 2.0 } else { 0.0 };
+        let up = land.height(self.at) + self.gait.eyes - dip;
         [self.at[0], f64::from(up), self.at[1]]
     }
 

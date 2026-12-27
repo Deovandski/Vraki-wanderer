@@ -1,0 +1,85 @@
+// The engine and the Atlas's files, fetched when somebody asks to walk. What the engine can do is in
+// engine/web/src/lib.rs; this file only says the same in TypeScript.
+
+export interface Wanderer {
+  open(layout: string, view: string | undefined, from: string | undefined, now: () => number): void;
+  repaint(canvas: HTMLCanvasElement, webgl: boolean): void;
+  resize(width: number): void;
+  look(clockwise: number, up: number): void;
+  go(seconds: number, ahead: number, aside: number, turn: number, run: boolean): void;
+  steady(steady: boolean): void;
+  paint(): void;
+  debug(): string;
+  on_picture(): Float64Array;
+  on_ground_map(): Float64Array;
+  ground_map(): Uint8Array;
+  near(): string;
+  time(): string;
+  pass(hours: number): void;
+  at(): Float64Array;
+  stand(x: number, z: number, yaw: number): void;
+}
+interface Module {
+  default(options: { module_or_path: string }): Promise<unknown>;
+  Wanderer: new (canvas: HTMLCanvasElement, webgl: boolean, scenery: string, looks: string, metresPerPixel: number) => Wanderer;
+}
+
+/** A place of the Atlas: public/world/places.json, written by engine/inspect/src/pack.rs. */
+export interface Place {
+  id: string; ready: boolean; name?: string | null; kind?: string; at?: [number, number];
+  picture?: boolean; leads?: string[]; why?: string;
+}
+export interface World {
+  atlas: { repo: string; commit: string; date: string };
+  map: { size: [number, number]; metres_per_pixel: number };
+  places: Place[];
+}
+
+/** What a town is raised from, and its picture for the map. */
+export interface TownFiles { layout: string; view?: string; picture?: ImageBitmap }
+
+export class Library {
+  private base: string;
+  private version: string;
+
+  /** `base` is the site's folder, `version` the Atlas's commit: a new copy gets new addresses, so no old file is mixed in. */
+  constructor(base: string, version: string) {
+    [this.base, this.version] = [base, version];
+  }
+
+  private async get(file: string): Promise<Response> {
+    const answer = await fetch(`${this.base}/world/${file}?v=${this.version}`);
+    if (!answer.ok) throw new Error(`${file}: ${answer.status}`);
+    return answer;
+  }
+  private text = async (file: string): Promise<string> => (await this.get(file)).text();
+
+  world = async (): Promise<World> => (await this.get('places.json')).json() as Promise<World>;
+
+  /** The engine, on this canvas. Without WebGL 2 the processor paints. */
+  async engine(name: string, canvas: (webgl: boolean) => HTMLCanvasElement, webgl: boolean, world: Promise<World>): Promise<{ wanderer: Wanderer; webgl: boolean }> {
+    const at = `${this.base}/engine/${name}`;
+    const [module, scenery, looks, { map }] = await Promise.all([
+      (import(/* @vite-ignore */ `${at}.js`) as Promise<Module>).then(async (m) => { await m.default({ module_or_path: `${at}_bg.wasm` }); return m; }),
+      this.text('drafts/scenery.json'), this.text('drafts/pixel.json'), world,
+    ]);
+    const make = (gl: boolean): Wanderer => new module.Wanderer(canvas(gl), gl, scenery, looks, map.metres_per_pixel);
+    if (webgl) {
+      try {
+        return { wanderer: make(true), webgl: true };
+      } catch (why) {
+        console.warn('Painting without WebGL 2:', why);
+      }
+    }
+    return { wanderer: make(false), webgl: false };
+  }
+
+  async town(place: Place): Promise<TownFiles> {
+    const [layout, view, picture] = await Promise.all([
+      this.text(`drafts/layouts/${place.id}.json`),
+      place.picture ? this.text(`views/${place.id}.json`) : undefined,
+      place.picture ? this.get(`views/pixel/${place.id}.png`).then((r) => r.blob()).then(createImageBitmap) : undefined,
+    ]);
+    return { layout, view, picture };
+  }
+}

@@ -1,0 +1,66 @@
+// Runs the built engine the way the walk page does, without a browser: `npm run engine:test`, after `npm run engine`.
+// A canvas that only takes pictures stands in for the page's, so the processor paints. WebGL needs a real browser.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import type { Wanderer, World } from '../src/scripts/walk/engine.ts';
+
+const PUBLIC = path.join(path.dirname(path.dirname(fileURLToPath(import.meta.url))), 'public');
+const world = (file: string): string => fs.readFileSync(path.join(PUBLIC, 'world', file), 'utf8');
+
+// The few things of a browser that the engine asks for.
+let shown: Uint8ClampedArray = new Uint8ClampedArray();
+class ImageData { data: Uint8ClampedArray; constructor(data: Uint8ClampedArray) { this.data = data; } }
+class CanvasRenderingContext2D { putImageData(image: ImageData): void { shown = image.data.slice(); } }
+class HTMLCanvasElement { width = 320; height = 200; getContext = (kind: string): unknown => (kind === '2d' ? new CanvasRenderingContext2D() : null); }
+Object.assign(globalThis, { ImageData, CanvasRenderingContext2D, HTMLCanvasElement });
+
+const { name } = JSON.parse(fs.readFileSync(path.join(PUBLIC, 'engine/engine.json'), 'utf8')) as { name: string };
+const module = await import(pathToFileURL(path.join(PUBLIC, 'engine', `${name}.js`)).href);
+await module.default({ module_or_path: fs.readFileSync(path.join(PUBLIC, 'engine', `${name}_bg.wasm`)) });
+const index = JSON.parse(world('places.json')) as World;
+const make = (webgl: boolean): Wanderer => new module.Wanderer(new HTMLCanvasElement(), webgl, world('drafts/scenery.json'), world('drafts/pixel.json'), index.map.metres_per_pixel);
+
+assert.throws(() => make(true), 'without WebGL 2 the engine says so, and the page takes the other painter');
+const w = make(false);
+const colours = (): number => new Set(new Uint32Array(shown.buffer)).size;
+
+for (const id of ['cocona-island', 'cliffbay', 'sanbi', 'unnamed-16']) {
+  const place = index.places.find((p) => p.id === id);
+  assert.ok(place?.ready, `${id} is packed`);
+  const started = performance.now();
+  w.open(world(`drafts/layouts/${id}.json`), place.picture ? world(`views/${id}.json`) : undefined, undefined, () => performance.now());
+  w.paint();
+  assert.equal(shown.length, 320 * 200 * 4);
+  assert.ok(colours() > 20, `${id} is more than sky: ${colours()} colours`);
+  const [x, z] = w.at();
+  let far = 0;
+  for (let way = 0; way < 4 && far < 1; way++) { // one of the four ways is open
+    for (let i = 0; i < 60; i++) w.go(1 / 60, 1, 0, 0, false);
+    const [a, b] = w.at();
+    far = Math.max(far, Math.hypot(a - x, b - z));
+    w.look(Math.PI / 2, 0);
+  }
+  assert.ok(far > 1 && far < 12, `${id}: one walks ${far} m in a few seconds`);
+  const lines = w.debug().trimEnd().split('\n').map((l) => l.split('\t'));
+  assert.ok(lines.every((l) => l.length === 3), 'every line of the debug screen has a side, a name and words');
+  const file = lines.find((l) => l[1] === 'file')?.[2];
+  assert.match(file ?? '', /^drafts\/[a-z0-9/-]+\.json(#L\d+)?$/, `${id} is traced to a file of the Atlas`);
+  assert.equal(w.on_picture().length, place.picture ? 3 : 0);
+  assert.ok(w.ground_map().length > 8);
+  console.log(`${id}: raised, painted, walked ${far.toFixed(1)} m, looked at ${file}, ${Math.round(performance.now() - started)} ms`);
+}
+
+assert.throws(() => w.open('{"format": 99}', undefined, undefined, () => 0), /format 99/, 'a file in a new format is refused in words');
+w.paint(); // and the engine goes on
+const boat = index.places.find((p) => p.id === 'cocona-island')!.leads![0];
+w.open(world('drafts/layouts/cocona-island.json'), world('views/cocona-island.json'), boat, () => 0);
+assert.match(w.near(), /\tboat\t/, `who comes from ${boat} arrives by boat`);
+const [x, z] = w.at();
+w.stand(1e6, 1e6, 0);
+assert.deepEqual([...w.at()].slice(0, 2), [x, z], 'nobody stands outside of the world');
+const hour = Number(w.time().slice(0, 2));
+w.pass(3);
+assert.equal(Number(w.time().slice(0, 2)), (hour + 3) % 24);
+console.log('The engine works.');

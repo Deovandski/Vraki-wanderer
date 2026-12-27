@@ -1,6 +1,6 @@
 //! `views/<id>.json`: the Atlas's own picture of a town, and how it lies over the layout.
 
-use crate::{Point, Refused, refuse};
+use crate::{Point, Refused, read_format, refuse};
 use serde::Deserialize;
 
 const FORMAT: u32 = 1;
@@ -13,7 +13,6 @@ struct FrameOf {
 
 #[derive(Deserialize)]
 struct File {
-    format: u32,
     id: String,
     size: Point,
     frame: FrameOf,
@@ -39,13 +38,7 @@ pub struct View {
 impl View {
     /// Reads and checks the file.
     pub fn read(file: &str, text: &str) -> Result<View, Refused> {
-        let raw: File = serde_json::from_str(text).map_err(|e| Refused(format!("{file}: {e}")))?;
-        if raw.format != FORMAT {
-            return refuse(format!(
-                "{file}: format {}, and this engine reads format {FORMAT}",
-                raw.format
-            ));
-        }
+        let raw: File = read_format(file, text, FORMAT)?;
         if raw.frame.scale <= 0.0 || raw.size.iter().any(|v| *v <= 0.0) {
             return refuse(format!("{file}: its frame is empty"));
         }

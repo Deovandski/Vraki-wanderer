@@ -43,6 +43,12 @@ bind   makes the browser's file out of `web`
 
 Everything a town holds has a source: an item of a layout, or a rule of this engine applied to one. The debug screen shoots a ray through the middle of the view, takes the first thing it meets, and shows its source: the file, the line and the commit, as a link. For the ground, the town asks which item laid it.
 
+## Great buildings
+
+Most places of a layout become an ordinary building of a fitting size. The ones that the World Lore or the Atlas describe have a shape of their own: Sanbi Castle (`town/src/castle.rs`), Forway's palace on its yard with a moat and four bridges, the embassies, Tolerideme's castle and Sanbi's Fountain. Their looks come from there. Where neither gives a size in metres, the size is this engine's.
+
+The Atlas draws such a building many times larger than its scale, so that it can be seen on a map, and ends the streets at the edge of the drawing. In metres that left an empty field around Forway's palace, so its streets go on here until they meet the yard.
+
 ## The light
 
 `atlas::Sky` tells where the sun and the moon stand over a spot of the world at a moment, by the Atlas's own rules. `look::Light` makes the colours of the sky, the haze and everything else from that. The night has the green of the moon: [decision 8](decisions/08-the-sky-is-the-atlass.md).

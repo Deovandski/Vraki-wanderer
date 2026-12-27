@@ -33,11 +33,11 @@ export class TimeKeeper {
 
   /** `time` is the walk's, as `14:05`. */
   show(time: string, day: string): void {
+    const [hours, minutes] = time.split(':').map(Number);
+    window.TimeKeeper?.follow(hours * 60 + minutes); // tells the name first, when it changes
     const words = [this.name, time, day].filter(Boolean).join(' · ');
     if (words === this.told) return;
     this.told = words;
-    const [hours, minutes] = time.split(':').map(Number);
-    window.TimeKeeper?.follow(hours * 60 + minutes);
     this.words.textContent = words;
   }
 }

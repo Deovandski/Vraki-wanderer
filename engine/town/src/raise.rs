@@ -2,7 +2,7 @@
 
 use crate::dice::Drift;
 use crate::geometry::{V2, gap, inside, middle, nearest_on, walk};
-use crate::ground::{Ground, Kind};
+use crate::ground::{Ground, Kind, distances};
 use crate::plan::Plan;
 use crate::solid::Solids;
 use crate::thing::{Building, Roof, Source, SourceId, Sprite, Stand, Thing, Wall};
@@ -154,6 +154,8 @@ pub(crate) struct Street {
     pub source: SourceId,
 }
 
+/// How far from the middle of Forway's palace its yard ends, in metres.
+const PALACE_YARD: f32 = 54.0;
 /// How far around its layout a town's ground is laid.
 const AROUND_VILLAGE: f32 = 130.0;
 const AROUND_CITY: f32 = 260.0;
@@ -382,9 +384,19 @@ impl Raising<'_> {
         for s in lakes {
             own.area(&self.metres(&s.points), &|_| Some(Kind::Water));
         }
-        // How deep inside the water a cell is; outside it, how far from the water, below zero.
+        // How deep inside the water a spot is; outside it, how far from the water, below zero. Only the band where the two
+        // seas turn into each other asks for it, so in a large city every fourth cell each way is enough.
+        let step = if g.kinds.len() > 2_000_000 { 4 } else { 1 };
+        let (across, down) = (g.w.div_ceil(step), g.h.div_ceil(step));
         let depth = |of: &Ground| -> Vec<f32> {
-            let (to_dry, to_wet) = (of.far(|k| !k.wet()), of.far(Kind::wet));
+            let at = |n: usize| {
+                let (x, y) = (n % across * step + step / 2, n / across * step + step / 2);
+                of.kinds[y.min(of.h - 1) * of.w + x.min(of.w - 1)].wet()
+            };
+            let wet: Vec<bool> = (0..across * down).map(at).collect();
+            let dry: Vec<bool> = wet.iter().map(|v| !v).collect();
+            let far = |on: &[bool]| distances(on, across, down, of.cell * step as f32);
+            let (to_dry, to_wet) = (far(&dry), far(&wet));
             to_dry
                 .iter()
                 .zip(&to_wet)
@@ -392,6 +404,16 @@ impl Raising<'_> {
                 .collect()
         };
         let (drawn, mapped) = (depth(&own), depth(g));
+        let sample = |of: &[f32], x: usize, y: usize| {
+            let part = |v: usize, most: usize| {
+                let v = ((v as f32 + 0.5) / step as f32 - 0.5).clamp(0.0, most as f32 - 1.0);
+                (v as usize, (v as usize + 1).min(most - 1), v.fract())
+            };
+            let ((x0, x1, u), (y0, y1, v)) = (part(x, across), part(y, down));
+            let row =
+                |y: usize| of[y * across + x0] + (of[y * across + x1] - of[y * across + x0]) * u;
+            row(y0) + (row(y1) - row(y0)) * v
+        };
         let [x0, y0, x1, y1] = self.layout.frame.bounds;
         let (low, high) = (self.plan.ground([x0, y0]), self.plan.ground([x1, y1]));
         let home = self.home_ground();
@@ -402,7 +424,14 @@ impl Raising<'_> {
                 .min(z - low[1])
                 .min(high[1] - z);
             let k = ((deep - 3.0) / BLEND).clamp(0.0, 1.0);
-            let wet = drawn[i] * k + mapped[i] * (1.0 - k) > 0.0;
+            let wet = if k <= 0.0 {
+                continue;
+            } else if k >= 1.0 {
+                own.kinds[i].wet()
+            } else {
+                let (u, v) = (i % self.ground.w, i / self.ground.w);
+                sample(&drawn, u, v) * k + sample(&mapped, u, v) * (1.0 - k) > 0.0
+            };
             let kind = &mut self.ground.kinds[i];
             if wet != kind.wet() {
                 *kind = if wet { Kind::Water } else { home };
@@ -432,11 +461,35 @@ impl Raising<'_> {
 
     /// A strip of sand, reeds or ice where the land meets the water.
     fn lay_shore(&mut self) {
-        let wide = if self.village() { 3.0 } else { 5.0 };
-        let far = self.ground.far(Kind::wet);
-        for (kind, far) in self.ground.kinds.iter_mut().zip(far) {
-            if far > 0.0 && far <= wide && kind.walkable() {
-                *kind = Kind::Shore;
+        let wide: f32 = if self.village() { 3.0 } else { 5.0 };
+        let g = &mut self.ground;
+        let (w, h) = (g.w, g.h);
+        let reach = (wide / g.cell) as usize;
+        let near = |a: usize, b: usize| (a.abs_diff(b) as f32 * g.cell).powi(2);
+        // Only the water's edge matters, and that is a small part of a large city.
+        let wet: Vec<bool> = g.kinds.iter().map(|k| k.wet()).collect();
+        for y in 0..h {
+            let row = &wet[y * w..(y + 1) * w];
+            for x in 0..w {
+                if !row[x]
+                    || (x == 0 || row[x - 1])
+                        && (x + 1 == w || row[x + 1])
+                        && (y == 0 || wet[(y - 1) * w + x])
+                        && (y + 1 == h || wet[(y + 1) * w + x])
+                {
+                    continue;
+                }
+                for v in y.saturating_sub(reach)..=(y + reach).min(h - 1) {
+                    for u in x.saturating_sub(reach)..=(x + reach).min(w - 1) {
+                        let i = v * w + u;
+                        if !wet[i]
+                            && g.kinds[i].walkable()
+                            && near(u, x) + near(v, y) <= wide * wide
+                        {
+                            g.kinds[i] = Kind::Shore;
+                        }
+                    }
+                }
             }
         }
     }
@@ -526,6 +579,7 @@ impl Raising<'_> {
                 source,
             });
         }
+        self.streets_to_the_palace();
         // Edges first, then the lanes, then the streets, so the wider road always runs through.
         let mut streets = self.streets.clone();
         let edge = if self.village() { 1.0 } else { 3.0 };
@@ -558,6 +612,39 @@ impl Raising<'_> {
             });
             let kind = if deck { Kind::Planks } else { kind };
             self.keep(s.source, s.line.clone(), Some(s.half + edge), kind);
+        }
+    }
+
+    /// On the Atlas's picture Forway's streets run up to the yard of its palace. The palace there is drawn many times too
+    /// large, so in metres they would end in an empty field around it. Here they go on until they meet the yard.
+    fn streets_to_the_palace(&mut self) {
+        const REACH: f32 = 700.0;
+        let id = &self.layout.id;
+        let drawn = |p: &&atlas::Spot| self.looks.drawn_as(id, &p.id) == Some("palace");
+        let Some(palace) = self.layout.places.iter().find(drawn) else {
+            return;
+        };
+        let palace = self.plan.ground(palace.at);
+        for s in self.streets.iter_mut().filter(|s| s.kind != "ring-road") {
+            let (Some(first), Some(last)) = (s.line.first().copied(), s.line.last().copied())
+            else {
+                continue;
+            };
+            let end = if gap(first, palace) < gap(last, palace) {
+                first
+            } else {
+                last
+            };
+            let far = gap(end, palace);
+            if !(PALACE_YARD..REACH).contains(&far) {
+                continue;
+            }
+            let meets = [0, 1].map(|i| palace[i] + (end[i] - palace[i]) / far * PALACE_YARD);
+            if end == first {
+                s.line.insert(0, meets);
+            } else {
+                s.line.push(meets);
+            }
         }
     }
 
@@ -699,11 +786,17 @@ impl Raising<'_> {
             let drawn = self.looks.drawn_as(&layout.id, &p.id);
             let roof = self.looks.roof_of(&layout.id, &p.id).and_then(Roof::named);
             let what = Place::of(drawn, &p.kind, &p.id);
-            let (at, begin) = if matches!(what, Place::SanbiCastle) {
-                let front = crate::castle::build(self, at, source);
-                (front.gate, front.begin)
-            } else {
-                (self.stand_place(what, at, source, roof, &p.id), None)
+            let (at, begin) = match what {
+                Place::SanbiCastle => {
+                    let front = crate::castle::build(self, at, source);
+                    (front.gate, front.begin)
+                }
+                Place::ForwayPalace | Place::ToleridemeCastle => {
+                    let front = self.stand_place(what, at, source, roof, &p.id);
+                    let seen = self.things.last().map_or(at, |t| [t.x, t.z]);
+                    (front, self.before(seen).map(|from| (from, seen)))
+                }
+                _ => (self.stand_place(what, at, source, roof, &p.id), None),
             };
             marks.push(Mark {
                 id: p.id.clone(),
@@ -769,18 +862,30 @@ impl Raising<'_> {
                 push(self, Stand::Fountain, at, WIDE, WIDE, 0.0, 5.5);
                 [at[0], at[1] + WIDE / 2.0 + 1.5]
             }
+            Place::Embassy => {
+                const WIDE: f32 = 18.0;
+                let at = self.settle(at, WIDE * 0.8);
+                let (turn, v) = self.facing(at);
+                push(self, Stand::Embassy, at, WIDE, WIDE, turn, 21.0);
+                [at[0] + v[0] * 12.0, at[1] + v[1] * 12.0]
+            }
+            Place::ForwayPalace => self.palace(at, source),
+            Place::ToleridemeCastle => {
+                const SIZE: V2 = [42.0, 18.0];
+                let at = self.settle(at, 27.0);
+                let (turn, v) = self.facing(at);
+                push(self, Stand::BrickCastle, at, SIZE[0], SIZE[1], turn, 20.0);
+                let front = |out: f32| [at[0] + v[0] * out, at[1] + v[1] * out];
+                let tower = front(SIZE[1] / 2.0 - 1.0);
+                push(self, Stand::BrickTower, tower, 11.0, 11.0, turn, 28.0);
+                front(SIZE[1] / 2.0 + 7.5)
+            }
             Place::House {
                 size: [w, d],
                 floors,
             } => {
                 let at = self.settle(at, w.hypot(d) / 2.0);
-                // The door looks at the nearest street.
-                let to = self
-                    .nearest_street(at)
-                    .map_or([at[0], at[1] - 1.0], |n| n.0);
-                let v = [to[0] - at[0], to[1] - at[1]];
-                let turn = v[0].atan2(-v[1]);
-                let far = v[0].hypot(v[1]).max(1e-3);
+                let (turn, v) = self.facing(at);
                 let stand = Stand::Building(Building {
                     roof: roof.unwrap_or(*dice.pick(&self.roofs)),
                     wall: if floors > 4 {
@@ -794,9 +899,81 @@ impl Raising<'_> {
                 });
                 push(self, stand, at, w, d, turn, f32::from(floors) * 3.0);
                 let out = d / 2.0 + 1.5;
-                [at[0] + v[0] / far * out, at[1] + v[1] / far * out]
+                [at[0] + v[0] * out, at[1] + v[1] * out]
             }
         }
+    }
+
+    /// A spot on a street from where one sees a great building whole.
+    fn before(&self, at: V2) -> Option<V2> {
+        let high = self.things.last().map_or(0.0, |t| t.high);
+        let far = (high * 1.9).max(74.0);
+        let mut best: Option<(f32, V2)> = None;
+        for s in self.streets.iter().filter(|s| s.is_street()) {
+            walk(&s.line, 2.0, |p, way, _| {
+                let to = [at[0] - p[0], at[1] - p[1]];
+                let gone = to[0].hypot(to[1]);
+                if !(far * 0.8..far * 1.4).contains(&gone) {
+                    return;
+                }
+                // Best where the street itself runs towards it, so that no house stands in between.
+                let along = ((to[0] * way[0] + to[1] * way[1]) / gone).abs();
+                let score = along - (gone - far).abs() / far * 0.3;
+                if best.is_none_or(|b| score > b.0) {
+                    best = Some((score, p));
+                }
+            });
+        }
+        best.map(|b| b.1)
+    }
+
+    /// How something here turns so that its door looks at the nearest street, and the way to that street.
+    fn facing(&self, at: V2) -> (f32, V2) {
+        let to = self
+            .nearest_street(at)
+            .map_or([at[0], at[1] - 1.0], |n| n.0);
+        let v = [to[0] - at[0], to[1] - at[1]];
+        let far = v[0].hypot(v[1]).max(1e-3);
+        (v[0].atan2(-v[1]), [v[0] / far, v[1] / far])
+    }
+
+    /// Forway's palace, the Black Tower, on its yard: "white pavement, four quarters, the moat, and four bridges" (the
+    /// Atlas's `landmarks.ts`). It is about triple the height of an embassy (the World Lore, City.md). Its other sizes in
+    /// metres are this engine's.
+    fn palace(&mut self, at: V2, source: SourceId) -> V2 {
+        const WIDE: f32 = 34.0;
+        const PAVEMENT: f32 = 29.0;
+        const QUARTERS: f32 = 38.0;
+        const MOAT: f32 = PALACE_YARD - 6.0;
+        let ring = |r: f32| -> Vec<V2> {
+            (0..64)
+                .map(|n| (n as f32 / 64.0 * std::f32::consts::TAU).sin_cos())
+                .map(|(s, c)| [at[0] + c * r, at[1] + s * r])
+                .collect()
+        };
+        self.lay_area(source, &ring(PALACE_YARD + 1.0), Kind::Paving, &|k| {
+            !k.wet()
+        });
+        self.lay_area(source, &ring(MOAT), Kind::Water, &|_| true);
+        self.lay_area(source, &ring(QUARTERS), Kind::Green, &|_| true);
+        self.lay_area(source, &ring(PAVEMENT), Kind::Paving, &|_| true);
+        for [x, z] in [[0.0, -1.0], [1.0, 0.0], [0.0, 1.0], [-1.0, 0.0]] {
+            let out = |r: f32| [at[0] + x * r, at[1] + z * r];
+            let bridge = [out(20.0), out(MOAT + 4.0)];
+            self.lay_line(source, &bridge, 4.5, Kind::Paving, &|_| true);
+        }
+        self.things.push(Thing {
+            stand: Stand::Palace,
+            x: at[0],
+            z: at[1],
+            w: WIDE,
+            d: WIDE,
+            turn: 0.0,
+            high: 63.0,
+            source,
+            lot: None,
+        });
+        [at[0], at[1] - WIDE / 2.0 - 4.0]
     }
 
     /// The nearest spot with room for something this big: off the streets, off the water, clear of its neighbours.
@@ -848,10 +1025,13 @@ impl Raising<'_> {
         best.map(|(_, p, yaw)| (p, yaw))
     }
 
-    /// A visitor starts on a street, a few steps from where people meet, and looks at it: the market, the inn, or the
-    /// middle of the town.
+    /// A visitor to a capital starts in front of its castle. Everywhere else one starts on a street, a few steps from where
+    /// people meet, and looks at it: the market, the inn, or the middle of the town.
     fn start(&self, spots: &[Mark], solids: &Solids) -> (V2, f32) {
         const STEPS_AWAY: std::ops::Range<f32> = 11.0..18.0;
+        if let Some((from, sight)) = spots.iter().find_map(|s| s.begin) {
+            return (from, (sight[0] - from[0]).atan2(from[1] - sight[1]));
+        }
         let sight = ["market", "inn"]
             .iter()
             .find_map(|k| spots.iter().find(|s| s.kind == *k))
@@ -987,6 +1167,9 @@ enum Place {
     Fountain,
     /// `castle.rs`.
     SanbiCastle,
+    Embassy,
+    ForwayPalace,
+    ToleridemeCastle,
 }
 
 impl Place {
@@ -1002,11 +1185,11 @@ impl Place {
                 | "tent" => Place::Nothing,
                 "market" => Place::Market,
                 "inn" | "hostel" | "hotel" => house(14.0, 10.0, 2),
-                "embassy" => house(24.0, 18.0, 7),
+                "embassy" => Place::Embassy,
                 "sanbi-castle" => Place::SanbiCastle,
-                "castle" | "palace" | "tolerideme-castle" | "moody" | "grand-hall" => {
-                    house(56.0, 30.0, 5)
-                }
+                "palace" => Place::ForwayPalace,
+                "tolerideme-castle" => Place::ToleridemeCastle,
+                "castle" | "moody" | "grand-hall" => house(56.0, 30.0, 5),
                 "workshop" | "lender" | "restaurant" | "scientist" | "tailor" | "hall" => {
                     house(13.0, 10.0, 2)
                 }

@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import Base from '../layouts/Base.astro';
 import { REPO_URL, SITE_NAME } from '../lib/site';
+import WalkKeys from '../components/WalkKeys.astro';
 
 const read = (file: string): string => (fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '{}');
 /** Made by `npm run engine`. Without it the page still builds, and says that there is no engine. */
@@ -20,11 +21,7 @@ const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
       <p class="walk-town" data-walk="first" translate="no">Cocona Island</p>
       <button class="btn" type="button" data-walk="start" disabled={!engine.name}>Walk</button>
       <p class="walk-words" data-walk="words" role="status">{engine.name ? 'Sends about 300 KB when you press it.' : 'The engine isn’t built. Run npm run engine first.'}</p>
-      <ul class="walk-help">
-        <li class="with-keys"><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or the arrows walk, the mouse looks, <kbd>Shift</kbd> runs</li>
-        <li class="with-keys"><kbd>M</kbd> opens the map, <kbd>F</kbd> travels to another place, <kbd>T</kbd> lets an hour go by, <kbd>F3</kbd> shows the debug screen</li>
-        <li class="with-thumbs">Your left thumb walks, and your right thumb looks around</li>
-      </ul>
+      <ul class="walk-keys"><WalkKeys /></ul>
       <noscript><p>The walk needs JavaScript.</p></noscript>
     </div>
 
@@ -41,15 +38,29 @@ const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
       <div data-walk="debug-left"></div>
       <div data-walk="debug-right"></div>
     </div>
+    <ul class="walk-keys walk-keys-here" data-walk="keys"><WalkKeys debug /></ul>
     <i class="walk-cross" data-walk="cross" aria-hidden="true"></i>
     <div class="walk-stick" data-walk="stick" aria-hidden="true"></div>
     <div class="walk-buttons">
-      <button type="button" data-walk="travel-button">Travel</button>
-      <button type="button" data-walk="run" aria-pressed="false">Run</button>
-      <button type="button" data-walk="later">An hour later</button>
-      <button type="button" data-walk="debug-button" aria-pressed="false">Debug</button>
+      <button type="button" data-walk="esc">Menu <kbd class="with-keys">Esc</kbd></button>
+      <button type="button" data-walk="travel-button">Travel <kbd class="with-keys">F</kbd></button>
+      <button type="button" data-walk="run" aria-pressed="false">Run <kbd class="with-keys">Shift</kbd></button>
+      <button type="button" data-walk="later">An hour later <kbd class="with-keys">T</kbd></button>
+      <button type="button" data-walk="debug-button" aria-pressed="false">Debug <kbd class="with-keys">F3</kbd></button>
       <button type="button" data-walk="full">Full screen</button>
     </div>
+
+    <dialog class="walk-map walk-menu" data-walk="menu" aria-labelledby="walk-menu-title">
+      <form method="dialog"><h2 id="walk-menu-title">Menu</h2><button aria-label="Close">✕</button></form>
+      <form method="dialog" class="walk-choices">
+        <button autofocus>Back to the walk <kbd class="with-keys">Esc</kbd></button>
+        <button type="button" data-walk="menu-map">Map <kbd class="with-keys">M</kbd></button>
+        <button type="button" data-walk="menu-travel">Travel <kbd class="with-keys">F</kbd></button>
+        <button type="button" data-walk="menu-debug" aria-pressed="true">Debug screen <kbd class="with-keys">F3</kbd></button>
+        <button type="button" data-walk="menu-keys" aria-pressed="true">List of keys <kbd class="with-keys">H</kbd></button>
+        <button type="button" data-walk="menu-full">Full screen</button>
+      </form>
+    </dialog>
 
     <dialog class="walk-map" data-walk="map" aria-labelledby="walk-map-title">
       <form method="dialog"><h2 id="walk-map-title" data-walk="map-title" translate="no"></h2><button aria-label="Close" autofocus>✕</button></form>
@@ -70,7 +81,7 @@ const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
       <p class="walk-note">The days follow the Atlas's roads and boats, a circle a day. Where no road is drawn, they are a guess in a straight line.</p>
     </dialog>
   </div>
-  <p class="walk-after">Something looks wrong? Open the debug screen, look at it, and send the file it names in <a href={`${REPO_URL}/issues`}>a GitHub issue</a>. The page's address always holds the spot where you stand.</p>
+  <p class="walk-after">Something looks wrong? Look straight at it, and send the file that the debug screen names in <a href={`${REPO_URL}/issues`}>a GitHub issue</a>. The page's address always holds the spot where you stand.</p>
 
   <Fragment slot="ui-strings">
     <span data-k="loading">Raising the town…</span>

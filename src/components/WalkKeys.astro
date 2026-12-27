@@ -1,0 +1,14 @@
+---
+// What each key does, from the one list the walk itself goes by (src/scripts/walk/keys.ts). With a finger instead of a
+// mouse the same list says what the thumbs do. `debug` leaves in the keys that work only with the debug screen on.
+import { LINES } from '../scripts/walk/keys';
+interface Props { debug?: boolean }
+const { debug = false } = Astro.props;
+const lines = LINES.filter((l) => debug || !l.debug);
+---
+<li class="with-thumbs"><kbd>Left thumb</kbd> <span>Walk</span></li>
+<li class="with-thumbs"><kbd>Right thumb</kbd> <span>Look around</span></li>
+<li class="with-keys"><kbd>Mouse</kbd> <span>Look around: click the picture first</span></li>
+{lines.map((l) => (
+  <li class="with-keys" data-debug-key={l.debug ? '' : undefined}>{l.keys.map(([cap]) => <kbd translate="no">{cap}</kbd>)} <span>{l.says}</span></li>
+))}

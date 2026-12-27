@@ -49,6 +49,7 @@ export class DebugScreen {
 
   private line(name: string, text: string): HTMLElement {
     const p = document.createElement('p');
+    p.dataset.line = name;
     if (!name) return p;
     const span = document.createElement('span');
     const key = document.createElement('b');

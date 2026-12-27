@@ -177,17 +177,23 @@ html[lang^="zh"] body, html[lang="ja"] body, html[lang="ko"] body, html[lang="th
 .stage p { margin: 0; }
 .stage button { font: 600 calc(14px * var(--scale)) var(--sans); }
 /* Which parts show: the panel until the walk begins, everything else from then on. */
-.stage:not([data-state="walking"]) :is(.walk-sign, .walk-minimap, .walk-cross, .walk-buttons, .walk-stick, .walk-debug) { display: none; }
+.stage:not([data-state="walking"]) :is(.walk-keys-here, .walk-sign, .walk-minimap, .walk-cross, .walk-buttons, .walk-stick, .walk-debug) { display: none; }
 .stage[data-state="walking"] .walk-panel { display: none; }
 .walk-panel { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 16px; padding: 20px; text-align: center; overflow: auto; background-color: var(--night); background-image: radial-gradient(circle at center, rgba(160, 230, 232, .22) 1.3px, transparent 1.6px); background-size: 26px 26px; }
 .walk-town { font-size: calc(clamp(28px, 5vw, 48px) * var(--scale)); font-weight: 800; line-height: 1.1; }
 .walk-panel .btn { font-size: calc(18px * var(--scale)); padding: 14px 36px; }
 .walk-panel .btn:disabled { opacity: .55; cursor: default; }
 .walk-words { color: #b9c8c9; }
-.walk-help { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; color: #b9c8c9; font-size: calc(15px * var(--scale)); }
-.walk-help kbd { font: 700 .85em ui-monospace, Consolas, monospace; border: 1px solid #5a686a; border-bottom-width: 3px; border-radius: 5px; padding: 1px 6px; color: #f2fbfb; }
-.with-thumbs { display: none; }
-@media (pointer: coarse) { .with-keys { display: none; } .with-thumbs { display: list-item; } }
+/* The keys, from src/scripts/walk/keys.ts: on the first panel, and over the picture. */
+.walk-keys { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 7px 28px; width: min(620px, 100%); color: #b9c8c9; font-size: calc(14.5px * var(--scale)); text-align: start; }
+.walk-keys li { display: flex; align-items: center; gap: 5px; }
+.walk-keys li[hidden] { display: none; }
+.walk-keys span { margin-inline-start: 5px; }
+.walk-keys kbd { font: 700 .85em ui-monospace, Consolas, monospace; border: 1px solid #5a686a; border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px; color: #f2fbfb; background: rgba(7, 9, 10, .5); }
+.walk-keys-here { position: absolute; bottom: 64px; inset-inline-end: 12px; width: auto; margin: 0; padding: 8px 12px; grid-template-columns: auto auto; gap: 4px 18px; border-radius: 10px; background: rgba(7, 9, 10, .62); color: #f2fbfb; font-size: calc(13px * var(--scale)); line-height: 1.4; pointer-events: none; }
+.walk-keys-here[hidden] { display: none; }
+.with-thumbs { display: none !important; }
+@media (pointer: coarse) { .with-keys { display: none !important; } .walk-keys .with-thumbs { display: flex !important; } }
 /* Words on the picture are readable over snow and at night: white on a dark edge. */
 .walk-sign { position: absolute; top: 12px; inset-inline-start: 14px; max-width: calc(100% - 220px); font-size: calc(16px * var(--scale)); line-height: 1.35; text-shadow: 0 0 3px #000, 0 1px 2px #000, 0 0 8px #000; pointer-events: none; }
 .walk-minimap { position: absolute; top: 12px; inset-inline-end: 12px; padding: 0; border: 2px solid rgba(7, 9, 10, .8); border-radius: 8px; overflow: hidden; background: #07090a; cursor: pointer; line-height: 0; }
@@ -230,4 +236,16 @@ html[lang^="zh"] body, html[lang="ja"] body, html[lang="ko"] body, html[lang="th
 .walk-map .walk-note { color: #9fabb0; font-size: calc(13.5px * var(--scale)); }
 .walk-sign button { margin-top: 8px; min-height: 40px; padding: 8px 14px; border: 0; border-radius: 999px; background: #ffd23f; color: #0b1012; pointer-events: auto; cursor: pointer; }
 .walk-after { max-width: 52rem; margin: 18px 0 0; color: var(--ink-soft); font-size: calc(15px * var(--scale)); }
-@media (max-width: 520px) { .walk-debug { font-size: calc(10.5px * var(--scale)); } .walk-buttons { max-width: none; } }
+.walk-buttons kbd, .walk-choices kbd { font: 700 .85em ui-monospace, Consolas, monospace; border: 1px solid currentColor; border-radius: 4px; padding: 0 5px; opacity: .8; }
+.walk-menu { width: min(420px, calc(100vw - 24px)); }
+.walk-map .walk-choices { display: grid; gap: 8px; margin: 0 0 14px; }
+.walk-map .walk-choices button { width: 100%; height: auto; min-height: 46px; display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; border: 1px solid #2a3236; border-radius: 10px; background: #161c1f; font-size: calc(16px * var(--scale)); }
+.walk-map .walk-choices button[autofocus] { background: #f2fbfb; color: #0b1012; }
+.walk-map .walk-choices button[aria-pressed="true"]::before { content: "✓"; order: 1; margin-inline: auto 10px; }
+/* On a small screen the debug screen keeps to what one needs to report a mistake, so that the walk stays in sight. */
+@media (max-width: 700px), (max-height: 520px) {
+  .walk-debug { font-size: calc(10.5px * var(--scale)); inset-block-start: 58px; }
+  .walk-debug p { display: none; min-height: 0; }
+  .walk-debug p:is([data-line="frames"], [data-line="painter"], [data-line="position"], [data-line="looking at"], [data-line="item"], [data-line="file"]) { display: block; }
+}
+@media (max-width: 520px) { .walk-buttons { max-width: none; } .walk-buttons kbd { display: none; } }

@@ -131,10 +131,10 @@ impl Mesh {
             }
         }
         self.gable_roof(&own, [w, d], foot + t.high, b.roof, b.wall);
-        // A castle has its towers.
+        // A castle has its towers, and none of them in front of its door.
         if t.w > 40.0 && b.floors >= 5 {
             for u in [-w, 0.0, w] {
-                let m = own.at(u, if u == 0.0 { -d } else { 0.0 });
+                let m = own.at(u, if u == 0.0 { d } else { 0.0 });
                 let r = if u == 0.0 { 6.5 } else { 5.0 };
                 let high = t.high + if u == 0.0 { 22.0 } else { 13.0 };
                 self.ring(m, [r, r], [0.0, high], Layer::Stone, high / 6.0, 10);

@@ -12,10 +12,24 @@ const WIDTH: usize = 320;
 /// How many times larger the file is than the picture.
 const TIMES: usize = 3;
 
-/// Paints one town into a file, from its start or from `[x, z, degrees]`.
-pub fn paint(folder: &Path, id: &str, file: &str, spot: Option<[f32; 3]>) -> Result<(), String> {
+/// Where a picture is taken.
+pub enum From<'a> {
+    Start,
+    Door(&'a str),
+    /// Metres east and south, and degrees.
+    Spot([f32; 3]),
+}
+
+/// Paints one town into a file.
+pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), String> {
     let town = Files::open(folder)?.raise(id)?;
-    let ([x, z], yaw) = spot.map_or(town.start, |[x, z, yaw]| ([x, z], yaw.to_radians()));
+    let ([x, z], yaw) = match from {
+        From::Start => town.start,
+        From::Door(door) => town
+            .arrive(door)
+            .ok_or(format!("{id} has no way in by {door}"))?,
+        From::Spot([x, z, yaw]) => ([x, z], yaw.to_radians()),
+    };
     let env = |name: &str, usual: f32| {
         std::env::var(name)
             .ok()

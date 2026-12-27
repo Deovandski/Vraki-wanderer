@@ -17,10 +17,12 @@ void main() {
   if (paint.a < 0.5) discard;
   vec3 lit = paint.rgb * sun * shade;
   float faded = min(1.0, (deep / view.w) * (deep / view.w));
-  bool in_rain = paint.a > 0.85 && paint.a < 0.95;
-  if (in_rain ? lamps.y > 0.0 : paint.a < 0.85 && lamps.x > 0.0) {
+  // How it is painted: `textures` in the look crate.
+  bool in_rain = paint.a > 0.87 && paint.a < 0.95;
+  bool own = paint.a > 0.81 && paint.a < 0.87;
+  if (in_rain ? lamps.y > 0.0 : paint.a < 0.87 && lamps.x > 0.0) {
     // A lit window shines through the haze.
-    lit = in_rain ? mix(paint.rgb, vec3(1.0), 0.25) : lamplight;
+    lit = in_rain ? mix(paint.rgb, vec3(1.0), 0.25) : own ? paint.rgb : lamplight;
     faded *= faded;
   }
   colour = vec4(mix(lit, haze, faded), 1.0);

@@ -77,6 +77,14 @@ pub enum Layer {
     Rain,
     /// A flake of snow.
     Snow,
+    /// A window in pale stone.
+    StoneWindow,
+    /// The brown bark of an old tree.
+    OldBark,
+    /// Green leaves, in the light.
+    GreenLeaves,
+    /// The same from below.
+    GreenBelow,
     /// Somebody in the street: which look they have, which foot is in front, and whether one sees their back.
     Person(u8, bool, bool),
     /// A flat picture.
@@ -90,7 +98,7 @@ const PLAIN: usize = 3 * WALLS + ROOFS;
 const PEOPLE: usize = 4 * LOOKS as usize;
 
 /// How many textures there are.
-pub const LAYERS: usize = PLAIN + 33 + PEOPLE + Sprite::ALL.len();
+pub const LAYERS: usize = PLAIN + 37 + PEOPLE + Sprite::ALL.len();
 
 impl Layer {
     /// Its place in [`textures`].
@@ -130,10 +138,14 @@ impl Layer {
             Layer::Wheel => PLAIN + 30,
             Layer::Rain => PLAIN + 31,
             Layer::Snow => PLAIN + 32,
+            Layer::StoneWindow => PLAIN + 33,
+            Layer::OldBark => PLAIN + 34,
+            Layer::GreenLeaves => PLAIN + 35,
+            Layer::GreenBelow => PLAIN + 36,
             Layer::Person(look, step, back) => {
-                PLAIN + 33 + 4 * (look % LOOKS) as usize + 2 * back as usize + step as usize
+                PLAIN + 37 + 4 * (look % LOOKS) as usize + 2 * back as usize + step as usize
             }
-            Layer::Sprite(s) => PLAIN + 33 + PEOPLE + s as usize,
+            Layer::Sprite(s) => PLAIN + 37 + PEOPLE + s as usize,
         }
     }
 }
@@ -142,6 +154,8 @@ impl Layer {
 const CLEAR: u8 = 0;
 const SOLID: u8 = 255;
 const SHINES: u8 = 200;
+/// How a texture says that a texel shines at night in its own colour.
+pub const GLOWS: u8 = 215;
 /// How a texture says that a texel shines in the rain.
 pub const RAINLIT: u8 = 230;
 
@@ -179,7 +193,8 @@ impl Page<'_> {
 }
 
 /// Every texture, one after the other, four bytes a texel: red, green, blue, and how it is painted. The last one is 0
-/// for see-through, 255 for paint, 200 for paint that shines at night, and 230 for paint that shines in the rain.
+/// for see-through, 255 for paint, 200 for paint that shines yellow at night, 215 for paint that shines then in its own
+/// colour, and 230 for paint that shines in the rain.
 pub fn textures() -> Vec<u8> {
     let page = TEXELS * TEXELS * 4;
     let mut all = vec![CLEAR; LAYERS * page];
@@ -356,7 +371,9 @@ fn tastyleaf(on: &mut Draw<'_>) {
                 _ => mid,
             })
         });
-        // The tree lights up when it rains (the World Lore).
+    };
+    // The Tastyleaf Tree lights up when it rains (the World Lore).
+    let in_rain = |p: &mut Page<'_>| {
         for t in p.0.as_chunks_mut::<4>().0 {
             t[3] = RAINLIT;
         }
@@ -367,10 +384,35 @@ fn tastyleaf(on: &mut Draw<'_>) {
         p.block(0, 6, 31, 25, 0xffffff);
     });
     on(Layer::Leaves, &|p| {
-        leaves(p, [0x8fdcf2, 0xd8fbff, 0x5cb8dc])
+        leaves(p, [0x8fdcf2, 0xd8fbff, 0x5cb8dc]);
+        in_rain(p);
+    });
+    on(Layer::GreenLeaves, &|p| {
+        leaves(p, [0x3e8948, 0x63c74d, 0x265c42]);
+    });
+    on(Layer::GreenBelow, &|p| {
+        leaves(p, [0x265c42, 0x327a4c, 0x1c4632]);
+    });
+    on(Layer::OldBark, &|p| {
+        p.each(|x, y| {
+            let ridge = (x + ((y as f32 * 0.39).sin() * 1.5) as i32).rem_euclid(8);
+            Some(match ridge {
+                0 => 0x3f2832,
+                1 | 2 => 0xb86f50,
+                5 if (x * 3 + y) % 7 < 3 => 0x3f2832,
+                _ => 0x733e39,
+            })
+        });
+    });
+    on(Layer::StoneWindow, &|p| {
+        stones(p, 0xc0cbdc, 0x8b9bb4, 0xd2dfeb);
+        p.block(11, 8, 20, 24, 0x8b9bb4);
+        p.block_of(13, 10, 18, 23, WINDOW, SHINES);
+        p.block(13, 16, 18, 16, 0x8b9bb4);
     });
     on(Layer::LeavesBelow, &|p| {
         leaves(p, [0x3a8fb7, 0x5cb8dc, 0x2f7596]);
+        in_rain(p);
     });
 }
 
@@ -643,6 +685,42 @@ fn sprite(p: &mut Page<'_>, s: Sprite) {
             p.block(12, 1, 19, 8, 0x3a4466);
             p.block_of(13, 2, 18, 7, LAMPLIGHT, SHINES);
         }
+        Sprite::SoulTree => {
+            p.each(|x, y| {
+                let (x, y) = (x & !1, y & !1);
+                let (dx, dy) = (x as f32 - 15.0, y as f32 - 8.0);
+                let leaf = match (x / 2 * 7 + y / 2 * 5) % 23 {
+                    0 => 0x63c74d,
+                    _ if dx * 0.5 + dy > 3.0 => 0x265c42,
+                    _ => 0x327a4c,
+                };
+                (dx * dx / 240.0 + dy * dy / 82.0 < 1.0).then_some(leaf)
+            });
+            // An old trunk with roots, and somebody small on it: four arms, and a flame in each, no two alike.
+            p.block(12, 15, 19, 31, 0x3f2832);
+            p.block(12, 15, 13, 31, 0x5a3a40);
+            p.block(10, 29, 21, 31, 0x3f2832);
+            p.block(9, 31, 22, 31, 0x3f2832);
+            p.block(15, 23, 16, 26, 0xc98f5a);
+            p.dot(15, 24, DARK, SOLID);
+            p.dot(16, 24, DARK, SOLID);
+            p.block(15, 22, 16, 22, 0xfee08a);
+            for (x, y, flame) in [
+                (12, 22, 0xe43b44),
+                (18, 22, 0x2ce8f5),
+                (12, 26, 0xfee761),
+                (18, 26, 0x63e05d),
+            ] {
+                p.block(
+                    if x < 15 { 14 } else { 17 },
+                    y + 1,
+                    if x < 15 { 14 } else { 17 },
+                    y + 1,
+                    0xc98f5a,
+                );
+                p.block_of(x, y, x + 1, y + 1, flame, GLOWS);
+            }
+        }
         Sprite::Nest => p.each(|x, y| {
             let wide = 5 + y / 4 + (y / 5 % 2) * 2;
             ((x - 16).abs() < wide && y > 2).then_some(if y % 5 == 4 { 0xa5714c } else { 0xe8b84a })
@@ -711,7 +789,7 @@ mod tests {
                 "layer {n} is empty"
             );
         }
-        assert_eq!(Layer::Sprite(Sprite::Nest).index(), LAYERS - 1);
+        assert_eq!(Layer::Sprite(Sprite::SoulTree).index(), LAYERS - 1);
     }
 
     #[test]

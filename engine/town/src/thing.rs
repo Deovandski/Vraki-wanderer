@@ -115,11 +115,13 @@ pub enum Sprite {
     Stall,
     Lamp,
     Nest,
+    /// An old Soul Wood tree with one of the Trunk People in it, who light the streets of Freeish.
+    SoulTree,
 }
 
 impl Sprite {
     /// Every sprite, in the order of its number.
-    pub const ALL: [Sprite; 12] = [
+    pub const ALL: [Sprite; 13] = [
         Sprite::RoundTree,
         Sprite::Pine,
         Sprite::Redtree,
@@ -132,6 +134,7 @@ impl Sprite {
         Sprite::Stall,
         Sprite::Lamp,
         Sprite::Nest,
+        Sprite::SoulTree,
     ];
 }
 
@@ -181,6 +184,10 @@ pub enum Stand {
     BrickTower,
     /// The Tastyleaf Tree: a black trunk as wide as a square, under a crown of pale blue leaves.
     TastyleafTree,
+    /// An old tree as high as a tower, as the one the village of Treetop is named after.
+    GreatTree,
+    /// A white castle with three towers, under roofs of this colour.
+    Castle(Roof),
     /// The Sweetlake Sting Hive: spires of red earth with holes that drip honey.
     Hive,
     /// A pyramid of sandstone.

@@ -83,13 +83,15 @@ impl Ray {
             | Stand::MillWheel => {
                 return self.within(&box_planes(t, [t.w / 2.0, t.d / 2.0], [0.0, t.high]));
             }
-            Stand::CastleHouse | Stand::BrickCastle => return self.meets_house(t, 0.0),
+            Stand::CastleHouse | Stand::BrickCastle | Stand::Castle(_) => {
+                return self.meets_house(t, 0.0);
+            }
             Stand::CastleTower
             | Stand::GateTower
             | Stand::BrickTower
             | Stand::Fountain
             | Stand::Hive => t.high,
-            Stand::TastyleafTree => {
+            Stand::TastyleafTree | Stand::GreatTree => {
                 let trunk = self.round(t, t.w / 2.0, [0.0, t.high * 0.5]);
                 let crown = self.round(t, t.high * 0.6, [t.high * 0.45, t.high]);
                 return trunk.into_iter().chain(crown).reduce(f32::min);

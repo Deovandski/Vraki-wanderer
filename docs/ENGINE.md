@@ -83,7 +83,7 @@ To look at one weather, whatever the day's is, add it to the address: `/walk/?we
 
 Nobody in the street is stored. Everybody has a name (their street and a number), and `Town::people` works out from it and from the seconds gone by where they are, so the same second always finds the same people in the same places. Only those within 160 metres are worked out. Few are out at night. The painters get them as one more mesh, made anew for every picture (`Mesh::of_people`), and everything else stays in its squares.
 
-Their coats, hair and skin are the colours of the Atlas's `creatures.ts`. How many there are, and the fost lamps along a city's streets (`town/src/lamps.rs`), are this engine's own rules, and the debug screen says so of a lamp.
+Their coats, hair and skin are the colours of the Atlas's `creatures.ts`. How many there are, and the fost lamps along a city's streets (`town/src/lamps.rs`), are this engine's own rules, and the debug screen says so of a lamp. In Freeish and New Freeish the lights are old Soul Wood trees with one of the Trunk People in each, as the World Lore says of Freeish.
 
 ## When a picture looks wrong
 

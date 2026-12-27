@@ -185,6 +185,39 @@ fn one_gets_from_step_to_step_inside_the_mountain() {
 }
 
 #[test]
+fn boats_and_elevators_reach_every_part_of_a_town() {
+    for id in [
+        "deltacross",
+        "freeish",
+        "sweetlake",
+        "tastyleaf",
+        "waterfall",
+    ] {
+        let town = town(id);
+        let found = town::check(&town);
+        let shut = found.iter().find(|f| f.what.contains("can't be reached"));
+        assert!(shut.is_none(), "{id}: {shut:?}");
+        assert!(!town.passages.is_empty(), "{id}");
+        for p in &town.passages {
+            let line = [p.at[0] + p.way[0] * 0.1, p.at[1] + p.way[1] * 0.1];
+            assert!(p.takes(line));
+            for at in [line, p.to.0] {
+                let free = town.solids.clear(at, 0.35) && town.ground.at(at[0], at[1]).walkable();
+                assert!(free, "{id}: {} to {} at {at:?}", p.kind, p.name);
+            }
+            assert!(town.through(p.to.0).is_none(), "{id}: {}", p.name);
+        }
+    }
+    let kinds = |id: &str, kind: &str| {
+        let town = town(id);
+        town.passages.iter().filter(|p| p.kind == kind).count()
+    };
+    assert_eq!(kinds("waterfall", "elevator"), 8);
+    // A town on one shore needs none.
+    assert!(town("forway").passages.is_empty() && town("sanbi").passages.is_empty());
+}
+
+#[test]
 fn smaller_landmarks_stand_as_the_atlas_draws_them() {
     for (id, stand) in [
         ("sweetlake", Stand::Hive),

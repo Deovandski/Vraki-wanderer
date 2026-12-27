@@ -75,6 +75,10 @@ Gandew's layout is drawn from the front, as a mountainside. `town/src/terraces.r
 
 Behind the doors of every step is a hall inside the mountain (`town/src/halls.rs`), and its elevators and stairs lead to the other two. They are `town::Passage`s: a line to walk over, where one stands then, and how long the way takes. A hall lies beside everything else on the same flat ground, so any place with something above or below it can be made this way: [decision 11](decisions/11-passages.md). Inside, `Plan::indoors` says so, and `Light::indoors` takes the place of the sky.
 
+## Boats and elevators
+
+Five cities lie on more than one shore: Deltacross, Freeish, Sweetlake, Tastyleaf and Waterfall. `town/src/boats.rs` finds the parts of a town that one can't walk between and joins them by boats, with the fewest and shortest crossings that begin near a dock, a street or a named spot. The elevators of Waterfall are the four lines that the Atlas draws, with a shaft at each end. All of them are passages, as inside Gandew ([decision 11](decisions/11-passages.md)). `inspect check` walks through every passage, so it says when a place can't be reached.
+
 ## The weather
 
 `atlas::Weathers` works out the weather of any spot on any day, from the date alone. The rules and the steps are the Atlas's (`weather/`), and a test holds this version to all 400 of the Atlas's worked examples, to the last digit they show. So a town here has the weather that the Atlas and the games give it on that day.

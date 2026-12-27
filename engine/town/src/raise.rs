@@ -8,7 +8,7 @@ use crate::people::Path;
 use crate::plan::Plan;
 use crate::solid::Solids;
 use crate::thing::{Building, Roof, Source, SourceId, Sprite, Stand, Thing, Wall};
-use crate::{Dice, city, lamps, plants, terraces};
+use crate::{Dice, boats, city, lamps, plants, terraces};
 use atlas::{Layout, Look, Looks, Origin, Part, Refused, Scenery, View};
 use std::collections::HashMap;
 
@@ -288,6 +288,10 @@ pub fn raise(layout: &Layout, view: Option<&View>, country: &Country) -> Result<
         r.stand_buildings();
     }
     spots.extend(r.stand_places());
+    if plan.terraces.is_none() {
+        let landings = boats::join(&mut r, &spots);
+        spots.extend(landings);
+    }
     if !village {
         city::fill(&mut r);
         lamps::light(&mut r, &spots);
@@ -624,6 +628,13 @@ impl Raising<'_> {
                 let area = self.metres(&s.points);
                 self.lay_area(source, &area, Kind::Field, &|k| !k.wet());
             }
+        }
+        for s in layout.districts.iter().filter(|s| s.kind == "level") {
+            // Waterfall lies on bare rock, above and below a cliff. Where the Atlas draws the city, one can walk.
+            let name = s.name.as_deref();
+            let source = self.item(Part::Districts, &s.id, &s.kind, name, &s.origin);
+            let area = self.metres(&s.points);
+            self.lay_area(source, &area, Kind::Rock, &|k| k == Kind::Cliff);
         }
         for s in &layout.ground {
             let kind = match s.kind.as_str() {
@@ -971,7 +982,8 @@ impl Raising<'_> {
                 // "104 meters tall and a diameter of about 45 meters" (the World Lore, Flora.md). It keeps the spot the
                 // Atlas gives it, in the water, because its docks are laid around that.
                 push(self, Stand::TastyleafTree, at, 45.0, 45.0, 0.0, 104.0);
-                [at[0], at[1] + 30.0]
+                // One looks up at it from the nearest of those docks that goes on past its roots.
+                self.dry_around(at, 32.0).unwrap_or(at)
             }
             Place::GreatTree => {
                 // The Atlas draws it five times as high as a house. In metres it is this engine's.
@@ -1132,7 +1144,7 @@ impl Raising<'_> {
     }
 
     /// How something here turns so that its door looks at the nearest street, and the way to that street.
-    fn facing(&self, at: V2) -> (f32, V2) {
+    pub(crate) fn facing(&self, at: V2) -> (f32, V2) {
         let to = self
             .nearest_street(at)
             .map_or([at[0], at[1] - 1.0], |n| n.0);
@@ -1224,7 +1236,20 @@ impl Raising<'_> {
     }
 
     /// The nearest spot with room for something this big: off the streets, off the water, clear of its neighbours.
-    fn settle(&self, at: V2, r: f32) -> V2 {
+    /// The nearest spot around another that is this far away at least and not in the water.
+    fn dry_around(&self, at: V2, least: f32) -> Option<V2> {
+        (0..40u8)
+            .flat_map(|ring| {
+                let far = least + f32::from(ring) * 1.5;
+                (0..48u8).map(move |n| {
+                    let (s, c) = (f32::from(n) / 48.0 * std::f32::consts::TAU).sin_cos();
+                    [at[0] + s * far, at[1] + c * far]
+                })
+            })
+            .find(|p| self.ground.at(p[0], p[1]).walkable())
+    }
+
+    pub(crate) fn settle(&self, at: V2, r: f32) -> V2 {
         let free = |p: V2| {
             let built = self
                 .things
@@ -1276,7 +1301,10 @@ impl Raising<'_> {
     /// people meet, and looks at it: the market, the inn, or the middle of the town.
     fn start(&self, spots: &[Mark], solids: &Solids) -> (V2, f32) {
         const STEPS_AWAY: std::ops::Range<f32> = 11.0..18.0;
-        if let Some((from, sight)) = spots.iter().find_map(|s| s.begin) {
+        let sights = spots
+            .iter()
+            .filter(|s| !boats::KINDS.contains(&s.kind.as_str()));
+        if let Some((from, sight)) = sights.into_iter().find_map(|s| s.begin) {
             return (from, (sight[0] - from[0]).atan2(from[1] - sight[1]));
         }
         let sight = ["market", "inn"]
@@ -1334,8 +1362,9 @@ impl Raising<'_> {
                 if let Some(t) = &self.plan.terraces {
                     at = t.door(at);
                 }
-                // A boat leaves from the end of the nearest street, not from the water the layout marks.
-                let shore = (e.kind == "boat")
+                // A boat leaves from the end of the nearest street, not from the water the layout marks. So does a road
+                // that crosses a lake, like the one from Sweetlake to Blood.
+                let shore = (e.kind == "boat" || self.ground.at(at[0], at[1]).wet())
                     .then(|| self.nearest_street(at))
                     .flatten();
                 (stand(shore.map_or(at, |n| n.0)), e)

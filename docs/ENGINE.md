@@ -79,6 +79,14 @@ Behind the doors of every step is a hall inside the mountain (`town/src/halls.rs
 
 Five cities lie on more than one shore: Deltacross, Freeish, Sweetlake, Tastyleaf and Waterfall. `town/src/boats.rs` finds the parts of a town that one can't walk between and joins them by boats, with the fewest and shortest crossings that begin near a dock, a street or a named spot. The elevators of Waterfall are the four lines that the Atlas draws, with a shaft at each end. All of them are passages, as inside Gandew ([decision 11](decisions/11-passages.md)). `inspect check` walks through every passage, so it says when a place can't be reached.
 
+## Behind the doors
+
+Every house that the Atlas names has a room behind its door, about 160 in all (`town/src/rooms.rs`). A room lies right where its house stands and is as large as its ground floor, so the map stays true. From the street the painters get the squares with the houses, and in a room only the room (`Scene::in_sight`). The door is a passage in each direction, and `Town::push_out` and `Town::holds` answer for the street or for the room, whichever one is in. When a door would open onto the wall of another house or into the water, it moves to another side, and a house with no free side stays shut.
+
+What stands in a room goes by the kind and the name of the place: tables and a hearth in an inn, beds in a hostel, benches in a workshop, a long counter at a lender's. Whoever keeps it is behind the counter. A test walks from every door to its counter and out again.
+
+![The rooms](pictures/rooms.png)
+
 ## The weather
 
 `atlas::Weathers` works out the weather of any spot on any day, from the date alone. The rules and the steps are the Atlas's (`weather/`), and a test holds this version to all 400 of the Atlas's worked examples, to the last digit they show. So a town here has the weather that the Atlas and the games give it on that day.

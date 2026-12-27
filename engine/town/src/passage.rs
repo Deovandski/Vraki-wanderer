@@ -10,7 +10,7 @@ use crate::thing::SourceId;
 /// One way through, in one direction. The way back is another one.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Passage {
-    /// What it is: `into`, `out`, `elevator`, `stairs-up`, `stairs-down` or `ferry`.
+    /// What it is: `into`, `out`, `elevator`, `stairs-up`, `stairs-down`, `ferry`, `indoors` or `outdoors`.
     pub kind: &'static str,
     /// The name of where it leads.
     pub name: String,
@@ -44,7 +44,10 @@ impl Passage {
 impl Town {
     /// The passage that takes whoever stands here.
     pub fn through(&self, p: V2) -> Option<&Passage> {
-        self.passages.iter().find(|w| w.takes(p))
+        // A door's line reaches through the wall, but only who stands on its own side comes to it.
+        self.passages
+            .iter()
+            .find(|w| w.takes(p) && self.room_at(w.at) == self.room_at(p))
     }
 }
 

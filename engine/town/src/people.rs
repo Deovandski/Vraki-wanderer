@@ -59,6 +59,8 @@ pub struct Person {
     pub look: u8,
     /// Which foot is in front.
     pub step: bool,
+    /// Do they stay where they are, like an innkeeper?
+    pub stays: bool,
 }
 
 /// How many looks there are.
@@ -76,6 +78,9 @@ fn out(hour: f32) -> f32 {
 impl Town {
     /// Everybody within `far` metres of a spot: `seconds` after the visit began, at an `hour` of the day.
     pub fn people(&self, from: V2, far: f32, seconds: f64, hour: f32) -> Vec<Person> {
+        if let Some(room) = self.room_at(from) {
+            return vec![self.rooms[room].keeper];
+        }
         let mut found = vec![];
         let awake = out(hour);
         for p in &self.paths {
@@ -115,6 +120,7 @@ impl Town {
                         way,
                         look,
                         step,
+                        stays: false,
                     });
                 }
             }

@@ -17,6 +17,8 @@ Passages. A `town::Passage` is a line to walk over, the spot where one stands th
 
 The boats of the five cities that water parts, and the four elevators of Waterfall, are passages too.
 
+The door of every house that the Atlas names is a passage too, into one room that lies where the house stands.
+
 Gandew has a round hall behind the doors of each step, with the elevators in the middle, stairs at the wall, sellers, and galleries above.
 
 ## What is this engine's own
@@ -25,6 +27,7 @@ Gandew has a round hall behind the doors of each step, with the elevators in the
 - An elevator goes at the 10 km/h of the World Lore's elevators, which makes about 3 minutes from one step to the next. The stairs take about 40 minutes up and 30 down. The heights are the drawing's.
 - Inside the mountain there is only lamplight, at every hour.
 - Where a boat leaves, that it goes at 5 km/h, and that one waits 6 minutes for it. The Atlas has the docks and the crossing buildings, but no crossings.
+- All that is in a room, and who keeps it. The Atlas says what a place is and where, and the World Lore which ones have beds.
 - One can walk on all the rock inside Waterfall's upper and lower city, where the Atlas's country is a cliff.
 
 ## What would change it

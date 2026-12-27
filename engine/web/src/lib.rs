@@ -209,15 +209,16 @@ impl Wanderer {
         let air = self.air();
         let mut camera = self.camera();
         camera.far *= air.far;
-        let light = if self.indoors() {
-            Light::indoors()
-        } else {
-            Light::of(&self.heavens.sky, &self.over(), &air, self.date())
-        };
-        let Some(scene) = &self.scene else {
+        let mut light = Light::of(&self.heavens.sky, &self.over(), &air, self.date());
+        let dark = light.night > 0.5;
+        if self.indoors() {
+            light = Light::indoors();
+        }
+        let mut moving = Mesh::of_people(&self.people(), self.walker.at.map(|v| v as f32));
+        let Some(scene) = &mut self.scene else {
             return Ok(());
         };
-        let mut moving = Mesh::of_people(&self.people(), self.walker.at.map(|v| v as f32));
+        scene.dark = dark;
         moving.falling(&air, camera.eye, self.lived);
         match &mut self.painter {
             Painter::Gl(gl) => gl.paint(scene, &moving, &camera, &light),
@@ -359,11 +360,20 @@ impl Wanderer {
         };
         let [x, z] = self.walker.at;
         let far = |at: town::V2| (f64::from(at[0]) - x).hypot(f64::from(at[1]) - z);
-        let marks = scene.town.exits.iter().chain(&scene.town.spots).map(|m| {
-            let words = || format!("{}\t{}\t{}\t{}", m.id, m.name, m.kind, m.leads.join(" "));
-            (far(m.at), Box::new(words) as Box<dyn Fn() -> String>)
-        });
-        let ways = scene.town.passages.iter().map(|p| {
+        // Inside a house one only comes to its own door.
+        let here = scene.town.room_at([x as f32, z as f32]);
+        let marks = scene
+            .town
+            .exits
+            .iter()
+            .chain(&scene.town.spots)
+            .filter(|_| here.is_none())
+            .map(|m| {
+                let words = || format!("{}\t{}\t{}\t{}", m.id, m.name, m.kind, m.leads.join(" "));
+                (far(m.at), Box::new(words) as Box<dyn Fn() -> String>)
+            });
+        let ways = scene.town.passages.iter();
+        let ways = ways.filter(|p| scene.town.room_at(p.at) == here).map(|p| {
             let words = || format!("\t{}\t{}\t", p.name, p.kind);
             (far(p.at), Box::new(words) as Box<dyn Fn() -> String>)
         });
@@ -396,9 +406,8 @@ impl Wanderer {
 
     /// Stands the walker somewhere, if one can stand there.
     pub fn stand(&mut self, x: f64, z: f64, yaw: f64) {
-        use walk::Land;
         if let Some(scene) = &self.scene
-            && scene.town.holds([x, z])
+            && scene.town.holds([x as f32, z as f32])
         {
             self.walker = Walker::new([x, z], yaw);
         }
@@ -421,7 +430,7 @@ impl Wanderer {
     /// Is the walker inside a mountain, where there is no sky?
     fn indoors(&self) -> bool {
         let at = self.walker.at.map(|v| v as f32);
-        self.scene.as_ref().is_some_and(|s| s.town.plan.indoors(at))
+        self.scene.as_ref().is_some_and(|s| s.town.indoors(at))
     }
 
     /// What day it is, on the Atlas's count.

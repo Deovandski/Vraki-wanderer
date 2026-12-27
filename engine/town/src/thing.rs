@@ -138,6 +138,19 @@ impl Sprite {
     ];
 }
 
+/// What stands in a room.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[allow(missing_docs)]
+pub enum Furniture {
+    Counter,
+    Table,
+    Stool,
+    Bed,
+    Shelf,
+    Hearth,
+    Barrel,
+}
+
 /// Walls on four corners, with a gable roof.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Building {
@@ -204,6 +217,15 @@ pub enum Stand {
     LiftShaft,
     /// An elevator's door.
     Lift,
+    /// A room from the inside: its walls, its floor and its ceiling. The door is on the same side as its house's.
+    Room {
+        /// The walls of its house.
+        wall: Wall,
+        /// The side its door is on, as in [`Building`].
+        door: u8,
+    },
+    /// Something in a room.
+    Furniture(Furniture),
     /// A flat boat that takes people over the water, with a roof on posts.
     Ferry,
     /// A stairway to the next level of the mountain.

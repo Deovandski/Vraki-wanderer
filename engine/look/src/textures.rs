@@ -95,6 +95,18 @@ pub enum Layer {
     StairsUp,
     /// Stairs that go down into it.
     StairsDown,
+    /// A bay of a room's wall with a window, from the inside.
+    RoomWindow,
+    /// The same at night.
+    RoomNight,
+    /// A bay with the door, from the inside.
+    RoomDoor,
+    /// Dark timber: beams, table legs and the tops of counters.
+    Beam,
+    /// Shelves full of jars, books and loaves.
+    Shelf,
+    /// A fire in a stone hearth.
+    Hearth,
     /// Somebody in the street: which look they have, which foot is in front, and whether one sees their back.
     Person(u8, bool, bool),
     /// A flat picture.
@@ -108,7 +120,7 @@ const PLAIN: usize = 3 * WALLS + ROOFS;
 const PEOPLE: usize = 4 * LOOKS as usize;
 
 /// How many textures there are.
-pub const LAYERS: usize = PLAIN + 42 + PEOPLE + Sprite::ALL.len();
+pub const LAYERS: usize = PLAIN + 48 + PEOPLE + Sprite::ALL.len();
 
 impl Layer {
     /// Its place in [`textures`].
@@ -157,10 +169,16 @@ impl Layer {
             Layer::LiftDoor => PLAIN + 39,
             Layer::StairsUp => PLAIN + 40,
             Layer::StairsDown => PLAIN + 41,
+            Layer::RoomWindow => PLAIN + 42,
+            Layer::RoomDoor => PLAIN + 43,
+            Layer::Beam => PLAIN + 44,
+            Layer::Shelf => PLAIN + 45,
+            Layer::Hearth => PLAIN + 46,
+            Layer::RoomNight => PLAIN + 47,
             Layer::Person(look, step, back) => {
-                PLAIN + 42 + 4 * (look % LOOKS) as usize + 2 * back as usize + step as usize
+                PLAIN + 48 + 4 * (look % LOOKS) as usize + 2 * back as usize + step as usize
             }
-            Layer::Sprite(s) => PLAIN + 42 + PEOPLE + s as usize,
+            Layer::Sprite(s) => PLAIN + 48 + PEOPLE + s as usize,
         }
     }
 }
@@ -466,6 +484,7 @@ fn tastyleaf(on: &mut Draw<'_>) {
         p.block_of(3, 9, 5, 12, 0xfee761, SHINES);
         p.block_of(26, 9, 28, 12, 0xfee761, SHINES);
     });
+    rooms(on);
     on(Layer::OldBark, &|p| {
         p.each(|x, y| {
             let ridge = (x + ((y as f32 * 0.39).sin() * 1.5) as i32).rem_euclid(8);
@@ -609,6 +628,104 @@ fn black(on: &mut Draw<'_>) {
             p.block(0, 29, 31, 31, DARK);
         });
     }
+}
+
+/// What one sees inside a house.
+fn rooms(on: &mut Draw<'_>) {
+    const PLASTER: u32 = 0xead4aa;
+    const DUSK: u32 = 0xdcc08e;
+    // Plaster between timbers, over boards as high as a table.
+    let wall = |p: &mut Page<'_>| {
+        p.each(|x, y| {
+            Some(if (x * 7 + y * 11) % 37 == 0 {
+                DUSK
+            } else {
+                PLASTER
+            })
+        });
+        p.block(0, 0, 31, 2, 0x733e39);
+        p.block(0, 0, 1, 31, 0x733e39);
+        p.block(2, 21, 31, 31, 0xb86f50);
+        p.block(2, 21, 31, 21, 0x733e39);
+        for x in [8, 14, 20, 26] {
+            p.block(x, 22, x, 31, 0x8f4f3c);
+        }
+    };
+    // The night has the green of the moon, as outside.
+    for (layer, sky, gleam) in [
+        (Layer::RoomWindow, 0x8bd0ee, 0xffffff),
+        (Layer::RoomNight, 0x17382f, 0x3f7f62),
+    ] {
+        on(layer, &|p| {
+            wall(p);
+            p.block(9, 6, 24, 17, 0x733e39);
+            for (x, y) in [(10, 7), (18, 7), (10, 13), (18, 13)] {
+                p.block(x, y, x + 5, y + 3, sky);
+                p.block(x, y, x + 2, y, gleam);
+            }
+            p.block(8, 18, 25, 18, 0x8f4f3c);
+        });
+    }
+    on(Layer::RoomDoor, &|p| {
+        wall(p);
+        p.block(9, 8, 23, 31, 0x3f2832);
+        p.block(10, 9, 22, 31, 0xb86f50);
+        for x in [13, 16, 19] {
+            p.block(x, 9, x, 31, 0x8f4f3c);
+        }
+        p.block(10, 13, 22, 13, 0x733e39);
+        p.block(10, 26, 22, 26, 0x733e39);
+        p.block(20, 20, 21, 21, 0xfeae34);
+    });
+    on(Layer::Beam, &|p| {
+        p.each(|x, y| {
+            Some(if (x + y * 3) % 11 == 0 {
+                0x5a2f30
+            } else {
+                0x733e39
+            })
+        });
+    });
+    on(Layer::Shelf, &|p| {
+        const GOODS: [u32; 7] = [
+            0xe43b44, 0xfeae34, 0x63c74d, 0x0099db, 0xead4aa, 0xb55088, 0xc0cbdc,
+        ];
+        p.block(0, 0, 31, 31, 0x3f2832);
+        for (row, foot) in [7, 15, 23, 31].into_iter().enumerate() {
+            p.block(0, foot, 31, foot, 0xb86f50);
+            for k in 0..6 {
+                let n = row as i32 * 5 + k * 3;
+                let (x, high) = (1 + k * 5 + n % 2, 3 + n % 4);
+                p.block(
+                    x,
+                    foot - high,
+                    x + 2 + n % 2,
+                    foot - 1,
+                    GOODS[(n % 7) as usize],
+                );
+            }
+        }
+        p.block(0, 0, 0, 31, 0x733e39);
+        p.block(31, 0, 31, 31, 0x733e39);
+    });
+    on(Layer::Hearth, &|p| {
+        stones(p, 0xc0cbdc, 0x8b9bb4, 0xd2dfeb);
+        p.block(5, 8, 26, 31, 0x181425);
+        p.block(3, 6, 28, 7, 0x5a6988);
+        p.block(8, 28, 23, 30, 0x733e39);
+        for (x, high, c) in [
+            (8, 7, 0xe43b44),
+            (11, 12, 0xf77622),
+            (15, 15, 0xf77622),
+            (19, 10, 0xf77622),
+            (22, 6, 0xe43b44),
+            (12, 7, 0xfee761),
+            (16, 10, 0xfee761),
+            (19, 5, 0xfee761),
+        ] {
+            p.block_of(x, 28 - high, x + 2, 27, c, GLOWS);
+        }
+    });
 }
 
 /// Tolerideme's brick, in the colours of the Atlas's `landmarks.ts`.

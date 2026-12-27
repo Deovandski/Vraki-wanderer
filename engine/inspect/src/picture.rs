@@ -30,6 +30,7 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
         From::Door(door) => town
             .visit(door)
             .or_else(|| town.arrive(door))
+            .or_else(|| town.enter(door.strip_suffix("/inside")?))
             .ok_or(format!("{id} has no way in by {door}"))?,
         From::Spot([x, z, yaw]) => ([x, z], yaw.to_radians()),
     };
@@ -47,7 +48,7 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
         far: env("FAR", 420.0),
     };
     let plan = town.plan;
-    let scene = Scene::new(town);
+    let mut scene = Scene::new(town);
     let mut soft = Soft::new(WIDTH);
     // The night of a full moon, unless DAYS says how many days later.
     let sky = files.sky()?;
@@ -63,16 +64,12 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
         Err(_) => Air::CLEAR,
     };
     camera.far *= air.far;
-    let light = if plan.indoors([x, z]) {
-        Light::indoors()
-    } else {
-        Light::of(
-            &sky,
-            &sky.over(day, plan.on_map(f64::from(x), f64::from(z), per_pixel)),
-            &air,
-            day,
-        )
-    };
+    let over = sky.over(day, plan.on_map(f64::from(x), f64::from(z), per_pixel));
+    let mut light = Light::of(&sky, &over, &air, day);
+    scene.dark = light.night > 0.5;
+    if scene.town.indoors([x, z]) {
+        light = Light::indoors();
+    }
     let seconds = f64::from(env("SECONDS", 0.0));
     let people = scene.town.people([x, z], 160.0, seconds, env("HOUR", 12.0));
     let mut moving = Mesh::of_people(&people, [x, z]);

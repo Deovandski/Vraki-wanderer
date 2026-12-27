@@ -6,6 +6,7 @@ use crate::ground::{Ground, Kind, distances};
 use crate::passage::Passage;
 use crate::people::Path;
 use crate::plan::Plan;
+use crate::rooms::{self, Room};
 use crate::solid::Solids;
 use crate::thing::{Building, Roof, Source, SourceId, Sprite, Stand, Thing, Wall};
 use crate::{Dice, boats, city, lamps, plants, terraces};
@@ -73,6 +74,8 @@ pub struct Town {
     pub exits: Vec<Mark>,
     /// The ways between parts of the town that no street joins.
     pub passages: Vec<Passage>,
+    /// What is behind the doors of the named houses.
+    pub rooms: Vec<Room>,
     /// Where a visitor starts, and which way they look (0 is north, clockwise, in radians).
     pub start: (V2, f32),
     sources: Vec<Source>,
@@ -1341,6 +1344,7 @@ impl Raising<'_> {
 
     fn finish(mut self, spots: Vec<Mark>, country: SourceId) -> Town {
         let layout = self.layout;
+        let rooms = rooms::open(&mut self, &spots);
         let solids = Solids::new(&self.things);
         let ground = &self.ground;
         let stand = |at: V2| standing_room(ground, &solids, at);
@@ -1412,6 +1416,7 @@ impl Raising<'_> {
             spots,
             exits,
             passages: self.passages,
+            rooms,
             start,
             sources: self.sources,
             laid: self.laid,

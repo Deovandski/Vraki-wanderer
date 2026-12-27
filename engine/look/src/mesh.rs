@@ -2,7 +2,7 @@
 
 use crate::Layer;
 use std::f32::consts::TAU;
-use town::{Building, Person, Roof, Sprite, Stand, TREE_FOOT, Thing, Wall};
+use town::{Building, Furniture, Person, Roof, Sprite, Stand, TREE_FOOT, Thing, Wall};
 
 /// A corner of a triangle.
 #[derive(Debug, Clone, Copy, PartialEq, Default)]
@@ -81,10 +81,12 @@ impl Mesh {
         const HIGH: f32 = 1.75;
         /// Nearer than this, somebody's coat would fill the picture.
         const NEAR: f32 = 2.4;
+        /// An innkeeper stands still, and one talks to them.
+        const NEAR_KEEPER: f32 = 0.7;
         let mut mesh = Mesh::default();
         for p in people {
             let to = [p.at[0] - eye[0], p.at[1] - eye[1]];
-            if to[0].hypot(to[1]) < NEAR {
+            if to[0].hypot(to[1]) < if p.stays { NEAR_KEEPER } else { NEAR } {
                 continue;
             }
             let back = to[0] * p.way[0] + to[1] * p.way[1] > 0.0;
@@ -120,6 +122,8 @@ impl Mesh {
             Stand::Atrium => self.atrium(t),
             Stand::HallWall => self.hall_wall(t),
             Stand::LiftShaft => self.lift_shaft(t),
+            Stand::Room { door, .. } => self.room(t, door),
+            Stand::Furniture(f) => self.furniture(t, f),
             Stand::Ferry => self.ferry(t),
             Stand::Lift => self.way_in(t, Layer::LiftDoor),
             Stand::Stairs { up: true } => self.way_in(t, Layer::StairsUp),
@@ -813,6 +817,148 @@ impl Mesh {
         }
     }
 
+    /// Turns the windows of a room to the night.
+    pub(crate) fn night_falls(&mut self) {
+        let day = Layer::RoomWindow.index() as u8;
+        let windows = self.corners.iter_mut().filter(|v| v.layer == day);
+        windows.for_each(|v| v.layer = Layer::RoomNight.index() as u8);
+    }
+
+    /// Four walls from the inside with the bays of their house, a floor, and a ceiling on beams.
+    fn room(&mut self, t: &Thing, door: u8) {
+        let own = Own::of(t);
+        let (w, d) = (t.w / 2.0, t.d / 2.0);
+        let p = [own.at(-w, -d), own.at(w, -d), own.at(w, d), own.at(-w, d)];
+        for side in 0..4 {
+            let (m, n) = (p[side], p[(side + 1) % 4]);
+            let long = if side % 2 == 0 { t.w } else { t.d };
+            // The house is a little longer than its room, and the bays are the house's.
+            let bays = ((long + 0.4) / FLOOR).round().max(1.0) as usize;
+            let spot = |k: usize| {
+                let u = k as f32 / bays as f32;
+                [m[0] + (n[0] - m[0]) * u, m[1] + (n[1] - m[1]) * u]
+            };
+            for bay in 0..bays {
+                let layer = if side == usize::from(door) && bay == bays / 2 {
+                    Layer::RoomDoor
+                } else {
+                    Layer::RoomWindow
+                };
+                let shade = [0.95, 0.85, 1.0, 0.8][side];
+                self.wall(
+                    spot(bay),
+                    spot(bay + 1),
+                    [0.0, t.high],
+                    layer,
+                    [1.0, 1.0],
+                    shade,
+                );
+            }
+        }
+        for (y, shade) in [(0.03, 0.8), (t.high, 0.6)] {
+            let uv = [[0.0, 0.0], [t.w / 2.0, 0.0], [t.w / 2.0, 1.0], [0.0, 1.0]];
+            self.quad(
+                [0, 1, 2, 3].map(|k| ([p[k][0], y, p[k][1]], uv[k])),
+                Layer::Boards,
+                shade,
+            );
+        }
+        let beams = (t.w / 2.4).round().max(1.0) as i32;
+        for k in 0..beams {
+            let u = (k as f32 + 0.5) / beams as f32 * t.w - w;
+            self.oblong(
+                &own,
+                [u, 0.0],
+                [0.1, d],
+                [t.high - 0.25, t.high],
+                Layer::Beam,
+                1.0,
+            );
+        }
+    }
+
+    fn furniture(&mut self, t: &Thing, what: Furniture) {
+        let own = Own::of(t);
+        let half = [t.w / 2.0, t.d / 2.0];
+        let (w, d) = (half[0], half[1]);
+        let front = |mesh: &mut Mesh, layer, times, up| {
+            let (a, b) = (own.at(-w, -d - 0.01), own.at(w, -d - 0.01));
+            mesh.wall(a, b, up, layer, [times, 1.0], 1.0);
+        };
+        match what {
+            Furniture::Counter => {
+                self.oblong(
+                    &own,
+                    [0.0; 2],
+                    half,
+                    [0.0, t.high - 0.08],
+                    Layer::Boards,
+                    1.0,
+                );
+                let top = [w + 0.08, d + 0.08];
+                self.oblong(
+                    &own,
+                    [0.0; 2],
+                    top,
+                    [t.high - 0.08, t.high],
+                    Layer::Beam,
+                    1.0,
+                );
+            }
+            Furniture::Table | Furniture::Stool => {
+                let thick = 0.07;
+                let top = [t.high - thick, t.high];
+                self.oblong(&own, [0.0; 2], half, top, Layer::Boards, 1.0);
+                for (u, v) in [(-1.0, -1.0), (1.0, -1.0), (1.0, 1.0), (-1.0, 1.0)] {
+                    let leg = [u * (w - 0.06), v * (d - 0.06)];
+                    self.block(&own, leg, 0.04, [0.0, top[0]], Layer::Beam, 1.0);
+                }
+            }
+            Furniture::Bed => {
+                self.oblong(&own, [0.0; 2], half, [0.0, t.high - 0.2], Layer::Beam, 1.0);
+                let sheet = [w - 0.04, d - 0.04];
+                self.oblong(
+                    &own,
+                    [0.0; 2],
+                    sheet,
+                    [t.high - 0.2, t.high],
+                    Layer::Quarter(0),
+                    2.0,
+                );
+                let pillow = [0.22, d * 0.7];
+                let up = [t.high, t.high + 0.12];
+                self.oblong(&own, [0.3 - w, 0.0], pillow, up, Layer::Cloth, 2.0);
+            }
+            Furniture::Shelf => {
+                self.oblong(&own, [0.0; 2], half, [0.0, t.high], Layer::Beam, 1.0);
+                front(
+                    self,
+                    Layer::Shelf,
+                    (t.w / 1.6).round().max(1.0),
+                    [0.0, t.high],
+                );
+            }
+            Furniture::Hearth => {
+                self.oblong(&own, [0.0; 2], half, [0.0, t.high], Layer::Stone, 2.0);
+                front(self, Layer::Hearth, 1.0, [0.0, 2.0]);
+            }
+            Furniture::Barrel => {
+                let m = [t.x, t.z];
+                let up = |part: f32| part * t.high;
+                self.ring(m, [w * 0.82, w], [0.0, up(0.5)], Layer::Boards, 0.5, 10);
+                self.ring(m, [w, w * 0.82], [up(0.5), up(1.0)], Layer::Boards, 0.5, 10);
+                self.ring(
+                    m,
+                    [w * 0.82, 0.01],
+                    [up(0.96), up(0.96)],
+                    Layer::Beam,
+                    1.0,
+                    10,
+                );
+            }
+        }
+    }
+
     fn hall_wall(&mut self, t: &Thing) {
         let own = Own::of(t);
         let front = -t.d / 2.0;
@@ -1273,6 +1419,13 @@ mod tests {
             Stand::LiftShaft,
             Stand::Lift,
             Stand::Ferry,
+            Stand::Room {
+                wall: Wall::White,
+                door: 1,
+            },
+            Stand::Furniture(Furniture::Table),
+            Stand::Furniture(Furniture::Hearth),
+            Stand::Furniture(Furniture::Barrel),
             Stand::Stairs { up: true },
             Stand::Stairs { up: false },
             Stand::Hive,

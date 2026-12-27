@@ -5,7 +5,7 @@ use town::Town;
 
 impl Land for Town {
     fn holds(&self, at: Spot) -> bool {
-        self.ground.at(at[0] as f32, at[1] as f32).walkable()
+        Town::holds(self, at.map(|v| v as f32))
     }
 
     /// Flat, until the Atlas has heights.
@@ -14,10 +14,6 @@ impl Land for Town {
     }
 
     fn push_out(&self, at: Spot, body: f64) -> Option<Spot> {
-        let p = [at[0] as f32, at[1] as f32];
-        self.solids
-            .near(p, body as f32)
-            .find_map(|s| s.push_out(p, body as f32))
-            .map(|q| q.map(f64::from))
+        Town::push_out(self, at.map(|v| v as f32), body as f32).map(|q| q.map(f64::from))
     }
 }

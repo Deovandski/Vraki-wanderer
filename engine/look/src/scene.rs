@@ -10,11 +10,17 @@ pub const SQUARE: f32 = 64.0;
 /// The address of a square: how many squares east and south of the town's middle.
 pub type Square = (i32, i32);
 
+/// The first half of the address of a room, and the second is its number: twice, and one more in the
+/// night. No square lies there.
+const ROOM: i32 = i32::MIN;
+
 /// A town, ready to be painted.
 #[derive(Debug, Clone)]
 pub struct Scene {
     /// The town itself.
     pub town: Town,
+    /// Is it night outside? One sees that through the windows of a room.
+    pub dark: bool,
     squares: BTreeMap<Square, Vec<u32>>,
 }
 
@@ -26,11 +32,19 @@ impl Scene {
             let at = ((t.x / SQUARE).floor() as i32, (t.z / SQUARE).floor() as i32);
             squares.entry(at).or_default().push(n as u32);
         }
-        Scene { town, squares }
+        Scene {
+            town,
+            dark: false,
+            squares,
+        }
     }
 
     /// The squares with something in them that the eye could see, near ones first.
     pub fn in_sight(&self, camera: &Camera) -> Vec<Square> {
+        // Inside a room one sees nothing else, and from outside never a room.
+        if let Some(room) = self.town.room_at([camera.eye[0], camera.eye[2]]) {
+            return vec![(ROOM, room as i32 * 2 + i32::from(self.dark))];
+        }
         // A little more than half a square's diagonal: a house stands over its square's border.
         const REACH: f32 = SQUARE * 0.71 + 30.0;
         let reach = ((camera.far + REACH) / SQUARE).ceil() as i32;
@@ -59,6 +73,16 @@ impl Scene {
     /// The triangles of one square.
     pub fn mesh(&self, square: Square) -> Mesh {
         let mut mesh = Mesh::default();
+        if square.0 == ROOM {
+            let room = self.town.rooms.get(square.1 as usize / 2);
+            room.into_iter()
+                .flat_map(|r| &r.things)
+                .for_each(|t| mesh.stand(t));
+            if square.1 % 2 == 1 {
+                mesh.night_falls();
+            }
+            return mesh;
+        }
         for n in self.squares.get(&square).into_iter().flatten() {
             mesh.stand(&self.town.things[*n as usize]);
         }

@@ -162,7 +162,8 @@ fn one_gets_from_step_to_step_inside_the_mountain() {
     assert_eq!(count("elevator"), 12);
     // Two stairs up from each of the two lower steps, and two down from each of the higher ones.
     assert_eq!((count("stairs-up"), count("stairs-down")), (4, 4));
-    for p in &town.passages {
+    let doors = ["indoors", "outdoors"];
+    for p in town.passages.iter().filter(|p| !doors.contains(&p.kind)) {
         // One can get over its line, and stands clear of every other line then.
         let on = |far: f32| [p.at[0] + p.way[0] * far, p.at[1] + p.way[1] * far];
         for far in [-2.0, -0.5, 0.1] {
@@ -198,7 +199,8 @@ fn boats_and_elevators_reach_every_part_of_a_town() {
         let shut = found.iter().find(|f| f.what.contains("can't be reached"));
         assert!(shut.is_none(), "{id}: {shut:?}");
         assert!(!town.passages.is_empty(), "{id}");
-        for p in &town.passages {
+        let doors = ["indoors", "outdoors"];
+        for p in town.passages.iter().filter(|p| !doors.contains(&p.kind)) {
             let line = [p.at[0] + p.way[0] * 0.1, p.at[1] + p.way[1] * 0.1];
             assert!(p.takes(line));
             for at in [line, p.to.0] {
@@ -214,7 +216,9 @@ fn boats_and_elevators_reach_every_part_of_a_town() {
     };
     assert_eq!(kinds("waterfall", "elevator"), 8);
     // A town on one shore needs none.
-    assert!(town("forway").passages.is_empty() && town("sanbi").passages.is_empty());
+    for id in ["forway", "sanbi"] {
+        assert_eq!(kinds(id, "ferry") + kinds(id, "ferry-over"), 0, "{id}");
+    }
 }
 
 #[test]

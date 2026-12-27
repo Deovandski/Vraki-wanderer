@@ -6,8 +6,8 @@ use town::{Stand, Thing, Town, V2};
 /// What a ray met first.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum Hit {
-    /// A thing: its place in the town's list, and how far away it is.
-    Thing(usize, f32),
+    /// A thing, and how far away it is.
+    Thing(Thing, f32),
     /// A spot of the ground, and how far away it is.
     Ground(V2, f32),
 }
@@ -15,10 +15,15 @@ pub enum Hit {
 /// Follows a line of sight through a spot of the picture (x and y from -1 to 1, y up).
 pub fn pick(town: &Town, camera: &Camera, [x, y]: [f32; 2], textures: &[u8]) -> Option<Hit> {
     let ray = Ray::new(camera.eye, camera.ray(x, y));
-    let mut best: Option<(f32, usize)> = None;
-    for (n, t) in town.things.iter().enumerate() {
+    let mut best: Option<(f32, &Thing)> = None;
+    let here = [ray.from[0], ray.from[2]];
+    let things = match town.room_at(here) {
+        Some(room) => &town.rooms[room].things,
+        None => &town.things,
+    };
+    for t in things {
         let d = [t.x - ray.from[0], t.z - ray.from[2]];
-        if !town.plan.in_reach([ray.from[0], ray.from[2]], [t.x, t.z]) {
+        if !town.plan.in_reach(here, [t.x, t.z]) {
             continue;
         }
         let size = t.w.hypot(t.d) / 2.0 + 1.0;
@@ -29,12 +34,12 @@ pub fn pick(town: &Town, camera: &Camera, [x, y]: [f32; 2], textures: &[u8]) -> 
         if let Some(far) = ray.meets(t, camera, textures)
             && best.is_none_or(|b| far < b.0)
         {
-            best = Some((far, n));
+            best = Some((far, t));
         }
     }
     let ground = (ray.way[1] < -1e-4).then(|| -ray.from[1] / ray.way[1]);
     match (best, ground) {
-        (Some((far, n)), g) if g.is_none_or(|g| far < g) => Some(Hit::Thing(n, far)),
+        (Some((far, n)), g) if g.is_none_or(|g| far < g) => Some(Hit::Thing(*n, far)),
         (_, Some(far)) if far < camera.far * 2.0 => {
             let p = ray.at(far);
             Some(Hit::Ground([p[0], p[2]], far))
@@ -67,7 +72,7 @@ impl Ray {
 
     fn meets(&self, t: &Thing, camera: &Camera, textures: &[u8]) -> Option<f32> {
         let high = match t.stand {
-            Stand::Atrium => return None,
+            Stand::Atrium | Stand::Room { .. } => return None,
             Stand::Sprite(s) => return self.meets_picture(t, Layer::Sprite(s), camera, textures),
             Stand::Building(b) => {
                 let foot = if b.stilts { 1.6 } else { 0.0 };
@@ -90,6 +95,7 @@ impl Ray {
             | Stand::HallWall
             | Stand::Lift
             | Stand::Ferry
+            | Stand::Furniture(_)
             | Stand::Stairs { .. }
             | Stand::GrandHall => {
                 return self.within(&box_planes(t, [t.w / 2.0, t.d / 2.0], [0.0, t.high]));

@@ -1,0 +1,506 @@
+//! Behind the doors: one room in every house that the Atlas names.
+//!
+//! A room lies right where its house stands and is as large as the house, so the map and the scale stay true. From the
+//! street one sees the house and never the room, and inside the other way round. The door is a [`Passage`] in each
+//! direction.
+//!
+//! What is in a room goes by the name and the kind of the place: an inn has a hearth and tables, a hostel beds, a
+//! workshop a bench. The Atlas and the World Lore don't say, so all of it is this engine's own rule.
+
+use crate::dice::Dice;
+use crate::geometry::V2;
+use crate::passage::Passage;
+use crate::people::{LOOKS, Person};
+use crate::raise::{BODY, Mark, Raising, Town};
+use crate::solid::{Solid, Solids};
+use crate::thing::{Building, Furniture, SourceId, Stand, Thing};
+
+/// How thick a house's walls are, and how high its ground floor is.
+const WALL: f32 = 0.2;
+const HIGH: f32 = 3.0;
+/// How wide a bay of a wall is: the door fills one.
+const BAY: f32 = 3.0;
+/// How far from the middle of the wall the line of a door is, on either side.
+const LINE: f32 = 0.75;
+/// How wide a way to the door stays free.
+const FREE: f32 = 0.9;
+
+/// One room.
+#[derive(Debug, Clone)]
+pub struct Room {
+    /// The id, the name and the kind of the place.
+    pub id: String,
+    /// Its name, or its kind when it has none.
+    pub name: String,
+    /// Its kind.
+    pub kind: String,
+    /// The room itself, and what stands in it.
+    pub things: Vec<Thing>,
+    /// Who keeps it.
+    pub keeper: Person,
+    solids: Solids,
+    /// The walls from outside.
+    house: Thing,
+}
+
+/// What a room is for.
+#[derive(Clone, Copy, PartialEq)]
+enum Use {
+    Inn,
+    Hostel,
+    Shop,
+    Workshop,
+    Lender,
+    Hall,
+}
+
+/// Houses to sleep, eat or drink in whose names don't say so (the World Lore, City.md and "Places to Sleep").
+const INNS: [&str; 7] = [
+    "Broken Knuckle",
+    "Miirin's cookery",
+    "Sleepy Jona",
+    "The Biggest Catch",
+    "The Corkscrew & Shovel",
+    "The Mountain Greeting",
+    "The Wood People Picker",
+];
+
+impl Use {
+    /// What a place is for, or `None` when it is no house at all, like a geyser.
+    fn of(name: &str, kind: &str) -> Option<Use> {
+        let words = format!("{name} {kind}").to_lowercase();
+        let words: Vec<&str> = words.split(|c: char| !c.is_alphanumeric()).collect();
+        let has = |list: &[&str]| list.iter().any(|w| words.contains(w));
+        Some(
+            if has(&["geyser", "ground", "rock"]) && !has(&["tavern", "hostel"]) {
+                return None;
+            } else if has(&["hostel", "hut", "camp"]) {
+                Use::Hostel
+            } else if INNS.contains(&name)
+                || has(&["inn", "hotel", "tavern", "bar", "resort", "lodge", "rest"])
+                || has(&["restaurant", "bathtub", "cookery"])
+            {
+                Use::Inn
+            } else if has(&["workshop", "factory", "mill", "mills", "scientist"])
+                || has(&["blacksmithing", "extractor", "extraction", "processing"])
+            {
+                Use::Workshop
+            } else if has(&["lender", "bank"]) {
+                Use::Lender
+            } else if has(&[
+                "shop", "market", "trader", "store", "fishery", "bakery", "stall",
+            ]) {
+                Use::Shop
+            } else {
+                Use::Hall
+            },
+        )
+    }
+}
+
+/// A room as one sees it from its door: `b` along the wall with the door and `a` into the room, in metres.
+struct Frame {
+    /// The middle of the wall with the door.
+    front: V2,
+    /// Into the room, and along its front wall.
+    into: V2,
+    along: V2,
+    /// Half as wide as the room is, and how deep it is.
+    half: f32,
+    deep: f32,
+    /// Where the door is along the front wall.
+    door: f32,
+}
+
+impl Frame {
+    /// The frame of a house, by the side and the bay its door is in (`Mesh::building` in the look crate).
+    fn of(house: &Thing, side: u8) -> Frame {
+        let (s, c) = house.turn.sin_cos();
+        let own = |u: f32, v: f32| [house.x + u * c - v * s, house.z + u * s + v * c];
+        let way = |u: f32, v: f32| [u * c - v * s, u * s + v * c];
+        let (w, d) = (house.w / 2.0, house.d / 2.0);
+        let (front, into, along, half, deep) = match side % 4 {
+            0 => (own(0.0, -d), way(0.0, 1.0), way(1.0, 0.0), w, d),
+            1 => (own(w, 0.0), way(-1.0, 0.0), way(0.0, 1.0), d, w),
+            2 => (own(0.0, d), way(0.0, -1.0), way(-1.0, 0.0), w, d),
+            _ => (own(-w, 0.0), way(1.0, 0.0), way(0.0, -1.0), d, w),
+        };
+        let bays = (2.0 * half / BAY).round().max(1.0);
+        let door = ((bays / 2.0).floor() + 0.5) / bays * 2.0 * half - half;
+        Frame {
+            front,
+            into,
+            along,
+            half,
+            deep: 2.0 * deep,
+            door,
+        }
+    }
+
+    fn at(&self, b: f32, a: f32) -> V2 {
+        [0, 1].map(|i| self.front[i] + self.along[i] * b + self.into[i] * a)
+    }
+
+    /// Which way one looks who looks into the room, clockwise from north.
+    fn yaw(&self) -> f32 {
+        self.into[0].atan2(-self.into[1])
+    }
+}
+
+/// Puts the furniture in, each piece where there is room for it.
+struct Furnishing<'a> {
+    frame: &'a Frame,
+    source: SourceId,
+    things: Vec<Thing>,
+    /// What is taken already: the middle of a piece and half its size, along the wall and into the room.
+    taken: Vec<(V2, V2)>,
+}
+
+/// Which way the front of a piece looks.
+#[derive(Clone, Copy)]
+enum Faces {
+    Door,
+    /// The wall at the end of `b`, or the one at its start.
+    Right,
+    Left,
+}
+
+impl Furnishing<'_> {
+    /// One piece: its middle, its width and depth, its height. Says whether it fits.
+    fn put(&mut self, what: Furniture, [b, a]: V2, [w, d, high]: [f32; 3], faces: Faces) -> bool {
+        let half = match faces {
+            Faces::Door => [w / 2.0, d / 2.0],
+            Faces::Right | Faces::Left => [d / 2.0, w / 2.0],
+        };
+        let f = self.frame;
+        let inside = b.abs() + half[0] <= f.half - WALL + 0.01
+            && a - half[1] >= WALL - 0.01
+            && a + half[1] <= f.deep - WALL + 0.01;
+        let meets = |(m, size): &(V2, V2)| {
+            (m[0] - b).abs() < size[0] + half[0] && (m[1] - a).abs() < size[1] + half[1]
+        };
+        // Whoever comes in needs room to stand.
+        let way = ([f.door, 1.2], [FREE, 1.4]);
+        if !inside || meets(&way) || self.taken.iter().any(meets) {
+            return false;
+        }
+        self.taken.push(([b, a], half));
+        let front = match faces {
+            Faces::Door => f.into.map(|v| -v),
+            Faces::Right => f.along,
+            Faces::Left => f.along.map(|v| -v),
+        };
+        let [x, z] = f.at(b, a);
+        self.things.push(Thing {
+            stand: Stand::Furniture(what),
+            x,
+            z,
+            w,
+            d,
+            turn: front[0].atan2(-front[1]),
+            high,
+            source: self.source,
+            lot: None,
+        });
+        true
+    }
+
+    /// Keeps a spot free, so that one can walk there.
+    fn keep_free(&mut self, m: V2, half: V2) {
+        self.taken.push((m, half));
+    }
+
+    /// A row of the same piece along one side wall, as far as it fits.
+    fn along_wall(&mut self, what: Furniture, right: bool, size: [f32; 3], apart: f32) {
+        let f = self.frame;
+        let (side, faces) = if right {
+            (1.0, Faces::Left)
+        } else {
+            (-1.0, Faces::Right)
+        };
+        let b = side * (f.half - WALL - size[1] / 2.0);
+        let mut a = WALL + size[0] / 2.0 + 0.1;
+        while a + size[0] / 2.0 < f.deep - WALL {
+            self.put(what, [b, a], size, faces);
+            a += size[0] + apart;
+        }
+    }
+
+    /// Tables with stools, wherever there is room for them.
+    fn tables(&mut self, most: usize) {
+        let f = self.frame;
+        const APART: f32 = 2.7;
+        let across = (2.0 * f.half / APART).floor() as i32;
+        let down = (f.deep / APART).floor() as i32;
+        let mut count = 0;
+        for j in 0..down {
+            for i in 0..across {
+                let b = (i as f32 + 0.5) / across as f32 * 2.0 * f.half - f.half;
+                let a = (j as f32 + 0.6) / down as f32 * f.deep;
+                // With a way around it.
+                let free = |t: &Furnishing<'_>| {
+                    let near = |(m, s): &(V2, V2)| {
+                        (m[0] - b).abs() < s[0] + 1.25 && (m[1] - a).abs() < s[1] + 0.95
+                    };
+                    !t.taken.iter().any(near)
+                };
+                if count >= most
+                    || !free(self)
+                    || !self.put(Furniture::Table, [b, a], [1.2, 0.9, 0.78], Faces::Door)
+                {
+                    continue;
+                }
+                count += 1;
+                for side in [-0.85, 0.85] {
+                    let size = [0.38, 0.38, 0.46];
+                    self.put(Furniture::Stool, [b + side, a], size, Faces::Door);
+                }
+            }
+        }
+    }
+}
+
+/// Gives every named house its room and its door. The spots say which houses those are.
+pub(crate) fn open(r: &mut Raising<'_>, spots: &[Mark]) -> Vec<Room> {
+    let mut rooms: Vec<Room> = vec![];
+    let solids = Solids::new(&r.things);
+    for spot in spots {
+        let Some(what) = Use::of(&spot.name, &spot.kind) else {
+            continue;
+        };
+        let Some(n) = r.things.iter().position(|t| t.source == spot.source) else {
+            continue;
+        };
+        let house = r.things[n];
+        let Stand::Building(b) = house.stand else {
+            continue;
+        };
+        if b.stilts || house.lot.is_some() || rooms.iter().any(|o| o.house == house) {
+            continue;
+        }
+        // A door doesn't open onto the wall of another house or into the water. Then it is on another side.
+        let free = |side: u8| {
+            let frame = Frame::of(&house, side);
+            [-0.1 - LINE, -LINE - 1.0, -LINE - 1.8].iter().all(|a| {
+                let p = frame.at(frame.door, *a);
+                solids.clear(p, BODY) && r.ground.at(p[0], p[1]).walkable()
+            })
+        };
+        let Some(door) = (0..4).map(|k| (b.door + k) % 4).find(|side| free(*side)) else {
+            continue;
+        };
+        let b = Building { door, ..b };
+        let stand = Stand::Building(b);
+        r.things[n].stand = stand;
+        let house = Thing { stand, ..house };
+        let frame = Frame::of(&house, door);
+        let mut dice = r.dice(&format!("{}/room", spot.id));
+        let mut source = r.source_of(spot.source);
+        source.rule =
+            Some("the room behind the door, furnished by the kind and the name of the place");
+        let source = r.add_source(source);
+        let (things, keeper) = furnish(&frame, &house, b, what, source, &mut dice);
+        let before = |a: f32| frame.at(frame.door, a);
+        let yaw = frame.yaw();
+        let half = 0.8;
+        r.passages.push(Passage {
+            kind: "indoors",
+            name: spot.name.clone(),
+            at: before(-LINE),
+            way: frame.into,
+            half,
+            to: (before(LINE + 0.9), yaw),
+            hours: 0.0,
+            source,
+        });
+        r.passages.push(Passage {
+            kind: "outdoors",
+            name: spot.name.clone(),
+            at: before(LINE),
+            way: frame.into.map(|v| -v),
+            half,
+            to: (before(-LINE - 1.0), yaw + std::f32::consts::PI),
+            hours: 0.0,
+            source,
+        });
+        rooms.push(Room {
+            id: spot.id.clone(),
+            name: spot.name.clone(),
+            kind: spot.kind.clone(),
+            solids: Solids::new(&things),
+            things,
+            keeper,
+            house,
+        });
+    }
+    rooms
+}
+
+fn furnish(
+    f: &Frame,
+    house: &Thing,
+    Building { wall, door, .. }: Building,
+    what: Use,
+    source: SourceId,
+    dice: &mut Dice,
+) -> (Vec<Thing>, Person) {
+    let shell = Thing {
+        stand: Stand::Room { wall, door },
+        w: house.w - 2.0 * WALL,
+        d: house.d - 2.0 * WALL,
+        high: HIGH,
+        source,
+        ..*house
+    };
+    let mut t = Furnishing {
+        frame: f,
+        source,
+        things: vec![shell],
+        taken: vec![],
+    };
+    // The counter is at the back, a little to one side, with somebody behind it and shelves behind them.
+    let long = (f.half * if what == Use::Lender { 1.3 } else { 0.9 }).clamp(1.6, 6.0);
+    let side = if dice.chance(0.5) { 1.0 } else { -1.0 };
+    let b = side * (f.half - WALL - long / 2.0 - 0.9).max(0.0) * 0.6;
+    let back = f.deep - WALL;
+    let counter = [b, back - 1.65];
+    t.put(Furniture::Counter, counter, [long, 0.6, 1.05], Faces::Door);
+    t.put(
+        Furniture::Shelf,
+        [b, back - 0.2],
+        [long, 0.4, 2.55],
+        Faces::Door,
+    );
+    let keeper = Person {
+        at: f.at(b, back - 0.9),
+        way: f.into.map(|v| -v),
+        look: (dice.roll() * f32::from(LOOKS)) as u8,
+        step: false,
+        stays: true,
+    };
+    t.keep_free([b, back - 0.9], [long / 2.0 + 0.9, 0.45]);
+    let hearth = [2.0, 0.7, HIGH];
+    let right = side < 0.0;
+    let place = |right: bool, d: f32| {
+        if right {
+            f.half - WALL - d / 2.0
+        } else {
+            d / 2.0 + WALL - f.half
+        }
+    };
+    let faces = |right: bool| if right { Faces::Left } else { Faces::Right };
+    match what {
+        Use::Inn => {
+            t.put(
+                Furniture::Hearth,
+                [place(right, 0.7), f.deep * 0.5],
+                hearth,
+                faces(right),
+            );
+            t.tables(12);
+        }
+        Use::Hostel => {
+            t.along_wall(Furniture::Bed, right, [2.0, 1.0, 0.55], 0.5);
+            t.put(
+                Furniture::Hearth,
+                [place(!right, 0.7), f.deep * 0.45],
+                hearth,
+                faces(!right),
+            );
+            t.tables(2);
+        }
+        Use::Shop => {
+            t.along_wall(Furniture::Shelf, true, [1.8, 0.4, 2.55], 0.2);
+            t.along_wall(Furniture::Barrel, false, [0.7, 0.7, 0.95], 0.1);
+            t.tables(1);
+        }
+        Use::Workshop => {
+            t.put(
+                Furniture::Hearth,
+                [place(right, 0.7), f.deep * 0.5],
+                hearth,
+                faces(right),
+            );
+            t.along_wall(Furniture::Barrel, !right, [0.7, 0.7, 0.95], 0.5);
+            let bench = [2.2f32.min(f.half), 0.9, 0.9];
+            let benches = (f.half / 3.4).floor().max(1.0);
+            for k in 0..benches as i32 {
+                let b = ((k as f32 + 0.5) / benches * 2.0 - 1.0) * f.half;
+                t.put(Furniture::Counter, [b, f.deep * 0.48], bench, Faces::Door);
+            }
+        }
+        Use::Lender => {
+            t.along_wall(Furniture::Shelf, right, [1.8, 0.4, 2.55], 0.4);
+            t.tables(1);
+        }
+        Use::Hall => {
+            t.along_wall(Furniture::Shelf, right, [1.8, 0.4, 2.55], 1.4);
+            t.tables(8);
+        }
+    }
+    (t.things, keeper)
+}
+
+impl Room {
+    /// Is a spot within the walls of its house?
+    fn holds(&self, p: V2) -> bool {
+        let t = &self.house;
+        let (s, c) = t.turn.sin_cos();
+        let d = [p[0] - t.x, p[1] - t.z];
+        let own = [d[0] * c + d[1] * s, d[1] * c - d[0] * s];
+        own[0].abs() < t.w / 2.0 && own[1].abs() < t.d / 2.0
+    }
+
+    /// Where somebody has to stand who would be in its walls or its furniture.
+    fn push_out(&self, p: V2, body: f32) -> Option<V2> {
+        let t = &self.house;
+        let (s, c) = t.turn.sin_cos();
+        let d = [p[0] - t.x, p[1] - t.z];
+        let own = [d[0] * c + d[1] * s, d[1] * c - d[0] * s];
+        let most = [t.w, t.d].map(|v| v / 2.0 - WALL - body);
+        let near = [0, 1].map(|i| own[i].clamp(-most[i], most[i]));
+        if near != own {
+            // A hair farther in, so that it doesn't happen again at once.
+            let near = near.map(|v| v * 0.9999);
+            return Some([
+                t.x + near[0] * c - near[1] * s,
+                t.z + near[0] * s + near[1] * c,
+            ]);
+        }
+        self.solids
+            .near(p, body)
+            .find_map(|s: &Solid| s.push_out(p, body))
+    }
+}
+
+impl Town {
+    /// Where one stands who has just come in to a named house, and which way one looks.
+    pub fn enter(&self, id: &str) -> Option<(V2, f32)> {
+        let room = self.rooms.iter().position(|r| r.id == id)?;
+        let ways = self.passages.iter().map(|p| p.to);
+        ways.into_iter().find(|to| self.room_at(to.0) == Some(room))
+    }
+
+    /// The number of the room a spot is in.
+    pub fn room_at(&self, p: V2) -> Option<usize> {
+        self.rooms.iter().position(|r| r.holds(p))
+    }
+
+    /// Where a walker this wide is pushed to by what stands here, in the street or in a room.
+    pub fn push_out(&self, p: V2, body: f32) -> Option<V2> {
+        match self.room_at(p) {
+            Some(n) => self.rooms[n].push_out(p, body),
+            None => self.solids.near(p, body).find_map(|s| s.push_out(p, body)),
+        }
+    }
+
+    /// Can one stand on the ground here? What stands on it doesn't count.
+    pub fn holds(&self, p: V2) -> bool {
+        self.room_at(p).is_some() || self.ground.at(p[0], p[1]).walkable()
+    }
+
+    /// Is there neither sky nor weather here?
+    pub fn indoors(&self, p: V2) -> bool {
+        self.plan.indoors(p) || self.room_at(p).is_some()
+    }
+}

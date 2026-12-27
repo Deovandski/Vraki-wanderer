@@ -101,8 +101,7 @@ pub fn screen(w: &Wanderer) -> String {
 
 fn looked_at(town: &Town, hit: Hit) -> Vec<Line> {
     let (source, what, far, extra) = match hit {
-        Hit::Thing(n, far) => {
-            let t = &town.things[n];
+        Hit::Thing(t, far) => {
             let what = match t.stand {
                 Stand::Building(b) => {
                     format!("a building, {} roof, {:?} walls", b.roof.name(), b.wall).to_lowercase()
@@ -127,6 +126,8 @@ fn looked_at(town: &Town, hit: Hit) -> Vec<Line> {
                 Stand::LiftShaft => "the shaft of the elevators".into(),
                 Stand::Lift => "an elevator".into(),
                 Stand::Ferry => "a boat".into(),
+                Stand::Room { .. } => "a room".into(),
+                Stand::Furniture(f) => format!("a {f:?}").to_lowercase(),
                 Stand::Stairs { up: true } => "stairs up".into(),
                 Stand::Stairs { up: false } => "stairs down".into(),
                 Stand::GreatTree => "a great tree".into(),

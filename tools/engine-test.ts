@@ -120,6 +120,16 @@ for (const [id, name] of spots) {
   w.paint();
 }
 assert.equal(w.visit('nowhere'), false);
+// Straight ahead from where one looks at the inn is its door, and behind it the room.
+const inn = spots.find((s) => s[2] === 'inn')!;
+assert.ok(w.visit(inn[0]));
+const indoors = () => w.near().split('\t')[2] === 'outdoors';
+for (let n = 0; n < 400 && !indoors(); n++) w.go(0.1, 1, 0, 0, false);
+assert.ok(indoors(), `one can walk into ${inn[1]}`);
+w.paint();
+assert.match(w.debug(), /a (room|counter|table|stool|shelf|hearth|person)|the ground/);
+w.go(0.1, 0, 0, Math.PI, false);
+console.log(`cocona-island: walked into ${inn[1]}`);
 const hour = Number(w.time().slice(0, 2));
 w.pass(3);
 assert.equal(Number(w.time().slice(0, 2)), (hour + 3) % 24);

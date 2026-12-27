@@ -235,15 +235,14 @@ fn sprite(p: &mut Page<'_>, s: Sprite) {
         Sprite::Bush => p.each(|x, y| {
             let (dx, dy) = (x as f32 - 15.5, y as f32 - 22.0);
             let lump = ((x / 4 * 7) % 5) as f32;
-            (dx * dx / 230.0 + dy * dy / (110.0 + lump * 12.0) < 1.0 && y > 9).then(|| {
-                if (x * 5 + y * 3) % 17 == 0 {
-                    0x8fd05a
-                } else if dx + dy > 8.0 {
-                    0x357a40
-                } else {
-                    0x4c8c40
-                }
-            })
+            let leaf = if (x * 5 + y * 3) % 17 == 0 {
+                0x8fd05a
+            } else if dx + dy > 8.0 {
+                0x357a40
+            } else {
+                0x4c8c40
+            };
+            (dx * dx / 230.0 + dy * dy / (110.0 + lump * 12.0) < 1.0 && y > 9).then_some(leaf)
         }),
         Sprite::Stall => {
             p.block(2, 21, 29, 31, WOOD);
@@ -280,15 +279,14 @@ fn crown(p: &mut Page<'_>, base: u32, shade: u32, light: u32, trunk: u32) {
         let (x, y) = (x & !1, y & !1);
         let (dx, dy) = (x as f32 - 14.5, y as f32 - 12.0);
         let lump = ((x * 3 + y * 7) % 11) as f32;
-        (dx * dx / 225.0 + dy * dy / 150.0 < 1.0 - lump * 0.012 && y < 26).then(|| {
-            if (x / 2 * 7 + y / 2 * 5) % 23 == 0 {
-                light
-            } else if dx + dy > 5.0 || (x / 2 + y / 2 * 3) % 13 == 0 {
-                shade
-            } else {
-                base
-            }
-        })
+        let leaf = if (x / 2 * 7 + y / 2 * 5) % 23 == 0 {
+            light
+        } else if dx + dy > 5.0 || (x / 2 + y / 2 * 3) % 13 == 0 {
+            shade
+        } else {
+            base
+        };
+        (dx * dx / 225.0 + dy * dy / 150.0 < 1.0 - lump * 0.012 && y < 26).then_some(leaf)
     });
 }
 

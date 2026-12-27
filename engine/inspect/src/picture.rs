@@ -1,7 +1,7 @@
 //! Pictures of a town, painted without a graphics card.
 
 use crate::files::Files;
-use look::{Camera, LINES, Light, Scene};
+use look::{Camera, LINES, Light, Mesh, Scene};
 use soft::Soft;
 use std::fs::File;
 use std::io::BufWriter;
@@ -56,9 +56,12 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
         &sky,
         &sky.over(day, plan.on_map(f64::from(x), f64::from(z), per_pixel)),
     );
-    soft.paint(&scene, &camera, &light);
+    let seconds = f64::from(env("SECONDS", 0.0));
+    let people = scene.town.people([x, z], 160.0, seconds, env("HOUR", 12.0));
+    let people = Mesh::of_people(&people, [x, z]);
+    soft.paint(&scene, &people, &camera, &light);
     let started = Instant::now();
-    soft.paint(&scene, &camera, &light);
+    soft.paint(&scene, &people, &camera, &light);
     println!(
         "{file}: {id} from {x:.0}, {z:.0}, {} triangles in sight, painted in {:.1} ms",
         soft.triangles,

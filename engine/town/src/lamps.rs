@@ -1,0 +1,60 @@
+//! Fost lamps along the streets.
+//!
+//! The World Lore has the lamps (Natural and Crafted Resources.md: fost stones in glass and wood, lit by salt water, used
+//! at night, and beasts keep away from them). That a city sets them along its streets is this engine's own rule.
+
+use crate::geometry::walk;
+use crate::raise::{BODY, Raising};
+use crate::solid::Solids;
+use crate::thing::{Sprite, Stand, Thing};
+
+/// How far it is from one lamp to the next, which stands on the other side.
+const APART: f32 = 26.0;
+const HIGH: f32 = 3.4;
+
+pub(crate) fn light(r: &mut Raising<'_>) {
+    let solids = Solids::new(&r.things);
+    let mut lamps: Vec<Thing> = vec![];
+    let streets = r.streets.clone();
+    for s in streets.iter().filter(|s| s.is_street()) {
+        let mut found = vec![];
+        let mut left = false;
+        walk(&s.line, APART, |p, way, _| {
+            left = !left;
+            let out = (s.half + 0.7) * if left { 1.0 } else { -1.0 };
+            found.push([p[0] - way[1] * out, p[1] + way[0] * out]);
+        });
+        let fits = |at: &[f32; 2]| {
+            let kind = r.ground.at(at[0], at[1]);
+            // Off the wagons' way, and with room to walk around it.
+            kind.walkable()
+                && kind != crate::Kind::Street
+                && solids.clear(*at, 2.0 * BODY + 0.3)
+                && lamps
+                    .iter()
+                    .all(|l| (l.x - at[0]).hypot(l.z - at[1]) > APART * 0.4)
+        };
+        let found: Vec<_> = found.into_iter().filter(fits).collect();
+        if found.is_empty() {
+            continue;
+        }
+        let source = r.rule(
+            None,
+            &s.id,
+            "a fost lamp",
+            "one every 26 metres, on both sides of a city's streets in turn",
+        );
+        lamps.extend(found.into_iter().map(|[x, z]| Thing {
+            stand: Stand::Sprite(Sprite::Lamp),
+            x,
+            z,
+            w: HIGH,
+            d: 0.0,
+            turn: 0.0,
+            high: HIGH,
+            source,
+            lot: None,
+        }));
+    }
+    r.things.extend(lamps);
+}

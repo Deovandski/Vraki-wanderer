@@ -6,7 +6,7 @@ mod gl;
 
 use atlas::{Calendar, Layout, Looks, Scenery, Sky, View};
 use gl::GlPainter;
-use look::{Camera, LINES, Light, Scene, textures};
+use look::{Camera, LINES, Light, Mesh, Scene, textures};
 use soft::Soft;
 use std::collections::HashMap;
 use town::{Country, Mark};
@@ -35,6 +35,8 @@ pub struct Wanderer {
     raised_in: f64,
     far: f32,
     steady: bool,
+    /// Seconds since the visit began, which the people in the street go by.
+    lived: f64,
 }
 
 /// What `inspect pack` wrote about the whole world, `country.json`.
@@ -92,6 +94,7 @@ impl Wanderer {
             raised_in: 0.0,
             far: FAR,
             steady: false,
+            lived: 0.0,
         })
     }
 
@@ -170,6 +173,7 @@ impl Wanderer {
         };
         self.walker.go(&scene.town, &intent, seconds);
         self.clock.go_on(seconds.min(1.0));
+        self.lived += seconds.min(1.0);
     }
 
     /// Paints a picture.
@@ -179,10 +183,11 @@ impl Wanderer {
         let Some(scene) = &self.scene else {
             return Ok(());
         };
+        let people = Mesh::of_people(&self.people(), self.walker.at.map(|v| v as f32));
         match &mut self.painter {
-            Painter::Gl(gl) => gl.paint(scene, &camera, &light),
+            Painter::Gl(gl) => gl.paint(scene, &people, &camera, &light),
             Painter::Soft(soft, canvas) => {
-                soft.paint(scene, &camera, &light);
+                soft.paint(scene, &people, &camera, &light);
                 let picture = wasm_bindgen::Clamped(&soft.picture[..]);
                 let image = ImageData::new_with_u8_clamped_array(picture, soft.width as u32)?;
                 canvas.put_image_data(&image, 0.0, 0.0)
@@ -362,7 +367,19 @@ impl Wanderer {
     }
 }
 
+/// How far away one still sees people: farther than this they would be a pixel or two.
+const PEOPLE_FAR: f32 = 160.0;
+
 impl Wanderer {
+    /// Everybody near enough to be seen.
+    fn people(&self) -> Vec<town::Person> {
+        let at = self.walker.at.map(|v| v as f32);
+        self.scene.as_ref().map_or_else(Vec::new, |s| {
+            s.town
+                .people(at, PEOPLE_FAR, self.lived, self.clock.hour as f32)
+        })
+    }
+
     /// What day it is, on the Atlas's count.
     fn date(&self) -> f64 {
         self.heavens.first + f64::from(self.clock.day) + self.clock.hour / 24.0

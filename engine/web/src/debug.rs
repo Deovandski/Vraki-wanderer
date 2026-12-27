@@ -65,6 +65,7 @@ pub fn screen(w: &Wanderer) -> String {
             format!("sun {sun:.0}° high, moon {moon:.0}° high and {lit:.0}% lit")
         }),
         ("things", format!("{}", town.things.len())),
+        ("people", format!("{} within 160 m", w.people().len())),
     ];
     let mut out = String::new();
     let mut tell = |side: &str, lines: Vec<Line>| {

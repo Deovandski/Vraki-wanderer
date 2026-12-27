@@ -132,3 +132,23 @@ fn one_can_go_straight_to_every_place_of_a_town() {
         assert!(town.visit("nowhere").is_none());
     }
 }
+
+#[test]
+fn the_same_second_finds_the_same_people() {
+    let town = sanbi(&read("drafts/layouts/sanbi.json"), &country());
+    let (at, _) = town.start;
+    let noon = |seconds: f64| town.people(at, 160.0, seconds, 12.0);
+    assert_eq!(noon(90.0), noon(90.0));
+    assert!(noon(0.0).len() > 8, "people are out at the fountain");
+    let night = town.people(at, 160.0, 90.0, 2.0).len();
+    assert!(
+        night * 3 < noon(90.0).len(),
+        "few are out at night: {night}"
+    );
+    for second in 0..60 {
+        for p in noon(f64::from(second)) {
+            assert!(town.solids.clear(p.at, 0.3), "nobody walks through a wall");
+            assert!(town.ground.at(p.at[0], p.at[1]).walkable());
+        }
+    }
+}

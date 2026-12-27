@@ -1,7 +1,7 @@
 //! The small pictures on walls, roofs and sprites, drawn by code.
 
 use crate::palette::{DARK, LAMPLIGHT, TIMBER, Tones, WINDOW, WOOD, roof, wall};
-use town::{Roof, Sprite, Wall};
+use town::{LOOKS, Roof, Sprite, Wall};
 
 /// How many texels a texture has each way.
 pub const TEXELS: usize = 32;
@@ -73,6 +73,8 @@ pub enum Layer {
     Hat,
     /// A mill wheel. One sees through it.
     Wheel,
+    /// Somebody in the street: which look they have, which foot is in front, and whether one sees their back.
+    Person(u8, bool, bool),
     /// A flat picture.
     Sprite(Sprite),
 }
@@ -81,8 +83,10 @@ const WALLS: usize = Wall::ALL.len();
 const ROOFS: usize = Roof::ALL.len();
 const PLAIN: usize = 3 * WALLS + ROOFS;
 
+const PEOPLE: usize = 4 * LOOKS as usize;
+
 /// How many textures there are.
-pub const LAYERS: usize = PLAIN + 31 + Sprite::ALL.len();
+pub const LAYERS: usize = PLAIN + 31 + PEOPLE + Sprite::ALL.len();
 
 impl Layer {
     /// Its place in [`textures`].
@@ -120,7 +124,10 @@ impl Layer {
             Layer::Cloth => PLAIN + 28,
             Layer::Hat => PLAIN + 29,
             Layer::Wheel => PLAIN + 30,
-            Layer::Sprite(s) => PLAIN + 31 + s as usize,
+            Layer::Person(look, step, back) => {
+                PLAIN + 31 + 4 * (look % LOOKS) as usize + 2 * back as usize + step as usize
+            }
+            Layer::Sprite(s) => PLAIN + 31 + PEOPLE + s as usize,
         }
     }
 }
@@ -301,6 +308,15 @@ pub fn textures() -> Vec<u8> {
     });
     tastyleaf(&mut on);
     landmarks(&mut on);
+    for look in 0..LOOKS {
+        for step in [false, true] {
+            for back in [false, true] {
+                on(Layer::Person(look, step, back), &|p| {
+                    person(p, look, step, back)
+                });
+            }
+        }
+    }
     for s in Sprite::ALL {
         on(Layer::Sprite(s), &|p| sprite(p, s));
     }
@@ -339,6 +355,38 @@ fn tastyleaf(on: &mut Draw<'_>) {
     on(Layer::LeavesBelow, &|p| {
         leaves(p, [0x3a8fb7, 0x5cb8dc, 0x2f7596]);
     });
+}
+
+/// Somebody walking, in the coats, hair and skin of the Atlas's `creatures.ts`.
+fn person(p: &mut Page<'_>, look: u8, step: bool, back: bool) {
+    const COATS: [u32; 6] = [0xb8443c, 0x3d6f8f, 0x4f8a4a, 0xc9973a, 0x7a559b, 0xe8e0cf];
+    const HAIR: [u32; 6] = [0x2a1d16, 0x6b4423, 0xc08a3e, 0x1d1d26, 0x8e8e96, 0x7c3422];
+    const SKIN: [u32; 6] = [0xe0ac7e, 0x9a6440, 0xf0c8a0, 0x6e4630, 0xc98d5c, 0xe0ac7e];
+    const LEGS: u32 = 0x2e2a38;
+    let n = usize::from(look) % 6;
+    let (coat, hair, skin) = (COATS[n], HAIR[n], SKIN[n]);
+    let shade = (coat >> 1) & 0x7f7f7f;
+    // The head, with hair over it and down one side.
+    p.block(13, 1, 18, 8, skin);
+    p.block(12, 0, 19, 3, hair);
+    p.block(12, 4, 13, 6, hair);
+    if back {
+        p.block(12, 0, 19, 6, hair);
+    } else {
+        p.block(16, 5, 16, 5, DARK);
+        p.block(18, 5, 18, 5, DARK);
+    }
+    // The coat, its belt, and the arms, which swing against the legs.
+    p.block(11, 9, 20, 21, coat);
+    p.block(11, 16, 20, 16, shade);
+    let (left, right) = if step { (16, 19) } else { (19, 16) };
+    p.block(9, 10, 10, left, coat);
+    p.block(9, left + 1, 10, left + 2, skin);
+    p.block(21, 10, 22, right, coat);
+    p.block(21, right + 1, 22, right + 2, skin);
+    let (left, right) = if step { (31, 28) } else { (28, 31) };
+    p.block(12, 22, 14, left, LEGS);
+    p.block(17, 22, 19, right, LEGS);
 }
 
 /// Smaller landmarks, in the colours of the Atlas's `landmarks.ts` and `sprites.ts`.

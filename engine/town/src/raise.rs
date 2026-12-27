@@ -3,10 +3,11 @@
 use crate::dice::Drift;
 use crate::geometry::{V2, gap, inside, middle, nearest_on, walk};
 use crate::ground::{Ground, Kind, distances};
+use crate::people::Path;
 use crate::plan::Plan;
 use crate::solid::Solids;
 use crate::thing::{Building, Roof, Source, SourceId, Sprite, Stand, Thing, Wall};
-use crate::{Dice, city, plants};
+use crate::{Dice, city, lamps, plants};
 use atlas::{Layout, Look, Looks, Origin, Part, Refused, Scenery, View};
 use std::collections::HashMap;
 
@@ -74,6 +75,8 @@ pub struct Town {
     sources: Vec<Source>,
     laid: Vec<Laid>,
     country: SourceId,
+    /// Where its people walk.
+    pub(crate) paths: Vec<Path>,
 }
 
 impl Town {
@@ -272,6 +275,7 @@ pub fn raise(layout: &Layout, view: Option<&View>, country: &Country) -> Result<
     let spots = r.stand_places();
     if !village {
         city::fill(&mut r);
+        lamps::light(&mut r);
     }
     plants::plant(&mut r);
     Ok(r.finish(spots, from_map))
@@ -1203,6 +1207,21 @@ impl Raising<'_> {
             })
             .collect();
         let start = self.start(&spots, &solids);
+        let streets = self.streets.iter().map(|s| {
+            let family = self.dice(&format!("{}/people", s.id));
+            Path::street(s.line.clone(), s.half, family)
+        });
+        // People gather where there is something to see or to buy.
+        let squares = spots.iter().filter_map(|m| {
+            let family = self.dice(&format!("{}/people", m.id));
+            let what = self.things.iter().find(|t| t.source == m.source)?;
+            match what.stand {
+                Stand::Fountain => Some(Path::around([what.x, what.z], 13.0, family)),
+                Stand::Sprite(Sprite::Stall) => Some(Path::around(m.at, 11.0, family)),
+                _ => None,
+            }
+        });
+        let paths = streets.chain(squares).collect();
         let exits = exits
             .into_iter()
             .map(|(at, e)| {
@@ -1231,6 +1250,7 @@ impl Raising<'_> {
             sources: self.sources,
             laid: self.laid,
             country,
+            paths,
         }
     }
 }

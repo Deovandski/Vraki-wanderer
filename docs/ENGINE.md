@@ -69,6 +69,12 @@ Metres. x to the east, z to the south, y up. A turn of 0 looks north and goes cl
 | Add a key | One line in `src/scripts/walk/keys.ts`, and what it does in `main.ts`. The list on the screen follows by itself |
 | Add a button or anything else around the picture | `src/pages/walk.astro` and `src/scripts/walk/`. The engine has no words and knows no keys |
 
+## People and lamps
+
+Nobody in the street is stored. Everybody has a name (their street and a number), and `Town::people` works out from it and from the seconds gone by where they are, so the same second always finds the same people in the same places. Only those within 160 metres are worked out. Few are out at night. The painters get them as one more mesh, made anew for every picture (`Mesh::of_people`), and everything else stays in its squares.
+
+Their coats, hair and skin are the colours of the Atlas's `creatures.ts`. How many there are, and the fost lamps along a city's streets (`town/src/lamps.rs`), are this engine's own rules, and the debug screen says so of a lamp.
+
 ## When a picture looks wrong
 
 The whole map (**M**) has a dot for every place the Atlas names in a town. `Town::visit` picks where one stands to look at it: before its door, as far back as the way is free, up to where all of it is in sight. A place that stands in the water is looked at from the nearest dry ground.

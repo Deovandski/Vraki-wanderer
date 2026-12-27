@@ -49,8 +49,8 @@ impl Soft {
         self.squares.len()
     }
 
-    /// Paints a scene.
-    pub fn paint(&mut self, scene: &Scene, camera: &Camera, light: &Light) {
+    /// Paints a scene, with what moves in it.
+    pub fn paint(&mut self, scene: &Scene, moving: &Mesh, camera: &Camera, light: &Light) {
         self.sky_and_ground(scene, camera, light);
         let seen = scene.in_sight(camera);
         if self.squares.len() + seen.len() > KEPT {
@@ -66,6 +66,10 @@ impl Soft {
             }
         }
         self.squares = squares;
+        self.triangles += moving.triangles();
+        for t in moving.corners.as_chunks::<3>().0 {
+            self.triangle(t, camera, light);
+        }
     }
 
     fn sky_and_ground(&mut self, scene: &Scene, camera: &Camera, light: &Light) {

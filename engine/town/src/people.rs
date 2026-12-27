@@ -1,0 +1,168 @@
+//! Who walks in the streets.
+//!
+//! Nobody is stored, and nobody takes a turn. Everybody has a name (their street and a number), the name decides where
+//! they walk and how fast, and the time says how far they have come. So the same second always finds the same people in
+//! the same places, and a town of thousands costs nothing until somebody stands near enough to see them.
+//!
+//! How many there are, and that they go up and down one street or around one square, is this engine's own rule.
+
+use crate::dice::Dice;
+use crate::geometry::{V2, along, gap, length};
+use crate::raise::{BODY, Town};
+
+/// A street, as the people in it need it.
+#[derive(Debug, Clone)]
+pub(crate) struct Path {
+    pub line: Vec<V2>,
+    pub half: f32,
+    pub long: f32,
+    /// How many metres of it there are for each of its people.
+    pub apart: f32,
+    pub family: Dice,
+}
+
+impl Path {
+    /// Up and down a street.
+    pub fn street(line: Vec<V2>, half: f32, family: Dice) -> Path {
+        let long = length(&line);
+        Path {
+            line,
+            half,
+            long,
+            apart: 16.0,
+            family,
+        }
+    }
+
+    /// Around something people gather at: a fountain, or the stalls of a market.
+    pub fn around(m: V2, r: f32, family: Dice) -> Path {
+        const CORNERS: u8 = 16;
+        let line = (0..=CORNERS)
+            .map(|n| (f32::from(n) / f32::from(CORNERS) * std::f32::consts::TAU).sin_cos())
+            .map(|(s, c)| [m[0] + c * r, m[1] + s * r])
+            .collect();
+        Path {
+            apart: 6.0,
+            ..Path::street(line, r * 0.35, family)
+        }
+    }
+}
+
+/// Somebody in the street.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Person {
+    /// Where they are.
+    pub at: V2,
+    /// Which way they walk, one metre long.
+    pub way: V2,
+    /// Which of the looks they have: a coat, hair and skin that belong together.
+    pub look: u8,
+    /// Which foot is in front.
+    pub step: bool,
+}
+
+/// How many looks there are.
+pub const LOOKS: u8 = 6;
+/// How long a step is.
+const STRIDE: f32 = 0.7;
+
+/// How many of a town's people are out at an hour of the day, from 0 to 1: few at night, most by day.
+fn out(hour: f32) -> f32 {
+    let up = ((hour - 5.0) / 3.0).clamp(0.0, 1.0);
+    let down = ((22.5 - hour) / 4.0).clamp(0.0, 1.0);
+    0.06 + 0.94 * up.min(down)
+}
+
+impl Town {
+    /// Everybody within `far` metres of a spot: `seconds` after the visit began, at an `hour` of the day.
+    pub fn people(&self, from: V2, far: f32, seconds: f64, hour: f32) -> Vec<Person> {
+        let mut found = vec![];
+        let awake = out(hour);
+        for p in &self.paths {
+            if !near(&p.line, from, far) {
+                continue;
+            }
+            for n in 0..(p.long / p.apart) as i64 {
+                let mut dice = p.family.numbered([n, 0, 0]);
+                if !dice.chance(awake) {
+                    continue;
+                }
+                let pace = dice.between(0.9, 1.5);
+                let side = dice.between(-0.8, 0.8) * p.half;
+                let look = (dice.roll() * f32::from(LOOKS)) as u8;
+                // Up the street and down again, from a place of their own.
+                let gone = f64::from(dice.roll() * 2.0 * p.long) + seconds * f64::from(pace);
+                let gone = (gone % f64::from(2.0 * p.long)) as f32;
+                let (on, back) = if gone < p.long {
+                    (gone, 1.0)
+                } else {
+                    (2.0 * p.long - gone, -1.0)
+                };
+                let Some((m, way)) = spot(&p.line, on) else {
+                    continue;
+                };
+                // Everybody keeps to one side, and changes it where they turn round.
+                let side = side * back;
+                let at = [m[0] - way[1] * side, m[1] + way[0] * side];
+                if gap(at, from) < far
+                    && self.ground.at(at[0], at[1]).walkable()
+                    && self.solids.clear(at, BODY)
+                {
+                    let step = (gone / STRIDE) as i64 % 2 == 0;
+                    let way = way.map(|v| v * back);
+                    found.push(Person {
+                        at,
+                        way,
+                        look,
+                        step,
+                    });
+                }
+            }
+        }
+        found
+    }
+}
+
+/// Does any of a line come this near?
+fn near(line: &[V2], p: V2, far: f32) -> bool {
+    line.windows(2).any(|s| {
+        [0, 1].iter().all(|i| {
+            let (low, high) = (s[0][*i].min(s[1][*i]), s[0][*i].max(s[1][*i]));
+            p[*i] > low - far && p[*i] < high + far
+        })
+    })
+}
+
+/// Where one is this far along a line, and which way it goes there.
+fn spot(line: &[V2], on: f32) -> Option<(V2, V2)> {
+    let mut done = 0.0;
+    for s in line.windows(2) {
+        let long = gap(s[0], s[1]);
+        if long > 1e-4 && on <= done + long {
+            let way = [(s[1][0] - s[0][0]) / long, (s[1][1] - s[0][1]) / long];
+            return Some((along(s[0], s[1], (on - done) / long), way));
+        }
+        done += long;
+    }
+    None
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn most_people_are_out_by_day_and_few_at_night() {
+        assert!(out(12.0) > 0.99);
+        assert!(out(2.0) < 0.1);
+        assert!(out(6.5) > out(5.5));
+    }
+
+    #[test]
+    fn one_goes_along_every_part_of_a_line() {
+        let line = [[0.0, 0.0], [10.0, 0.0], [10.0, 5.0]];
+        assert_eq!(spot(&line, 4.0), Some(([4.0, 0.0], [1.0, 0.0])));
+        assert_eq!(spot(&line, 12.0), Some(([10.0, 2.0], [0.0, 1.0])));
+        assert_eq!(spot(&line, 16.0), None);
+    }
+}

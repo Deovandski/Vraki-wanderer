@@ -1,7 +1,8 @@
 //! The WebGL 2 painter: one draw for the sky and the ground, and one for each square of the town in sight.
 
 use look::{
-    Camera, LAYERS, LINES, Light, MOON_SIZE, SUN_SIZE, Scene, Square, TEXELS, palette, textures,
+    Camera, LAYERS, LINES, Light, MOON_SIZE, Mesh, SUN_SIZE, Scene, Square, TEXELS, palette,
+    textures,
 };
 use std::collections::{HashMap, hash_map::Entry};
 use town::Kind;
@@ -37,6 +38,8 @@ pub struct GlPainter {
     textures: WebGlTexture,
     kinds: Option<WebGlTexture>,
     pieces: HashMap<Square, Piece>,
+    /// What moves: filled anew for every picture.
+    moving: Piece,
     /// How many triangles the last picture had in sight.
     pub triangles: usize,
     /// How many draws it took.
@@ -73,6 +76,7 @@ impl GlPainter {
         )?;
         let empty = gl.create_vertex_array().ok_or("no vertex array")?;
         let textures = Self::skins(&gl)?;
+        let moving = Piece::new(&gl, &Mesh::default())?;
         gl.use_program(Some(&ground.program));
         let tones: Vec<f32> = Kind::ALL
             .iter()
@@ -94,6 +98,7 @@ impl GlPainter {
             textures,
             kinds: None,
             pieces: HashMap::new(),
+            moving,
             triangles: 0,
             draws: 0,
         })
@@ -154,7 +159,13 @@ impl GlPainter {
         self.gl.delete_texture(self.kinds.take().as_ref());
     }
 
-    pub fn paint(&mut self, scene: &Scene, camera: &Camera, light: &Light) -> Result<(), JsValue> {
+    pub fn paint(
+        &mut self,
+        scene: &Scene,
+        moving: &Mesh,
+        camera: &Camera,
+        light: &Light,
+    ) -> Result<(), JsValue> {
         let gl = self.gl.clone();
         gl.viewport(0, 0, self.canvas.width() as i32, LINES as i32);
         gl.clear_depth(1.0);
@@ -204,12 +215,19 @@ impl GlPainter {
                 Entry::Vacant(_) if may_make == 0 => continue,
                 Entry::Vacant(place) => {
                     may_make -= 1;
-                    place.insert(Piece::new(&gl, scene, s)?)
+                    place.insert(Piece::new(&gl, &scene.mesh(s))?)
                 }
             };
             gl.bind_vertex_array(Some(&piece.list));
             gl.draw_arrays(Gl::TRIANGLES, 0, piece.count);
             self.triangles += piece.count as usize / 3;
+            self.draws += 1;
+        }
+        if !moving.corners.is_empty() {
+            self.moving.fill(&gl, moving, Gl::DYNAMIC_DRAW);
+            gl.bind_vertex_array(Some(&self.moving.list));
+            gl.draw_arrays(Gl::TRIANGLES, 0, self.moving.count);
+            self.triangles += moving.triangles();
             self.draws += 1;
         }
         gl.bind_vertex_array(None);
@@ -268,20 +286,11 @@ impl Program {
 }
 
 impl Piece {
-    fn new(gl: &Gl, scene: &Scene, square: Square) -> Result<Piece, JsValue> {
-        let mesh = scene.mesh(square);
-        let mut bytes = Vec::with_capacity(mesh.corners.len() * CORNER as usize);
-        for v in &mesh.corners {
-            for f in v.at.iter().chain(&v.uv).chain([&v.side]) {
-                bytes.extend(f.to_le_bytes());
-            }
-            bytes.extend([v.layer, (v.shade * 255.0) as u8, 0, 0]);
-        }
+    fn new(gl: &Gl, mesh: &Mesh) -> Result<Piece, JsValue> {
         let list = gl.create_vertex_array().ok_or("no vertex array")?;
         gl.bind_vertex_array(Some(&list));
         let corners = gl.create_buffer().ok_or("no buffer")?;
         gl.bind_buffer(Gl::ARRAY_BUFFER, Some(&corners));
-        gl.buffer_data_with_u8_array(Gl::ARRAY_BUFFER, &bytes, Gl::STATIC_DRAW);
         for (n, size, kind, at) in [
             (0, 3, Gl::FLOAT, 0),
             (1, 2, Gl::FLOAT, 12),
@@ -291,11 +300,27 @@ impl Piece {
             gl.enable_vertex_attrib_array(n);
             gl.vertex_attrib_pointer_with_i32(n, size, kind, false, CORNER, at);
         }
-        Ok(Piece {
+        let mut piece = Piece {
             corners,
             list,
-            count: mesh.corners.len() as i32,
-        })
+            count: 0,
+        };
+        piece.fill(gl, mesh, Gl::STATIC_DRAW);
+        Ok(piece)
+    }
+
+    /// Puts other triangles in it.
+    fn fill(&mut self, gl: &Gl, mesh: &Mesh, how: u32) {
+        let mut bytes = Vec::with_capacity(mesh.corners.len() * CORNER as usize);
+        for v in &mesh.corners {
+            for f in v.at.iter().chain(&v.uv).chain([&v.side]) {
+                bytes.extend(f.to_le_bytes());
+            }
+            bytes.extend([v.layer, (v.shade * 255.0) as u8, 0, 0]);
+        }
+        gl.bind_buffer(Gl::ARRAY_BUFFER, Some(&self.corners));
+        gl.buffer_data_with_u8_array(Gl::ARRAY_BUFFER, &bytes, how);
+        self.count = mesh.corners.len() as i32;
     }
 }
 

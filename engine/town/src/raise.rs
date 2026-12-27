@@ -8,6 +8,7 @@ use crate::solid::Solids;
 use crate::thing::{Building, Roof, Source, SourceId, Sprite, Stand, Thing, Wall};
 use crate::{Dice, city, plants};
 use atlas::{Layout, Look, Looks, Origin, Part, Refused, Scenery, View};
+use std::collections::HashMap;
 
 /// What the Atlas says about the whole world, which every town is raised in.
 #[derive(Debug, Clone)]
@@ -16,6 +17,8 @@ pub struct Country {
     pub scenery: Scenery,
     /// How each town looks.
     pub looks: Looks,
+    /// The names of places and landmarks by their ids, for a layout that only has the id.
+    pub names: HashMap<String, String>,
 }
 
 /// A way out of a town, or a named spot in it.
@@ -131,6 +134,7 @@ pub(crate) struct Raising<'a> {
     pub layout: &'a Layout,
     pub look: Look,
     pub looks: &'a Looks,
+    pub names: &'a HashMap<String, String>,
     pub plan: Plan,
     pub ground: Ground,
     pub things: Vec<Thing>,
@@ -184,6 +188,7 @@ pub fn raise(layout: &Layout, view: Option<&View>, country: &Country) -> Result<
         layout,
         look,
         looks: &country.looks,
+        names: &country.names,
         plan,
         ground: Ground::new(low, high, cell),
         things: Vec::new(),
@@ -685,7 +690,12 @@ impl Raising<'_> {
         let layout = self.layout;
         let mut marks = vec![];
         for p in &layout.places {
-            let source = self.item(Part::Places, &p.id, &p.kind, p.name.as_deref(), &p.origin);
+            let name = p
+                .name
+                .as_ref()
+                .or_else(|| self.names.get(p.landmark.as_ref()?));
+            let name = name.map(String::as_str);
+            let source = self.item(Part::Places, &p.id, &p.kind, name, &p.origin);
             let at = self.plan.ground(p.at);
             let drawn = self.looks.drawn_as(&layout.id, &p.id);
             let roof = self.looks.roof_of(&layout.id, &p.id).and_then(Roof::named);
@@ -696,7 +706,7 @@ impl Raising<'_> {
             let at = self.stand_place(what, at, source, roof, &p.id);
             marks.push(Mark {
                 id: p.id.clone(),
-                name: p.name.clone().unwrap_or_else(|| p.kind.replace('-', " ")),
+                name: name.map_or_else(|| p.kind.replace('-', " "), String::from),
                 kind: p.kind.clone(),
                 at,
                 sight,
@@ -814,6 +824,29 @@ impl Raising<'_> {
             .unwrap_or(at)
     }
 
+    fn houses_near(&self, p: V2) -> usize {
+        let near = |t: &&Thing| gap([t.x, t.z], p) < 45.0;
+        let house = |t: &&Thing| matches!(t.stand, Stand::Building(_));
+        self.things.iter().filter(near).filter(house).count()
+    }
+
+    /// The spot with the most houses around it, nearer to `middle` when two have as many, and the way its street goes.
+    fn busiest_street(&self, middle: V2, solids: &Solids) -> Option<(V2, f32)> {
+        let mut best: Option<(f32, V2, f32)> = None;
+        for s in self.streets.iter().filter(|s| s.is_street()) {
+            walk(&s.line, 40.0, |p, way, _| {
+                if !self.ground.at(p[0], p[1]).walkable() || !solids.clear(p, 1.5) {
+                    return;
+                }
+                let score = self.houses_near(p) as f32 - gap(p, middle) / 150.0;
+                if best.is_none_or(|b| score > b.0) {
+                    best = Some((score, p, way[0].atan2(-way[1])));
+                }
+            });
+        }
+        best.map(|(_, p, yaw)| (p, yaw))
+    }
+
     /// A visitor starts on a street, a few steps from where people meet, and looks at it: the market, the inn, or the
     /// middle of the town.
     fn start(&self, spots: &[Mark], solids: &Solids) -> (V2, f32) {
@@ -832,6 +865,13 @@ impl Raising<'_> {
                     from = Some(p);
                 }
             });
+        }
+        // A city's market can lie in a field, far from every street. Then one starts where the most houses are.
+        if !self.village()
+            && from.is_none_or(|p| self.houses_near(p) < 4)
+            && let Some(start) = self.busiest_street(sight, solids)
+        {
+            return start;
         }
         let from = from.unwrap_or_else(|| standing_room(&self.ground, solids, sight));
         let v = [sight[0] - from[0], sight[1] - from[1]];

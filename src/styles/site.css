@@ -185,7 +185,7 @@ html[lang^="zh"] body, html[lang="ja"] body, html[lang="ko"] body, html[lang="th
 .walk-panel .btn:disabled { opacity: .55; cursor: default; }
 .walk-words { color: #b9c8c9; }
 /* The keys, from src/scripts/walk/keys.ts: on the first panel, and over the picture. */
-.walk-keys { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 7px 28px; width: min(620px, 100%); color: #b9c8c9; font-size: calc(14.5px * var(--scale)); text-align: start; }
+.walk-keys { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 7px 28px; width: min(620px, 84vw); color: #b9c8c9; font-size: calc(14.5px * var(--scale)); text-align: start; }
 .walk-keys li { display: flex; align-items: center; gap: 5px; }
 .walk-keys li[hidden] { display: none; }
 .walk-keys span { margin-inline-start: 5px; }
@@ -238,10 +238,10 @@ html[lang^="zh"] body, html[lang="ja"] body, html[lang="ko"] body, html[lang="th
 .walk-after { max-width: 52rem; margin: 18px 0 0; color: var(--ink-soft); font-size: calc(15px * var(--scale)); }
 .walk-buttons kbd, .walk-choices kbd { font: 700 .85em ui-monospace, Consolas, monospace; border: 1px solid currentColor; border-radius: 4px; padding: 0 5px; opacity: .8; }
 .walk-menu { width: min(420px, calc(100vw - 24px)); }
-.walk-map .walk-choices { display: grid; gap: 8px; margin: 0 0 14px; }
-.walk-map .walk-choices button { width: 100%; height: auto; min-height: 46px; display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; border: 1px solid #2a3236; border-radius: 10px; background: #161c1f; font-size: calc(16px * var(--scale)); }
+.walk-map .walk-choices { display: grid; justify-content: stretch; align-items: stretch; gap: 8px; margin: 0 0 14px; }
+.walk-map .walk-choices button { gap: 10px; width: 100%; height: auto; min-height: 46px; display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; border: 1px solid #2a3236; border-radius: 10px; background: #161c1f; font-size: calc(16px * var(--scale)); }
 .walk-map .walk-choices button[autofocus] { background: #f2fbfb; color: #0b1012; }
-.walk-map .walk-choices button[aria-pressed="true"]::before { content: "✓"; order: 1; margin-inline: auto 10px; }
+.walk-map .walk-choices button[aria-pressed="true"]::before { content: "✓"; order: 1; margin-inline-start: 0; }
 /* On a small screen the debug screen keeps to what one needs to report a mistake, so that the walk stays in sight. */
 @media (max-width: 700px), (max-height: 520px) {
   .walk-debug { font-size: calc(10.5px * var(--scale)); inset-block-start: 58px; }

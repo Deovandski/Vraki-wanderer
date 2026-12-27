@@ -23,7 +23,7 @@ export interface Wanderer {
 }
 interface Module {
   default(options: { module_or_path: string }): Promise<unknown>;
-  Wanderer: new (canvas: HTMLCanvasElement, webgl: boolean, scenery: string, looks: string, metresPerPixel: number) => Wanderer;
+  Wanderer: new (canvas: HTMLCanvasElement, webgl: boolean, scenery: string, looks: string, names: Record<string, string>, metresPerPixel: number) => Wanderer;
 }
 
 /** A place of the Atlas: public/world/places.json, written by engine/inspect/src/pack.rs. */
@@ -35,6 +35,8 @@ export interface World {
   atlas: { repo: string; commit: string; date: string };
   map: { size: [number, number]; metres_per_pixel: number };
   places: Place[];
+  /** Every place and landmark that has a name, by its id. */
+  names: Record<string, string>;
 }
 
 /** How many days it is from each ready place to each: public/world/days.json. */
@@ -66,11 +68,11 @@ export class Library {
   /** The engine, on this canvas. Without WebGL 2 the processor paints, and `why` says what was wrong. */
   async engine(name: string, canvas: (webgl: boolean) => HTMLCanvasElement, webgl: boolean, world: Promise<World>): Promise<{ wanderer: Wanderer; why?: unknown }> {
     const at = `${this.base}/engine/${name}`;
-    const [module, scenery, looks, { map }] = await Promise.all([
+    const [module, scenery, looks, { map, names }] = await Promise.all([
       (import(/* @vite-ignore */ `${at}.js`) as Promise<Module>).then(async (m) => { await m.default({ module_or_path: `${at}_bg.wasm` }); return m; }),
       this.text('drafts/scenery.json'), this.text('drafts/pixel.json'), world,
     ]);
-    const make = (gl: boolean): Wanderer => new module.Wanderer(canvas(gl), gl, scenery, looks, map.metres_per_pixel);
+    const make = (gl: boolean): Wanderer => new module.Wanderer(canvas(gl), gl, scenery, looks, names, map.metres_per_pixel);
     if (webgl) {
       try {
         return { wanderer: make(true) };

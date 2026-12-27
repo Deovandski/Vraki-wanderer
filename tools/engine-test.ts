@@ -21,7 +21,7 @@ const module = await import(pathToFileURL(path.join(PUBLIC, 'engine', `${name}.j
 const wasm = await module.default({ module_or_path: fs.readFileSync(path.join(PUBLIC, 'engine', `${name}_bg.wasm`)) });
 const module_memory = (): number => (wasm.memory as WebAssembly.Memory).buffer.byteLength;
 const index = JSON.parse(world('places.json')) as World;
-const make = (webgl: boolean): Wanderer => new module.Wanderer(new HTMLCanvasElement(), webgl, world('drafts/scenery.json'), world('drafts/pixel.json'), index.map.metres_per_pixel);
+const make = (webgl: boolean): Wanderer => new module.Wanderer(new HTMLCanvasElement(), webgl, world('drafts/scenery.json'), world('drafts/pixel.json'), index.names, index.map.metres_per_pixel);
 
 assert.throws(() => make(true), 'without WebGL 2 the engine says so, and the page takes the other painter');
 const w = make(false);
@@ -61,7 +61,7 @@ w.open(world('drafts/layouts/sanbi.json'), world('views/sanbi.json'), 'sanbi-san
 w.paint();
 const took = performance.now() - started;
 const [cx, cz] = w.at();
-assert.match(w.near(), /^sanbi-sanbi-castle\t/);
+assert.match(w.near(), /^sanbi-sanbi-castle\tSanbi Castle\t/);
 w.stand(cx, cz, Math.PI); // the gate is in the north wall, so it is to the south
 assert.match(w.debug(), /\titem\tsanbi-sanbi-(castle|fountain)\n/);
 const memory = (module_memory() / 2 ** 20).toFixed(0);

@@ -45,13 +45,14 @@ fn words(e: atlas::Refused) -> JsValue {
 
 #[wasm_bindgen]
 impl Wanderer {
-    /// Reads what the Atlas says about the whole world. `webgl` picks the painter for this canvas.
+    /// Reads what the Atlas says about the whole world; `names` has the name of every place and landmark by its id. `webgl` picks the painter for this canvas.
     #[wasm_bindgen(constructor)]
     pub fn new(
         canvas: HtmlCanvasElement,
         webgl: bool,
         scenery: &str,
         looks: &str,
+        names: js_sys::Object,
         metres_per_pixel: f64,
     ) -> Result<Wanderer, JsValue> {
         let width = canvas.width() as usize;
@@ -61,6 +62,13 @@ impl Wanderer {
             country: Country {
                 scenery: Scenery::read("drafts/scenery.json", scenery).map_err(words)?,
                 looks: Looks::read("drafts/pixel.json", looks).map_err(words)?,
+                names: js_sys::Object::entries(&names)
+                    .iter()
+                    .filter_map(|e| {
+                        let e = js_sys::Array::from(&e);
+                        Some((e.get(0).as_string()?, e.get(1).as_string()?))
+                    })
+                    .collect(),
             },
             metres_per_pixel,
             scene: None,

@@ -15,6 +15,8 @@ export interface Wanderer {
   ground_map(): Uint8Array;
   near(): string;
   time(): string;
+  day(): number;
+  country_map(step: number): Uint8Array;
   pass(hours: number): void;
   at(): Float64Array;
   stand(x: number, z: number, yaw: number): void;
@@ -34,6 +36,9 @@ export interface World {
   map: { size: [number, number]; metres_per_pixel: number };
   places: Place[];
 }
+
+/** How many days it is from each ready place to each: public/world/days.json. */
+export interface Days { places: string[]; days: number[][] }
 
 /** What a town is raised from, and its picture for the map. */
 export interface TownFiles { layout: string; view?: string; picture?: ImageBitmap }
@@ -56,8 +61,10 @@ export class Library {
 
   world = async (): Promise<World> => (await this.get('places.json')).json() as Promise<World>;
 
-  /** The engine, on this canvas. Without WebGL 2 the processor paints. */
-  async engine(name: string, canvas: (webgl: boolean) => HTMLCanvasElement, webgl: boolean, world: Promise<World>): Promise<{ wanderer: Wanderer; webgl: boolean }> {
+  days = async (): Promise<Days> => (await this.get('days.json')).json() as Promise<Days>;
+
+  /** The engine, on this canvas. Without WebGL 2 the processor paints, and `why` says what was wrong. */
+  async engine(name: string, canvas: (webgl: boolean) => HTMLCanvasElement, webgl: boolean, world: Promise<World>): Promise<{ wanderer: Wanderer; why?: unknown }> {
     const at = `${this.base}/engine/${name}`;
     const [module, scenery, looks, { map }] = await Promise.all([
       (import(/* @vite-ignore */ `${at}.js`) as Promise<Module>).then(async (m) => { await m.default({ module_or_path: `${at}_bg.wasm` }); return m; }),
@@ -66,12 +73,12 @@ export class Library {
     const make = (gl: boolean): Wanderer => new module.Wanderer(canvas(gl), gl, scenery, looks, map.metres_per_pixel);
     if (webgl) {
       try {
-        return { wanderer: make(true), webgl: true };
+        return { wanderer: make(true) };
       } catch (why) {
-        console.warn('Painting without WebGL 2:', why);
+        return { wanderer: make(false), why };
       }
     }
-    return { wanderer: make(false), webgl: false };
+    return { wanderer: make(false) };
   }
 
   async town(place: Place): Promise<TownFiles> {

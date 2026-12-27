@@ -22,7 +22,7 @@ const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
       <p class="walk-words" data-walk="words" role="status">{engine.name ? 'Sends about 300 KB when you press it.' : 'The engine isn’t built. Run npm run engine first.'}</p>
       <ul class="walk-help">
         <li class="with-keys"><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or the arrows walk, the mouse looks, <kbd>Shift</kbd> runs</li>
-        <li class="with-keys"><kbd>M</kbd> opens the map, <kbd>T</kbd> lets an hour go by, <kbd>F3</kbd> shows the debug screen</li>
+        <li class="with-keys"><kbd>M</kbd> opens the map, <kbd>F</kbd> travels to another place, <kbd>T</kbd> lets an hour go by, <kbd>F3</kbd> shows the debug screen</li>
         <li class="with-thumbs">Your left thumb walks, and your right thumb looks around</li>
       </ul>
       <noscript><p>The walk needs JavaScript.</p></noscript>
@@ -31,6 +31,7 @@ const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
     <div class="walk-sign">
       <p><b data-walk="name" translate="no"></b> <span data-walk="time" translate="no"></span></p>
       <p data-walk="near" role="status" translate="no"></p>
+      <button type="button" data-walk="leave" hidden>Leave this way</button>
     </div>
     <button class="walk-minimap" type="button" data-walk="minimap-button" aria-label="Open the map">
       <canvas data-walk="minimap" width="170" height="120" aria-hidden="true"></canvas>
@@ -40,9 +41,10 @@ const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
       <div data-walk="debug-left"></div>
       <div data-walk="debug-right"></div>
     </div>
-    <i class="walk-cross" aria-hidden="true"></i>
+    <i class="walk-cross" data-walk="cross" aria-hidden="true"></i>
     <div class="walk-stick" data-walk="stick" aria-hidden="true"></div>
     <div class="walk-buttons">
+      <button type="button" data-walk="travel-button">Travel</button>
       <button type="button" data-walk="run" aria-pressed="false">Run</button>
       <button type="button" data-walk="later">An hour later</button>
       <button type="button" data-walk="debug-button" aria-pressed="false">Debug</button>
@@ -52,7 +54,20 @@ const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
     <dialog class="walk-map" data-walk="map" aria-labelledby="walk-map-title">
       <form method="dialog"><h2 id="walk-map-title" data-walk="map-title" translate="no"></h2><button aria-label="Close" autofocus>✕</button></form>
       <canvas data-walk="whole-map" width="960" height="600" role="img" aria-label="The map of the town, with an arrow where you stand"></canvas>
-      <p><button class="btn small" type="button" data-walk="compare">Swap the Atlas's picture and the engine's ground</button></p>
+      <p class="walk-row"><button class="btn small" type="button" data-walk="to-travel">Travel to another place</button>
+        <button class="btn small ghost" type="button" data-walk="compare">Swap the Atlas's picture and the engine's ground</button></p>
+    </dialog>
+
+    <dialog class="walk-map walk-travel" data-walk="travel" aria-labelledby="walk-travel-title">
+      <form method="dialog"><h2 id="walk-travel-title">Travel</h2><button aria-label="Close">✕</button></form>
+      <canvas data-walk="world-map" width="1000" height="500" role="img" aria-label="The world, with a dot for every place. The list below has them all."></canvas>
+      <div class="walk-row walk-choice">
+        <p data-walk="chosen" role="status"></p>
+        <button class="btn small" type="button" data-walk="go" disabled>Travel</button>
+      </div>
+      <label class="walk-find">Find a place <input type="search" data-walk="find" autocomplete="off" spellcheck="false"></label>
+      <ul class="walk-places" data-walk="places"></ul>
+      <p class="walk-note">The days follow the Atlas's roads and boats, a circle a day. Where no road is drawn, they are a guess in a straight line.</p>
     </dialog>
   </div>
   <p class="walk-after">Something looks wrong? Open the debug screen, look at it, and send the file it names in <a href={`${REPO_URL}/issues`}>a GitHub issue</a>. The page's address always holds the spot where you stand.</p>
@@ -60,6 +75,9 @@ const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
   <Fragment slot="ui-strings">
     <span data-k="loading">Raising the town…</span>
     <span data-k="failed">This place could not be opened. Try again, or go to another one.</span>
+    <span data-k="day">Day %</span>
+    <span data-k="here">You are here</span><span data-k="one-day">1 day</span><span data-k="days">% days</span>
+    <span data-k="choose">Choose a place on the map or in the list.</span>
     <span data-k="unnamed">A village without a name</span>
     <span data-k="picture">What you see: streets, houses and trees in pixel art</span>
     <span data-k="kind-road">Road</span><span data-k="kind-trail">Trail</span><span data-k="kind-lane">Lane</span><span data-k="kind-boat">Boat</span>

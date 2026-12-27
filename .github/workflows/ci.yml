@@ -68,6 +68,11 @@ jobs:
       - run: cargo fmt --check
       - run: cargo clippy --locked --workspace --all-targets -- -D warnings
       - run: cargo test --locked --workspace
+      # No browser runs here, so this is what tells that the graphics card's half can be compiled at all.
+      - name: The shaders compile, and fit together
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -yqq glslang-tools
+          for pair in ground things; do glslangValidator -l "web/src/shaders/$pair.vert" "web/src/shaders/$pair.frag"; done
       - name: Raise and check every town of the Atlas
         run: |
           cargo build --locked --release -p inspect

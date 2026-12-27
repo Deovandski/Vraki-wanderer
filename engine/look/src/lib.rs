@@ -1,0 +1,22 @@
+//! How a town looks: its colours, its textures, its triangles, and the light on it.
+//!
+//! The look is Vraki Atlas's pixel art, stood up: its colours, small textures with hard edges, and a picture so low that
+//! every pixel shows. This crate says *what* to draw. The painters (`soft`, and WebGL 2 in `web`) say how.
+
+mod camera;
+mod light;
+mod mesh;
+pub mod palette;
+mod pick;
+mod scene;
+mod textures;
+
+pub use camera::Camera;
+pub use light::Light;
+pub use mesh::{Mesh, Vertex};
+pub use pick::{Hit, pick};
+pub use scene::{SQUARE, Scene, Square};
+pub use textures::{LAYERS, Layer, TEXELS, textures};
+
+/// How many lines high a picture is. The page enlarges it with hard pixels.
+pub const LINES: usize = 200;

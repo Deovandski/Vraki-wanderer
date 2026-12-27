@@ -1,0 +1,225 @@
+//! What stands in a town.
+
+use atlas::{Origin, Part};
+
+/// The number of a [`Source`] in its town's list.
+pub type SourceId = u32;
+
+/// A roof colour, by the Atlas's name for it (`drafts/pixel.json`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[repr(u8)]
+#[allow(missing_docs)]
+pub enum Roof {
+    Blue,
+    Navy,
+    Deep,
+    Teal,
+    Red,
+    Brick,
+    Brown,
+    Bark,
+    Green,
+    Moss,
+    Lime,
+    Straw,
+    Hay,
+    Clay,
+    Sand,
+    Slate,
+    Ice,
+    White,
+    Pink,
+    Violet,
+}
+
+impl Roof {
+    /// Every roof, in the order of its number.
+    pub const ALL: [Roof; 20] = [
+        Roof::Blue,
+        Roof::Navy,
+        Roof::Deep,
+        Roof::Teal,
+        Roof::Red,
+        Roof::Brick,
+        Roof::Brown,
+        Roof::Bark,
+        Roof::Green,
+        Roof::Moss,
+        Roof::Lime,
+        Roof::Straw,
+        Roof::Hay,
+        Roof::Clay,
+        Roof::Sand,
+        Roof::Slate,
+        Roof::Ice,
+        Roof::White,
+        Roof::Pink,
+        Roof::Violet,
+    ];
+    const NAMES: [&'static str; 20] = [
+        "blue", "navy", "deep", "teal", "red", "brick", "brown", "bark", "green", "moss", "lime",
+        "straw", "hay", "clay", "sand", "slate", "ice", "white", "pink", "violet",
+    ];
+
+    /// The roof the Atlas calls this.
+    pub fn named(name: &str) -> Option<Roof> {
+        let n = Self::NAMES.iter().position(|v| *v == name)?;
+        Some(Self::ALL[n])
+    }
+
+    /// The Atlas's name for it.
+    pub fn name(self) -> &'static str {
+        Self::NAMES[self as usize]
+    }
+}
+
+/// What a wall is made of.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[repr(u8)]
+#[allow(missing_docs)]
+pub enum Wall {
+    White,
+    Cream,
+    Grey,
+    Dark,
+}
+
+impl Wall {
+    /// Every wall, in the order of its number.
+    pub const ALL: [Wall; 4] = [Wall::White, Wall::Cream, Wall::Grey, Wall::Dark];
+
+    /// The nearest of them to a colour of the Atlas, `rrggbb`.
+    pub fn near(colour: &str) -> Wall {
+        match colour {
+            "ffffff" | "fff6dc" => Wall::White,
+            "c0cbdc" | "8b9bb4" => Wall::Grey,
+            _ => Wall::Cream,
+        }
+    }
+}
+
+/// A flat picture that turns to whoever looks.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[repr(u8)]
+#[allow(missing_docs)]
+pub enum Sprite {
+    RoundTree,
+    Pine,
+    Redtree,
+    Palm,
+    DryTree,
+    SnowPine,
+    DeadTree,
+    Bush,
+    Stall,
+    Lamp,
+    Nest,
+}
+
+impl Sprite {
+    /// Every sprite, in the order of its number.
+    pub const ALL: [Sprite; 11] = [
+        Sprite::RoundTree,
+        Sprite::Pine,
+        Sprite::Redtree,
+        Sprite::Palm,
+        Sprite::DryTree,
+        Sprite::SnowPine,
+        Sprite::DeadTree,
+        Sprite::Bush,
+        Sprite::Stall,
+        Sprite::Lamp,
+        Sprite::Nest,
+    ];
+}
+
+/// Walls on four corners, with a gable roof.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Building {
+    /// The roof's colour.
+    pub roof: Roof,
+    /// The walls.
+    pub wall: Wall,
+    /// Which side the door is on: 0 is the side to its north before it is turned, then clockwise.
+    pub door: u8,
+    /// How many floors.
+    pub floors: u8,
+    /// On posts over the ground or the water.
+    pub stilts: bool,
+}
+
+/// What a thing is, for whoever draws it.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum Stand {
+    /// A house, an inn, a hall.
+    Building(Building),
+    /// The black tower with a lamp that every lighthouse of Vraki is.
+    Lighthouse,
+    /// A round stone tower, with a roof of this colour.
+    Tower(Roof),
+    /// What is left of a house.
+    Ruin,
+    /// A stretch of town wall.
+    Rampart,
+    /// A flat picture.
+    Sprite(Sprite),
+}
+
+/// One thing that stands in the town, in metres.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Thing {
+    /// What it is.
+    pub stand: Stand,
+    /// Its middle, to the east.
+    pub x: f32,
+    /// Its middle, to the south.
+    pub z: f32,
+    /// How wide it is, along its own x.
+    pub w: f32,
+    /// How deep it is, along its own z.
+    pub d: f32,
+    /// How far it is turned, clockwise from above, in radians.
+    pub turn: f32,
+    /// How high its walls are, without the roof.
+    pub high: f32,
+    /// Where it comes from.
+    pub source: SourceId,
+    /// Which lot of its street, for a house this engine placed.
+    pub lot: Option<Lot>,
+}
+
+/// The name of a house nobody drew: its street (its source), the side, the row back from the street, and the number.
+///
+/// The name decides everything about the house, so when a street of the Atlas moves, its own houses move along and all
+/// the others stay as they were.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub struct Lot {
+    /// On the left, going the way the street is drawn.
+    pub left: bool,
+    /// 0 is on the street.
+    pub row: u8,
+    /// Counted from the street's start.
+    pub number: u16,
+}
+
+impl std::fmt::Display for Lot {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let side = if self.left { "left" } else { "right" };
+        write!(f, "{side}, row {}, lot {}", self.row + 1, self.number + 1)
+    }
+}
+
+/// Where a thing comes from: an item of the Atlas, or a rule of this engine applied to one.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Source {
+    /// The list of the layout it is in; `None` for a rule that no single item set off.
+    pub part: Option<Part>,
+    /// The item's id.
+    pub item: String,
+    /// Its kind and name, for the debug screen.
+    pub label: String,
+    /// Its line, basis and source in the Atlas.
+    pub origin: Origin,
+    /// What this engine added by itself: `None` when it only stood the item up.
+    pub rule: Option<&'static str>,
+}

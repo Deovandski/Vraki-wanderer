@@ -1,0 +1,14 @@
+[package]
+name = "soft"
+description = "Paints a scene on the processor, pixel by pixel. No graphics card, no browser."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+look = { workspace = true }
+town = { workspace = true }
+
+[lints]
+workspace = true

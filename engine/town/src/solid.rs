@@ -1,0 +1,190 @@
+//! What one bumps into.
+
+use crate::geometry::V2;
+use crate::thing::{Sprite, Stand, Thing};
+use std::collections::HashMap;
+
+/// The shape of a thing at the height of a walker.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum Solid {
+    /// A box on the ground, turned.
+    Box {
+        /// Its middle.
+        at: V2,
+        /// Half its width and half its depth.
+        half: V2,
+        /// The sine and cosine of its turn.
+        turn: V2,
+    },
+    /// A round trunk or tower.
+    Round {
+        /// Its middle.
+        at: V2,
+        /// How thick it is.
+        r: f32,
+    },
+}
+
+impl Solid {
+    /// The solid part of a thing, or nothing when one walks through it.
+    pub fn of(t: &Thing) -> Option<Solid> {
+        let at = [t.x, t.z];
+        let round = |r| Some(Solid::Round { at, r });
+        let oblong = |w: f32, d: f32| {
+            Some(Solid::Box {
+                at,
+                half: [w / 2.0, d / 2.0],
+                turn: t.turn.sin_cos().into(),
+            })
+        };
+        match t.stand {
+            Stand::Building(b) if b.stilts => None,
+            Stand::Building(_) | Stand::Rampart => oblong(t.w, t.d),
+            Stand::Ruin => oblong(t.w, 0.6),
+            Stand::Lighthouse | Stand::Tower(_) => round(t.w / 2.0),
+            Stand::Sprite(Sprite::Stall) => round(1.1),
+            Stand::Sprite(Sprite::Lamp) => round(0.15),
+            Stand::Sprite(Sprite::Bush) => None,
+            Stand::Sprite(Sprite::Nest) => round(1.0),
+            Stand::Sprite(_) => round(0.35),
+        }
+    }
+
+    /// Where a round walker has to stand to be clear of it: nothing when it is clear already.
+    pub fn push_out(&self, p: V2, body: f32) -> Option<V2> {
+        match *self {
+            Solid::Round { at, r } => {
+                let d = [p[0] - at[0], p[1] - at[1]];
+                let (far, need) = (d[0].hypot(d[1]), r + body);
+                if far >= need {
+                    return None;
+                }
+                if far < 1e-5 {
+                    return Some([at[0] + need, at[1]]);
+                }
+                Some([at[0] + d[0] / far * need, at[1] + d[1] / far * need])
+            }
+            Solid::Box {
+                at,
+                half,
+                turn: [s, c],
+            } => {
+                let d = [p[0] - at[0], p[1] - at[1]];
+                let own = [d[0] * c + d[1] * s, d[1] * c - d[0] * s];
+                let near = [
+                    own[0].clamp(-half[0], half[0]),
+                    own[1].clamp(-half[1], half[1]),
+                ];
+                let off = [own[0] - near[0], own[1] - near[1]];
+                let far = off[0].hypot(off[1]);
+                if far >= body {
+                    return None;
+                }
+                let out = if far > 1e-5 {
+                    [near[0] + off[0] / far * body, near[1] + off[1] / far * body]
+                } else {
+                    // Inside it: out through the nearest side.
+                    let (gx, gz) = (half[0] - own[0].abs(), half[1] - own[1].abs());
+                    if gx < gz {
+                        [(half[0] + body).copysign(own[0]), own[1]]
+                    } else {
+                        [own[0], (half[1] + body).copysign(own[1])]
+                    }
+                };
+                Some([
+                    at[0] + out[0] * c - out[1] * s,
+                    at[1] + out[0] * s + out[1] * c,
+                ])
+            }
+        }
+    }
+
+    fn reach(&self) -> (V2, f32) {
+        match *self {
+            Solid::Round { at, r } => (at, r),
+            Solid::Box { at, half, .. } => (at, half[0].hypot(half[1])),
+        }
+    }
+}
+
+/// How wide a square of the index is.
+const SQUARE: f32 = 16.0;
+
+/// Every solid of a town, found by where it is.
+#[derive(Debug, Clone, Default)]
+pub struct Solids {
+    list: Vec<Solid>,
+    squares: HashMap<(i32, i32), Vec<u32>>,
+}
+
+impl Solids {
+    pub(crate) fn new(things: &[Thing]) -> Solids {
+        let mut s = Solids::default();
+        for solid in things.iter().filter_map(Solid::of) {
+            let n = s.list.len() as u32;
+            let (at, r) = solid.reach();
+            let square = |v: f32| (v / SQUARE).floor() as i32;
+            for j in square(at[1] - r)..=square(at[1] + r) {
+                for i in square(at[0] - r)..=square(at[0] + r) {
+                    s.squares.entry((i, j)).or_default().push(n);
+                }
+            }
+            s.list.push(solid);
+        }
+        s
+    }
+
+    /// The solids a walker near this spot could touch. The same one can come twice.
+    pub fn near(&self, p: V2, body: f32) -> impl Iterator<Item = &Solid> {
+        let square = |v: f32| (v / SQUARE).floor() as i32;
+        (square(p[1] - body)..=square(p[1] + body)).flat_map(move |j| {
+            (square(p[0] - body)..=square(p[0] + body)).flat_map(move |i| {
+                self.squares
+                    .get(&(i, j))
+                    .into_iter()
+                    .flatten()
+                    .map(|n| &self.list[*n as usize])
+            })
+        })
+    }
+
+    /// Is there room to stand here?
+    pub fn clear(&self, p: V2, body: f32) -> bool {
+        self.near(p, body).all(|s| s.push_out(p, body).is_none())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_walker_is_pushed_out_of_a_turned_box() {
+        let b = Solid::Box {
+            at: [10.0, 10.0],
+            half: [4.0, 2.0],
+            turn: 0.6f32.sin_cos().into(),
+        };
+        for n in 0..200 {
+            let a = n as f32 * 0.17;
+            let p = [
+                10.0 + a.cos() * (n % 7) as f32,
+                10.0 + a.sin() * (n % 7) as f32,
+            ];
+            if let Some(q) = b.push_out(p, 0.4) {
+                assert!(b.push_out(q, 0.399).is_none(), "{p:?} -> {q:?}");
+            }
+        }
+    }
+
+    #[test]
+    fn a_trunk_is_round() {
+        let t = Solid::Round {
+            at: [0.0, 0.0],
+            r: 0.35,
+        };
+        assert!(t.push_out([1.0, 0.0], 0.4).is_none());
+        let q = t.push_out([0.5, 0.0], 0.4).unwrap();
+        assert!((q[0] - 0.75).abs() < 1e-5);
+    }
+}

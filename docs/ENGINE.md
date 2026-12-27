@@ -11,6 +11,8 @@ atlas ──▶ town ──▶ look ──▶ soft
             │        │        │
             └▶ walk ─┼────────┼──▶ web      (the browser)
                      └────────┴──▶ inspect  (the command line and CI)
+
+bind   makes the browser's file out of `web`
 ```
 
 | Crate | Its job | Knows nothing about |
@@ -19,9 +21,12 @@ atlas ──▶ town ──▶ look ──▶ soft
 | `town` | Raises a town: ground, buildings, trees, what one bumps into. Checks that all of it can be walked to | Colours, triangles |
 | `look` | Colours, textures, triangles, the camera, the light | How any of it reaches a screen |
 | `soft` | Paints a scene on the processor | Browsers |
-| `walk` | Moves a walker over any land, bumps into things, keeps the clock | Towns, pictures |
+| `walk` | Moves a walker over any `Land`, bumps into things, keeps the clock. `town.rs` alone knows that a town is one | Pictures |
 | `web` | WebGL 2, and what the page calls | |
-| `inspect` | Raises and checks every town, paints pictures of them, packs the files for the website | |
+| `inspect` | Raises and checks every town, paints pictures of them, brings the Atlas's files in, packs them for the website | |
+| `bind` | Makes the JavaScript around the WebAssembly, with the very version of wasm-bindgen that `web` uses | |
+
+`walk` sees `town` but not `look`, and `inspect` uses everything but `walk` and `web`.
 
 ## From a file to a frame
 
@@ -46,6 +51,17 @@ Metres. x to the east, z to the south, y up. A turn of 0 looks north and goes cl
 |---|---|
 | Give a kind of building its own shape | A `Stand` in `town/src/thing.rs`, its triangles in `look/src/mesh.rs`, and its solid in `town/src/solid.rs` |
 | Change how a town is laid out | The Atlas. Open an issue there |
-| Read another file of the Atlas | A reader in `atlas/`, its name in the daily copy, and a test with half a file |
+| Read another file of the Atlas | A reader in `engine/atlas`, its name in `WANTED` (`inspect/src/copy.rs`), and a test with half a file |
 | Change a colour | The Atlas's palette in `look/src/palette.rs` |
 | Add a line to the debug screen | `web/src/debug.rs` |
+
+## Trying it
+
+```sh
+cd engine
+cargo test                                                                        # everything, in a few seconds
+cargo run --release -p inspect -- check ../atlas                                  # raise and check all the towns
+cargo run --release -p inspect -- picture ../atlas cocona-island town.png         # paint one, from its start
+HOUR=22 cargo run --release -p inspect -- picture ../atlas sanbi night.png 40 -60 90   # from a spot, looking east, at night
+cd .. && npm run build && npm run preview                                         # the website
+```

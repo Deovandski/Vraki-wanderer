@@ -1,0 +1,166 @@
+//! What is in the middle of the view? The debug screen asks.
+
+use crate::{Camera, Layer, TEXELS};
+use town::{Stand, Thing, Town, V2};
+
+/// What a ray met first.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum Hit {
+    /// A thing: its place in the town's list, and how far away it is.
+    Thing(usize, f32),
+    /// A spot of the ground, and how far away it is.
+    Ground(V2, f32),
+}
+
+/// Follows a line of sight through a spot of the picture (x and y from -1 to 1, y up).
+pub fn pick(town: &Town, camera: &Camera, [x, y]: [f32; 2], textures: &[u8]) -> Option<Hit> {
+    let ray = Ray::new(camera.eye, camera.ray(x, y));
+    let mut best: Option<(f32, usize)> = None;
+    for (n, t) in town.things.iter().enumerate() {
+        let d = [t.x - ray.from[0], t.z - ray.from[2]];
+        let size = t.w.hypot(t.d) / 2.0 + 1.0;
+        let off = (d[0] * ray.way[2] - d[1] * ray.way[0]).abs();
+        if off > size * ray.flat || d[0].hypot(d[1]) > camera.far + size {
+            continue;
+        }
+        if let Some(far) = ray.meets(t, camera, textures)
+            && best.is_none_or(|b| far < b.0)
+        {
+            best = Some((far, n));
+        }
+    }
+    let ground = (ray.way[1] < -1e-4).then(|| -ray.from[1] / ray.way[1]);
+    match (best, ground) {
+        (Some((far, n)), g) if g.is_none_or(|g| far < g) => Some(Hit::Thing(n, far)),
+        (_, Some(far)) if far < camera.far * 2.0 => {
+            let p = ray.at(far);
+            Some(Hit::Ground([p[0], p[2]], far))
+        }
+        _ => None,
+    }
+}
+
+struct Ray {
+    from: [f32; 3],
+    way: [f32; 3],
+    /// How long `way` is on the flat.
+    flat: f32,
+}
+
+impl Ray {
+    fn new(from: [f32; 3], way: [f32; 3]) -> Ray {
+        let long = way.iter().map(|v| v * v).sum::<f32>().sqrt();
+        let way = way.map(|v| v / long);
+        Ray {
+            from,
+            way,
+            flat: way[0].hypot(way[2]),
+        }
+    }
+
+    fn at(&self, far: f32) -> [f32; 3] {
+        [0, 1, 2].map(|i| self.from[i] + self.way[i] * far)
+    }
+
+    fn meets(&self, t: &Thing, camera: &Camera, textures: &[u8]) -> Option<f32> {
+        let layer = match t.stand {
+            Stand::Sprite(s) => return self.meets_picture(t, Layer::Sprite(s), camera, textures),
+            Stand::Building(b) => {
+                let foot = if b.stilts { 1.6 } else { 0.0 };
+                return self.meets_house(t, foot);
+            }
+            Stand::Lighthouse => 1.04 * t.high,
+            Stand::Tower(_) if t.high < 3.0 || t.w > 60.0 => t.high,
+            Stand::Tower(_) => t.high + (t.w * 0.7).min(16.0) * 0.5,
+            Stand::Rampart => return self.meets_house(t, 0.0),
+            Stand::Ruin => {
+                return self.within(&box_planes(t, [t.w / 2.0, t.d / 2.0], [0.0, t.high * 0.7]));
+            }
+        };
+        let mut planes = vec![([0.0, 1.0, 0.0], layer), ([0.0, -1.0, 0.0], 0.0)];
+        for k in 0..12 {
+            let (s, c) = (k as f32 / 12.0 * std::f32::consts::TAU).sin_cos();
+            planes.push(([c, 0.0, s], c * t.x + s * t.z + t.w / 2.0));
+        }
+        self.within(&planes)
+    }
+
+    fn meets_house(&self, t: &Thing, foot: f32) -> Option<f32> {
+        let half = [t.w / 2.0, t.d / 2.0];
+        let top = foot + t.high;
+        let walls = self.within(&box_planes(t, half, [foot, top]));
+        if matches!(t.stand, Stand::Rampart) {
+            return walls;
+        }
+        let along = half[0] >= half[1];
+        let short = if along { half[1] } else { half[0] };
+        let rise = (short * 0.84).min(6.0);
+        let mut roof = box_planes(t, [half[0] + 0.4, half[1] + 0.4], [top - 0.5, top + rise]);
+        let (s, c) = t.turn.sin_cos();
+        let across = if along { [-s, c] } else { [c, s] };
+        for side in [-1.0, 1.0] {
+            let n = [across[0] * side * rise, short, across[1] * side * rise];
+            roof.push((n, n[0] * t.x + n[2] * t.z + short * (top + rise)));
+        }
+        match (walls, self.within(&roof)) {
+            (Some(a), Some(b)) => Some(a.min(b)),
+            (a, b) => a.or(b),
+        }
+    }
+
+    /// Where the ray enters a solid, given as planes: a direction out of it, and how far along that it ends.
+    fn within(&self, planes: &[([f32; 3], f32)]) -> Option<f32> {
+        let dot = |a: [f32; 3], b: [f32; 3]| a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+        let (mut enter, mut leave) = (0.0f32, f32::MAX);
+        for (n, end) in planes {
+            let (toward, gap) = (dot(*n, self.way), end - dot(*n, self.from));
+            if toward.abs() < 1e-7 {
+                if gap < 0.0 {
+                    return None;
+                }
+            } else if toward < 0.0 {
+                enter = enter.max(gap / toward);
+            } else {
+                leave = leave.min(gap / toward);
+            }
+        }
+        (enter <= leave && enter > 0.0).then_some(enter)
+    }
+
+    fn meets_picture(
+        &self,
+        t: &Thing,
+        layer: Layer,
+        camera: &Camera,
+        textures: &[u8],
+    ) -> Option<f32> {
+        let (ahead, right) = camera.ways();
+        let toward = self.way[0] * ahead[0] + self.way[2] * ahead[1];
+        let d = [t.x - self.from[0], t.z - self.from[2]];
+        let far = (d[0] * ahead[0] + d[1] * ahead[1]) / toward;
+        if far <= 0.0 {
+            return None;
+        }
+        let p = self.at(far);
+        let u = ((p[0] - t.x) * right[0] + (p[2] - t.z) * right[1]) / t.w + 0.5;
+        let v = 1.0 - p[1] / t.high;
+        if !(0.0..1.0).contains(&u) || !(0.0..1.0).contains(&v) {
+            return None;
+        }
+        let texel = |v: f32| (v * TEXELS as f32) as usize;
+        let i = ((layer.index() * TEXELS + texel(v)) * TEXELS + texel(u)) * 4 + 3;
+        (textures.get(i).copied().unwrap_or(0) > 0).then_some(far)
+    }
+}
+
+fn box_planes(t: &Thing, half: [f32; 2], [low, high]: [f32; 2]) -> Vec<([f32; 3], f32)> {
+    let (s, c) = t.turn.sin_cos();
+    let mut planes = vec![([0.0, 1.0, 0.0], high), ([0.0, -1.0, 0.0], -low)];
+    for (n, half) in [([c, s], half[0]), ([-s, c], half[1])] {
+        for side in [-1.0, 1.0] {
+            let n = [n[0] * side, 0.0, n[1] * side];
+            planes.push((n, n[0] * t.x + n[2] * t.z + half));
+        }
+    }
+    planes
+}

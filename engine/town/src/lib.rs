@@ -1,0 +1,33 @@
+//! Raises a town from what the Atlas says about it.
+//!
+//! In: a layout and the country it lies in, from the `atlas` crate. Out: a [`Town`], which is metres on flat ground:
+//! a raster of what one walks on, and a list of [`Thing`]s that stand on it. There are no triangles, colours or
+//! controls here, so the same town feeds every painter, the walker and the checks.
+//!
+//! Three rules hold everywhere in this crate:
+//!
+//! 1. **The same files raise the same town,** on every computer. Chance comes only from [`Dice`].
+//! 2. **Dice are thrown per thing, by its name.** Never one run of dice for a whole town: then one house added in the
+//!    Atlas would change the look of every house after it.
+//! 3. **Everything can say where it came from.** [`Town::source`] names the Atlas file, item and line, or the rule here
+//!    that made it up.
+
+mod check;
+mod city;
+mod dice;
+mod geometry;
+mod ground;
+mod plan;
+mod plants;
+mod raise;
+mod solid;
+mod thing;
+
+pub use check::{Finding, check};
+pub use dice::Dice;
+pub use geometry::V2;
+pub use ground::{Ground, Kind};
+pub use plan::Plan;
+pub use raise::{Country, Mark, Town, raise};
+pub use solid::{Solid, Solids};
+pub use thing::{Building, Lot, Roof, Source, SourceId, Sprite, Stand, Thing, Wall};

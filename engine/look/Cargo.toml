@@ -1,0 +1,13 @@
+[package]
+name = "look"
+description = "Turns a town into triangles, textures and light. No screen, no browser."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+town = { workspace = true }
+
+[lints]
+workspace = true

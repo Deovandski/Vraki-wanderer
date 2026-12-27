@@ -1,0 +1,451 @@
+//! Things as triangles.
+
+use crate::Layer;
+use std::f32::consts::TAU;
+use town::{Building, Roof, Sprite, Stand, Thing, Wall};
+
+/// A corner of a triangle.
+#[derive(Debug, Clone, Copy, PartialEq, Default)]
+pub struct Vertex {
+    /// Where it is, in the town's metres.
+    pub at: [f32; 3],
+    /// Where on its texture it is; past 1 the texture repeats.
+    pub uv: [f32; 2],
+    /// How far a flat picture's corner lies to the right of `at`, seen by whoever looks. 0 for everything solid.
+    pub side: f32,
+    /// The place of its texture in [`crate::textures`].
+    pub layer: u8,
+    /// How much light its side of the thing gets, from 0 to 1.
+    pub shade: f32,
+}
+
+/// Triangles, three corners each.
+#[derive(Debug, Clone, Default)]
+pub struct Mesh {
+    /// The corners.
+    pub corners: Vec<Vertex>,
+}
+
+/// How high a floor is.
+const FLOOR: f32 = 3.0;
+
+/// The light on a wall, by which way it runs.
+fn shade_of(way: [f32; 2]) -> f32 {
+    0.72 + 0.28 * way[0].abs()
+}
+
+impl Mesh {
+    /// How many triangles there are.
+    pub fn triangles(&self) -> usize {
+        self.corners.len() / 3
+    }
+
+    fn quad(&mut self, q: [([f32; 3], [f32; 2]); 4], layer: Layer, shade: f32) {
+        let layer = layer.index() as u8;
+        for k in [0, 1, 2, 0, 2, 3] {
+            let (at, uv) = q[k];
+            self.corners.push(Vertex {
+                at,
+                uv,
+                side: 0.0,
+                layer,
+                shade,
+            });
+        }
+    }
+
+    /// An upright piece of wall from one spot to another, with its texture `n` times along and `m` times up.
+    fn wall(
+        &mut self,
+        a: [f32; 2],
+        b: [f32; 2],
+        [low, high]: [f32; 2],
+        layer: Layer,
+        [n, m]: [f32; 2],
+        shade: f32,
+    ) {
+        self.quad(
+            [
+                ([a[0], low, a[1]], [0.0, m]),
+                ([b[0], low, b[1]], [n, m]),
+                ([b[0], high, b[1]], [n, 0.0]),
+                ([a[0], high, a[1]], [0.0, 0.0]),
+            ],
+            layer,
+            shade,
+        );
+    }
+
+    /// Adds a thing's triangles.
+    pub fn stand(&mut self, t: &Thing) {
+        match t.stand {
+            Stand::Building(b) => self.building(t, b),
+            Stand::Lighthouse => self.lighthouse(t),
+            Stand::Tower(roof) => self.tower(t, roof),
+            Stand::Ruin => self.ruin(t),
+            Stand::Rampart => self.rampart(t),
+            Stand::Sprite(s) => self.sprite(t, s),
+        }
+    }
+
+    fn building(&mut self, t: &Thing, b: Building) {
+        let own = Own::of(t);
+        let (w, d) = (t.w / 2.0, t.d / 2.0);
+        let foot = if b.stilts { 1.6 } else { 0.0 };
+        let p = [own.at(-w, -d), own.at(w, -d), own.at(w, d), own.at(-w, d)];
+        for side in 0..4 {
+            let (m, n) = (p[side], p[(side + 1) % 4]);
+            let long = if side % 2 == 0 { t.w } else { t.d };
+            let shade = shade_of([(n[0] - m[0]) / long, 0.0]);
+            let bays = (long / FLOOR).round().max(1.0) as usize;
+            let spot = |k: usize| {
+                let u = k as f32 / bays as f32;
+                [m[0] + (n[0] - m[0]) * u, m[1] + (n[1] - m[1]) * u]
+            };
+            for floor in 0..b.floors {
+                let low = foot + f32::from(floor) * FLOOR;
+                for bay in 0..bays {
+                    let door = floor == 0 && side == usize::from(b.door) && bay == bays / 2;
+                    let layer = if door {
+                        Layer::Door(b.wall)
+                    } else {
+                        Layer::Window(b.wall)
+                    };
+                    self.wall(
+                        spot(bay),
+                        spot(bay + 1),
+                        [low, low + FLOOR],
+                        layer,
+                        [1.0, 1.0],
+                        shade,
+                    );
+                }
+            }
+        }
+        if b.stilts {
+            for q in p {
+                for (dx, dz) in [(0.12, 0.0), (0.0, 0.12)] {
+                    let (a, b) = ([q[0] - dx, q[1] - dz], [q[0] + dx, q[1] + dz]);
+                    self.wall(a, b, [-0.5, foot], Layer::Boards, [0.2, 1.0], 0.7);
+                }
+            }
+        }
+        self.gable_roof(&own, [w, d], foot + t.high, b.roof, b.wall);
+        // A castle has its towers.
+        if t.w > 40.0 && b.floors >= 5 {
+            for u in [-w, 0.0, w] {
+                let m = own.at(u, if u == 0.0 { -d } else { 0.0 });
+                let r = if u == 0.0 { 6.5 } else { 5.0 };
+                let high = t.high + if u == 0.0 { 22.0 } else { 13.0 };
+                self.ring(m, [r, r], [0.0, high], Layer::Stone, high / 6.0, 10);
+                self.ring(
+                    m,
+                    [r + 1.0, 0.05],
+                    [high, high + 9.0],
+                    Layer::Roof(b.roof),
+                    2.0,
+                    10,
+                );
+            }
+        }
+    }
+
+    /// Two slopes along the longer side, and the gables under their ends.
+    fn gable_roof(&mut self, own: &Own, half: [f32; 2], top: f32, roof: Roof, wall: Wall) {
+        const OVER: f32 = 0.4;
+        let along = half[0] >= half[1];
+        let (long, short) = if along {
+            (half[0], half[1])
+        } else {
+            (half[1], half[0])
+        };
+        let at = |u: f32, v: f32| if along { own.at(u, v) } else { own.at(-v, u) };
+        let rise = (short * 0.84).min(6.0);
+        let (eaves, ridge) = (top - 0.12, top + rise);
+        let drop = OVER * rise / short;
+        let (a, b) = (long + OVER, short + OVER);
+        let tiles = [a / 1.6, (b.hypot(rise) / 3.2).max(1.0)];
+        for (side, shade) in [(-1.0, 0.82), (1.0, 1.0)] {
+            let (p, q) = (at(-a, side * b), at(a, side * b));
+            let (r, s) = (at(a, 0.0), at(-a, 0.0));
+            self.quad(
+                [
+                    ([p[0], eaves - drop, p[1]], [0.0, tiles[1]]),
+                    ([q[0], eaves - drop, q[1]], [tiles[0], tiles[1]]),
+                    ([r[0], ridge, r[1]], [tiles[0], 0.0]),
+                    ([s[0], ridge, s[1]], [0.0, 0.0]),
+                ],
+                Layer::Roof(roof),
+                shade,
+            );
+            let (p, q) = (at(side * long, -short), at(side * long, short));
+            let r = at(side * long, 0.0);
+            let layer = Layer::Gable(wall).index() as u8;
+            for (at, uv) in [
+                ([p[0], eaves, p[1]], [0.0, 1.0]),
+                ([q[0], eaves, q[1]], [1.0, 1.0]),
+                ([r[0], ridge, r[1]], [0.5, 0.0]),
+            ] {
+                self.corners.push(Vertex {
+                    at,
+                    uv,
+                    side: 0.0,
+                    layer,
+                    shade: 0.84,
+                });
+            }
+        }
+    }
+
+    /// The side of something round, from one height and width to another.
+    fn ring(
+        &mut self,
+        m: [f32; 2],
+        [r0, r1]: [f32; 2],
+        [y0, y1]: [f32; 2],
+        layer: Layer,
+        times: f32,
+        sides: usize,
+    ) {
+        for k in 0..sides {
+            let spot = |k: usize, r: f32| {
+                let a = k as f32 / sides as f32 * TAU;
+                [m[0] + a.cos() * r, m[1] + a.sin() * r]
+            };
+            let (a, b, c, d) = (spot(k, r0), spot(k + 1, r0), spot(k + 1, r1), spot(k, r1));
+            let shade = 0.7 + 0.3 * (k as f32 / sides as f32 * TAU + 0.6).sin().abs();
+            self.quad(
+                [
+                    ([a[0], y0, a[1]], [0.0, times]),
+                    ([b[0], y0, b[1]], [1.0, times]),
+                    ([c[0], y1, c[1]], [1.0, 0.0]),
+                    ([d[0], y1, d[1]], [0.0, 0.0]),
+                ],
+                layer,
+                shade,
+            );
+        }
+    }
+
+    fn lighthouse(&mut self, t: &Thing) {
+        let (m, r) = ([t.x, t.z], t.w / 2.0);
+        let y = |part: f32| part * t.high;
+        self.ring(m, [r, r * 0.75], [0.0, y(0.76)], Layer::DarkStone, 6.0, 8);
+        self.ring(
+            m,
+            [r * 0.75, r],
+            [y(0.76), y(0.78)],
+            Layer::DarkStone,
+            0.3,
+            8,
+        );
+        self.ring(m, [r, r], [y(0.78), y(0.82)], Layer::DarkStone, 0.4, 8);
+        self.ring(
+            m,
+            [r, r * 0.6],
+            [y(0.82), y(0.82)],
+            Layer::DarkStone,
+            0.5,
+            8,
+        );
+        self.ring(
+            m,
+            [r * 0.62, r * 0.62],
+            [y(0.82), y(0.92)],
+            Layer::LampGlass,
+            1.0,
+            8,
+        );
+        self.ring(
+            m,
+            [r * 0.78, 0.05],
+            [y(0.92), y(1.04)],
+            Layer::DarkStone,
+            1.0,
+            8,
+        );
+    }
+
+    fn tower(&mut self, t: &Thing, roof: Roof) {
+        let (m, r) = ([t.x, t.z], t.w / 2.0);
+        if t.high < 3.0 {
+            // A fountain or a well.
+            self.ring(m, [r, r], [0.0, t.high * 0.5], Layer::Stone, 0.3, 10);
+            self.ring(
+                m,
+                [r * 0.85, 0.05],
+                [t.high * 0.42, t.high * 0.42],
+                Layer::Basin,
+                1.0,
+                10,
+            );
+            self.ring(m, [0.35, 0.35], [0.0, t.high], Layer::Stone, 0.5, 6);
+            return;
+        }
+        let sides = if t.w > 30.0 { 20 } else { 8 };
+        self.ring(m, [r, r], [0.0, t.high], Layer::Stone, t.high / 4.0, sides);
+        if t.w > 60.0 {
+            // A stadium has no roof: one sees the inside of its far wall.
+            self.ring(
+                m,
+                [r * 0.8, r],
+                [t.high * 0.3, t.high],
+                Layer::Boards,
+                3.0,
+                sides,
+            );
+        } else {
+            let rise = (t.w * 0.7).min(16.0);
+            self.ring(
+                m,
+                [r * 1.12, 0.05],
+                [t.high, t.high + rise],
+                Layer::Roof(roof),
+                2.0,
+                sides,
+            );
+        }
+    }
+
+    /// Three broken walls. No two ruins fall the same way: where it stands decides.
+    fn ruin(&mut self, t: &Thing) {
+        let own = Own::of(t);
+        let (w, d) = (t.w / 2.0, t.d / 2.0);
+        let seed = (t.x * 7.3 + t.z * 3.1).abs();
+        let pieces = [[-w, 0.0, w, 0.0], [-w, 0.0, -w, d], [w, 0.0, w, d * 0.7]];
+        for (n, [x0, z0, x1, z1]) in pieces.into_iter().enumerate() {
+            const PARTS: usize = 4;
+            for k in 0..PARTS {
+                let spot = |k: usize| {
+                    let u = k as f32 / PARTS as f32;
+                    own.at(x0 + (x1 - x0) * u, z0 + (z1 - z0) * u)
+                };
+                let high = t.high * (0.35 + 0.65 * ((seed + (n * 5 + k) as f32 * 1.9).sin().abs()));
+                self.wall(
+                    spot(k),
+                    spot(k + 1),
+                    [0.0, high],
+                    Layer::Stone,
+                    [0.5, high / 3.0],
+                    0.75,
+                );
+            }
+        }
+    }
+
+    fn rampart(&mut self, t: &Thing) {
+        let own = Own::of(t);
+        let (w, d) = (t.w / 2.0, t.d / 2.0);
+        let p = [own.at(-w, -d), own.at(w, -d), own.at(w, d), own.at(-w, d)];
+        let (layer, up) = (Layer::Stone, [t.w / 4.0, t.high / 3.0]);
+        self.wall(p[0], p[1], [0.0, t.high], layer, up, 0.95);
+        self.wall(p[2], p[3], [0.0, t.high], layer, up, 0.8);
+        self.quad(
+            [0, 1, 2, 3].map(|k| {
+                (
+                    [p[k][0], t.high, p[k][1]],
+                    [[0.0, 0.0], [1.0, 0.0], [1.0, 0.3], [0.0, 0.3]][k],
+                )
+            }),
+            layer,
+            1.0,
+        );
+    }
+
+    fn sprite(&mut self, t: &Thing, s: Sprite) {
+        let w = t.w / 2.0;
+        let layer = Layer::Sprite(s).index() as u8;
+        let q = [
+            (0.0, [0.0, 1.0], -w),
+            (0.0, [1.0, 1.0], w),
+            (t.high, [1.0, 0.0], w),
+            (t.high, [0.0, 0.0], -w),
+        ];
+        for k in [0, 1, 2, 0, 2, 3] {
+            let (y, uv, side) = q[k];
+            self.corners.push(Vertex {
+                at: [t.x, y, t.z],
+                uv,
+                side,
+                layer,
+                shade: 1.0,
+            });
+        }
+    }
+}
+
+/// A thing's own directions.
+struct Own {
+    m: [f32; 2],
+    turn: (f32, f32),
+}
+
+impl Own {
+    fn of(t: &Thing) -> Own {
+        Own {
+            m: [t.x, t.z],
+            turn: t.turn.sin_cos(),
+        }
+    }
+
+    fn at(&self, u: f32, v: f32) -> [f32; 2] {
+        let (s, c) = self.turn;
+        [self.m[0] + u * c - v * s, self.m[1] + u * s + v * c]
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn thing(stand: Stand) -> Thing {
+        Thing {
+            stand,
+            x: 0.0,
+            z: 0.0,
+            w: 9.0,
+            d: 6.0,
+            turn: 0.5,
+            high: 3.0,
+            source: 0,
+            lot: None,
+        }
+    }
+
+    #[test]
+    fn a_house_has_one_door() {
+        let house = Building {
+            roof: Roof::Red,
+            wall: Wall::White,
+            door: 1,
+            floors: 2,
+            stilts: false,
+        };
+        let mut m = Mesh::default();
+        m.stand(&thing(Stand::Building(house)));
+        let door = Layer::Door(Wall::White).index() as u8;
+        assert_eq!(m.corners.iter().filter(|c| c.layer == door).count(), 6);
+        // 2 floors of 3 + 2 + 3 + 2 bays, a roof of two slopes and two gables.
+        assert_eq!(m.triangles(), 2 * 10 * 2 + 4 + 2);
+    }
+
+    #[test]
+    fn nothing_is_lower_than_the_ground_or_not_a_number() {
+        for stand in [
+            Stand::Lighthouse,
+            Stand::Tower(Roof::Blue),
+            Stand::Ruin,
+            Stand::Rampart,
+            Stand::Sprite(Sprite::Pine),
+        ] {
+            let mut m = Mesh::default();
+            m.stand(&thing(stand));
+            assert!(m.triangles() > 0);
+            assert!(
+                m.corners
+                    .iter()
+                    .all(|c| c.at[1] >= 0.0 && c.at.iter().all(|v| v.is_finite()))
+            );
+        }
+    }
+}

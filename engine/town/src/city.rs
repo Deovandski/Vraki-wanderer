@@ -1,0 +1,219 @@
+//! Fills a city with houses.
+//!
+//! The Atlas draws only a city's major roads, on purpose: "all of them are the major roads. so it's actually much bigger
+//! city" (Deovandski, 2026-12-24). Its own pictures fill the blocks between them for a map seen from above, where one
+//! pixel is many metres. Here the same blocks are filled again at the size one walks through.
+//!
+//! A lot is named by its street, its side, its row and its number, and that name decides everything about it. When a
+//! street of the Atlas moves, its own houses move along and the rest of the city stays as it was.
+
+use crate::Dice;
+use crate::geometry::{V2, along, gap, length};
+use crate::ground::Kind;
+use crate::raise::{Raising, Street};
+use crate::thing::{Building, Lot, SourceId, Stand, Thing};
+
+/// How far along a street a block goes, and the lane that ends it.
+const BLOCK: f32 = 62.0;
+const LANE: f32 = 4.0;
+/// How deep a row of lots is, and how many rows go back from a street.
+const ROW: f32 = 10.5;
+const ROWS: u8 = 8;
+/// The most lots a row of one block can have; a lot's number counts through all the blocks before it.
+const MOST_IN_BLOCK: u16 = 12;
+
+/// Which cells are taken.
+struct Taken(Vec<bool>);
+
+pub(crate) fn fill(r: &mut Raising<'_>) {
+    let full = r.look.houses.unwrap_or(1.0);
+    if full <= 0.0 {
+        return;
+    }
+    let mut taken = Taken(
+        r.ground
+            .kinds
+            .iter()
+            .map(|k| !k.country() || k.wet() || *k == Kind::Cliff)
+            .collect(),
+    );
+    for t in r.things.clone() {
+        taken.take(r, [t.x, t.z], [t.w + 4.0, t.d.max(t.w * 0.2) + 4.0], t.turn);
+    }
+    let mut streets: Vec<Street> = r
+        .streets
+        .iter()
+        .filter(|s| s.is_street() && s.kind != "main-road" && !r.look.bare.contains(&s.id))
+        .cloned()
+        .collect();
+    streets.sort_by(|a, b| a.id.cmp(&b.id));
+    let sources: Vec<SourceId> = streets
+        .iter()
+        .map(|s| {
+            let mut source = r.source_of(s.source);
+            source.rule = Some("a house on a lot of this street, placed by this engine");
+            r.add_source(source)
+        })
+        .collect();
+    // Row by row through the whole city, so that a street's first row is never taken by another street's back row.
+    for row in 0..ROWS {
+        for (street, source) in streets.iter().zip(&sources) {
+            for left in [true, false] {
+                fill_row(r, &mut taken, street, *source, left, row, full);
+            }
+        }
+    }
+    for street in &streets {
+        for left in [true, false] {
+            lay_lanes(r, &taken, street, left);
+        }
+    }
+}
+
+/// How far the middle of a row is from the middle of the street. Two rows stand back to back, then comes a lane.
+fn row_offset(street: &Street, row: u8) -> f32 {
+    street.half + 3.0 + ROW / 2.0 + f32::from(row) * ROW + f32::from(row / 2) * LANE
+}
+
+fn fill_row(
+    r: &mut Raising<'_>,
+    taken: &mut Taken,
+    street: &Street,
+    source: SourceId,
+    left: bool,
+    row: u8,
+    full: f32,
+) {
+    let family = Dice::new(&format!("{}/{}/lots", r.layout.id, street.id));
+    let long = length(&street.line);
+    let off = row_offset(street, row) * if left { -1.0 } else { 1.0 };
+    for block in 0..(long / BLOCK).ceil() as u16 {
+        let mut at = f32::from(block) * BLOCK + LANE / 2.0;
+        let end = (at + BLOCK - LANE).min(long);
+        for n in 0..MOST_IN_BLOCK {
+            let number = block * MOST_IN_BLOCK + n;
+            let mut dice = family.numbered([i64::from(left), i64::from(row), i64::from(number)]);
+            let (w, d) = (dice.between(7.5, 11.5), dice.between(8.0, 9.6));
+            if at + w > end {
+                break;
+            }
+            let (on, way) = spot_on(&street.line, at + w / 2.0);
+            at += w + 0.6;
+            if !dice.chance(0.94 * full) {
+                continue; // a garden
+            }
+            let m = [on[0] - way[1] * off, on[1] + way[0] * off];
+            let turn = way[1].atan2(way[0]);
+            if !taken.free(r, m, [w, d], turn) {
+                continue;
+            }
+            taken.take(r, m, [w, d], turn);
+            pave_around(r, m, [w, d], turn);
+            let floors = if row < 3 && dice.chance(0.3) { 2 } else { 1 };
+            // The front row's doors are on the street, and every other row's on the lane it has.
+            let to_street = row == 0 || row.is_multiple_of(2);
+            let stand = Stand::Building(Building {
+                roof: *dice.pick(&r.roofs),
+                wall: r.wall(&mut dice),
+                door: if to_street != left { 0 } else { 2 },
+                floors,
+                stilts: false,
+            });
+            r.things.push(Thing {
+                stand,
+                x: m[0],
+                z: m[1],
+                w,
+                d,
+                turn,
+                high: f32::from(floors) * 3.0,
+                source,
+                lot: Some(Lot { left, row, number }),
+            });
+        }
+    }
+}
+
+/// The lanes between the blocks and behind every second row, wherever no house stands.
+fn lay_lanes(r: &mut Raising<'_>, taken: &Taken, street: &Street, left: bool) {
+    let side = if left { -1.0 } else { 1.0 };
+    let long = length(&street.line);
+    let deepest = row_offset(street, ROWS - 1);
+    let lane = |k: Kind| matches!(k, Kind::Floor).then_some(Kind::Lane);
+    let mut spots = vec![];
+    for block in 0..=(long / BLOCK).ceil() as u16 {
+        let (on, way) = spot_on(&street.line, (f32::from(block) * BLOCK).min(long));
+        let mut far = street.half;
+        while far < deepest {
+            spots.push([on[0] - way[1] * far * side, on[1] + way[0] * far * side]);
+            far += 1.5;
+        }
+    }
+    for row in (1..ROWS).step_by(2) {
+        let off = (row_offset(street, row) + (ROW + LANE) / 2.0) * side;
+        let mut at = 0.0;
+        while at < long {
+            let (on, way) = spot_on(&street.line, at);
+            spots.push([on[0] - way[1] * off, on[1] + way[0] * off]);
+            at += 1.5;
+        }
+    }
+    for p in spots {
+        if r.ground.index(p[0], p[1]).is_some_and(|i| !taken.0[i]) {
+            r.ground.round(p, 1.4, &lane);
+        }
+    }
+}
+
+/// A spot this far along a line, and which way it runs there.
+fn spot_on(line: &[V2], mut at: f32) -> (V2, V2) {
+    let mut last = (line[0], [1.0, 0.0]);
+    for s in line.windows(2) {
+        let long = gap(s[0], s[1]);
+        if long < 1e-4 {
+            continue;
+        }
+        let way = [(s[1][0] - s[0][0]) / long, (s[1][1] - s[0][1]) / long];
+        last = (s[1], way);
+        if at <= long {
+            return (along(s[0], s[1], at / long), way);
+        }
+        at -= long;
+    }
+    last
+}
+
+fn cells(r: &Raising<'_>, m: V2, [w, d]: V2, turn: f32) -> impl Iterator<Item = Option<usize>> {
+    let step = r.ground.cell * 0.8;
+    let (s, c) = turn.sin_cos();
+    let (nx, nz) = ((w / step).ceil() as i32, (d / step).ceil() as i32);
+    (0..=nz).flat_map(move |j| {
+        (0..=nx).map(move |i| {
+            let u = w * (i as f32 / nx as f32 - 0.5);
+            let v = d * (j as f32 / nz as f32 - 0.5);
+            r.ground.index(m[0] + u * c - v * s, m[1] + u * s + v * c)
+        })
+    })
+}
+
+impl Taken {
+    fn free(&self, r: &Raising<'_>, m: V2, size: V2, turn: f32) -> bool {
+        cells(r, m, size, turn).all(|i| i.is_some_and(|i| !self.0[i]))
+    }
+
+    fn take(&mut self, r: &Raising<'_>, m: V2, size: V2, turn: f32) {
+        for i in cells(r, m, size, turn).flatten() {
+            self.0[i] = true;
+        }
+    }
+}
+
+/// Trodden ground around a house, so the blocks aren't meadows.
+fn pave_around(r: &mut Raising<'_>, m: V2, [w, d]: V2, turn: f32) {
+    let around: Vec<usize> = cells(r, m, [w + 6.0, d + 6.0], turn).flatten().collect();
+    for i in around {
+        if r.ground.kinds[i].country() && r.ground.kinds[i].walkable() {
+            r.ground.kinds[i] = Kind::Floor;
+        }
+    }
+}

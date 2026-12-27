@@ -1,0 +1,130 @@
+//! The debug screen: how the engine is doing, where one is, and where the thing one looks at comes from.
+
+use crate::Wanderer;
+use look::{Hit, pick};
+use town::{Source, Stand, Town};
+
+/// One line: what it is, and what it says.
+type Line = (&'static str, String);
+
+/// Everything the debug screen shows, as lines of `side`, `name`, `words`, divided by tabs. The page only sets them out.
+pub fn screen(w: &Wanderer) -> String {
+    let Some(scene) = &w.scene else {
+        return String::new();
+    };
+    let town = &scene.town;
+    let camera = w.camera();
+    let [x, z] = w.walker.at;
+    let map = town.plan.on_map(x, z, w.metres_per_pixel);
+    let unit = town.plan.layout(x, z);
+    let degrees = w.walker.yaw.to_degrees().rem_euclid(360.0);
+    let kind = town.ground.at(x as f32, z as f32);
+    let (triangles, draws, kept) = w.painted();
+    let left: Vec<Line> = vec![
+        ("painter", w.painter_name().into()),
+        ("picture", format!("{} x {}", w.width, look::LINES)),
+        ("triangles", format!("{triangles} in {draws} draws")),
+        ("squares", format!("{kept} kept of {}", scene.squares())),
+        ("raised in", format!("{:.0} ms", w.raised_in)),
+        ("", String::new()),
+        (
+            "place",
+            town.name
+                .clone()
+                .map_or_else(|| town.id.clone(), |n| format!("{n} ({})", town.id)),
+        ),
+        ("position", format!("{x:.1} east, {z:.1} south")),
+        ("in the layout", format!("{:.2}, {:.2}", unit[0], unit[1])),
+        ("on the map", format!("{:.3}, {:.3}", map[0], map[1])),
+        ("scale", format!("{} m a unit", town.plan.metres)),
+        ("facing", format!("{} ({degrees:.0}°)", compass(degrees))),
+        ("pace", format!("{:.1} m/s", w.walker.pace())),
+        (
+            "ground",
+            format!("{}, a cell of {:.2} m", kind.name(), town.ground.cell),
+        ),
+        (
+            "clock",
+            format!("{}, day {}", w.clock.time(), w.clock.day + 1),
+        ),
+        ("things", format!("{}", town.things.len())),
+    ];
+    let mut out = String::new();
+    let mut tell = |side: &str, lines: Vec<Line>| {
+        for (name, words) in lines {
+            out += &format!("{side}\t{name}\t{}\n", words.replace(['\t', '\n'], " "));
+        }
+    };
+    tell("left", left);
+    if let Some(hit) = pick(town, &camera, [0.0, 0.0], &w.textures) {
+        tell("right", looked_at(town, hit));
+    }
+    out
+}
+
+fn looked_at(town: &Town, hit: Hit) -> Vec<Line> {
+    let (source, what, far, extra) = match hit {
+        Hit::Thing(n, far) => {
+            let t = &town.things[n];
+            let what = match t.stand {
+                Stand::Building(b) => {
+                    format!("a building, {} roof, {:?} walls", b.roof.name(), b.wall).to_lowercase()
+                }
+                Stand::Lighthouse => "a lighthouse".into(),
+                Stand::Tower(_) => "a tower".into(),
+                Stand::Ruin => "a ruin".into(),
+                Stand::Rampart => "a stretch of wall".into(),
+                Stand::Sprite(s) => format!("a flat picture, {s:?}").to_lowercase(),
+            };
+            (t.source, what, far, t.lot.map(|l| l.to_string()))
+        }
+        Hit::Ground(p, far) => {
+            let kind = town.ground.at(p[0], p[1]);
+            (
+                town.laid_by(p),
+                format!("the ground: {}", kind.name()),
+                far,
+                None,
+            )
+        }
+    };
+    let s: &Source = town.source(source);
+    let mut lines: Vec<Line> = vec![("looking at", what), ("away", format!("{far:.1} m"))];
+    if s.part.is_some() {
+        lines.push(("item", s.item.clone()));
+    }
+    lines.push(("which is", s.label.clone()));
+    if let Some(lot) = extra {
+        lines.push(("lot", lot));
+    }
+    if !s.origin.basis.is_empty() {
+        lines.push(("basis", s.origin.basis.clone()));
+    }
+    if !s.origin.source.is_empty() {
+        lines.push(("the Atlas says", s.origin.source.clone()));
+    }
+    if let Some(rule) = s.rule {
+        lines.push(("made here", rule.into()));
+    }
+    let line = if s.origin.line > 0 {
+        format!("#L{}", s.origin.line)
+    } else {
+        String::new()
+    };
+    lines.push(("file", format!("{}{line}", town.file(source))));
+    lines
+}
+
+fn compass(degrees: f64) -> &'static str {
+    const NAMES: [&str; 8] = [
+        "north",
+        "north east",
+        "east",
+        "south east",
+        "south",
+        "south west",
+        "west",
+        "north west",
+    ];
+    NAMES[((degrees / 45.0).round() as usize) % 8]
+}

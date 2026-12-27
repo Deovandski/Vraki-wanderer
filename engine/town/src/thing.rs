@@ -161,6 +161,14 @@ pub enum Stand {
     Ruin,
     /// A stretch of town wall.
     Rampart,
+    /// Sanbi Castle's gate: red doors between two small towers.
+    Gatehouse,
+    /// One of Sanbi Castle's towers: white with blue stripes, wide below and narrow above.
+    CastleTower,
+    /// A tall square chimney of white stone.
+    Chimney,
+    /// A round basin with a column in it, and water all around that.
+    Fountain,
     /// A flat picture.
     Sprite(Sprite),
 }

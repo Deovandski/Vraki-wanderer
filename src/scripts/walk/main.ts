@@ -12,7 +12,10 @@ const $ = <T extends HTMLElement = HTMLElement>(what: string): T => document.que
 const stage = $('stage');
 const view = $('view');
 const library = new Library(document.documentElement.dataset.base ?? '', stage.dataset.atlas ?? '');
-const FIRST = 'cocona-island';
+/** Where a walk begins when the address names no place, and the building one comes out of there: Sanbi, right outside the
+ *  castle's door (Deovandski, 2026-12-27). An address that says only #sanbi begins there too. */
+const FIRST = 'sanbi';
+const DOORS: Record<string, string> = { sanbi: 'sanbi-sanbi-castle' };
 /** The picture is always this high, and at least this wide for its height, so that a phone held upright sees enough. */
 const LINES = 200;
 const NARROWEST = 0.8;
@@ -107,7 +110,7 @@ class Walk {
     this.walking = false;
     this.controls.letGo();
     const files = await library.town(place);
-    this.wanderer.open(files.layout, files.view, from, () => performance.now());
+    this.wanderer.open(files.layout, files.view, from || DOORS[id], () => performance.now());
     if (spot) this.wanderer.stand(spot[0], spot[1], (spot[2] * Math.PI) / 180);
     this.map.open(files.picture);
     this.place = place;

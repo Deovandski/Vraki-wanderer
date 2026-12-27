@@ -12,6 +12,7 @@
 //! 3. **Everything can say where it came from.** [`Town::source`] names the Atlas file, item and line, or the rule here
 //!    that made it up.
 
+mod castle;
 mod check;
 mod city;
 mod dice;

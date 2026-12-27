@@ -10,3 +10,4 @@ One file for each choice that shapes the engine: what was asked, what was weighe
 | [4](04-names-not-dice.md) | Everything has a name, and chance comes from the name | Claude |
 | [5](05-two-painters.md) | Two painters behind one scene | Claude |
 | [6](06-room-to-leave-the-town.md) | Room to leave the town later | Deovandski |
+| [7](07-the-walk-starts-in-sanbi.md) | The walk starts in Sanbi, at the scale Deovandski settled | Deovandski |

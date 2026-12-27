@@ -12,3 +12,4 @@ One file for each choice that shapes the engine: what was asked, what was weighe
 | [6](06-room-to-leave-the-town.md) | Room to leave the town later | Deovandski |
 | [7](07-the-walk-starts-in-sanbi.md) | The walk starts in Sanbi, at the scale Deovandski settled | Deovandski |
 | [8](08-the-sky-is-the-atlass.md) | The sky is the Atlas's, with a green moon and the Time Keeper | Deovandski |
+| [9](09-the-weather-is-the-atlass.md) | The weather is the Atlas's, worked out again here | Claude |

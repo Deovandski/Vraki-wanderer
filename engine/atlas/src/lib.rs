@@ -12,6 +12,7 @@ mod looks;
 mod roads;
 mod scenery;
 mod view;
+mod weather;
 mod world;
 
 pub use daylight::{Calendar, Heavens, Seen, Sky};
@@ -20,6 +21,7 @@ pub use looks::{Look, Looks};
 pub use roads::{End, OffRoad, Path, Paths, Stage, TravelRules};
 pub use scenery::{Scenery, is_wet};
 pub use view::View;
+pub use weather::{Climate, HUNKS, Sort, Weather, Weathers, Zones};
 pub use world::{Circle, MapPlace, WorldMap};
 
 /// A point or a corner: x to the east, y to the south, in whatever units its file uses.

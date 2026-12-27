@@ -73,6 +73,10 @@ pub enum Layer {
     Hat,
     /// A mill wheel. One sees through it.
     Wheel,
+    /// A drop of rain, drawn long by its fall.
+    Rain,
+    /// A flake of snow.
+    Snow,
     /// Somebody in the street: which look they have, which foot is in front, and whether one sees their back.
     Person(u8, bool, bool),
     /// A flat picture.
@@ -86,7 +90,7 @@ const PLAIN: usize = 3 * WALLS + ROOFS;
 const PEOPLE: usize = 4 * LOOKS as usize;
 
 /// How many textures there are.
-pub const LAYERS: usize = PLAIN + 31 + PEOPLE + Sprite::ALL.len();
+pub const LAYERS: usize = PLAIN + 33 + PEOPLE + Sprite::ALL.len();
 
 impl Layer {
     /// Its place in [`textures`].
@@ -124,18 +128,22 @@ impl Layer {
             Layer::Cloth => PLAIN + 28,
             Layer::Hat => PLAIN + 29,
             Layer::Wheel => PLAIN + 30,
+            Layer::Rain => PLAIN + 31,
+            Layer::Snow => PLAIN + 32,
             Layer::Person(look, step, back) => {
-                PLAIN + 31 + 4 * (look % LOOKS) as usize + 2 * back as usize + step as usize
+                PLAIN + 33 + 4 * (look % LOOKS) as usize + 2 * back as usize + step as usize
             }
-            Layer::Sprite(s) => PLAIN + 31 + PEOPLE + s as usize,
+            Layer::Sprite(s) => PLAIN + 33 + PEOPLE + s as usize,
         }
     }
 }
 
-/// See-through, painted, and painted with something that shines at night.
+/// See-through, painted, painted with something that shines at night, and with something that shines in the rain.
 const CLEAR: u8 = 0;
 const SOLID: u8 = 255;
 const SHINES: u8 = 200;
+/// How a texture says that a texel shines in the rain.
+pub const RAINLIT: u8 = 230;
 
 struct Page<'a>(&'a mut [u8]);
 
@@ -171,7 +179,7 @@ impl Page<'_> {
 }
 
 /// Every texture, one after the other, four bytes a texel: red, green, blue, and how it is painted. The last one is 0
-/// for see-through, 255 for paint, and 200 for paint that shines at night.
+/// for see-through, 255 for paint, 200 for paint that shines at night, and 230 for paint that shines in the rain.
 pub fn textures() -> Vec<u8> {
     let page = TEXELS * TEXELS * 4;
     let mut all = vec![CLEAR; LAYERS * page];
@@ -348,7 +356,16 @@ fn tastyleaf(on: &mut Draw<'_>) {
                 _ => mid,
             })
         });
+        // The tree lights up when it rains (the World Lore).
+        for t in p.0.as_chunks_mut::<4>().0 {
+            t[3] = RAINLIT;
+        }
     };
+    on(Layer::Rain, &|p| p.block(0, 0, 31, 31, 0xc4d2ea));
+    on(Layer::Snow, &|p| {
+        p.block(6, 0, 25, 31, 0xffffff);
+        p.block(0, 6, 31, 25, 0xffffff);
+    });
     on(Layer::Leaves, &|p| {
         leaves(p, [0x8fdcf2, 0xd8fbff, 0x5cb8dc])
     });
@@ -690,7 +707,7 @@ mod tests {
         assert_eq!(all.len(), LAYERS * page);
         for (n, p) in all.chunks_exact(page).enumerate() {
             assert!(
-                p.as_chunks::<4>().0.iter().any(|t| t[3] == SOLID),
+                p.as_chunks::<4>().0.iter().any(|t| t[3] != CLEAR),
                 "layer {n} is empty"
             );
         }

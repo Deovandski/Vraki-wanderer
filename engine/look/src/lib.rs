@@ -3,6 +3,7 @@
 //! The look is Vraki Atlas's pixel art, stood up: its colours, small textures with hard edges, and a picture so low that
 //! every pixel shows. This crate says *what* to draw. The painters (`soft`, and WebGL 2 in `web`) say how.
 
+mod air;
 mod camera;
 mod light;
 mod mesh;
@@ -11,12 +12,13 @@ mod pick;
 mod scene;
 mod textures;
 
+pub use air::Air;
 pub use camera::Camera;
-pub use light::{Light, MOON_SIZE, SUN_SIZE};
+pub use light::{Light, MOON_SIZE, SUN_SIZE, chance};
 pub use mesh::{Mesh, Vertex};
 pub use pick::{Hit, pick};
 pub use scene::{SQUARE, Scene, Square};
-pub use textures::{LAYERS, Layer, TEXELS, textures};
+pub use textures::{LAYERS, Layer, RAINLIT, TEXELS, textures};
 
 /// How many lines high a picture is. The page enlarges it with hard pixels.
 pub const LINES: usize = 200;

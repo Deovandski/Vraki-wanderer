@@ -15,17 +15,13 @@
   "en": "Link copied. Paste it anywhere.",
   "t": "Pautan disalin. Tampal di mana-mana."
  },
- "25fffd674442": {
-  "en": "Pressed. This sentence came from the page, so it is translated too.",
-  "t": "Sudah ditekan. Ayat ini datang daripada halaman, jadi ia turut diterjemah."
- },
- "26e57c67a024": {
-  "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/LICENSE\">MIT license</a>.",
-  "t": "Dibuat oleh <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Kod di bawah <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/LICENSE\">lesen MIT</a>."
- },
  "3cc6e124a8e4": {
   "en": "Text size",
   "t": "Saiz teks"
+ },
+ "486acbf65a77": {
+  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/Vraki-wanderer/#privacy\">Privacy</a>.",
+  "t": "Dibina dengan bantuan AI daripada karya asal pengarang: <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/AI-DISCLOSURE.md\">pendedahan AI</a>. <a href=\"/Vraki-wanderer/#privacy\">Privasi</a>."
  },
  "5442e2b64fa0": {
   "en": "GitHub",
@@ -39,17 +35,13 @@
   "en": "Main",
   "t": "Utama"
  },
- "6b21fb791ac0": {
-  "en": "About",
-  "t": "Perihal"
- },
- "70440046a3dc": {
-  "en": "Notes",
-  "t": "Nota"
- },
  "89b86ab0e66f": {
   "en": "Language",
   "t": "Bahasa"
+ },
+ "8a63626c54e8": {
+  "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT license</a>.",
+  "t": "Dibuat oleh <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Kod di bawah <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">lesen MIT</a>."
  },
  "8f26c6520d61": {
   "en": "Loading",
@@ -59,14 +51,6 @@
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
   "t": "Tiada butang pasang? Buka halaman ini dalam Chrome (⋮ → Buka dalam Chrome), kemudian ⋮ → Pasang apl."
  },
- "a2c46c859bf4": {
-  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/REPO-NAME/#privacy\">Privacy</a>.",
-  "t": "Dibina dengan bantuan AI daripada karya asal pengarang: <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/AI-DISCLOSURE.md\">pendedahan AI</a>. <a href=\"/REPO-NAME/#privacy\">Privasi</a>."
- },
- "ab9773fcf6b2": {
-  "en": "Project name",
-  "t": "Nama projek"
- },
  "b5608ea73b86": {
   "en": "Stats for nerds",
   "t": "Statistik untuk nerd"
@@ -74,10 +58,6 @@
  "b7ac1c49db50": {
   "en": "Enlarge",
   "t": "Besarkan"
- },
- "b9cb8c5b1ef0": {
-  "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
-  "t": "Tunggu sekejap<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>"
  },
  "bbfa773e5a63": {
   "en": "Close",
@@ -106,6 +86,10 @@
  "d01d900383e4": {
   "en": "Photo",
   "t": "Foto"
+ },
+ "d29f9d420fd0": {
+  "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
+  "t": "Tunggu sekejap<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>"
  },
  "d36880a182c5": {
   "en": "Want a language added?",

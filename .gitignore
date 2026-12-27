@@ -21,3 +21,8 @@ Desktop.ini
 *.cer
 *.pem
 *.key
+
+# The engine: Rust build output, and what npm run engine makes for the website
+engine/target/
+public/engine/
+public/world/

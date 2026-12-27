@@ -15,17 +15,13 @@
   "en": "Link copied. Paste it anywhere.",
   "t": "Lien copié. Collez-le où vous voulez."
  },
- "25fffd674442": {
-  "en": "Pressed. This sentence came from the page, so it is translated too.",
-  "t": "C’est fait. Cette phrase vient de la page, elle est donc traduite elle aussi."
- },
- "26e57c67a024": {
-  "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/LICENSE\">MIT license</a>.",
-  "t": "Réalisé par <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code sous <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/LICENSE\">licence MIT</a>."
- },
  "3cc6e124a8e4": {
   "en": "Text size",
   "t": "Taille du texte"
+ },
+ "486acbf65a77": {
+  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/Vraki-wanderer/#privacy\">Privacy</a>.",
+  "t": "Réalisé avec l'aide de l'IA à partir des originaux de l'auteur : <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/AI-DISCLOSURE.md\">déclaration sur l'IA</a>. <a href=\"/Vraki-wanderer/#privacy\">Confidentialité</a>."
  },
  "5442e2b64fa0": {
   "en": "GitHub",
@@ -39,17 +35,13 @@
   "en": "Main",
   "t": "Principal"
  },
- "6b21fb791ac0": {
-  "en": "About",
-  "t": "À propos"
- },
- "70440046a3dc": {
-  "en": "Notes",
-  "t": "Notes"
- },
  "89b86ab0e66f": {
   "en": "Language",
   "t": "Langue"
+ },
+ "8a63626c54e8": {
+  "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT license</a>.",
+  "t": "Réalisé par <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code sous <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">licence MIT</a>."
  },
  "8f26c6520d61": {
   "en": "Loading",
@@ -59,14 +51,6 @@
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
   "t": "Pas de bouton d’installation ? Ouvre cette page dans Chrome (⋮ → Ouvrir dans Chrome), puis ⋮ → Installer l’application."
  },
- "a2c46c859bf4": {
-  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/REPO-NAME/#privacy\">Privacy</a>.",
-  "t": "Réalisé avec l'aide de l'IA à partir des originaux de l'auteur : <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/AI-DISCLOSURE.md\">déclaration sur l'IA</a>. <a href=\"/REPO-NAME/#privacy\">Confidentialité</a>."
- },
- "ab9773fcf6b2": {
-  "en": "Project name",
-  "t": "Nom du projet"
- },
  "b5608ea73b86": {
   "en": "Stats for nerds",
   "t": "Statistiques pour les geeks"
@@ -74,10 +58,6 @@
  "b7ac1c49db50": {
   "en": "Enlarge",
   "t": "Agrandir"
- },
- "b9cb8c5b1ef0": {
-  "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
-  "t": "Patiente une seconde<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>"
  },
  "bbfa773e5a63": {
   "en": "Close",
@@ -106,6 +86,10 @@
  "d01d900383e4": {
   "en": "Photo",
   "t": "Photo"
+ },
+ "d29f9d420fd0": {
+  "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
+  "t": "Patiente une seconde<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>"
  },
  "d36880a182c5": {
   "en": "Want a language added?",

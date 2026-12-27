@@ -1,7 +1,7 @@
 {
-  "name": "deovandski-repo-template-site",
+  "name": "vraki-wanderer-site",
   "private": true,
-  "description": "Astro website with pre-written translations (tools/i18n.ts).",
+  "description": "The website of Vraki Wanderer: Astro, with pre-written translations (tools/i18n.ts).",
   "license": "MIT",
   "type": "module",
   "engines": {
@@ -14,7 +14,6 @@
     "preview": "node tools/i18n.ts serve",
     "perf": "node tools/perf-budget.ts",
     "i18n": "node tools/i18n.ts",
-    "init": "node tools/init.ts",
     "photos:strip-gps": "node tools/strip-gps.ts"
   },
   "dependencies": {

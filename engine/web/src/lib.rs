@@ -218,6 +218,39 @@ impl Wanderer {
         vec![u, v, self.walker.yaw]
     }
 
+    /// The town's own spots, one to a line: id, name, kind, then where it is on the Atlas's picture and on
+    /// [`Wanderer::ground_map`], divided by tabs. Without a picture the first two numbers are the same as the others.
+    pub fn spots(&self) -> String {
+        let Some(scene) = &self.scene else {
+            return String::new();
+        };
+        let (town, g) = (&scene.town, &scene.town.ground);
+        let line = |m: &Mark| {
+            let own = [(m.at[0] - g.x0) / g.cell, (m.at[1] - g.z0) / g.cell].map(f64::from);
+            let layout = town.plan.layout(f64::from(m.at[0]), f64::from(m.at[1]));
+            let [u, v] = self.view.as_ref().map_or(own, |view| view.picture(layout));
+            let (x, y) = (own[0], own[1]);
+            format!(
+                "{}\t{}\t{}\t{u:.1}\t{v:.1}\t{x:.0}\t{y:.0}\n",
+                m.id, m.name, m.kind
+            )
+        };
+        town.spots.iter().map(line).collect()
+    }
+
+    /// Goes to one of the town's own spots and looks at it. The time it takes to walk there goes by.
+    pub fn visit(&mut self, id: &str) -> bool {
+        const METRES_AN_HOUR: f64 = 4500.0;
+        let Some((at, yaw)) = self.scene.as_ref().and_then(|s| s.town.visit(id)) else {
+            return false;
+        };
+        let at = at.map(f64::from);
+        let far = (at[0] - self.walker.at[0]).hypot(at[1] - self.walker.at[1]);
+        self.clock.pass(far / METRES_AN_HOUR);
+        self.walker = Walker::new(at, f64::from(yaw));
+        true
+    }
+
     /// The town from above, as the engine has it: width and height in the first eight bytes, then four bytes a cell.
     /// It is the minimap of a place the Atlas has no picture of, and a way to compare the two for one it has.
     pub fn ground_map(&self) -> Vec<u8> {

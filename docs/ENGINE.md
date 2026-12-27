@@ -71,6 +71,8 @@ Metres. x to the east, z to the south, y up. A turn of 0 looks north and goes cl
 
 ## When a picture looks wrong
 
+The whole map (**M**) has a dot for every place the Atlas names in a town. `Town::visit` picks where one stands to look at it: before its door, as far back as the way is free, up to where all of it is in sight. A place that stands in the water is looked at from the nearest dry ground, so the islands of Deltacross can be reached before there are bridges to them.
+
 With the debug screen open, **P** swaps the painter and **C** paints the same picture with both and counts the pixels that differ. If both are wrong, look at the file the debug screen names. If one is, it's in `soft` or in the shaders. **G** puts the engine's own ground in place of the Atlas's picture on the map, so the two can be laid side by side.
 
 ## Trying it

@@ -119,6 +119,67 @@ impl Town {
         Some((spot.at, yaw))
     }
 
+    /// Where one stands to look at one of the town's own spots, and which way: as far before it as the way is free, up
+    /// to where all of it is in sight. A spot in the water is looked at from the nearest dry ground.
+    pub fn visit(&self, id: &str) -> Option<(V2, f32)> {
+        const LEAST: f32 = 12.0;
+        const MOST: f32 = 45.0;
+        /// How far to either side of straight ahead, in degrees: the straightest first.
+        const FAN: [f32; 9] = [0.0, 15.0, -15.0, 30.0, -30.0, 45.0, -45.0, 60.0, -60.0];
+        let spot = self.spots.iter().find(|s| s.id == id)?;
+        let house = self.things.iter().find(|t| t.source == spot.source);
+        if spot.begin.is_some() {
+            return self.arrive(id);
+        }
+        let free = |p: V2| self.ground.at(p[0], p[1]).walkable() && self.solids.clear(p, BODY);
+        let door = if free(spot.at) {
+            spot.at
+        } else {
+            Self::dry_near(spot.at, free).unwrap_or(spot.at)
+        };
+        let Some(house) = house else {
+            // Nothing stands there to look at, so one looks at the town.
+            let start = self.start.0;
+            let yaw = (start[0] - door[0]).atan2(door[1] - start[1]);
+            return if door == spot.at {
+                self.arrive(id)
+            } else {
+                Some((door, yaw))
+            };
+        };
+        let straight = (door[0] - house.x).atan2(house.z - door[1]);
+        let want = (house.w.max(house.d) * 0.8 + house.high).clamp(LEAST, MOST);
+        let walk = |turn: f32| {
+            let (sin, cos) = (straight + turn.to_radians()).sin_cos();
+            let mut far = 0.0;
+            while far < want && free([door[0] + sin * (far + 1.0), door[1] - cos * (far + 1.0)]) {
+                far += 1.0;
+            }
+            (far, [door[0] + sin * far, door[1] - cos * far])
+        };
+        // Going aside has to be worth it: two metres farther for every step of the fan.
+        let (_, at) = FAN
+            .iter()
+            .map(|turn| {
+                let (far, at) = walk(*turn);
+                (far - turn.abs() / 15.0 * 2.0, at)
+            })
+            .reduce(|best, next| if next.0 > best.0 { next } else { best })?;
+        Some((at, (house.x - at[0]).atan2(at[1] - house.z)))
+    }
+
+    /// The nearest place to `p` that is `free` to stand on, looking outwards in rings.
+    fn dry_near(p: V2, free: impl Fn(V2) -> bool) -> Option<V2> {
+        const RINGS: u16 = 300;
+        (1..=RINGS).find_map(|ring| {
+            let far = f32::from(ring) * 1.5;
+            (0..32u16)
+                .map(|n| f32::from(n) * std::f32::consts::TAU / 32.0)
+                .map(|a| [p[0] + a.sin() * far, p[1] - a.cos() * far])
+                .find(|q| free(*q))
+        })
+    }
+
     /// The file a source is in.
     pub fn file(&self, id: SourceId) -> String {
         match self.source(id).part {

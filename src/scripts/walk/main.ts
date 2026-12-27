@@ -32,6 +32,8 @@ function address(): Address {
 }
 
 const nameOf = (p: Place): string => p.name || t('unnamed');
+/** A spot without a name of its own is called what it is. The engine writes kinds with spaces. */
+const nameOfSpot = (name: string, kind: string): string => (name && name !== kind && name !== kind.replaceAll('-', ' ') ? name : t(`kind-${kind}`).replace(/^kind-/, ''));
 
 /** What the panel over the picture says: a key of the page's own words. */
 function tell(what: string, more = ''): void {
@@ -213,7 +215,7 @@ class Walk {
     this.keeper?.show(this.wanderer.time(), t('day').replace('%', String(this.wanderer.day())));
     const [, name, kind, leads] = this.wanderer.near().split('\t');
     let words = '';
-    if (kind) words = name && name !== kind ? name : t(`kind-${kind}`).replace(/^kind-/, '');
+    if (kind) words = nameOfSpot(name, kind);
     const ends = (leads ?? '').split(' ').map((id) => this.world.places.find((p) => p.id === id)).filter((p) => p !== undefined);
     if (ends.length) words = `${words} → ${ends.map(nameOf).join(', ')}`;
     this.wayOut = ends.find((p) => p.ready)?.id;
@@ -232,8 +234,28 @@ class Walk {
       this.controls.letGo();
       if (document.pointerLockElement) document.exitPointerLock();
       if (!dialog.open) dialog.showModal();
-      this.map.paint($<HTMLCanvasElement>('whole-map'), true);
+      this.map.paint(whole, true);
+      $('spots').replaceChildren(...this.map.spots.map((s) => {
+        const [li, button, name] = [document.createElement('li'), document.createElement('button'), document.createElement('b')];
+        button.type = 'button';
+        name.textContent = nameOfSpot(s.name, s.kind);
+        button.append(name);
+        button.addEventListener('click', () => visit(s.id));
+        li.append(button);
+        return li;
+      }));
     };
+    const whole = $<HTMLCanvasElement>('whole-map');
+    const visit = (id: string): void => {
+      this.wanderer.visit(id);
+      dialog.close();
+    };
+    whole.addEventListener('pointermove', (e) => {
+      const spot = this.map.under(whole, e);
+      whole.style.cursor = spot ? 'pointer' : '';
+      whole.title = spot ? nameOfSpot(spot.name, spot.kind) : '';
+    });
+    whole.addEventListener('click', (e) => { const spot = this.map.under(whole, e); if (spot) visit(spot.id); });
     const travel = (): void => {
       this.controls.letGo();
       if (document.pointerLockElement) document.exitPointerLock();

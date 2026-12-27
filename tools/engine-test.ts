@@ -75,6 +75,13 @@ assert.match(w.near(), /\tboat\t/, `who comes from ${boat} arrives by boat`);
 const [x, z] = w.at();
 w.stand(1e6, 1e6, 0);
 assert.deepEqual([...w.at()].slice(0, 2), [x, z], 'nobody stands outside of the world');
+const spots = w.spots().trimEnd().split('\n').map((l) => l.split('\t'));
+assert.ok(spots.length > 3 && spots.every((s) => s.length === 7 && s.slice(3).every((n) => Number.isFinite(Number(n)))), 'every spot has its two places on the maps');
+for (const [id, name] of spots) {
+  assert.ok(w.visit(id), `one can go to ${name}`);
+  w.paint();
+}
+assert.equal(w.visit('nowhere'), false);
 const hour = Number(w.time().slice(0, 2));
 w.pass(3);
 assert.equal(Number(w.time().slice(0, 2)), (hour + 3) % 24);

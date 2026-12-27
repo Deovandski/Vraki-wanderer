@@ -27,7 +27,8 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
     let ([x, z], yaw) = match from {
         From::Start => town.start,
         From::Door(door) => town
-            .arrive(door)
+            .visit(door)
+            .or_else(|| town.arrive(door))
             .ok_or(format!("{id} has no way in by {door}"))?,
         From::Spot([x, z, yaw]) => ([x, z], yaw.to_radians()),
     };

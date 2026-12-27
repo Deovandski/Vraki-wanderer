@@ -5,12 +5,21 @@ import type { Wanderer } from './engine';
 /** How many units of the picture the corner shows from side to side (the whole picture is 640 wide). */
 const ACROSS = 170;
 
+/** How close to a dot counts as on it, in pixels of the screen. */
+const NEAR = 20;
+
+/** One of the town's own places: its spot on the Atlas's picture, and on the engine's own map. */
+export interface Spot { id: string; name: string; kind: string; picture: [number, number]; ground: [number, number] }
+
 export class Minimap {
   private wanderer: Wanderer;
   private picture?: ImageBitmap;
   private ground?: { image: HTMLCanvasElement; wide: number; high: number };
   /** Show the engine's ground even when the Atlas has a picture. */
   raised = false;
+  /** The town's places, which the whole map has a dot for. */
+  spots: Spot[] = [];
+  private whole?: { left: number; top: number; scale: number; own: boolean };
 
   constructor(wanderer: Wanderer) {
     this.wanderer = wanderer;
@@ -20,6 +29,25 @@ export class Minimap {
     this.picture?.close();
     this.picture = picture;
     this.ground = undefined;
+    this.spots = this.wanderer.spots().trimEnd().split('\n').filter(Boolean).map((line) => {
+      const [id, name, kind, ...at] = line.split('\t');
+      const [u, v, x, y] = at.map(Number);
+      return { id, name, kind, picture: [u, v], ground: [x, y] };
+    });
+  }
+
+  /** The place whose dot somebody points at on the whole map. */
+  under(canvas: HTMLCanvasElement, e: MouseEvent): Spot | undefined {
+    if (!this.whole) return undefined;
+    const { left, top, scale, own } = this.whole;
+    const box = canvas.getBoundingClientRect();
+    const shown = box.width / canvas.width;
+    const far = (s: Spot): number => {
+      const [x, y] = own ? s.ground : s.picture;
+      return Math.hypot((x - left) * scale * shown - (e.clientX - box.left), (y - top) * scale * shown - (e.clientY - box.top));
+    };
+    const [best] = [...this.spots].sort((a, b) => far(a) - far(b));
+    return best && far(best) < NEAR ? best : undefined;
   }
 
   /** The engine's own map, painted once for each town, when it is first asked for. */
@@ -53,6 +81,17 @@ export class Minimap {
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(image, -left * scale, -top * scale, wide * scale, high * scale);
+    if (whole) {
+      this.whole = { left, top, scale, own };
+      for (const s of this.spots) {
+        const [u, v] = own ? s.ground : s.picture;
+        const [a, b] = [(u - left) * scale, (v - top) * scale];
+        ctx.fillStyle = '#07090a';
+        ctx.fillRect(a - 7, b - 7, 14, 14);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(a - 5, b - 5, 10, 10);
+      }
+    }
     const size = canvas.width / (whole ? 60 : 22);
     ctx.translate((x - left) * scale, (y - top) * scale);
     ctx.rotate(yaw);

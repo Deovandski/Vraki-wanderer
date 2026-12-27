@@ -937,6 +937,47 @@ impl Raising<'_> {
                 push(self, Stand::TastyleafTree, at, 45.0, 45.0, 0.0, 104.0);
                 [at[0], at[1] + 30.0]
             }
+            Place::Hive => {
+                // "Located in the center of the lake, this is the biggest known Hive" (the World Lore, City.md), so it
+                // keeps its spot in the water. Its height is this engine's.
+                push(self, Stand::Hive, at, 15.0, 15.0, 0.0, 26.0);
+                [at[0], at[1] + 10.0]
+            }
+            Place::Pyramid => {
+                const WIDE: f32 = 46.0;
+                let at = self.settle(at, WIDE * 0.72);
+                let (turn, v) = self.facing(at);
+                push(self, Stand::Pyramid, at, WIDE, WIDE, turn, 29.0);
+                let out = WIDE / 2.0 + 4.0;
+                [at[0] + v[0] * out, at[1] + v[1] * out]
+            }
+            Place::SmartLadies => {
+                let at = self.settle(at, 6.0);
+                let (turn, v) = self.facing(at);
+                push(self, Stand::SmartLadies, at, 10.0, 4.4, turn, 7.0);
+                [at[0] + v[0] * 5.0, at[1] + v[1] * 5.0]
+            }
+            Place::Arch => {
+                let (turn, v) = self.facing(at);
+                push(self, Stand::Arch, at, 9.0, 1.8, turn, 7.0);
+                [at[0] + v[0] * 4.0, at[1] + v[1] * 4.0]
+            }
+            Place::Mill => {
+                const SIZE: V2 = [12.0, 9.0];
+                let house = Place::House {
+                    size: SIZE,
+                    floors: 2,
+                };
+                let door = self.stand_place(house, at, source, roof, id);
+                let Some(t) = self.things.last().copied() else {
+                    return door;
+                };
+                let (s, c) = t.turn.sin_cos();
+                let out = SIZE[0] / 2.0 + 0.8;
+                let side = [t.x + c * out, t.z + s * out];
+                push(self, Stand::MillWheel, side, 1.2, 6.4, t.turn, 6.4);
+                door
+            }
             Place::ToleridemeCastle => {
                 const SIZE: V2 = [42.0, 18.0];
                 let at = self.settle(at, 27.0);
@@ -1242,6 +1283,11 @@ enum Place {
     ForwayPalace,
     ToleridemeCastle,
     TastyleafTree,
+    Hive,
+    Pyramid,
+    SmartLadies,
+    Arch,
+    Mill,
 }
 
 impl Place {
@@ -1272,7 +1318,7 @@ impl Place {
                     wide: 70.0,
                     high: 12.0,
                 },
-                "mill" | "bell" | "lighthouse" => Place::Round {
+                "bell" | "lighthouse" => Place::Round {
                     wide: 8.0,
                     high: 16.0,
                 },
@@ -1281,11 +1327,16 @@ impl Place {
                     wide: 5.0,
                     high: 1.6,
                 },
-                "statue" | "smart-ladies" | "pyramid" => Place::Round {
+                "sting-nest" | "hive" => Place::Hive,
+                "pyramid" => Place::Pyramid,
+                "smart-ladies" => Place::SmartLadies,
+                "arch" => Place::Arch,
+                "mill" => Place::Mill,
+                "statue" => Place::Round {
                     wide: 3.0,
                     high: 7.0,
                 },
-                "gate" | "arch" => Place::Nothing,
+                "gate" => Place::Nothing,
                 _ => return None,
             })
         };

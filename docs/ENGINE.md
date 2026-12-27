@@ -45,7 +45,7 @@ Everything a town holds has a source: an item of a layout, or a rule of this eng
 
 ## Great buildings
 
-Most places of a layout become an ordinary building of a fitting size. The ones that the World Lore or the Atlas describe have a shape of their own: Sanbi Castle (`town/src/castle.rs`), Forway's palace on its yard with a moat and four bridges, the embassies, Tolerideme's castle, the Tastyleaf Tree (104 metres high, its trunk 45 across) and Sanbi's Fountain. Their looks come from there. Where neither gives a size in metres, the size is this engine's.
+Most places of a layout become an ordinary building of a fitting size. The ones that the World Lore or the Atlas describe have a shape of their own: Sanbi Castle (`town/src/castle.rs`), Forway's palace on its yard with a moat and four bridges, the embassies, Tolerideme's castle, the Tastyleaf Tree (104 metres high, its trunk 45 across), Sanbi's Fountain, the Sweetlake Sting Hive, Sundeath's pyramid, the statue of the Smart Ladies, the arch at Crossroads and the water mills. Their looks come from there. Where neither gives a size in metres, the size is this engine's.
 
 The Atlas draws such a building many times larger than its scale, so that it can be seen on a map, and ends the streets at the edge of the drawing. In metres that left an empty field around Forway's palace, so its streets go on here until they meet the yard.
 

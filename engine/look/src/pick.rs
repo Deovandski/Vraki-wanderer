@@ -72,11 +72,23 @@ impl Ray {
             Stand::Lighthouse => 1.04 * t.high,
             Stand::Tower(_) if t.high < 3.0 || t.w > 60.0 => t.high,
             Stand::Tower(_) => t.high + (t.w * 0.7).min(16.0) * 0.5,
-            Stand::Rampart | Stand::Gatehouse | Stand::Chimney | Stand::Embassy | Stand::Palace => {
+            Stand::Rampart
+            | Stand::Gatehouse
+            | Stand::Chimney
+            | Stand::Embassy
+            | Stand::Palace
+            | Stand::Pyramid
+            | Stand::SmartLadies
+            | Stand::Arch
+            | Stand::MillWheel => {
                 return self.within(&box_planes(t, [t.w / 2.0, t.d / 2.0], [0.0, t.high]));
             }
             Stand::CastleHouse | Stand::BrickCastle => return self.meets_house(t, 0.0),
-            Stand::CastleTower | Stand::GateTower | Stand::BrickTower | Stand::Fountain => t.high,
+            Stand::CastleTower
+            | Stand::GateTower
+            | Stand::BrickTower
+            | Stand::Fountain
+            | Stand::Hive => t.high,
             Stand::TastyleafTree => {
                 let trunk = self.round(t, t.w / 2.0, [0.0, t.high * 0.5]);
                 let crown = self.round(t, t.high * 0.6, [t.high * 0.45, t.high]);

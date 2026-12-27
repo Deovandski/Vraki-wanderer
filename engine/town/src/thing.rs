@@ -181,6 +181,16 @@ pub enum Stand {
     BrickTower,
     /// The Tastyleaf Tree: a black trunk as wide as a square, under a crown of pale blue leaves.
     TastyleafTree,
+    /// The Sweetlake Sting Hive: spires of red earth with holes that drip honey.
+    Hive,
+    /// A pyramid of sandstone.
+    Pyramid,
+    /// Tolerideme's statue of three fat ladies, on its pedestal.
+    SmartLadies,
+    /// An arch over a road. One walks through it.
+    Arch,
+    /// The wheel on the side of a water mill.
+    MillWheel,
     /// A tall square chimney of white stone.
     Chimney,
     /// A round basin with a column in it, and water all around that.

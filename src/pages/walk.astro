@@ -1,0 +1,78 @@
+---
+// The walk itself. The picture is painted by engine/ (Rust), and src/scripts/walk/ does the keys, the thumbs, the map in
+// the corner and the debug screen. The engine and a town are fetched when somebody presses Walk, not before.
+// Place names and the debug screen are translate="no": the names are the Atlas's, and the rest is machine output.
+import fs from 'node:fs';
+import Base from '../layouts/Base.astro';
+import { REPO_URL, SITE_NAME } from '../lib/site';
+
+const read = (file: string): string => (fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '{}');
+/** Made by `npm run engine`. Without it the page still builds, and says that there is no engine. */
+const engine: { name?: string } = JSON.parse(read('public/engine/engine.json'));
+const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
+---
+<Base title="Walk" section={SITE_NAME} description="Walk through the towns of Vraki in first person, in your browser. Every street and house comes from the maps of Vraki Atlas." bodyClass="page-walk">
+  <h1 class="visually-hidden">Walk through Vraki</h1>
+  <div class="stage" data-walk="stage" data-state="waiting" data-engine={engine.name} data-atlas={atlas.commit} tabindex="0" role="application" aria-label="A walk through a town of Vraki">
+    <div class="walk-view" data-walk="view"></div>
+
+    <div class="walk-panel">
+      <p class="walk-town" data-walk="first" translate="no">Cocona Island</p>
+      <button class="btn" type="button" data-walk="start" disabled={!engine.name}>Walk</button>
+      <p class="walk-words" data-walk="words" role="status">{engine.name ? 'Sends about 300 KB when you press it.' : 'The engine isn’t built. Run npm run engine first.'}</p>
+      <ul class="walk-help">
+        <li class="with-keys"><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or the arrows walk, the mouse looks, <kbd>Shift</kbd> runs</li>
+        <li class="with-keys"><kbd>M</kbd> opens the map, <kbd>T</kbd> lets an hour go by, <kbd>F3</kbd> shows the debug screen</li>
+        <li class="with-thumbs">Your left thumb walks, and your right thumb looks around</li>
+      </ul>
+      <noscript><p>The walk needs JavaScript.</p></noscript>
+    </div>
+
+    <div class="walk-sign">
+      <p><b data-walk="name" translate="no"></b> <span data-walk="time" translate="no"></span></p>
+      <p data-walk="near" role="status" translate="no"></p>
+    </div>
+    <button class="walk-minimap" type="button" data-walk="minimap-button" aria-label="Open the map">
+      <canvas data-walk="minimap" width="170" height="120" aria-hidden="true"></canvas>
+    </button>
+
+    <div class="walk-debug" data-walk="debug" translate="no" hidden>
+      <div data-walk="debug-left"></div>
+      <div data-walk="debug-right"></div>
+    </div>
+    <i class="walk-cross" aria-hidden="true"></i>
+    <div class="walk-stick" data-walk="stick" aria-hidden="true"></div>
+    <div class="walk-buttons">
+      <button type="button" data-walk="run" aria-pressed="false">Run</button>
+      <button type="button" data-walk="later">An hour later</button>
+      <button type="button" data-walk="debug-button" aria-pressed="false">Debug</button>
+      <button type="button" data-walk="full">Full screen</button>
+    </div>
+
+    <dialog class="walk-map" data-walk="map" aria-labelledby="walk-map-title">
+      <form method="dialog"><h2 id="walk-map-title" data-walk="map-title" translate="no"></h2><button aria-label="Close" autofocus>✕</button></form>
+      <canvas data-walk="whole-map" width="960" height="600" role="img" aria-label="The map of the town, with an arrow where you stand"></canvas>
+      <p><button class="btn small" type="button" data-walk="compare">Swap the Atlas's picture and the engine's ground</button></p>
+    </dialog>
+  </div>
+  <p class="walk-after">Something looks wrong? Open the debug screen, look at it, and send the file it names in <a href={`${REPO_URL}/issues`}>a GitHub issue</a>. The page's address always holds the spot where you stand.</p>
+
+  <Fragment slot="ui-strings">
+    <span data-k="loading">Raising the town…</span>
+    <span data-k="failed">This place could not be opened. Try again, or go to another one.</span>
+    <span data-k="unnamed">A village without a name</span>
+    <span data-k="picture">What you see: streets, houses and trees in pixel art</span>
+    <span data-k="kind-road">Road</span><span data-k="kind-trail">Trail</span><span data-k="kind-lane">Lane</span><span data-k="kind-boat">Boat</span>
+    <span data-k="kind-inn">Inn</span><span data-k="kind-market">Market</span><span data-k="kind-dock">Dock</span><span data-k="kind-pier">Pier</span>
+    <span data-k="kind-workshop">Workshop</span><span data-k="kind-lender">Lender</span><span data-k="kind-trader">Trader</span>
+    <span data-k="kind-restaurant">Restaurant</span><span data-k="kind-to-go-restaurant">To-go restaurant</span><span data-k="kind-food-stall">Food stall</span>
+    <span data-k="kind-embassy">Embassy</span><span data-k="kind-watchtower">Watchtower</span><span data-k="kind-lighthouse">Lighthouse</span>
+    <span data-k="kind-camp">Camp</span><span data-k="kind-gate">Gate</span><span data-k="kind-gateway">Gateway</span><span data-k="kind-home">Home</span>
+    <span data-k="kind-sting-nest">Sting nest</span><span data-k="kind-tribe-hut">Tribe hut</span><span data-k="kind-ruin">Ruin</span>
+    <span data-k="kind-scientist">Scientist</span><span data-k="kind-landmark">Landmark</span><span data-k="kind-house">House</span>
+  </Fragment>
+</Base>
+
+<script>
+  import '../scripts/walk/main.ts';
+</script>

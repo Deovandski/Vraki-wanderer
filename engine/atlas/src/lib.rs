@@ -37,3 +37,24 @@ impl std::error::Error for Refused {}
 pub(crate) fn refuse<T>(why: impl Into<String>) -> Result<T, Refused> {
     Err(Refused(why.into()))
 }
+
+/// Reads a file that says which format it has. The format comes first: a file in a new one is refused for that, and not
+/// for the first field that has moved.
+pub(crate) fn read_format<T: serde::de::DeserializeOwned>(
+    file: &str,
+    text: &str,
+    reads: u32,
+) -> Result<T, Refused> {
+    #[derive(serde::Deserialize)]
+    struct Format {
+        format: u32,
+    }
+    let words = |e: serde_json::Error| Refused(format!("{file}: {e}"));
+    let Format { format } = serde_json::from_str(text).map_err(words)?;
+    if format != reads {
+        return refuse(format!(
+            "{file}: format {format}, and this engine reads format {reads}"
+        ));
+    }
+    serde_json::from_str(text).map_err(words)
+}

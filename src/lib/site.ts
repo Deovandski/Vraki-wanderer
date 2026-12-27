@@ -32,6 +32,7 @@ export const REPO_URL = 'https://github.com/Deovandski/Vraki-wanderer';
 /** The header menu (NavMenu in Base.astro): a row of links on wide screens, a drop-down on phones. Add a page by adding
  *  a file under src/pages/ and, if it belongs in the menu, a line here. An empty list shows no menu at all. */
 export const NAV: { href: string; label: string }[] = [
+  { href: url('walk/'), label: 'Walk' },
   { href: url('#privacy'), label: 'Privacy' },
   { href: REPO_URL, label: 'GitHub' },
 ];

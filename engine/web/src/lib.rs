@@ -33,6 +33,7 @@ pub struct Wanderer {
     width: usize,
     raised_in: f64,
     far: f32,
+    steady: bool,
 }
 
 /// How far one sees, in metres.
@@ -70,6 +71,7 @@ impl Wanderer {
             width,
             raised_in: 0.0,
             far: FAR,
+            steady: false,
         })
     }
 
@@ -133,6 +135,11 @@ impl Wanderer {
         self.walker.look(clockwise, up);
     }
 
+    /// Keeps the view level while walking, for whoever asks their device for less motion.
+    pub fn steady(&mut self, steady: bool) {
+        self.steady = steady;
+    }
+
     /// Lets some seconds go by.
     pub fn go(&mut self, seconds: f64, ahead: f64, aside: f64, turn: f64, run: bool) {
         let Some(scene) = &self.scene else { return };
@@ -169,23 +176,26 @@ impl Wanderer {
         debug::screen(self)
     }
 
-    /// Where the walker is on the town's picture, in the picture's units, and which way it looks. Without a picture, on
-    /// the engine's own map of the town ([`Wanderer::ground_map`]).
+    /// Where the walker is on the Atlas's picture of the town, in the picture's units, and which way it looks. Empty when
+    /// there is no picture.
     pub fn on_picture(&self) -> Vec<f64> {
-        let Some(scene) = &self.scene else {
+        let (Some(scene), Some(view)) = (&self.scene, &self.view) else {
             return vec![];
         };
         let [x, z] = self.walker.at;
-        let [u, v] = match &self.view {
-            Some(view) => view.picture(scene.town.plan.layout(x, z)),
-            None => {
-                let g = &scene.town.ground;
-                [
-                    (x - f64::from(g.x0)) / f64::from(g.cell),
-                    (z - f64::from(g.z0)) / f64::from(g.cell),
-                ]
-            }
+        let [u, v] = view.picture(scene.town.plan.layout(x, z));
+        vec![u, v, self.walker.yaw]
+    }
+
+    /// The same on the engine's own map of the town, [`Wanderer::ground_map`].
+    pub fn on_ground_map(&self) -> Vec<f64> {
+        let Some(scene) = &self.scene else {
+            return vec![];
         };
+        let g = &scene.town.ground;
+        let [x, z] = self.walker.at;
+        let cell = f64::from(g.cell);
+        let (u, v) = ((x - f64::from(g.x0)) / cell, (z - f64::from(g.z0)) / cell);
         vec![u, v, self.walker.yaw]
     }
 
@@ -247,6 +257,11 @@ impl Wanderer {
             })
     }
 
+    /// The time of day, as `14:05`.
+    pub fn time(&self) -> String {
+        self.clock.time()
+    }
+
     /// Moves the clock on by some hours.
     pub fn pass(&mut self, hours: f64) {
         self.clock.pass(hours);
@@ -271,7 +286,7 @@ impl Wanderer {
 impl Wanderer {
     fn camera(&self) -> Camera {
         let eye = match &self.scene {
-            Some(s) => self.walker.eyes(&s.town),
+            Some(s) => self.walker.eyes(&s.town, !self.steady),
             None => [0.0; 3],
         };
         Camera {

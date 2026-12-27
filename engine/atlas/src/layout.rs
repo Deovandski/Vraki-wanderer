@@ -1,6 +1,6 @@
 //! `drafts/layouts/<id>.json`: where everything in a town stands.
 
-use crate::{Point, Refused, refuse};
+use crate::{Point, Refused, read_format, refuse};
 use serde::Deserialize;
 
 /// The shape of a layout this crate reads. The Atlas changes it only with a new number.
@@ -152,7 +152,6 @@ pub struct Exit {
 /// One town, as the Atlas has it.
 #[derive(Debug, Clone, Deserialize)]
 pub struct Layout {
-    format: u32,
     /// The place's id on the world map.
     pub id: String,
     /// Its name. A village without one yet has `None`.
@@ -189,14 +188,7 @@ pub struct Layout {
 impl Layout {
     /// Reads and checks a layout. `file` is only for the words of a refusal.
     pub fn read(file: &str, text: &str) -> Result<Layout, Refused> {
-        let mut layout: Layout =
-            serde_json::from_str(text).map_err(|e| Refused(format!("{file}: {e}")))?;
-        if layout.format != FORMAT {
-            return refuse(format!(
-                "{file}: format {}, and this engine reads format {FORMAT}",
-                layout.format
-            ));
-        }
+        let mut layout: Layout = read_format(file, text, FORMAT)?;
         layout.check(file)?;
         layout.remember(&Lines::of(text));
         Ok(layout)

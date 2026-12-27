@@ -64,6 +64,7 @@ pub fn pack(atlas: &Path, to: &Path) -> Result<(), String> {
         "atlas": { "repo": version["repo"], "commit": version["commit"], "date": version["date"] },
         "map": { "size": world.size, "metres_per_pixel": world.metres_per_pixel() },
         "places": places.into_values().collect::<Vec<_>>(),
+        "names": world.names(),
     });
     fs::write(to.join("places.json"), index.to_string())
         .map_err(|e| format!("places.json: {e}"))?;

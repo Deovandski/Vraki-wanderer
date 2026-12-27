@@ -15,10 +15,12 @@ impl Files {
         let read = |file: &str| read(&folder.join(file));
         let words = |e: atlas::Refused| e.to_string();
         let (scenery, looks) = ("drafts/scenery.json", "drafts/pixel.json");
+        let world = "world/world-map.json";
         Ok(Files {
             country: Country {
                 scenery: Scenery::read(scenery, &read(scenery)?).map_err(words)?,
                 looks: Looks::read(looks, &read(looks)?).map_err(words)?,
+                names: WorldMap::read(world, &read(world)?).map_err(words)?.names(),
             },
             folder: folder.into(),
         })

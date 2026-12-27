@@ -62,6 +62,12 @@ impl WorldMap {
         serde_json::from_str(text).map_err(|e| Refused(format!("{file}: {e}")))
     }
 
+    /// The name of everything on the map that has one, landmarks inside of towns included, by its id.
+    pub fn names(&self) -> std::collections::HashMap<String, String> {
+        let named = |p: &MapPlace| Some((p.id.clone(), p.name.clone()?));
+        self.places.iter().filter_map(named).collect()
+    }
+
     /// A town, or a village with or without a name, by its id.
     pub fn place(&self, id: &str) -> Option<&MapPlace> {
         self.places

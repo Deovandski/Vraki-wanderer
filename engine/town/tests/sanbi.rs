@@ -1,7 +1,7 @@
 //! Sanbi, raised from the Atlas's own file: where every walk begins, and what changes when one of its streets moves
 //! (docs/decisions/04-names-not-dice.md).
 
-use atlas::{Layout, Looks, Scenery};
+use atlas::{Layout, Looks, Scenery, WorldMap};
 use std::collections::HashMap;
 use std::path::PathBuf;
 use town::{Country, Stand, Thing, Town, raise};
@@ -17,6 +17,9 @@ fn country() -> Country {
     Country {
         scenery: Scenery::read("scenery", &read("drafts/scenery.json")).unwrap(),
         looks: Looks::read("looks", &read("drafts/pixel.json")).unwrap(),
+        names: WorldMap::read("map", &read("world/world-map.json"))
+            .unwrap()
+            .names(),
     }
 }
 
@@ -71,6 +74,12 @@ fn moving_a_street_leaves_the_rest_of_the_city_alone() {
 #[test]
 fn one_comes_out_of_the_castle_and_sees_the_fountain() {
     let town = sanbi(&read("drafts/layouts/sanbi.json"), &country());
+    let castle = town.spots.iter().find(|s| s.id == "sanbi-sanbi-castle");
+    assert_eq!(
+        castle.unwrap().name,
+        "Sanbi Castle",
+        "the name comes from the world map"
+    );
     let ([x, z], yaw) = town
         .arrive("sanbi-sanbi-castle")
         .expect("Sanbi has a castle");

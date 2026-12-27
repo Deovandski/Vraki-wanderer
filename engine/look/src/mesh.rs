@@ -114,6 +114,9 @@ impl Mesh {
                 self.great_tree(t, [Layer::OldBark, Layer::GreenLeaves, Layer::GreenBelow])
             }
             Stand::Castle(roof) => self.castle(t, roof),
+            Stand::GrandHall => self.grand_hall(t),
+            Stand::Crag { cold } => self.crag(t, cold),
+            Stand::MountainDoor => self.mountain_door(t),
             Stand::Hive => self.hive(t),
             Stand::Pyramid => self.pyramid(t),
             Stand::SmartLadies => self.smart_ladies(t),
@@ -648,6 +651,108 @@ impl Mesh {
         }
     }
 
+    /// Three halls, one over the other, each under a wide roof, and a red flag on top.
+    fn grand_hall(&mut self, t: &Thing) {
+        let own = Own::of(t);
+        let storey = t.high / 3.4;
+        let roof = Layer::Roof(Roof::Clay);
+        for (n, size) in [1.0, 0.7, 0.45].into_iter().enumerate() {
+            let low = n as f32 * storey;
+            let half = [t.w / 2.0 * size, t.d / 2.0 * size];
+            // The upper halls stand back, nearer to the rock.
+            let v = t.d / 2.0 - half[1];
+            let up = [low, low + storey * 0.72];
+            self.oblong(&own, [0.0, v], half, up, Layer::Window(Wall::Cream), 4.8);
+            // The roof: wide eaves, and up to where the next hall stands.
+            let next = [0.7, 0.45 / 0.7, 0.05][n];
+            let (out, inner) = (
+                [half[0] + 3.6, half[1] + 3.0],
+                [half[0] * next, half[1] * next],
+            );
+            let back = t.d / 2.0 - inner[1];
+            let corner = |[w, d]: [f32; 2], v: f32, k: usize| {
+                let (a, b) = [(-w, -d), (w, -d), (w, d), (-w, d)][k];
+                own.at(a, v + b)
+            };
+            for k in 0..4 {
+                let m = (k + 1) % 4;
+                let (a, b) = (corner(out, v, k), corner(out, v, m));
+                let (c, d) = (corner(inner, back, m), corner(inner, back, k));
+                let (eaves, top) = (up[1] - 0.6, low + storey + 0.2);
+                let long = if k % 2 == 0 { out[0] } else { out[1] } / 3.0;
+                self.quad(
+                    [
+                        ([a[0], eaves, a[1]], [0.0, 2.0]),
+                        ([b[0], eaves, b[1]], [long, 2.0]),
+                        ([c[0], top, c[1]], [long, 0.0]),
+                        ([d[0], top, d[1]], [0.0, 0.0]),
+                    ],
+                    roof,
+                    [1.0, 0.85, 0.8, 0.85][k],
+                );
+            }
+        }
+        let v = t.d / 2.0 - t.d / 2.0 * 0.45;
+        let top = storey * 3.0;
+        self.block(&own, [0.0, v], 0.25, [top, top + 9.0], Layer::Boards, 4.0);
+        let (a, b) = (own.at(0.3, v), own.at(5.0, v));
+        let flag = Layer::Roof(Roof::Red);
+        self.wall(a, b, [top + 5.8, top + 8.8], flag, [1.0, 1.0], 1.0);
+        let v = -t.d / 2.0 - 0.1;
+        let (a, b) = (own.at(-3.4, v), own.at(3.4, v));
+        self.wall(a, b, [0.0, 6.8], Layer::BlackDoor, [1.0, 1.0], 1.0);
+    }
+
+    /// A piece of the mountain: a sheer wall, and the slope above it, which gets narrower on its way in.
+    fn crag(&mut self, t: &Thing, cold: bool) {
+        let own = Own::of(t);
+        let layer = if cold { Layer::ColdCrag } else { Layer::Crag };
+        let front = -t.d / 2.0;
+        let (a, b) = (own.at(-t.w / 2.0, front), own.at(t.w / 2.0, front));
+        let times = [(t.w / 14.0).round().max(1.0), t.high / 14.0];
+        self.wall(a, b, [0.0, t.high], layer, times, 0.86);
+        // How far it is to the middle of the mountain, all around which the pieces stand.
+        let middle = t.x.hypot(t.z).max(200.0);
+        let (deep, rise) = if cold {
+            (middle * 0.96, middle * 0.62)
+        } else {
+            (190.0, 120.0)
+        };
+        let far = own.at(0.0, front + deep);
+        let narrow = 1.0 - deep / middle;
+        let (c, d) = (
+            [
+                far[0] + (b[0] - t.x) * narrow,
+                far[1] + (b[1] - t.z) * narrow,
+            ],
+            [
+                far[0] + (a[0] - t.x) * narrow,
+                far[1] + (a[1] - t.z) * narrow,
+            ],
+        );
+        let up = deep / 24.0;
+        self.quad(
+            [
+                ([a[0], t.high, a[1]], [0.0, up]),
+                ([b[0], t.high, b[1]], [times[0], up]),
+                ([c[0], t.high + rise, c[1]], [times[0], 0.0]),
+                ([d[0], t.high + rise, d[1]], [0.0, 0.0]),
+            ],
+            layer,
+            1.0,
+        );
+    }
+
+    fn mountain_door(&mut self, t: &Thing) {
+        self.arch(t);
+        let own = Own::of(t);
+        let half = t.w / 2.0 - 1.8;
+        let v = t.d / 2.0 - 0.2;
+        let (a, b) = (own.at(-half, v), own.at(half, v));
+        let up = [0.0, t.high - 1.4];
+        self.wall(a, b, up, Layer::BlackDoor, [1.0, 1.0], 1.0);
+    }
+
     fn castle(&mut self, t: &Thing, roof: Roof) {
         let own = Own::of(t);
         // The walls lie behind the middle tower, which holds the gate.
@@ -1071,6 +1176,9 @@ mod tests {
             Stand::TastyleafTree,
             Stand::GreatTree,
             Stand::Castle(Roof::Green),
+            Stand::GrandHall,
+            Stand::Crag { cold: true },
+            Stand::MountainDoor,
             Stand::Hive,
             Stand::Pyramid,
             Stand::SmartLadies,

@@ -18,6 +18,9 @@ pub fn pick(town: &Town, camera: &Camera, [x, y]: [f32; 2], textures: &[u8]) -> 
     let mut best: Option<(f32, usize)> = None;
     for (n, t) in town.things.iter().enumerate() {
         let d = [t.x - ray.from[0], t.z - ray.from[2]];
+        if !town.plan.in_reach([ray.from[0], ray.from[2]], [t.x, t.z]) {
+            continue;
+        }
         let size = t.w.hypot(t.d) / 2.0 + 1.0;
         let off = (d[0] * ray.way[2] - d[1] * ray.way[0]).abs();
         if off > size * ray.flat || d[0].hypot(d[1]) > camera.far + size {
@@ -80,7 +83,10 @@ impl Ray {
             | Stand::Pyramid
             | Stand::SmartLadies
             | Stand::Arch
-            | Stand::MillWheel => {
+            | Stand::MillWheel
+            | Stand::Crag { .. }
+            | Stand::MountainDoor
+            | Stand::GrandHall => {
                 return self.within(&box_planes(t, [t.w / 2.0, t.d / 2.0], [0.0, t.high]));
             }
             Stand::CastleHouse | Stand::BrickCastle | Stand::Castle(_) => {

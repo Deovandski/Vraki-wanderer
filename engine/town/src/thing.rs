@@ -186,6 +186,15 @@ pub enum Stand {
     TastyleafTree,
     /// An old tree as high as a tower, as the one the village of Treetop is named after.
     GreatTree,
+    /// Gandew's Grand Hall: three halls, one over the other.
+    GrandHall,
+    /// The mountain behind a step of a town that is cut into it, with snow on it or not.
+    Crag {
+        /// Is it the highest step's?
+        cold: bool,
+    },
+    /// A way into the mountain.
+    MountainDoor,
     /// A white castle with three towers, under roofs of this colour.
     Castle(Roof),
     /// The Sweetlake Sting Hive: spires of red earth with holes that drip honey.

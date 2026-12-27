@@ -7,7 +7,7 @@ use crate::people::Path;
 use crate::plan::Plan;
 use crate::solid::Solids;
 use crate::thing::{Building, Roof, Source, SourceId, Sprite, Stand, Thing, Wall};
-use crate::{Dice, city, lamps, plants};
+use crate::{Dice, city, lamps, plants, terraces};
 use atlas::{Layout, Look, Looks, Origin, Part, Refused, Scenery, View};
 use std::collections::HashMap;
 
@@ -237,8 +237,12 @@ pub fn raise(layout: &Layout, view: Option<&View>, country: &Country) -> Result<
     let [x0, y0, x1, y1] = layout.frame.bounds;
     let (low, high) = (plan.ground([x0, y0]), plan.ground([x1, y1]));
     let around = if village { AROUND_VILLAGE } else { AROUND_CITY };
-    let low = [low[0] - around, low[1] - around];
-    let high = [high[0] + around, high[1] + around];
+    let mut low = [low[0] - around, low[1] - around];
+    let mut high = [high[0] + around, high[1] + around];
+    if let Some(t) = &plan.terraces {
+        let far = t.reach() + 12.0;
+        (low, high) = ([-far, -far], [far, far]);
+    }
     let long = (high[0] - low[0]).max(high[1] - low[1]);
     let cell = (if village { 0.75 } else { 1.0f32 })
         .max((long / (ENOUGH_CELLS - 1.0)).min(LARGEST_CELL))
@@ -268,11 +272,17 @@ pub fn raise(layout: &Layout, view: Option<&View>, country: &Country) -> Result<
         "the country around the town",
         "read off the world map",
     );
-    r.lay_country(&country.scenery);
-    r.lay_water();
-    r.lay_streets();
-    r.stand_buildings();
-    let spots = r.stand_places();
+    let mut spots = vec![];
+    if let Some(t) = &plan.terraces {
+        spots = terraces::cut(&mut r, t);
+        r.pave_streets();
+    } else {
+        r.lay_country(&country.scenery);
+        r.lay_water();
+        r.lay_streets();
+        r.stand_buildings();
+    }
+    spots.extend(r.stand_places());
     if !village {
         city::fill(&mut r);
         lamps::light(&mut r, &spots);
@@ -320,7 +330,7 @@ impl Raising<'_> {
         self.sources[id as usize].clone()
     }
 
-    fn item(
+    pub(crate) fn item(
         &mut self,
         part: Part,
         id: &str,
@@ -645,6 +655,10 @@ impl Raising<'_> {
             });
         }
         self.streets_to_the_palace();
+        self.pave_streets();
+    }
+
+    fn pave_streets(&mut self) {
         // Edges first, then the lanes, then the streets, so the wider road always runs through.
         let mut streets = self.streets.clone();
         let edge = if self.village() { 1.0 } else { 3.0 };
@@ -856,6 +870,12 @@ impl Raising<'_> {
                     let front = crate::castle::build(self, at, source);
                     (front.gate, front.begin)
                 }
+                Place::GrandHall => {
+                    let front = self.stand_place(what, at, source, roof, &p.id);
+                    let hall = self.things.last().map_or(at, |t| [t.x, t.z]);
+                    let edge = self.plan.terraces.as_ref().map(|t| t.edge(at));
+                    (front, edge.map(|from| (from, hall)))
+                }
                 Place::Castle => {
                     let (door, from, seen) = self.castle(at, source, roof.unwrap_or(self.roofs[0]));
                     (door, Some((from, seen)))
@@ -956,6 +976,52 @@ impl Raising<'_> {
                 [at[0] + v[0] * 7.0, at[1] + v[1] * 7.0]
             }
             Place::Castle => at,
+            Place::GrandHall => {
+                // "It uses the last bit of the mountain on top as part of its construction" (the World Lore,
+                // Kingdoms.md), so its back is against the rock.
+                const SIZE: V2 = [40.0, 24.0];
+                let at = match &self.plan.terraces {
+                    Some(t) => {
+                        let (hall, edge) = (t.wall(at, SIZE[1] / 2.0), t.edge(at));
+                        self.lay_line(source, &[hall, edge], 17.0, Kind::Paving, &|k| !k.wet());
+                        hall
+                    }
+                    None => self.settle(at, SIZE[0] * 0.6),
+                };
+                let (turn, v) = self.facing(at);
+                push(self, Stand::GrandHall, at, SIZE[0], SIZE[1], turn, 46.0);
+                let out = SIZE[1] / 2.0 + 2.0;
+                [at[0] + v[0] * out, at[1] + v[1] * out]
+            }
+            Place::Pit => {
+                // A ring of stones around the sand, open towards the street.
+                const FAR: f32 = 11.0;
+                const STONES: u16 = 14;
+                let at = self.settle(at, FAR + 2.0);
+                let sand = if self.ground.at(at[0], at[1]) == Kind::Snow {
+                    Kind::Snow
+                } else {
+                    Kind::Desert
+                };
+                let (_, v) = self.facing(at);
+                let ring: Vec<V2> = (0..40)
+                    .map(|n| (n as f32 / 40.0 * std::f32::consts::TAU).sin_cos())
+                    .map(|(s, c)| [at[0] + c * FAR, at[1] + s * FAR])
+                    .collect();
+                self.lay_area(source, &ring, Kind::Floor, &|k| !k.wet());
+                self.lay_area(source, &ring, sand, &|k| !k.wet());
+                for n in 0..STONES {
+                    let a = f32::from(n) / f32::from(STONES) * std::f32::consts::TAU;
+                    let (s, c) = a.sin_cos();
+                    if c * v[0] + s * v[1] > 0.9 {
+                        continue;
+                    }
+                    let stone = [at[0] + c * FAR, at[1] + s * FAR];
+                    let along = c.atan2(-s);
+                    push(self, Stand::Rampart, stone, 5.2, 1.0, along, 1.2);
+                }
+                [at[0] + v[0] * (FAR + 1.0), at[1] + v[1] * (FAR + 1.0)]
+            }
             Place::Hive => {
                 // "Located in the center of the lake, this is the biggest known Hive" (the World Lore, City.md), so it
                 // keeps its spot in the water. Its height is this engine's.
@@ -977,6 +1043,8 @@ impl Raising<'_> {
                 [at[0] + v[0] * 5.0, at[1] + v[1] * 5.0]
             }
             Place::Arch => {
+                // The Goodbye Cliff: at the very edge.
+                let at = self.plan.terraces.as_ref().map_or(at, |t| t.edge(at));
                 let (turn, v) = self.facing(at);
                 push(self, Stand::Arch, at, 9.0, 1.8, turn, 7.0);
                 [at[0] + v[0] * 4.0, at[1] + v[1] * 4.0]
@@ -1256,7 +1324,11 @@ impl Raising<'_> {
             .iter()
             .filter(|e| e.kind != "village")
             .map(|e| {
-                let at = self.plan.ground(e.at);
+                let mut at = self.plan.ground(e.at);
+                // Every road to a town in a mountain ends inside it.
+                if let Some(t) = &self.plan.terraces {
+                    at = t.door(at);
+                }
                 // A boat leaves from the end of the nearest street, not from the water the layout marks.
                 let shore = (e.kind == "boat")
                     .then(|| self.nearest_street(at))
@@ -1363,6 +1435,8 @@ enum Place {
     TastyleafTree,
     GreatTree,
     Castle,
+    GrandHall,
+    Pit,
     Hive,
     Pyramid,
     SmartLadies,
@@ -1389,7 +1463,9 @@ impl Place {
                 "tastyleaf-tree" => Place::TastyleafTree,
                 "tolerideme-castle" => Place::ToleridemeCastle,
                 "castle" if drawn == Some("castle") => Place::Castle,
-                "castle" | "moody" | "grand-hall" => house(56.0, 30.0, 5),
+                "grand-hall" => Place::GrandHall,
+                "hot-pit" | "warm-pit" | "snow-pit" | "pit" => Place::Pit,
+                "castle" | "moody" => house(56.0, 30.0, 5),
                 "workshop" | "lender" | "restaurant" | "scientist" | "tailor" | "hall" => {
                     house(13.0, 10.0, 2)
                 }

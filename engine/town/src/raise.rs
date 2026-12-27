@@ -1,0 +1,974 @@
+//! Raises a town: lays its ground, stands its buildings up, and remembers where each came from.
+
+use crate::dice::Drift;
+use crate::geometry::{V2, gap, inside, middle, nearest_on, walk};
+use crate::ground::{Ground, Kind};
+use crate::plan::Plan;
+use crate::solid::Solids;
+use crate::thing::{Building, Roof, Source, SourceId, Sprite, Stand, Thing, Wall};
+use crate::{Dice, city, plants};
+use atlas::{Layout, Look, Looks, Origin, Part, Refused, Scenery, View};
+
+/// What the Atlas says about the whole world, which every town is raised in.
+#[derive(Debug, Clone)]
+pub struct Country {
+    /// What the ground is everywhere.
+    pub scenery: Scenery,
+    /// How each town looks.
+    pub looks: Looks,
+}
+
+/// A way out of a town, or a named spot in it.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Mark {
+    /// Its id in the layout.
+    pub id: String,
+    /// Its name, or its kind when it has none.
+    pub name: String,
+    /// Its kind.
+    pub kind: String,
+    /// Where one stands to be at it: always a spot one can walk to, when [`crate::check`] found nothing.
+    pub at: V2,
+    /// Where it leads, for a way out: ids of places.
+    pub leads: Vec<String>,
+    /// Where it comes from.
+    pub source: SourceId,
+}
+
+/// A piece of ground an item of the Atlas laid, kept so that a spot can say which item it belongs to.
+#[derive(Debug, Clone)]
+struct Laid {
+    source: SourceId,
+    kinds: [Kind; 3],
+    points: Vec<V2>,
+    /// Half the width of a line; an area has none.
+    half: Option<f32>,
+}
+
+/// A raised town.
+#[derive(Debug, Clone)]
+pub struct Town {
+    /// The place's id.
+    pub id: String,
+    /// Its name; a village without one yet has `None`.
+    pub name: Option<String>,
+    /// How its metres relate to the Atlas's numbers.
+    pub plan: Plan,
+    /// What one walks on.
+    pub ground: Ground,
+    /// What stands on it.
+    pub things: Vec<Thing>,
+    /// What one bumps into.
+    pub solids: Solids,
+    /// Named spots.
+    pub spots: Vec<Mark>,
+    /// The ways out.
+    pub exits: Vec<Mark>,
+    /// Where a visitor starts, and which way they look (0 is north, clockwise, in radians).
+    pub start: (V2, f32),
+    sources: Vec<Source>,
+    laid: Vec<Laid>,
+    country: SourceId,
+}
+
+impl Town {
+    /// Where a thing comes from.
+    pub fn source(&self, id: SourceId) -> &Source {
+        &self.sources[id as usize]
+    }
+
+    /// Which item of the Atlas laid the ground at a spot.
+    pub fn laid_by(&self, p: V2) -> SourceId {
+        let kind = self.ground.at(p[0], p[1]);
+        let slack = self.ground.cell;
+        self.laid
+            .iter()
+            .rev()
+            .find(|l| {
+                l.kinds.contains(&kind)
+                    && match l.half {
+                        None => inside(&l.points, p),
+                        Some(r) => nearest_on(&l.points, p).is_some_and(|n| n.1 <= r + slack),
+                    }
+            })
+            .map_or(self.country, |l| l.source)
+    }
+
+    /// The file a source is in.
+    pub fn file(&self, id: SourceId) -> String {
+        match self.source(id).part {
+            Some(_) => format!("drafts/layouts/{}.json", self.id),
+            None => "drafts/scenery.json".into(),
+        }
+    }
+}
+
+/// What a town is raised with, while it is being raised.
+pub(crate) struct Raising<'a> {
+    pub layout: &'a Layout,
+    pub look: Look,
+    pub looks: &'a Looks,
+    pub plan: Plan,
+    pub ground: Ground,
+    pub things: Vec<Thing>,
+    pub roofs: Vec<Roof>,
+    sources: Vec<Source>,
+    laid: Vec<Laid>,
+    /// Every street, dock and lane: its id, its line and half its width.
+    pub streets: Vec<Street>,
+}
+
+/// A street in metres.
+#[derive(Debug, Clone)]
+pub(crate) struct Street {
+    pub id: String,
+    pub kind: String,
+    pub line: Vec<V2>,
+    pub half: f32,
+    pub source: SourceId,
+}
+
+/// How far around its layout a town's ground is laid.
+const AROUND_VILLAGE: f32 = 130.0;
+const AROUND_CITY: f32 = 260.0;
+/// No side of a ground raster is longer: a texture of 4096 is the most every phone can hold.
+const MOST_CELLS: f32 = 4096.0;
+
+/// Raises a town.
+pub fn raise(layout: &Layout, view: Option<&View>, country: &Country) -> Result<Town, Refused> {
+    let plan = Plan::new(layout, view)?;
+    let village = plan.is_village();
+    let [x0, y0, x1, y1] = layout.frame.bounds;
+    let (low, high) = (plan.ground([x0, y0]), plan.ground([x1, y1]));
+    let around = if village { AROUND_VILLAGE } else { AROUND_CITY };
+    let low = [low[0] - around, low[1] - around];
+    let high = [high[0] + around, high[1] + around];
+    let long = (high[0] - low[0]).max(high[1] - low[1]);
+    let cell = (if village { 0.75f32 } else { 1.0 }).max(long / (MOST_CELLS - 1.0));
+
+    let look = country.looks.of(&layout.id);
+    let mut roofs: Vec<Roof> = look.roofs.iter().filter_map(|r| Roof::named(r)).collect();
+    if roofs.is_empty() {
+        roofs = vec![Roof::Blue, Roof::Brown, Roof::Slate];
+    }
+    let mut r = Raising {
+        layout,
+        look,
+        looks: &country.looks,
+        plan,
+        ground: Ground::new(low, high, cell),
+        things: Vec::new(),
+        roofs,
+        sources: Vec::new(),
+        laid: Vec::new(),
+        streets: Vec::new(),
+    };
+    let from_map = r.rule(
+        None,
+        "country",
+        "the country around the town",
+        "read off the world map",
+    );
+    r.lay_country(&country.scenery);
+    r.lay_water();
+    r.lay_streets();
+    r.stand_buildings();
+    let spots = r.stand_places();
+    if !village {
+        city::fill(&mut r);
+    }
+    plants::plant(&mut r);
+    Ok(r.finish(spots, from_map))
+}
+
+impl Raising<'_> {
+    pub(crate) fn village(&self) -> bool {
+        self.plan.is_village()
+    }
+
+    fn metres(&self, points: &[atlas::Point]) -> Vec<V2> {
+        points.iter().map(|p| self.plan.ground(*p)).collect()
+    }
+
+    pub(crate) fn dice(&self, item: &str) -> Dice {
+        Dice::new(&format!("{}/{item}", self.layout.id))
+    }
+
+    pub(crate) fn add_source(&mut self, source: Source) -> SourceId {
+        self.sources.push(source);
+        self.sources.len() as SourceId - 1
+    }
+
+    /// A source for something this engine makes by a rule of its own.
+    pub(crate) fn rule(
+        &mut self,
+        part: Option<Part>,
+        item: &str,
+        label: &str,
+        rule: &'static str,
+    ) -> SourceId {
+        self.add_source(Source {
+            part,
+            item: item.into(),
+            label: label.into(),
+            origin: Origin::default(),
+            rule: Some(rule),
+        })
+    }
+
+    pub(crate) fn source_of(&self, id: SourceId) -> Source {
+        self.sources[id as usize].clone()
+    }
+
+    fn item(
+        &mut self,
+        part: Part,
+        id: &str,
+        kind: &str,
+        name: Option<&str>,
+        o: &Origin,
+    ) -> SourceId {
+        self.add_source(Source {
+            part: Some(part),
+            item: id.into(),
+            label: name.map_or_else(|| kind.into(), |n| format!("{n} ({kind})")),
+            origin: o.clone(),
+            rule: None,
+        })
+    }
+
+    /// The dry ground of this place, for where the map has water and the layout has houses.
+    fn home_ground(&self) -> Kind {
+        if let Some(l) = self.look.ground.as_deref().and_then(|g| g.bytes().next()) {
+            return Kind::of_letter(l);
+        }
+        match self.look.land.as_deref().unwrap_or("forest") {
+            "plains" | "highland" | "mountain" => Kind::Grass,
+            "desert" => Kind::Desert,
+            "snow" => Kind::Snow,
+            "ash" => Kind::Ash,
+            _ => Kind::Forest,
+        }
+    }
+
+    fn lay_country(&mut self, scenery: &Scenery) {
+        let mut swapped: Vec<u8> = (0..=255).collect();
+        for (from, to) in &self.look.swap {
+            if let (Some(from), Some(to)) = (from.bytes().next(), to.bytes().next()) {
+                swapped[usize::from(from)] = to;
+            }
+        }
+        let swap = |letter: u8| swapped[usize::from(letter)];
+        // The map's cells are many metres wide here, so their borders wander a little instead of running straight.
+        let far = if self.village() { 16.0 } else { 30.0 };
+        let wander = Drift::new(&format!("{}/edges", self.layout.id));
+        let g = &mut self.ground;
+        for j in 0..g.h {
+            for i in 0..g.w {
+                let [x, z] = [
+                    g.x0 + (i as f32 + 0.5) * g.cell,
+                    g.z0 + (j as f32 + 0.5) * g.cell,
+                ];
+                let [u, v] = wander.at(x, z, far * 1.7);
+                let spot = [x + (u - 0.5) * far, z + (v - 0.5) * far];
+                g.kinds[j * g.w + i] = Kind::of_letter(swap(scenery.at(self.plan.country(spot))));
+            }
+        }
+    }
+
+    /// The water a layout draws, where the world map is too coarse to have it, and dry ground where people live.
+    fn lay_water(&mut self) {
+        let layout = self.layout;
+        let home = self.home_ground();
+        let kinds = |k: &'static [&'static str]| {
+            layout
+                .ground
+                .iter()
+                .filter(move |s| k.contains(&s.kind.as_str()))
+        };
+        let is_line = |s: &atlas::Shape| !s.closed || s.points.len() < 3;
+        let lakes: Vec<_> = kinds(&["water"]).filter(|s| !is_line(s)).collect();
+        let own_sea = match self.look.sea.as_deref() {
+            Some(s) => s == "layout",
+            None => self.village() && !lakes.is_empty(),
+        };
+        if own_sea && !lakes.is_empty() {
+            self.join_seas(&lakes);
+        }
+        for s in kinds(&["water", "river"]) {
+            let source = self.item(Part::Ground, &s.id, &s.kind, s.name.as_deref(), &s.origin);
+            let points = self.metres(&s.points);
+            if is_line(s) || s.kind == "river" && s.width.is_some() {
+                let half = s.width.map_or(5.0, |w| w as f32 / 2.0).max(1.5);
+                self.lay_line(source, &points, half, Kind::Water, &|_| true);
+            } else {
+                if !own_sea {
+                    self.lay_area(source, &points, Kind::Water, &|k| !k.wet());
+                }
+                self.keep(source, points, None, Kind::Water);
+            }
+        }
+        for s in layout.ways.iter().filter(|w| w.kind == "canal") {
+            let source = self.item(Part::Ways, &s.id, &s.kind, s.name.as_deref(), &s.origin);
+            let half = s.width.map_or(4.0, |w| w as f32 / 2.0).max(1.5);
+            let points = self.metres(&s.points);
+            self.lay_line(source, &points, half, Kind::Water, &|_| true);
+        }
+        for s in kinds(&["island"]) {
+            let source = self.item(Part::Ground, &s.id, &s.kind, s.name.as_deref(), &s.origin);
+            let points = self.metres(&s.points);
+            self.lay_area(source, &points, home, &|k| k.wet());
+        }
+        self.dry_where_people_live(home);
+        self.lay_shore();
+    }
+
+    /// Inside its border a village's own shoreline counts, outside it the world map's, and in between one turns into
+    /// the other, so no straight edge shows where the layout ends.
+    fn join_seas(&mut self, lakes: &[&atlas::Shape]) {
+        const CAP: f32 = 32.0;
+        const BLEND: f32 = 56.0;
+        let g = &self.ground;
+        let mut own = Ground {
+            kinds: vec![Kind::Grass; g.kinds.len()],
+            ..g.clone()
+        };
+        for s in lakes {
+            own.area(&self.metres(&s.points), &|_| Some(Kind::Water));
+        }
+        // How deep inside the water a cell is; outside it, how far from the water, below zero.
+        let depth = |of: &Ground| -> Vec<f32> {
+            let (to_dry, to_wet) = (of.far(|k| !k.wet()), of.far(Kind::wet));
+            to_dry
+                .iter()
+                .zip(&to_wet)
+                .map(|(a, b)| a.min(CAP) - b.min(CAP))
+                .collect()
+        };
+        let (drawn, mapped) = (depth(&own), depth(g));
+        let [x0, y0, x1, y1] = self.layout.frame.bounds;
+        let (low, high) = (self.plan.ground([x0, y0]), self.plan.ground([x1, y1]));
+        let home = self.home_ground();
+        for i in 0..self.ground.kinds.len() {
+            let [x, z] = self.ground.spot(i);
+            let deep = (x - low[0])
+                .min(high[0] - x)
+                .min(z - low[1])
+                .min(high[1] - z);
+            let k = ((deep - 3.0) / BLEND).clamp(0.0, 1.0);
+            let wet = drawn[i] * k + mapped[i] * (1.0 - k) > 0.0;
+            let kind = &mut self.ground.kinds[i];
+            if wet != kind.wet() {
+                *kind = if wet { Kind::Water } else { home };
+            }
+        }
+    }
+
+    fn dry_where_people_live(&mut self, home: Kind) {
+        if !self.village() {
+            return;
+        }
+        let dry = |k: Kind| k.wet().then_some(home);
+        for b in &self.layout.buildings {
+            if b.kind != "stilt-house" {
+                let m = middle(&self.metres(&b.points));
+                self.ground.round(m, 11.0, &dry);
+            }
+        }
+        for w in &self.layout.ways {
+            if matches!(w.kind.as_str(), "street" | "main-road" | "quay" | "lane") {
+                let line = self.metres(&w.points);
+                self.ground
+                    .line(&line, w.width.map_or(3.0, |v| v as f32 / 2.0) + 4.0, &dry);
+            }
+        }
+    }
+
+    /// A strip of sand, reeds or ice where the land meets the water.
+    fn lay_shore(&mut self) {
+        let wide = if self.village() { 3.0 } else { 5.0 };
+        let far = self.ground.far(Kind::wet);
+        for (kind, far) in self.ground.kinds.iter_mut().zip(far) {
+            if far > 0.0 && far <= wide && kind.walkable() {
+                *kind = Kind::Shore;
+            }
+        }
+    }
+
+    fn keep(&mut self, source: SourceId, points: Vec<V2>, half: Option<f32>, kind: Kind) {
+        let kinds = match kind {
+            Kind::Street | Kind::Lane | Kind::Planks => [kind, Kind::Planks, Kind::Verge],
+            _ => [kind; 3],
+        };
+        self.laid.push(Laid {
+            source,
+            kinds,
+            points,
+            half,
+        });
+    }
+
+    fn lay_area(&mut self, source: SourceId, area: &[V2], kind: Kind, on: &impl Fn(Kind) -> bool) {
+        self.ground.area(area, &|k| on(k).then_some(kind));
+        self.keep(source, area.to_vec(), None, kind);
+    }
+
+    fn lay_line(
+        &mut self,
+        source: SourceId,
+        line: &[V2],
+        half: f32,
+        kind: Kind,
+        on: &impl Fn(Kind) -> bool,
+    ) {
+        self.ground.line(line, half, &|k| on(k).then_some(kind));
+        self.keep(source, line.to_vec(), Some(half), kind);
+    }
+
+    fn lay_streets(&mut self) {
+        let layout = self.layout;
+        for s in &layout.districts {
+            if s.kind == "field" {
+                let source = self.item(
+                    Part::Districts,
+                    &s.id,
+                    &s.kind,
+                    s.name.as_deref(),
+                    &s.origin,
+                );
+                let area = self.metres(&s.points);
+                self.lay_area(source, &area, Kind::Field, &|k| !k.wet());
+            }
+        }
+        for s in &layout.ground {
+            let kind = match s.kind.as_str() {
+                "green" => Kind::Green,
+                "courtyard" => Kind::Paving,
+                _ => continue,
+            };
+            let source = self.item(Part::Ground, &s.id, &s.kind, s.name.as_deref(), &s.origin);
+            let area = self.metres(&s.points);
+            self.lay_area(source, &area, kind, &|k| !k.wet());
+        }
+        for w in &layout.ways {
+            if matches!(w.kind.as_str(), "canal" | "elevator") {
+                continue;
+            }
+            let source = self.item(Part::Ways, &w.id, &w.kind, w.name.as_deref(), &w.origin);
+            let usual = match w.kind.as_str() {
+                "main-street" | "main-road" => 4.5,
+                "ring-road" => 4.0,
+                "street" | "quay" => 3.0,
+                "dock" | "bridge" | "boardwalk" => 2.0,
+                _ => 1.4,
+            };
+            let mut line = self.metres(&w.points);
+            if w.closed && line.len() > 2 {
+                line.push(line[0]);
+            }
+            self.streets.push(Street {
+                id: w.id.clone(),
+                kind: w.kind.clone(),
+                line,
+                half: w.width.map_or(usual, |v| (v as f32 / 2.0).max(1.2)),
+                source,
+            });
+        }
+        // Edges first, then the lanes, then the streets, so the wider road always runs through.
+        let mut streets = self.streets.clone();
+        let edge = if self.village() { 1.0 } else { 3.0 };
+        let beside = if self.village() {
+            Kind::Verge
+        } else {
+            Kind::Floor
+        };
+        for s in streets.iter().filter(|s| s.is_street()) {
+            self.ground
+                .line(&s.line, s.half + edge, &|k| (!k.wet()).then_some(beside));
+        }
+        streets.sort_by(|a, b| a.half.total_cmp(&b.half).then_with(|| a.id.cmp(&b.id)));
+        let bridges = self.look.bridges != Some(false);
+        for s in &streets {
+            let deck = matches!(s.kind.as_str(), "dock" | "bridge" | "boardwalk");
+            let kind = if s.is_street() {
+                Kind::Street
+            } else {
+                Kind::Lane
+            };
+            self.ground.line(&s.line, s.half, &|k| {
+                if deck || k == Kind::Planks {
+                    Some(Kind::Planks)
+                } else if !k.wet() {
+                    Some(kind)
+                } else {
+                    bridges.then_some(Kind::Planks)
+                }
+            });
+            let kind = if deck { Kind::Planks } else { kind };
+            self.keep(s.source, s.line.clone(), Some(s.half + edge), kind);
+        }
+    }
+
+    /// The nearest spot of a street, and the way it runs there.
+    pub(crate) fn nearest_street(&self, p: V2) -> Option<(V2, f32, V2)> {
+        self.streets
+            .iter()
+            .filter(|s| s.is_street() || self.village())
+            .filter_map(|s| nearest_on(&s.line, p).map(|n| (n.0, n.1 - s.half, n.2)))
+            .min_by(|a, b| a.1.total_cmp(&b.1))
+    }
+
+    pub(crate) fn wall(&self, dice: &mut Dice) -> Wall {
+        if self.look.walls.is_empty() {
+            return if dice.chance(0.7) {
+                Wall::White
+            } else {
+                Wall::Cream
+            };
+        }
+        Wall::near(dice.pick(&self.look.walls))
+    }
+
+    /// Which of a building's sides faces a spot: 0 its north side, then clockwise, before it is turned.
+    pub(crate) fn side_facing(at: V2, [w, d]: V2, turn: f32, to: V2) -> u8 {
+        let (s, c) = turn.sin_cos();
+        let v = [to[0] - at[0], to[1] - at[1]];
+        let own = [(v[0] * c + v[1] * s) / w, (v[1] * c - v[0] * s) / d];
+        if own[1].abs() >= own[0].abs() {
+            if own[1] < 0.0 { 0 } else { 2 }
+        } else if own[0] > 0.0 {
+            1
+        } else {
+            3
+        }
+    }
+
+    fn stand_buildings(&mut self) {
+        let layout = self.layout;
+        for b in &layout.buildings {
+            let source = self.item(
+                Part::Buildings,
+                &b.id,
+                &b.kind,
+                b.name.as_deref(),
+                &b.origin,
+            );
+            let p = self.metres(&b.points);
+            let m = middle(&p);
+            let mut dice = self.dice(&b.id);
+            // A village's houses are drawn in metres. In a city a drawn house is only a mark, larger than life.
+            let (mut w, mut d, turn) = if p.len() == 4 {
+                (
+                    gap(p[0], p[1]),
+                    gap(p[1], p[2]),
+                    (p[1][1] - p[0][1]).atan2(p[1][0] - p[0][0]),
+                )
+            } else {
+                (9.0, 8.0, 0.0)
+            };
+            if !self.village() {
+                (w, d) = (w.clamp(8.0, 14.0), d.clamp(7.0, 10.0));
+            }
+            let thing = |stand, w, d, high| Thing {
+                stand,
+                x: m[0],
+                z: m[1],
+                w,
+                d,
+                turn,
+                high,
+                source,
+                lot: None,
+            };
+            let house = |floors, stilts, dice: &mut Dice| {
+                let to = self.nearest_street(m).map_or(m, |n| n.0);
+                Stand::Building(Building {
+                    roof: *dice.pick(&self.roofs),
+                    wall: self.wall(dice),
+                    door: Self::side_facing(m, [w, d], turn, to),
+                    floors,
+                    stilts,
+                })
+            };
+            let t = match b.kind.as_str() {
+                "lighthouse" => thing(Stand::Lighthouse, 10.0, 10.0, 27.0),
+                "watchtower" => thing(Stand::Tower(self.roofs[0]), 6.0, 6.0, 12.0),
+                "castle" => thing(Stand::Tower(self.roofs[0]), 34.0, 34.0, 40.0),
+                "gateway" => thing(Stand::Tower(self.roofs[0]), 9.0, 9.0, 11.0),
+                "ruin" | "ruined-house" => thing(Stand::Ruin, w, d, 2.2),
+                "sting-nest" => thing(Stand::Sprite(Sprite::Nest), 4.0, 0.0, 4.0),
+                "stilt-house" => thing(house(1, true, &mut dice), w, d, 3.0),
+                _ => thing(house(1, false, &mut dice), w, d, 3.0),
+            };
+            self.things.push(t);
+        }
+        for w in &layout.walls {
+            let source = self.item(Part::Walls, &w.id, &w.kind, w.name.as_deref(), &w.origin);
+            let mut line = self.metres(&w.points);
+            if w.closed && line.len() > 2 {
+                line.push(line[0]);
+            }
+            const STRETCH: f32 = 4.0;
+            let mut stretches = vec![];
+            walk(&line, STRETCH, |p, way, _| stretches.push((p, way)));
+            for (p, way) in stretches {
+                // A gate wherever a street goes through.
+                let k = self.ground.at(p[0], p[1]);
+                if matches!(k, Kind::Street | Kind::Lane | Kind::Planks | Kind::Verge) || k.wet() {
+                    continue;
+                }
+                self.things.push(Thing {
+                    stand: Stand::Rampart,
+                    x: p[0],
+                    z: p[1],
+                    w: STRETCH + 0.2,
+                    d: 1.2,
+                    turn: way[1].atan2(way[0]),
+                    high: if w.kind.contains("wall") { 6.0 } else { 3.0 },
+                    source,
+                    lot: None,
+                });
+            }
+        }
+    }
+
+    /// Stands up what the layout only marks with a spot: the inn, the market, a city's landmarks.
+    fn stand_places(&mut self) -> Vec<Mark> {
+        let layout = self.layout;
+        let mut marks = vec![];
+        for p in &layout.places {
+            let source = self.item(Part::Places, &p.id, &p.kind, p.name.as_deref(), &p.origin);
+            let at = self.plan.ground(p.at);
+            let drawn = self.looks.drawn_as(&layout.id, &p.id);
+            let roof = self.looks.roof_of(&layout.id, &p.id).and_then(Roof::named);
+            let what = Place::of(drawn, &p.kind, &p.id);
+            let at = self.stand_place(what, at, source, roof, &p.id);
+            marks.push(Mark {
+                id: p.id.clone(),
+                name: p.name.clone().unwrap_or_else(|| p.kind.replace('-', " ")),
+                kind: p.kind.clone(),
+                at,
+                leads: vec![],
+                source,
+            });
+        }
+        marks
+    }
+
+    fn stand_place(
+        &mut self,
+        what: Place,
+        at: V2,
+        source: SourceId,
+        roof: Option<Roof>,
+        id: &str,
+    ) -> V2 {
+        let mut dice = self.dice(id);
+        let push = |r: &mut Self, stand, at: V2, w, d, turn, high| {
+            r.things.push(Thing {
+                stand,
+                x: at[0],
+                z: at[1],
+                w,
+                d,
+                turn,
+                high,
+                source,
+                lot: None,
+            });
+        };
+        match what {
+            Place::Nothing => at,
+            Place::Market => {
+                const STALLS: [V2; 5] = [
+                    [-7.0, 2.0],
+                    [-2.5, -3.0],
+                    [2.5, 3.0],
+                    [7.0, -2.0],
+                    [0.0, 8.0],
+                ];
+                for s in STALLS {
+                    let spot = [at[0] + s[0], at[1] + s[1]];
+                    push(self, Stand::Sprite(Sprite::Stall), spot, 3.0, 0.0, 0.0, 3.0);
+                }
+                [at[0], at[1] + 1.0]
+            }
+            Place::Round { wide, high } => {
+                let at = self.settle(at, wide / 2.0);
+                let roof = roof.unwrap_or(self.roofs[0]);
+                push(self, Stand::Tower(roof), at, wide, wide, 0.0, high);
+                [at[0], at[1] + wide / 2.0 + 1.5]
+            }
+            Place::House {
+                size: [w, d],
+                floors,
+            } => {
+                let at = self.settle(at, w.hypot(d) / 2.0);
+                // The door looks at the nearest street.
+                let to = self
+                    .nearest_street(at)
+                    .map_or([at[0], at[1] - 1.0], |n| n.0);
+                let v = [to[0] - at[0], to[1] - at[1]];
+                let turn = v[0].atan2(-v[1]);
+                let far = v[0].hypot(v[1]).max(1e-3);
+                let stand = Stand::Building(Building {
+                    roof: roof.unwrap_or(*dice.pick(&self.roofs)),
+                    wall: if floors > 4 {
+                        Wall::Grey
+                    } else {
+                        self.wall(&mut dice)
+                    },
+                    door: 0,
+                    floors,
+                    stilts: false,
+                });
+                push(self, stand, at, w, d, turn, f32::from(floors) * 3.0);
+                let out = d / 2.0 + 1.5;
+                [at[0] + v[0] / far * out, at[1] + v[1] / far * out]
+            }
+        }
+    }
+
+    /// The nearest spot with room for something this big: off the streets, off the water, clear of its neighbours.
+    fn settle(&self, at: V2, r: f32) -> V2 {
+        let free = |p: V2| {
+            let built = self
+                .things
+                .iter()
+                .any(|t| gap([t.x, t.z], p) < r + t.w.hypot(t.d) / 2.0);
+            !built
+                && self.nearest_street(p).is_none_or(|n| n.1 > r + 0.5)
+                && (0..12).all(|n| {
+                    let a = n as f32 * std::f32::consts::TAU / 12.0;
+                    !self.ground.at(p[0] + a.cos() * r, p[1] + a.sin() * r).wet()
+                })
+        };
+        (0..60)
+            .flat_map(|ring| {
+                let far = ring as f32 * 2.0;
+                (0..16).map(move |n| {
+                    let a = n as f32 * std::f32::consts::TAU / 16.0;
+                    [at[0] + a.cos() * far, at[1] + a.sin() * far]
+                })
+            })
+            .find(|p| free(*p))
+            .unwrap_or(at)
+    }
+
+    /// A visitor starts on a street, a few steps from where people meet, and looks at it: the market, the inn, or the
+    /// middle of the town.
+    fn start(&self, spots: &[Mark], solids: &Solids) -> (V2, f32) {
+        const STEPS_AWAY: std::ops::Range<f32> = 11.0..18.0;
+        let sight = ["market", "inn"]
+            .iter()
+            .find_map(|k| spots.iter().find(|s| s.kind == *k))
+            .map(|s| s.at)
+            .or_else(|| self.nearest_street([0.0, 0.0]).map(|n| n.0))
+            .unwrap_or([0.0, 0.0]);
+        let mut from = None;
+        for s in &self.streets {
+            walk(&s.line, 1.0, |p, _, _| {
+                let free = STEPS_AWAY.contains(&gap(p, sight)) && solids.clear(p, 1.5);
+                if from.is_none() && free && self.ground.at(p[0], p[1]).walkable() {
+                    from = Some(p);
+                }
+            });
+        }
+        let from = from.unwrap_or_else(|| standing_room(&self.ground, solids, sight));
+        let v = [sight[0] - from[0], sight[1] - from[1]];
+        let yaw = if v[0].hypot(v[1]) > 1.0 {
+            v[0].atan2(-v[1])
+        } else {
+            0.0
+        };
+        (from, yaw)
+    }
+
+    fn finish(mut self, spots: Vec<Mark>, country: SourceId) -> Town {
+        let layout = self.layout;
+        let solids = Solids::new(&self.things);
+        let ground = &self.ground;
+        let stand = |at: V2| standing_room(ground, &solids, at);
+        let spots: Vec<Mark> = spots
+            .into_iter()
+            .map(|m| Mark {
+                at: stand(m.at),
+                ..m
+            })
+            .collect();
+        let exits: Vec<(V2, &atlas::Exit)> = layout
+            .exits
+            .iter()
+            .filter(|e| e.kind != "village")
+            .map(|e| {
+                let at = self.plan.ground(e.at);
+                // A boat leaves from the end of the nearest street, not from the water the layout marks.
+                let shore = (e.kind == "boat")
+                    .then(|| self.nearest_street(at))
+                    .flatten();
+                (stand(shore.map_or(at, |n| n.0)), e)
+            })
+            .collect();
+        let start = self.start(&spots, &solids);
+        let exits = exits
+            .into_iter()
+            .map(|(at, e)| {
+                let source = self.item(Part::Exits, &e.id, &e.kind, None, &e.origin);
+                Mark {
+                    id: e.id.clone(),
+                    name: e.kind.clone(),
+                    kind: e.kind.clone(),
+                    at,
+                    leads: e.leads.clone(),
+                    source,
+                }
+            })
+            .collect();
+        Town {
+            id: layout.id.clone(),
+            name: layout.name.clone(),
+            plan: self.plan,
+            ground: self.ground,
+            things: self.things,
+            solids,
+            spots,
+            exits,
+            start,
+            sources: self.sources,
+            laid: self.laid,
+            country,
+        }
+    }
+}
+
+impl Street {
+    /// Wide enough for a wagon, with houses along it.
+    pub(crate) fn is_street(&self) -> bool {
+        matches!(
+            self.kind.as_str(),
+            "main-street" | "main-road" | "ring-road" | "street" | "quay"
+        )
+    }
+}
+
+/// How wide a walker is: half their shoulders, and a little room.
+pub(crate) const BODY: f32 = 0.35;
+
+/// The nearest spot one can stand on.
+fn standing_room(ground: &Ground, solids: &Solids, at: V2) -> V2 {
+    (0..200)
+        .flat_map(|ring| {
+            let far = ring as f32;
+            let n = 1 + ring * 6;
+            (0..n).map(move |i| {
+                let a = i as f32 / n as f32 * std::f32::consts::TAU;
+                [at[0] + a.cos() * far, at[1] + a.sin() * far]
+            })
+        })
+        .find(|p| ground.at(p[0], p[1]).walkable() && solids.clear(*p, BODY + 0.1))
+        .unwrap_or(at)
+}
+
+/// What a named spot stands up as.
+#[derive(Debug, Clone, Copy, PartialEq)]
+enum Place {
+    Nothing,
+    Market,
+    Round { wide: f32, high: f32 },
+    House { size: V2, floors: u8 },
+}
+
+impl Place {
+    /// By what the Atlas draws it as, then by its kind, then by a word in its id: the order the Atlas itself uses.
+    fn of(drawn: Option<&str>, kind: &str, id: &str) -> Place {
+        let house = |w, d, floors| Place::House {
+            size: [w, d],
+            floors,
+        };
+        let named = |word: &str| -> Option<Place> {
+            Some(match word {
+                "none" | "dock" | "pier" | "sewage" | "tree" | "tastyleaf-tree" | "camp"
+                | "tent" => Place::Nothing,
+                "market" => Place::Market,
+                "inn" | "hostel" | "hotel" => house(14.0, 10.0, 2),
+                "embassy" => house(24.0, 18.0, 7),
+                "castle" | "palace" | "sanbi-castle" | "tolerideme-castle" | "moody"
+                | "grand-hall" => house(56.0, 30.0, 5),
+                "workshop" | "lender" | "restaurant" | "scientist" | "tailor" | "hall" => {
+                    house(13.0, 10.0, 2)
+                }
+                "home" | "house" | "trader" | "food-stall" | "stall" | "tribe-hut" | "hut"
+                | "farm" => house(9.0, 8.0, 1),
+                "factory" | "extractor" => house(26.0, 14.0, 1),
+                "stadium" => Place::Round {
+                    wide: 70.0,
+                    high: 12.0,
+                },
+                "mill" | "bell" | "lighthouse" => Place::Round {
+                    wide: 8.0,
+                    high: 16.0,
+                },
+                "fountain" | "well" | "geyser" => Place::Round {
+                    wide: 5.0,
+                    high: 1.6,
+                },
+                "statue" | "smart-ladies" | "pyramid" => Place::Round {
+                    wide: 3.0,
+                    high: 7.0,
+                },
+                "gate" | "arch" => Place::Nothing,
+                _ => return None,
+            })
+        };
+        drawn
+            .and_then(named)
+            .or_else(|| named(kind))
+            .or_else(|| {
+                [
+                    "embassy", "castle", "palace", "market", "fountain", "stadium", "factory",
+                    "statue", "bell", "mill",
+                ]
+                .into_iter()
+                .find(|w| id.contains(w))
+                .and_then(named)
+            })
+            .or_else(|| {
+                [
+                    "dock", "wharf", "port", "pier", "field", "lake", "ruin", "quarry", "mine",
+                    "district",
+                ]
+                .iter()
+                .any(|w| id.contains(w))
+                .then_some(Place::Nothing)
+            })
+            .unwrap_or(house(14.0, 11.0, 2))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_atlas_and_the_engine_agree_on_what_is_wet() {
+        assert!(
+            b"wblftgsdmikceha"
+                .iter()
+                .all(|l| atlas::is_wet(*l) == Kind::of_letter(*l).wet())
+        );
+    }
+
+    #[test]
+    fn the_door_faces_the_street() {
+        let side = |to| Raising::side_facing([0.0, 0.0], [10.0, 6.0], 0.0, to);
+        assert_eq!(
+            [
+                side([0.0, -9.0]),
+                side([9.0, 0.0]),
+                side([0.0, 9.0]),
+                side([-9.0, 0.0])
+            ],
+            [0, 1, 2, 3]
+        );
+    }
+}

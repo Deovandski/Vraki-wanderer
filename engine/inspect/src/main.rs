@@ -1,0 +1,47 @@
+//! The engine on a command line.
+//!
+//! ```sh
+//! inspect check <atlas>                                  raise every town, say what is wrong with each
+//! inspect picture <atlas> <town> <file.png> [x z yaw]    paint a town, from its start or from a spot in it
+//! inspect copy <clone> <atlas>                           bring this repository's copy of the Atlas up to date
+//! inspect pack <atlas> <folder>                          the files the website needs, with a list of the places
+//! ```
+
+use files::Files;
+use std::path::Path;
+use std::process::ExitCode;
+
+mod check;
+mod copy;
+mod files;
+mod pack;
+mod picture;
+
+fn main() -> ExitCode {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    let words: Vec<&str> = args.iter().map(String::as_str).collect();
+    let done = match words[..] {
+        ["check", folder] => Files::open(Path::new(folder)).and_then(|f| check::tell(&f)),
+        ["copy", from, to] => copy::copy(Path::new(from), Path::new(to)),
+        ["pack", from, to] => pack::pack(Path::new(from), Path::new(to)),
+        ["picture", folder, id, file] => picture::paint(Path::new(folder), id, file, None),
+        ["picture", folder, id, file, x, z, yaw] => numbers([x, z, yaw])
+            .and_then(|spot| picture::paint(Path::new(folder), id, file, Some(spot))),
+        _ => Err("usage: inspect check|picture|copy|pack …, see engine/inspect/src/main.rs".into()),
+    };
+    match done {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(e) => {
+            eprintln!("{e}");
+            ExitCode::FAILURE
+        }
+    }
+}
+
+fn numbers(words: [&str; 3]) -> Result<[f32; 3], String> {
+    let mut out = [0.0; 3];
+    for (o, w) in out.iter_mut().zip(words) {
+        *o = w.parse().map_err(|_| format!("{w} is not a number"))?;
+    }
+    Ok(out)
+}

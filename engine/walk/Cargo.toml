@@ -1,0 +1,13 @@
+[package]
+name = "walk"
+description = "Moves a walker over the land, bumps into things, and keeps the clock."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+town = { workspace = true }
+
+[lints]
+workspace = true

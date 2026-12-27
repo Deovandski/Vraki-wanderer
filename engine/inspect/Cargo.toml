@@ -1,0 +1,18 @@
+[package]
+name = "inspect"
+description = "The engine without a screen: raises and checks every town, paints pictures of them, packs the website's files."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+atlas = { workspace = true }
+look = { workspace = true }
+soft = { workspace = true }
+town = { workspace = true }
+serde_json = { workspace = true }
+png = "0.18"
+
+[lints]
+workspace = true

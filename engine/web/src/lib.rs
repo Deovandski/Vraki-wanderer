@@ -1,0 +1,318 @@
+//! The engine in a browser. The page makes one [`Wanderer`], gives it the Atlas's files, and asks it for a picture every
+//! frame. The page owns the keys, the thumbs and the words; everything about the world is in here.
+
+mod debug;
+mod gl;
+
+use atlas::{Layout, Looks, Scenery, View};
+use gl::GlPainter;
+use look::{Camera, LINES, Light, Scene, textures};
+use soft::Soft;
+use town::{Country, Mark};
+use walk::{Clock, Intent, Walker};
+use wasm_bindgen::prelude::*;
+use web_sys::{CanvasRenderingContext2d, HtmlCanvasElement, ImageData};
+
+/// Who paints: WebGL on one canvas, or the processor on another.
+enum Painter {
+    Gl(Box<GlPainter>),
+    Soft(Box<Soft>, CanvasRenderingContext2d),
+}
+
+/// The engine: a country, the town one is in, and somebody walking through it.
+#[wasm_bindgen]
+pub struct Wanderer {
+    painter: Painter,
+    country: Country,
+    metres_per_pixel: f64,
+    scene: Option<Scene>,
+    view: Option<View>,
+    walker: Walker,
+    clock: Clock,
+    textures: Vec<u8>,
+    width: usize,
+    raised_in: f64,
+    far: f32,
+}
+
+/// How far one sees, in metres.
+const FAR: f32 = 420.0;
+
+fn words(e: atlas::Refused) -> JsValue {
+    JsValue::from_str(&e.to_string())
+}
+
+#[wasm_bindgen]
+impl Wanderer {
+    /// Reads what the Atlas says about the whole world. `webgl` picks the painter for this canvas.
+    #[wasm_bindgen(constructor)]
+    pub fn new(
+        canvas: HtmlCanvasElement,
+        webgl: bool,
+        scenery: &str,
+        looks: &str,
+        metres_per_pixel: f64,
+    ) -> Result<Wanderer, JsValue> {
+        let width = canvas.width() as usize;
+        canvas.set_height(LINES as u32);
+        Ok(Wanderer {
+            painter: painter(canvas, webgl)?,
+            country: Country {
+                scenery: Scenery::read("drafts/scenery.json", scenery).map_err(words)?,
+                looks: Looks::read("drafts/pixel.json", looks).map_err(words)?,
+            },
+            metres_per_pixel,
+            scene: None,
+            view: None,
+            walker: Walker::new([0.0, 0.0], 0.0),
+            clock: Clock::default(),
+            textures: textures(),
+            width,
+            raised_in: 0.0,
+            far: FAR,
+        })
+    }
+
+    /// Raises a town and stands the walker in it: at the way in from `from`, a place's id, or at its start.
+    /// `now` tells the time in milliseconds.
+    pub fn open(
+        &mut self,
+        layout: &str,
+        view: Option<String>,
+        from: Option<String>,
+        now: &js_sys::Function,
+    ) -> Result<(), JsValue> {
+        let time = || {
+            now.call0(&JsValue::NULL)
+                .ok()
+                .and_then(|v| v.as_f64())
+                .unwrap_or(0.0)
+        };
+        let started = time();
+        let layout = Layout::read("the layout", layout).map_err(words)?;
+        let view = view
+            .map(|v| View::read("the view", &v))
+            .transpose()
+            .map_err(words)?;
+        let town = town::raise(&layout, view.as_ref(), &self.country).map_err(words)?;
+        let way_in = from.and_then(|f| town.exits.iter().find(|e| e.leads.contains(&f)));
+        let (at, yaw) = way_in.map_or(town.start, |e| (e.at, inward(e, &town)));
+        self.walker = Walker::new(at.map(f64::from), f64::from(yaw));
+        let scene = Scene::new(town);
+        match &mut self.painter {
+            Painter::Gl(gl) => gl.open(&scene)?,
+            Painter::Soft(soft, _) => soft.forget(),
+        }
+        self.scene = Some(scene);
+        self.view = view;
+        self.raised_in = time() - started;
+        Ok(())
+    }
+
+    /// Swaps the painter for one on another canvas. The town and the walker stay.
+    pub fn repaint(&mut self, canvas: HtmlCanvasElement, webgl: bool) -> Result<(), JsValue> {
+        canvas.set_width(self.width as u32);
+        canvas.set_height(LINES as u32);
+        self.painter = painter(canvas, webgl)?;
+        if let (Painter::Gl(gl), Some(scene)) = (&mut self.painter, &self.scene) {
+            gl.open(scene)?;
+        }
+        Ok(())
+    }
+
+    /// Tells the engine how many pixels wide its picture is now. The page has set the canvas already.
+    pub fn resize(&mut self, width: usize) {
+        self.width = width;
+        if let Painter::Soft(soft, _) = &mut self.painter {
+            **soft = Soft::new(width);
+        }
+    }
+
+    /// Turns the head: radians clockwise, and half pictures up.
+    pub fn look(&mut self, clockwise: f64, up: f64) {
+        self.walker.look(clockwise, up);
+    }
+
+    /// Lets some seconds go by.
+    pub fn go(&mut self, seconds: f64, ahead: f64, aside: f64, turn: f64, run: bool) {
+        let Some(scene) = &self.scene else { return };
+        let intent = Intent {
+            ahead,
+            aside,
+            turn,
+            run,
+        };
+        self.walker.go(&scene.town, &intent, seconds);
+        self.clock.go_on(seconds.min(1.0));
+    }
+
+    /// Paints a picture.
+    pub fn paint(&mut self) -> Result<(), JsValue> {
+        let camera = self.camera();
+        let light = Light::at(self.clock.hour as f32);
+        let Some(scene) = &self.scene else {
+            return Ok(());
+        };
+        match &mut self.painter {
+            Painter::Gl(gl) => gl.paint(scene, &camera, &light),
+            Painter::Soft(soft, canvas) => {
+                soft.paint(scene, &camera, &light);
+                let picture = wasm_bindgen::Clamped(&soft.picture[..]);
+                let image = ImageData::new_with_u8_clamped_array(picture, soft.width as u32)?;
+                canvas.put_image_data(&image, 0.0, 0.0)
+            }
+        }
+    }
+
+    /// The lines of the debug screen: side, name and words, divided by tabs.
+    pub fn debug(&self) -> String {
+        debug::screen(self)
+    }
+
+    /// Where the walker is on the town's picture, in the picture's units, and which way it looks. Without a picture, on
+    /// the engine's own map of the town ([`Wanderer::ground_map`]).
+    pub fn on_picture(&self) -> Vec<f64> {
+        let Some(scene) = &self.scene else {
+            return vec![];
+        };
+        let [x, z] = self.walker.at;
+        let [u, v] = match &self.view {
+            Some(view) => view.picture(scene.town.plan.layout(x, z)),
+            None => {
+                let g = &scene.town.ground;
+                [
+                    (x - f64::from(g.x0)) / f64::from(g.cell),
+                    (z - f64::from(g.z0)) / f64::from(g.cell),
+                ]
+            }
+        };
+        vec![u, v, self.walker.yaw]
+    }
+
+    /// The town from above, as the engine has it: width and height in the first eight bytes, then four bytes a cell.
+    /// It is the minimap of a place the Atlas has no picture of, and a way to compare the two for one it has.
+    pub fn ground_map(&self) -> Vec<u8> {
+        let Some(scene) = &self.scene else {
+            return vec![];
+        };
+        let g = &scene.town.ground;
+        let mut out = Vec::with_capacity(8 + g.kinds.len() * 4);
+        out.extend((g.w as u32).to_le_bytes());
+        out.extend((g.h as u32).to_le_bytes());
+        for k in &g.kinds {
+            let c = look::palette::ground(*k)[0];
+            out.extend([(c >> 16) as u8, (c >> 8) as u8, c as u8, 255]);
+        }
+        for t in scene.town.things.iter().filter(|t| t.d > 0.0) {
+            let town::Stand::Building(b) = t.stand else {
+                continue;
+            };
+            let c = look::palette::roof(b.roof)[0];
+            let (s, k) = t.turn.sin_cos();
+            let steps = |v: f32| (v / g.cell * 1.5).ceil().max(1.0) as i32;
+            for j in 0..=steps(t.d) {
+                for i in 0..=steps(t.w) {
+                    let u = t.w * (i as f32 / steps(t.w) as f32 - 0.5);
+                    let v = t.d * (j as f32 / steps(t.d) as f32 - 0.5);
+                    let x = (t.x + u * k - v * s - g.x0) / g.cell;
+                    let z = (t.z + u * s + v * k - g.z0) / g.cell;
+                    if x >= 0.0 && z >= 0.0 && (x as usize) < g.w && (z as usize) < g.h {
+                        let i = 8 + (z as usize * g.w + x as usize) * 4;
+                        out[i..i + 3].copy_from_slice(&[(c >> 16) as u8, (c >> 8) as u8, c as u8]);
+                    }
+                }
+            }
+        }
+        out
+    }
+
+    /// The nearest named spot or way out within reach: its id, its name, its kind and the places it leads to, divided by
+    /// tabs. Empty when there is none.
+    pub fn near(&self) -> String {
+        const REACH: f64 = 9.0;
+        let Some(scene) = &self.scene else {
+            return String::new();
+        };
+        let [x, z] = self.walker.at;
+        let far = |m: &Mark| (f64::from(m.at[0]) - x).hypot(f64::from(m.at[1]) - z);
+        scene
+            .town
+            .exits
+            .iter()
+            .chain(&scene.town.spots)
+            .filter(|m| far(m) < REACH)
+            .min_by(|a, b| far(a).total_cmp(&far(b)))
+            .map_or_else(String::new, |m| {
+                format!("{}\t{}\t{}\t{}", m.id, m.name, m.kind, m.leads.join(" "))
+            })
+    }
+
+    /// Moves the clock on by some hours.
+    pub fn pass(&mut self, hours: f64) {
+        self.clock.pass(hours);
+    }
+
+    /// Where the walker is: metres east and south, radians clockwise from north. For the address of the page.
+    pub fn at(&self) -> Vec<f64> {
+        vec![self.walker.at[0], self.walker.at[1], self.walker.yaw]
+    }
+
+    /// Stands the walker somewhere, if one can stand there.
+    pub fn stand(&mut self, x: f64, z: f64, yaw: f64) {
+        use walk::Land;
+        if let Some(scene) = &self.scene
+            && scene.town.holds([x, z])
+        {
+            self.walker = Walker::new([x, z], yaw);
+        }
+    }
+}
+
+impl Wanderer {
+    fn camera(&self) -> Camera {
+        let eye = match &self.scene {
+            Some(s) => self.walker.eyes(&s.town),
+            None => [0.0; 3],
+        };
+        Camera {
+            eye: eye.map(|v| v as f32),
+            yaw: self.walker.yaw as f32,
+            pitch: self.walker.pitch as f32,
+            shape: self.width as f32 / LINES as f32,
+            far: self.far,
+        }
+    }
+
+    fn painter_name(&self) -> &'static str {
+        match self.painter {
+            Painter::Gl(_) => "WebGL 2",
+            Painter::Soft(..) => "software",
+        }
+    }
+
+    /// Triangles in sight, draws, and squares kept.
+    fn painted(&self) -> (usize, usize, usize) {
+        match &self.painter {
+            Painter::Gl(g) => (g.triangles, g.draws, g.kept()),
+            Painter::Soft(s, _) => (s.triangles, 1, s.kept()),
+        }
+    }
+}
+
+fn painter(canvas: HtmlCanvasElement, webgl: bool) -> Result<Painter, JsValue> {
+    if webgl {
+        return Ok(Painter::Gl(Box::new(GlPainter::new(canvas)?)));
+    }
+    let width = canvas.width() as usize;
+    let context = canvas
+        .get_context("2d")?
+        .ok_or("this browser has no canvas")?
+        .dyn_into()?;
+    Ok(Painter::Soft(Box::new(Soft::new(width)), context))
+}
+
+/// From a way in, towards the middle of the town.
+fn inward(e: &Mark, town: &town::Town) -> f32 {
+    let to = town.start.0;
+    (to[0] - e.at[0]).atan2(e.at[1] - to[1])
+}

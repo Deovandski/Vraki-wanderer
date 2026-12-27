@@ -10,7 +10,8 @@
   "scripts": {
     "dev": "astro dev",
     "check": "astro sync && tsc --noEmit --runExternalCode",
-    "build": "astro build && node tools/prune-originals.ts && node tools/i18n.ts build && node tools/llms.ts && node tools/stats.ts",
+    "engine": "node tools/engine.ts",
+    "build": "npm run engine && astro build && node tools/prune-originals.ts && node tools/i18n.ts build && node tools/llms.ts && node tools/stats.ts",
     "preview": "node tools/i18n.ts serve",
     "perf": "node tools/perf-budget.ts",
     "i18n": "node tools/i18n.ts",

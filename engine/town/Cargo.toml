@@ -1,0 +1,16 @@
+[package]
+name = "town"
+description = "Raises a town from an Atlas layout: ground, buildings, trees, and what one bumps into. No pictures, no browser."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+atlas = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

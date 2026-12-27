@@ -46,7 +46,16 @@ jobs:
           key: astro-${{ runner.os }}-${{ github.sha }}
           restore-keys: astro-${{ runner.os }}-
 
-      - name: Build the site in every language
+      # Compiled crates, so only this repository's own code is compiled again. A new cache per commit; the latest comes back.
+      - name: Restore compiled crates
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            engine/target
+          key: site-engine-${{ runner.os }}-${{ hashFiles('engine/Cargo.lock', 'engine/rust-toolchain.toml') }}-${{ github.sha }}
+          restore-keys: site-engine-${{ runner.os }}-${{ hashFiles('engine/Cargo.lock', 'engine/rust-toolchain.toml') }}-
+      - name: Build the engine, then the site in every language
         run: npm run build
 
       # What each page costs a visitor (perf-budget.json; CLAUDE.md › Performance). It only reports: over budget warns.

@@ -1,0 +1,294 @@
+//! The WebGL 2 painter: one draw for the sky and the ground, and one for each square of the town in sight.
+
+use look::{Camera, LAYERS, LINES, Light, Scene, Square, TEXELS, palette, textures};
+use std::collections::{HashMap, hash_map::Entry};
+use town::Kind;
+use wasm_bindgen::{JsCast, JsValue};
+use web_sys::{
+    HtmlCanvasElement, WebGl2RenderingContext as Gl, WebGlBuffer, WebGlProgram, WebGlTexture,
+    WebGlUniformLocation, WebGlVertexArrayObject,
+};
+
+/// Bytes in one corner on the graphics card.
+const CORNER: i32 = 28;
+/// The most squares kept on the graphics card, and how many are made in one frame while walking.
+const KEPT: usize = 600;
+const MADE_A_FRAME: usize = 6;
+
+struct Program {
+    program: WebGlProgram,
+    at: HashMap<&'static str, WebGlUniformLocation>,
+}
+
+struct Piece {
+    corners: WebGlBuffer,
+    list: WebGlVertexArrayObject,
+    count: i32,
+}
+
+pub struct GlPainter {
+    gl: Gl,
+    canvas: HtmlCanvasElement,
+    ground: Program,
+    things: Program,
+    empty: WebGlVertexArrayObject,
+    textures: WebGlTexture,
+    kinds: Option<WebGlTexture>,
+    pieces: HashMap<Square, Piece>,
+    /// How many triangles the last picture had in sight.
+    pub triangles: usize,
+    /// How many draws it took.
+    pub draws: usize,
+}
+
+const VIEW: [&str; 3] = ["eye", "ways", "view"];
+const LIGHT: [&str; 2] = ["haze", "sun"];
+
+impl GlPainter {
+    pub fn new(canvas: HtmlCanvasElement) -> Result<GlPainter, JsValue> {
+        let gl: Gl = canvas
+            .get_context("webgl2")?
+            .ok_or("this browser has no WebGL 2")?
+            .dyn_into()?;
+        let ground = Program::new(
+            &gl,
+            include_str!("shaders/ground.vert"),
+            include_str!("shaders/ground.frag"),
+            &[&VIEW[..], &LIGHT[..], &["field", "sky", "tones", "kinds"]].concat(),
+        )?;
+        let things = Program::new(
+            &gl,
+            include_str!("shaders/things.vert"),
+            include_str!("shaders/things.frag"),
+            &[&VIEW[..], &LIGHT[..], &["lamplight", "lamps", "textures"]].concat(),
+        )?;
+        let empty = gl.create_vertex_array().ok_or("no vertex array")?;
+        let textures = Self::skins(&gl)?;
+        gl.use_program(Some(&ground.program));
+        let tones: Vec<f32> = Kind::ALL
+            .iter()
+            .flat_map(|k| palette::ground(*k))
+            .flat_map(palette::rgb)
+            .collect();
+        gl.uniform3fv_with_f32_array(ground.at.get("tones"), &tones);
+        gl.uniform1i(ground.at.get("kinds"), 0);
+        gl.use_program(Some(&things.program));
+        gl.uniform1i(things.at.get("textures"), 1);
+        let light = palette::rgb(palette::LAMPLIGHT);
+        gl.uniform3f(things.at.get("lamplight"), light[0], light[1], light[2]);
+        Ok(GlPainter {
+            gl,
+            canvas,
+            ground,
+            things,
+            empty,
+            textures,
+            kinds: None,
+            pieces: HashMap::new(),
+            triangles: 0,
+            draws: 0,
+        })
+    }
+
+    /// The textures of walls, roofs and sprites, as one array.
+    fn skins(gl: &Gl) -> Result<WebGlTexture, JsValue> {
+        let t = gl.create_texture().ok_or("no texture")?;
+        gl.active_texture(Gl::TEXTURE1);
+        gl.bind_texture(Gl::TEXTURE_2D_ARRAY, Some(&t));
+        gl.tex_image_3d_with_opt_u8_array(
+            Gl::TEXTURE_2D_ARRAY,
+            0,
+            Gl::RGBA8 as i32,
+            TEXELS as i32,
+            TEXELS as i32,
+            LAYERS as i32,
+            0,
+            Gl::RGBA,
+            Gl::UNSIGNED_BYTE,
+            Some(&textures()),
+        )?;
+        hard_pixels(gl, Gl::TEXTURE_2D_ARRAY, Gl::REPEAT);
+        Ok(t)
+    }
+
+    /// Throws away the last town and puts the ground of a new one on the graphics card.
+    pub fn open(&mut self, scene: &Scene) -> Result<(), JsValue> {
+        self.forget();
+        let gl = &self.gl;
+        let ground = &scene.town.ground;
+        let bytes: Vec<u8> = ground.kinds.iter().map(|k| *k as u8).collect();
+        let t = gl.create_texture().ok_or("no texture")?;
+        gl.active_texture(Gl::TEXTURE0);
+        gl.bind_texture(Gl::TEXTURE_2D, Some(&t));
+        gl.pixel_storei(Gl::UNPACK_ALIGNMENT, 1);
+        gl.tex_image_2d_with_i32_and_i32_and_i32_and_format_and_type_and_opt_u8_array(
+            Gl::TEXTURE_2D,
+            0,
+            Gl::R8UI as i32,
+            ground.w as i32,
+            ground.h as i32,
+            0,
+            Gl::RED_INTEGER,
+            Gl::UNSIGNED_BYTE,
+            Some(&bytes),
+        )?;
+        hard_pixels(gl, Gl::TEXTURE_2D, Gl::CLAMP_TO_EDGE);
+        self.kinds = Some(t);
+        Ok(())
+    }
+
+    fn forget(&mut self) {
+        for (_, p) in self.pieces.drain() {
+            self.gl.delete_vertex_array(Some(&p.list));
+            self.gl.delete_buffer(Some(&p.corners));
+        }
+        self.gl.delete_texture(self.kinds.take().as_ref());
+    }
+
+    pub fn paint(&mut self, scene: &Scene, camera: &Camera, light: &Light) -> Result<(), JsValue> {
+        let gl = self.gl.clone();
+        gl.viewport(0, 0, self.canvas.width() as i32, LINES as i32);
+        gl.clear_depth(1.0);
+        gl.clear(Gl::DEPTH_BUFFER_BIT);
+
+        gl.disable(Gl::DEPTH_TEST);
+        self.ground.look_through(&gl, camera, light);
+        let field = &scene.town.ground;
+        let at = &self.ground.at;
+        gl.uniform4f(at.get("field"), field.x0, field.z0, field.cell, 0.0);
+        gl.uniform3f(at.get("sky"), light.sky[0], light.sky[1], light.sky[2]);
+        gl.active_texture(Gl::TEXTURE0);
+        gl.bind_texture(Gl::TEXTURE_2D, self.kinds.as_ref());
+        gl.bind_vertex_array(Some(&self.empty));
+        gl.draw_arrays(Gl::TRIANGLES, 0, 3);
+
+        gl.enable(Gl::DEPTH_TEST);
+        self.things.look_through(&gl, camera, light);
+        gl.uniform1f(self.things.at.get("lamps"), light.lamps);
+        gl.active_texture(Gl::TEXTURE1);
+        gl.bind_texture(Gl::TEXTURE_2D_ARRAY, Some(&self.textures));
+        let seen = scene.in_sight(camera);
+        if self.pieces.len() + seen.len() > KEPT {
+            let kinds = self.kinds.take();
+            self.forget();
+            self.kinds = kinds;
+        }
+        // The first picture of a town waits for everything. After that a few new squares a frame are enough, near ones
+        // first, and the far ones come out of the haze anyway.
+        let mut may_make = if self.pieces.is_empty() {
+            usize::MAX
+        } else {
+            MADE_A_FRAME
+        };
+        (self.triangles, self.draws) = (0, 1);
+        for s in seen {
+            let piece = match self.pieces.entry(s) {
+                Entry::Occupied(p) => p.into_mut(),
+                Entry::Vacant(_) if may_make == 0 => continue,
+                Entry::Vacant(place) => {
+                    may_make -= 1;
+                    place.insert(Piece::new(&gl, scene, s)?)
+                }
+            };
+            gl.bind_vertex_array(Some(&piece.list));
+            gl.draw_arrays(Gl::TRIANGLES, 0, piece.count);
+            self.triangles += piece.count as usize / 3;
+            self.draws += 1;
+        }
+        gl.bind_vertex_array(None);
+        Ok(())
+    }
+
+    /// How many squares are on the graphics card.
+    pub fn kept(&self) -> usize {
+        self.pieces.len()
+    }
+}
+
+impl Program {
+    fn new(
+        gl: &Gl,
+        vertex: &str,
+        fragment: &str,
+        names: &[&'static str],
+    ) -> Result<Program, JsValue> {
+        let program = gl.create_program().ok_or("no program")?;
+        for (kind, text) in [(Gl::VERTEX_SHADER, vertex), (Gl::FRAGMENT_SHADER, fragment)] {
+            let shader = gl.create_shader(kind).ok_or("no shader")?;
+            gl.shader_source(&shader, text);
+            gl.compile_shader(&shader);
+            let done = gl.get_shader_parameter(&shader, Gl::COMPILE_STATUS);
+            if !done.is_truthy() {
+                let why = gl.get_shader_info_log(&shader).unwrap_or_default();
+                return Err(format!("a shader doesn't compile: {why}").into());
+            }
+            gl.attach_shader(&program, &shader);
+        }
+        gl.link_program(&program);
+        let done = gl.get_program_parameter(&program, Gl::LINK_STATUS);
+        if !done.is_truthy() {
+            let why = gl.get_program_info_log(&program).unwrap_or_default();
+            return Err(format!("the shaders don't fit together: {why}").into());
+        }
+        let at = names
+            .iter()
+            .filter_map(|n| Some((*n, gl.get_uniform_location(&program, n)?)))
+            .collect();
+        Ok(Program { program, at })
+    }
+
+    fn look_through(&self, gl: &Gl, c: &Camera, light: &Light) {
+        gl.use_program(Some(&self.program));
+        let (ahead, right) = c.ways();
+        gl.uniform3f(self.at.get("eye"), c.eye[0], c.eye[1], c.eye[2]);
+        gl.uniform4f(self.at.get("ways"), ahead[0], ahead[1], right[0], right[1]);
+        gl.uniform4f(self.at.get("view"), Camera::HALF, c.shape, c.pitch, c.far);
+        let [r, g, b] = light.haze;
+        gl.uniform3f(self.at.get("haze"), r, g, b);
+        let [r, g, b] = light.sun;
+        gl.uniform3f(self.at.get("sun"), r, g, b);
+    }
+}
+
+impl Piece {
+    fn new(gl: &Gl, scene: &Scene, square: Square) -> Result<Piece, JsValue> {
+        let mesh = scene.mesh(square);
+        let mut bytes = Vec::with_capacity(mesh.corners.len() * CORNER as usize);
+        for v in &mesh.corners {
+            for f in v.at.iter().chain(&v.uv).chain([&v.side]) {
+                bytes.extend(f.to_le_bytes());
+            }
+            bytes.extend([v.layer, (v.shade * 255.0) as u8, 0, 0]);
+        }
+        let list = gl.create_vertex_array().ok_or("no vertex array")?;
+        gl.bind_vertex_array(Some(&list));
+        let corners = gl.create_buffer().ok_or("no buffer")?;
+        gl.bind_buffer(Gl::ARRAY_BUFFER, Some(&corners));
+        gl.buffer_data_with_u8_array(Gl::ARRAY_BUFFER, &bytes, Gl::STATIC_DRAW);
+        for (n, size, kind, at) in [
+            (0, 3, Gl::FLOAT, 0),
+            (1, 2, Gl::FLOAT, 12),
+            (2, 1, Gl::FLOAT, 20),
+            (3, 2, Gl::UNSIGNED_BYTE, 24),
+        ] {
+            gl.enable_vertex_attrib_array(n);
+            gl.vertex_attrib_pointer_with_i32(n, size, kind, false, CORNER, at);
+        }
+        Ok(Piece {
+            corners,
+            list,
+            count: mesh.corners.len() as i32,
+        })
+    }
+}
+
+fn hard_pixels(gl: &Gl, target: u32, wrap: u32) {
+    for (what, how) in [
+        (Gl::TEXTURE_MIN_FILTER, Gl::NEAREST),
+        (Gl::TEXTURE_MAG_FILTER, Gl::NEAREST),
+        (Gl::TEXTURE_WRAP_S, wrap),
+        (Gl::TEXTURE_WRAP_T, wrap),
+    ] {
+        gl.tex_parameteri(target, what, how as i32);
+    }
+}

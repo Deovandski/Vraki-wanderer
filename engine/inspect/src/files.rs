@@ -1,0 +1,65 @@
+//! The Atlas's files on this computer: a clone of the Atlas, or this repository's copy, which has the same folders.
+
+use atlas::{Layout, Looks, Scenery, View, WorldMap};
+use std::fs;
+use std::path::{Path, PathBuf};
+use town::{Country, Town};
+
+pub struct Files {
+    folder: PathBuf,
+    country: Country,
+}
+
+impl Files {
+    pub fn open(folder: &Path) -> Result<Files, String> {
+        let read = |file: &str| read(&folder.join(file));
+        let words = |e: atlas::Refused| e.to_string();
+        let (scenery, looks) = ("drafts/scenery.json", "drafts/pixel.json");
+        Ok(Files {
+            country: Country {
+                scenery: Scenery::read(scenery, &read(scenery)?).map_err(words)?,
+                looks: Looks::read(looks, &read(looks)?).map_err(words)?,
+            },
+            folder: folder.into(),
+        })
+    }
+
+    /// Every place with a layout, in the order of the alphabet.
+    pub fn ids(&self) -> Result<Vec<String>, String> {
+        let folder = self.folder.join("drafts/layouts");
+        let list = fs::read_dir(&folder).map_err(|e| format!("{}: {e}", folder.display()))?;
+        let mut ids: Vec<String> = list
+            .filter_map(|f| f.ok()?.file_name().into_string().ok())
+            .filter_map(|n| n.strip_suffix(".json").map(String::from))
+            .collect();
+        ids.sort();
+        Ok(ids)
+    }
+
+    /// One of the files, as text.
+    pub fn text(&self, file: &str) -> Result<String, String> {
+        read(&self.folder.join(file))
+    }
+
+    pub fn world(&self) -> Result<WorldMap, String> {
+        let file = "world/world-map.json";
+        WorldMap::read(file, &self.text(file)?).map_err(|e| e.0)
+    }
+
+    pub fn raise(&self, id: &str) -> Result<Town, String> {
+        let file = format!("drafts/layouts/{id}.json");
+        let layout = Layout::read(&file, &read(&self.folder.join(&file))?).map_err(|e| e.0)?;
+        let file = format!("views/{id}.json");
+        let path = self.folder.join(&file);
+        let view = if path.exists() {
+            Some(View::read(&file, &read(&path)?).map_err(|e| e.0)?)
+        } else {
+            None
+        };
+        town::raise(&layout, view.as_ref(), &self.country).map_err(|e| e.0)
+    }
+}
+
+fn read(path: &Path) -> Result<String, String> {
+    fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))
+}

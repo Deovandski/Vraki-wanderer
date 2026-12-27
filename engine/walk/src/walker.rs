@@ -1,0 +1,202 @@
+//! Somebody on foot, or whatever else gets about on the ground.
+
+use crate::{Gait, Land, STEP, Spot};
+use std::f64::consts::{PI, TAU};
+
+/// What a walker wants to do, from the keys, the mouse or a thumb.
+#[derive(Debug, Clone, Copy, Default, PartialEq)]
+pub struct Intent {
+    /// Straight ahead, from -1 (back) to 1.
+    pub ahead: f64,
+    /// To the side, from -1 (left) to 1.
+    pub aside: f64,
+    /// How fast to turn, in radians a second, clockwise.
+    pub turn: f64,
+    /// Run instead of walking.
+    pub run: bool,
+}
+
+/// Where a walker is, and how it is going.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Walker {
+    /// Where it stands.
+    pub at: Spot,
+    /// Which way it looks: 0 is north, clockwise, in radians.
+    pub yaw: f64,
+    /// How far up it looks, in half pictures.
+    pub pitch: f64,
+    /// How it gets about right now.
+    pub gait: Gait,
+    speed: Spot,
+    /// How far it has walked, for the rise and fall of the view.
+    walked: f64,
+    left_over: f64,
+}
+
+/// How far up or down one can look.
+const MOST_PITCH: f64 = 1.6;
+/// How much the view rises and falls with every step.
+const BOB: f32 = 0.035;
+
+impl Walker {
+    /// Somebody standing still.
+    pub fn new(at: Spot, yaw: f64) -> Walker {
+        Walker {
+            at,
+            yaw,
+            pitch: 0.0,
+            gait: Gait::WALK,
+            speed: [0.0, 0.0],
+            walked: 0.0,
+            left_over: 0.0,
+        }
+    }
+
+    /// Turns the head: radians clockwise, and half pictures up.
+    pub fn look(&mut self, clockwise: f64, up: f64) {
+        self.yaw = (self.yaw + clockwise + PI).rem_euclid(TAU) - PI;
+        self.pitch = (self.pitch + up).clamp(-MOST_PITCH, MOST_PITCH);
+    }
+
+    /// Lets some seconds go by.
+    pub fn go(&mut self, land: &impl Land, intent: &Intent, seconds: f64) {
+        self.gait = if intent.run { Gait::RUN } else { Gait::WALK };
+        // After a pause (a hidden tab, a slow frame) it goes on from where it stood instead of leaping.
+        self.left_over = (self.left_over + seconds).min(0.25);
+        while self.left_over >= STEP {
+            self.left_over -= STEP;
+            self.step(land, intent);
+        }
+    }
+
+    fn step(&mut self, land: &impl Land, intent: &Intent) {
+        self.look(intent.turn * STEP, 0.0);
+        let (s, c) = self.yaw.sin_cos();
+        let (mut ahead, mut aside) = (intent.ahead, intent.aside);
+        let push = ahead.hypot(aside);
+        if push > 1.0 {
+            (ahead, aside) = (ahead / push, aside / push);
+        }
+        let want = [
+            (ahead * s + aside * c) * self.gait.speed,
+            (aside * s - ahead * c) * self.gait.speed,
+        ];
+        let catch_up = 1.0 - (-STEP / self.gait.start).exp();
+        for i in 0..2 {
+            self.speed[i] += (want[i] - self.speed[i]) * catch_up;
+        }
+        let before = self.at;
+        self.slide(land);
+        let went = [self.at[0] - before[0], self.at[1] - before[1]];
+        self.walked += went[0].hypot(went[1]);
+        // Whoever runs into a wall loses the speed that went into it.
+        self.speed = went.map(|v| v / STEP);
+    }
+
+    /// Goes as far as the land allows: along the shore instead of into the water, along a wall instead of through it.
+    fn slide(&mut self, land: &impl Land) {
+        let go = self.speed.map(|v| v * STEP);
+        for part in [go, [go[0], 0.0], [0.0, go[1]]] {
+            let mut to = [self.at[0] + part[0], self.at[1] + part[1]];
+            let mut pushes = 0;
+            while let Some(out) = land.push_out(to, self.gait.body) {
+                to = out;
+                pushes += 1;
+                if pushes > 4 {
+                    break;
+                }
+            }
+            if pushes <= 4 && land.holds(to) {
+                self.at = to;
+                return;
+            }
+        }
+    }
+
+    /// Where its eyes are: east, up and south.
+    pub fn eyes(&self, land: &impl Land) -> [f64; 3] {
+        let sway = (self.walked / self.gait.stride * TAU).cos() as f32;
+        let up = land.height(self.at) + self.gait.eyes - BOB * (1.0 - sway) / 2.0;
+        [self.at[0], f64::from(up), self.at[1]]
+    }
+
+    /// Metres a second, right now.
+    pub fn pace(&self) -> f64 {
+        self.speed[0].hypot(self.speed[1])
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A field with a pond to the east and a post in the middle.
+    struct Field;
+
+    impl Land for Field {
+        fn holds(&self, at: Spot) -> bool {
+            at[0] < 10.0
+        }
+        fn height(&self, _: Spot) -> f32 {
+            0.0
+        }
+        fn push_out(&self, at: Spot, body: f64) -> Option<Spot> {
+            let (far, need) = (at[0].hypot(at[1]), 1.0 + body);
+            (far < need).then(|| [at[0] / far * need, at[1] / far * need])
+        }
+    }
+
+    const EAST: f64 = PI / 2.0;
+
+    fn walk(from: Spot, yaw: f64, seconds: f64, frame: f64) -> Walker {
+        let mut w = Walker::new(from, yaw);
+        let ahead = Intent {
+            ahead: 1.0,
+            ..Intent::default()
+        };
+        for _ in 0..(seconds / frame).round() as usize {
+            w.go(&Field, &ahead, frame);
+        }
+        w
+    }
+
+    #[test]
+    fn north_is_up_the_map() {
+        let w = walk([-5.0, 0.0], 0.0, 2.0, 1.0 / 60.0);
+        assert!(w.at[1] < -4.5 && (w.at[0] + 5.0).abs() < 1e-9, "{:?}", w.at);
+    }
+
+    #[test]
+    fn a_slow_screen_walks_as_far_as_a_fast_one() {
+        let (a, b) = (
+            walk([-5.0, 0.0], 0.0, 3.0, 1.0 / 20.0),
+            walk([-5.0, 0.0], 0.0, 3.0, 1.0 / 144.0),
+        );
+        assert!((a.at[1] - b.at[1]).abs() < 0.05, "{:?} {:?}", a.at, b.at);
+    }
+
+    #[test]
+    fn nobody_walks_into_the_pond_but_one_can_walk_along_it() {
+        let w = walk([5.0, 5.0], EAST, 6.0, 1.0 / 60.0);
+        assert!(w.at[0] < 10.0 && w.at[0] > 9.5, "{:?}", w.at);
+        let slanted = walk([5.0, 5.0], EAST + 0.6, 6.0, 1.0 / 60.0);
+        assert!(slanted.at[1] > 8.0, "{:?}", slanted.at);
+    }
+
+    #[test]
+    fn one_slides_around_the_post() {
+        let w = walk([-4.0, 0.2], EAST, 5.0, 1.0 / 60.0);
+        assert!(w.at[0] > 3.0, "{:?}", w.at);
+    }
+
+    #[test]
+    fn a_long_pause_is_no_leap() {
+        let mut w = Walker::new([-5.0, 0.0], 0.0);
+        let ahead = Intent {
+            ahead: 1.0,
+            ..Intent::default()
+        };
+        w.go(&Field, &ahead, 600.0);
+        assert!(w.at[1] > -1.0, "{:?}", w.at);
+    }
+}

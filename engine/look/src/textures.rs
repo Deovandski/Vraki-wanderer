@@ -1,0 +1,355 @@
+//! The small pictures on walls, roofs and sprites, drawn by code.
+
+use crate::palette::{DARK, LAMPLIGHT, TIMBER, Tones, WINDOW, WOOD, roof, wall};
+use town::{Roof, Sprite, Wall};
+
+/// How many texels a texture has each way.
+pub const TEXELS: usize = 32;
+
+/// Which texture a triangle wears.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Layer {
+    /// A bay of a wall with a window.
+    Window(Wall),
+    /// A bay with a door.
+    Door(Wall),
+    /// The gable under a roof.
+    Gable(Wall),
+    /// Tiles.
+    Roof(Roof),
+    /// The dark stone of a lighthouse.
+    DarkStone,
+    /// The pale stone of town walls and towers.
+    Stone,
+    /// The glass around a lamp.
+    LampGlass,
+    /// Posts and planks.
+    Boards,
+    /// A fountain's water.
+    Basin,
+    /// A flat picture.
+    Sprite(Sprite),
+}
+
+const WALLS: usize = Wall::ALL.len();
+const ROOFS: usize = Roof::ALL.len();
+const PLAIN: usize = 3 * WALLS + ROOFS;
+
+/// How many textures there are.
+pub const LAYERS: usize = PLAIN + 5 + Sprite::ALL.len();
+
+impl Layer {
+    /// Its place in [`textures`].
+    pub const fn index(self) -> usize {
+        match self {
+            Layer::Window(w) => w as usize,
+            Layer::Door(w) => WALLS + w as usize,
+            Layer::Gable(w) => 2 * WALLS + w as usize,
+            Layer::Roof(r) => 3 * WALLS + r as usize,
+            Layer::DarkStone => PLAIN,
+            Layer::Stone => PLAIN + 1,
+            Layer::LampGlass => PLAIN + 2,
+            Layer::Boards => PLAIN + 3,
+            Layer::Basin => PLAIN + 4,
+            Layer::Sprite(s) => PLAIN + 5 + s as usize,
+        }
+    }
+}
+
+/// See-through, painted, and painted with something that shines at night.
+const CLEAR: u8 = 0;
+const SOLID: u8 = 255;
+const SHINES: u8 = 200;
+
+struct Page<'a>(&'a mut [u8]);
+
+impl Page<'_> {
+    fn dot(&mut self, x: i32, y: i32, c: u32, a: u8) {
+        if (0..TEXELS as i32).contains(&x) && (0..TEXELS as i32).contains(&y) {
+            let i = (y as usize * TEXELS + x as usize) * 4;
+            self.0[i..i + 4].copy_from_slice(&[(c >> 16) as u8, (c >> 8) as u8, c as u8, a]);
+        }
+    }
+
+    fn block(&mut self, x0: i32, y0: i32, x1: i32, y1: i32, c: u32) {
+        self.block_of(x0, y0, x1, y1, c, SOLID);
+    }
+
+    fn block_of(&mut self, x0: i32, y0: i32, x1: i32, y1: i32, c: u32, a: u8) {
+        for y in y0..=y1 {
+            for x in x0..=x1 {
+                self.dot(x, y, c, a);
+            }
+        }
+    }
+
+    fn each(&mut self, paint: impl Fn(i32, i32) -> Option<u32>) {
+        for y in 0..TEXELS as i32 {
+            for x in 0..TEXELS as i32 {
+                if let Some(c) = paint(x, y) {
+                    self.dot(x, y, c, SOLID);
+                }
+            }
+        }
+    }
+}
+
+/// Every texture, one after the other, four bytes a texel: red, green, blue, and how it is painted. The last one is 0
+/// for see-through, 255 for paint, and 200 for paint that shines at night.
+pub fn textures() -> Vec<u8> {
+    let page = TEXELS * TEXELS * 4;
+    let mut all = vec![CLEAR; LAYERS * page];
+    let mut on = |layer: Layer, draw: &dyn Fn(&mut Page<'_>)| {
+        let at = layer.index() * page;
+        draw(&mut Page(&mut all[at..at + page]));
+    };
+    for w in Wall::ALL {
+        on(Layer::Window(w), &|p| {
+            plaster(p, wall(w));
+            frame(p);
+            p.block(9, 9, 22, 21, TIMBER);
+            p.block_of(10, 10, 21, 20, WINDOW, SHINES);
+            p.block(15, 10, 16, 20, TIMBER);
+            p.block(10, 15, 21, 15, TIMBER);
+        });
+        on(Layer::Door(w), &|p| {
+            plaster(p, wall(w));
+            frame(p);
+            p.block(9, 7, 22, 31, DARK);
+            p.block(10, 8, 21, 31, WOOD);
+            p.block(13, 8, 13, 31, TIMBER);
+            p.block(18, 8, 18, 31, TIMBER);
+            p.block(19, 20, 20, 21, LAMPLIGHT);
+        });
+        on(Layer::Gable(w), &|p| {
+            plaster(p, wall(w));
+            p.block(15, 0, 16, 31, TIMBER);
+            p.block(0, 30, 31, 31, TIMBER);
+        });
+    }
+    for r in Roof::ALL {
+        let [base, dark, light] = roof(r);
+        on(Layer::Roof(r), &|p| {
+            p.each(|x, y| {
+                let course = y >> 2;
+                Some(if y % 4 == 3 || (x + course * 5) % 10 == 0 {
+                    dark
+                } else if (x / 2 + y / 2) % 7 == 0 {
+                    light
+                } else {
+                    base
+                })
+            });
+        });
+    }
+    on(Layer::DarkStone, &|p| {
+        stones(p, 0x262b44, 0x181425, 0x3a4466)
+    });
+    on(Layer::Stone, &|p| stones(p, 0xc0cbdc, 0x8b9bb4, 0xd2dfeb));
+    on(Layer::LampGlass, &|p| {
+        p.block_of(0, 0, 31, 31, LAMPLIGHT, SHINES);
+        for x in [0, 1, 15, 16] {
+            p.block(x, 0, x, 31, DARK);
+        }
+    });
+    on(Layer::Boards, &|p| {
+        p.each(|x, _| Some(if x % 8 == 7 { TIMBER } else { WOOD }));
+    });
+    on(Layer::Basin, &|p| {
+        p.each(|x, y| {
+            Some(if (x * 3 + y * 5) % 13 == 0 {
+                0xffffff
+            } else {
+                0x2ce8f5
+            })
+        });
+    });
+    for s in Sprite::ALL {
+        on(Layer::Sprite(s), &|p| sprite(p, s));
+    }
+    all
+}
+
+fn plaster(p: &mut Page<'_>, [base, spot, _]: Tones) {
+    p.block(0, 0, 31, 31, base);
+    for i in 0..44 {
+        let (x, y) = ((i * 53 + i * i) % 32, (i * 37) % 32);
+        p.block(x, y, x + 1, y, spot);
+    }
+}
+
+/// Beams above and at the sides of a bay, and its stone foot.
+fn frame(p: &mut Page<'_>) {
+    p.block(0, 0, 31, 1, TIMBER);
+    p.block(0, 0, 0, 31, TIMBER);
+    p.block(31, 0, 31, 31, TIMBER);
+    p.block(0, 30, 31, 31, 0x8b9bb4);
+}
+
+fn stones(p: &mut Page<'_>, base: u32, joint: u32, light: u32) {
+    p.each(|x, y| {
+        let row = y >> 3;
+        let along = x + if row & 1 == 1 { 8 } else { 0 };
+        Some(if y % 8 == 7 || along % 16 == 15 {
+            joint
+        } else if y % 8 == 0 && (along >> 4) % 2 == 0 {
+            light
+        } else {
+            base
+        })
+    });
+}
+
+fn sprite(p: &mut Page<'_>, s: Sprite) {
+    match s {
+        Sprite::RoundTree => crown(p, 0x4c9a45, 0x3e8948, 0xa8e06a, DARK),
+        Sprite::Redtree => crown(p, 0xb0288a, 0x7a1f3d, 0xe85fd0, DARK),
+        Sprite::Pine => pine(p, 0x327a4c, 0x265c42, 0x3e8948),
+        Sprite::SnowPine => pine(p, 0xd2dfeb, 0x3a6a5a, 0xffffff),
+        Sprite::Palm => {
+            for y in 8..32 {
+                let x = 15 + (31 - y) / 9;
+                p.block(x, y, x + 1, y, if y % 3 == 0 { TIMBER } else { WOOD });
+            }
+            for (dx, dy) in [(-1, 0), (1, 0), (-1, 1), (1, 1), (0, -1)] {
+                for n in 0..13 {
+                    let (x, y) = (18 + dx * n, 7 + dy * n / 2 + n * n / 22);
+                    p.block(
+                        x,
+                        y,
+                        x + 1,
+                        y + 1,
+                        if n % 3 == 0 { 0x3e8948 } else { 0x63a04d },
+                    );
+                }
+            }
+        }
+        Sprite::DryTree => {
+            branches(p, TIMBER);
+            for (x, y) in [(4, 5), (10, 2), (18, 3), (24, 6)] {
+                p.block(x, y, x + 6, y + 3, 0xa0a450);
+                p.block(x + 1, y, x + 4, y, 0xd6d680);
+            }
+        }
+        Sprite::DeadTree => branches(p, 0x54443f),
+        Sprite::Bush => p.each(|x, y| {
+            let (dx, dy) = (x as f32 - 15.5, y as f32 - 22.0);
+            let lump = ((x / 4 * 7) % 5) as f32;
+            (dx * dx / 230.0 + dy * dy / (110.0 + lump * 12.0) < 1.0 && y > 9).then(|| {
+                if (x * 5 + y * 3) % 17 == 0 {
+                    0x8fd05a
+                } else if dx + dy > 8.0 {
+                    0x357a40
+                } else {
+                    0x4c8c40
+                }
+            })
+        }),
+        Sprite::Stall => {
+            p.block(2, 21, 29, 31, WOOD);
+            p.block(2, 21, 29, 21, TIMBER);
+            const WARES: [u32; 4] = [0xe43b44, 0x63c74d, 0xfee761, 0xf77622];
+            for i in 0..7 {
+                p.block(4 + i * 4, 18, 5 + i * 4, 20, WARES[i as usize % 4]);
+            }
+            p.block(2, 8, 3, 21, TIMBER);
+            p.block(28, 8, 29, 21, TIMBER);
+            for x in 0..32 {
+                let c = if x / 4 % 2 == 0 { 0xbe4a2f } else { 0xffffff };
+                p.block(x, 2, x, 9 + (x / 4 % 2), c);
+            }
+        }
+        Sprite::Lamp => {
+            p.block(15, 8, 16, 31, 0x3a4466);
+            p.block(13, 30, 18, 31, 0x3a4466);
+            p.block(12, 1, 19, 8, 0x3a4466);
+            p.block_of(13, 2, 18, 7, LAMPLIGHT, SHINES);
+        }
+        Sprite::Nest => p.each(|x, y| {
+            let wide = 5 + y / 4 + (y / 5 % 2) * 2;
+            ((x - 16).abs() < wide && y > 2).then_some(if y % 5 == 4 { 0xa5714c } else { 0xe8b84a })
+        }),
+    }
+}
+
+fn crown(p: &mut Page<'_>, base: u32, shade: u32, light: u32, trunk: u32) {
+    p.block(13, 23, 18, 31, trunk);
+    p.block(17, 23, 18, 31, 0x2b1c24);
+    p.each(|x, y| {
+        // Two texels at a time, so a tree close by is as coarse as the house beside it.
+        let (x, y) = (x & !1, y & !1);
+        let (dx, dy) = (x as f32 - 14.5, y as f32 - 12.0);
+        let lump = ((x * 3 + y * 7) % 11) as f32;
+        (dx * dx / 225.0 + dy * dy / 150.0 < 1.0 - lump * 0.012 && y < 26).then(|| {
+            if (x / 2 * 7 + y / 2 * 5) % 23 == 0 {
+                light
+            } else if dx + dy > 5.0 || (x / 2 + y / 2 * 3) % 13 == 0 {
+                shade
+            } else {
+                base
+            }
+        })
+    });
+}
+
+fn pine(p: &mut Page<'_>, base: u32, shade: u32, light: u32) {
+    p.block(14, 27, 17, 31, DARK);
+    p.each(|x, y| {
+        let wide = 2 + y % 9 + y / 4;
+        let d = x - 16;
+        (y < 28 && d >= -wide && d < wide).then_some(if y % 9 > 6 || d > wide / 2 {
+            shade
+        } else if d < -wide / 2 {
+            light
+        } else {
+            base
+        })
+    });
+}
+
+fn branches(p: &mut Page<'_>, c: u32) {
+    p.block(15, 12, 17, 31, c);
+    for n in 0..11 {
+        p.block(15 - n, 15 - n, 16 - n, 16 - n, c);
+        p.block(17 + n, 17 - n, 18 + n, 18 - n, c);
+        if n < 7 {
+            p.block(16 + n / 3, 12 - n, 17 + n / 3, 13 - n, c);
+            p.block(8 - n / 2, 8 - n, 8 - n / 2, 9 - n, c);
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn every_layer_has_its_own_page_with_something_on_it() {
+        let all = textures();
+        let page = TEXELS * TEXELS * 4;
+        assert_eq!(all.len(), LAYERS * page);
+        for (n, p) in all.chunks_exact(page).enumerate() {
+            assert!(
+                p.as_chunks::<4>().0.iter().any(|t| t[3] == SOLID),
+                "layer {n} is empty"
+            );
+        }
+        assert_eq!(Layer::Sprite(Sprite::Nest).index(), LAYERS - 1);
+    }
+
+    #[test]
+    fn walls_have_no_holes() {
+        let all = textures();
+        let page = TEXELS * TEXELS * 4;
+        for w in Wall::ALL {
+            let at = Layer::Window(w).index() * page;
+            assert!(
+                all[at..at + page]
+                    .as_chunks::<4>()
+                    .0
+                    .iter()
+                    .all(|t| t[3] != CLEAR)
+            );
+        }
+    }
+}

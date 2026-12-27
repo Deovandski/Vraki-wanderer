@@ -1,0 +1,31 @@
+{
+ "format": 1,
+ "id": "hifuna",
+ "name": "Hifuna",
+ "kind": "city",
+ "status": "draft",
+ "frame": {"space": "world", "view": "top", "bounds": [2310, 0, 2410, 100], "metres_per_unit": null, "scale_basis": null},
+ "ground": [],
+ "ways": [],
+ "walls": [
+  {"id": "palisade-1", "kind": "palisade", "name": null, "points": [[2347.5, 70.6], [2343.9, 69.4], [2340.9, 67.9], [2338.1, 65.0], [2338.5, 62.0], [2338.6, 59.1], [2340.4, 56.1], [2344.1, 54.4], [2347.5, 53.5], [2352.0, 52.3], [2356.2, 52.5], [2360.6, 54.6], [2363.1, 56.7], [2365.2, 58.9], [2366.0, 62.0], [2365.7, 65.1], [2362.8, 67.5], [2360.4, 69.2]], "closed": false, "from": null, "to": null, "basis": "proposed", "source": "Deovandski, 2026-12-24: \"the encampment there, called one-way camp, also has palisade and stuff around it\"; the line is Claude's"}
+ ],
+ "districts": [],
+ "buildings": [],
+ "places": [
+  {"id": "hifuna-one-way-camp", "ref": "hifuna-one-way-camp", "kind": "landmark", "name": null, "at": [2352, 62], "from": null, "to": null, "basis": "stated", "source": "content/world-map.json"}
+ ],
+ "exits": [
+  {"id": "road-1", "ref": null, "kind": "road", "name": null, "at": [2410.0, 39.3], "from": null, "to": null, "basis": "drawn", "source": "content/world-map.json, routes", "leads": ["tastyleaf"]},
+  {"id": "road-2", "ref": null, "kind": "road", "name": null, "at": [2310.0, 32.7], "from": null, "to": null, "basis": "drawn", "source": "content/world-map.json, routes", "leads": ["flatland"]}
+ ],
+ "gates": [
+  {"id": "one-way-camp-east-side", "kind": "road", "name": "One Way Camp, east side", "at": [2368, 62], "joins": ["hifuna~3"], "way": null, "from": null, "to": null, "basis": "proposed", "source": "Claude's proposal"},
+  {"id": "one-way-camp-west-side", "kind": "road", "name": "One Way Camp, west side", "at": [2344, 60], "joins": ["hifuna~1"], "way": null, "from": null, "to": null, "basis": "proposed", "source": "Claude's proposal"}
+ ],
+ "people": [],
+ "notes": [
+  "Nothing drawn yet but its camp.",
+  "No road leads here: Deovandski, 2026-12-24, \"there's no road\". The ways out only say which way it lies from the other places."
+ ]
+}

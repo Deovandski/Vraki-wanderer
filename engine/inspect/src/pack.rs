@@ -1,0 +1,83 @@
+//! Packs the Atlas's files for the website: the same files under the same names, and a list of the places.
+
+use crate::check::{Raised, every};
+use crate::files::Files;
+use serde_json::{Value, json};
+use std::fs;
+use std::path::Path;
+
+pub fn pack(atlas: &Path, to: &Path) -> Result<(), String> {
+    let files = Files::open(atlas)?;
+    let world = files.world()?;
+    let text = files.text("version.json")?;
+    let version: Value = serde_json::from_str(&text).map_err(|e| format!("version.json: {e}"))?;
+    let places = every(&files, |id, r| {
+        let on_map = world
+            .places
+            .iter()
+            .chain(&world.unnamed)
+            .find(|p| p.id == id);
+        place(
+            id,
+            &r,
+            on_map,
+            atlas.join(format!("views/pixel/{id}.png")).exists(),
+        )
+    })?;
+    if to.exists() {
+        fs::remove_dir_all(to).map_err(|e| format!("{}: {e}", to.display()))?;
+    }
+    for (id, place) in &places {
+        if place["ready"] == true {
+            for name in [
+                format!("drafts/layouts/{id}.json"),
+                format!("views/{id}.json"),
+                format!("views/pixel/{id}.png"),
+            ] {
+                carry(atlas, to, &name)?;
+            }
+        }
+    }
+    carry(atlas, to, "drafts/scenery.json")?;
+    carry(atlas, to, "drafts/pixel.json")?;
+    let ready = places.values().filter(|p| p["ready"] == true).count();
+    let index = json!({
+        "atlas": { "repo": version["repo"], "commit": version["commit"], "date": version["date"] },
+        "map": { "size": world.size, "metres_per_pixel": world.metres_per_pixel() },
+        "places": places.into_values().collect::<Vec<_>>(),
+    });
+    fs::write(to.join("places.json"), index.to_string())
+        .map_err(|e| format!("places.json: {e}"))?;
+    println!("{ready} towns are packed");
+    Ok(())
+}
+
+fn place(id: &str, r: &Raised, on_map: Option<&atlas::MapPlace>, picture: bool) -> Value {
+    let mut out = json!({ "id": id, "ready": r.ready() });
+    if let Some(p) = on_map {
+        out["name"] = json!(p.name);
+        out["kind"] = json!(p.kind);
+        out["at"] = json!([p.x, p.y]);
+    }
+    match &r.town {
+        Ok(t) if r.ready() => {
+            out["picture"] = json!(picture);
+            let leads: Vec<&String> = t.exits.iter().flat_map(|e| &e.leads).collect();
+            out["leads"] = json!(leads);
+        }
+        _ => out["why"] = json!(r.why_not()),
+    }
+    out
+}
+
+/// Copies one file, if there is one.
+fn carry(from: &Path, to: &Path, name: &str) -> Result<(), String> {
+    let (from, to) = (from.join(name), to.join(name));
+    if !from.exists() {
+        return Ok(());
+    }
+    fs::create_dir_all(to.parent().expect("a file is in a folder"))
+        .and_then(|()| fs::copy(&from, &to))
+        .map_err(|e| format!("{}: {e}", to.display()))?;
+    Ok(())
+}

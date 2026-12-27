@@ -1,0 +1,13 @@
+[package]
+name = "bind"
+description = "Makes the engine's WebAssembly ready for a browser, with the version of wasm-bindgen that Cargo.lock names."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+wasm-bindgen-cli-support = "0.2"
+
+[lints]
+workspace = true

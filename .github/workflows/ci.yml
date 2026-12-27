@@ -29,13 +29,58 @@ jobs:
           path: node_modules/.astro
           key: astro-${{ runner.os }}-${{ github.sha }}
           restore-keys: astro-${{ runner.os }}-
+      # Compiled crates, so only this repository's own code is compiled again. A new cache per commit; the latest comes back.
+      - name: Restore compiled crates
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            engine/target
+          key: site-engine-${{ runner.os }}-${{ hashFiles('engine/Cargo.lock', 'engine/rust-toolchain.toml') }}-${{ github.sha }}
+          restore-keys: site-engine-${{ runner.os }}-${{ hashFiles('engine/Cargo.lock', 'engine/rust-toolchain.toml') }}-
       - name: Type check (TypeScript, .astro files, content schemas)
         run: npm run check
-      - name: Build the site in every language
+      - name: Build the engine, then the site in every language
         run: npm run build
       # What each page costs a visitor (perf-budget.json; CLAUDE.md › Performance). It only reports: over budget warns.
       - name: Performance budget
         run: node tools/perf-budget.ts --markdown >> "$GITHUB_STEP_SUMMARY" || echo "::warning::A page is over its performance budget. See the run summary and perf-budget.json."
+
+  engine:
+    name: The engine is tested, and raises every town
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: engine
+    steps:
+      - uses: actions/checkout@v7
+      # Compiled crates, so only this repository's own code is compiled again. A new cache per commit; the latest comes back.
+      - name: Restore compiled crates
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            engine/target
+          key: engine-${{ runner.os }}-${{ hashFiles('engine/Cargo.lock', 'engine/rust-toolchain.toml') }}-${{ github.sha }}
+          restore-keys: engine-${{ runner.os }}-${{ hashFiles('engine/Cargo.lock', 'engine/rust-toolchain.toml') }}-
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --workspace --all-targets -- -D warnings
+      - run: cargo test --locked --workspace
+      - name: Raise and check every town of the Atlas
+        run: |
+          cargo build --locked --release -p inspect
+          target/release/inspect check ../atlas > "$RUNNER_TEMP/towns.txt"
+          { echo '```'; tail -n 1 "$RUNNER_TEMP/towns.txt"; grep -A 3 '^not ready' "$RUNNER_TEMP/towns.txt" || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      # Somebody who changes how a town looks can see it here without building anything.
+      - name: Paint a few towns
+        run: |
+          mkdir pictures
+          for town in cocona-island cliffbay sanbi forway; do target/release/inspect picture ../atlas "$town" "pictures/$town.png"; done
+      - uses: actions/upload-artifact@v7
+        with:
+          name: pictures
+          path: engine/pictures
+          retention-days: 14
 
   translations:
     name: Translations (reports only, never blocks)

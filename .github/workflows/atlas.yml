@@ -1,0 +1,89 @@
+name: Vraki Atlas, the daily copy
+
+# Brings the newest files of Vraki Atlas (Deovandski/vraki-atlas) into atlas/: once a day it compares them, and when
+# something is new it opens one pull request, or updates the one already open. It copies files and runs nothing from the
+# other repository, the way HusbandOutWorld's city views do. The engine reads every file before it is copied
+# (engine/inspect/src/copy.rs), so one it doesn't understand fails this run and changes nothing.
+#
+# One-time setup: Settings > Actions > General > Workflow permissions > "Allow GitHub Actions to create and approve pull
+# requests". Without it the branch is still pushed, and the run says where to open the pull request by hand.
+on:
+  schedule:
+    - cron: "39 3 * * *"          # 3:39 AM, the same minute in all of Deovandski's repositories (Deovandski, 2026-12-26)
+      timezone: "America/Chicago"   # summer and winter
+  workflow_dispatch:
+
+permissions:
+  contents: write        # push the branch below
+  pull-requests: write
+  actions: write         # start the checks: a pull request opened by a workflow doesn't start them by itself
+
+concurrency:
+  group: atlas
+  cancel-in-progress: false
+
+env:
+  SOURCE: Deovandski/vraki-atlas
+  BRANCH: sync/atlas
+
+jobs:
+  copy:
+    if: github.repository == 'Deovandski/Vraki-wanderer'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Restore compiled crates
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            engine/target
+          key: engine-${{ runner.os }}-${{ hashFiles('engine/Cargo.lock', 'engine/rust-toolchain.toml') }}-
+      - name: Copy the newest
+        id: copy
+        run: |
+          set -o pipefail   # what the engine refuses fails the run, so somebody sees it
+          git clone --quiet --depth 1 "https://github.com/$SOURCE" "$RUNNER_TEMP/atlas"
+          echo "commit=$(git -C "$RUNNER_TEMP/atlas" rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          (cd engine && cargo run --locked --release -q -p inspect -- copy "$RUNNER_TEMP/atlas" ../atlas) | tee "$RUNNER_TEMP/said.md"
+          git add atlas
+          if git diff --cached --quiet; then echo "changed=no" >> "$GITHUB_OUTPUT"; else echo "changed=yes" >> "$GITHUB_OUTPUT"; fi
+      - name: One pull request with what changed
+        if: steps.copy.outputs.changed == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT: ${{ steps.copy.outputs.commit }}
+        run: |
+          # The same files are on the branch already: leave them alone once a pull request has offered them, also when it
+          # was closed. With no pull request yet (the setting above was off), open it now. The commit's own number is
+          # left out of the comparison, because it changes with every commit of the Atlas.
+          new=yes
+          if git fetch --quiet --depth 1 origin "$BRANCH" && git diff --cached --quiet FETCH_HEAD -- atlas ':!atlas/version.json'; then
+            offered=$(gh pr list --head "$BRANCH" --state all --json number,headRefOid --jq "map(select(.headRefOid == \"$(git rev-parse FETCH_HEAD)\")) | .[0].number // empty")
+            if [ -n "$offered" ]; then echo "Pull request #$offered already has these."; exit 0; fi
+            new=no
+          fi
+          if [ "$new" = yes ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git checkout --quiet -B "$BRANCH"
+            git commit --quiet -m "Vraki Atlas ${COMMIT:0:7}"
+            git push --quiet --force origin "$BRANCH"
+          fi
+          {
+            echo "What changed in Vraki Atlas: https://github.com/$SOURCE/commit/$COMMIT"
+            echo
+            echo "Merging this puts it on the website. The checks raise every town and paint a few: see **Pictures** in the run."
+            echo
+            head -c 6000 "$RUNNER_TEMP/said.md"
+            echo
+            echo "Made by \`.github/workflows/atlas.yml\`. To change something, change it in Vraki Atlas: a new change there updates this pull request."
+          } > "$RUNNER_TEMP/body.md"
+          open=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then
+            gh pr edit "$open" --body-file "$RUNNER_TEMP/body.md"
+          elif ! gh pr create --base main --head "$BRANCH" --title "The newest of Vraki Atlas" --body-file "$RUNNER_TEMP/body.md"; then
+            echo "::warning::Something new is on the branch $BRANCH, but this workflow may not open pull requests. Open it here: https://github.com/$GITHUB_REPOSITORY/compare/main...$BRANCH?expand=1 and allow it under Settings > Actions > General."
+          fi
+          if [ "$new" = yes ]; then gh workflow run ci.yml --ref "$BRANCH"; fi

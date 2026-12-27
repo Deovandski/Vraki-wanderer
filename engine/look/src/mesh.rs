@@ -2,7 +2,7 @@
 
 use crate::Layer;
 use std::f32::consts::TAU;
-use town::{Building, Roof, Sprite, Stand, TREE_FOOT, Thing, Wall};
+use town::{Building, Person, Roof, Sprite, Stand, TREE_FOOT, Thing, Wall};
 
 /// A corner of a triangle.
 #[derive(Debug, Clone, Copy, PartialEq, Default)]
@@ -74,6 +74,23 @@ impl Mesh {
             layer,
             shade,
         );
+    }
+
+    /// Everybody in the street, seen from one spot. They move, so they are made anew for every picture.
+    pub fn of_people(people: &[Person], eye: [f32; 2]) -> Mesh {
+        const HIGH: f32 = 1.75;
+        /// Nearer than this, somebody's coat would fill the picture.
+        const NEAR: f32 = 0.9;
+        let mut mesh = Mesh::default();
+        for p in people {
+            let to = [p.at[0] - eye[0], p.at[1] - eye[1]];
+            if to[0].hypot(to[1]) < NEAR {
+                continue;
+            }
+            let back = to[0] * p.way[0] + to[1] * p.way[1] > 0.0;
+            mesh.picture(p.at, HIGH, HIGH, Layer::Person(p.look, p.step, back));
+        }
+        mesh
     }
 
     /// Adds a thing's triangles.
@@ -898,18 +915,23 @@ impl Mesh {
     }
 
     fn sprite(&mut self, t: &Thing, s: Sprite) {
-        let w = t.w / 2.0;
-        let layer = Layer::Sprite(s).index() as u8;
+        self.picture([t.x, t.z], t.w, t.high, Layer::Sprite(s));
+    }
+
+    /// A flat picture that turns to whoever looks.
+    fn picture(&mut self, m: [f32; 2], wide: f32, high: f32, layer: Layer) {
+        let w = wide / 2.0;
+        let layer = layer.index() as u8;
         let q = [
             (0.0, [0.0, 1.0], -w),
             (0.0, [1.0, 1.0], w),
-            (t.high, [1.0, 0.0], w),
-            (t.high, [0.0, 0.0], -w),
+            (high, [1.0, 0.0], w),
+            (high, [0.0, 0.0], -w),
         ];
         for k in [0, 1, 2, 0, 2, 3] {
             let (y, uv, side) = q[k];
             self.corners.push(Vertex {
-                at: [t.x, y, t.z],
+                at: [m[0], y, m[1]],
                 uv,
                 side,
                 layer,

@@ -204,6 +204,8 @@ pub enum Stand {
     LiftShaft,
     /// An elevator's door.
     Lift,
+    /// A flat boat that takes people over the water, with a roof on posts.
+    Ferry,
     /// A stairway to the next level of the mountain.
     Stairs {
         /// Does it go up?

@@ -103,6 +103,15 @@ w.paint();
 assert.match(words, /^\tMid Gandew\televator\t/);
 assert.ok(Math.hypot(w.at()[0] - below[0], w.at()[1] - below[1]) > 60, 'the elevator goes somewhere');
 console.log('gandew: took the elevator from Low Gandew to Mid Gandew');
+// From the end of a landing stage a boat goes to the other side.
+w.open(world('drafts/layouts/deltacross.json'), world('views/deltacross.json'), undefined, () => 0);
+const landing = w.spots().split('\n').map((l) => l.split('\t')).find((l) => l[2] === 'ferry')!;
+assert.ok(w.visit(landing[0]));
+const shore = w.at();
+for (let n = 0; n < 40 && Math.hypot(w.at()[0] - shore[0], w.at()[1] - shore[1]) < 40; n++) w.go(0.25, 1, 0, 0, false);
+w.paint();
+assert.ok(Math.hypot(w.at()[0] - shore[0], w.at()[1] - shore[1]) > 40, 'the boat goes somewhere');
+console.log(`deltacross: took the boat to ${landing[1]}`);
 w.open(world('drafts/layouts/cocona-island.json'), world('views/cocona-island.json'), boat, () => 0);
 const spots = w.spots().trimEnd().split('\n').map((l) => l.split('\t'));
 assert.ok(spots.length > 3 && spots.every((s) => s.length === 7 && s.slice(3).every((n) => Number.isFinite(Number(n)))), 'every spot has its two places on the maps');

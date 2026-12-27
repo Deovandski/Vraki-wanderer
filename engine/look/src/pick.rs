@@ -89,6 +89,7 @@ impl Ray {
             | Stand::MountainDoor
             | Stand::HallWall
             | Stand::Lift
+            | Stand::Ferry
             | Stand::Stairs { .. }
             | Stand::GrandHall => {
                 return self.within(&box_planes(t, [t.w / 2.0, t.d / 2.0], [0.0, t.high]));

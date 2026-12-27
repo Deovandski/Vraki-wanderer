@@ -126,6 +126,7 @@ fn looked_at(town: &Town, hit: Hit) -> Vec<Line> {
                 Stand::Atrium | Stand::HallWall => "the inside of the mountain".into(),
                 Stand::LiftShaft => "the shaft of the elevators".into(),
                 Stand::Lift => "an elevator".into(),
+                Stand::Ferry => "a boat".into(),
                 Stand::Stairs { up: true } => "stairs up".into(),
                 Stand::Stairs { up: false } => "stairs down".into(),
                 Stand::GreatTree => "a great tree".into(),

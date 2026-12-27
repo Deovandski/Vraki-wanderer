@@ -56,6 +56,7 @@ impl Solid {
             | Stand::MountainDoor
             | Stand::HallWall
             | Stand::Lift
+            | Stand::Ferry
             | Stand::Stairs { .. }
             | Stand::Rampart
             | Stand::Pyramid

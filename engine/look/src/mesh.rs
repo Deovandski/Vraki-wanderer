@@ -120,6 +120,7 @@ impl Mesh {
             Stand::Atrium => self.atrium(t),
             Stand::HallWall => self.hall_wall(t),
             Stand::LiftShaft => self.lift_shaft(t),
+            Stand::Ferry => self.ferry(t),
             Stand::Lift => self.way_in(t, Layer::LiftDoor),
             Stand::Stairs { up: true } => self.way_in(t, Layer::StairsUp),
             Stand::Stairs { up: false } => self.way_in(t, Layer::StairsDown),
@@ -769,6 +770,49 @@ impl Mesh {
         self.ring(m, [wall, 0.05], roof, Layer::Crag, 3.0, SIDES / 2);
     }
 
+    /// A flat hull with a rail, and a striped roof on four posts.
+    fn ferry(&mut self, t: &Thing) {
+        const DECK: f32 = 0.5;
+        let own = Own::of(t);
+        let (w, d) = (t.w / 2.0, t.d / 2.0);
+        self.oblong(&own, [0.0; 2], [w, d], [0.0, DECK], Layer::Boards, 2.0);
+        let deck = [(-w, -d), (w, -d), (w, d), (-w, d)].map(|(u, v)| own.at(u, v));
+        let flat = |p: [f32; 2], uv| ([p[0], DECK, p[1]], uv);
+        let far = [0.0, 0.0, t.d / 3.0, t.d / 3.0];
+        let corners = [0, 1, 2, 3].map(|k| {
+            let across = if k == 1 || k == 2 { t.w / 3.0 } else { 0.0 };
+            flat(deck[k], [across, far[k]])
+        });
+        self.quad(corners, Layer::Boards, 0.95);
+        // The end that lies at the stage, at `+d`, is open.
+        for (a, b, n) in [(3, 0, 5.0), (0, 1, 2.0), (1, 2, 5.0)] {
+            let up = [DECK, DECK + 1.0];
+            self.wall(deck[a], deck[b], up, Layer::Rail, [n, 1.0], 0.9);
+        }
+        let under = t.high - 0.5;
+        for (u, v) in [(-1.0, -1.0), (1.0, -1.0), (1.0, 1.0), (-1.0, 1.0)] {
+            let post = [u * (w - 0.3), v * (d - 1.6)];
+            self.block(&own, post, 0.12, [DECK, under], Layer::Boards, 1.0);
+        }
+        let roof = [w + 0.2, d - 1.2];
+        let up = [under, under + 0.3];
+        self.oblong(&own, [0.0; 2], roof, up, Layer::Stripes, 1.0);
+        let ridge = [-roof[1], roof[1]].map(|v| own.at(0.0, v));
+        for side in [-1.0, 1.0] {
+            let eave = [-roof[1], roof[1]].map(|v| own.at(side * roof[0], v));
+            self.quad(
+                [
+                    ([eave[0][0], up[1], eave[0][1]], [0.0, 1.0]),
+                    ([eave[1][0], up[1], eave[1][1]], [4.0, 1.0]),
+                    ([ridge[1][0], t.high + 0.6, ridge[1][1]], [4.0, 0.0]),
+                    ([ridge[0][0], t.high + 0.6, ridge[0][1]], [0.0, 0.0]),
+                ],
+                Layer::Roof(Roof::Red),
+                if side < 0.0 { 0.85 } else { 1.0 },
+            );
+        }
+    }
+
     fn hall_wall(&mut self, t: &Thing) {
         let own = Own::of(t);
         let front = -t.d / 2.0;
@@ -1228,6 +1272,7 @@ mod tests {
             Stand::HallWall,
             Stand::LiftShaft,
             Stand::Lift,
+            Stand::Ferry,
             Stand::Stairs { up: true },
             Stand::Stairs { up: false },
             Stand::Hive,

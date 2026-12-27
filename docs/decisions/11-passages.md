@@ -15,6 +15,8 @@ Gandew's three steps have no way between them from outside. The World Lore has i
 
 Passages. A `town::Passage` is a line to walk over, the spot where one stands then, and how long it takes. The check over all towns walks through them too, so it finds a level that nobody can get to.
 
+The boats of the five cities that water parts, and the four elevators of Waterfall, are passages too.
+
 Gandew has a round hall behind the doors of each step, with the elevators in the middle, stairs at the wall, sellers, and galleries above.
 
 ## What is this engine's own
@@ -22,8 +24,10 @@ Gandew has a round hall behind the doors of each step, with the elevators in the
 - A hall is 76 metres wide and 42 high, with five galleries that one can see but not walk on.
 - An elevator goes at the 10 km/h of the World Lore's elevators, which makes about 3 minutes from one step to the next. The stairs take about 40 minutes up and 30 down. The heights are the drawing's.
 - Inside the mountain there is only lamplight, at every hour.
+- Where a boat leaves, that it goes at 5 km/h, and that one waits 6 minutes for it. The Atlas has the docks and the crossing buildings, but no crossings.
+- One can walk on all the rock inside Waterfall's upper and lower city, where the Atlas's country is a cliff.
 
 ## What would change it
 
-- The Atlas draws the roads inside the mountain.
+- The Atlas draws the roads inside the mountain, or where the boats cross.
 - A place where one has to see from one height to another while walking. Then the ground needs heights.

@@ -72,7 +72,9 @@ const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
 
     <dialog class="walk-map" data-walk="map" aria-labelledby="walk-map-title">
       <form method="dialog"><h2 id="walk-map-title" data-walk="map-title" translate="no"></h2><button aria-label="Close" autofocus>✕</button></form>
-      <canvas data-walk="whole-map" width="960" height="600" role="img" aria-label="The map of the town, with an arrow where you stand"></canvas>
+      <canvas data-walk="whole-map" width="960" height="600" role="img" aria-label="The map of the town, with an arrow where you stand and a dot for every place. The list below has them all."></canvas>
+      <p class="walk-note">Pick a place to go straight to it.</p>
+      <ul class="walk-places walk-spots" data-walk="spots" translate="no"></ul>
       <p class="walk-row"><button class="btn small" type="button" data-walk="to-travel">Travel to another place</button>
         <button class="btn small ghost" type="button" data-walk="compare">Swap the Atlas's picture and the engine's ground</button></p>
     </dialog>

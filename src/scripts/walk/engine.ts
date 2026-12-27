@@ -14,6 +14,8 @@ export interface Wanderer {
   on_ground_map(): Float64Array;
   ground_map(): Uint8Array;
   near(): string;
+  spots(): string;
+  visit(id: string): boolean;
   time(): string;
   day(): number;
   country_map(step: number): Uint8Array;

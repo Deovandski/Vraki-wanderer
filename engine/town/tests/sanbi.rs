@@ -110,3 +110,25 @@ fn a_walk_begins_at_the_fountain_in_front_of_the_castle() {
         assert!(town.ground.at(p[0], p[1]).walkable());
     }
 }
+
+#[test]
+fn one_can_go_straight_to_every_place_of_a_town() {
+    let country = country();
+    // Tastyleaf stands half on the water, and Deltacross on the islands of a delta.
+    for id in ["sanbi", "tastyleaf", "deltacross", "waterfall"] {
+        let layout = Layout::read(id, &read(&format!("drafts/layouts/{id}.json"))).unwrap();
+        let town = raise(&layout, None, &country).expect("the town raises");
+        for spot in &town.spots {
+            let (at, yaw) = town.visit(&spot.id).expect("every spot can be gone to");
+            assert!(
+                town.ground.at(at[0], at[1]).walkable() && town.solids.clear(at, 0.3),
+                "one stands on free, dry ground before {}",
+                spot.id
+            );
+            let far = (at[0] - spot.at[0]).hypot(at[1] - spot.at[1]);
+            assert!(far < 450.0, "{} is {far} m away", spot.id);
+            assert!(yaw.is_finite());
+        }
+        assert!(town.visit("nowhere").is_none());
+    }
+}

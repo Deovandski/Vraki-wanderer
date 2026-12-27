@@ -1,7 +1,7 @@
 //! The great buildings of the capitals stand where one sees them, and one can walk up to their doors.
 
 use atlas::{Layout, Looks, Scenery, View, WorldMap};
-use town::{Country, Stand, Thing, Town, raise};
+use town::{Country, Roof, Sprite, Stand, Thing, Town, raise};
 
 fn read(file: &str) -> String {
     let path = format!("{}/../../atlas/{file}", env!("CARGO_MANIFEST_DIR"));
@@ -71,6 +71,49 @@ fn a_walk_in_tastyleaf_begins_in_sight_of_its_tree() {
         !town.solids.clear(foot, 0.4),
         "one can't walk into its trunk"
     );
+}
+
+#[test]
+fn a_walk_in_freeish_begins_in_sight_of_treetops_tree() {
+    let town = town("freeish");
+    starts_before(&town, find(&town, Stand::GreatTree));
+}
+
+#[test]
+fn governor_state_has_a_quay_to_stand_on() {
+    let town = town("freeish");
+    let castle = find(&town, Stand::Castle(Roof::Green));
+    let (at, _) = town.visit("freeish-governor-state").unwrap();
+    let far = (at[0] - castle.x).hypot(at[1] - castle.z);
+    assert!((80.0..140.0).contains(&far), "one sees it whole: {far}");
+    // From there one can walk to its door with dry feet.
+    let door = castle.d / 2.0 + 2.0;
+    for step in 0..100 {
+        let t = (step as f32 / 100.0) * (1.0 - door / far);
+        let p = [
+            at[0] + (castle.x - at[0]) * t,
+            at[1] + (castle.z - at[1]) * t,
+        ];
+        assert!(town.ground.at(p[0], p[1]).walkable(), "wet at {p:?}");
+        assert!(
+            town.solids.clear(p, 0.4),
+            "something is in the way at {p:?}"
+        );
+    }
+}
+
+#[test]
+fn trunk_people_light_the_streets_of_freeish_and_fost_lamps_those_of_forway() {
+    let lights = |id: &str| {
+        let town = town(id);
+        [Sprite::SoulTree, Sprite::Lamp].map(|s| {
+            let of = |t: &&Thing| t.stand == Stand::Sprite(s);
+            town.things.iter().filter(of).count()
+        })
+    };
+    let ([trees, lamps], [none, many]) = (lights("freeish"), lights("forway"));
+    assert!(trees > 50 && lamps == 0, "{trees} trees, {lamps} lamps");
+    assert!(many > 50 && none == 0, "{many} lamps, {none} trees");
 }
 
 #[test]

@@ -107,7 +107,13 @@ impl Mesh {
             Stand::Palace => self.palace(t),
             Stand::BrickCastle => self.brick_castle(t),
             Stand::BrickTower => self.brick_tower(t),
-            Stand::TastyleafTree => self.tastyleaf_tree(t),
+            Stand::TastyleafTree => {
+                self.great_tree(t, [Layer::Bark, Layer::Leaves, Layer::LeavesBelow]);
+            }
+            Stand::GreatTree => {
+                self.great_tree(t, [Layer::OldBark, Layer::GreenLeaves, Layer::GreenBelow])
+            }
+            Stand::Castle(roof) => self.castle(t, roof),
             Stand::Hive => self.hive(t),
             Stand::Pyramid => self.pyramid(t),
             Stand::SmartLadies => self.smart_ladies(t),
@@ -564,6 +570,7 @@ impl Mesh {
         let lid = match layer {
             Layer::BlackWindow => Layer::BlackStone,
             Layer::BrickWindow => Layer::Brick,
+            Layer::StoneWindow => Layer::Stone,
             other => other,
         };
         let corners = p.map(|p| ([p[0], up[1], p[1]], [p[0] / 4.0, p[1] / 4.0]));
@@ -641,6 +648,56 @@ impl Mesh {
         }
     }
 
+    fn castle(&mut self, t: &Thing, roof: Roof) {
+        let own = Own::of(t);
+        // The walls lie behind the middle tower, which holds the gate.
+        let (half, back) = ([t.w / 2.0, t.d / 2.0 - 4.0], 4.0);
+        let bay = t.high / 3.0;
+        let walls = [0.0, t.high];
+        self.oblong(&own, [0.0, back], half, walls, Layer::StoneWindow, bay);
+        let teeth = [t.high, t.high + 1.8];
+        for side in [-1.0, 1.0] {
+            let rows = [half[0], half[1]].map(|v| (v / 2.0).round() as i32);
+            for k in -rows[0]..=rows[0] {
+                let u = half[0] * k as f32 / rows[0] as f32;
+                let at = [u, back + side * half[1]];
+                self.block(&own, at, 0.7, teeth, Layer::Stone, 4.0);
+            }
+            for k in -rows[1]..=rows[1] {
+                let v = back + half[1] * k as f32 / rows[1] as f32;
+                self.block(&own, [side * half[0], v], 0.7, teeth, Layer::Stone, 4.0);
+            }
+        }
+        for (u, v, r, high) in [
+            (-half[0] + 4.0, -2.0, 7.0, t.high * 2.2),
+            (half[0] - 4.0, -2.0, 7.0, t.high * 2.2),
+            (0.0, 9.0 - t.d / 2.0, 9.0, t.high * 3.1),
+        ] {
+            let m = own.at(u, v);
+            let floors = (high / 6.0).round();
+            self.ring(m, [r, r], [0.0, high], Layer::StoneWindow, floors, 12);
+            let top = high + r * 1.9;
+            self.ring(m, [r * 1.2, 0.05], [high, top], Layer::Roof(roof), 3.0, 12);
+            // A pole and a yellow flag, as on the Atlas's.
+            self.ring(
+                m,
+                [0.25, 0.25],
+                [top - 1.0, top + 6.0],
+                Layer::Boards,
+                1.0,
+                4,
+            );
+            let (a, b) = (own.at(u, v), own.at(u + 4.5, v));
+            let flag = Layer::Roof(Roof::Straw);
+            self.wall(a, b, [top + 3.0, top + 5.8], flag, [1.0, 1.0], 1.0);
+        }
+        for side in [-1.0, 0.0] {
+            let v = -t.d / 2.0 - 0.1;
+            let (a, b) = (own.at(side * 3.0, v), own.at((side + 1.0) * 3.0, v));
+            self.wall(a, b, [0.0, 6.0], Layer::RedDoor, [1.0, 1.0], 1.0);
+        }
+    }
+
     fn brick_castle(&mut self, t: &Thing) {
         let own = Own::of(t);
         let half = [t.w / 2.0, t.d / 2.0];
@@ -685,7 +742,7 @@ impl Mesh {
         self.wall(a, b, [0.0, 4.0], Layer::BrickDoor, [1.0, 1.0], 1.0);
     }
 
-    fn tastyleaf_tree(&mut self, t: &Thing) {
+    fn great_tree(&mut self, t: &Thing, [bark, leaves, below]: [Layer; 3]) {
         /// The clumps of the crown, ring by ring: how many, how far out, how high, and how big, as parts of the height.
         const CROWN: [(usize, f32, f32, f32); 5] = [
             (11, 0.47, 0.52, 0.17),
@@ -707,7 +764,7 @@ impl Mesh {
             let ((r0, y0), (r1, y1)) = (pair[0], pair[1]);
             let (wide, up) = ([r * r0, r * r1], [high * y0, high * y1]);
             let times = ((up[1] - up[0]) / 9.0).max(0.5);
-            self.ring(m, wide, up, Layer::Bark, times, SIDES);
+            self.ring(m, wide, up, bark, times, SIDES);
         }
         for (ring, (count, out, up, size)) in CROWN.into_iter().enumerate() {
             for k in 0..count {
@@ -715,13 +772,13 @@ impl Mesh {
                 // No two clumps of a ring are quite as high.
                 let lift = [0.0, 0.03, -0.02][k % 3] * high * out;
                 let at = [m[0] + a.cos() * out * high, m[1] + a.sin() * out * high];
-                self.clump(at, size * high, up * high + lift);
+                self.clump(at, size * high, up * high + lift, [leaves, below]);
             }
         }
     }
 
     /// A round clump of leaves, a little flatter than a ball, and darker from below.
-    fn clump(&mut self, m: [f32; 2], r: f32, y: f32) {
+    fn clump(&mut self, m: [f32; 2], r: f32, y: f32, [leaves, dark]: [Layer; 2]) {
         const STEPS: usize = 8;
         const SIDES: usize = 12;
         const FLAT: f32 = 0.75;
@@ -738,11 +795,7 @@ impl Mesh {
         );
         for k in 0..STEPS {
             let below = k < STEPS * 3 / 8;
-            let layer = if below {
-                Layer::LeavesBelow
-            } else {
-                Layer::Leaves
-            };
+            let layer = if below { dark } else { leaves };
             for side in 0..SIDES {
                 // Lit from above, and only a little from the side: a crown has no corners.
                 let light = 0.8 + 0.2 * k as f32 / (STEPS - 1) as f32;
@@ -1016,6 +1069,8 @@ mod tests {
             Stand::BrickCastle,
             Stand::BrickTower,
             Stand::TastyleafTree,
+            Stand::GreatTree,
+            Stand::Castle(Roof::Green),
             Stand::Hive,
             Stand::Pyramid,
             Stand::SmartLadies,

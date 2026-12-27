@@ -275,7 +275,7 @@ pub fn raise(layout: &Layout, view: Option<&View>, country: &Country) -> Result<
     let spots = r.stand_places();
     if !village {
         city::fill(&mut r);
-        lamps::light(&mut r);
+        lamps::light(&mut r, &spots);
     }
     plants::plant(&mut r);
     Ok(r.finish(spots, from_map))
@@ -856,7 +856,14 @@ impl Raising<'_> {
                     let front = crate::castle::build(self, at, source);
                     (front.gate, front.begin)
                 }
-                Place::ForwayPalace | Place::ToleridemeCastle | Place::TastyleafTree => {
+                Place::Castle => {
+                    let (door, from, seen) = self.castle(at, source, roof.unwrap_or(self.roofs[0]));
+                    (door, Some((from, seen)))
+                }
+                Place::ForwayPalace
+                | Place::ToleridemeCastle
+                | Place::TastyleafTree
+                | Place::GreatTree => {
                     let front = self.stand_place(what, at, source, roof, &p.id);
                     let seen = self.things.last().map_or(at, |t| [t.x, t.z]);
                     (front, self.before(seen).map(|from| (from, seen)))
@@ -941,6 +948,14 @@ impl Raising<'_> {
                 push(self, Stand::TastyleafTree, at, 45.0, 45.0, 0.0, 104.0);
                 [at[0], at[1] + 30.0]
             }
+            Place::GreatTree => {
+                // The Atlas draws it five times as high as a house. In metres it is this engine's.
+                let at = self.settle(at, 6.0);
+                push(self, Stand::GreatTree, at, 8.0, 8.0, 0.0, 42.0);
+                let (_, v) = self.facing(at);
+                [at[0] + v[0] * 7.0, at[1] + v[1] * 7.0]
+            }
+            Place::Castle => at,
             Place::Hive => {
                 // "Located in the center of the lake, this is the biggest known Hive" (the World Lore, City.md), so it
                 // keeps its spot in the water. Its height is this engine's.
@@ -1020,7 +1035,7 @@ impl Raising<'_> {
     fn before(&self, at: V2) -> Option<V2> {
         let (high, wide) = self.things.last().map_or((0.0, 1.9), |t| {
             // The crown of the Tastyleaf Tree is much wider than its trunk, so one steps back farther.
-            let tree = t.stand == Stand::TastyleafTree;
+            let tree = matches!(t.stand, Stand::TastyleafTree | Stand::GreatTree);
             (t.high, if tree { 2.4 } else { 1.9 })
         });
         let far = (high * wide).max(74.0);
@@ -1051,6 +1066,49 @@ impl Raising<'_> {
         let v = [to[0] - at[0], to[1] - at[1]];
         let far = v[0].hypot(v[1]).max(1e-3);
         (v[0].atan2(-v[1]), [v[0] / far, v[1] / far])
+    }
+
+    /// A castle as the Atlas draws one (`castle` in its `sprites.ts`): white walls, three towers, and the gate in the
+    /// middle one. It says where its door is, from where one sees it whole, and where it stands. Where it stands in the water, it gets the quay that the Atlas's picture has around it. Two metres a
+    /// pixel is this engine's.
+    fn castle(&mut self, at: V2, source: SourceId, roof: Roof) -> (V2, V2, V2) {
+        const SIZE: V2 = [66.0, 34.0];
+        const QUAY: f32 = 9.0;
+        /// How far the quay reaches in front of the gate, and the pier beyond that.
+        const LANDING: f32 = 22.0;
+        const PIER: f32 = 84.0;
+        let wet = self.ground.at(at[0], at[1]).wet();
+        let at = if wet { at } else { self.settle(at, 40.0) };
+        let turn = self.facing(at).0;
+        let (s, c) = turn.sin_cos();
+        let own = |u: f32, v: f32| [at[0] + u * c - v * s, at[1] + u * s + v * c];
+        if wet {
+            let (w, d) = (SIZE[0] / 2.0 + QUAY, SIZE[1] / 2.0);
+            let quay = [
+                own(-w, -d - LANDING),
+                own(w, -d - LANDING),
+                own(w, d + QUAY),
+                own(-w, d + QUAY),
+            ];
+            self.lay_area(source, &quay, Kind::Paving, &|_| true);
+            let edge = [quay[0], quay[1], quay[2], quay[3], quay[0]];
+            self.lay_line(source, &edge, 1.5, Kind::Planks, &|_| true);
+            let pier = [own(0.0, -d - LANDING), own(0.0, -d - LANDING - PIER)];
+            self.lay_line(source, &pier, 5.0, Kind::Planks, &|_| true);
+        }
+        self.things.push(Thing {
+            stand: Stand::Castle(roof),
+            x: at[0],
+            z: at[1],
+            w: SIZE[0],
+            d: SIZE[1],
+            turn,
+            high: 18.0,
+            source,
+            lot: None,
+        });
+        let front = |out: f32| own(0.0, -SIZE[1] / 2.0 - out);
+        (front(3.0), front(LANDING + PIER - 3.0), at)
     }
 
     /// Forway's palace, the Black Tower, on its yard: "white pavement, four quarters, the moat, and four bridges" (the
@@ -1303,6 +1361,8 @@ enum Place {
     ForwayPalace,
     ToleridemeCastle,
     TastyleafTree,
+    GreatTree,
+    Castle,
     Hive,
     Pyramid,
     SmartLadies,
@@ -1319,6 +1379,7 @@ impl Place {
         };
         let named = |word: &str| -> Option<Place> {
             Some(match word {
+                "tree" if drawn == Some("tree") => Place::GreatTree,
                 "none" | "dock" | "pier" | "sewage" | "tree" | "camp" | "tent" => Place::Nothing,
                 "market" => Place::Market,
                 "inn" | "hostel" | "hotel" => house(14.0, 10.0, 2),
@@ -1327,6 +1388,7 @@ impl Place {
                 "palace" => Place::ForwayPalace,
                 "tastyleaf-tree" => Place::TastyleafTree,
                 "tolerideme-castle" => Place::ToleridemeCastle,
+                "castle" if drawn == Some("castle") => Place::Castle,
                 "castle" | "moody" | "grand-hall" => house(56.0, 30.0, 5),
                 "workshop" | "lender" | "restaurant" | "scientist" | "tailor" | "hall" => {
                     house(13.0, 10.0, 2)

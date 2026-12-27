@@ -5,7 +5,8 @@
 //! Rust and in `web/src/shaders/` in GLSL. Change both.
 
 use look::{
-    Camera, LINES, Light, Mesh, RAINLIT, Scene, Square, TEXELS, Vertex, chance, palette, textures,
+    Camera, GLOWS, LINES, Light, Mesh, RAINLIT, Scene, Square, TEXELS, Vertex, chance, palette,
+    textures,
 };
 use std::collections::HashMap;
 use town::Kind;
@@ -235,6 +236,7 @@ impl Soft {
                 let mut faded = fade(deep, camera.far);
                 let shines = match paint[3] {
                     255 => None,
+                    GLOWS => (light.lamps > 0.0).then_some(c),
                     RAINLIT => (light.wet > 0.0).then(|| mix(c, [1.0; 3], 0.25)),
                     _ => (light.lamps > 0.0).then_some(palette::rgb(palette::LAMPLIGHT)),
                 };

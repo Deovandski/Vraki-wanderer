@@ -2,7 +2,7 @@
 
 use crate::Layer;
 use std::f32::consts::TAU;
-use town::{Building, Roof, Sprite, Stand, Thing, Wall};
+use town::{Building, Roof, Sprite, Stand, TREE_FOOT, Thing, Wall};
 
 /// A corner of a triangle.
 #[derive(Debug, Clone, Copy, PartialEq, Default)]
@@ -90,6 +90,7 @@ impl Mesh {
             Stand::Palace => self.palace(t),
             Stand::BrickCastle => self.brick_castle(t),
             Stand::BrickTower => self.brick_tower(t),
+            Stand::TastyleafTree => self.tastyleaf_tree(t),
             Stand::CastleHouse => self.castle_house(t),
             Stand::CastleTower => self.castle_tower(t),
             Stand::Chimney => self.chimney(t),
@@ -662,6 +663,83 @@ impl Mesh {
         self.wall(a, b, [0.0, 4.0], Layer::BrickDoor, [1.0, 1.0], 1.0);
     }
 
+    fn tastyleaf_tree(&mut self, t: &Thing) {
+        /// The clumps of the crown, ring by ring: how many, how far out, how high, and how big, as parts of the height.
+        const CROWN: [(usize, f32, f32, f32); 5] = [
+            (11, 0.47, 0.52, 0.17),
+            (8, 0.27, 0.58, 0.18),
+            (8, 0.33, 0.69, 0.17),
+            (5, 0.17, 0.81, 0.16),
+            (1, 0.0, 0.89, 0.147),
+        ];
+        const SIDES: usize = 14;
+        let (m, r, high) = ([t.x, t.z], t.w / 2.0, t.high);
+        let trunk = [
+            (TREE_FOOT, 0.0),
+            (1.0, 0.06),
+            (0.82, 0.2),
+            (0.78, 0.42),
+            (1.3, 0.58),
+        ];
+        for pair in trunk.windows(2) {
+            let ((r0, y0), (r1, y1)) = (pair[0], pair[1]);
+            let (wide, up) = ([r * r0, r * r1], [high * y0, high * y1]);
+            let times = ((up[1] - up[0]) / 9.0).max(0.5);
+            self.ring(m, wide, up, Layer::Bark, times, SIDES);
+        }
+        for (ring, (count, out, up, size)) in CROWN.into_iter().enumerate() {
+            for k in 0..count {
+                let a = (k as f32 + ring as f32 * 0.4) / count as f32 * TAU;
+                // No two clumps of a ring are quite as high.
+                let lift = [0.0, 0.03, -0.02][k % 3] * high * out;
+                let at = [m[0] + a.cos() * out * high, m[1] + a.sin() * out * high];
+                self.clump(at, size * high, up * high + lift);
+            }
+        }
+    }
+
+    /// A round clump of leaves, a little flatter than a ball, and darker from below.
+    fn clump(&mut self, m: [f32; 2], r: f32, y: f32) {
+        const STEPS: usize = 8;
+        const SIDES: usize = 12;
+        const FLAT: f32 = 0.75;
+        let spot = |k: usize, side: usize| {
+            let (s, c) = ((k as f32 / STEPS as f32 - 0.5) * TAU / 2.0).sin_cos();
+            let (z, x) = (side as f32 / SIDES as f32 * TAU).sin_cos();
+            let wide = r * c.max(0.01);
+            [m[0] + x * wide, y + r * FLAT * s, m[1] + z * wide]
+        };
+        // About a leaf's texture for every seven metres.
+        let (over, up) = (
+            (r * 0.9 / SIDES as f32).max(0.5),
+            (r * 0.45 / STEPS as f32).max(0.5),
+        );
+        for k in 0..STEPS {
+            let below = k < STEPS * 3 / 8;
+            let layer = if below {
+                Layer::LeavesBelow
+            } else {
+                Layer::Leaves
+            };
+            for side in 0..SIDES {
+                // Lit from above, and only a little from the side: a crown has no corners.
+                let light = 0.8 + 0.2 * k as f32 / (STEPS - 1) as f32;
+                let turn = 0.95 + 0.05 * (side as f32 / SIDES as f32 * TAU + 0.6).sin();
+                let u = side as f32 * over;
+                self.quad(
+                    [
+                        (spot(k, side), [u, up]),
+                        (spot(k, side + 1), [u + over, up]),
+                        (spot(k + 1, side + 1), [u + over, 0.0]),
+                        (spot(k + 1, side), [u, 0.0]),
+                    ],
+                    layer,
+                    light * turn,
+                );
+            }
+        }
+    }
+
     fn chimney(&mut self, t: &Thing) {
         let r = t.w / 2.0;
         self.ring([t.x, t.z], [r, r], [0.0, t.high], Layer::Stone, 5.0, 4);
@@ -760,6 +838,7 @@ mod tests {
             Stand::Palace,
             Stand::BrickCastle,
             Stand::BrickTower,
+            Stand::TastyleafTree,
             Stand::Fountain,
             Stand::Sprite(Sprite::Pine),
         ] {

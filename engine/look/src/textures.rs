@@ -55,6 +55,12 @@ pub enum Layer {
     Brick,
     /// A figure of the biggest Sanbi fish caught to date.
     Fish,
+    /// The black bark of the Tastyleaf Tree.
+    Bark,
+    /// Its pale blue leaves, in the light.
+    Leaves,
+    /// The same leaves from below.
+    LeavesBelow,
     /// A flat picture.
     Sprite(Sprite),
 }
@@ -64,7 +70,7 @@ const ROOFS: usize = Roof::ALL.len();
 const PLAIN: usize = 3 * WALLS + ROOFS;
 
 /// How many textures there are.
-pub const LAYERS: usize = PLAIN + 22 + Sprite::ALL.len();
+pub const LAYERS: usize = PLAIN + 25 + Sprite::ALL.len();
 
 impl Layer {
     /// Its place in [`textures`].
@@ -93,7 +99,10 @@ impl Layer {
             Layer::BrickDoor => PLAIN + 19,
             Layer::Brick => PLAIN + 20,
             Layer::Fish => PLAIN + 21,
-            Layer::Sprite(s) => PLAIN + 22 + s as usize,
+            Layer::Bark => PLAIN + 22,
+            Layer::Leaves => PLAIN + 23,
+            Layer::LeavesBelow => PLAIN + 24,
+            Layer::Sprite(s) => PLAIN + 25 + s as usize,
         }
     }
 }
@@ -272,6 +281,7 @@ pub fn textures() -> Vec<u8> {
             })
         });
     });
+    tastyleaf(&mut on);
     for s in Sprite::ALL {
         on(Layer::Sprite(s), &|p| sprite(p, s));
     }
@@ -279,6 +289,38 @@ pub fn textures() -> Vec<u8> {
 }
 
 type Draw<'a> = dyn FnMut(Layer, &dyn Fn(&mut Page<'_>)) + 'a;
+
+/// The Tastyleaf Tree, in the colours the Atlas draws it with (`sprites.ts`).
+fn tastyleaf(on: &mut Draw<'_>) {
+    on(Layer::Bark, &|p| {
+        p.each(|x, y| {
+            // Ridges that run up the trunk, and wander a little.
+            let ridge = (x + ((y as f32 * 0.39).sin() * 1.5) as i32).rem_euclid(8);
+            Some(match ridge {
+                0 => 0x181425,
+                1 | 2 => 0x3a4466,
+                5 if (x * 3 + y) % 7 < 3 => 0x181425,
+                _ => 0x262b44,
+            })
+        });
+    });
+    let leaves = |p: &mut Page<'_>, [mid, light, dark]: [u32; 3]| {
+        p.each(|x, y| {
+            let n = (x / 2 * 7 + y / 2 * 13 + (x / 2 * y / 2) % 5) % 11;
+            Some(match n {
+                0..=2 => light,
+                3 | 4 => dark,
+                _ => mid,
+            })
+        });
+    };
+    on(Layer::Leaves, &|p| {
+        leaves(p, [0x8fdcf2, 0xd8fbff, 0x5cb8dc])
+    });
+    on(Layer::LeavesBelow, &|p| {
+        leaves(p, [0x3a8fb7, 0x5cb8dc, 0x2f7596]);
+    });
+}
 
 /// Forway's stone, in the colours of the Atlas's `embassy.ts`.
 fn black(on: &mut Draw<'_>) {

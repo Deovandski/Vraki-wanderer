@@ -179,6 +179,8 @@ pub enum Stand {
     BrickCastle,
     /// The round tower in the middle of that castle's front, with its door.
     BrickTower,
+    /// The Tastyleaf Tree: a black trunk as wide as a square, under a crown of pale blue leaves.
+    TastyleafTree,
     /// A tall square chimney of white stone.
     Chimney,
     /// A round basin with a column in it, and water all around that.

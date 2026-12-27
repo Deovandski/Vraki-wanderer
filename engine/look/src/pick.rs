@@ -63,7 +63,7 @@ impl Ray {
     }
 
     fn meets(&self, t: &Thing, camera: &Camera, textures: &[u8]) -> Option<f32> {
-        let layer = match t.stand {
+        let high = match t.stand {
             Stand::Sprite(s) => return self.meets_picture(t, Layer::Sprite(s), camera, textures),
             Stand::Building(b) => {
                 let foot = if b.stilts { 1.6 } else { 0.0 };
@@ -77,14 +77,24 @@ impl Ray {
             }
             Stand::CastleHouse | Stand::BrickCastle => return self.meets_house(t, 0.0),
             Stand::CastleTower | Stand::GateTower | Stand::BrickTower | Stand::Fountain => t.high,
+            Stand::TastyleafTree => {
+                let trunk = self.round(t, t.w / 2.0, [0.0, t.high * 0.5]);
+                let crown = self.round(t, t.high * 0.6, [t.high * 0.45, t.high]);
+                return trunk.into_iter().chain(crown).reduce(f32::min);
+            }
             Stand::Ruin => {
                 return self.within(&box_planes(t, [t.w / 2.0, t.d / 2.0], [0.0, t.high * 0.7]));
             }
         };
-        let mut planes = vec![([0.0, 1.0, 0.0], layer), ([0.0, -1.0, 0.0], 0.0)];
+        self.round(t, t.w / 2.0, [0.0, high])
+    }
+
+    /// Something round, from one height to another.
+    fn round(&self, t: &Thing, r: f32, [low, high]: [f32; 2]) -> Option<f32> {
+        let mut planes = vec![([0.0, 1.0, 0.0], high), ([0.0, -1.0, 0.0], -low)];
         for k in 0..12 {
             let (s, c) = (k as f32 / 12.0 * std::f32::consts::TAU).sin_cos();
-            planes.push(([c, 0.0, s], c * t.x + s * t.z + t.w / 2.0));
+            planes.push(([c, 0.0, s], c * t.x + s * t.z + r));
         }
         self.within(&planes)
     }

@@ -4,10 +4,11 @@
 mod debug;
 mod gl;
 
-use atlas::{Layout, Looks, Scenery, View};
+use atlas::{Calendar, Layout, Looks, Scenery, Sky, View};
 use gl::GlPainter;
 use look::{Camera, LINES, Light, Scene, textures};
 use soft::Soft;
+use std::collections::HashMap;
 use town::{Country, Mark};
 use walk::{Clock, Intent, Walker};
 use wasm_bindgen::prelude::*;
@@ -24,7 +25,7 @@ enum Painter {
 pub struct Wanderer {
     painter: Painter,
     country: Country,
-    metres_per_pixel: f64,
+    heavens: Heavens,
     scene: Option<Scene>,
     view: Option<View>,
     walker: Walker,
@@ -36,6 +37,18 @@ pub struct Wanderer {
     steady: bool,
 }
 
+/// What `inspect pack` wrote about the whole world, `country.json`.
+#[derive(serde::Deserialize)]
+struct Heavens {
+    sky: Sky,
+    calendar: Calendar,
+    names: HashMap<String, String>,
+    metres_per_pixel: f64,
+    /// The day the visit began.
+    #[serde(skip)]
+    first: f64,
+}
+
 /// How far one sees, in metres.
 const FAR: f32 = 420.0;
 
@@ -45,16 +58,21 @@ fn words(e: atlas::Refused) -> JsValue {
 
 #[wasm_bindgen]
 impl Wanderer {
-    /// Reads what the Atlas says about the whole world; `names` has the name of every place and landmark by its id. `webgl` picks the painter for this canvas.
+    /// Reads what the Atlas says about the whole world. `webgl` picks the painter for this canvas. The visit begins on the
+    /// Vraki day beside today's: its year on Earth, and how many days of that went by.
     #[wasm_bindgen(constructor)]
     pub fn new(
         canvas: HtmlCanvasElement,
         webgl: bool,
         scenery: &str,
         looks: &str,
-        names: js_sys::Object,
-        metres_per_pixel: f64,
+        country: &str,
+        year: f64,
+        of: f64,
     ) -> Result<Wanderer, JsValue> {
+        let mut heavens: Heavens = serde_json::from_str(country)
+            .map_err(|e| JsValue::from_str(&format!("country.json: {e}")))?;
+        heavens.first = heavens.calendar.beside(year, of).floor();
         let width = canvas.width() as usize;
         canvas.set_height(LINES as u32);
         Ok(Wanderer {
@@ -62,15 +80,9 @@ impl Wanderer {
             country: Country {
                 scenery: Scenery::read("drafts/scenery.json", scenery).map_err(words)?,
                 looks: Looks::read("drafts/pixel.json", looks).map_err(words)?,
-                names: js_sys::Object::entries(&names)
-                    .iter()
-                    .filter_map(|e| {
-                        let e = js_sys::Array::from(&e);
-                        Some((e.get(0).as_string()?, e.get(1).as_string()?))
-                    })
-                    .collect(),
+                names: std::mem::take(&mut heavens.names),
             },
-            metres_per_pixel,
+            heavens,
             scene: None,
             view: None,
             walker: Walker::new([0.0, 0.0], 0.0),
@@ -163,7 +175,7 @@ impl Wanderer {
     /// Paints a picture.
     pub fn paint(&mut self) -> Result<(), JsValue> {
         let camera = self.camera();
-        let light = Light::at(self.clock.hour as f32);
+        let light = Light::of(&self.heavens.sky, &self.over());
         let Some(scene) = &self.scene else {
             return Ok(());
         };
@@ -318,6 +330,20 @@ impl Wanderer {
 }
 
 impl Wanderer {
+    /// What day it is, on the Atlas's count.
+    fn date(&self) -> f64 {
+        self.heavens.first + f64::from(self.clock.day) + self.clock.hour / 24.0
+    }
+
+    /// Where the sun and the moon are for the walker.
+    fn over(&self) -> atlas::Heavens {
+        let [x, z] = self.walker.at;
+        let at = self.scene.as_ref().map_or([0.0, 0.0], |s| {
+            s.town.plan.on_map(x, z, self.heavens.metres_per_pixel)
+        });
+        self.heavens.sky.over(self.date(), at)
+    }
+
     fn camera(&self) -> Camera {
         let eye = match &self.scene {
             Some(s) => self.walker.eyes(&s.town, !self.steady),

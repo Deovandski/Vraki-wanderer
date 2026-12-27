@@ -22,7 +22,8 @@ pub enum From<'a> {
 
 /// Paints one town into a file.
 pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), String> {
-    let town = Files::open(folder)?.raise(id)?;
+    let files = Files::open(folder)?;
+    let town = files.raise(id)?;
     let ([x, z], yaw) = match from {
         From::Start => town.start,
         From::Door(door) => town
@@ -43,9 +44,17 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
         shape: WIDTH as f32 / LINES as f32,
         far: env("FAR", 420.0),
     };
+    let plan = town.plan;
     let scene = Scene::new(town);
     let mut soft = Soft::new(WIDTH);
-    let light = Light::at(env("HOUR", 12.0));
+    // The night of a full moon, unless DAYS says how many days later.
+    let sky = files.sky()?;
+    let per_pixel = files.world()?.metres_per_pixel();
+    let day = sky.full_moon + f64::from(env("DAYS", 0.0) + env("HOUR", 12.0) / 24.0);
+    let light = Light::of(
+        &sky,
+        &sky.over(day, plan.on_map(f64::from(x), f64::from(z), per_pixel)),
+    );
     soft.paint(&scene, &camera, &light);
     let started = Instant::now();
     soft.paint(&scene, &camera, &light);

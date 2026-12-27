@@ -32,8 +32,8 @@ pub struct Mark {
     pub kind: String,
     /// Where one stands to be at it: always a spot one can walk to, when [`crate::check`] found nothing.
     pub at: V2,
-    /// What one faces who comes out of it, when that isn't simply the way out.
-    pub sight: Option<V2>,
+    /// Where one begins who comes out of it, and what one looks at from there, when that isn't simply the way out.
+    pub begin: Option<(V2, V2)>,
     /// Where it leads, for a way out: ids of places.
     pub leads: Vec<String>,
     /// Where it comes from.
@@ -112,11 +112,10 @@ impl Town {
         }
         let spot = self.spots.iter().find(|s| s.id == door)?;
         let house = self.things.iter().find(|t| t.source == spot.source);
-        let yaw = match (spot.sight, house) {
-            (Some(sight), _) => facing(spot.at, sight),
-            (None, Some(t)) => facing([t.x, t.z], spot.at),
-            (None, None) => self.start.1,
-        };
+        if let Some((from, sight)) = spot.begin {
+            return Some((from, facing(from, sight)));
+        }
+        let yaw = house.map_or(self.start.1, |t| facing([t.x, t.z], spot.at));
         Some((spot.at, yaw))
     }
 
@@ -700,16 +699,18 @@ impl Raising<'_> {
             let drawn = self.looks.drawn_as(&layout.id, &p.id);
             let roof = self.looks.roof_of(&layout.id, &p.id).and_then(Roof::named);
             let what = Place::of(drawn, &p.kind, &p.id);
-            let sight = matches!(what, Place::SanbiCastle)
-                .then(|| crate::castle::sight(self))
-                .flatten();
-            let at = self.stand_place(what, at, source, roof, &p.id);
+            let (at, begin) = if matches!(what, Place::SanbiCastle) {
+                let front = crate::castle::build(self, at, source);
+                (front.gate, front.begin)
+            } else {
+                (self.stand_place(what, at, source, roof, &p.id), None)
+            };
             marks.push(Mark {
                 id: p.id.clone(),
                 name: name.map_or_else(|| p.kind.replace('-', " "), String::from),
                 kind: p.kind.clone(),
                 at,
-                sight,
+                begin,
                 leads: vec![],
                 source,
             });
@@ -741,7 +742,7 @@ impl Raising<'_> {
         };
         match what {
             Place::Nothing => at,
-            Place::SanbiCastle => crate::castle::build(self, at, source),
+            Place::SanbiCastle => at,
             Place::Market => {
                 const STALLS: [V2; 5] = [
                     [-7.0, 2.0],
@@ -892,6 +893,7 @@ impl Raising<'_> {
             .into_iter()
             .map(|m| Mark {
                 at: stand(m.at),
+                begin: m.begin.map(|(from, sight)| (stand(from), sight)),
                 ..m
             })
             .collect();
@@ -918,7 +920,7 @@ impl Raising<'_> {
                     name: e.kind.clone(),
                     kind: e.kind.clone(),
                     at,
-                    sight: None,
+                    begin: None,
                     leads: e.leads.clone(),
                     source,
                 }

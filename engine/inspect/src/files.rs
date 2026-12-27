@@ -1,6 +1,6 @@
 //! The Atlas's files on this computer: a clone of the Atlas, or this repository's copy, which has the same folders.
 
-use atlas::{Layout, Looks, Paths, Scenery, TravelRules, View, WorldMap};
+use atlas::{Calendar, Layout, Looks, Paths, Scenery, Sky, TravelRules, View, WorldMap};
 use std::fs;
 use std::path::{Path, PathBuf};
 use town::{Country, Town};
@@ -46,6 +46,16 @@ impl Files {
     pub fn world(&self) -> Result<WorldMap, String> {
         let file = "world/world-map.json";
         WorldMap::read(file, &self.text(file)?).map_err(|e| e.0)
+    }
+
+    pub fn sky(&self) -> Result<Sky, String> {
+        let file = "daylight/daylight.json";
+        Sky::read(file, &self.text(file)?, &self.world()?).map_err(|e| e.0)
+    }
+
+    pub fn calendar(&self) -> Result<Calendar, String> {
+        let file = "world/calendar.json";
+        Calendar::read(file, &self.text(file)?).map_err(|e| e.0)
     }
 
     pub fn paths(&self) -> Result<Paths, String> {

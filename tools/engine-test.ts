@@ -21,7 +21,7 @@ const module = await import(pathToFileURL(path.join(PUBLIC, 'engine', `${name}.j
 const wasm = await module.default({ module_or_path: fs.readFileSync(path.join(PUBLIC, 'engine', `${name}_bg.wasm`)) });
 const module_memory = (): number => (wasm.memory as WebAssembly.Memory).buffer.byteLength;
 const index = JSON.parse(world('places.json')) as World;
-const make = (webgl: boolean): Wanderer => new module.Wanderer(new HTMLCanvasElement(), webgl, world('drafts/scenery.json'), world('drafts/pixel.json'), index.names, index.map.metres_per_pixel);
+const make = (webgl: boolean): Wanderer => new module.Wanderer(new HTMLCanvasElement(), webgl, world('drafts/scenery.json'), world('drafts/pixel.json'), world('country.json'), 2026, 360);
 
 assert.throws(() => make(true), 'without WebGL 2 the engine says so, and the page takes the other painter');
 const w = make(false);
@@ -55,17 +55,20 @@ for (const id of ['cocona-island', 'cliffbay', 'sanbi', 'unnamed-16']) {
 
 assert.throws(() => w.open('{"format": 99}', undefined, undefined, () => 0), /format 99/, 'a file in a new format is refused in words');
 w.paint(); // and the engine goes on
-// What every visitor loads first: Sanbi, in front of the castle's gate, looking at the fountain.
+// What every visitor loads first: Sanbi, with its fountain in front and the castle behind that.
 const started = performance.now();
 w.open(world('drafts/layouts/sanbi.json'), world('views/sanbi.json'), 'sanbi-sanbi-castle', () => performance.now());
 w.paint();
 const took = performance.now() - started;
-const [cx, cz] = w.at();
-assert.match(w.near(), /^sanbi-sanbi-castle\tSanbi Castle\t/);
-w.stand(cx, cz, Math.PI); // the gate is in the north wall, so it is to the south
-assert.match(w.debug(), /\titem\tsanbi-sanbi-(castle|fountain)\n/);
+assert.match(w.debug(), /\titem\tsanbi-sanbi-fountain\n/);
+assert.match(w.debug(), /\tclock\t1\d:\d\d, day 1, Adrian 81st, 1100 A\.G\.\n/);
+assert.ok(shown[2] > shown[1] && shown[1] > shown[0], 'the sky is blue by day');
+w.pass(14);
+w.paint();
+assert.ok(shown[1] > 1.5 * shown[2] && shown[1] > 1.5 * shown[0], 'and has the green of the moon at night');
+w.pass(10);
 const memory = (module_memory() / 2 ** 20).toFixed(0);
-console.log(`Sanbi from the castle's gate: on the screen in ${Math.round(took)} ms, with ${memory} MB of memory.`);
+console.log(`Sanbi, where every walk begins: on the screen in ${Math.round(took)} ms, with ${memory} MB of memory.`);
 const boat = index.places.find((p) => p.id === 'cocona-island')!.leads![0];
 w.open(world('drafts/layouts/cocona-island.json'), world('views/cocona-island.json'), boat, () => 0);
 assert.match(w.near(), /\tboat\t/, `who comes from ${boat} arrives by boat`);

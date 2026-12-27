@@ -85,6 +85,8 @@ impl Mesh {
             Stand::Ruin => self.ruin(t),
             Stand::Rampart => self.rampart(t),
             Stand::Gatehouse => self.gatehouse(t),
+            Stand::GateTower => self.gate_tower(t),
+            Stand::CastleHouse => self.castle_house(t),
             Stand::CastleTower => self.castle_tower(t),
             Stand::Chimney => self.chimney(t),
             Stand::Fountain => self.fountain(t),
@@ -356,37 +358,91 @@ impl Mesh {
         );
     }
 
+    /// An arch, and its two doors standing open inside.
     fn gatehouse(&mut self, t: &Thing) {
         let own = Own::of(t);
-        let (w, d) = (t.w / 2.0, t.d / 2.0);
-        let r = 2.4;
-        let doors = w - 2.0 * r + 0.6;
-        for u in [-w + r, w - r] {
-            let m = own.at(u, 0.0);
-            self.ring(m, [r, r], [0.0, t.high], Layer::Stone, 2.0, 10);
-            self.ring(
-                m,
-                [r * 1.2, 0.05],
-                [t.high, t.high + 4.0],
-                Layer::Roof(Roof::Navy),
-                1.0,
-                10,
-            );
-        }
+        let v = t.d * 0.2;
+        const HALF: f32 = 3.2;
+        const LEAF: f32 = 2.5;
         let top = t.high - 1.4;
-        for v in [-d * 0.5, d * 0.5] {
-            let (a, b) = (own.at(-doors, v), own.at(doors, v));
-            self.wall(a, b, [0.0, top], Layer::RedGate, [1.0, 1.0], 1.0);
+        for v in [-v, v] {
+            let (a, b) = (own.at(-HALF, v), own.at(HALF, v));
+            self.wall(a, b, [0.0, top], Layer::GateArch, [1.0, 1.0], 1.0);
         }
-        let p = [(-doors, -1.0), (doors, -1.0), (doors, 1.0), (-doors, 1.0)];
+        let p = [(-HALF, -v), (HALF, -v), (HALF, v), (-HALF, v)];
         self.quad(
             p.map(|(u, v)| {
-                let q = own.at(u, v * d * 0.5);
+                let q = own.at(u, v);
                 ([q[0], top, q[1]], [u / 4.0, v * 0.3])
             }),
             Layer::Stone,
             1.0,
         );
+        for side in [-1.0, 1.0] {
+            let (a, b) = (own.at(side * LEAF, v), own.at(side * LEAF, v + LEAF));
+            let (up, times) = ([0.0, top * 0.86], [1.0, 1.0]);
+            self.wall(a, b, up, Layer::RedDoor, times, 0.9);
+        }
+    }
+
+    fn gate_tower(&mut self, t: &Thing) {
+        let (m, r) = ([t.x, t.z], t.w / 2.0);
+        self.ring(m, [r, r], [0.0, t.high], Layer::Stone, 2.0, 10);
+        let (roof, up) = (Layer::Roof(Roof::Navy), [t.high, t.high + 4.0]);
+        self.ring(m, [r * 1.2, 0.05], up, roof, 1.0, 10);
+    }
+
+    /// Two long floors. Where its doors are, above them is a balcony with a door of its own.
+    fn castle_house(&mut self, t: &Thing) {
+        const DOORS: [f32; 3] = [0.118, 0.488, 0.859];
+        const WALL: Wall = Wall::White;
+        let own = Own::of(t);
+        let half = [t.w / 2.0, t.d / 2.0];
+        let ([w, d], high) = (half, t.high / 2.0);
+        let bays = (t.w / FLOOR).round();
+        let doors = DOORS.map(|u| (u * bays) as usize);
+        for side in [-1.0, 1.0] {
+            let long = |k: usize| own.at(t.w * k as f32 / bays - w, side * d);
+            let deep = (t.d / FLOOR).round();
+            let short = |k: usize| own.at(side * w, t.d * k as f32 / deep - d);
+            for floor in 0..2 {
+                let up = [floor as f32 * high, (floor + 1) as f32 * high];
+                for k in 0..bays as usize {
+                    let door = doors.contains(&k);
+                    let layer = if door {
+                        Layer::Door(WALL)
+                    } else {
+                        Layer::Window(WALL)
+                    };
+                    self.wall(long(k), long(k + 1), up, layer, [1.0, 1.0], 1.0);
+                }
+                for k in 0..deep as usize {
+                    let layer = Layer::Window(WALL);
+                    self.wall(short(k), short(k + 1), up, layer, [1.0, 1.0], 0.76);
+                }
+            }
+            for k in doors {
+                let (a, b) = (long(k), long(k + 1));
+                let out = |p: [f32; 2], wide: f32| {
+                    let along = [b[0] - a[0], b[1] - a[1]];
+                    let far = own.at(0.0, side * 1.6);
+                    let far = [far[0] - t.x, far[1] - t.z];
+                    let near = [p[0] + along[0] * wide, p[1] + along[1] * wide];
+                    (near, [near[0] + far[0], near[1] + far[1]])
+                };
+                let ((a0, a1), (b0, b1)) = (out(a, -0.9), out(b, 0.9));
+                let rail = [high - 0.15, high + 0.95];
+                for (p, q) in [(a0, a1), (a1, b1), (b1, b0)] {
+                    self.wall(p, q, rail, Layer::Rail, [2.0, 1.0], 0.95);
+                }
+                self.quad(
+                    [a0, a1, b1, b0].map(|p| ([p[0], high, p[1]], [p[0] / 4.0, p[1] / 4.0])),
+                    Layer::Stone,
+                    0.8,
+                );
+            }
+        }
+        self.gable_roof(&own, half, t.high, Roof::Teal, WALL);
     }
 
     fn castle_tower(&mut self, t: &Thing) {
@@ -401,6 +457,11 @@ impl Mesh {
         for (r, y, layer) in floors {
             self.ring(m, [r, r], y, layer, 1.0, STRIPES);
         }
+        // Its door looks at the house, to the north.
+        let (z, wide) = (t.z - r - 0.06, 1.5);
+        let door = Layer::Door(Wall::White);
+        let (a, b) = ([t.x - wide, z], [t.x + wide, z]);
+        self.wall(a, b, [0.0, FLOOR], door, [1.0, 1.0], 1.0);
         let brim = [ledge - 0.5, ledge + 0.3];
         self.ring(m, [r * 1.07, r * 1.07], brim, Layer::Stone, 0.1, STRIPES);
         let flat = [ledge + 0.3, ledge + 0.3];
@@ -536,6 +597,9 @@ mod tests {
             Stand::Tower(Roof::Blue),
             Stand::Ruin,
             Stand::Rampart,
+            Stand::Gatehouse,
+            Stand::GateTower,
+            Stand::CastleHouse,
             Stand::Sprite(Sprite::Pine),
         ] {
             let mut m = Mesh::default();

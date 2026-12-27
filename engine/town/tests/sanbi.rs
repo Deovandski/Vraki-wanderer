@@ -70,9 +70,10 @@ fn moving_a_street_leaves_the_rest_of_the_city_alone() {
     assert!(share < 0.1, "{changed} of {} houses changed", before.len());
 }
 
-/// Every walk begins here (Deovandski, 2026-12-27), so it has to stay a good place to begin.
+/// Every walk begins here (Deovandski, 2026-12-27: the fountain in front, and the castle behind it), so it has to stay a
+/// good place to begin.
 #[test]
-fn one_comes_out_of_the_castle_and_sees_the_fountain() {
+fn a_walk_begins_at_the_fountain_in_front_of_the_castle() {
     let town = sanbi(&read("drafts/layouts/sanbi.json"), &country());
     let castle = town.spots.iter().find(|s| s.id == "sanbi-sanbi-castle");
     assert_eq!(
@@ -90,11 +91,22 @@ fn one_comes_out_of_the_castle_and_sees_the_fountain() {
         .expect("Sanbi has a fountain");
     let (dx, dz) = (fountain.x - x, fountain.z - z);
     assert!(
-        dx.hypot(dz) < 80.0,
+        (12.0..30.0).contains(&dx.hypot(dz)),
         "the fountain is {} m away",
         dx.hypot(dz)
     );
     assert!((dx.atan2(-dz) - yaw).abs() < 0.2, "one looks at it");
+    let castle = town.things.iter().find(|t| t.stand == Stand::CastleHouse);
+    let castle = castle.expect("the castle has its house");
+    let behind = (castle.x - x).atan2(z - castle.z);
+    assert!((behind - yaw).abs() < 0.4, "the castle is behind it");
+
+    // The gate stands open: one walks straight through it, from the square to the castle's door.
     let gate = town.things.iter().find(|t| t.stand == Stand::Gatehouse);
-    assert!(gate.is_some_and(|g| (g.x - x).hypot(g.z - z) < 8.0));
+    let gate = gate.expect("the castle has its gate");
+    for south in -5..12 {
+        let p = [gate.x, gate.z + south as f32];
+        assert!(town.solids.clear(p, 0.4), "{south} m south of the gate");
+        assert!(town.ground.at(p[0], p[1]).walkable());
+    }
 }

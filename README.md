@@ -38,6 +38,7 @@ The design is in [docs/ENGINE.md](docs/ENGINE.md), and why it is so in [docs/dec
 |---|---|
 | `cargo test --manifest-path engine/Cargo.toml` | Tests the engine |
 | `npm run engine` | Builds the engine for the browser, and the town files it reads, into `public/` |
+| `npm run time-keeper` | Fetches HusbandOutWorld's Time Keeper for the walk, into `public/` |
 | `npm run dev` | Live English site while editing (run `npm run engine` first) |
 | `npm run check` | Type check: TypeScript and `.astro` files |
 | `npm run build` | The engine, then the site in every language, into `_site/` |

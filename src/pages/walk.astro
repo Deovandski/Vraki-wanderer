@@ -10,6 +10,8 @@ import WalkKeys from '../components/WalkKeys.astro';
 const read = (file: string): string => (fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '{}');
 /** Made by `npm run engine`. Without it the page still builds, and says that there is no engine. */
 const engine: { name?: string } = JSON.parse(read('public/engine/engine.json'));
+/** Made by `npm run time-keeper`. */
+const watch = fs.existsSync('public/time-keeper/time-keeper.html');
 const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
 ---
 <Base title="Walk" section={SITE_NAME} description="Walk through the towns of Vraki in first person, in your browser. Every street and house comes from the maps of Vraki Atlas." bodyClass="page-walk">
@@ -26,7 +28,7 @@ const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
     </div>
 
     <div class="walk-sign">
-      <p><b data-walk="name" translate="no"></b> <span data-walk="time" translate="no"></span></p>
+      <p><b data-walk="name" translate="no"></b></p>
       <p data-walk="near" role="status" translate="no"></p>
       <button type="button" data-walk="leave" hidden>Leave this way</button>
     </div>
@@ -38,16 +40,22 @@ const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
       <div data-walk="debug-left"></div>
       <div data-walk="debug-right"></div>
     </div>
-    <ul class="walk-keys walk-keys-here" data-walk="keys"><WalkKeys debug /></ul>
+    <div class="walk-watch">
+      <div data-walk="time-keeper" data-here={watch ? '' : undefined} data-place="inline" data-panel="above" data-glow></div>
+      <span data-walk="time" translate="no"></span>
+    </div>
     <i class="walk-cross" data-walk="cross" aria-hidden="true"></i>
     <div class="walk-stick" data-walk="stick" aria-hidden="true"></div>
+    <div class="walk-foot">
+    <ul class="walk-keys walk-keys-here" data-walk="keys"><WalkKeys debug /></ul>
     <div class="walk-buttons">
       <button type="button" data-walk="esc">Menu <kbd class="with-keys">Esc</kbd></button>
       <button type="button" data-walk="travel-button">Travel <kbd class="with-keys">F</kbd></button>
       <button type="button" data-walk="run" aria-pressed="false">Run <kbd class="with-keys">Shift</kbd></button>
       <button type="button" data-walk="later">An hour later <kbd class="with-keys">T</kbd></button>
       <button type="button" data-walk="debug-button" aria-pressed="false">Debug <kbd class="with-keys">F3</kbd></button>
-      <button type="button" data-walk="full">Full screen</button>
+      <button type="button" data-walk="full">Full screen <kbd class="with-keys">Enter</kbd></button>
+    </div>
     </div>
 
     <dialog class="walk-map walk-menu" data-walk="menu" aria-labelledby="walk-menu-title">
@@ -58,7 +66,7 @@ const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
         <button type="button" data-walk="menu-travel">Travel <kbd class="with-keys">F</kbd></button>
         <button type="button" data-walk="menu-debug" aria-pressed="true">Debug screen <kbd class="with-keys">F3</kbd></button>
         <button type="button" data-walk="menu-keys" aria-pressed="true">List of keys <kbd class="with-keys">H</kbd></button>
-        <button type="button" data-walk="menu-full">Full screen</button>
+        <button type="button" data-walk="menu-full">Full screen <kbd class="with-keys">Enter</kbd></button>
       </form>
     </dialog>
 

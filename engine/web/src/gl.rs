@@ -1,6 +1,8 @@
 //! The WebGL 2 painter: one draw for the sky and the ground, and one for each square of the town in sight.
 
-use look::{Camera, LAYERS, LINES, Light, Scene, Square, TEXELS, palette, textures};
+use look::{
+    Camera, LAYERS, LINES, Light, MOON_SIZE, SUN_SIZE, Scene, Square, TEXELS, palette, textures,
+};
 use std::collections::{HashMap, hash_map::Entry};
 use town::Kind;
 use wasm_bindgen::{JsCast, JsValue};
@@ -43,6 +45,7 @@ pub struct GlPainter {
 
 const VIEW: [&str; 3] = ["eye", "ways", "view"];
 const LIGHT: [&str; 2] = ["haze", "sun"];
+const SKY: [&str; 5] = ["sky", "sun_at", "moon_at", "moon", "heavens"];
 
 impl GlPainter {
     pub fn new(canvas: HtmlCanvasElement) -> Result<GlPainter, JsValue> {
@@ -54,7 +57,13 @@ impl GlPainter {
             &gl,
             include_str!("shaders/ground.vert"),
             include_str!("shaders/ground.frag"),
-            &[&VIEW[..], &LIGHT[..], &["field", "sky", "tones", "kinds"]].concat(),
+            &[
+                &VIEW[..],
+                &LIGHT[..],
+                &["field", "tones", "kinds"],
+                &SKY[..],
+            ]
+            .concat(),
         )?;
         let things = Program::new(
             &gl,
@@ -156,7 +165,15 @@ impl GlPainter {
         let field = &scene.town.ground;
         let at = &self.ground.at;
         gl.uniform4f(at.get("field"), field.x0, field.z0, field.cell, 0.0);
-        gl.uniform3f(at.get("sky"), light.sky[0], light.sky[1], light.sky[2]);
+        let (sun_at, moon_at) = (light.sun_at, light.moon_at);
+        for (name, [x, y, z]) in SKY
+            .into_iter()
+            .zip([light.sky, sun_at, moon_at, light.moon])
+        {
+            gl.uniform3f(at.get(name), x, y, z);
+        }
+        let heavens = at.get("heavens");
+        gl.uniform4f(heavens, light.night, light.halo, MOON_SIZE, SUN_SIZE);
         gl.active_texture(Gl::TEXTURE0);
         gl.bind_texture(Gl::TEXTURE_2D, self.kinds.as_ref());
         gl.bind_vertex_array(Some(&self.empty));

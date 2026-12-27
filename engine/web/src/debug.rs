@@ -15,7 +15,7 @@ pub fn screen(w: &Wanderer) -> String {
     let town = &scene.town;
     let camera = w.camera();
     let [x, z] = w.walker.at;
-    let map = town.plan.on_map(x, z, w.metres_per_pixel);
+    let map = town.plan.on_map(x, z, w.heavens.metres_per_pixel);
     let unit = town.plan.layout(x, z);
     let degrees = w.walker.yaw.to_degrees().rem_euclid(360.0);
     let kind = town.ground.at(x as f32, z as f32);
@@ -52,8 +52,18 @@ pub fn screen(w: &Wanderer) -> String {
         ),
         (
             "clock",
-            format!("{}, day {}", w.clock.time(), w.clock.day + 1),
+            format!(
+                "{}, day {}, {}",
+                w.clock.time(),
+                w.clock.day + 1,
+                w.heavens.calendar.words(w.date())
+            ),
         ),
+        ("sky", {
+            let h = w.over();
+            let (sun, moon, lit) = (h.sun.height, h.moon.height, h.lit * 100.0);
+            format!("sun {sun:.0}° high, moon {moon:.0}° high and {lit:.0}% lit")
+        }),
         ("things", format!("{}", town.things.len())),
     ];
     let mut out = String::new();
@@ -81,7 +91,9 @@ fn looked_at(town: &Town, hit: Hit) -> Vec<Line> {
                 Stand::Tower(_) => "a tower".into(),
                 Stand::Ruin => "a ruin".into(),
                 Stand::Rampart => "a stretch of wall".into(),
-                Stand::Gatehouse => "a gatehouse".into(),
+                Stand::Gatehouse => "a gate".into(),
+                Stand::GateTower => "a gate tower".into(),
+                Stand::CastleHouse => "the castle's house".into(),
                 Stand::CastleTower => "a castle tower".into(),
                 Stand::Chimney => "a chimney".into(),
                 Stand::Fountain => "a fountain".into(),

@@ -83,7 +83,7 @@ pub const WOOD: u32 = 0xb86f50;
 /// Every window of the Atlas has this one colour.
 pub const WINDOW: u32 = 0x41587a;
 /// A lit window or lamp.
-pub const LAMPLIGHT: u32 = 0xfee761;
+pub const LAMPLIGHT: u32 = 0xffcf3f;
 
 /// Splits a colour into red, green and blue, from 0 to 1.
 pub fn rgb(c: u32) -> [f32; 3] {

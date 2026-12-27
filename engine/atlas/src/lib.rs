@@ -6,6 +6,7 @@
 //!
 //! Everything read here remembers where it came from: [`Origin`] is a file, a line and the Atlas's own words about it.
 
+mod daylight;
 mod layout;
 mod looks;
 mod roads;
@@ -13,6 +14,7 @@ mod scenery;
 mod view;
 mod world;
 
+pub use daylight::{Calendar, Heavens, Seen, Sky};
 pub use layout::{Exit, Frame, Layout, Origin, Part, Shape, Space, Spot};
 pub use looks::{Look, Looks};
 pub use roads::{End, OffRoad, Path, Paths, Stage, TravelRules};

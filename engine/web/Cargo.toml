@@ -11,6 +11,8 @@ crate-type = ["cdylib"]
 
 [dependencies]
 atlas = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
 look = { workspace = true }
 soft = { workspace = true }
 town = { workspace = true }

@@ -12,7 +12,7 @@ mod scene;
 mod textures;
 
 pub use camera::Camera;
-pub use light::Light;
+pub use light::{Light, MOON_SIZE, SUN_SIZE};
 pub use mesh::{Mesh, Vertex};
 pub use pick::{Hit, pick};
 pub use scene::{SQUARE, Scene, Square};

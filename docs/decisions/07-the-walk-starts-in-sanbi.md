@@ -1,12 +1,12 @@
 # 7. The walk starts in Sanbi, at the scale Deovandski settled
 
-**Decided by Deovandski, 2026-12-27:** "sanbi city right outside the castle door will always by the starting point by default." Earlier that day he said yes to Sanbi at about 26.9 metres a unit.
+**Decided by Deovandski, 2026-12-27:** "sanbi city right outside the castle door will always by the starting point by default." After a first look he chose the spot himself, with a picture: the fountain in front, and the castle behind it. Earlier that day he said yes to Sanbi at about 26.9 metres a unit.
 
 ## The start
 
-An address that names no place, or only `#sanbi`, begins in front of the castle's gate. The Atlas has that door: `castle-gate`, "in front of Sanbi's Fountain" (`drafts/sides.json`). So one comes out of it and sees the fountain. An address with another place or a spot in it still opens that.
+An address that names no place, or only `#sanbi`, begins on the square in front of the castle, 21 metres on the other side of Sanbi's Fountain, looking at it. So one sees the water, and behind it the wall, the gate, the house, the chimney and the towers. His picture was taken at the old scale, where the same spot of the layout lay close to the castle; at the new one it is 218 metres away, so the engine keeps the view and not the numbers. An address with another place or a spot in it still opens that.
 
-The castle follows the Atlas's plan of its grounds: the oval wall, the one red gate in the north, the long white house with its chimney at the east end, and the three striped towers in a row to the south. The plan has no scale, so its size in metres (122 by 75, wall to wall) is a rule of this engine. The gate stays shut, because "only the guards outside open it".
+The castle follows the Atlas's plan of its grounds: the oval wall, the one red gate in the north, the long white house with its chimney at the east end, the three striped towers in a row to the south, the paths between them, and flowers along the wall. The plan has no scale, so its size in metres (122 by 75, wall to wall) is a rule of this engine. The plan says that "only the guards outside open" the gate. There are no guards yet, so it stands open, and one can walk through the grounds.
 
 ## The scale
 

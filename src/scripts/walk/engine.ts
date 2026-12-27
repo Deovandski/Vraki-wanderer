@@ -23,7 +23,7 @@ export interface Wanderer {
 }
 interface Module {
   default(options: { module_or_path: string }): Promise<unknown>;
-  Wanderer: new (canvas: HTMLCanvasElement, webgl: boolean, scenery: string, looks: string, names: Record<string, string>, metresPerPixel: number) => Wanderer;
+  Wanderer: new (canvas: HTMLCanvasElement, webgl: boolean, scenery: string, looks: string, country: string, year: number, of: number) => Wanderer;
 }
 
 /** A place of the Atlas: public/world/places.json, written by engine/inspect/src/pack.rs. */
@@ -33,10 +33,8 @@ export interface Place {
 }
 export interface World {
   atlas: { repo: string; commit: string; date: string };
-  map: { size: [number, number]; metres_per_pixel: number };
+  map: { size: [number, number] };
   places: Place[];
-  /** Every place and landmark that has a name, by its id. */
-  names: Record<string, string>;
 }
 
 /** How many days it is from each ready place to each: public/world/days.json. */
@@ -66,13 +64,16 @@ export class Library {
   days = async (): Promise<Days> => (await this.get('days.json')).json() as Promise<Days>;
 
   /** The engine, on this canvas. Without WebGL 2 the processor paints, and `why` says what was wrong. */
-  async engine(name: string, canvas: (webgl: boolean) => HTMLCanvasElement, webgl: boolean, world: Promise<World>): Promise<{ wanderer: Wanderer; why?: unknown }> {
+  async engine(name: string, canvas: (webgl: boolean) => HTMLCanvasElement, webgl: boolean): Promise<{ wanderer: Wanderer; why?: unknown }> {
     const at = `${this.base}/engine/${name}`;
-    const [module, scenery, looks, { map, names }] = await Promise.all([
+    const [module, scenery, looks, country] = await Promise.all([
       (import(/* @vite-ignore */ `${at}.js`) as Promise<Module>).then(async (m) => { await m.default({ module_or_path: `${at}_bg.wasm` }); return m; }),
-      this.text('drafts/scenery.json'), this.text('drafts/pixel.json'), world,
+      this.text('drafts/scenery.json'), this.text('drafts/pixel.json'), this.text('country.json'),
     ]);
-    const make = (gl: boolean): Wanderer => new module.Wanderer(canvas(gl), gl, scenery, looks, names, map.metres_per_pixel);
+    // The Vraki day beside today, by UTC, as the Atlas's own map counts it.
+    const now = new Date(), year = now.getUTCFullYear();
+    const of = Math.floor((now.getTime() - Date.UTC(year, 0, 1)) / 86_400_000);
+    const make = (gl: boolean): Wanderer => new module.Wanderer(canvas(gl), gl, scenery, looks, country, year, of);
     if (webgl) {
       try {
         return { wanderer: make(true) };

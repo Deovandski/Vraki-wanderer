@@ -129,8 +129,12 @@ impl Soft {
                     } else {
                         0
                     };
-                    let c = self.ground[kind as usize][tone];
-                    mix(lit(c, light.sun, 1.0), light.haze, faded)
+                    if kind == Kind::Air {
+                        light.haze
+                    } else {
+                        let c = self.ground[kind as usize][tone];
+                        mix(lit(c, light.sun, 1.0), light.haze, faded)
+                    }
                 };
                 self.picture[i * 4..][..3].copy_from_slice(&bytes(c));
             }

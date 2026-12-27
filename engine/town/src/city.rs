@@ -109,7 +109,10 @@ fn fill_row(
             }
             taken.take(r, m, [w, d], turn);
             pave_around(r, m, [w, d], turn);
-            let floors = if row < 3 && dice.chance(0.3) { 2 } else { 1 };
+            let mut floors = if row < 3 && dice.chance(0.3) { 2 } else { 1 };
+            if r.plan.terraces.is_some() {
+                floors += 1; // "Tall, boarded" (the Atlas's `towerHouse`): there is little room on a step.
+            }
             // The front row's doors are on the street, and every other row's on the lane it has.
             let to_street = row == 0 || row.is_multiple_of(2);
             let stand = Stand::Building(Building {

@@ -43,7 +43,9 @@ impl Scene {
             .filter(|s| self.squares.contains_key(s))
             .filter(|(i, j)| {
                 let middle = |n: i32| (n as f32 + 0.5) * SQUARE;
-                camera.sees(middle(*i), middle(*j), REACH)
+                let here = [camera.eye[0], camera.eye[2]];
+                self.town.plan.in_reach(here, [middle(*i), middle(*j)])
+                    && camera.sees(middle(*i), middle(*j), REACH)
             })
             .map(|s| ((s.0 - cx).pow(2) + (s.1 - cz).pow(2), s))
             .collect();

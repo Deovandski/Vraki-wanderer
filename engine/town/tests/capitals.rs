@@ -117,6 +117,43 @@ fn trunk_people_light_the_streets_of_freeish_and_fost_lamps_those_of_forway() {
 }
 
 #[test]
+fn gandew_has_three_steps_around_its_mountain() {
+    let town = town("gandew");
+    let levels: Vec<_> = town.spots.iter().filter(|s| s.kind == "level").collect();
+    let names: Vec<_> = levels.iter().map(|s| s.name.as_str()).collect();
+    assert_eq!(names, ["Low Gandew", "Mid Gandew", "High Gandew"]);
+    let far = |p: town::V2| p[0].hypot(p[1]);
+    assert!(
+        levels
+            .windows(2)
+            .all(|l| far(l[0].at) > far(l[1].at) + 200.0)
+    );
+    // Beyond the edge of a step is nothing to stand on, and behind it is the mountain.
+    for l in &levels {
+        let out = |r: f32| [l.at[0], l.at[1] + r];
+        assert!(town.ground.at(out(20.0)[0], out(20.0)[1]).walkable());
+        assert!(!town.ground.at(out(112.0)[0], out(112.0)[1]).walkable());
+        assert!(!town.solids.clear(out(-6.5), 0.4), "{} is open", l.name);
+    }
+    // Everything stands on the step that the Atlas draws it on.
+    let on = |id: &str| {
+        let spot = town.spots.iter().find(|s| s.id == id).unwrap();
+        let same = |l: &&&town::Mark| town.plan.in_reach(l.at, spot.at);
+        levels.iter().find(same).unwrap().name.as_str()
+    };
+    assert_eq!(on("gandew-grand-hall"), "High Gandew");
+    assert_eq!(on("gandew-medium-pit"), "Mid Gandew");
+    assert_eq!(on("gandew-low-pit"), "Low Gandew");
+    assert_eq!(on("gandew-sandal-rack-hostel"), "Low Gandew");
+    // The way back to the drawing leads to where the Atlas has it, left to right.
+    let hall = find(&town, Stand::GrandHall);
+    let [x, _] = town.plan.layout(f64::from(hall.x), f64::from(hall.z));
+    assert!((x - 372.0).abs() < 12.0, "{x}");
+    let found: Vec<_> = town::check(&town).into_iter().map(|f| f.what).collect();
+    assert!(found.is_empty(), "{found:?}");
+}
+
+#[test]
 fn smaller_landmarks_stand_as_the_atlas_draws_them() {
     for (id, stand) in [
         ("sweetlake", Stand::Hive),

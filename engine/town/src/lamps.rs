@@ -6,7 +6,7 @@
 //! In Freeish it is the Trunk People who light the streets, from old Soul Wood trees "amongst the roads" (the World
 //! Lore, Beasts.md and Kingdoms.md).
 
-use crate::geometry::walk;
+use crate::geometry::{gap, nearest_on, walk};
 use crate::raise::{BODY, Mark, Raising};
 use crate::solid::Solids;
 use crate::thing::{Sprite, Stand, Thing};
@@ -46,7 +46,10 @@ pub(crate) fn light(r: &mut Raising<'_>, spots: &[Mark]) {
                 && spots
                     .iter()
                     .filter_map(|m| m.begin)
-                    .all(|(from, _)| (from[0] - at[0]).hypot(from[1] - at[1]) > 9.0)
+                    .all(|(from, sight)| {
+                        let near = nearest_on(&[from, sight], *at);
+                        gap(from, *at) > 9.0 && near.is_none_or(|n| n.1 > 4.0)
+                    })
                 && lamps
                     .iter()
                     .all(|l| (l.x - at[0]).hypot(l.z - at[1]) > APART * 0.4)

@@ -82,6 +82,16 @@ assert.match(w.near(), /\tboat\t/, `who comes from ${boat} arrives by boat`);
 const [x, z] = w.at();
 w.stand(1e6, 1e6, 0);
 assert.deepEqual([...w.at()].slice(0, 2), [x, z], 'nobody stands outside of the world');
+// Gandew is drawn from the front. Its three steps are rings here, and every spot still has its place in the drawing.
+w.open(world('drafts/layouts/gandew.json'), world('views/gandew.json'), undefined, () => 0);
+const drawn = (JSON.parse(world('views/gandew.json')) as { points: { id: string; at: [number, number] }[] }).points;
+for (const [id, , kind, u, v] of w.spots().trimEnd().split('\n').map((l) => l.split('\t'))) {
+  assert.ok(w.visit(id), `one can go to ${id}`);
+  w.paint();
+  const at = drawn.find((p) => p.id === id)?.at;
+  if (kind !== 'level') assert.ok(at && Math.hypot(Number(u) - at[0], Number(v) - at[1]) < 26, `${id} is at ${u}, ${v} and drawn at ${at}`);
+}
+w.open(world('drafts/layouts/cocona-island.json'), world('views/cocona-island.json'), boat, () => 0);
 const spots = w.spots().trimEnd().split('\n').map((l) => l.split('\t'));
 assert.ok(spots.length > 3 && spots.every((s) => s.length === 7 && s.slice(3).every((n) => Number.isFinite(Number(n)))), 'every spot has its two places on the maps');
 for (const [id, name] of spots) {

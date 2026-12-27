@@ -24,6 +24,7 @@ mod plan;
 mod plants;
 mod raise;
 mod solid;
+mod terraces;
 mod thing;
 
 pub use check::{Finding, check};

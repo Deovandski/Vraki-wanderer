@@ -50,6 +50,9 @@ impl Solid {
             | Stand::Palace
             | Stand::BrickCastle
             | Stand::Castle(_)
+            | Stand::GrandHall
+            | Stand::Crag { .. }
+            | Stand::MountainDoor
             | Stand::Rampart
             | Stand::Pyramid
             | Stand::SmartLadies

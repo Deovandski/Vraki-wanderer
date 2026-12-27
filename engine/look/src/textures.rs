@@ -85,6 +85,10 @@ pub enum Layer {
     GreenLeaves,
     /// The same from below.
     GreenBelow,
+    /// The brown rock of Gandew's mountain, in long ribs.
+    Crag,
+    /// The same under snow.
+    ColdCrag,
     /// Somebody in the street: which look they have, which foot is in front, and whether one sees their back.
     Person(u8, bool, bool),
     /// A flat picture.
@@ -98,7 +102,7 @@ const PLAIN: usize = 3 * WALLS + ROOFS;
 const PEOPLE: usize = 4 * LOOKS as usize;
 
 /// How many textures there are.
-pub const LAYERS: usize = PLAIN + 37 + PEOPLE + Sprite::ALL.len();
+pub const LAYERS: usize = PLAIN + 39 + PEOPLE + Sprite::ALL.len();
 
 impl Layer {
     /// Its place in [`textures`].
@@ -142,10 +146,12 @@ impl Layer {
             Layer::OldBark => PLAIN + 34,
             Layer::GreenLeaves => PLAIN + 35,
             Layer::GreenBelow => PLAIN + 36,
+            Layer::Crag => PLAIN + 37,
+            Layer::ColdCrag => PLAIN + 38,
             Layer::Person(look, step, back) => {
-                PLAIN + 37 + 4 * (look % LOOKS) as usize + 2 * back as usize + step as usize
+                PLAIN + 39 + 4 * (look % LOOKS) as usize + 2 * back as usize + step as usize
             }
-            Layer::Sprite(s) => PLAIN + 37 + PEOPLE + s as usize,
+            Layer::Sprite(s) => PLAIN + 39 + PEOPLE + s as usize,
         }
     }
 }
@@ -392,6 +398,24 @@ fn tastyleaf(on: &mut Draw<'_>) {
     });
     on(Layer::GreenBelow, &|p| {
         leaves(p, [0x265c42, 0x327a4c, 0x1c4632]);
+    });
+    let ribs = |p: &mut Page<'_>, [mid, light, dark, line]: [u32; 4]| {
+        p.each(|x, y| {
+            let lean = x + ((y as f32 * 0.196).sin() * 2.0) as i32;
+            Some(match lean.rem_euclid(16) {
+                0 | 1 => line,
+                2..=4 => dark,
+                8..=10 if (y / 3 + x / 4) % 5 != 0 => light,
+                _ if (x * 5 + y * 3) % 37 == 0 => dark,
+                _ => mid,
+            })
+        });
+    };
+    on(Layer::Crag, &|p| {
+        ribs(p, [0x9a7343, 0xb0864f, 0x8a6238, 0x75522e])
+    });
+    on(Layer::ColdCrag, &|p| {
+        ribs(p, [0xdfe8f2, 0xffffff, 0xb8c8da, 0x8f9cb4])
     });
     on(Layer::OldBark, &|p| {
         p.each(|x, y| {

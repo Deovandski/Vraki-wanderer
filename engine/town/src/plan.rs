@@ -1,6 +1,7 @@
 //! From an Atlas layout's own units to metres on the ground, and back to the world map.
 
 use crate::geometry::V2;
+use crate::terraces::Terraces;
 use atlas::{Layout, Point, Refused, Space, View};
 
 /// How one town's coordinates become metres. It is the only place in the engine where a scale lives.
@@ -19,6 +20,8 @@ pub struct Plan {
     space: Space,
     /// A village's spot on the world map.
     at: Point,
+    /// The steps of a town that is cut into a mountain.
+    pub(crate) terraces: Option<Terraces>,
 }
 
 /// A scale that Deovandski has settled and the Atlas doesn't have yet: the place, what the Atlas still says, and his
@@ -45,9 +48,6 @@ impl Plan {
     pub fn new(layout: &Layout, view: Option<&View>) -> Result<Plan, Refused> {
         let f = &layout.frame;
         let refuse = |why: &str| Err(Refused(format!("{}: {why}", layout.id)));
-        if f.view != "top" {
-            return refuse("it is drawn from the front, so there is no street plan to walk on");
-        }
         let [x0, y0, x1, y1] = f.bounds;
         let Some(metres) = f.metres_per_unit.filter(|m| *m > 0.0) else {
             return refuse("the Atlas has no scale for it yet (frame.metres_per_unit is empty)");
@@ -57,6 +57,13 @@ impl Plan {
             .find(|r| r.place == layout.id && r.instead_of == metres);
         let metres = ruling.map_or(metres, |r| r.metres);
         let ruled = ruling.map(|r| r.words);
+        let terraces = if f.view == "top" {
+            None
+        } else if let Some(t) = Terraces::read(layout, metres) {
+            Some(t)
+        } else {
+            return refuse("it is drawn from the front, and has no levels to walk on");
+        };
         match f.space {
             Space::Picture => refuse("its layout is measured on a picture, not on the map"),
             Space::World => Ok(Plan {
@@ -66,6 +73,7 @@ impl Plan {
                 country: ([0.0, 0.0], USUAL_REACH),
                 space: f.space,
                 at: [0.0, 0.0],
+                terraces,
             }),
             Space::Local => {
                 let Some(at) = f.at else {
@@ -83,6 +91,7 @@ impl Plan {
                     country,
                     space: f.space,
                     at,
+                    terraces,
                 })
             }
         }
@@ -90,6 +99,9 @@ impl Plan {
 
     /// A layout point in town metres.
     pub fn ground(&self, p: Point) -> V2 {
+        if let Some(t) = &self.terraces {
+            return t.ground(p);
+        }
         [
             ((p[0] - self.origin[0]) * self.metres) as f32,
             ((p[1] - self.origin[1]) * self.metres) as f32,
@@ -98,6 +110,9 @@ impl Plan {
 
     /// Town metres as a layout point.
     pub fn layout(&self, x: f64, z: f64) -> Point {
+        if let Some(t) = &self.terraces {
+            return t.layout([x as f32, z as f32]);
+        }
         [
             x / self.metres + self.origin[0],
             z / self.metres + self.origin[1],
@@ -137,6 +152,13 @@ impl Plan {
             self.at[0] + dx / far * pixels,
             self.at[1] + dz / far * pixels,
         ]
+    }
+
+    /// Could somebody at one spot see the other at all? Not from one step of a mountain to another.
+    pub fn in_reach(&self, a: V2, b: V2) -> bool {
+        self.terraces
+            .as_ref()
+            .is_none_or(|t| t.level(a) == t.level(b))
     }
 
     /// Is the layout measured in metres already? True for every village.

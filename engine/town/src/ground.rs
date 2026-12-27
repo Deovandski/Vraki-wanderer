@@ -32,11 +32,15 @@ pub enum Kind {
     Green,
     Field,
     Paving,
+    /// The red stones of Gandew.
+    RedStone,
+    /// Nothing at all: beyond the edge of a step that is cut into a mountain.
+    Air,
 }
 
 impl Kind {
     /// Every kind, in the order of its number.
-    pub const ALL: [Kind; 24] = [
+    pub const ALL: [Kind; 26] = [
         Kind::Water,
         Kind::HotWater,
         Kind::Reeds,
@@ -61,6 +65,8 @@ impl Kind {
         Kind::Green,
         Kind::Field,
         Kind::Paving,
+        Kind::RedStone,
+        Kind::Air,
     ];
 
     /// The kind an Atlas scenery letter stands for.
@@ -84,9 +90,9 @@ impl Kind {
         }
     }
 
-    /// Water of any kind.
+    /// Water of any kind, or thin air: nothing can be built on it.
     pub const fn wet(self) -> bool {
-        matches!(self, Kind::Water | Kind::HotWater | Kind::Reeds)
+        matches!(self, Kind::Water | Kind::HotWater | Kind::Reeds | Kind::Air)
     }
 
     /// Can one stand on it?
@@ -96,7 +102,7 @@ impl Kind {
 
     /// The country around a town, as against what the town laid.
     pub const fn country(self) -> bool {
-        (self as u8) < Kind::Shore as u8
+        (self as u8) < Kind::Shore as u8 || matches!(self, Kind::RedStone)
     }
 
     /// Its name on the debug screen.
@@ -126,6 +132,8 @@ impl Kind {
             Kind::Green => "green",
             Kind::Field => "field",
             Kind::Paving => "paving",
+            Kind::RedStone => "red stone",
+            Kind::Air => "thin air",
         }
     }
 }

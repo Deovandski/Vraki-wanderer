@@ -14,7 +14,7 @@ uniform vec3 sun_at, moon_at, moon;  // the ways to them, and the moon's colour
 uniform vec4 heavens;                // how much night, the halo of the moon, the size of the moon, the size of the sun
 uniform vec4 clouds;                 // their colour, and how much of the sky they cover
 uniform vec2 drift;                  // how far they have drifted
-uniform vec3 tones[72];
+uniform vec3 tones[78];
 uniform usampler2D kinds;
 out vec4 colour;
 
@@ -97,6 +97,10 @@ void main() {
   ivec2 cell = ivec2(floor((texel / 4.0 + wobble - field.xy) / field.z));
   cell = clamp(cell, ivec2(0), textureSize(kinds, 0) - 1);
   int kind = int(texelFetch(kinds, cell, 0).r);
+  if (kind == 25) {  // Kind::Air: one looks past the edge
+    colour = vec4(haze, 1.0);
+    return;
+  }
   uint blade = chance(ivec2(floor(at.x * 2.0), texel.y)) & 255u;
   int tone = deep > 90.0 ? 0 : blade < 22u ? 1 : blade > 236u ? 2 : 0;
   colour = vec4(mix(tones[kind * 3 + tone] * sun, haze, faded), 1.0);

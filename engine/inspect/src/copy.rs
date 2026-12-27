@@ -114,7 +114,11 @@ fn collect(folder: &Path) -> Result<Copies, String> {
 }
 
 fn ready(folder: &Path) -> Result<BTreeSet<String>, String> {
-    let all = every(&Files::open(folder)?, |_, r| r.ready())?;
+    let files = Files::open(folder)?;
+    files.world()?;
+    files.paths()?;
+    files.travel_rules()?;
+    let all = every(&files, |_, r| r.ready())?;
     Ok(all
         .into_iter()
         .filter_map(|(id, yes)| yes.then_some(id))

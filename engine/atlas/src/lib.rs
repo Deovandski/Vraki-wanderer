@@ -8,15 +8,17 @@
 
 mod layout;
 mod looks;
+mod roads;
 mod scenery;
 mod view;
 mod world;
 
 pub use layout::{Exit, Frame, Layout, Origin, Part, Shape, Space, Spot};
 pub use looks::{Look, Looks};
+pub use roads::{End, OffRoad, Path, Paths, Stage, TravelRules};
 pub use scenery::{Scenery, is_wet};
 pub use view::View;
-pub use world::{MapPlace, WorldMap};
+pub use world::{Circle, MapPlace, WorldMap};
 
 /// A point or a corner: x to the east, y to the south, in whatever units its file uses.
 pub type Point = [f64; 2];

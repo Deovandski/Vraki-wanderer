@@ -1,7 +1,9 @@
-//! Packs the Atlas's files for the website: the same files under the same names, and a list of the places.
+//! Packs the Atlas's files for the website: the same files under the same names, a list of the places, and how many days
+//! it is from each to each.
 
 use crate::check::{Raised, every};
 use crate::files::Files;
+use roads::Roads;
 use serde_json::{Value, json};
 use std::fs;
 use std::path::Path;
@@ -40,7 +42,24 @@ pub fn pack(atlas: &Path, to: &Path) -> Result<(), String> {
     }
     carry(atlas, to, "drafts/scenery.json")?;
     carry(atlas, to, "drafts/pixel.json")?;
-    let ready = places.values().filter(|p| p["ready"] == true).count();
+    let ready: Vec<&String> = places
+        .iter()
+        .filter(|(_, p)| p["ready"] == true)
+        .map(|(id, _)| id)
+        .collect();
+    let roads = Roads::new(&world, &files.paths()?, &files.travel_rules()?);
+    let days: Vec<Vec<u32>> = ready
+        .iter()
+        .map(|from| {
+            let days = roads.days_from(from);
+            ready
+                .iter()
+                .map(|to| days.get(to.as_str()).copied().unwrap_or(0))
+                .collect()
+        })
+        .collect();
+    write(to, "days.json", &json!({ "places": ready, "days": days }))?;
+    let ready = ready.len();
     let index = json!({
         "atlas": { "repo": version["repo"], "commit": version["commit"], "date": version["date"] },
         "map": { "size": world.size, "metres_per_pixel": world.metres_per_pixel() },
@@ -68,6 +87,10 @@ fn place(id: &str, r: &Raised, on_map: Option<&atlas::MapPlace>, picture: bool) 
         _ => out["why"] = json!(r.why_not()),
     }
     out
+}
+
+fn write(to: &Path, name: &str, what: &Value) -> Result<(), String> {
+    fs::write(to.join(name), what.to_string()).map_err(|e| format!("{name}: {e}"))
 }
 
 /// Copies one file, if there is one.

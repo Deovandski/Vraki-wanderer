@@ -1,0 +1,13 @@
+[package]
+name = "roads"
+description = "How many days it is from one place of the world to another."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+atlas = { workspace = true }
+
+[lints]
+workspace = true

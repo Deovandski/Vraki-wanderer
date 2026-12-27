@@ -24,6 +24,17 @@ pub struct MapPlace {
     pub y: f64,
 }
 
+/// A circle on a road: a stop, or the end of a day's stage.
+#[derive(Debug, Clone, Deserialize)]
+pub struct Circle {
+    /// Its number, which the roads go by.
+    pub id: u32,
+    /// Map pixels from the west edge.
+    pub x: f64,
+    /// Map pixels from the north edge.
+    pub y: f64,
+}
+
 /// The part of the world map this engine reads.
 #[derive(Debug, Clone, Deserialize)]
 pub struct WorldMap {
@@ -35,6 +46,9 @@ pub struct WorldMap {
     /// Village markers without one.
     #[serde(default)]
     pub unnamed: Vec<MapPlace>,
+    /// The circles on the roads.
+    #[serde(default)]
+    pub circles: Vec<Circle>,
 }
 
 impl WorldMap {

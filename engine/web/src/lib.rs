@@ -236,6 +236,28 @@ impl Wanderer {
         out
     }
 
+    /// The whole country from above, one pixel for every so many cells of the Atlas's scenery: like
+    /// [`Wanderer::ground_map`], the size first and then four bytes a pixel.
+    pub fn country_map(&self, step: usize) -> Vec<u8> {
+        let (w, h) = self.country.scenery.size();
+        let step = step.max(1);
+        let (across, down) = (w / step, h / step);
+        let mut out = Vec::with_capacity(8 + across * down * 4);
+        out.extend((across as u32).to_le_bytes());
+        out.extend((down as u32).to_le_bytes());
+        for j in 0..down {
+            for i in 0..across {
+                let letter = self
+                    .country
+                    .scenery
+                    .cell((i * step + step / 2) as i64, (j * step + step / 2) as i64);
+                let c = look::palette::ground(town::Kind::of_letter(letter))[0];
+                out.extend([(c >> 16) as u8, (c >> 8) as u8, c as u8, 255]);
+            }
+        }
+        out
+    }
+
     /// The nearest named spot or way out within reach: its id, its name, its kind and the places it leads to, divided by
     /// tabs. Empty when there is none.
     pub fn near(&self) -> String {

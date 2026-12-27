@@ -1,7 +1,9 @@
 // The walk: src/pages/walk.astro. Nothing is fetched until somebody presses Walk, but for the list of places.
 import { t } from '../i18n';
+import { load, save } from '../saved';
 import { Controls } from './controls';
 import { DebugScreen } from './debug';
+import { KEYS, type Pressed } from './keys';
 import { Library, type Place, type Wanderer, type World } from './engine';
 import { Minimap } from './minimap';
 import { Travel } from './travel';
@@ -82,6 +84,20 @@ class Walk {
     calm.addEventListener('change', () => this.wanderer.steady(calm.matches));
     new ResizeObserver(() => this.fit()).observe(stage);
     this.buttons();
+    const saved = load();
+    this.showDebug(saved.debug ?? true);
+    this.showKeys(saved.keys ?? true);
+  }
+
+  private showDebug(on: boolean): void {
+    this.debug.on = on;
+    for (const b of ['debug-button', 'menu-debug']) $(b).setAttribute('aria-pressed', String(on));
+    for (const line of stage.querySelectorAll<HTMLElement>('[data-debug-key]')) line.hidden = !on;
+  }
+
+  private showKeys(on: boolean): void {
+    $('keys').hidden = !on;
+    $('menu-keys').setAttribute('aria-pressed', String(on));
   }
 
   /** Goes to a place: from another one, or to a spot in it. */
@@ -175,7 +191,8 @@ class Walk {
     this.last = now;
     const i = this.controls.intent;
     const started = performance.now();
-    this.wanderer.go(seconds, i.ahead, i.aside, i.turn, i.run);
+    // The world stands still behind the menu and the maps.
+    if (!document.querySelector('dialog[open]')) this.wanderer.go(seconds, i.ahead, i.aside, i.turn, i.run);
     this.wanderer.paint();
     this.debug.frame(now, performance.now() - started);
     if (now - this.slow > 120) {
@@ -210,7 +227,7 @@ class Walk {
     const map = (): void => {
       this.controls.letGo();
       if (document.pointerLockElement) document.exitPointerLock();
-      dialog.showModal();
+      if (!dialog.open) dialog.showModal();
       this.map.paint($<HTMLCanvasElement>('whole-map'), true);
     };
     const travel = (): void => {
@@ -219,9 +236,26 @@ class Walk {
       this.travel.open(this.place!.id, this.wayOut).catch(failed);
     };
     const debug = (): void => {
-      this.debug.on = !this.debug.on;
-      $('debug-button').setAttribute('aria-pressed', String(this.debug.on));
+      this.showDebug(!this.debug.on);
+      save({ debug: this.debug.on });
     };
+    // Esc is the menu. A browser that holds the mouse keeps that key for itself and only lets the mouse go, so the menu
+    // opens then too, unless something else here let it go.
+    const menu = $<HTMLDialogElement>('menu');
+    const pause = (): void => {
+      if (!this.walking || document.querySelector('dialog[open]')) return;
+      this.controls.letGo();
+      if (document.pointerLockElement) document.exitPointerLock();
+      menu.showModal();
+    };
+    document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement && document.hasFocus()) pause(); });
+    $('esc').addEventListener('click', pause);
+    const from = (what: string, does: () => void): void => $(what).addEventListener('click', () => { menu.close(); does(); });
+    from('menu-map', map);
+    from('menu-travel', travel);
+    from('menu-full', () => full());
+    $('menu-debug').addEventListener('click', debug);
+    $('menu-keys').addEventListener('click', () => list());
     const compare = (): void => { this.map.raised = !this.map.raised; if (dialog.open) this.map.paint($<HTMLCanvasElement>('whole-map'), true); };
     $('minimap-button').addEventListener('click', map);
     $('travel-button').addEventListener('click', travel);
@@ -231,23 +265,25 @@ class Walk {
     press('run', () => { this.controls.running = !this.controls.running; $('run').setAttribute('aria-pressed', String(this.controls.running)); });
     press('later', () => this.wanderer.pass(1));
     $('compare').addEventListener('click', compare);
-    $('full').addEventListener('click', () => void (document.fullscreenElement ? document.exitFullscreen() : stage.requestFullscreen?.()));
-    $('full').hidden = !stage.requestFullscreen;
-    const keys: Record<string, () => void> = {
-      F3: debug, Backquote: debug, KeyM: map, KeyF: travel, KeyT: () => this.wanderer.pass(1),
-      KeyG: () => { if (this.debug.on) compare(); },
-      KeyC: () => { if (this.debug.on) this.compare(); },
-      KeyP: () => { if (this.debug.on) this.swap(!this.webgl); },
+    const full = (): void => void (document.fullscreenElement ? document.exitFullscreen() : stage.requestFullscreen?.());
+    $('full').addEventListener('click', full);
+    $('full').hidden = $('menu-full').hidden = !stage.requestFullscreen;
+    const list = (): void => { this.showKeys(!!$('keys').hidden); save({ keys: !$('keys').hidden }); };
+    const does: Record<Pressed, () => void> = {
+      menu: pause, map, travel, debug, keys: list, later: () => this.wanderer.pass(1),
+      ground: compare, painter: () => this.swap(!this.webgl), compare: () => this.compare(),
     };
     addEventListener('keydown', (e) => {
       if (!this.walking || e.repeat || e.ctrlKey || e.altKey || e.metaKey) return;
-      if (e.code === 'KeyM' && dialog.open) return dialog.close();
-      if (dialog.open || document.querySelector('dialog[open]') || !keys[e.code]) return;
+      const key = KEYS.get(e.code);
+      if (!key || !(key.does in does) || (key.debug && !this.debug.on)) return;
+      if (key.does === 'map' && dialog.open) return dialog.close();
+      if (document.querySelector('dialog[open]')) return;
       e.preventDefault();
-      keys[e.code]();
+      does[key.does as Pressed]();
     });
     addEventListener('hashchange', () => { const a = address(); if (a.id !== this.place?.id || a.spot) void this.go(a.id, undefined, a.spot).catch(failed); });
-    for (const d of [dialog, $<HTMLDialogElement>('travel')]) d.addEventListener('close', () => stage.focus({ preventScroll: true }));
+    for (const d of [dialog, menu, $<HTMLDialogElement>('travel')]) d.addEventListener('close', () => stage.focus({ preventScroll: true }));
   }
 }
 

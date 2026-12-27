@@ -94,6 +94,23 @@ impl Town {
             .map_or(self.country, |l| l.source)
     }
 
+    /// Where one stands, and which way one looks, who comes here through `door`: from a place, by the road it lies on,
+    /// or out of one of the town's own buildings, by the id of its spot.
+    pub fn arrive(&self, door: &str) -> Option<(V2, f32)> {
+        let facing = |from: V2, to: V2| (to[0] - from[0]).atan2(from[1] - to[1]);
+        if let Some(e) = self
+            .exits
+            .iter()
+            .find(|e| e.leads.iter().any(|l| l == door))
+        {
+            return Some((e.at, facing(e.at, self.start.0)));
+        }
+        let spot = self.spots.iter().find(|s| s.id == door)?;
+        let house = self.things.iter().find(|t| t.source == spot.source);
+        let yaw = house.map_or(self.start.1, |t| facing([t.x, t.z], spot.at));
+        Some((spot.at, yaw))
+    }
+
     /// The file a source is in.
     pub fn file(&self, id: SourceId) -> String {
         match self.source(id).part {

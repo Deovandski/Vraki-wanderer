@@ -56,7 +56,8 @@ Metres. x to the east, z to the south, y up. A turn of 0 looks north and goes cl
 | Read another file of the Atlas | A reader in `engine/atlas`, its name in `WANTED` (`inspect/src/copy.rs`), and a test with half a file |
 | Change a colour | The Atlas's palette in `look/src/palette.rs` |
 | Add a line to the debug screen | `web/src/debug.rs` |
-| Add a key, a button or anything else around the picture | `src/pages/walk.astro` and `src/scripts/walk/`. The engine has no words and knows no keys |
+| Add a key | One line in `src/scripts/walk/keys.ts`, and what it does in `main.ts`. The list on the screen follows by itself |
+| Add a button or anything else around the picture | `src/pages/walk.astro` and `src/scripts/walk/`. The engine has no words and knows no keys |
 
 ## When a picture looks wrong
 

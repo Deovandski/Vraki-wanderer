@@ -75,13 +75,13 @@ impl Wanderer {
         })
     }
 
-    /// Raises a town and stands the walker in it: at the way in from `from`, a place's id, or at its start.
+    /// Raises a town and stands the walker in it: where `door` leads (`town::Town::arrive`), or at its start.
     /// `now` tells the time in milliseconds.
     pub fn open(
         &mut self,
         layout: &str,
         view: Option<String>,
-        from: Option<String>,
+        door: Option<String>,
         now: &js_sys::Function,
     ) -> Result<(), JsValue> {
         let time = || {
@@ -97,8 +97,7 @@ impl Wanderer {
             .transpose()
             .map_err(words)?;
         let town = town::raise(&layout, view.as_ref(), &self.country).map_err(words)?;
-        let way_in = from.and_then(|f| town.exits.iter().find(|e| e.leads.contains(&f)));
-        let (at, yaw) = way_in.map_or(town.start, |e| (e.at, inward(e, &town)));
+        let (at, yaw) = door.and_then(|d| town.arrive(&d)).unwrap_or(town.start);
         self.walker = Walker::new(at.map(f64::from), f64::from(yaw));
         let scene = Scene::new(town);
         match &mut self.painter {
@@ -351,10 +350,4 @@ fn painter(canvas: HtmlCanvasElement, webgl: bool) -> Result<Painter, JsValue> {
         .ok_or("this browser has no canvas")?
         .dyn_into()?;
     Ok(Painter::Soft(Box::new(Soft::new(width)), context))
-}
-
-/// From a way in, towards the middle of the town.
-fn inward(e: &Mark, town: &town::Town) -> f32 {
-    let to = town.start.0;
-    (to[0] - e.at[0]).atan2(e.at[1] - to[1])
 }

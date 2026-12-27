@@ -1,4 +1,6 @@
-// Keys, mouse and thumbs, turned into what the walker wants. Nothing here knows about the engine.
+// Keys, mouse and thumbs, turned into what the walker wants. Nothing here knows about the engine. Which key does what is in
+// keys.ts.
+import { KEYS, type Held } from './keys';
 
 /** What the walker should do now: ahead and aside from -1 to 1, turning in radians a second. */
 export interface Intent { ahead: number; aside: number; turn: number; run: boolean }
@@ -19,14 +21,9 @@ const MOUSE = 0.0026;        // radians for a pixel of the mouse
 const THUMB = 0.0075;        // and of a thumb
 const REACH = 52;            // how far the left thumb goes, in pixels
 
-const KEYS: Record<string, string> = {
-  KeyW: 'ahead', ArrowUp: 'ahead', KeyS: 'back', ArrowDown: 'back', KeyA: 'left', KeyD: 'right',
-  ArrowLeft: 'turnLeft', KeyQ: 'turnLeft', ArrowRight: 'turnRight', KeyE: 'turnRight', ShiftLeft: 'run', ShiftRight: 'run',
-};
-
 export class Controls {
   private o: Options;
-  private held = new Set<string>();
+  private held = new Set<string>(); // the keys' codes, so that letting go of one of two that do the same stops nothing
   private thumb = { id: -1, x: 0, y: 0, ahead: 0, aside: 0 };
   private drag = { id: -1, x: 0, y: 0 };
   /** The Run button, for thumbs. */
@@ -46,12 +43,13 @@ export class Controls {
   }
 
   get intent(): Intent {
-    const on = (k: string): number => (this.held.has(k) ? 1 : 0);
+    const down = new Set([...this.held].map((code) => KEYS.get(code)!.does));
+    const on = (k: Held): number => (down.has(k) ? 1 : 0);
     return {
       ahead: on('ahead') - on('back') + this.thumb.ahead,
       aside: on('right') - on('left') + this.thumb.aside,
       turn: (on('turnRight') - on('turnLeft')) * TURN,
-      run: this.held.has('run') || this.running,
+      run: down.has('run') || this.running,
     };
   }
 
@@ -63,11 +61,11 @@ export class Controls {
   }
 
   private key(e: KeyboardEvent, down: boolean): void {
-    const what = KEYS[e.code];
+    const what = KEYS.get(e.code);
     // A key goes to the walk only when no field, button or menu has it, and never with Ctrl, Alt or the Windows key.
     const target = e.target instanceof Element ? e.target : null;
     if (!what || (down && (!this.o.on() || e.ctrlKey || e.altKey || e.metaKey || target?.closest('input, select, textarea, dialog')))) return;
-    if (down) this.held.add(what); else this.held.delete(what);
+    if (down) this.held.add(e.code); else this.held.delete(e.code);
     if (down && e.code.startsWith('Arrow')) e.preventDefault(); // the page would scroll
   }
 

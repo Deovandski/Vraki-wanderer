@@ -17,7 +17,7 @@ Deovandski, 2026-12-06: "on the original repo owned by Deovandski, any changes p
 
 ## The engine
 Read [docs/ENGINE.md](docs/ENGINE.md) before touching `engine/`, and [docs/decisions/](docs/decisions/README.md) before changing how it works. In short:
-- **One crate, one job,** in the order `atlas`, `town`, `look`, `soft`, `walk`, `web`, `inspect`. A crate never reaches for one after it. `town` knows no colours, `look` no browser.
+- **One crate, one job,** in the order `atlas`, `roads`, `town`, `look`, `soft`, `walk`, `web`, `inspect`. A crate never reaches for one after it. `town` knows no colours, `look` no browser.
 - **Data flows one way.** Never make the Atlas, HusbandOutWorld or a game wait for something here, and never run anything of the Atlas's. A new file of the Atlas is read in `engine/atlas`, copied by the daily copy, and refused by name when it's broken.
 - **Chance comes from a name** ([decision 4](docs/decisions/04-names-not-dice.md)): `Dice::new("cocona-island/house-12")`. Never one run of dice for many things, never the clock, never the browser's random numbers.
 - **Everything has a source.** A thing that stands in a town says which item of the Atlas it is, or which rule here made it. No rule of this engine is lore, and the debug screen says which is which.

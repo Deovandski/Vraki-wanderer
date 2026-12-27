@@ -284,6 +284,11 @@ impl Wanderer {
         self.clock.time()
     }
 
+    /// Which day of the journey it is. The first is 1.
+    pub fn day(&self) -> u32 {
+        self.clock.day + 1
+    }
+
     /// Moves the clock on by some hours.
     pub fn pass(&mut self, hours: f64) {
         self.clock.pass(hours);

@@ -12,6 +12,7 @@ atlas ──▶ town ──▶ look ──▶ soft
             └▶ walk ─┼────────┼──▶ web      (the browser)
                      └────────┴──▶ inspect  (the command line and CI)
 
+roads  sees only `atlas`, and tells `inspect` how many days it is between places
 bind   makes the browser's file out of `web`
 ```
 
@@ -22,6 +23,7 @@ bind   makes the browser's file out of `web`
 | `look` | Colours, textures, triangles, the camera, the light | How any of it reaches a screen |
 | `soft` | Paints a scene on the processor | Browsers |
 | `walk` | Moves a walker over any `Land`, bumps into things, keeps the clock. `town.rs` alone knows that a town is one | Pictures |
+| `roads` | Joins the Atlas's roads and lanes, and counts the days between any two places | Towns, pictures |
 | `web` | WebGL 2, and what the page calls | |
 | `inspect` | Raises and checks every town, paints pictures of them, brings the Atlas's files in, packs them for the website | |
 | `bind` | Makes the JavaScript around the WebAssembly, with the very version of wasm-bindgen that `web` uses | |
@@ -55,6 +57,10 @@ Metres. x to the east, z to the south, y up. A turn of 0 looks north and goes cl
 | Change a colour | The Atlas's palette in `look/src/palette.rs` |
 | Add a line to the debug screen | `web/src/debug.rs` |
 | Add a key, a button or anything else around the picture | `src/pages/walk.astro` and `src/scripts/walk/`. The engine has no words and knows no keys |
+
+## When a picture looks wrong
+
+With the debug screen open, **P** swaps the painter and **C** paints the same picture with both and counts the pixels that differ. If both are wrong, look at the file the debug screen names. If one is, it's in `soft` or in the shaders. **G** puts the engine's own ground in place of the Atlas's picture on the map, so the two can be laid side by side.
 
 ## Trying it
 

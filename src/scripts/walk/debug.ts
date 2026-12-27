@@ -5,6 +5,8 @@ import type { Wanderer, World } from './engine';
 interface Parts { left: HTMLElement; right: HTMLElement; whole: HTMLElement }
 
 export class DebugScreen {
+  /** More lines, for what the page itself knows. */
+  readonly notes = new Map<string, string>();
   private el: Parts;
   private atlas: World['atlas'];
   private wanderer: Wanderer;
@@ -31,7 +33,8 @@ export class DebugScreen {
     if (!this.on || now - this.since < 250) return;
     const rate = this.since ? `${Math.round((this.frames * 1000) / (now - this.since))} a second, ${this.slowest.toFixed(1)} ms of work at most` : '…';
     [this.frames, this.slowest, this.since] = [0, 0, now];
-    const words = `left\tframes\t${rate}\n${this.wanderer.debug()}left\t\t\nleft\tAtlas\t${this.atlas.commit.slice(0, 7)} of ${this.atlas.date}\n`;
+    const notes = [...this.notes].map(([name, words]) => `left\t${name}\t${words}\n`).join('');
+    const words = `left\tframes\t${rate}\n${this.wanderer.debug()}left\t\t\nleft\tAtlas\t${this.atlas.commit.slice(0, 7)} of ${this.atlas.date}\n${notes}`;
     if (words === this.told) return;
     this.told = words;
     const sides = { left: [] as Node[], right: [] as Node[] };

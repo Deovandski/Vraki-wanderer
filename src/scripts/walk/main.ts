@@ -4,6 +4,7 @@ import { Controls } from './controls';
 import { DebugScreen } from './debug';
 import { Library, type Place, type Wanderer, type World } from './engine';
 import { Minimap } from './minimap';
+import { Travel } from './travel';
 
 const $ = <T extends HTMLElement = HTMLElement>(what: string): T => document.querySelector<T>(`[data-walk="${what}"]`)!;
 const stage = $('stage');
@@ -39,11 +40,14 @@ class Walk {
   private webgl = true;
   private map!: Minimap;
   private debug!: DebugScreen;
+  private travel!: Travel;
   private controls: Controls;
   private place?: Place;
   private last = 0;
   private slow = 0;
   private walking = false;
+  /** Where the road one stands at leads, when one can walk there. */
+  private wayOut?: string;
 
   constructor(world: World) {
     this.world = world;
@@ -56,9 +60,23 @@ class Walk {
 
   async start(): Promise<void> {
     const made = await library.engine(stage.dataset.engine!, () => this.fresh(), true, world);
-    [this.wanderer, this.webgl] = [made.wanderer, made.webgl];
+    [this.wanderer, this.webgl] = [made.wanderer, made.why === undefined];
     this.map = new Minimap(this.wanderer);
     this.debug = new DebugScreen({ whole: $('debug'), left: $('debug-left'), right: $('debug-right') }, this.world.atlas, this.wanderer);
+    if (made.why !== undefined) this.debug.notes.set('no WebGL 2', String(made.why));
+    this.travel = new Travel({
+      world: this.world, days: library.days, wanderer: this.wanderer, nameOf,
+      parts: {
+        dialog: $<HTMLDialogElement>('travel'), map: $<HTMLCanvasElement>('world-map'), list: $('places'), find: $<HTMLInputElement>('find'),
+        chosen: $('chosen'), go: $<HTMLButtonElement>('go'),
+      },
+      travel: (to, days, from) => {
+        stage.dataset.state = 'loading';
+        $('first').textContent = nameOf(to);
+        tell('loading');
+        this.go(to.id, from).then(() => this.wanderer.pass(days * 24)).catch(failed);
+      },
+    });
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
     this.wanderer.steady(calm.matches);
     calm.addEventListener('change', () => this.wanderer.steady(calm.matches));
@@ -103,7 +121,9 @@ class Walk {
   private wide(): number {
     const { width, height } = stage.getBoundingClientRect();
     const shape = Math.max(NARROWEST, Math.min(2.6, width / Math.max(1, height)));
-    view.style.height = `${Math.min(height, width / shape)}px`;
+    const high = Math.min(height, width / shape);
+    view.style.height = `${high}px`;
+    $('cross').style.top = `${high / 2}px`;
     return Math.round(LINES * shape);
   }
 
@@ -120,10 +140,33 @@ class Walk {
       this.wanderer.repaint(this.fresh(), webgl);
       this.webgl = webgl;
     } catch (why) {
-      console.warn(why);
+      this.debug.notes.set('no WebGL 2', String(why));
       this.wanderer.repaint(this.fresh(), false);
       this.webgl = false;
     }
+  }
+
+  /** Paints the same picture with both painters and counts the pixels that aren't the same. They should be few. */
+  private compare(): void {
+    const paint = (): Uint8ClampedArray => {
+      const copy = document.createElement('canvas');
+      [copy.width, copy.height] = [this.canvas.width, this.canvas.height];
+      this.wanderer.paint();
+      const ctx = copy.getContext('2d')!;
+      ctx.drawImage(this.canvas, 0, 0);
+      return ctx.getImageData(0, 0, copy.width, copy.height).data;
+    };
+    const was = this.webgl;
+    const one = paint();
+    this.swap(!was);
+    if (this.webgl === was) return;
+    const other = paint();
+    this.swap(was);
+    let differ = 0;
+    for (let i = 0; i < one.length; i += 4) {
+      if ([0, 1, 2].some((c) => Math.abs(one[i + c] - other[i + c]) > 24)) differ++;
+    }
+    this.debug.notes.set('the painters differ', `in ${((differ * 400) / one.length).toFixed(1)} of 100 pixels`);
   }
 
   private frame(now: number): void {
@@ -145,13 +188,15 @@ class Walk {
 
   /** The clock, and what one stands at. */
   private signs(): void {
-    const time = this.wanderer.time();
+    const time = `${this.wanderer.time()} · ${t('day').replace('%', String(this.wanderer.day()))}`;
     if ($('time').textContent !== time) $('time').textContent = time;
     const [, name, kind, leads] = this.wanderer.near().split('\t');
     let words = '';
     if (kind) words = name && name !== kind ? name : t(`kind-${kind}`).replace(/^kind-/, '');
-    const to = leads?.split(' ').map((id) => this.world.places.find((p) => p.id === id)?.name).filter(Boolean).join(', ');
-    if (to) words = `${words} → ${to}`;
+    const ends = (leads ?? '').split(' ').map((id) => this.world.places.find((p) => p.id === id)).filter((p) => p !== undefined);
+    if (ends.length) words = `${words} → ${ends.map(nameOf).join(', ')}`;
+    this.wayOut = ends.find((p) => p.ready)?.id;
+    if ($('leave').hidden === !!this.wayOut) $('leave').hidden = !this.wayOut;
     if ($('near').textContent !== words) $('near').textContent = words;
     const [x, z, yaw] = this.wanderer.at();
     const spot = `#${this.place!.id}@${x.toFixed(1)},${z.toFixed(1)},${Math.round((yaw * 180) / Math.PI)}`;
@@ -168,12 +213,20 @@ class Walk {
       dialog.showModal();
       this.map.paint($<HTMLCanvasElement>('whole-map'), true);
     };
+    const travel = (): void => {
+      this.controls.letGo();
+      if (document.pointerLockElement) document.exitPointerLock();
+      this.travel.open(this.place!.id, this.wayOut).catch(failed);
+    };
     const debug = (): void => {
       this.debug.on = !this.debug.on;
       $('debug-button').setAttribute('aria-pressed', String(this.debug.on));
     };
     const compare = (): void => { this.map.raised = !this.map.raised; if (dialog.open) this.map.paint($<HTMLCanvasElement>('whole-map'), true); };
     $('minimap-button').addEventListener('click', map);
+    $('travel-button').addEventListener('click', travel);
+    $('leave').addEventListener('click', travel);
+    $('to-travel').addEventListener('click', () => { dialog.close(); travel(); });
     press('debug-button', debug);
     press('run', () => { this.controls.running = !this.controls.running; $('run').setAttribute('aria-pressed', String(this.controls.running)); });
     press('later', () => this.wanderer.pass(1));
@@ -181,8 +234,9 @@ class Walk {
     $('full').addEventListener('click', () => void (document.fullscreenElement ? document.exitFullscreen() : stage.requestFullscreen?.()));
     $('full').hidden = !stage.requestFullscreen;
     const keys: Record<string, () => void> = {
-      F3: debug, Backquote: debug, KeyM: map, KeyT: () => this.wanderer.pass(1),
+      F3: debug, Backquote: debug, KeyM: map, KeyF: travel, KeyT: () => this.wanderer.pass(1),
       KeyG: () => { if (this.debug.on) compare(); },
+      KeyC: () => { if (this.debug.on) this.compare(); },
       KeyP: () => { if (this.debug.on) this.swap(!this.webgl); },
     };
     addEventListener('keydown', (e) => {
@@ -193,7 +247,7 @@ class Walk {
       keys[e.code]();
     });
     addEventListener('hashchange', () => { const a = address(); if (a.id !== this.place?.id || a.spot) void this.go(a.id, undefined, a.spot).catch(failed); });
-    dialog.addEventListener('close', () => stage.focus({ preventScroll: true }));
+    for (const d of [dialog, $<HTMLDialogElement>('travel')]) d.addEventListener('close', () => stage.focus({ preventScroll: true }));
   }
 }
 

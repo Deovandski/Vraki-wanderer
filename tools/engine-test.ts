@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import type { Wanderer, World } from '../src/scripts/walk/engine.ts';
+import type { Days, Wanderer, World } from '../src/scripts/walk/engine.ts';
 
 const PUBLIC = path.join(path.dirname(path.dirname(fileURLToPath(import.meta.url))), 'public');
 const world = (file: string): string => fs.readFileSync(path.join(PUBLIC, 'world', file), 'utf8');
@@ -63,4 +63,11 @@ assert.deepEqual([...w.at()].slice(0, 2), [x, z], 'nobody stands outside of the 
 const hour = Number(w.time().slice(0, 2));
 w.pass(3);
 assert.equal(Number(w.time().slice(0, 2)), (hour + 3) % 24);
-console.log('The engine works.');
+const country = w.country_map(4);
+assert.equal(new DataView(country.buffer, country.byteOffset).getUint32(0, true), 500, 'the world map is 2000 cells wide');
+const { places, days } = JSON.parse(world('days.json')) as Days;
+const far = (a: string, b: string): number => days[places.indexOf(a)][places.indexOf(b)];
+assert.equal(places.length, index.places.filter((p) => p.ready).length);
+assert.ok(days.every((row, i) => row.every((n, j) => (i === j ? n === 0 : n > 0))), 'one can get from every place to every other');
+assert.equal(far('forway', 'sanbi'), far('sanbi', 'forway'));
+console.log(`Forway to Sanbi: ${far('forway', 'sanbi')} days. The engine works.`);

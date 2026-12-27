@@ -195,6 +195,11 @@ impl Wanderer {
             run,
         };
         self.walker.go(&scene.town, &intent, seconds);
+        if let Some(way) = scene.town.through(self.walker.at.map(|v| v as f32)) {
+            let (at, yaw) = way.to;
+            self.walker = Walker::new(at.map(f64::from), f64::from(yaw));
+            self.clock.pass(f64::from(way.hours));
+        }
         self.clock.go_on(seconds.min(1.0));
         self.lived += seconds.min(1.0);
     }
@@ -204,7 +209,11 @@ impl Wanderer {
         let air = self.air();
         let mut camera = self.camera();
         camera.far *= air.far;
-        let light = Light::of(&self.heavens.sky, &self.over(), &air, self.date());
+        let light = if self.indoors() {
+            Light::indoors()
+        } else {
+            Light::of(&self.heavens.sky, &self.over(), &air, self.date())
+        };
         let Some(scene) = &self.scene else {
             return Ok(());
         };
@@ -341,25 +350,28 @@ impl Wanderer {
         out
     }
 
-    /// The nearest named spot or way out within reach: its id, its name, its kind and the places it leads to, divided by
-    /// tabs. Empty when there is none.
+    /// The nearest named spot, passage or way out within reach: its id, its name, its kind and the places it leads to,
+    /// divided by tabs. Empty when there is none.
     pub fn near(&self) -> String {
         const REACH: f64 = 9.0;
         let Some(scene) = &self.scene else {
             return String::new();
         };
         let [x, z] = self.walker.at;
-        let far = |m: &Mark| (f64::from(m.at[0]) - x).hypot(f64::from(m.at[1]) - z);
-        scene
-            .town
-            .exits
-            .iter()
-            .chain(&scene.town.spots)
-            .filter(|m| far(m) < REACH)
-            .min_by(|a, b| far(a).total_cmp(&far(b)))
-            .map_or_else(String::new, |m| {
-                format!("{}\t{}\t{}\t{}", m.id, m.name, m.kind, m.leads.join(" "))
-            })
+        let far = |at: town::V2| (f64::from(at[0]) - x).hypot(f64::from(at[1]) - z);
+        let marks = scene.town.exits.iter().chain(&scene.town.spots).map(|m| {
+            let words = || format!("{}\t{}\t{}\t{}", m.id, m.name, m.kind, m.leads.join(" "));
+            (far(m.at), Box::new(words) as Box<dyn Fn() -> String>)
+        });
+        let ways = scene.town.passages.iter().map(|p| {
+            let words = || format!("\t{}\t{}\t", p.name, p.kind);
+            (far(p.at), Box::new(words) as Box<dyn Fn() -> String>)
+        });
+        marks
+            .chain(ways)
+            .filter(|m| m.0 < REACH)
+            .min_by(|a, b| a.0.total_cmp(&b.0))
+            .map_or_else(String::new, |m| m.1())
     }
 
     /// The time of day, as `14:05`.
@@ -406,6 +418,12 @@ impl Wanderer {
         })
     }
 
+    /// Is the walker inside a mountain, where there is no sky?
+    fn indoors(&self) -> bool {
+        let at = self.walker.at.map(|v| v as f32);
+        self.scene.as_ref().is_some_and(|s| s.town.plan.indoors(at))
+    }
+
     /// What day it is, on the Atlas's count.
     fn date(&self) -> f64 {
         self.heavens.first + f64::from(self.clock.day) + self.clock.hour / 24.0
@@ -419,6 +437,9 @@ impl Wanderer {
 
     /// What the weather does to the picture now.
     fn air(&self) -> Air {
+        if self.indoors() {
+            return Air::CLEAR;
+        }
         if let Some(sort) = self.asked {
             return Air::of(sort, false);
         }

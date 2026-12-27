@@ -3,6 +3,7 @@
 use crate::dice::Drift;
 use crate::geometry::{V2, gap, inside, middle, nearest_on, walk};
 use crate::ground::{Ground, Kind, distances};
+use crate::passage::Passage;
 use crate::people::Path;
 use crate::plan::Plan;
 use crate::solid::Solids;
@@ -70,6 +71,8 @@ pub struct Town {
     pub spots: Vec<Mark>,
     /// The ways out.
     pub exits: Vec<Mark>,
+    /// The ways between parts of the town that no street joins.
+    pub passages: Vec<Passage>,
     /// Where a visitor starts, and which way they look (0 is north, clockwise, in radians).
     pub start: (V2, f32),
     sources: Vec<Source>,
@@ -206,6 +209,7 @@ pub(crate) struct Raising<'a> {
     laid: Vec<Laid>,
     /// Every street, dock and lane: its id, its line and half its width.
     pub streets: Vec<Street>,
+    pub passages: Vec<Passage>,
 }
 
 /// A street in metres.
@@ -265,6 +269,7 @@ pub fn raise(layout: &Layout, view: Option<&View>, country: &Country) -> Result<
         sources: Vec::new(),
         laid: Vec::new(),
         streets: Vec::new(),
+        passages: Vec::new(),
     };
     let from_map = r.rule(
         None,
@@ -1348,6 +1353,7 @@ impl Raising<'_> {
             match what.stand {
                 Stand::Fountain => Some(Path::around([what.x, what.z], 13.0, family)),
                 Stand::Sprite(Sprite::Stall) => Some(Path::around(m.at, 11.0, family)),
+                Stand::Atrium => Some(Path::around([what.x, what.z], 25.0, family)),
                 _ => None,
             }
         });
@@ -1376,6 +1382,7 @@ impl Raising<'_> {
             solids,
             spots,
             exits,
+            passages: self.passages,
             start,
             sources: self.sources,
             laid: self.laid,

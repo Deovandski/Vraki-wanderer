@@ -7,10 +7,12 @@
 //! around the ring it stands. The front looks south.
 //!
 //! The steps lie hundreds of metres above each other. Nobody sees one from another, so all of them lie at the same height
-//! here, each with the mountain on its inner side and nothing but air beyond its edge.
+//! here, each with the mountain on its inner side and nothing but air beyond its edge. The way from one to another leads
+//! through the halls inside the mountain (`halls.rs`).
 
 use crate::geometry::V2;
 use crate::ground::Kind;
+use crate::halls;
 use crate::raise::{Mark, Raising, Street};
 use crate::thing::{SourceId, Stand, Thing};
 use atlas::{Layout, Part, Point};
@@ -21,13 +23,13 @@ const DEEP: f32 = 112.0;
 /// How high the wall behind a step is, before the mountain leans back.
 const WALL: f32 = 42.0;
 /// Where the ways into the mountain are, in degrees around from the front.
-const DOORS: [f32; 4] = [0.0, 65.0, 180.0, -65.0];
+pub(crate) const DOORS: [f32; 4] = [0.0, 65.0, 180.0, -65.0];
 /// The most steps a mountain has here.
 const MOST: usize = 3;
 
 /// One step: a ring around the mountain.
 #[derive(Debug, Clone, Copy, PartialEq, Default)]
-struct Ring {
+pub(crate) struct Ring {
     /// How far its edge is from the middle of the mountain, in metres.
     r: f32,
     /// The middle of the drawing of it, in the layout's units.
@@ -52,13 +54,13 @@ impl Ring {
     }
 
     /// Where the mountain begins.
-    fn inner(&self) -> f32 {
+    pub fn inner(&self) -> f32 {
         self.r - DEEP
     }
 }
 
 /// A spot around the mountain: how far from its middle, and how far around from the front.
-fn around(r: f32, turn: f32) -> V2 {
+pub(crate) fn around(r: f32, turn: f32) -> V2 {
     let (s, c) = turn.sin_cos();
     [r * s, r * c]
 }
@@ -115,6 +117,16 @@ impl Terraces {
             .unwrap_or(0)
     }
 
+    /// Which part of the town a spot is in, of those that can't see each other: a step, or the hall behind one.
+    pub fn part(&self, p: V2) -> usize {
+        halls::hall_at(p).map_or_else(|| self.level(p), |hall| MOST + hall)
+    }
+
+    /// How far one step lies above another, in metres.
+    pub fn between(&self, a: usize, b: usize) -> f32 {
+        ((self.rings[a].front - self.rings[b].front).abs() * self.metres) as f32
+    }
+
     /// Where something in the drawing stands: in the middle of its step.
     pub fn ground(&self, [x, y]: Point) -> V2 {
         let place = |r: &Ring| {
@@ -133,7 +145,13 @@ impl Terraces {
     }
 
     /// Where a spot is in the drawing. What is behind the mountain comes out behind it.
-    pub fn layout(&self, [x, z]: V2) -> Point {
+    ///
+    /// A hall is drawn right behind the front door of its step.
+    pub fn layout(&self, p: V2) -> Point {
+        let [x, z] = match halls::hall_at(p) {
+            Some(n) if n < self.count => around(self.rings[n].inner() - 30.0, 0.0),
+            _ => p,
+        };
         let r = &self.rings[self.level([x, z])];
         let far = f64::from(x.hypot(z).max(1e-3));
         let (sin, cos) = (f64::from(x) / far, f64::from(z) / far);
@@ -172,6 +190,7 @@ pub(crate) fn cut(r: &mut Raising<'_>, t: &Terraces) -> Vec<Mark> {
     r.ground.kinds.fill(Kind::Air);
     let layout = r.layout;
     let mut marks = vec![];
+    let mut steps = vec![];
     for (n, ring) in t.all().iter().enumerate() {
         let on = |p: &[Point]| p.iter().map(|p| p[1]).fold(f64::MIN, f64::max);
         let near = |y: f64| {
@@ -213,6 +232,11 @@ pub(crate) fn cut(r: &mut Raising<'_>, t: &Terraces) -> Vec<Mark> {
             });
         }
         wall_in(r, ring, source, cold);
+        steps.push(halls::Step {
+            ring,
+            id: &level.id,
+            name: name.unwrap_or("level"),
+        });
         let door = around(ring.inner() + 5.0, 0.0);
         marks.push(Mark {
             id: level.id.clone(),
@@ -223,6 +247,9 @@ pub(crate) fn cut(r: &mut Raising<'_>, t: &Terraces) -> Vec<Mark> {
             leads: vec![],
             source,
         });
+    }
+    if steps.len() == t.count {
+        marks.extend(halls::open(r, t, &steps));
     }
     marks
 }

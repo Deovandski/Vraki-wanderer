@@ -33,7 +33,12 @@ function address(): Address {
 
 const nameOf = (p: Place): string => p.name || t('unnamed');
 /** A spot without a name of its own is called what it is. The engine writes kinds with spaces. */
-const nameOfSpot = (name: string, kind: string): string => (name && name !== kind && name !== kind.replaceAll('-', ' ') ? name : t(`kind-${kind}`).replace(/^kind-/, ''));
+/** What a spot is called. A way through is called after where it leads: its words have a % for that. */
+const nameOfSpot = (name: string, kind: string): string => {
+  const words = t(`kind-${kind}`).replace(/^kind-/, '');
+  if (words.includes('%')) return words.replace('%', name);
+  return name && name !== kind && name !== kind.replaceAll('-', ' ') ? name : words;
+};
 
 /** What the panel over the picture says: a key of the page's own words. */
 function tell(what: string, more = ''): void {

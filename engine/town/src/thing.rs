@@ -195,6 +195,20 @@ pub enum Stand {
     },
     /// A way into the mountain.
     MountainDoor,
+    /// The hall inside the mountain, as far as one can't touch it: its galleries and its roof. `d` is how wide the
+    /// opening in the middle of them is.
+    Atrium,
+    /// The rock around that hall's ground floor.
+    HallWall,
+    /// The round shaft of the elevators, in the middle of the hall.
+    LiftShaft,
+    /// An elevator's door.
+    Lift,
+    /// A stairway to the next level of the mountain.
+    Stairs {
+        /// Does it go up?
+        up: bool,
+    },
     /// A white castle with three towers, under roofs of this colour.
     Castle(Roof),
     /// The Sweetlake Sting Hive: spires of red earth with holes that drip honey.

@@ -89,8 +89,20 @@ for (const [id, , kind, u, v] of w.spots().trimEnd().split('\n').map((l) => l.sp
   assert.ok(w.visit(id), `one can go to ${id}`);
   w.paint();
   const at = drawn.find((p) => p.id === id)?.at;
-  if (kind !== 'level') assert.ok(at && Math.hypot(Number(u) - at[0], Number(v) - at[1]) < 26, `${id} is at ${u}, ${v} and drawn at ${at}`);
+  if (kind !== 'level' && kind !== 'hall') assert.ok(at && Math.hypot(Number(u) - at[0], Number(v) - at[1]) < 26, `${id} is at ${u}, ${v} and drawn at ${at}`);
 }
+// Inside the mountain, straight ahead, is an elevator to the next step.
+assert.ok(w.visit('inside-level-1'));
+const below = w.at();
+let words = '';
+for (let n = 0; n < 60 && Math.hypot(w.at()[0] - below[0], w.at()[1] - below[1]) < 60; n++) {
+  words = w.near() || words;
+  w.go(0.25, 1, 0, 0, false);
+}
+w.paint();
+assert.match(words, /^\tMid Gandew\televator\t/);
+assert.ok(Math.hypot(w.at()[0] - below[0], w.at()[1] - below[1]) > 60, 'the elevator goes somewhere');
+console.log('gandew: took the elevator from Low Gandew to Mid Gandew');
 w.open(world('drafts/layouts/cocona-island.json'), world('views/cocona-island.json'), boat, () => 0);
 const spots = w.spots().trimEnd().split('\n').map((l) => l.split('\t'));
 assert.ok(spots.length > 3 && spots.every((s) => s.length === 7 && s.slice(3).every((n) => Number.isFinite(Number(n)))), 'every spot has its two places on the maps');

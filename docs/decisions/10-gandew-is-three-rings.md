@@ -23,10 +23,10 @@ Every spot of the walk has its place in the drawing again, so the minimap works 
 
 - A step is 112 metres deep, and the wall behind it is 42 metres high before the mountain leans back.
 - Each step has four doors into the mountain, one of them in the middle of the front. The roads to Flatland, Sundeath and Sunland end at the nearest door of Low Gandew.
-- One changes steps with the town's map, by its three levels. The inside of the mountain, with its elevators and stairs, can't be walked yet.
+- One changes steps inside the mountain, by elevator or by stairs ([decision 11](11-passages.md)), or with the town's map.
 - All three steps lie at one height in the engine, because they are too far apart to see one from another. One looks up at the mountain, but not down at the step below.
 
 ## What would change it
 
 - The Atlas draws Gandew from above, or gives each step a depth and a height.
-- The inside of the mountain: the Atlas has a second view of it, `gandew-inside` in `drafts/sides.json`.
+- The Atlas draws more of its second view, `gandew-inside` in `drafts/sides.json`. For now that has the three gates and no floor.

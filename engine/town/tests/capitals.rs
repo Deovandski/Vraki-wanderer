@@ -1,0 +1,60 @@
+//! The great buildings of the capitals stand where one sees them, and one can walk up to their doors.
+
+use atlas::{Layout, Looks, Scenery, View, WorldMap};
+use town::{Country, Stand, Thing, Town, raise};
+
+fn read(file: &str) -> String {
+    let path = format!("{}/../../atlas/{file}", env!("CARGO_MANIFEST_DIR"));
+    std::fs::read_to_string(&path).unwrap_or_else(|e| panic!("{path}: {e}"))
+}
+
+fn town(id: &str) -> Town {
+    let country = Country {
+        scenery: Scenery::read("scenery", &read("drafts/scenery.json")).unwrap(),
+        looks: Looks::read("looks", &read("drafts/pixel.json")).unwrap(),
+        names: WorldMap::read("map", &read("world/world-map.json"))
+            .unwrap()
+            .names(),
+    };
+    let layout = Layout::read(id, &read(&format!("drafts/layouts/{id}.json"))).unwrap();
+    let view = View::read(id, &read(&format!("views/{id}.json"))).unwrap();
+    raise(&layout, Some(&view), &country).unwrap()
+}
+
+fn find(town: &Town, stand: Stand) -> Thing {
+    let found = town.things.iter().find(|t| t.stand == stand);
+    *found.unwrap_or_else(|| panic!("{} has no {stand:?}", town.id))
+}
+
+/// One starts on a street, looks at it, and it isn't so near that one sees only a wall.
+fn starts_before(town: &Town, great: Thing) {
+    let ([x, z], yaw) = town.start;
+    let (dx, dz) = (great.x - x, great.z - z);
+    assert!((dx.atan2(-dz) - yaw).abs() < 0.01);
+    assert!((50.0..200.0).contains(&dx.hypot(dz)), "{}", dx.hypot(dz));
+}
+
+#[test]
+fn forways_streets_lead_to_its_palace() {
+    let town = town("forway");
+    let palace = find(&town, Stand::Palace);
+    starts_before(&town, palace);
+    // Over the northern bridge to the door.
+    for north in 19..56 {
+        let p = [palace.x, palace.z - north as f32];
+        assert!(town.solids.clear(p, 0.4), "{north} m north of the palace");
+        assert!(town.ground.at(p[0], p[1]).walkable(), "{north} m north");
+    }
+    // "About triple the height of Sanbi's embassy" (the World Lore, City.md).
+    let near = |t: &&Thing| (t.x - palace.x).hypot(t.z - palace.z) < 250.0;
+    let houses = town.things.iter().filter(near);
+    let houses = houses.filter(|t| t.lot.is_some()).count();
+    assert!(houses > 100, "the city goes up to the palace: {houses}");
+}
+
+#[test]
+fn tolerideme_has_its_castle_and_an_embassy_a_third_of_forways() {
+    let town = town("tolerideme");
+    starts_before(&town, find(&town, Stand::BrickTower));
+    assert_eq!(find(&town, Stand::Embassy).high * 3.0, 63.0);
+}

@@ -82,7 +82,7 @@ jobs:
       - name: Paint a few towns
         run: |
           mkdir pictures
-          for town in cocona-island cliffbay sanbi forway; do target/release/inspect picture ../atlas "$town" "pictures/$town.png"; done
+          for town in cocona-island cliffbay sanbi forway tolerideme; do target/release/inspect picture ../atlas "$town" "pictures/$town.png"; done
       - uses: actions/upload-artifact@v7
         with:
           name: pictures

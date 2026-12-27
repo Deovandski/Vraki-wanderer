@@ -37,6 +37,24 @@ pub enum Layer {
     RedDoor,
     /// The rail of a balcony.
     Rail,
+    /// Forway's black stone.
+    BlackStone,
+    /// A window in it.
+    BlackWindow,
+    /// A door in it, between two lanterns.
+    BlackDoor,
+    /// The stone that shines in every colour, on the embassies' tops.
+    Shine,
+    /// The colour of one of Forway's four quarters.
+    Quarter(u8),
+    /// Tolerideme's red brick, with a window in white stone.
+    BrickWindow,
+    /// A door in white stone, in red brick.
+    BrickDoor,
+    /// Red brick alone.
+    Brick,
+    /// A figure of the biggest Sanbi fish caught to date.
+    Fish,
     /// A flat picture.
     Sprite(Sprite),
 }
@@ -46,7 +64,7 @@ const ROOFS: usize = Roof::ALL.len();
 const PLAIN: usize = 3 * WALLS + ROOFS;
 
 /// How many textures there are.
-pub const LAYERS: usize = PLAIN + 10 + Sprite::ALL.len();
+pub const LAYERS: usize = PLAIN + 22 + Sprite::ALL.len();
 
 impl Layer {
     /// Its place in [`textures`].
@@ -66,7 +84,16 @@ impl Layer {
             Layer::GateArch => PLAIN + 7,
             Layer::RedDoor => PLAIN + 8,
             Layer::Rail => PLAIN + 9,
-            Layer::Sprite(s) => PLAIN + 10 + s as usize,
+            Layer::BlackStone => PLAIN + 10,
+            Layer::BlackWindow => PLAIN + 11,
+            Layer::BlackDoor => PLAIN + 12,
+            Layer::Shine => PLAIN + 13,
+            Layer::Quarter(n) => PLAIN + 14 + (n & 3) as usize,
+            Layer::BrickWindow => PLAIN + 18,
+            Layer::BrickDoor => PLAIN + 19,
+            Layer::Brick => PLAIN + 20,
+            Layer::Fish => PLAIN + 21,
+            Layer::Sprite(s) => PLAIN + 22 + s as usize,
         }
     }
 }
@@ -226,10 +253,117 @@ pub fn textures() -> Vec<u8> {
             p.block(x, 5, x + 2, 25, 0xa9b6bd);
         }
     });
+    black(&mut on);
+    brick(&mut on);
+    on(Layer::Fish, &|p| {
+        p.each(|x, y| {
+            // It leaps: the head is up and to the right, the tail below.
+            let (u, v) = ((x + 31 - y) as f32 - 31.0, (x - 31 + y) as f32);
+            let body = (u - 4.0).powi(2) / 380.0 + v * v / 90.0 < 1.0;
+            let tail = (-26.0..-12.0).contains(&u) && v.abs() < -(u + 12.0) * 0.9 + 1.0;
+            (body || tail).then_some(if (x, y) == (22, 8) {
+                DARK
+            } else if v > 3.0 {
+                0xdfe9f2
+            } else if (x + y * 2) % 5 == 0 {
+                0x4fc1ee
+            } else {
+                0x0099db
+            })
+        });
+    });
     for s in Sprite::ALL {
         on(Layer::Sprite(s), &|p| sprite(p, s));
     }
     all
+}
+
+type Draw<'a> = dyn FnMut(Layer, &dyn Fn(&mut Page<'_>)) + 'a;
+
+/// Forway's stone, in the colours of the Atlas's `embassy.ts`.
+fn black(on: &mut Draw<'_>) {
+    let stone = |p: &mut Page<'_>| stones(p, 0x262b44, 0x181425, 0x3a4466);
+    on(Layer::BlackStone, &stone);
+    on(Layer::BlackWindow, &|p| {
+        stone(p);
+        p.block(10, 7, 21, 24, 0x5a6988);
+        p.block_of(12, 9, 19, 22, WINDOW, SHINES);
+        p.block(12, 15, 19, 15, 0x5a6988);
+    });
+    on(Layer::BlackDoor, &|p| {
+        stone(p);
+        for y in 3..32 {
+            let half = if y >= 14 {
+                11.0
+            } else {
+                (121.0 - ((14 - y) * (14 - y)) as f32).max(0.0).sqrt()
+            };
+            let half = half as i32;
+            p.block(15 - half, y, 16 + half, y, 0x5a6988);
+            p.block(17 - half, y, 14 + half, y, 0x181425);
+        }
+        p.block(15, 8, 16, 31, 0x3a4466);
+        for x in [1, 28] {
+            p.block(x, 13, x + 2, 18, 0x733e39);
+            p.block_of(x, 14, x + 2, 17, 0xfee761, SHINES);
+        }
+    });
+    on(Layer::Shine, &|p| {
+        const SHINE: [u32; 8] = [
+            0xffd0f4, 0xf59be0, 0xb98cf0, 0x7fb4f5, 0x6fe0d8, 0x9bee9a, 0xf4ec86, 0xf7b27a,
+        ];
+        p.each(|x, y| {
+            let wave =
+                (x as f32 * 0.4 + (y as f32 * 0.39).sin() * 2.0 + y as f32 * 0.2 + 2.0) as usize;
+            Some(SHINE[wave % 8])
+        });
+    });
+    for (n, c) in [0xf2a65e, 0x63c74d, 0x0099db, 0xe43b44]
+        .into_iter()
+        .enumerate()
+    {
+        on(Layer::Quarter(n as u8), &|p| {
+            p.block(0, 0, 31, 31, c);
+            p.block(0, 0, 31, 2, 0xffffff);
+            p.block(0, 29, 31, 31, DARK);
+        });
+    }
+}
+
+/// Tolerideme's brick, in the colours of the Atlas's `landmarks.ts`.
+fn brick(on: &mut Draw<'_>) {
+    const WHITE: u32 = 0xf2e6da;
+    let wall = |p: &mut Page<'_>| {
+        p.each(|x, y| {
+            let row = y >> 2;
+            let along = x + if row & 1 == 1 { 4 } else { 0 };
+            Some(if y % 4 == 3 || along % 8 == 7 {
+                0x6e2a20
+            } else if (along >> 3) * 5 % 7 == row % 7 {
+                0xbb5a3e
+            } else {
+                0x9a3f2a
+            })
+        });
+        p.block(0, 28, 31, 30, WHITE);
+        p.block(0, 31, 31, 31, 0xc4b0a4);
+    };
+    on(Layer::Brick, &wall);
+    on(Layer::BrickWindow, &|p| {
+        wall(p);
+        p.block(8, 4, 23, 24, WHITE);
+        p.block_of(11, 7, 20, 21, WINDOW, SHINES);
+        p.block(15, 7, 16, 21, WHITE);
+        p.block(11, 13, 20, 13, WHITE);
+    });
+    on(Layer::BrickDoor, &|p| {
+        wall(p);
+        p.block(5, 2, 26, 31, WHITE);
+        p.block(8, 6, 23, 31, TIMBER);
+        p.block(15, 6, 16, 31, DARK);
+        p.block(13, 18, 13, 20, 0xffd166);
+        p.block(18, 18, 18, 20, 0xffd166);
+    });
 }
 
 fn plaster(p: &mut Page<'_>, [base, spot, _]: Tones) {

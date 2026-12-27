@@ -86,6 +86,10 @@ impl Mesh {
             Stand::Rampart => self.rampart(t),
             Stand::Gatehouse => self.gatehouse(t),
             Stand::GateTower => self.gate_tower(t),
+            Stand::Embassy => self.embassy(t),
+            Stand::Palace => self.palace(t),
+            Stand::BrickCastle => self.brick_castle(t),
+            Stand::BrickTower => self.brick_tower(t),
             Stand::CastleHouse => self.castle_house(t),
             Stand::CastleTower => self.castle_tower(t),
             Stand::Chimney => self.chimney(t),
@@ -502,8 +506,160 @@ impl Mesh {
                 SIDES,
             );
         }
-        let cap = [t.high - 1.2, t.high];
+        let cap = [t.high - 1.2, t.high - 0.9];
         self.ring(m, [0.7, 0.7], cap, Layer::Roof(Roof::Blue), 0.3, 8);
+        // "Has a figure of the biggest Sanbi fish caught to date in its center" (the World Lore, Kingdoms.md).
+        for (x, z) in [(1.5, 0.0), (0.0, 1.5)] {
+            let (a, b) = ([m[0] - x, m[1] - z], [m[0] + x, m[1] + z]);
+            let up = [t.high - 1.0, t.high + 2.0];
+            self.wall(a, b, up, Layer::Fish, [1.0, 1.0], 1.0);
+        }
+    }
+
+    /// Four walls and a flat top, with its texture repeated about every `bay` metres.
+    fn block(&mut self, own: &Own, m: [f32; 2], half: f32, up: [f32; 2], layer: Layer, bay: f32) {
+        self.oblong(own, m, [half, half], up, layer, bay);
+    }
+
+    fn oblong(
+        &mut self,
+        own: &Own,
+        m: [f32; 2],
+        [w, d]: [f32; 2],
+        up: [f32; 2],
+        layer: Layer,
+        bay: f32,
+    ) {
+        let p = [(-w, -d), (w, -d), (w, d), (-w, d)].map(|(u, v)| own.at(m[0] + u, m[1] + v));
+        let high = ((up[1] - up[0]) / bay).round().max(1.0);
+        for k in 0..4 {
+            let long = 2.0 * if k % 2 == 0 { w } else { d };
+            let times = [(long / bay).round().max(1.0), high];
+            let shade = [1.0, 0.8, 0.9, 0.72][k];
+            self.wall(p[k], p[(k + 1) % 4], up, layer, times, shade);
+        }
+        let lid = match layer {
+            Layer::BlackWindow => Layer::BlackStone,
+            Layer::BrickWindow => Layer::Brick,
+            other => other,
+        };
+        let corners = p.map(|p| ([p[0], up[1], p[1]], [p[0] / 4.0, p[1] / 4.0]));
+        self.quad(corners, lid, 1.0);
+    }
+
+    /// A pillar in the colour of each of Forway's quarters, at the four corners.
+    fn quarters(&mut self, own: &Own, out: f32, thick: f32, high: f32) {
+        let corners = [(-out, -out), (out, -out), (out, out), (-out, out)];
+        for (n, (u, v)) in corners.into_iter().enumerate() {
+            let colour = Layer::Quarter(n as u8);
+            let (low, middle, top) = (high * 0.75, high * 0.9, high * 1.05);
+            self.block(own, [u, v], thick, [0.0, low], Layer::BlackStone, 4.0);
+            self.block(own, [u, v], thick * 1.15, [low, middle], colour, 9.0);
+            let cone = [thick * 1.3, 0.05];
+            self.ring(own.at(u, v), cone, [middle, top], colour, 1.0, 4);
+        }
+    }
+
+    /// A door on one of four sides, `out` metres from the middle.
+    fn black_door(&mut self, own: &Own, side: f32, out: f32, half: f32) {
+        let (s, c) = (side * TAU / 4.0).sin_cos();
+        let at = |u: f32| own.at(u * c + out * s, u * s - out * c);
+        let up = [0.0, half * 2.0];
+        self.wall(at(-half), at(half), up, Layer::BlackDoor, [1.0, 1.0], 1.0);
+    }
+
+    fn dome(&mut self, m: [f32; 2], r: f32, y: f32) {
+        const STEPS: usize = 4;
+        let spot = |k: usize| {
+            let (s, c) = (k as f32 / STEPS as f32 * TAU / 4.0).sin_cos();
+            (r * c.max(0.01), y + r * s)
+        };
+        for k in 0..STEPS {
+            let ((r0, y0), (r1, y1)) = (spot(k), spot(k + 1));
+            self.ring(m, [r0, r1], [y0, y1], Layer::Shine, 1.0, 12);
+        }
+    }
+
+    fn embassy(&mut self, t: &Thing) {
+        const BAY: f32 = 3.3;
+        let own = Own::of(t);
+        let (half, foot) = (t.w / 2.0, t.high * 6.0 / 7.0);
+        let upper = [foot, t.high];
+        self.block(&own, [0.0; 2], half, [0.0, foot], Layer::BlackWindow, BAY);
+        self.block(&own, [0.0; 2], half * 0.76, upper, Layer::BlackWindow, BAY);
+        self.dome([t.x, t.z], half * 0.7, t.high);
+        self.quarters(&own, half + 0.6, 1.1, t.high * 0.62);
+        self.black_door(&own, 0.0, half + 0.08, 2.2);
+    }
+
+    fn palace(&mut self, t: &Thing) {
+        /// How wide each storey of the tower is, and the part of the height it ends at.
+        const TIERS: [(f32, f32); 5] = [
+            (1.0, 0.14),
+            (0.58, 0.48),
+            (0.42, 0.68),
+            (0.27, 0.87),
+            (0.16, 1.0),
+        ];
+        let own = Own::of(t);
+        let half = t.w / 2.0;
+        let mut low = 0.0;
+        for (wide, to) in TIERS {
+            let (r, high) = (half * wide, t.high * to);
+            self.block(&own, [0.0; 2], r, [low, high], Layer::BlackWindow, 3.6);
+            let ledge = [(high - 0.6).max(0.0), high + 0.3];
+            self.block(&own, [0.0; 2], r + 0.5, ledge, Layer::BlackStone, 4.0);
+            low = high;
+        }
+        self.dome([t.x, t.z], half * 0.16, t.high);
+        self.quarters(&own, half + 0.5, 1.8, t.high * 0.34);
+        for side in 0..4 {
+            self.black_door(&own, side as f32, half + 0.6, 3.4);
+        }
+    }
+
+    fn brick_castle(&mut self, t: &Thing) {
+        let own = Own::of(t);
+        let half = [t.w / 2.0, t.d / 2.0];
+        let slate = Layer::Roof(Roof::Slate);
+        self.oblong(
+            &own,
+            [0.0; 2],
+            half,
+            [0.0, t.high],
+            Layer::BrickWindow,
+            t.high / 5.0,
+        );
+        self.gable_roof(&own, half, t.high, Roof::Slate, Wall::Cream);
+        // Chimneys along the roof, and a small turret on each wing.
+        for u in [-0.8, -0.45, 0.45, 0.8] {
+            let up = [t.high, t.high + 8.5];
+            self.block(
+                &own,
+                [u * half[0], half[1] * 0.35],
+                0.8,
+                up,
+                Layer::Brick,
+                4.0,
+            );
+        }
+        for u in [-0.62, 0.62] {
+            let m = own.at(u * half[0], -half[1] + 1.6);
+            let (low, high) = (t.high - 0.5, t.high + 4.0);
+            self.ring(m, [2.0, 2.0], [low, high], Layer::BrickWindow, 1.0, 8);
+            self.ring(m, [2.5, 0.05], [high, high + 4.5], slate, 1.0, 8);
+        }
+    }
+
+    fn brick_tower(&mut self, t: &Thing) {
+        let own = Own::of(t);
+        let (m, r) = ([t.x, t.z], t.w / 2.0);
+        let floors = (t.high / 4.0).round();
+        self.ring(m, [r, r], [0.0, t.high], Layer::BrickWindow, floors, 12);
+        let (slate, cone) = (Layer::Roof(Roof::Slate), [t.high, t.high + r * 1.9]);
+        self.ring(m, [r * 1.15, 0.05], cone, slate, 3.0, 12);
+        let (a, b) = (own.at(-2.0, -r - 0.08), own.at(2.0, -r - 0.08));
+        self.wall(a, b, [0.0, 4.0], Layer::BrickDoor, [1.0, 1.0], 1.0);
     }
 
     fn chimney(&mut self, t: &Thing) {
@@ -600,6 +756,11 @@ mod tests {
             Stand::Gatehouse,
             Stand::GateTower,
             Stand::CastleHouse,
+            Stand::Embassy,
+            Stand::Palace,
+            Stand::BrickCastle,
+            Stand::BrickTower,
+            Stand::Fountain,
             Stand::Sprite(Sprite::Pine),
         ] {
             let mut m = Mesh::default();

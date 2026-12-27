@@ -171,6 +171,14 @@ pub enum Stand {
     CastleHouse,
     /// One of Sanbi Castle's towers: white with blue stripes, wide below and narrow above.
     CastleTower,
+    /// An embassy of Forway: a square tower of black stone with a shining dome, and a pillar for each of its quarters.
+    Embassy,
+    /// Forway's palace, the Black Tower: three times as high as an embassy, and narrower towards the top.
+    Palace,
+    /// Tolerideme's castle: five floors of red brick with bands of white stone.
+    BrickCastle,
+    /// The round tower in the middle of that castle's front, with its door.
+    BrickTower,
     /// A tall square chimney of white stone.
     Chimney,
     /// A round basin with a column in it, and water all around that.

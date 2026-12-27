@@ -852,7 +852,7 @@ impl Raising<'_> {
                     let front = crate::castle::build(self, at, source);
                     (front.gate, front.begin)
                 }
-                Place::ForwayPalace | Place::ToleridemeCastle => {
+                Place::ForwayPalace | Place::ToleridemeCastle | Place::TastyleafTree => {
                     let front = self.stand_place(what, at, source, roof, &p.id);
                     let seen = self.things.last().map_or(at, |t| [t.x, t.z]);
                     (front, self.before(seen).map(|from| (from, seen)))
@@ -931,6 +931,12 @@ impl Raising<'_> {
                 [at[0] + v[0] * 12.0, at[1] + v[1] * 12.0]
             }
             Place::ForwayPalace => self.palace(at, source),
+            Place::TastyleafTree => {
+                // "104 meters tall and a diameter of about 45 meters" (the World Lore, Flora.md). It keeps the spot the
+                // Atlas gives it, in the water, because its docks are laid around that.
+                push(self, Stand::TastyleafTree, at, 45.0, 45.0, 0.0, 104.0);
+                [at[0], at[1] + 30.0]
+            }
             Place::ToleridemeCastle => {
                 const SIZE: V2 = [42.0, 18.0];
                 let at = self.settle(at, 27.0);
@@ -967,8 +973,12 @@ impl Raising<'_> {
 
     /// A spot on a street from where one sees a great building whole.
     fn before(&self, at: V2) -> Option<V2> {
-        let high = self.things.last().map_or(0.0, |t| t.high);
-        let far = (high * 1.9).max(74.0);
+        let (high, wide) = self.things.last().map_or((0.0, 1.9), |t| {
+            // The crown of the Tastyleaf Tree is much wider than its trunk, so one steps back farther.
+            let tree = t.stand == Stand::TastyleafTree;
+            (t.high, if tree { 2.4 } else { 1.9 })
+        });
+        let far = (high * wide).max(74.0);
         let mut best: Option<(f32, V2)> = None;
         for s in self.streets.iter().filter(|s| s.is_street()) {
             walk(&s.line, 2.0, |p, way, _| {
@@ -1231,6 +1241,7 @@ enum Place {
     Embassy,
     ForwayPalace,
     ToleridemeCastle,
+    TastyleafTree,
 }
 
 impl Place {
@@ -1242,13 +1253,13 @@ impl Place {
         };
         let named = |word: &str| -> Option<Place> {
             Some(match word {
-                "none" | "dock" | "pier" | "sewage" | "tree" | "tastyleaf-tree" | "camp"
-                | "tent" => Place::Nothing,
+                "none" | "dock" | "pier" | "sewage" | "tree" | "camp" | "tent" => Place::Nothing,
                 "market" => Place::Market,
                 "inn" | "hostel" | "hotel" => house(14.0, 10.0, 2),
                 "embassy" => Place::Embassy,
                 "sanbi-castle" => Place::SanbiCastle,
                 "palace" => Place::ForwayPalace,
+                "tastyleaf-tree" => Place::TastyleafTree,
                 "tolerideme-castle" => Place::ToleridemeCastle,
                 "castle" | "moody" | "grand-hall" => house(56.0, 30.0, 5),
                 "workshop" | "lender" | "restaurant" | "scientist" | "tailor" | "hall" => {

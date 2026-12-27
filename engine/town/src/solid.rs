@@ -4,6 +4,9 @@ use crate::geometry::V2;
 use crate::thing::{Sprite, Stand, Thing};
 use std::collections::HashMap;
 
+/// How much wider the Tastyleaf Tree is at its foot than higher up its trunk.
+pub const TREE_FOOT: f32 = 1.15;
+
 /// The shape of a thing at the height of a walker.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum Solid {
@@ -55,6 +58,7 @@ impl Solid {
             | Stand::GateTower
             | Stand::BrickTower
             | Stand::Fountain => round(t.w / 2.0),
+            Stand::TastyleafTree => round(t.w / 2.0 * TREE_FOOT),
             Stand::Sprite(Sprite::Stall) => round(1.1),
             Stand::Sprite(Sprite::Lamp) => round(0.15),
             Stand::Sprite(Sprite::Bush | Sprite::Flowers) => None,

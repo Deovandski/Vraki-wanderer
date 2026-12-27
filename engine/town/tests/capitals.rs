@@ -31,7 +31,7 @@ fn starts_before(town: &Town, great: Thing) {
     let ([x, z], yaw) = town.start;
     let (dx, dz) = (great.x - x, great.z - z);
     assert!((dx.atan2(-dz) - yaw).abs() < 0.01);
-    assert!((50.0..200.0).contains(&dx.hypot(dz)), "{}", dx.hypot(dz));
+    assert!((50.0..330.0).contains(&dx.hypot(dz)), "{}", dx.hypot(dz));
 }
 
 #[test]
@@ -57,4 +57,18 @@ fn tolerideme_has_its_castle_and_an_embassy_a_third_of_forways() {
     let town = town("tolerideme");
     starts_before(&town, find(&town, Stand::BrickTower));
     assert_eq!(find(&town, Stand::Embassy).high * 3.0, 63.0);
+}
+
+#[test]
+fn a_walk_in_tastyleaf_begins_in_sight_of_its_tree() {
+    let town = town("tastyleaf");
+    let tree = find(&town, Stand::TastyleafTree);
+    starts_before(&town, tree);
+    // "104 meters tall and a diameter of about 45 meters" (the World Lore, Flora.md).
+    assert_eq!([tree.high, tree.w], [104.0, 45.0]);
+    let foot = [tree.x + 24.0, tree.z];
+    assert!(
+        !town.solids.clear(foot, 0.4),
+        "one can't walk into its trunk"
+    );
 }

@@ -95,6 +95,7 @@ fn looked_at(town: &Town, hit: Hit) -> Vec<Line> {
                 Stand::Embassy => "an embassy of Forway".into(),
                 Stand::Palace => "Forway's palace".into(),
                 Stand::BrickCastle => "a castle of red brick".into(),
+                Stand::TastyleafTree => "the Tastyleaf Tree".into(),
                 Stand::BrickTower => "a round tower of red brick".into(),
                 Stand::GateTower => "a gate tower".into(),
                 Stand::CastleHouse => "the castle's house".into(),

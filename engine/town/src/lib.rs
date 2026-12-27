@@ -30,5 +30,5 @@ pub use geometry::V2;
 pub use ground::{Ground, Kind};
 pub use plan::Plan;
 pub use raise::{Country, Mark, Town, raise};
-pub use solid::{Solid, Solids};
+pub use solid::{Solid, Solids, TREE_FOOT};
 pub use thing::{Building, Lot, Roof, Source, SourceId, Sprite, Stand, Thing, Wall};

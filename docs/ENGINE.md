@@ -45,7 +45,7 @@ Everything a town holds has a source: an item of a layout, or a rule of this eng
 
 ## Great buildings
 
-Most places of a layout become an ordinary building of a fitting size. The ones that the World Lore or the Atlas describe have a shape of their own: Sanbi Castle (`town/src/castle.rs`), Forway's palace on its yard with a moat and four bridges, the embassies, Tolerideme's castle and Sanbi's Fountain. Their looks come from there. Where neither gives a size in metres, the size is this engine's.
+Most places of a layout become an ordinary building of a fitting size. The ones that the World Lore or the Atlas describe have a shape of their own: Sanbi Castle (`town/src/castle.rs`), Forway's palace on its yard with a moat and four bridges, the embassies, Tolerideme's castle, the Tastyleaf Tree (104 metres high, its trunk 45 across) and Sanbi's Fountain. Their looks come from there. Where neither gives a size in metres, the size is this engine's.
 
 The Atlas draws such a building many times larger than its scale, so that it can be seen on a map, and ends the streets at the edge of the drawing. In metres that left an empty field around Forway's palace, so its streets go on here until they meet the yard.
 
@@ -71,7 +71,7 @@ Metres. x to the east, z to the south, y up. A turn of 0 looks north and goes cl
 
 ## When a picture looks wrong
 
-The whole map (**M**) has a dot for every place the Atlas names in a town. `Town::visit` picks where one stands to look at it: before its door, as far back as the way is free, up to where all of it is in sight. A place that stands in the water is looked at from the nearest dry ground, so the islands of Deltacross can be reached before there are bridges to them.
+The whole map (**M**) has a dot for every place the Atlas names in a town. `Town::visit` picks where one stands to look at it: before its door, as far back as the way is free, up to where all of it is in sight. A place that stands in the water is looked at from the nearest dry ground.
 
 With the debug screen open, **P** swaps the painter and **C** paints the same picture with both and counts the pixels that differ. If both are wrong, look at the file the debug screen names. If one is, it's in `soft` or in the shaders. **G** puts the engine's own ground in place of the Atlas's picture on the map, so the two can be laid side by side.
 

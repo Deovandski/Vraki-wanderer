@@ -177,7 +177,7 @@ html[lang^="zh"] body, html[lang="ja"] body, html[lang="ko"] body, html[lang="th
 .stage p { margin: 0; }
 .stage button { font: 600 calc(14px * var(--scale)) var(--sans); }
 /* Which parts show: the panel until the walk begins, everything else from then on. */
-.stage:not([data-state="walking"]) :is(.walk-keys-here, .walk-sign, .walk-minimap, .walk-cross, .walk-buttons, .walk-stick, .walk-debug) { display: none; }
+.stage:not([data-state="walking"]) :is(.walk-keys-here, .walk-sign, .walk-minimap, .walk-cross, .walk-foot, .walk-watch, .walk-stick, .walk-debug) { display: none; }
 .stage[data-state="walking"] .walk-panel { display: none; }
 .walk-panel { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 16px; padding: 20px; text-align: center; overflow: auto; background-color: var(--night); background-image: radial-gradient(circle at center, rgba(160, 230, 232, .22) 1.3px, transparent 1.6px); background-size: 26px 26px; }
 .walk-town { font-size: calc(clamp(28px, 5vw, 48px) * var(--scale)); font-weight: 800; line-height: 1.1; }
@@ -190,7 +190,7 @@ html[lang^="zh"] body, html[lang="ja"] body, html[lang="ko"] body, html[lang="th
 .walk-keys li[hidden] { display: none; }
 .walk-keys span { margin-inline-start: 5px; }
 .walk-keys kbd { font: 700 .85em ui-monospace, Consolas, monospace; border: 1px solid #5a686a; border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px; color: #f2fbfb; background: rgba(7, 9, 10, .5); }
-.walk-keys-here { position: absolute; bottom: 64px; inset-inline-end: 12px; width: auto; margin: 0; padding: 8px 12px; grid-template-columns: auto auto; gap: 4px 18px; border-radius: 10px; background: rgba(7, 9, 10, .62); color: #f2fbfb; font-size: calc(13px * var(--scale)); line-height: 1.4; pointer-events: none; }
+.walk-keys-here { width: auto; margin: 0; padding: 8px 12px; grid-template-columns: auto auto; gap: 4px 18px; border-radius: 10px; background: rgba(7, 9, 10, .62); color: #f2fbfb; font-size: calc(13px * var(--scale)); line-height: 1.4; pointer-events: none; }
 .walk-keys-here[hidden] { display: none; }
 .with-thumbs { display: none !important; }
 @media (pointer: coarse) { .with-keys { display: none !important; } .walk-keys .with-thumbs { display: flex !important; } }
@@ -199,7 +199,13 @@ html[lang^="zh"] body, html[lang="ja"] body, html[lang="ko"] body, html[lang="th
 .walk-minimap { position: absolute; top: 12px; inset-inline-end: 12px; padding: 0; border: 2px solid rgba(7, 9, 10, .8); border-radius: 8px; overflow: hidden; background: #07090a; cursor: pointer; line-height: 0; }
 .walk-minimap canvas { width: clamp(120px, 18vw, 200px); aspect-ratio: 17 / 12; image-rendering: pixelated; }
 .walk-cross { position: absolute; left: 50%; top: 0; width: 4px; height: 4px; margin: -2px; background: rgba(255, 255, 255, .75); mix-blend-mode: difference; pointer-events: none; }
-.walk-buttons { position: absolute; bottom: 12px; inset-inline-end: 12px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; max-width: 60%; }
+/* The keys and the buttons stand on each other, so a second row of buttons pushes the keys up. */
+.walk-foot { position: absolute; bottom: 12px; inset-inline-end: 12px; max-width: calc(100% - 150px); display: grid; justify-items: end; gap: 10px; pointer-events: none; }
+.walk-buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; pointer-events: auto; }
+/* HusbandOutWorld's Time Keeper brings its own look; here it only gets its place, its size and the dark colours. */
+.walk-watch { position: absolute; bottom: 12px; inset-inline-start: 12px; display: grid; justify-items: start; gap: 4px; pointer-events: none; --time-keeper-size: clamp(3.4rem, 9vw, 5.6rem); --time-keeper-bg: #10181a; --time-keeper-ink: #f2fbfb; --time-keeper-muted: #b9c8c9; --time-keeper-line: rgba(242, 251, 251, .3); --time-keeper-accent: #ffd23f; --time-keeper-link: #7fe3e8; }
+.walk-watch > div { pointer-events: auto; }
+.walk-watch > span { padding: 2px 10px; border-radius: 999px; background: rgba(7, 9, 10, .66); font-size: calc(14px * var(--scale)); font-weight: 600; line-height: 1.5; white-space: nowrap; }
 .walk-buttons button { min-height: 40px; padding: 8px 14px; border: 1px solid rgba(242, 251, 251, .35); border-radius: 999px; background: rgba(7, 9, 10, .62); color: #f2fbfb; cursor: pointer; }
 .walk-buttons button[aria-pressed="true"] { background: #f2fbfb; color: #0b1012; }
 .walk-stick { position: absolute; left: 0; top: 0; width: 104px; height: 104px; margin: -52px; border: 2px solid rgba(242, 251, 251, .5); border-radius: 50%; background: rgba(7, 9, 10, .25); pointer-events: none; opacity: 0; }

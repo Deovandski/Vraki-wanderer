@@ -111,6 +111,7 @@ pub enum Sprite {
     SnowPine,
     DeadTree,
     Bush,
+    Flowers,
     Stall,
     Lamp,
     Nest,
@@ -118,7 +119,7 @@ pub enum Sprite {
 
 impl Sprite {
     /// Every sprite, in the order of its number.
-    pub const ALL: [Sprite; 11] = [
+    pub const ALL: [Sprite; 12] = [
         Sprite::RoundTree,
         Sprite::Pine,
         Sprite::Redtree,
@@ -127,6 +128,7 @@ impl Sprite {
         Sprite::SnowPine,
         Sprite::DeadTree,
         Sprite::Bush,
+        Sprite::Flowers,
         Sprite::Stall,
         Sprite::Lamp,
         Sprite::Nest,
@@ -161,8 +163,12 @@ pub enum Stand {
     Ruin,
     /// A stretch of town wall.
     Rampart,
-    /// Sanbi Castle's gate: red doors between two small towers.
+    /// Sanbi Castle's gate: an arch with its red doors open. One walks through it.
     Gatehouse,
+    /// One of the two small towers beside the gate.
+    GateTower,
+    /// Sanbi Castle's house: two long white floors, with three doors and three balconies on each long side.
+    CastleHouse,
     /// One of Sanbi Castle's towers: white with blue stripes, wide below and narrow above.
     CastleTower,
     /// A tall square chimney of white stone.

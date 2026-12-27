@@ -77,8 +77,16 @@ impl Soft {
             let down = -(y + camera.pitch) * half;
             let row = line * self.width;
             if down <= 0.0 {
-                let c = bytes(sky(light, y + camera.pitch));
+                let up = y + camera.pitch;
                 for x in 0..self.width {
+                    let side =
+                        ((x as f32 + 0.5) / self.width as f32 * 2.0 - 1.0) * half * camera.shape;
+                    let way = [
+                        ahead[0] + right[0] * side,
+                        up * half,
+                        ahead[1] + right[1] * side,
+                    ];
+                    let c = bytes(light.sky_at(up, way));
                     self.near[row + x] = 0.0;
                     self.picture[(row + x) * 4..][..3].copy_from_slice(&c);
                 }
@@ -218,10 +226,13 @@ impl Soft {
                 self.near[i] = near;
                 let c = [0, 1, 2].map(|n| f32::from(paint[n]) / 255.0);
                 let mut lit = lit(c, light.sun, v.shade);
-                if paint[3] < 255 {
-                    lit = mix(lit, palette::rgb(palette::LAMPLIGHT), light.lamps);
+                let mut faded = fade(deep, camera.far);
+                if paint[3] < 255 && light.lamps > 0.0 {
+                    // A lit window shines through the haze.
+                    lit = palette::rgb(palette::LAMPLIGHT);
+                    faded *= faded;
                 }
-                let c = bytes(mix(lit, light.haze, fade(deep, camera.far)));
+                let c = bytes(mix(lit, light.haze, faded));
                 self.picture[i * 4..][..3].copy_from_slice(&c);
             }
         }
@@ -231,12 +242,6 @@ impl Soft {
 /// How much of the haze lies over something this far away.
 fn fade(deep: f32, far: f32) -> f32 {
     (deep / far).powi(2).min(1.0)
-}
-
-fn sky(light: &Light, up: f32) -> [f32; 3] {
-    // In twelve bands, as a sky with few colours was.
-    let t = ((up * 1.1).clamp(0.0, 1.0).sqrt() * 12.0).floor() / 12.0;
-    mix(light.haze, light.sky, t)
 }
 
 fn lit(c: [f32; 3], sun: [f32; 3], shade: f32) -> [f32; 3] {

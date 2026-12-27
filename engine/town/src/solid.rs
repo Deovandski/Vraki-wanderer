@@ -39,16 +39,20 @@ impl Solid {
         };
         match t.stand {
             Stand::Building(b) if b.stilts => None,
-            Stand::Building(_) | Stand::Rampart | Stand::Gatehouse | Stand::Chimney => {
+            // One walks through the gate, between its two towers.
+            Stand::Gatehouse => None,
+            Stand::Building(_) | Stand::CastleHouse | Stand::Rampart | Stand::Chimney => {
                 oblong(t.w, t.d)
             }
             Stand::Ruin => oblong(t.w, 0.6),
-            Stand::Lighthouse | Stand::Tower(_) | Stand::CastleTower | Stand::Fountain => {
-                round(t.w / 2.0)
-            }
+            Stand::Lighthouse
+            | Stand::Tower(_)
+            | Stand::CastleTower
+            | Stand::GateTower
+            | Stand::Fountain => round(t.w / 2.0),
             Stand::Sprite(Sprite::Stall) => round(1.1),
             Stand::Sprite(Sprite::Lamp) => round(0.15),
-            Stand::Sprite(Sprite::Bush) => None,
+            Stand::Sprite(Sprite::Bush | Sprite::Flowers) => None,
             Stand::Sprite(Sprite::Nest) => round(1.0),
             Stand::Sprite(_) => round(0.35),
         }

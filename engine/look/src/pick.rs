@@ -75,7 +75,8 @@ impl Ray {
             Stand::Rampart | Stand::Gatehouse | Stand::Chimney => {
                 return self.within(&box_planes(t, [t.w / 2.0, t.d / 2.0], [0.0, t.high]));
             }
-            Stand::CastleTower | Stand::Fountain => t.high,
+            Stand::CastleHouse => return self.meets_house(t, 0.0),
+            Stand::CastleTower | Stand::GateTower | Stand::Fountain => t.high,
             Stand::Ruin => {
                 return self.within(&box_planes(t, [t.w / 2.0, t.d / 2.0], [0.0, t.high * 0.7]));
             }

@@ -6,14 +6,15 @@ import { DebugScreen } from './debug';
 import { KEYS, type Pressed } from './keys';
 import { Library, type Place, type Wanderer, type World } from './engine';
 import { Minimap } from './minimap';
+import { TimeKeeper } from './time-keeper';
 import { Travel } from './travel';
 
 const $ = <T extends HTMLElement = HTMLElement>(what: string): T => document.querySelector<T>(`[data-walk="${what}"]`)!;
 const stage = $('stage');
 const view = $('view');
 const library = new Library(document.documentElement.dataset.base ?? '', stage.dataset.atlas ?? '');
-/** Where a walk begins when the address names no place, and the building one comes out of there: Sanbi, right outside the
- *  castle's door (Deovandski, 2026-12-27). An address that says only #sanbi begins there too. */
+/** Where a walk begins when the address names no place, and the building one begins at there: Sanbi, with
+ *  its fountain in front and the castle behind that (Deovandski, 2026-12-27). An address that says only #sanbi begins there too. */
 const FIRST = 'sanbi';
 const DOORS: Record<string, string> = { sanbi: 'sanbi-sanbi-castle' };
 /** The picture is always this high, and at least this wide for its height, so that a phone held upright sees enough. */
@@ -46,6 +47,7 @@ class Walk {
   private map!: Minimap;
   private debug!: DebugScreen;
   private travel!: Travel;
+  private keeper?: TimeKeeper;
   private controls: Controls;
   private place?: Place;
   private last = 0;
@@ -64,7 +66,7 @@ class Walk {
   }
 
   async start(): Promise<void> {
-    const made = await library.engine(stage.dataset.engine!, () => this.fresh(), true, world);
+    const made = await library.engine(stage.dataset.engine!, () => this.fresh(), true);
     [this.wanderer, this.webgl] = [made.wanderer, made.why === undefined];
     this.map = new Minimap(this.wanderer);
     this.debug = new DebugScreen({ whole: $('debug'), left: $('debug-left'), right: $('debug-right') }, this.world.atlas, this.wanderer);
@@ -87,6 +89,7 @@ class Walk {
     calm.addEventListener('change', () => this.wanderer.steady(calm.matches));
     new ResizeObserver(() => this.fit()).observe(stage);
     this.buttons();
+    this.keeper = new TimeKeeper($('time-keeper'), $('time'), document.documentElement.dataset.base ?? '');
     const saved = load();
     this.showDebug(saved.debug ?? true);
     this.showKeys(saved.keys ?? true);
@@ -206,10 +209,9 @@ class Walk {
     requestAnimationFrame((n) => this.frame(n));
   }
 
-  /** The clock, and what one stands at. */
+  /** The Time Keeper, and what one stands at. */
   private signs(): void {
-    const time = `${this.wanderer.time()} · ${t('day').replace('%', String(this.wanderer.day()))}`;
-    if ($('time').textContent !== time) $('time').textContent = time;
+    this.keeper?.show(this.wanderer.time(), t('day').replace('%', String(this.wanderer.day())));
     const [, name, kind, leads] = this.wanderer.near().split('\t');
     let words = '';
     if (kind) words = name && name !== kind ? name : t(`kind-${kind}`).replace(/^kind-/, '');
@@ -273,7 +275,7 @@ class Walk {
     $('full').hidden = $('menu-full').hidden = !stage.requestFullscreen;
     const list = (): void => { this.showKeys(!!$('keys').hidden); save({ keys: !$('keys').hidden }); };
     const does: Record<Pressed, () => void> = {
-      menu: pause, map, travel, debug, keys: list, later: () => this.wanderer.pass(1),
+      menu: pause, map, travel, debug, full, keys: list, later: () => this.wanderer.pass(1),
       ground: compare, painter: () => this.swap(!this.webgl), compare: () => this.compare(),
     };
     addEventListener('keydown', (e) => {
@@ -282,6 +284,10 @@ class Walk {
       if (!key || !(key.does in does) || (key.debug && !this.debug.on)) return;
       if (key.does === 'map' && dialog.open) return dialog.close();
       if (document.querySelector('dialog[open]')) return;
+      // Enter presses the button one is on, and Esc closes the Time Keeper's own panel.
+      const on = document.activeElement;
+      if (key.does === 'full' && on !== stage && on !== document.body) return;
+      if (key.does === 'menu' && document.querySelector('.time-keeper__panel:not([hidden])')) return;
       e.preventDefault();
       does[key.does as Pressed]();
     });

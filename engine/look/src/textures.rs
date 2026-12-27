@@ -31,8 +31,12 @@ pub enum Layer {
     Stripes,
     /// The same with a window in it.
     StripesWindow,
-    /// The red doors of Sanbi Castle, under their arch.
-    RedGate,
+    /// The arch of Sanbi Castle's gate. One sees through it.
+    GateArch,
+    /// One of the gate's red doors.
+    RedDoor,
+    /// The rail of a balcony.
+    Rail,
     /// A flat picture.
     Sprite(Sprite),
 }
@@ -42,7 +46,7 @@ const ROOFS: usize = Roof::ALL.len();
 const PLAIN: usize = 3 * WALLS + ROOFS;
 
 /// How many textures there are.
-pub const LAYERS: usize = PLAIN + 8 + Sprite::ALL.len();
+pub const LAYERS: usize = PLAIN + 10 + Sprite::ALL.len();
 
 impl Layer {
     /// Its place in [`textures`].
@@ -59,8 +63,10 @@ impl Layer {
             Layer::Basin => PLAIN + 4,
             Layer::Stripes => PLAIN + 5,
             Layer::StripesWindow => PLAIN + 6,
-            Layer::RedGate => PLAIN + 7,
-            Layer::Sprite(s) => PLAIN + 8 + s as usize,
+            Layer::GateArch => PLAIN + 7,
+            Layer::RedDoor => PLAIN + 8,
+            Layer::Rail => PLAIN + 9,
+            Layer::Sprite(s) => PLAIN + 10 + s as usize,
         }
     }
 }
@@ -188,10 +194,9 @@ pub fn textures() -> Vec<u8> {
         p.block_of(4, 10, 11, 22, WINDOW, SHINES);
         p.block(7, 10, 8, 22, 0xc9d3d8);
     });
-    on(Layer::RedGate, &|p| {
+    on(Layer::GateArch, &|p| {
         stones(p, 0xc2bcab, 0x8e8878, 0xd2ccbc);
         for y in 0..32 {
-            // Two doors under a round arch.
             let half = if y >= 14 {
                 13.0
             } else {
@@ -199,19 +204,27 @@ pub fn textures() -> Vec<u8> {
             };
             let half = half as i32;
             if half > 0 {
-                p.block(16 - half, y, 15 + half, y, 0x7a1f2c);
-                p.block(
-                    18 - half,
-                    y,
-                    13 + half,
-                    y,
-                    if y % 8 == 7 { 0x7a1f2c } else { 0xb0303c },
-                );
+                p.block(15 - half, y, 16 + half, y, 0x8e8878);
+                p.block_of(16 - half, y, 15 + half, y, 0, CLEAR);
             }
         }
-        p.block(15, 3, 16, 31, 0x5a1420);
-        p.block(12, 19, 13, 21, LAMPLIGHT);
-        p.block(18, 19, 19, 21, LAMPLIGHT);
+    });
+    on(Layer::RedDoor, &|p| {
+        p.block(0, 0, 31, 31, 0xb0303c);
+        for x in [0, 8, 16, 24, 31] {
+            p.block(x, 0, x, 31, 0x7a1f2c);
+        }
+        for y in [4, 26] {
+            p.block(0, y, 31, y + 1, 0x5a1420);
+        }
+        p.block(26, 15, 28, 18, 0xffd166);
+    });
+    on(Layer::Rail, &|p| {
+        p.block(0, 0, 31, 4, 0xe4e8e4);
+        p.block(0, 26, 31, 31, 0xc9d3d8);
+        for x in [1, 9, 17, 25] {
+            p.block(x, 5, x + 2, 25, 0xa9b6bd);
+        }
     });
     for s in Sprite::ALL {
         on(Layer::Sprite(s), &|p| sprite(p, s));
@@ -292,6 +305,23 @@ fn sprite(p: &mut Page<'_>, s: Sprite) {
                 0x4c8c40
             };
             (dx * dx / 230.0 + dy * dy / (110.0 + lump * 12.0) < 1.0 && y > 9).then_some(leaf)
+        }),
+        Sprite::Flowers => p.each(|x, y| {
+            let (dx, dy) = (x as f32 - 15.5, y as f32 - 24.0);
+            let lump = ((x / 3 * 5) % 7) as f32;
+            if dx * dx / 240.0 + dy * dy / (90.0 + lump * 16.0) >= 1.0 {
+                return None;
+            }
+            // The Atlas's own flowers, two texels wide, over dark leaves.
+            let bed = (x / 2 * 7 + y / 2 * 11) % 9;
+            const BLOOMS: [u32; 3] = [0xe2645a, 0xe9b0d0, 0xf3d25a];
+            Some(if bed < 2 && y < 27 {
+                BLOOMS[((x / 2 + y / 2 * 2) % 3) as usize]
+            } else if (x + y) % 3 == 0 {
+                0x3f7a35
+            } else {
+                0x4c8a3f
+            })
         }),
         Sprite::Stall => {
             p.block(2, 21, 29, 31, WOOD);

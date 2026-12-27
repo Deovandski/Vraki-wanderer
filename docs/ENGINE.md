@@ -43,6 +43,10 @@ bind   makes the browser's file out of `web`
 
 Everything a town holds has a source: an item of a layout, or a rule of this engine applied to one. The debug screen shoots a ray through the middle of the view, takes the first thing it meets, and shows its source: the file, the line and the commit, as a link. For the ground, the town asks which item laid it.
 
+## The light
+
+`atlas::Sky` tells where the sun and the moon stand over a spot of the world at a moment, by the Atlas's own rules. `look::Light` makes the colours of the sky, the haze and everything else from that. The night has the green of the moon: [decision 8](decisions/08-the-sky-is-the-atlass.md).
+
 ## Units and directions
 
 Metres. x to the east, z to the south, y up. A turn of 0 looks north and goes clockwise. The Atlas's own y is this engine's z.
@@ -70,6 +74,6 @@ cd engine
 cargo test                                                                        # everything, in a few seconds
 cargo run --release -p inspect -- check ../atlas                                  # raise and check all the towns
 cargo run --release -p inspect -- picture ../atlas cocona-island town.png         # paint one, from its start
-HOUR=22 cargo run --release -p inspect -- picture ../atlas sanbi night.png 40 -60 90   # from a spot, looking east, at night
+HOUR=22 cargo run --release -p inspect -- picture ../atlas sanbi night.png 40 -60 90   # from a spot, looking east, at night (DAYS=15 for one without a moon)
 cd .. && npm run build && npm run preview                                         # the website
 ```

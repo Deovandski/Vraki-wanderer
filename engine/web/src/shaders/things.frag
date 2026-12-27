@@ -16,7 +16,11 @@ void main() {
   vec4 paint = texture(textures, texel);
   if (paint.a < 0.5) discard;
   vec3 lit = paint.rgb * sun * shade;
-  if (paint.a < 0.9) lit = mix(lit, lamplight, lamps);
   float faded = min(1.0, (deep / view.w) * (deep / view.w));
+  if (paint.a < 0.9 && lamps > 0.0) {
+    // A lit window shines through the haze.
+    lit = lamplight;
+    faded *= faded;
+  }
   colour = vec4(mix(lit, haze, faded), 1.0);
 }

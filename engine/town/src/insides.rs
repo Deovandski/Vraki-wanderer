@@ -27,6 +27,13 @@ const BAY: f32 = 3.0;
 pub(crate) const THIN: f32 = 0.3;
 /// Half as wide as a doorway between two rooms.
 const OPENING: f32 = 0.95;
+/// The walk around the upper half of a tower of Sanbi Castle: how high it is, as a part of the tower's height, and how
+/// wide it and the drum inside of it are, as parts of the tower's width.
+pub const TOWER_WALK: [f32; 3] = [0.62, 1.07, 0.68];
+/// The same for the terrace of Forway's palace, on the roof of its lowest storeys.
+pub const TERRACE: [f32; 3] = [0.14, 1.0, 0.58];
+/// How much higher than that the stones of both lie, in metres.
+pub const STONES: f32 = 0.3;
 /// Seconds on one flight of stairs, in hours.
 pub(crate) const CLIMB: f32 = 25.0 / 3600.0;
 
@@ -378,6 +385,104 @@ struct Building<'a> {
     /// Its doors: which wall, how far along it, and where that is outside.
     doors: Vec<(To, f32, Doorway)>,
     name: String,
+    roof: Option<Roof>,
+}
+
+/// Where one steps out of a building high over the street, and looks over the town (`lookouts.rs` has more of them).
+struct Roof {
+    /// The number of the floor one gets there from, by a door in its front. The top floor has stairs instead.
+    floor: Option<i32>,
+    /// How high it is, how wide it is, and how wide the building is that goes on in the middle of it.
+    up: f32,
+    wide: f32,
+    core: f32,
+}
+
+impl Roof {
+    fn of(t: &Thing, [up, wide, core]: [f32; 3], floor: Option<i32>) -> Option<Roof> {
+        Some(Roof {
+            floor,
+            up: t.high * up + STONES,
+            wide: t.w * wide,
+            core: t.w * core,
+        })
+    }
+
+    /// The way out onto it from a floor, the way back, and the floor in the open itself.
+    fn open(&self, r: &mut Raising<'_>, b: &Building<'_>, s: &Storey, away: V2) -> Room {
+        // A tower's front looks at the castle's roof, and its back over the town.
+        let side = if b.round { To::Back } else { To::Front };
+        let front = s.way(side.way());
+        let at = |far: f32| {
+            let [x, z] = front.map(|v| v * far);
+            [b.base.x + away[0] + x, b.base.z + away[1] + z]
+        };
+        let back = front.map(|v| -v);
+        let mut source = r.source_of(s.source);
+        source.rule = Some("one may step out here and look over the town");
+        let source = r.add_source(source);
+        let flight = s.up.last().copied();
+        let ([out, inn], hours, way) = if let (None, Some(flight)) = (self.floor, flight) {
+            (["lookout", "lookout-down"], CLIMB, flight)
+        } else {
+            let door = [0.0, -b.base.d / 2.0];
+            let line = Flight {
+                line: s.at([door[0], door[1] + 0.6]),
+                into: front,
+                half: 1.0,
+                stand: (s.at([door[0], door[1] + 1.6]), s.yaw(To::Back.way())),
+            };
+            (["terrace", "terrace-in"], 0.0, line)
+        };
+        let edge = self.wide / 2.0 - WALL - BODY - 0.3;
+        r.passages.push(Passage {
+            kind: out,
+            name: b.name.clone(),
+            at: way.line,
+            way: way.into,
+            half: way.half,
+            to: (at(edge), front[0].atan2(-front[1])),
+            hours,
+            source,
+        });
+        r.passages.push(Passage {
+            kind: inn,
+            name: b.name.clone(),
+            at: at(self.core / 2.0 + BODY + 0.15),
+            way: back,
+            half: 0.8,
+            to: way.stand,
+            hours,
+            source,
+        });
+        let round = b.round;
+        let beside = |wide: f32| Thing {
+            stand: if round {
+                Stand::CastleTower
+            } else {
+                Stand::Palace
+            },
+            x: b.base.x + away[0],
+            z: b.base.z + away[1],
+            w: wide,
+            d: wide,
+            source,
+            ..b.base
+        };
+        Room {
+            id: format!("{}/{}/roof", b.spot.id, s.source),
+            name: b.name.clone(),
+            kind: "roof".into(),
+            things: vec![],
+            people: vec![],
+            marks: vec![],
+            away,
+            up: Some(self.up),
+            round,
+            solids: Solids::new(&[beside(self.core)]),
+            house: beside(self.wide),
+        }
+    }
 }
 
 /// Opens every great building of a town that the Atlas has the inside of.
@@ -430,6 +535,7 @@ pub(crate) fn open(r: &mut Raising<'_>, spots: &[Mark]) -> Vec<Room> {
                 finish: Finish::Black,
                 doors: vec![(To::Front, 0.0, doorway(&t, To::Front, 0.0))],
                 name,
+                roof: None,
             };
             buildings.push((building, side.clone()));
         } else if let Some(t) = find(Stand::Palace) {
@@ -440,6 +546,8 @@ pub(crate) fn open(r: &mut Raising<'_>, spots: &[Mark]) -> Vec<Room> {
                 finish: Finish::Black,
                 doors: all.map(|to| (to, 0.0, doorway(&t, to, 0.0))).into(),
                 name,
+                // It lies over the third floor. What is higher up is for staff.
+                roof: Roof::of(&t, TERRACE, Some(3)),
             };
             buildings.push((building, side.clone()));
         } else if let (Some(t), Some(tower)) = (find(Stand::BrickCastle), find(Stand::BrickTower)) {
@@ -450,6 +558,7 @@ pub(crate) fn open(r: &mut Raising<'_>, spots: &[Mark]) -> Vec<Room> {
                 finish: Finish::Brick,
                 doors: vec![(To::Front, 0.0, doorway(&tower, To::Front, 0.0))],
                 name,
+                roof: None,
             };
             buildings.push((building, side.clone()));
         } else if let Some(t) = find(Stand::CastleHouse) {
@@ -495,6 +604,7 @@ fn castle<'a>(
                 finish: Finish::White,
                 doors: doors.clone(),
                 name: spot.name.clone(),
+                roof: None,
             };
             out.push((building, side.clone()));
         }
@@ -513,6 +623,7 @@ fn castle<'a>(
                 finish: Finish::White,
                 doors: vec![(To::Front, 0.0, doorway(t, To::Front, 0.0))],
                 name: door.name.clone().unwrap_or_else(|| spot.name.clone()),
+                roof: Roof::of(t, TOWER_WALK, None),
             };
             out.push((building, side.clone()));
         }
@@ -556,6 +667,7 @@ fn raise(
     let count = levels.len();
     let far = r.ground.w as f32 * r.ground.cell + 400.0;
     let mut storeys: Vec<(Storey, String)> = vec![];
+    let mut roofs = vec![];
     for (n, level) in levels.iter().enumerate() {
         let (name, line, words, view) = match level {
             Level::Cut(f, _) => (f.name.clone(), f.line, &f.source, &f.view),
@@ -593,17 +705,30 @@ fn raise(
             round: b.round,
             ..Storey::new(base, away, b.finish, dice)
         };
-        let doors: Vec<(To, f32)> = match n {
-            0 => b.doors.iter().map(|(to, along, _)| (*to, *along)).collect(),
+        let last = n + 1 == count;
+        let roof = b.roof.as_ref().filter(|roof| match (roof.floor, level) {
+            (None, _) => last,
+            (Some(k), Level::Cut(f, _)) => i64::from(k) == i64::from(f.n),
+            _ => false,
+        });
+        let doors: Vec<(To, f32)> = match (n, roof) {
+            (0, _) => b.doors.iter().map(|(to, along, _)| (*to, *along)).collect(),
+            (_, Some(Roof { floor: Some(_), .. })) => vec![(To::Front, 0.0)],
             _ => vec![],
         };
         let found = storey.shell(&doors);
-        let (up, down) = (n + 1 < count, n > 0);
+        let (up, down) = (!last || roof.is_some(), n > 0);
         match level {
             Level::Cut(f, wide) => cut(&mut storey, sides, f, *wide, up, down),
             Level::Plan(s) => plan(&mut storey, sides, s, up, down),
         }
-        for (to, m) in found {
+        if let Some(roof) = roof {
+            // Beside the town, on the other side than the floors.
+            let away = [-(far + (first + n) as f32 * 60.0), 0.0];
+            roofs.push(roof.open(r, b, &storey, away));
+        }
+        // Only the ground floor has doors to the street.
+        for (to, m) in found.into_iter().filter(|_| n == 0) {
             let outside = b.doors.iter().filter(|d| d.0 == to);
             let near = |d: &&(To, f32, Doorway)| (d.1 - along_of(to, m)).abs();
             let Some((_, _, door)) = outside.min_by(|a, b| near(a).total_cmp(&near(b))) else {
@@ -648,7 +773,7 @@ fn raise(
         };
         storey.done(id, name, "inside".into())
     });
-    rooms.collect()
+    rooms.chain(roofs).collect()
 }
 
 fn along_of(to: To, m: V2) -> f32 {
@@ -955,9 +1080,13 @@ fn plan(s: &mut Storey, sides: &atlas::Sides, side: &Side, up: bool, down: bool)
     }
     if s.round {
         // Against the wall behind, as on the plan of the South Tower's third floor.
-        let m = [w * 0.27, -d * 0.2];
-        if up || down {
-            s.flight(m, [1.5, 3.2], To::Back, up);
+        for (side, there, rises) in [
+            (1.0, down, false),
+            (if down { -1.0 } else { 1.0 }, up, true),
+        ] {
+            if there {
+                s.flight([side * w * 0.27, -d * 0.2], [1.5, 3.2], To::Back, rises);
+            }
         }
     } else {
         // One flight on each side of the atrium, around its open middle.

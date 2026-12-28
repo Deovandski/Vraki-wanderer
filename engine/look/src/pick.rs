@@ -17,7 +17,7 @@ pub fn pick(town: &Town, camera: &Camera, [x, y]: [f32; 2], textures: &[u8]) -> 
     let ray = Ray::new(camera.eye, camera.ray(x, y));
     let mut best: Option<(f32, &Thing)> = None;
     let here = [ray.from[0], ray.from[2]];
-    let things = match town.room_at(here) {
+    let things = match town.room_around(ray.from) {
         Some(room) => &town.rooms[room].things,
         None => &town.things,
     };

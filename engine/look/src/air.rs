@@ -143,7 +143,8 @@ impl Mesh {
                     let falls = speed * (0.85 + 0.3 * part(2));
                     let fallen = (seconds * f64::from(falls) + f64::from(part(1) * HIGH * 7.0))
                         .rem_euclid(f64::from(HIGH)) as f32;
-                    let y = HIGH - fallen;
+                    // Somebody on a tower has it around them too.
+                    let y = HIGH - fallen + (eye[1] - 2.5).max(0.0);
                     // How far the wind takes it for every metre that it falls.
                     let slant = air.wind.map(|w| w / falls);
                     let mut from = [(cx as f32 + part(0)) * SIDE, (cz as f32 + part(1)) * SIDE];

@@ -11,7 +11,7 @@ use crate::thing::SourceId;
 #[derive(Debug, Clone, PartialEq)]
 pub struct Passage {
     /// What it is: `into`, `out`, `elevator`, `stairs-up`, `stairs-down`, `ferry`, `indoors`, `outdoors`, `upstairs`,
-    /// `downstairs`, `lookout` or `lookout-down`.
+    /// `downstairs`, `lookout`, `lookout-down`, `terrace` or `terrace-in`.
     pub kind: &'static str,
     /// The name of where it leads.
     pub name: String,

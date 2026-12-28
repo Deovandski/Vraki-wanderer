@@ -109,9 +109,11 @@ Inns and hostels have stairs in the corner behind the hearth, up to where the gu
 
 ## Up the lighthouses
 
-A lighthouse has a door on the side of the street, and its stairs lead to the gallery around the lamp, 22 metres up (`town/src/lookouts.rs`). The gallery is a room beside the town, like every floor over the ground, so the walker stays on flat ground and can't walk off the edge. Only the eyes are elsewhere: `Town::sees_from` and `Town::height` put them over the lighthouse, and from there they see the town and not the room, twice as far as from the street. Any other tower can get a lookout the same way.
+A lighthouse has a door on the side of the street, and its stairs lead to the gallery around the lamp, 22 metres up (`town/src/lookouts.rs`). The gallery is a room beside the town, like every floor over the ground, so the walker stays on flat ground and can't walk off the edge. Only the eyes are elsewhere: `Town::sees_from` and `Town::height` put them over the lighthouse, and from there they see the town and not the room, twice as far as from the street. ![From the lighthouses](pictures/lookouts.png)
 
-![From the lighthouses](pictures/lookouts.png)
+The three towers of Sanbi Castle have a walk around their upper half, 14 metres up, with stairs from their highest floor. Forway's palace has a terrace, 9 metres up, with a door from its third floor, because the Atlas keeps the floors over that for staff. Both are a `Roof` of their building (`town/src/insides.rs`). The buildings have rooms of their own right under them, so what one sees goes by the eyes and not by the spot: `Town::room_around` knows no room for eyes that high.
+
+![From the southeast tower, the south tower, and the terrace of Forway's palace](pictures/towers.png)
 
 ## Inside the great buildings
 

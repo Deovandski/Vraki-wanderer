@@ -174,6 +174,22 @@ impl Town {
         room.and_then(|n| self.rooms[n].up).unwrap_or(0.0)
     }
 
+    /// The room around somebody's eyes: east, up and south. Whoever looks down from a tower is over its rooms, and in
+    /// none of them.
+    pub fn room_around(&self, [x, y, z]: [f32; 3]) -> Option<usize> {
+        /// Higher than the eyes of anybody in a room, and lower than every lookout.
+        const OVER: f32 = 5.0;
+        (y < OVER).then(|| self.room_at([x, z])).flatten()
+    }
+
+    /// Where somebody's eyes are on the map who stands here, and in which room.
+    pub(crate) fn eyes(&self, p: V2) -> (V2, Option<usize>) {
+        if self.height(p) > 0.0 {
+            return (self.sees_from(p.map(f64::from)).map(|v| v as f32), None);
+        }
+        (p, self.room_at(p))
+    }
+
     /// Where the eyes of somebody are who stands here: up on a lookout they are over the town, although the walker is
     /// beside it.
     pub fn sees_from(&self, p: [f64; 2]) -> [f64; 2] {

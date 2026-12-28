@@ -16,10 +16,10 @@ The alternative was to store the weather, or to run the Atlas's TypeScript in th
 | The colour of each weather's clouds | How much of the sky they cover, seen from below |
 | Which way the clouds drift, north west | How fast they do |
 | That the Tastyleaf Tree lights up in the rain (the World Lore) | That lamps and windows are lit in a storm by day |
+| Which way the wind blows and how strong it is, mountains included (since 2026-12-28) | That 60 percent of it is left between the houses, where it slants the rain and carries the snow |
 
-There is no lightning: flashes can harm people with photosensitive epilepsy. The wind isn't read, so rain falls straight. Snow stays on the ground since [decision 14](14-the-seasons-are-the-atlass.md).
+There is no lightning: flashes can harm people with photosensitive epilepsy. Snow stays on the ground since [decision 14](14-the-seasons-are-the-atlass.md).
 
 ## What would change it
 
 - The Atlas changes a step: the examples change with it, the copy's checks fail, and `weather.rs` follows.
-- Wind: the Atlas has it, in `weather/ground.json` and the last two numbers of each example.

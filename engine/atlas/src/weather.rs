@@ -2,9 +2,10 @@
 //!
 //! The rules are the Atlas's (`weather/weather.json`), and so are the steps: they are the ones of `src/atlas/weather.ts`
 //! there, in the same order, explained in its `weather/README.md`. Only whole-number hashing, + - * / and square roots, so
-//! every computer gets the same answer, and a test holds this version to the Atlas's own worked examples. Its wind is not
-//! read here.
+//! every computer gets the same answer, and a test holds this version to the Atlas's own worked examples. Its wind is in
+//! `wind.rs`.
 
+use crate::wind::{Blows, Land};
 use crate::{Point, Refused, refuse};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
@@ -104,16 +105,18 @@ pub struct Climate {
 
 /// The part of `weather.json` that this engine reads.
 #[derive(Debug, Clone, Deserialize, Serialize)]
-struct Rules {
+pub(crate) struct Rules {
     seed: u32,
     days: [u32; 4],
     temperature: [[f64; 5]; 4],
     humidity: [[f64; 5]; 4],
-    drift: [f64; 2],
-    spell: f64,
+    pub(crate) drift: [f64; 2],
+    pub(crate) spell: f64,
     snow_at: f64,
     cold_snap: ColdSnap,
     warm_spell: WarmSpell,
+    pub(crate) land: Land,
+    pub(crate) wind: Blows,
     climates: HashMap<String, serde_json::Value>,
     zones: HashMap<String, Vec<String>>,
     places: HashMap<String, serde_json::Value>,
@@ -139,16 +142,16 @@ struct WarmSpell {
 #[derive(Debug, Clone, Deserialize, Serialize)]
 #[serde(try_from = "Rules", into = "Rules")]
 pub struct Weathers {
-    rules: Rules,
+    pub(crate) rules: Rules,
     /// The middle of each month, and the days of a year.
     mids: [f64; 4],
-    year: f64,
+    pub(crate) year: f64,
     /// How much of each month's average each month's middle makes.
     share: [[f64; 4]; 4],
 }
 
 /// Which month, the next one, and how far between their middles.
-type Season = (usize, usize, f64);
+pub(crate) type Season = (usize, usize, f64);
 
 const ROOT3: f64 = 1.732_050_807_568_877_2;
 
@@ -162,7 +165,7 @@ const BELL: [f64; 33] = [
 ];
 
 /// How the warmth of a day goes, from midnight: coldest before sunrise, warmest after noon.
-const DAY: [f64; 16] = [
+pub(crate) const DAY: [f64; 16] = [
     -0.65, -0.75, -0.85, -0.9, -0.7, -0.3, 0.15, 0.55, 0.85, 1.0, 0.95, 0.75, 0.4, 0.1, -0.2, -0.4,
 ];
 
@@ -319,7 +322,7 @@ impl Weathers {
     }
 
     /// Big fronts, small showers, and wet or dry seasons.
-    fn fronts(&self, t: f64, x: f64, y: f64) -> f64 {
+    pub(crate) fn fronts(&self, t: f64, x: f64, y: f64) -> f64 {
         let ([dx, dy], s) = (self.rules.drift, self.rules.spell);
         let (u, v) = (x - dx * t, y - dy * t);
         0.82 * self.noise(11, u / 1100.0, v / 1100.0, t / (2.0 * s))
@@ -340,7 +343,7 @@ impl Weathers {
             * self.noise(97, x / w.span, y / w.span, t / (w.years * self.year))
     }
 
-    fn season(&self, day: f64) -> Season {
+    pub(crate) fn season(&self, day: f64) -> Season {
         for m in (0..4).rev() {
             if day >= self.mids[m] {
                 let next = if m == 3 {
@@ -375,7 +378,7 @@ impl Weathers {
     }
 
     /// Smooth noise between the corners of a grid, with a spread of 1 everywhere.
-    fn noise(&self, salt: u32, x: f64, y: f64, t: f64) -> f64 {
+    pub(crate) fn noise(&self, salt: u32, x: f64, y: f64, t: f64) -> f64 {
         let (i, j, k) = (x.floor(), y.floor(), t.floor());
         let (a, b, c) = (smooth(x - i), smooth(y - j), smooth(t - k));
         let (mut sum, mut len) = (0.0, 0.0);

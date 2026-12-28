@@ -1617,19 +1617,31 @@ impl Mesh {
     }
 
     /// The same, some way above the ground.
-    pub(crate) fn hang(&mut self, m: [f32; 2], low: f32, [wide, high]: [f32; 2], layer: Layer) {
+    pub(crate) fn hang(&mut self, m: [f32; 2], low: f32, size: [f32; 2], layer: Layer) {
+        self.streak(m, low, size, [0.0; 2], layer);
+    }
+
+    /// The same for what the wind blows: its head is `slant` metres back for every metre that it is high.
+    pub(crate) fn streak(
+        &mut self,
+        m: [f32; 2],
+        low: f32,
+        [wide, high]: [f32; 2],
+        slant: [f32; 2],
+        layer: Layer,
+    ) {
         let w = wide / 2.0;
         let layer = layer.index() as u8;
         let q = [
-            (low, [0.0, 1.0], -w),
-            (low, [1.0, 1.0], w),
-            (low + high, [1.0, 0.0], w),
-            (low + high, [0.0, 0.0], -w),
+            (0.0, [0.0, 1.0], -w),
+            (0.0, [1.0, 1.0], w),
+            (high, [1.0, 0.0], w),
+            (high, [0.0, 0.0], -w),
         ];
         for k in [0, 1, 2, 0, 2, 3] {
-            let (y, uv, side) = q[k];
+            let (up, uv, side) = q[k];
             self.corners.push(Vertex {
-                at: [m[0], y, m[1]],
+                at: [m[0] - slant[0] * up, low + up, m[1] - slant[1] * up],
                 uv,
                 side,
                 layer,

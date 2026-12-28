@@ -95,6 +95,12 @@ pub fn screen(w: &Wanderer) -> String {
                 })
                 + if w.indoors() { ", outside" } else { "" },
         ),
+        ("wind", {
+            let wind = w.wind(w.date()).unwrap_or_default();
+            wind.from().map_or("calm".to_string(), |side| {
+                format!("{:.0} km/h from the {side}", wind.speed())
+            })
+        }),
         ("season", {
             let (turn, snow) = w.season();
             let (from, to) = (turn.from.name(), turn.to.name());

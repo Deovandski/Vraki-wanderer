@@ -1,6 +1,6 @@
 //! This engine's weather is the Atlas's: every worked example of `weather/examples.json` comes out the same.
 
-use atlas::{Weathers, Zones};
+use atlas::{Ground, Weathers, Zones};
 use serde::Deserialize;
 
 fn file(name: &str) -> String {
@@ -13,7 +13,7 @@ fn weathers() -> Weathers {
 }
 
 /// A line of the examples: the day, the half timehunk, x, y, the climate, the weather, degrees, humidity, wetness, whether
-/// there is fog, and the wind, which this engine doesn't read.
+/// there is fog, and the wind to the east and to the south.
 type Example = (
     f64,
     u32,
@@ -38,15 +38,19 @@ fn every_example_of_the_atlas_comes_out_the_same() {
     let all: Examples = serde_json::from_str(&file("weather/examples.json")).unwrap();
     assert!(all.examples.len() >= 400);
     let w = weathers();
-    for (day, hunk, x, y, climate, sort, degrees, humidity, wet, fog, ..) in all.examples {
+    let ground = Ground::read("ground.json", &file("weather/ground.json")).unwrap();
+    for (day, hunk, x, y, climate, sort, degrees, humidity, wet, fog, east, south) in all.examples {
         let here = w.climate(&climate, None).unwrap();
         let now = w.at(day, hunk, [x, y], &here);
-        let line = format!("day {day}, {hunk}, at {x}, {y}, {climate}: {now:?}");
+        let wind = w.wind(day, hunk, [x, y], &ground);
+        let line = format!("day {day}, {hunk}, at {x}, {y}, {climate}: {now:?}, {wind:?}");
         assert_eq!((now.sort.name(), now.fog), (&*sort, fog), "{line}");
         for (a, b) in [
             (now.degrees, degrees),
             (now.humidity, humidity),
             (now.wet, wet),
+            (wind.east, east),
+            (wind.south, south),
         ] {
             assert!((a - b).abs() < 1.1e-6, "{line}, and the Atlas says {b}");
         }

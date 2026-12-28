@@ -19,7 +19,10 @@ const WANTED: [(&str, Which); 8] = [
     ),
     ("daylight", Which::Named(&["daylight.json"])),
     // The examples are what this engine's own version of the steps is held to.
-    ("weather", Which::Named(&["weather.json", "examples.json"])),
+    (
+        "weather",
+        Which::Named(&["weather.json", "ground.json", "examples.json"]),
+    ),
     ("seasons", Which::Named(&["seasons.json", "examples.json"])),
     ("views", Which::Ending(".json")),
     ("views/pixel", Which::Ending(".png")),
@@ -135,6 +138,7 @@ fn ready(folder: &Path) -> Result<BTreeSet<String>, String> {
     files.sky()?;
     files.calendar()?;
     files.weathers()?;
+    files.ground()?;
     files.zones()?;
     towns(&files)
 }

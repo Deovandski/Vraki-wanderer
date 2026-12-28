@@ -3,37 +3,169 @@
   "en": "Share this page",
   "t": "Compartilhar esta página"
  },
+ "040820783920": {
+  "en": "Stairs down to %",
+  "t": "Escada para baixo: %"
+ },
+ "0569968210e0": {
+  "en": "% days",
+  "t": "% dias"
+ },
  "09972524c11e": {
   "en": "Previous photo",
   "t": "Foto anterior"
+ },
+ "0a641f9efdd0": {
+  "en": "Elevator to %",
+  "t": "Elevador para %"
+ },
+ "123efa6f7762": {
+  "en": "To-go restaurant",
+  "t": "Restaurante para viagem"
+ },
+ "13b8fe38a93b": {
+  "en": "Workshop",
+  "t": "Oficina"
+ },
+ "14e766384812": {
+  "en": "Raising the town…",
+  "t": "Erguendo a cidade…"
  },
  "15c61d430df1": {
   "en": "You’re using the installed app.",
   "t": "Você está usando o app instalado."
  },
+ "1babef5db0c3": {
+  "en": "Stairs up to %",
+  "t": "Escada para cima: %"
+ },
  "1e50990fb8a1": {
   "en": "Link copied. Paste it anywhere.",
   "t": "Link copiado. Cole onde quiser."
+ },
+ "22fb76e46f64": {
+  "en": "Travel",
+  "t": "Viajar"
+ },
+ "27a20898595d": {
+  "en": "Inside %",
+  "t": "Dentro de %"
+ },
+ "2d8a6f7c3446": {
+  "en": "1 day",
+  "t": "1 dia"
+ },
+ "31b05e0c12ab": {
+  "en": "Debug screen <kbd class=\"with-keys\">F3</kbd>",
+  "t": "Tela de depuração <kbd class=\"with-keys\">F3</kbd>"
+ },
+ "3585d7553d86": {
+  "en": "Restaurant",
+  "t": "Restaurante"
+ },
+ "35a7d3325a57": {
+  "en": "Road",
+  "t": "Estrada"
+ },
+ "369ea1be6998": {
+  "en": "Into the mountain: inside %",
+  "t": "Para a montanha: dentro de %"
  },
  "3cc6e124a8e4": {
   "en": "Text size",
   "t": "Tamanho do texto"
  },
+ "40c6cfeb3972": {
+  "en": "Out of %",
+  "t": "Sair de %"
+ },
  "486acbf65a77": {
   "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/Vraki-wanderer/#privacy\">Privacy</a>.",
   "t": "Feito com ajuda de IA a partir dos originais do autor: <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/AI-DISCLOSURE.md\">divulgação de IA</a>. <a href=\"/Vraki-wanderer/#privacy\">Privacidade</a>."
+ },
+ "4c9c67fc6d7b": {
+  "en": "Trail",
+  "t": "Trilha"
+ },
+ "4e06b21f91e7": {
+  "en": "Full screen <kbd class=\"with-keys\">Enter</kbd>",
+  "t": "Tela cheia <kbd class=\"with-keys\">Enter</kbd>"
+ },
+ "50b918557025": {
+  "en": "Embassy",
+  "t": "Embaixada"
  },
  "5442e2b64fa0": {
   "en": "GitHub",
   "t": "GitHub"
  },
+ "55b75f0e4e35": {
+  "en": "Scientist",
+  "t": "Cientista"
+ },
+ "569bbd757e1b": {
+  "en": "Market",
+  "t": "Mercado"
+ },
+ "5701b5f6feaa": {
+  "en": "Gate",
+  "t": "Portão"
+ },
  "57f5f5efbc59": {
   "en": "Menu",
   "t": "Menu"
  },
+ "5a0e1818803b": {
+  "en": "Gateway",
+  "t": "Portal"
+ },
+ "5ab6355c0191": {
+  "en": "Out to %",
+  "t": "Sair para %"
+ },
+ "612707a71e2e": {
+  "en": "Food stall",
+  "t": "Barraca de comida"
+ },
+ "6160d65f747f": {
+  "en": "Camp",
+  "t": "Acampamento"
+ },
  "62bce9422ff2": {
   "en": "Main",
   "t": "Principal"
+ },
+ "62e7ef74c21e": {
+  "en": "Day %",
+  "t": "Dia %"
+ },
+ "6fe15b203e41": {
+  "en": "Swap the Atlas's picture and the engine's ground",
+  "t": "Trocar entre a imagem do Atlas e o chão do motor"
+ },
+ "70f8bb9a8a53": {
+  "en": "Home",
+  "t": "Lar"
+ },
+ "721f96629429": {
+  "en": "Map <kbd class=\"with-keys\">M</kbd>",
+  "t": "Mapa <kbd class=\"with-keys\">M</kbd>"
+ },
+ "7749fd698906": {
+  "en": "List of keys <kbd class=\"with-keys\">H</kbd>",
+  "t": "Lista de teclas <kbd class=\"with-keys\">H</kbd>"
+ },
+ "7e05853b70ac": {
+  "en": "Boat to %",
+  "t": "Barco para %"
+ },
+ "850f3d8d0c38": {
+  "en": "Lender",
+  "t": "Agiota"
+ },
+ "8857213d8350": {
+  "en": "Travel <kbd class=\"with-keys\">F</kbd>",
+  "t": "Viajar <kbd class=\"with-keys\">F</kbd>"
  },
  "89b86ab0e66f": {
   "en": "Language",
@@ -43,13 +175,41 @@
   "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT license</a>.",
   "t": "Feito por <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Código sob a <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">licença MIT</a>."
  },
+ "8ccf7349a24f": {
+  "en": "Lane",
+  "t": "Viela"
+ },
  "8f26c6520d61": {
   "en": "Loading",
   "t": "Carregando"
  },
+ "8f625382acaa": {
+  "en": "Landmark",
+  "t": "Marco"
+ },
+ "9b2c1e90d08f": {
+  "en": "Tribe hut",
+  "t": "Cabana da tribo"
+ },
  "9e3f4c60afcd": {
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
   "t": "Sem botão de instalar? Abra esta página no Chrome (⋮ → Abrir no Chrome), depois ⋮ → Instalar app."
+ },
+ "b08bb4792245": {
+  "en": "A village without a name",
+  "t": "Uma vila sem nome"
+ },
+ "b0cbdba7340d": {
+  "en": "Door: %",
+  "t": "Porta: %"
+ },
+ "b0e11c035f6d": {
+  "en": "Inn",
+  "t": "Estalagem"
+ },
+ "b3e49de14010": {
+  "en": "Sting nest",
+  "t": "Ninho de Sting"
  },
  "b5608ea73b86": {
   "en": "Stats for nerds",
@@ -58,6 +218,14 @@
  "b7ac1c49db50": {
   "en": "Enlarge",
   "t": "Ampliar"
+ },
+ "b900c1e34202": {
+  "en": "You are here",
+  "t": "Você está aqui"
+ },
+ "b9b7a907a7da": {
+  "en": "The world, with a dot for every place. The list below has them all.",
+  "t": "O mundo, com um ponto para cada lugar. A lista abaixo tem todos eles."
  },
  "bbfa773e5a63": {
   "en": "Close",
@@ -71,9 +239,25 @@
   "en": "Couldn’t share it here. The address is {url}",
   "t": "Não deu para compartilhar aqui. O endereço é {url}"
  },
+ "c0e851221827": {
+  "en": "The days follow the Atlas's roads and boats, a circle a day. Where no road is drawn, they are a guess in a straight line.",
+  "t": "Os dias seguem as estradas e os barcos do Atlas, um círculo por dia. Onde não há estrada desenhada, são uma estimativa em linha reta."
+ },
+ "c5862c2a4dd9": {
+  "en": "What you see: streets, houses and trees in pixel art",
+  "t": "O que você vê: ruas, casas e árvores em pixel art"
+ },
+ "c6e31145c428": {
+  "en": "Ruin",
+  "t": "Ruína"
+ },
  "c7f73bb54d92": {
   "en": "Settings",
   "t": "Configurações"
+ },
+ "c96d416e3534": {
+  "en": "Find a place <input type=\"search\" data-walk=\"find\" autocomplete=\"off\" spellcheck=\"false\">",
+  "t": "Encontrar um lugar <input type=\"search\" data-walk=\"find\" autocomplete=\"off\" spellcheck=\"false\">"
  },
  "ccd62e5d37a0": {
   "en": "To install it, open this page in Chrome, Edge or Samsung Internet. On iPhone or iPad: Share, then Add to Home Screen.",
@@ -87,6 +271,10 @@
   "en": "Photo",
   "t": "Foto"
  },
+ "d0a2b71b903d": {
+  "en": "The map of the town, with an arrow where you stand and a dot for every place. The list below has them all.",
+  "t": "O mapa da cidade, com uma seta onde você está e um ponto para cada lugar. A lista abaixo tem todos eles."
+ },
  "d29f9d420fd0": {
   "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
   "t": "Só um segundinho<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>"
@@ -95,13 +283,69 @@
   "en": "Want a language added?",
   "t": "Quer que um idioma seja adicionado?"
  },
+ "d47ec5ed1b35": {
+  "en": "Travel to another place",
+  "t": "Viajar para outro lugar"
+ },
  "d5636c56abfd": {
   "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
   "t": "No iPhone ou iPad: toque em Compartilhar e depois em Adicionar à Tela de Início."
  },
+ "da56f94abdfd": {
+  "en": "Back to the walk <kbd class=\"with-keys\">Esc</kbd>",
+  "t": "Voltar ao passeio <kbd class=\"with-keys\">Esc</kbd>"
+ },
+ "dc8745ba30be": {
+  "en": "House",
+  "t": "Casa"
+ },
+ "de5e04489960": {
+  "en": "Trader",
+  "t": "Comerciante"
+ },
+ "e0b827d09c29": {
+  "en": "Watchtower",
+  "t": "Torre de vigia"
+ },
+ "e0c705d18e3f": {
+  "en": "Walk",
+  "t": "Passear"
+ },
+ "e3a579ba2c5e": {
+  "en": "Lighthouse",
+  "t": "Farol"
+ },
  "e5f79aa13bd5": {
   "en": "Install app",
   "t": "Instalar app"
+ },
+ "e60d5f3af653": {
+  "en": "This place could not be opened. Try again, or go to another one.",
+  "t": "Não foi possível abrir este lugar. Tente de novo ou vá para outro."
+ },
+ "e8b5cbf904f4": {
+  "en": "Dock",
+  "t": "Cais"
+ },
+ "e8ddf37bd554": {
+  "en": "Choose a place on the map or in the list.",
+  "t": "Escolha um lugar no mapa ou na lista."
+ },
+ "e9673f79baf0": {
+  "en": "Pick a place to go straight to it.",
+  "t": "Escolha um lugar para ir direto até ele."
+ },
+ "ef58de4ff02e": {
+  "en": "Boat",
+  "t": "Barco"
+ },
+ "f6ed6f9e7dd0": {
+  "en": "Boat to the other side",
+  "t": "Barco para a outra margem"
+ },
+ "f99d8be996c9": {
+  "en": "Pier",
+  "t": "Píer"
  },
  "fc4a695f02a8": {
   "en": "App",

@@ -1,0 +1,114 @@
+{
+ "1aa4195c263c": {
+  "en": "Swap the painter",
+  "t": "สลับจิตรกร"
+ },
+ "2553656e77c5": {
+  "en": "Hold to run",
+  "t": "กดค้างเพื่อวิ่ง"
+ },
+ "368e8081b781": {
+  "en": "Turn",
+  "t": "หันตัว"
+ },
+ "3bcb91c4fc77": {
+  "en": "Walk · Vraki Wanderer",
+  "t": "เดิน · Vraki Wanderer"
+ },
+ "40cdbaa57775": {
+  "en": "Compare the painters",
+  "t": "เปรียบเทียบจิตรกร"
+ },
+ "42e70bddfe79": {
+  "en": "Sends about 300 KB when you press it.",
+  "t": "ส่งข้อมูลประมาณ 300 KB เมื่อกด"
+ },
+ "4c4d397680a4": {
+  "en": "Debug <kbd class=\"with-keys\">F3</kbd>",
+  "t": "ดีบัก <kbd class=\"with-keys\">F3</kbd>"
+ },
+ "4f8c59db6981": {
+  "en": "An hour later <kbd class=\"with-keys\">T</kbd>",
+  "t": "หนึ่งชั่วโมงต่อมา <kbd class=\"with-keys\">T</kbd>"
+ },
+ "573dd2c2ed95": {
+  "en": "Mouse",
+  "t": "เมาส์"
+ },
+ "6112da23d87f": {
+  "en": "Walk through the towns of Vraki in first person, in your browser. Every street and house comes from the maps of Vraki Atlas.",
+  "t": "เดินชมเมืองต่าง ๆ ของวรากีในมุมมองบุคคลที่หนึ่ง ในเบราว์เซอร์ของคุณ ถนนทุกสายและบ้านทุกหลังมาจากแผนที่ของ Vraki Atlas"
+ },
+ "6b428445f731": {
+  "en": "Map of the engine’s ground",
+  "t": "แผนที่พื้นดินของเอนจิน"
+ },
+ "6bc682cbf6d8": {
+  "en": "Open the map",
+  "t": "เปิดแผนที่"
+ },
+ "6f72d2c8eec5": {
+  "en": "Look around",
+  "t": "มองไปรอบ ๆ"
+ },
+ "72c6161e7356": {
+  "en": "Run <kbd class=\"with-keys\">Shift</kbd>",
+  "t": "วิ่ง <kbd class=\"with-keys\">Shift</kbd>"
+ },
+ "747bcc37b96a": {
+  "en": "Walk through Vraki",
+  "t": "เดินชมวรากี"
+ },
+ "801c31f12382": {
+  "en": "Menu <kbd class=\"with-keys\">Esc</kbd>",
+  "t": "เมนู <kbd class=\"with-keys\">Esc</kbd>"
+ },
+ "8634b0b04e47": {
+  "en": "Left thumb",
+  "t": "นิ้วโป้งซ้าย"
+ },
+ "9f7aa9843987": {
+  "en": "An hour later",
+  "t": "หนึ่งชั่วโมงต่อมา"
+ },
+ "9fdff9cca26f": {
+  "en": "Debug screen",
+  "t": "หน้าจอดีบัก"
+ },
+ "ab478f3efc84": {
+  "en": "Map",
+  "t": "แผนที่"
+ },
+ "b104824a81a0": {
+  "en": "A walk through a town of Vraki",
+  "t": "การเดินชมเมืองแห่งหนึ่งของวรากี"
+ },
+ "b9a0b9a60e28": {
+  "en": "Look around: click the picture first",
+  "t": "มองไปรอบ ๆ: คลิกที่ภาพก่อน"
+ },
+ "c56cbfe68e15": {
+  "en": "Right thumb",
+  "t": "นิ้วโป้งขวา"
+ },
+ "d15f886d60b1": {
+  "en": "Full screen",
+  "t": "เต็มหน้าจอ"
+ },
+ "dc1e6866f7be": {
+  "en": "Hide these keys",
+  "t": "ซ่อนปุ่มเหล่านี้"
+ },
+ "f36381cc68cd": {
+  "en": "Something looks wrong? Look straight at it, and send the file that the debug screen names in <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">a GitHub issue</a>. The page's address always holds the spot where you stand.",
+  "t": "มีอะไรดูผิดไปหรือเปล่า มองตรงไปที่สิ่งนั้น แล้วส่งชื่อไฟล์ที่หน้าจอดีบักบอกมาใน <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">issue บน GitHub</a> ที่อยู่ของหน้านี้เก็บจุดที่คุณยืนอยู่ไว้เสมอ"
+ },
+ "f70d3276c6e6": {
+  "en": "Menu, and free the mouse",
+  "t": "เมนู และปล่อยเมาส์"
+ },
+ "fae9ccf2034d": {
+  "en": "Leave this way",
+  "t": "ออกทางนี้"
+ }
+}

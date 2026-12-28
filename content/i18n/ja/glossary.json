@@ -8,7 +8,11 @@
   "Deovandski Skibinski Junior",
   "A.G.",
   "GitHub",
-  "MIT"
+  "MIT",
+  "Vraki Wanderer",
+  "Vraki Atlas",
+  "Rust",
+  "WebGL 2"
  ],
  "names": {
   "Vraki": "ヴラキ",
@@ -16,7 +20,14 @@
   "Ganyrami": "ガニラミ",
   "Paulin": "パウリン",
   "Harry": "ハリー",
-  "The Prosperity Treaty": "プロスペリティ・トリーティ"
+  "The Prosperity Treaty": "プロスペリティ・トリーティ",
+  "Sanbi": "サンビ",
+  "Forway": "フォーウェイ",
+  "Gandew": "ガンデュー",
+  "Tolerideme": "トレリデメ",
+  "Sting": "スティング",
+  "Sanbi Castle": "サンビ城",
+  "Sanbi's Fountain": "サンビの噴水"
  },
  "terms": {
   "Vraki typeface": "ヴラキ書体",
@@ -24,6 +35,8 @@
   "converter": "コンバーター",
   "Settings": "設定",
   "Text size": "文字サイズ",
-  "Language": "言語"
+  "Language": "言語",
+  "debug screen": "デバッグ画面",
+  "embassy": "大使館"
  }
 }

@@ -7,16 +7,140 @@
   "en": "Your Language and Text size choices are saved in this browser only, so the site remembers them next time. They never leave your device.",
   "t": "ตัวเลือกภาษาและขนาดตัวอักษรของคุณจะบันทึกไว้ในเบราว์เซอร์นี้เท่านั้น เพื่อให้เว็บไซต์จำไว้ในครั้งหน้า และจะไม่ออกไปจากอุปกรณ์ของคุณ"
  },
+ "1ac44b9a792a": {
+  "en": "Walk through the towns of Vraki",
+  "t": "เดินชมเมืองต่าง ๆ ของวรากี"
+ },
+ "2420742be655": {
+  "en": "The same square at night, green in the light of the moon, with yellow windows in the castle",
+  "t": "ลานเดียวกันในยามค่ำคืน เป็นสีเขียวใต้แสงจันทร์ หน้าต่างปราสาทเป็นสีเหลือง"
+ },
+ "2452ac676c7b": {
+  "en": "Inside Gandew's mountain",
+  "t": "ภายในภูเขาแกนดิว"
+ },
+ "24f360f55133": {
+  "en": "Your Language and Text size choices, and whether you turned off the walk's debug screen or its list of keys, are saved in this browser only, so the site remembers them next time. They never leave your device.",
+  "t": "ภาษาและขนาดตัวอักษรที่คุณเลือก รวมถึงการที่คุณปิดหน้าจอดีบักหรือรายการปุ่มของการเดินชมไว้หรือไม่ จะบันทึกไว้ในเบราว์เซอร์นี้เท่านั้น เพื่อให้เว็บไซต์จำได้ในครั้งถัดไป ข้อมูลเหล่านี้ไม่ออกจากอุปกรณ์ของคุณเลย"
+ },
+ "299b04f71055": {
+  "en": "Walk through Sanbi",
+  "t": "เดินชมซันบี"
+ },
+ "34757c4b6f38": {
+  "en": "What you can see",
+  "t": "สิ่งที่คุณจะได้เห็น"
+ },
+ "37f3cfb19e9d": {
+  "en": "<strong>Two painters, one picture.</strong> One uses the graphics card through WebGL 2. The other is plain Rust, for a computer without one, and it paints every picture on this page.",
+  "t": "<strong>จิตรกรสองคน ภาพเดียวกัน</strong> คนหนึ่งใช้การ์ดจอผ่าน WebGL 2 อีกคนเป็น Rust ล้วน สำหรับคอมพิวเตอร์ที่ไม่มีการ์ดจอ และเป็นผู้วาดทุกภาพในหน้านี้"
+ },
+ "4329cd050909": {
+  "en": "<strong>No house is placed by hand.</strong> The same maps raise the same town on every computer, down to the furniture.",
+  "t": "<strong>ไม่มีบ้านหลังใดถูกวางด้วยมือ</strong> แผนที่ชุดเดียวกันสร้างเมืองเดียวกันบนคอมพิวเตอร์ทุกเครื่อง เหมือนกันไปจนถึงเฟอร์นิเจอร์"
+ },
+ "43a8ad3cb94e": {
+  "en": "Vraki Wanderer",
+  "t": "Vraki Wanderer"
+ },
+ "45dae83b71c7": {
+  "en": "Being built",
+  "t": "กำลังสร้าง"
+ },
+ "4a480cd588f4": {
+  "en": "The engine painted these itself. Press one to see it bigger, or its name to stand there.",
+  "t": "เอนจินวาดภาพเหล่านี้เอง กดที่ภาพเพื่อดูขนาดใหญ่ หรือกดที่ชื่อเพื่อไปยืนตรงนั้น"
+ },
  "4df02cc740c3": {
   "en": "To open without a connection, the site saves copies of the pages you visit, with their styles and scripts, in your browser's storage. Images are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.",
   "t": "เพื่อให้เปิดได้แม้ไม่มีอินเทอร์เน็ต เว็บไซต์จะเก็บสำเนาของหน้าที่คุณเข้าชม พร้อมสไตล์และสคริปต์ ไว้ในพื้นที่จัดเก็บของเบราว์เซอร์ จะไม่เก็บรูปภาพ สำเนาอยู่ในอุปกรณ์ของคุณและไม่ถูกส่งไปที่ไหน การล้างข้อมูลของเว็บไซต์จะลบสำเนาเหล่านี้"
+ },
+ "55cf064026e2": {
+  "en": "Walk through the towns of Vraki, the world of #HusbandOutWorld, in first person. A small 3D engine in Rust that raises every street and house from the maps of Vraki Atlas.",
+  "t": "เดินชมเมืองต่าง ๆ ของวรากี โลกของ #HusbandOutWorld ในมุมมองบุคคลที่หนึ่ง เอนจิน 3D ขนาดเล็กที่เขียนด้วย Rust ซึ่งสร้างถนนทุกสายและบ้านทุกหลังจากแผนที่ของ Vraki Atlas"
+ },
+ "66735ce6be30": {
+  "en": "See the maps in Vraki Atlas",
+  "t": "ดูแผนที่ใน Vraki Atlas"
+ },
+ "774b8c1b9610": {
+  "en": "<strong>Everything can be traced.</strong> Look at a house with the debug screen open, and it names the line in the maps that the house comes from.",
+  "t": "<strong>ทุกอย่างสืบย้อนได้</strong> มองบ้านสักหลังขณะเปิดหน้าจอดีบัก แล้วหน้าจอจะบอกบรรทัดในแผนที่ที่เป็นที่มาของบ้านหลังนั้น"
+ },
+ "78d7e884721c": {
+  "en": "Why it is built this way",
+  "t": "ทำไมจึงสร้างแบบนี้"
+ },
+ "79aebfefbb66": {
+  "en": "How the engine works",
+  "t": "เอนจินทำงานอย่างไร"
+ },
+ "86071c024bd5": {
+  "en": "A street of Forway that leads to the black palace, high above the houses",
+  "t": "ถนนในฟอร์เวย์ที่ทอดไปสู่พระราชวังสีดำ สูงเด่นเหนือบ้านเรือน"
+ },
+ "860fa4fb3f40": {
+  "en": "Tolerideme",
+  "t": "โทเลอริดีม"
+ },
+ "8aaa0f7ec97e": {
+  "en": "The engine is written in Rust, from the ground up. It's here to be looked at too: the design, the decisions and the code are all in the open.",
+  "t": "เอนจินนี้เขียนด้วย Rust ตั้งแต่ศูนย์ และมีไว้ให้สำรวจดูด้วย ทั้งการออกแบบ การตัดสินใจ และโค้ด เปิดเผยทั้งหมด"
+ },
+ "94f8b3c408cf": {
+  "en": "Forway",
+  "t": "ฟอร์เวย์"
+ },
+ "973edbb02a63": {
+  "en": "Another way to see the world of the novels, in the spirit of The Elder Scrolls II: Daggerfall. Every street, house and shore comes from Vraki Atlas, where Deovandski draws the maps. When a town changes there, it changes here.",
+  "t": "อีกวิธีหนึ่งในการมองโลกของนิยาย ตามจิตวิญญาณของ The Elder Scrolls II: Daggerfall ถนน บ้าน และชายฝั่งทุกแห่งมาจาก Vraki Atlas ซึ่ง Deovandski เป็นผู้วาดแผนที่ เมื่อเมืองที่นั่นเปลี่ยน ที่นี่ก็เปลี่ยนตาม"
+ },
+ "a143c2294b6d": {
+  "en": "Sanbi at night",
+  "t": "ซันบียามค่ำคืน"
+ },
+ "a97a900587bb": {
+  "en": "<strong>Checked before it ships.</strong> The tests walk through every open door and back out again, and climb the stairs of every castle, palace and embassy.",
+  "t": "<strong>ตรวจสอบก่อนเผยแพร่</strong> การทดสอบเดินเข้าออกประตูที่เปิดอยู่ทุกบาน และขึ้นบันไดของปราสาท พระราชวัง และสถานทูตทุกแห่ง"
+ },
+ "b3c3c4e190e5": {
+  "en": "Sanbi Castle behind its wall and Sanbi's Fountain, with people in the square",
+  "t": "ปราสาทซันบีหลังกำแพงและน้ำพุซันบี มีผู้คนอยู่ในลานกว้าง"
+ },
+ "bf47ba9c1b24": {
+  "en": "Sanbi",
+  "t": "ซันบี"
  },
  "c60f2f817f12": {
   "en": "Source on GitHub",
   "t": "ซอร์สโค้ดบน GitHub"
  },
+ "d187be30f40e": {
+  "en": "A small 3D engine that raises the towns of <a href=\"https://husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a> from their official maps, so you can walk their streets in a browser. It starts in Sanbi, outside the castle's gate, and more than a hundred other places are a journey away.",
+  "t": "เอนจิน 3D ขนาดเล็กที่สร้างเมืองต่าง ๆ ของ <a href=\"https://husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a> จากแผนที่ทางการ ให้คุณเดินบนถนนเหล่านั้นได้ในเบราว์เซอร์ เริ่มต้นที่ซันบี หน้าประตูปราสาท และยังมีอีกกว่าร้อยแห่งให้เดินทางไป"
+ },
+ "d41b77319fdc": {
+  "en": "A round hall inside the mountain of Gandew, with galleries and an elevator in the middle",
+  "t": "โถงกลมภายในภูเขาแกนดิว มีระเบียงโดยรอบและลิฟต์อยู่ตรงกลาง"
+ },
+ "dbba41466fb6": {
+  "en": "The drinking parlor of Sanbi Castle: a fire, tables, a bar and a red carpet",
+  "t": "ห้องดื่มของปราสาทซันบี มีกองไฟ โต๊ะ บาร์ และพรมแดง"
+ },
+ "e173187c5ad7": {
+  "en": "Inside Sanbi Castle",
+  "t": "ภายในปราสาทซันบี"
+ },
  "f54bbd6a8e5b": {
   "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">GitHub issues</a>.",
   "t": "เว็บไซต์นี้ไม่มีคุกกี้ ไม่มีการวิเคราะห์ และไม่มีโฆษณา เว็บไซต์โฮสต์บน GitHub Pages ดังนั้น <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> จะเห็นที่อยู่ IP ของคุณเมื่อส่งหน้าเว็บให้คุณ มีคำถามส่งได้ที่ <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">GitHub issues</a>"
+ },
+ "f8c94a3b4b1e": {
+  "en": "What it is",
+  "t": "นี่คืออะไร"
+ },
+ "fc0539d2ac3f": {
+  "en": "The tall castle of red brick in Tolerideme, at the end of a street with red roofs",
+  "t": "ปราสาทอิฐแดงสูงตระหง่านในโทเลอริดีม ที่ปลายถนนซึ่งมีหลังคาสีแดง"
  }
 }

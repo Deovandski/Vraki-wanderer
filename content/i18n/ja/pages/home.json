@@ -7,16 +7,140 @@
   "en": "Your Language and Text size choices are saved in this browser only, so the site remembers them next time. They never leave your device.",
   "t": "「言語」と「文字サイズ」の選択はこのブラウザにだけ保存され、次回も覚えておけるようにしています。あなたの端末の外に出ることはありません。"
  },
+ "1ac44b9a792a": {
+  "en": "Walk through the towns of Vraki",
+  "t": "ヴラキの町を歩こう"
+ },
+ "2420742be655": {
+  "en": "The same square at night, green in the light of the moon, with yellow windows in the castle",
+  "t": "夜の同じ広場。月明かりで緑に染まり、城の窓は黄色く光る"
+ },
+ "2452ac676c7b": {
+  "en": "Inside Gandew's mountain",
+  "t": "ガンデューの山の中"
+ },
+ "24f360f55133": {
+  "en": "Your Language and Text size choices, and whether you turned off the walk's debug screen or its list of keys, are saved in this browser only, so the site remembers them next time. They never leave your device.",
+  "t": "言語と文字サイズの設定、そして散歩のデバッグ画面やキー一覧を消したかどうかは、次回も覚えておけるように、このブラウザにだけ保存されます。お使いの端末の外に出ることはありません。"
+ },
+ "299b04f71055": {
+  "en": "Walk through Sanbi",
+  "t": "サンビを歩く"
+ },
+ "34757c4b6f38": {
+  "en": "What you can see",
+  "t": "見られるもの"
+ },
+ "37f3cfb19e9d": {
+  "en": "<strong>Two painters, one picture.</strong> One uses the graphics card through WebGL 2. The other is plain Rust, for a computer without one, and it paints every picture on this page.",
+  "t": "<strong>二人の絵描き、一枚の絵。</strong>一方は WebGL 2 でグラフィックカードを使います。もう一方は純粋な Rust で、カードのないコンピューターのためのもの。このページの絵はすべてこちらが描きました。"
+ },
+ "4329cd050909": {
+  "en": "<strong>No house is placed by hand.</strong> The same maps raise the same town on every computer, down to the furniture.",
+  "t": "<strong>手で置いた家は一軒もありません。</strong>同じ地図からは、どのコンピューターでも家具まで同じ町が建ちます。"
+ },
+ "43a8ad3cb94e": {
+  "en": "Vraki Wanderer",
+  "t": "Vraki Wanderer"
+ },
+ "45dae83b71c7": {
+  "en": "Being built",
+  "t": "建設中"
+ },
+ "4a480cd588f4": {
+  "en": "The engine painted these itself. Press one to see it bigger, or its name to stand there.",
+  "t": "どれもエンジン自身が描いた絵です。絵を押すと大きく表示され、名前を押すとその場所に立てます。"
+ },
  "4df02cc740c3": {
   "en": "To open without a connection, the site saves copies of the pages you visit, with their styles and scripts, in your browser's storage. Images are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.",
   "t": "オフラインでも開けるように、このサイトは訪れたページのコピーを、そのスタイルやスクリプトとともにブラウザのストレージに保存します。画像は保存しません。コピーはあなたの端末に残り、どこにも送られません。サイトのデータを消去すれば削除されます。"
+ },
+ "55cf064026e2": {
+  "en": "Walk through the towns of Vraki, the world of #HusbandOutWorld, in first person. A small 3D engine in Rust that raises every street and house from the maps of Vraki Atlas.",
+  "t": "#HusbandOutWorld の世界、ヴラキの町を一人称視点で歩けます。Vraki Atlas の地図からすべての通りと家を建てる、Rust 製の小さな3Dエンジンです。"
+ },
+ "66735ce6be30": {
+  "en": "See the maps in Vraki Atlas",
+  "t": "Vraki Atlas で地図を見る"
+ },
+ "774b8c1b9610": {
+  "en": "<strong>Everything can be traced.</strong> Look at a house with the debug screen open, and it names the line in the maps that the house comes from.",
+  "t": "<strong>すべてをたどれます。</strong>デバッグ画面を開いて家を見ると、その家が地図のどの行から来たのかがわかります。"
+ },
+ "78d7e884721c": {
+  "en": "Why it is built this way",
+  "t": "このように作った理由"
+ },
+ "79aebfefbb66": {
+  "en": "How the engine works",
+  "t": "エンジンのしくみ"
+ },
+ "86071c024bd5": {
+  "en": "A street of Forway that leads to the black palace, high above the houses",
+  "t": "フォーウェイの通り。家々の上にそびえる黒い宮殿へ続く"
+ },
+ "860fa4fb3f40": {
+  "en": "Tolerideme",
+  "t": "トレリデメ"
+ },
+ "8aaa0f7ec97e": {
+  "en": "The engine is written in Rust, from the ground up. It's here to be looked at too: the design, the decisions and the code are all in the open.",
+  "t": "エンジンはゼロから Rust で書かれています。中身を見てもらうためのものでもあり、設計も、決定も、コードもすべて公開しています。"
+ },
+ "94f8b3c408cf": {
+  "en": "Forway",
+  "t": "フォーウェイ"
+ },
+ "973edbb02a63": {
+  "en": "Another way to see the world of the novels, in the spirit of The Elder Scrolls II: Daggerfall. Every street, house and shore comes from Vraki Atlas, where Deovandski draws the maps. When a town changes there, it changes here.",
+  "t": "The Elder Scrolls II: Daggerfall の心を受けついだ、小説の世界のもうひとつの見方です。通りも家も岸辺も、すべて Deovandski が地図を描く Vraki Atlas から来ています。あちらで町が変われば、こちらでも変わります。"
+ },
+ "a143c2294b6d": {
+  "en": "Sanbi at night",
+  "t": "夜のサンビ"
+ },
+ "a97a900587bb": {
+  "en": "<strong>Checked before it ships.</strong> The tests walk through every open door and back out again, and climb the stairs of every castle, palace and embassy.",
+  "t": "<strong>公開の前に確かめています。</strong>テストが、開いているすべての扉を入って出て、すべての城、宮殿、大使館の階段を上ります。"
+ },
+ "b3c3c4e190e5": {
+  "en": "Sanbi Castle behind its wall and Sanbi's Fountain, with people in the square",
+  "t": "城壁の向こうのサンビ城とサンビの噴水、広場には人々の姿"
+ },
+ "bf47ba9c1b24": {
+  "en": "Sanbi",
+  "t": "サンビ"
  },
  "c60f2f817f12": {
   "en": "Source on GitHub",
   "t": "GitHub のソース"
  },
+ "d187be30f40e": {
+  "en": "A small 3D engine that raises the towns of <a href=\"https://husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a> from their official maps, so you can walk their streets in a browser. It starts in Sanbi, outside the castle's gate, and more than a hundred other places are a journey away.",
+  "t": "公式の地図から<a href=\"https://husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a>の町を建てる小さな3Dエンジンです。ブラウザの中でその通りを歩けます。始まりはサンビ、城の門の外。ほかの百を超える場所へも旅ができます。"
+ },
+ "d41b77319fdc": {
+  "en": "A round hall inside the mountain of Gandew, with galleries and an elevator in the middle",
+  "t": "ガンデューの山の中の円形の広間。回廊があり、中央にエレベーターがある"
+ },
+ "dbba41466fb6": {
+  "en": "The drinking parlor of Sanbi Castle: a fire, tables, a bar and a red carpet",
+  "t": "サンビ城の酒の間。暖炉、テーブル、バー、赤いじゅうたん"
+ },
+ "e173187c5ad7": {
+  "en": "Inside Sanbi Castle",
+  "t": "サンビ城の中"
+ },
  "f54bbd6a8e5b": {
   "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">GitHub issues</a>.",
   "t": "このサイトには Cookie も解析もなく、広告もありません。GitHub Pages でホストしているため、ページを送るときに <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> があなたの IP アドレスを知ることになります。質問は <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">GitHub の issue</a> へどうぞ。"
+ },
+ "f8c94a3b4b1e": {
+  "en": "What it is",
+  "t": "これは何か"
+ },
+ "fc0539d2ac3f": {
+  "en": "The tall castle of red brick in Tolerideme, at the end of a street with red roofs",
+  "t": "赤い屋根の通りの先に立つ、トレリデメの高い赤レンガの城"
  }
 }

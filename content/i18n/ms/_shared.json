@@ -3,37 +3,169 @@
   "en": "Share this page",
   "t": "Kongsi halaman ini"
  },
+ "040820783920": {
+  "en": "Stairs down to %",
+  "t": "Tangga turun ke %"
+ },
+ "0569968210e0": {
+  "en": "% days",
+  "t": "% hari"
+ },
  "09972524c11e": {
   "en": "Previous photo",
   "t": "Foto sebelumnya"
+ },
+ "0a641f9efdd0": {
+  "en": "Elevator to %",
+  "t": "Lif ke %"
+ },
+ "123efa6f7762": {
+  "en": "To-go restaurant",
+  "t": "Restoran bawa pulang"
+ },
+ "13b8fe38a93b": {
+  "en": "Workshop",
+  "t": "Bengkel"
+ },
+ "14e766384812": {
+  "en": "Raising the town…",
+  "t": "Membina bandar…"
  },
  "15c61d430df1": {
   "en": "You’re using the installed app.",
   "t": "Anda sedang menggunakan apl yang dipasang."
  },
+ "1babef5db0c3": {
+  "en": "Stairs up to %",
+  "t": "Tangga naik ke %"
+ },
  "1e50990fb8a1": {
   "en": "Link copied. Paste it anywhere.",
   "t": "Pautan disalin. Tampal di mana-mana."
+ },
+ "22fb76e46f64": {
+  "en": "Travel",
+  "t": "Mengembara"
+ },
+ "27a20898595d": {
+  "en": "Inside %",
+  "t": "Di dalam %"
+ },
+ "2d8a6f7c3446": {
+  "en": "1 day",
+  "t": "1 hari"
+ },
+ "31b05e0c12ab": {
+  "en": "Debug screen <kbd class=\"with-keys\">F3</kbd>",
+  "t": "Skrin nyahpepijat <kbd class=\"with-keys\">F3</kbd>"
+ },
+ "3585d7553d86": {
+  "en": "Restaurant",
+  "t": "Restoran"
+ },
+ "35a7d3325a57": {
+  "en": "Road",
+  "t": "Jalan"
+ },
+ "369ea1be6998": {
+  "en": "Into the mountain: inside %",
+  "t": "Masuk ke gunung: di dalam %"
  },
  "3cc6e124a8e4": {
   "en": "Text size",
   "t": "Saiz teks"
  },
+ "40c6cfeb3972": {
+  "en": "Out of %",
+  "t": "Keluar dari %"
+ },
  "486acbf65a77": {
   "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/Vraki-wanderer/#privacy\">Privacy</a>.",
   "t": "Dibina dengan bantuan AI daripada karya asal pengarang: <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/AI-DISCLOSURE.md\">pendedahan AI</a>. <a href=\"/Vraki-wanderer/#privacy\">Privasi</a>."
+ },
+ "4c9c67fc6d7b": {
+  "en": "Trail",
+  "t": "Denai"
+ },
+ "4e06b21f91e7": {
+  "en": "Full screen <kbd class=\"with-keys\">Enter</kbd>",
+  "t": "Skrin penuh <kbd class=\"with-keys\">Enter</kbd>"
+ },
+ "50b918557025": {
+  "en": "Embassy",
+  "t": "Kedutaan"
  },
  "5442e2b64fa0": {
   "en": "GitHub",
   "t": "GitHub"
  },
+ "55b75f0e4e35": {
+  "en": "Scientist",
+  "t": "Saintis"
+ },
+ "569bbd757e1b": {
+  "en": "Market",
+  "t": "Pasar"
+ },
+ "5701b5f6feaa": {
+  "en": "Gate",
+  "t": "Pintu pagar"
+ },
  "57f5f5efbc59": {
   "en": "Menu",
   "t": "Menu"
  },
+ "5a0e1818803b": {
+  "en": "Gateway",
+  "t": "Pintu gerbang"
+ },
+ "5ab6355c0191": {
+  "en": "Out to %",
+  "t": "Keluar ke %"
+ },
+ "612707a71e2e": {
+  "en": "Food stall",
+  "t": "Gerai makanan"
+ },
+ "6160d65f747f": {
+  "en": "Camp",
+  "t": "Perkhemahan"
+ },
  "62bce9422ff2": {
   "en": "Main",
   "t": "Utama"
+ },
+ "62e7ef74c21e": {
+  "en": "Day %",
+  "t": "Hari %"
+ },
+ "6fe15b203e41": {
+  "en": "Swap the Atlas's picture and the engine's ground",
+  "t": "Tukar antara gambar Atlas dengan tanah daripada enjin"
+ },
+ "70f8bb9a8a53": {
+  "en": "Home",
+  "t": "Kediaman"
+ },
+ "721f96629429": {
+  "en": "Map <kbd class=\"with-keys\">M</kbd>",
+  "t": "Peta <kbd class=\"with-keys\">M</kbd>"
+ },
+ "7749fd698906": {
+  "en": "List of keys <kbd class=\"with-keys\">H</kbd>",
+  "t": "Senarai kekunci <kbd class=\"with-keys\">H</kbd>"
+ },
+ "7e05853b70ac": {
+  "en": "Boat to %",
+  "t": "Bot ke %"
+ },
+ "850f3d8d0c38": {
+  "en": "Lender",
+  "t": "Pemberi pinjaman"
+ },
+ "8857213d8350": {
+  "en": "Travel <kbd class=\"with-keys\">F</kbd>",
+  "t": "Mengembara <kbd class=\"with-keys\">F</kbd>"
  },
  "89b86ab0e66f": {
   "en": "Language",
@@ -43,13 +175,41 @@
   "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT license</a>.",
   "t": "Dibuat oleh <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Kod di bawah <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">lesen MIT</a>."
  },
+ "8ccf7349a24f": {
+  "en": "Lane",
+  "t": "Lorong"
+ },
  "8f26c6520d61": {
   "en": "Loading",
   "t": "Sedang dimuatkan"
  },
+ "8f625382acaa": {
+  "en": "Landmark",
+  "t": "Mercu tanda"
+ },
+ "9b2c1e90d08f": {
+  "en": "Tribe hut",
+  "t": "Pondok puak"
+ },
  "9e3f4c60afcd": {
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
   "t": "Tiada butang pasang? Buka halaman ini dalam Chrome (⋮ → Buka dalam Chrome), kemudian ⋮ → Pasang apl."
+ },
+ "b08bb4792245": {
+  "en": "A village without a name",
+  "t": "Kampung tanpa nama"
+ },
+ "b0cbdba7340d": {
+  "en": "Door: %",
+  "t": "Pintu: %"
+ },
+ "b0e11c035f6d": {
+  "en": "Inn",
+  "t": "Rumah tumpangan"
+ },
+ "b3e49de14010": {
+  "en": "Sting nest",
+  "t": "Sarang Sting"
  },
  "b5608ea73b86": {
   "en": "Stats for nerds",
@@ -58,6 +218,14 @@
  "b7ac1c49db50": {
   "en": "Enlarge",
   "t": "Besarkan"
+ },
+ "b900c1e34202": {
+  "en": "You are here",
+  "t": "Anda di sini"
+ },
+ "b9b7a907a7da": {
+  "en": "The world, with a dot for every place. The list below has them all.",
+  "t": "Dunia ini, dengan titik bagi setiap tempat. Senarai di bawah memuatkan semuanya."
  },
  "bbfa773e5a63": {
   "en": "Close",
@@ -71,9 +239,25 @@
   "en": "Couldn’t share it here. The address is {url}",
   "t": "Tidak dapat berkongsi di sini. Alamatnya ialah {url}"
  },
+ "c0e851221827": {
+  "en": "The days follow the Atlas's roads and boats, a circle a day. Where no road is drawn, they are a guess in a straight line.",
+  "t": "Bilangan hari mengikut jalan dan bot dalam Atlas, satu bulatan sehari. Jika tiada jalan dilukis, ia anggaran dalam garis lurus."
+ },
+ "c5862c2a4dd9": {
+  "en": "What you see: streets, houses and trees in pixel art",
+  "t": "Apa yang anda lihat: jalan, rumah dan pokok dalam seni piksel"
+ },
+ "c6e31145c428": {
+  "en": "Ruin",
+  "t": "Runtuhan"
+ },
  "c7f73bb54d92": {
   "en": "Settings",
   "t": "Tetapan"
+ },
+ "c96d416e3534": {
+  "en": "Find a place <input type=\"search\" data-walk=\"find\" autocomplete=\"off\" spellcheck=\"false\">",
+  "t": "Cari tempat <input type=\"search\" data-walk=\"find\" autocomplete=\"off\" spellcheck=\"false\">"
  },
  "ccd62e5d37a0": {
   "en": "To install it, open this page in Chrome, Edge or Samsung Internet. On iPhone or iPad: Share, then Add to Home Screen.",
@@ -87,6 +271,10 @@
   "en": "Photo",
   "t": "Foto"
  },
+ "d0a2b71b903d": {
+  "en": "The map of the town, with an arrow where you stand and a dot for every place. The list below has them all.",
+  "t": "Peta bandar, dengan anak panah di tempat anda berdiri dan titik bagi setiap tempat. Senarai di bawah memuatkan semuanya."
+ },
  "d29f9d420fd0": {
   "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
   "t": "Tunggu sekejap<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>"
@@ -95,13 +283,69 @@
   "en": "Want a language added?",
   "t": "Mahu bahasa lain ditambah?"
  },
+ "d47ec5ed1b35": {
+  "en": "Travel to another place",
+  "t": "Mengembara ke tempat lain"
+ },
  "d5636c56abfd": {
   "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
   "t": "Pada iPhone atau iPad: ketik Kongsi, kemudian Tambah ke Skrin Utama."
  },
+ "da56f94abdfd": {
+  "en": "Back to the walk <kbd class=\"with-keys\">Esc</kbd>",
+  "t": "Kembali berjalan <kbd class=\"with-keys\">Esc</kbd>"
+ },
+ "dc8745ba30be": {
+  "en": "House",
+  "t": "Rumah"
+ },
+ "de5e04489960": {
+  "en": "Trader",
+  "t": "Saudagar"
+ },
+ "e0b827d09c29": {
+  "en": "Watchtower",
+  "t": "Menara pengawal"
+ },
+ "e0c705d18e3f": {
+  "en": "Walk",
+  "t": "Berjalan"
+ },
+ "e3a579ba2c5e": {
+  "en": "Lighthouse",
+  "t": "Rumah api"
+ },
  "e5f79aa13bd5": {
   "en": "Install app",
   "t": "Pasang apl"
+ },
+ "e60d5f3af653": {
+  "en": "This place could not be opened. Try again, or go to another one.",
+  "t": "Tempat ini tidak dapat dibuka. Cuba lagi, atau pergi ke tempat lain."
+ },
+ "e8b5cbf904f4": {
+  "en": "Dock",
+  "t": "Dok"
+ },
+ "e8ddf37bd554": {
+  "en": "Choose a place on the map or in the list.",
+  "t": "Pilih tempat pada peta atau dalam senarai."
+ },
+ "e9673f79baf0": {
+  "en": "Pick a place to go straight to it.",
+  "t": "Pilih tempat untuk terus ke sana."
+ },
+ "ef58de4ff02e": {
+  "en": "Boat",
+  "t": "Bot"
+ },
+ "f6ed6f9e7dd0": {
+  "en": "Boat to the other side",
+  "t": "Bot ke seberang"
+ },
+ "f99d8be996c9": {
+  "en": "Pier",
+  "t": "Jeti"
  },
  "fc4a695f02a8": {
   "en": "App",

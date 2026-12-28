@@ -8,7 +8,11 @@
   "Deovandski Skibinski Junior",
   "A.G.",
   "GitHub",
-  "MIT"
+  "MIT",
+  "Vraki Wanderer",
+  "Vraki Atlas",
+  "Rust",
+  "WebGL 2"
  ],
  "names": {
   "Vraki": "व्राकी",
@@ -16,7 +20,14 @@
   "Ganyrami": "गनिरामी",
   "Paulin": "पॉलिन",
   "Harry": "हैरी",
-  "The Prosperity Treaty": "समृद्धि संधि"
+  "The Prosperity Treaty": "समृद्धि संधि",
+  "Sanbi": "सनबी",
+  "Forway": "फ़ॉरवे",
+  "Gandew": "गैंड्यू",
+  "Tolerideme": "टॉलरिडीम",
+  "Sting": "स्टिंग",
+  "Sanbi Castle": "सनबी क़िला",
+  "Sanbi's Fountain": "सनबी फ़व्वारा"
  },
  "terms": {
   "Vraki typeface": "व्राकी टाइपफ़ेस",
@@ -24,6 +35,8 @@
   "converter": "कन्वर्टर",
   "Settings": "सेटिंग्स",
   "Text size": "टेक्स्ट का आकार",
-  "Language": "भाषा"
+  "Language": "भाषा",
+  "debug screen": "डीबग स्क्रीन",
+  "embassy": "दूतावास"
  }
 }

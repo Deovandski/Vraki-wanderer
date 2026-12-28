@@ -7,16 +7,140 @@
   "en": "Your Language and Text size choices are saved in this browser only, so the site remembers them next time. They never leave your device.",
   "t": "언어와 글자 크기 선택은 다음에도 기억할 수 있도록 이 브라우저에만 저장됩니다. 여러분의 기기 밖으로 나가지 않습니다."
  },
+ "1ac44b9a792a": {
+  "en": "Walk through the towns of Vraki",
+  "t": "브라키의 도시를 걸어 보세요"
+ },
+ "2420742be655": {
+  "en": "The same square at night, green in the light of the moon, with yellow windows in the castle",
+  "t": "밤의 같은 광장. 달빛에 초록으로 물들고, 성의 창문은 노랗게 빛난다"
+ },
+ "2452ac676c7b": {
+  "en": "Inside Gandew's mountain",
+  "t": "간듀의 산속"
+ },
+ "24f360f55133": {
+  "en": "Your Language and Text size choices, and whether you turned off the walk's debug screen or its list of keys, are saved in this browser only, so the site remembers them next time. They never leave your device.",
+  "t": "언어와 글자 크기 설정, 그리고 산책의 디버그 화면이나 키 목록을 껐는지는 다음에도 기억할 수 있도록 이 브라우저에만 저장됩니다. 기기 밖으로 절대 나가지 않습니다."
+ },
+ "299b04f71055": {
+  "en": "Walk through Sanbi",
+  "t": "산비 걷기"
+ },
+ "34757c4b6f38": {
+  "en": "What you can see",
+  "t": "볼 수 있는 것"
+ },
+ "37f3cfb19e9d": {
+  "en": "<strong>Two painters, one picture.</strong> One uses the graphics card through WebGL 2. The other is plain Rust, for a computer without one, and it paints every picture on this page.",
+  "t": "<strong>두 화가, 하나의 그림.</strong> 하나는 WebGL 2로 그래픽 카드를 씁니다. 다른 하나는 그래픽 카드가 없는 컴퓨터를 위한 순수 Rust이며, 이 페이지의 모든 그림을 그렸습니다."
+ },
+ "4329cd050909": {
+  "en": "<strong>No house is placed by hand.</strong> The same maps raise the same town on every computer, down to the furniture.",
+  "t": "<strong>손으로 놓은 집은 하나도 없습니다.</strong> 같은 지도는 어느 컴퓨터에서나 가구까지 똑같은 도시를 세웁니다."
+ },
+ "43a8ad3cb94e": {
+  "en": "Vraki Wanderer",
+  "t": "Vraki Wanderer"
+ },
+ "45dae83b71c7": {
+  "en": "Being built",
+  "t": "짓는 중"
+ },
+ "4a480cd588f4": {
+  "en": "The engine painted these itself. Press one to see it bigger, or its name to stand there.",
+  "t": "모두 엔진이 직접 그린 그림입니다. 그림을 누르면 크게 보이고, 이름을 누르면 그곳에 서게 됩니다."
+ },
  "4df02cc740c3": {
   "en": "To open without a connection, the site saves copies of the pages you visit, with their styles and scripts, in your browser's storage. Images are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.",
   "t": "인터넷 연결 없이도 열 수 있도록, 이 사이트는 방문한 페이지의 사본을 스타일, 스크립트와 함께 브라우저 저장소에 보관합니다. 이미지는 절대 저장하지 않습니다. 사본은 여러분의 기기에 남고 어디에도 전송되지 않으며, 사이트 데이터를 지우면 삭제됩니다."
+ },
+ "55cf064026e2": {
+  "en": "Walk through the towns of Vraki, the world of #HusbandOutWorld, in first person. A small 3D engine in Rust that raises every street and house from the maps of Vraki Atlas.",
+  "t": "#HusbandOutWorld의 세계, 브라키의 도시를 1인칭으로 걸어 보세요. Vraki Atlas의 지도로 모든 거리와 집을 세우는, Rust로 만든 작은 3D 엔진입니다."
+ },
+ "66735ce6be30": {
+  "en": "See the maps in Vraki Atlas",
+  "t": "Vraki Atlas에서 지도 보기"
+ },
+ "774b8c1b9610": {
+  "en": "<strong>Everything can be traced.</strong> Look at a house with the debug screen open, and it names the line in the maps that the house comes from.",
+  "t": "<strong>모든 것을 추적할 수 있습니다.</strong> 디버그 화면을 켜고 집을 바라보면, 그 집이 지도의 어느 줄에서 왔는지 알려 줍니다."
+ },
+ "78d7e884721c": {
+  "en": "Why it is built this way",
+  "t": "이렇게 만든 이유"
+ },
+ "79aebfefbb66": {
+  "en": "How the engine works",
+  "t": "엔진이 작동하는 방식"
+ },
+ "86071c024bd5": {
+  "en": "A street of Forway that leads to the black palace, high above the houses",
+  "t": "집들 위로 높이 솟은 검은 궁으로 이어지는 포웨이의 거리"
+ },
+ "860fa4fb3f40": {
+  "en": "Tolerideme",
+  "t": "톨레리데메"
+ },
+ "8aaa0f7ec97e": {
+  "en": "The engine is written in Rust, from the ground up. It's here to be looked at too: the design, the decisions and the code are all in the open.",
+  "t": "엔진은 처음부터 Rust로 직접 썼습니다. 속을 들여다보라고 있는 것이기도 합니다. 설계도, 결정도, 코드도 모두 공개되어 있습니다."
+ },
+ "94f8b3c408cf": {
+  "en": "Forway",
+  "t": "포웨이"
+ },
+ "973edbb02a63": {
+  "en": "Another way to see the world of the novels, in the spirit of The Elder Scrolls II: Daggerfall. Every street, house and shore comes from Vraki Atlas, where Deovandski draws the maps. When a town changes there, it changes here.",
+  "t": "The Elder Scrolls II: Daggerfall의 정신으로 소설 속 세계를 보는 또 하나의 방법입니다. 모든 거리와 집과 물가는 Deovandski가 지도를 그리는 Vraki Atlas에서 옵니다. 그곳에서 도시가 바뀌면 여기서도 바뀝니다."
+ },
+ "a143c2294b6d": {
+  "en": "Sanbi at night",
+  "t": "산비의 밤"
+ },
+ "a97a900587bb": {
+  "en": "<strong>Checked before it ships.</strong> The tests walk through every open door and back out again, and climb the stairs of every castle, palace and embassy.",
+  "t": "<strong>공개하기 전에 확인합니다.</strong> 테스트가 열린 문마다 들어갔다 나오고, 모든 성과 궁과 대사관의 계단을 오릅니다."
+ },
+ "b3c3c4e190e5": {
+  "en": "Sanbi Castle behind its wall and Sanbi's Fountain, with people in the square",
+  "t": "성벽 뒤의 산비 성과 산비 분수, 광장에 있는 사람들"
+ },
+ "bf47ba9c1b24": {
+  "en": "Sanbi",
+  "t": "산비"
  },
  "c60f2f817f12": {
   "en": "Source on GitHub",
   "t": "GitHub 소스"
  },
+ "d187be30f40e": {
+  "en": "A small 3D engine that raises the towns of <a href=\"https://husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a> from their official maps, so you can walk their streets in a browser. It starts in Sanbi, outside the castle's gate, and more than a hundred other places are a journey away.",
+  "t": "공식 지도로 <a href=\"https://husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a>의 도시를 세우는 작은 3D 엔진입니다. 브라우저에서 그 거리를 걸을 수 있습니다. 산비의 성문 앞에서 시작하며, 다른 백여 곳으로도 여행할 수 있습니다."
+ },
+ "d41b77319fdc": {
+  "en": "A round hall inside the mountain of Gandew, with galleries and an elevator in the middle",
+  "t": "간듀의 산속에 있는 둥근 홀. 회랑이 둘러 있고 가운데에 엘리베이터가 있다"
+ },
+ "dbba41466fb6": {
+  "en": "The drinking parlor of Sanbi Castle: a fire, tables, a bar and a red carpet",
+  "t": "산비 성의 술 마시는 방: 난롯불, 탁자, 바, 붉은 양탄자"
+ },
+ "e173187c5ad7": {
+  "en": "Inside Sanbi Castle",
+  "t": "산비 성 안"
+ },
  "f54bbd6a8e5b": {
   "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">GitHub issues</a>.",
   "t": "이 웹사이트에는 쿠키도, 분석도, 광고도 없습니다. GitHub Pages에서 호스팅하므로 페이지를 보낼 때 <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a>가 여러분의 IP 주소를 보게 됩니다. 질문은 <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">GitHub 이슈</a>로 남겨 주세요."
+ },
+ "f8c94a3b4b1e": {
+  "en": "What it is",
+  "t": "이것은 무엇인가"
+ },
+ "fc0539d2ac3f": {
+  "en": "The tall castle of red brick in Tolerideme, at the end of a street with red roofs",
+  "t": "붉은 지붕 거리 끝에 선 톨레리데메의 높은 붉은 벽돌 성"
  }
 }

@@ -1,0 +1,114 @@
+{
+ "1aa4195c263c": {
+  "en": "Swap the painter",
+  "t": "Tukar pelukis"
+ },
+ "2553656e77c5": {
+  "en": "Hold to run",
+  "t": "Tahan untuk berlari"
+ },
+ "368e8081b781": {
+  "en": "Turn",
+  "t": "Pusing"
+ },
+ "3bcb91c4fc77": {
+  "en": "Walk · Vraki Wanderer",
+  "t": "Berjalan · Vraki Wanderer"
+ },
+ "40cdbaa57775": {
+  "en": "Compare the painters",
+  "t": "Bandingkan pelukis"
+ },
+ "42e70bddfe79": {
+  "en": "Sends about 300 KB when you press it.",
+  "t": "Menghantar kira-kira 300 KB apabila ditekan."
+ },
+ "4c4d397680a4": {
+  "en": "Debug <kbd class=\"with-keys\">F3</kbd>",
+  "t": "Nyahpepijat <kbd class=\"with-keys\">F3</kbd>"
+ },
+ "4f8c59db6981": {
+  "en": "An hour later <kbd class=\"with-keys\">T</kbd>",
+  "t": "Sejam kemudian <kbd class=\"with-keys\">T</kbd>"
+ },
+ "573dd2c2ed95": {
+  "en": "Mouse",
+  "t": "Tetikus"
+ },
+ "6112da23d87f": {
+  "en": "Walk through the towns of Vraki in first person, in your browser. Every street and house comes from the maps of Vraki Atlas.",
+  "t": "Berjalan di bandar-bandar Vraki dari sudut pandangan orang pertama, dalam pelayar anda. Setiap jalan dan rumah datang daripada peta Vraki Atlas."
+ },
+ "6b428445f731": {
+  "en": "Map of the engine’s ground",
+  "t": "Peta tanah daripada enjin"
+ },
+ "6bc682cbf6d8": {
+  "en": "Open the map",
+  "t": "Buka peta"
+ },
+ "6f72d2c8eec5": {
+  "en": "Look around",
+  "t": "Pandang sekeliling"
+ },
+ "72c6161e7356": {
+  "en": "Run <kbd class=\"with-keys\">Shift</kbd>",
+  "t": "Lari <kbd class=\"with-keys\">Shift</kbd>"
+ },
+ "747bcc37b96a": {
+  "en": "Walk through Vraki",
+  "t": "Berjalan di Vraki"
+ },
+ "801c31f12382": {
+  "en": "Menu <kbd class=\"with-keys\">Esc</kbd>",
+  "t": "Menu <kbd class=\"with-keys\">Esc</kbd>"
+ },
+ "8634b0b04e47": {
+  "en": "Left thumb",
+  "t": "Ibu jari kiri"
+ },
+ "9f7aa9843987": {
+  "en": "An hour later",
+  "t": "Sejam kemudian"
+ },
+ "9fdff9cca26f": {
+  "en": "Debug screen",
+  "t": "Skrin nyahpepijat"
+ },
+ "ab478f3efc84": {
+  "en": "Map",
+  "t": "Peta"
+ },
+ "b104824a81a0": {
+  "en": "A walk through a town of Vraki",
+  "t": "Berjalan di sebuah bandar Vraki"
+ },
+ "b9a0b9a60e28": {
+  "en": "Look around: click the picture first",
+  "t": "Pandang sekeliling: klik gambar dahulu"
+ },
+ "c56cbfe68e15": {
+  "en": "Right thumb",
+  "t": "Ibu jari kanan"
+ },
+ "d15f886d60b1": {
+  "en": "Full screen",
+  "t": "Skrin penuh"
+ },
+ "dc1e6866f7be": {
+  "en": "Hide these keys",
+  "t": "Sembunyikan kekunci ini"
+ },
+ "f36381cc68cd": {
+  "en": "Something looks wrong? Look straight at it, and send the file that the debug screen names in <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">a GitHub issue</a>. The page's address always holds the spot where you stand.",
+  "t": "Ada yang nampak salah? Pandang tepat ke arahnya, dan hantar fail yang dinamakan oleh skrin nyahpepijat dalam <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">isu GitHub</a>. Alamat halaman ini sentiasa menyimpan titik tempat anda berdiri."
+ },
+ "f70d3276c6e6": {
+  "en": "Menu, and free the mouse",
+  "t": "Menu, dan lepaskan tetikus"
+ },
+ "fae9ccf2034d": {
+  "en": "Leave this way",
+  "t": "Keluar ikut sini"
+ }
+}

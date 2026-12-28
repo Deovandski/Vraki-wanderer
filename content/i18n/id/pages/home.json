@@ -7,16 +7,140 @@
   "en": "Your Language and Text size choices are saved in this browser only, so the site remembers them next time. They never leave your device.",
   "t": "Pilihan Bahasa dan Ukuran teks Anda hanya disimpan di peramban ini, agar situs mengingatnya di kunjungan berikutnya. Pilihan itu tidak pernah meninggalkan perangkat Anda."
  },
+ "1ac44b9a792a": {
+  "en": "Walk through the towns of Vraki",
+  "t": "Berjalan-jalan di kota-kota Vraki"
+ },
+ "2420742be655": {
+  "en": "The same square at night, green in the light of the moon, with yellow windows in the castle",
+  "t": "Alun-alun yang sama pada malam hari, hijau di bawah cahaya bulan, dengan jendela kuning di kastil"
+ },
+ "2452ac676c7b": {
+  "en": "Inside Gandew's mountain",
+  "t": "Di dalam gunung Gandew"
+ },
+ "24f360f55133": {
+  "en": "Your Language and Text size choices, and whether you turned off the walk's debug screen or its list of keys, are saved in this browser only, so the site remembers them next time. They never leave your device.",
+  "t": "Pilihan Bahasa dan Ukuran teks, serta apakah Anda mematikan layar debug atau daftar tombolnya, hanya disimpan di peramban ini, supaya situs mengingatnya lain kali. Semua itu tidak pernah meninggalkan perangkat Anda."
+ },
+ "299b04f71055": {
+  "en": "Walk through Sanbi",
+  "t": "Berjalan-jalan di Sanbi"
+ },
+ "34757c4b6f38": {
+  "en": "What you can see",
+  "t": "Yang bisa Anda lihat"
+ },
+ "37f3cfb19e9d": {
+  "en": "<strong>Two painters, one picture.</strong> One uses the graphics card through WebGL 2. The other is plain Rust, for a computer without one, and it paints every picture on this page.",
+  "t": "<strong>Dua pelukis, satu gambar.</strong> Yang satu memakai kartu grafis lewat WebGL 2. Yang lain murni Rust, untuk komputer tanpa kartu grafis, dan melukis semua gambar di halaman ini."
+ },
+ "4329cd050909": {
+  "en": "<strong>No house is placed by hand.</strong> The same maps raise the same town on every computer, down to the furniture.",
+  "t": "<strong>Tidak ada rumah yang ditaruh dengan tangan.</strong> Peta yang sama mendirikan kota yang sama di setiap komputer, sampai ke perabotnya."
+ },
+ "43a8ad3cb94e": {
+  "en": "Vraki Wanderer",
+  "t": "Vraki Wanderer"
+ },
+ "45dae83b71c7": {
+  "en": "Being built",
+  "t": "Sedang dibangun"
+ },
+ "4a480cd588f4": {
+  "en": "The engine painted these itself. Press one to see it bigger, or its name to stand there.",
+  "t": "Gambar-gambar ini dilukis oleh mesinnya sendiri. Tekan gambarnya untuk memperbesar, atau namanya untuk berdiri di sana."
+ },
  "4df02cc740c3": {
   "en": "To open without a connection, the site saves copies of the pages you visit, with their styles and scripts, in your browser's storage. Images are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.",
   "t": "Agar bisa dibuka tanpa koneksi, situs ini menyimpan salinan halaman yang Anda kunjungi, beserta gaya dan skripnya, di penyimpanan peramban Anda. Gambar tidak pernah disimpan. Salinan itu tetap di perangkat Anda dan tidak pernah dikirim ke mana pun; menghapus data situs akan menghapusnya."
+ },
+ "55cf064026e2": {
+  "en": "Walk through the towns of Vraki, the world of #HusbandOutWorld, in first person. A small 3D engine in Rust that raises every street and house from the maps of Vraki Atlas.",
+  "t": "Jelajahi kota-kota Vraki, dunia #HusbandOutWorld, dari sudut pandang orang pertama. Mesin 3D kecil dalam Rust yang mendirikan setiap jalan dan rumah dari peta Vraki Atlas."
+ },
+ "66735ce6be30": {
+  "en": "See the maps in Vraki Atlas",
+  "t": "Lihat petanya di Vraki Atlas"
+ },
+ "774b8c1b9610": {
+  "en": "<strong>Everything can be traced.</strong> Look at a house with the debug screen open, and it names the line in the maps that the house comes from.",
+  "t": "<strong>Semuanya bisa dilacak.</strong> Lihat sebuah rumah dengan layar debug terbuka, dan layar itu menyebut baris di peta asal rumah itu."
+ },
+ "78d7e884721c": {
+  "en": "Why it is built this way",
+  "t": "Mengapa dibuat seperti ini"
+ },
+ "79aebfefbb66": {
+  "en": "How the engine works",
+  "t": "Cara kerja mesinnya"
+ },
+ "86071c024bd5": {
+  "en": "A street of Forway that leads to the black palace, high above the houses",
+  "t": "Jalan di Forway yang menuju istana hitam, menjulang di atas rumah-rumah"
+ },
+ "860fa4fb3f40": {
+  "en": "Tolerideme",
+  "t": "Tolerideme"
+ },
+ "8aaa0f7ec97e": {
+  "en": "The engine is written in Rust, from the ground up. It's here to be looked at too: the design, the decisions and the code are all in the open.",
+  "t": "Mesinnya ditulis dalam Rust, dari nol. Mesin ini juga ada di sini untuk dilihat isinya: rancangan, keputusan, dan kodenya semua terbuka."
+ },
+ "94f8b3c408cf": {
+  "en": "Forway",
+  "t": "Forway"
+ },
+ "973edbb02a63": {
+  "en": "Another way to see the world of the novels, in the spirit of The Elder Scrolls II: Daggerfall. Every street, house and shore comes from Vraki Atlas, where Deovandski draws the maps. When a town changes there, it changes here.",
+  "t": "Cara lain melihat dunia novel-novelnya, dalam semangat The Elder Scrolls II: Daggerfall. Setiap jalan, rumah, dan pantai berasal dari Vraki Atlas, tempat Deovandski menggambar petanya. Kalau sebuah kota berubah di sana, kota itu berubah juga di sini."
+ },
+ "a143c2294b6d": {
+  "en": "Sanbi at night",
+  "t": "Sanbi pada malam hari"
+ },
+ "a97a900587bb": {
+  "en": "<strong>Checked before it ships.</strong> The tests walk through every open door and back out again, and climb the stairs of every castle, palace and embassy.",
+  "t": "<strong>Diperiksa sebelum terbit.</strong> Pengujiannya masuk dan keluar lewat setiap pintu yang terbuka, dan menaiki tangga setiap kastil, istana, dan kedutaan."
+ },
+ "b3c3c4e190e5": {
+  "en": "Sanbi Castle behind its wall and Sanbi's Fountain, with people in the square",
+  "t": "Kastil Sanbi di balik temboknya dan Air Mancur Sanbi, dengan orang-orang di alun-alun"
+ },
+ "bf47ba9c1b24": {
+  "en": "Sanbi",
+  "t": "Sanbi"
  },
  "c60f2f817f12": {
   "en": "Source on GitHub",
   "t": "Kode sumber di GitHub"
  },
+ "d187be30f40e": {
+  "en": "A small 3D engine that raises the towns of <a href=\"https://husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a> from their official maps, so you can walk their streets in a browser. It starts in Sanbi, outside the castle's gate, and more than a hundred other places are a journey away.",
+  "t": "Mesin 3D kecil yang mendirikan kota-kota <a href=\"https://husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a> dari peta resminya, supaya Anda bisa menyusuri jalan-jalannya di peramban. Perjalanan dimulai di Sanbi, di depan gerbang kastil, dan lebih dari seratus tempat lain bisa didatangi."
+ },
+ "d41b77319fdc": {
+  "en": "A round hall inside the mountain of Gandew, with galleries and an elevator in the middle",
+  "t": "Aula bundar di dalam gunung Gandew, dengan galeri dan lift di tengahnya"
+ },
+ "dbba41466fb6": {
+  "en": "The drinking parlor of Sanbi Castle: a fire, tables, a bar and a red carpet",
+  "t": "Ruang minum Kastil Sanbi: perapian, meja-meja, bar, dan karpet merah"
+ },
+ "e173187c5ad7": {
+  "en": "Inside Sanbi Castle",
+  "t": "Di dalam Kastil Sanbi"
+ },
  "f54bbd6a8e5b": {
   "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">GitHub issues</a>.",
   "t": "Situs web ini tidak memakai cookie, analitik, maupun iklan. Situs ini di-host di GitHub Pages, jadi <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> melihat alamat IP Anda saat mengirimkan halamannya. Pertanyaan bisa diajukan di <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">isu GitHub</a>."
+ },
+ "f8c94a3b4b1e": {
+  "en": "What it is",
+  "t": "Apa ini"
+ },
+ "fc0539d2ac3f": {
+  "en": "The tall castle of red brick in Tolerideme, at the end of a street with red roofs",
+  "t": "Kastil tinggi dari bata merah di Tolerideme, di ujung jalan beratap merah"
  }
 }

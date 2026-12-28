@@ -7,16 +7,140 @@
   "en": "Your Language and Text size choices are saved in this browser only, so the site remembers them next time. They never leave your device.",
   "t": "你在“语言”和“文字大小”中的选择只保存在这个浏览器里，方便网站下次记住。它们不会离开你的设备。"
  },
+ "1ac44b9a792a": {
+  "en": "Walk through the towns of Vraki",
+  "t": "漫步弗拉基的城镇"
+ },
+ "2420742be655": {
+  "en": "The same square at night, green in the light of the moon, with yellow windows in the castle",
+  "t": "夜晚的同一座广场，月光把它映成绿色，城堡的窗户透出黄光"
+ },
+ "2452ac676c7b": {
+  "en": "Inside Gandew's mountain",
+  "t": "甘杜山内部"
+ },
+ "24f360f55133": {
+  "en": "Your Language and Text size choices, and whether you turned off the walk's debug screen or its list of keys, are saved in this browser only, so the site remembers them next time. They never leave your device.",
+  "t": "你选择的语言和文字大小，以及你是否关闭了漫步的调试界面或按键列表，都只保存在这个浏览器里，方便网站下次记得。它们绝不会离开你的设备。"
+ },
+ "299b04f71055": {
+  "en": "Walk through Sanbi",
+  "t": "漫步桑比"
+ },
+ "34757c4b6f38": {
+  "en": "What you can see",
+  "t": "你能看到什么"
+ },
+ "37f3cfb19e9d": {
+  "en": "<strong>Two painters, one picture.</strong> One uses the graphics card through WebGL 2. The other is plain Rust, for a computer without one, and it paints every picture on this page.",
+  "t": "<strong>两位画师，同一幅画。</strong>一位通过 WebGL 2 使用显卡；另一位是纯 Rust，供没有显卡的电脑使用，本页的每张图都出自它手。"
+ },
+ "4329cd050909": {
+  "en": "<strong>No house is placed by hand.</strong> The same maps raise the same town on every computer, down to the furniture.",
+  "t": "<strong>没有一座房屋是手工摆放的。</strong>同样的地图在每台电脑上建起同样的城镇，连家具都一样。"
+ },
+ "43a8ad3cb94e": {
+  "en": "Vraki Wanderer",
+  "t": "Vraki Wanderer"
+ },
+ "45dae83b71c7": {
+  "en": "Being built",
+  "t": "建设中"
+ },
+ "4a480cd588f4": {
+  "en": "The engine painted these itself. Press one to see it bigger, or its name to stand there.",
+  "t": "这些图都是引擎自己画的。点图可放大，点名称可站到那里。"
+ },
  "4df02cc740c3": {
   "en": "To open without a connection, the site saves copies of the pages you visit, with their styles and scripts, in your browser's storage. Images are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.",
   "t": "为了在没有网络时也能打开，本网站会把你访问过的页面连同样式和脚本保存在浏览器的存储空间里。图片从不保存。这些副本留在你的设备上，不会发送到任何地方；清除网站数据就会删除它们。"
+ },
+ "55cf064026e2": {
+  "en": "Walk through the towns of Vraki, the world of #HusbandOutWorld, in first person. A small 3D engine in Rust that raises every street and house from the maps of Vraki Atlas.",
+  "t": "以第一人称漫步弗拉基的城镇，走进 #HusbandOutWorld 的世界。一个用 Rust 写成的小型 3D 引擎，依照 Vraki Atlas 的地图建起每一条街道和每一座房屋。"
+ },
+ "66735ce6be30": {
+  "en": "See the maps in Vraki Atlas",
+  "t": "在 Vraki Atlas 查看地图"
+ },
+ "774b8c1b9610": {
+  "en": "<strong>Everything can be traced.</strong> Look at a house with the debug screen open, and it names the line in the maps that the house comes from.",
+  "t": "<strong>一切都可以追溯。</strong>打开调试界面看向一座房屋，它会指出这座房屋出自地图数据的哪一行。"
+ },
+ "78d7e884721c": {
+  "en": "Why it is built this way",
+  "t": "为什么这样构建"
+ },
+ "79aebfefbb66": {
+  "en": "How the engine works",
+  "t": "引擎如何运作"
+ },
+ "86071c024bd5": {
+  "en": "A street of Forway that leads to the black palace, high above the houses",
+  "t": "福威的一条街道通向黑色宫殿，宫殿高耸于房屋之上"
+ },
+ "860fa4fb3f40": {
+  "en": "Tolerideme",
+  "t": "托勒里德梅"
+ },
+ "8aaa0f7ec97e": {
+  "en": "The engine is written in Rust, from the ground up. It's here to be looked at too: the design, the decisions and the code are all in the open.",
+  "t": "引擎用 Rust 从零写成。它也欢迎你来细看：设计、决策和代码全部公开。"
+ },
+ "94f8b3c408cf": {
+  "en": "Forway",
+  "t": "福威"
+ },
+ "973edbb02a63": {
+  "en": "Another way to see the world of the novels, in the spirit of The Elder Scrolls II: Daggerfall. Every street, house and shore comes from Vraki Atlas, where Deovandski draws the maps. When a town changes there, it changes here.",
+  "t": "以《上古卷轴 II：匕首雨》的精神，换一种方式看小说的世界。每条街道、每座房屋、每片岸边都来自 Vraki Atlas，Deovandski 在那里绘制地图。那边的城镇一变，这里也跟着变。"
+ },
+ "a143c2294b6d": {
+  "en": "Sanbi at night",
+  "t": "桑比之夜"
+ },
+ "a97a900587bb": {
+  "en": "<strong>Checked before it ships.</strong> The tests walk through every open door and back out again, and climb the stairs of every castle, palace and embassy.",
+  "t": "<strong>上线前先检查。</strong>测试会走进每一扇开着的门再走出来，并爬遍每座城堡、宫殿和大使馆的楼梯。"
+ },
+ "b3c3c4e190e5": {
+  "en": "Sanbi Castle behind its wall and Sanbi's Fountain, with people in the square",
+  "t": "城墙后的桑比城堡与桑比喷泉，广场上有行人"
+ },
+ "bf47ba9c1b24": {
+  "en": "Sanbi",
+  "t": "桑比"
  },
  "c60f2f817f12": {
   "en": "Source on GitHub",
   "t": "GitHub 上的源代码"
  },
+ "d187be30f40e": {
+  "en": "A small 3D engine that raises the towns of <a href=\"https://husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a> from their official maps, so you can walk their streets in a browser. It starts in Sanbi, outside the castle's gate, and more than a hundred other places are a journey away.",
+  "t": "一个小型 3D 引擎，依照官方地图建起<a href=\"https://husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a>的城镇，让你在浏览器里走上它们的街道。旅程从桑比的城堡大门外开始，还有一百多个地方等你前往。"
+ },
+ "d41b77319fdc": {
+  "en": "A round hall inside the mountain of Gandew, with galleries and an elevator in the middle",
+  "t": "甘杜山中的圆形大厅，四周有回廊，中央是电梯"
+ },
+ "dbba41466fb6": {
+  "en": "The drinking parlor of Sanbi Castle: a fire, tables, a bar and a red carpet",
+  "t": "桑比城堡的饮酒厅：炉火、桌子、吧台和红地毯"
+ },
+ "e173187c5ad7": {
+  "en": "Inside Sanbi Castle",
+  "t": "桑比城堡内部"
+ },
  "f54bbd6a8e5b": {
   "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">GitHub issues</a>.",
   "t": "本网站没有 Cookie、没有统计分析，也没有广告。网站托管在 GitHub Pages 上，因此 <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> 在向你发送页面时会看到你的 IP 地址。有问题请到 <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">GitHub issues</a>。"
+ },
+ "f8c94a3b4b1e": {
+  "en": "What it is",
+  "t": "这是什么"
+ },
+ "fc0539d2ac3f": {
+  "en": "The tall castle of red brick in Tolerideme, at the end of a street with red roofs",
+  "t": "托勒里德梅高大的红砖城堡，立在一条红屋顶街道的尽头"
  }
 }

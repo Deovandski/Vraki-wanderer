@@ -8,7 +8,11 @@
   "Deovandski Skibinski Junior",
   "A.G.",
   "GitHub",
-  "MIT"
+  "MIT",
+  "Vraki Wanderer",
+  "Vraki Atlas",
+  "Rust",
+  "WebGL 2"
  ],
  "names": {
   "Vraki": "브라키",
@@ -16,7 +20,14 @@
   "Ganyrami": "가니라미",
   "Paulin": "파울린",
   "Harry": "해리",
-  "The Prosperity Treaty": "《번영 조약》"
+  "The Prosperity Treaty": "《번영 조약》",
+  "Sanbi": "산비",
+  "Forway": "포웨이",
+  "Gandew": "간듀",
+  "Tolerideme": "톨레리데메",
+  "Sting": "스팅",
+  "Sanbi Castle": "산비 성",
+  "Sanbi's Fountain": "산비 분수"
  },
  "terms": {
   "Vraki typeface": "브라키 서체",
@@ -24,6 +35,8 @@
   "converter": "변환기",
   "Settings": "설정",
   "Text size": "글자 크기",
-  "Language": "언어"
+  "Language": "언어",
+  "debug screen": "디버그 화면",
+  "embassy": "대사관"
  }
 }

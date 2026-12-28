@@ -141,6 +141,8 @@ pub enum Layer {
     Hearth,
     /// Somebody in the street: which look they have, which foot is in front, and whether one sees their back.
     Person(u8, bool, bool),
+    /// A Sweet Sting in the air: does it fly to the left, and are its wings up?
+    Sting(bool, bool),
     /// A flat picture.
     Sprite(Sprite),
 }
@@ -150,9 +152,10 @@ const ROOFS: usize = Roof::ALL.len();
 const PLAIN: usize = 3 * WALLS + ROOFS;
 
 const PEOPLE: usize = 4 * LOOKS as usize;
+const STINGS: usize = 4;
 
 /// How many textures there are.
-pub const LAYERS: usize = PLAIN + 64 + PEOPLE + Sprite::ALL.len();
+pub const LAYERS: usize = PLAIN + 64 + PEOPLE + STINGS + Sprite::ALL.len();
 
 impl Layer {
     /// Its place in [`textures`].
@@ -226,7 +229,8 @@ impl Layer {
             Layer::Person(look, step, back) => {
                 PLAIN + 64 + 4 * (look % LOOKS) as usize + 2 * back as usize + step as usize
             }
-            Layer::Sprite(s) => PLAIN + 64 + PEOPLE + s as usize,
+            Layer::Sting(left, up) => PLAIN + 64 + PEOPLE + 2 * left as usize + up as usize,
+            Layer::Sprite(s) => PLAIN + 64 + PEOPLE + STINGS + s as usize,
         }
     }
 }
@@ -420,6 +424,9 @@ pub fn textures() -> Vec<u8> {
                 });
             }
         }
+    }
+    for (left, up) in [(false, false), (false, true), (true, false), (true, true)] {
+        on(Layer::Sting(left, up), &|p| sting(p, left, up));
     }
     for s in Sprite::ALL {
         on(Layer::Sprite(s), &|p| sprite(p, s));
@@ -1110,10 +1117,75 @@ fn sprite(p: &mut Page<'_>, s: Sprite) {
                 p.block_of(x, y, x + 1, y + 1, flame, GLOWS);
             }
         }
-        Sprite::Nest => p.each(|x, y| {
-            let wide = 5 + y / 4 + (y / 5 % 2) * 2;
-            ((x - 16).abs() < wide && y > 2).then_some(if y % 5 == 4 { 0xa5714c } else { 0xe8b84a })
-        }),
+        Sprite::PinkBloom => bloom(p, 0xf6757a, 0xb55088, 0xfee761),
+        Sprite::VioletBloom => bloom(p, 0xc49bf0, 0x8d5fc4, 0xfee761),
+        Sprite::WhiteBloom => bloom(p, 0xffffff, 0xc0cbdc, 0xf7a622),
+        Sprite::GoldBloom => bloom(p, 0xfee761, 0xf7a622, 0x733e39),
+        Sprite::BlueBloom => bloom(p, 0x4fc1ee, 0x0099db, 0xfff6dc),
+    }
+}
+
+/// A flower as big as a person, in the colours the Atlas draws it with (`landmarks.ts`).
+fn bloom(p: &mut Page<'_>, petal: u32, dark: u32, heart: u32) {
+    p.block(15, 16, 16, 31, 0x2f7a45);
+    for n in 0..5 {
+        p.block(9 + n, 25 - n / 2, 10 + n, 26 - n / 2, 0x63c74d);
+        p.block(21 - n, 22 - n / 2, 22 - n, 23 - n / 2, 0x4c9a45);
+    }
+    p.each(|x, y| {
+        // Two texels at a time, like the trees.
+        let (dx, dy) = ((x & !1) as f32 - 15.0, (y & !1) as f32 - 9.0);
+        let far = dx.hypot(dy);
+        let edge = 7.6 + 1.9 * (dy.atan2(dx) * 6.0).cos();
+        if far < 2.6 {
+            Some(heart)
+        } else if far > edge {
+            None
+        } else {
+            Some(if dy > 3.5 || far < 4.0 { dark } else { petal })
+        }
+    });
+}
+
+/// A Sweet Sting, as the Atlas draws it (`landmarks.ts`): gold with black stripes, a white collar and pale wings.
+fn sting(p: &mut Page<'_>, left: bool, up: bool) {
+    // The Atlas's drawing is twenty dots long; here a dot is a texel and a half.
+    let mut bar = |a: f32, b: f32, y: f32, high: f32, c: u32| {
+        let at = |v: f32| (v * 1.5) as i32;
+        let (x0, x1) = (at(a + 10.0), at(b + 11.0) - 1);
+        let (x0, x1) = if left { (x0, x1) } else { (31 - x1, 31 - x0) };
+        let y0 = 17 + (y * 1.5).round() as i32;
+        p.block(x0, y0, x1, y0 + (high * 1.5).round() as i32 - 1, c);
+    };
+    for (a, y) in [(-2.0, 3.0), (0.0, 3.0), (4.0, 3.0)] {
+        bar(a, a, y, 2.0, 0x3a3a44);
+    }
+    // The body, from the collar back.
+    bar(-1.0, 7.0, -1.0, 1.0, 0xf6d070);
+    bar(-1.0, 9.0, 0.0, 2.0, 0xe8b84a);
+    bar(-1.0, 8.0, 2.0, 1.0, 0xc98f2a);
+    for i in [2.0, 5.0, 8.0] {
+        bar(i, i, -1.0, 4.0, 0x181425);
+    }
+    bar(-3.0, -2.0, -2.0, 3.0, 0xffffff);
+    bar(-3.0, -2.0, 1.0, 2.0, 0xd8d0dc);
+    // The head, with its eye, its feelers and its pincers.
+    bar(-7.0, -4.0, -2.0, 1.0, 0xf6d070);
+    bar(-8.0, -4.0, -1.0, 2.0, 0xe8b84a);
+    bar(-7.0, -4.0, 1.0, 1.0, 0xc98f2a);
+    bar(-7.0, -6.0, -1.0, 2.0, 0x181425);
+    bar(-7.0, -7.0, -1.0, 0.7, 0xffffff);
+    bar(-9.0, -8.0, 1.0, 1.0, 0x8b9bb4);
+    bar(-9.0, -9.0, -4.0, 2.0, DARK);
+    // The wings: up over the back, or flat along it.
+    if up {
+        bar(-1.0, 3.0, -4.0, 2.0, 0xc9d3e4);
+        bar(0.0, 5.0, -7.0, 3.0, 0xeef3fa);
+        bar(1.0, 7.0, -10.0, 3.0, 0xffffff);
+    } else {
+        bar(-1.0, 4.0, -2.0, 1.0, 0xc9d3e4);
+        bar(1.0, 9.0, -3.0, 1.0, 0xffffff);
+        bar(3.0, 10.0, -4.0, 1.0, 0xeef3fa);
     }
 }
 

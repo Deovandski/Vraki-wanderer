@@ -114,14 +114,19 @@ pub enum Sprite {
     Flowers,
     Stall,
     Lamp,
-    Nest,
+    /// The flowers as big as a person that the Sweet Stings feed on.
+    PinkBloom,
+    VioletBloom,
+    WhiteBloom,
+    GoldBloom,
+    BlueBloom,
     /// An old Soul Wood tree with one of the Trunk People in it, who light the streets of Freeish.
     SoulTree,
 }
 
 impl Sprite {
     /// Every sprite, in the order of its number.
-    pub const ALL: [Sprite; 13] = [
+    pub const ALL: [Sprite; 17] = [
         Sprite::RoundTree,
         Sprite::Pine,
         Sprite::Redtree,
@@ -133,7 +138,11 @@ impl Sprite {
         Sprite::Flowers,
         Sprite::Stall,
         Sprite::Lamp,
-        Sprite::Nest,
+        Sprite::PinkBloom,
+        Sprite::VioletBloom,
+        Sprite::WhiteBloom,
+        Sprite::GoldBloom,
+        Sprite::BlueBloom,
         Sprite::SoulTree,
     ];
 }
@@ -297,6 +306,8 @@ pub enum Stand {
     Castle(Roof),
     /// The Sweetlake Sting Hive: spires of red earth with holes that drip honey.
     Hive,
+    /// A nest of the Sweet Stings: the same, but smaller.
+    Nest,
     /// A pyramid of sandstone.
     Pyramid,
     /// Tolerideme's statue of three fat ladies, on its pedestal.

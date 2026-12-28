@@ -1,7 +1,7 @@
 //! The great buildings of the capitals stand where one sees them, and one can walk up to their doors.
 
 use atlas::{Layout, Looks, Scenery, Sides, View, WorldMap};
-use town::{Country, Roof, Sprite, Stand, Thing, Town, raise};
+use town::{Country, Kind, Roof, Sprite, Stand, Thing, Town, raise};
 
 fn read(file: &str) -> String {
     let path = format!("{}/../../atlas/{file}", env!("CARGO_MANIFEST_DIR"));
@@ -302,4 +302,75 @@ fn sundeath_lies_inside_its_mountain() {
         };
         assert!(seen.iter().any(near), "one can't get to {}", m.id);
     }
+}
+
+#[test]
+fn forway_has_four_quarters_in_their_colours() {
+    let town = town("forway");
+    let palace = find(&town, Stand::Palace);
+    // The yard of the palace has all four, and so has the city around it.
+    let sides = [[-1.0, -1.0], [1.0, -1.0], [1.0, 1.0], [-1.0, 1.0]];
+    for (kind, [x, z]) in Kind::QUARTERS.into_iter().zip(sides) {
+        let yard = [palace.x + x * 24.0, palace.z + z * 24.0];
+        assert_eq!(town.ground.at(yard[0], yard[1]), kind);
+        let paved = town.ground.kinds.iter().filter(|k| **k == kind).count();
+        assert!(paved > 2000, "{}: {paved} cells", kind.name());
+    }
+    // Two houses of three have their quarter's roof there: the roofs of the Atlas, clockwise from the north west.
+    let roofs = [Roof::Brown, Roof::Red, Roof::Blue, Roof::Green];
+    for (roof, [x, z]) in roofs.into_iter().zip(sides) {
+        let near = town.things.iter().filter(|t| {
+            let (dx, dz) = ((t.x - palace.x) * x, (t.z - palace.z) * z);
+            t.lot.is_some() && (30.0..160.0).contains(&dx) && (30.0..160.0).contains(&dz)
+        });
+        let houses: Vec<Roof> = near
+            .filter_map(|t| match t.stand {
+                Stand::Building(b) => Some(b.roof),
+                _ => None,
+            })
+            .collect();
+        let own = houses.iter().filter(|r| **r == roof).count();
+        assert!(houses.len() > 40, "{roof:?}: {} houses", houses.len());
+        assert!(
+            own * 2 > houses.len(),
+            "{roof:?}: {own} of {}",
+            houses.len()
+        );
+    }
+}
+
+#[test]
+fn sweet_stings_fly_around_every_nest_of_sweetlake() {
+    let town = town("sweetlake");
+    let all = |stand: Stand| town.things.iter().filter(move |t| t.stand == stand);
+    assert_eq!(all(Stand::Nest).count(), 16);
+    let blooms = [Sprite::PinkBloom, Sprite::VioletBloom, Sprite::WhiteBloom];
+    for bloom in blooms
+        .into_iter()
+        .chain([Sprite::GoldBloom, Sprite::BlueBloom])
+    {
+        assert!(all(Stand::Sprite(bloom)).count() > 10, "{bloom:?}");
+    }
+    for nest in all(Stand::Nest).chain(all(Stand::Hive)) {
+        let at = [nest.x, nest.z];
+        assert!(!town.stings(at, 60.0, 100.0, 12.0).is_empty(), "{at:?}");
+    }
+    // They sleep at night, stay out of the town's streets and are the same for the same second.
+    let hive = find(&town, Stand::Hive);
+    let count = |hour: f32| town.stings([hive.x, hive.z], 400.0, 100.0, hour).len();
+    assert!(
+        count(1.0) * 3 < count(12.0),
+        "{} and {}",
+        count(1.0),
+        count(12.0)
+    );
+    assert!(town.stings(town.start.0, 100.0, 100.0, 12.0).is_empty());
+    let twice = [0, 1].map(|_| town.stings([hive.x, hive.z], 200.0, 5.5, 12.0));
+    assert_eq!(twice[0], twice[1]);
+    // No other town has any.
+    assert!(
+        self::town("sanbi")
+            .stings([0.0; 2], 5000.0, 0.0, 12.0)
+            .is_empty()
+    );
 }

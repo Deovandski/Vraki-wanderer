@@ -4,7 +4,7 @@ use crate::Layer;
 use std::f32::consts::TAU;
 use town::{
     Bay, Building, CAVE_RISE, Finish, Furniture, GALLERY, LAMP, LIGHTHOUSE_SIDES, Person, Roof,
-    Sprite, Stand, TREE_FOOT, Thing, Wall, cave_roof,
+    Sprite, Stand, Sting, TREE_FOOT, Thing, Wall, cave_roof,
 };
 
 /// A corner of a triangle.
@@ -108,6 +108,23 @@ impl Mesh {
         mesh
     }
 
+    /// Adds the Sweet Stings in the air, seen from one spot.
+    pub fn swarming(&mut self, stings: &[Sting], eye: [f32; 2]) {
+        /// How long a sting is, in metres.
+        const LONG: f32 = 2.0;
+        /// Nearer than this, one would fill the picture.
+        const NEAR: f32 = 3.0;
+        for s in stings {
+            let to = [s.at[0] - eye[0], s.at[1] - eye[1]];
+            if to[0].hypot(to[1]) < NEAR {
+                continue;
+            }
+            // Does it cross the picture to the left?
+            let left = to[0] * s.way[1] - to[1] * s.way[0] < 0.0;
+            self.hang(s.at, s.high, [LONG, LONG], Layer::Sting(left, s.up));
+        }
+    }
+
     /// Adds a thing's triangles.
     pub fn stand(&mut self, t: &Thing) {
         match t.stand {
@@ -149,7 +166,7 @@ impl Mesh {
             Stand::Lift => self.way_in(t, Layer::LiftDoor),
             Stand::Stairs { up: true } => self.way_in(t, Layer::StairsUp),
             Stand::Stairs { up: false } => self.way_in(t, Layer::StairsDown),
-            Stand::Hive => self.hive(t),
+            Stand::Hive | Stand::Nest => self.hive(t),
             Stand::Pyramid => self.pyramid(t),
             Stand::SmartLadies => self.smart_ladies(t),
             Stand::Arch => self.arch(t),
@@ -1727,6 +1744,7 @@ mod tests {
             Stand::Stairs { up: true },
             Stand::Stairs { up: false },
             Stand::Hive,
+            Stand::Nest,
             Stand::Pyramid,
             Stand::SmartLadies,
             Stand::Arch,

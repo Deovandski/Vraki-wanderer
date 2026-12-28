@@ -69,7 +69,7 @@ pub const LOOKS: u8 = 6;
 const STRIDE: f32 = 0.7;
 
 /// How many of a town's people are out at an hour of the day, from 0 to 1: few at night, most by day.
-fn out(hour: f32) -> f32 {
+pub(crate) fn out(hour: f32) -> f32 {
     let up = ((hour - 5.0) / 3.0).clamp(0.0, 1.0);
     let down = ((22.5 - hour) / 4.0).clamp(0.0, 1.0);
     0.06 + 0.94 * up.min(down)

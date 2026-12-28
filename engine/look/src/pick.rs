@@ -115,7 +115,8 @@ impl Ray {
             | Stand::BrickTower
             | Stand::LiftShaft
             | Stand::Fountain
-            | Stand::Hive => t.high,
+            | Stand::Hive
+            | Stand::Nest => t.high,
             Stand::TastyleafTree | Stand::GreatTree => {
                 let trunk = self.round(t, t.w / 2.0, [0.0, t.high * 0.5]);
                 let crown = self.round(t, t.high * 0.6, [t.high * 0.45, t.high]);

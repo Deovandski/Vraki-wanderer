@@ -81,12 +81,12 @@ impl Solid {
             | Stand::GateTower
             | Stand::BrickTower
             | Stand::Hive
+            | Stand::Nest
             | Stand::Fountain => round(t.w / 2.0),
             Stand::TastyleafTree | Stand::GreatTree => round(t.w / 2.0 * TREE_FOOT),
             Stand::Sprite(Sprite::Stall) => round(1.1),
             Stand::Sprite(Sprite::Lamp) => round(0.15),
             Stand::Sprite(Sprite::Bush | Sprite::Flowers) => None,
-            Stand::Sprite(Sprite::Nest) => round(1.0),
             Stand::Sprite(Sprite::SoulTree) => round(0.8),
             Stand::Sprite(_) => round(0.35),
         }

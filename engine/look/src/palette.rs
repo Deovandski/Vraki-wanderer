@@ -36,6 +36,10 @@ pub const fn ground(kind: Kind) -> Tones {
         Kind::Field => [0x8fbf5a, 0x733e39, 0xc8c860],
         Kind::Paving => [0xc0cbdc, 0x8b9bb4, 0xd2dfeb],
         Kind::RedStone => [0xb9806a, 0xad7460, 0xc99078],
+        Kind::BrownQuarter => [0xb86f50, 0xa15f44, 0xc98f5a],
+        Kind::RedQuarter => [0xbe4a2f, 0xa33c26, 0xd05c3e],
+        Kind::BlueQuarter => [0x3a5fb0, 0x2f4a94, 0x4a6fc8],
+        Kind::GreenQuarter => [0x2f7a45, 0x1d5c33, 0x3e8948],
         // Both painters show the haze instead.
         Kind::Air => [0xbfe3f2, 0xbfe3f2, 0xbfe3f2],
     }

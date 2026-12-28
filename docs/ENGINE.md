@@ -77,6 +77,14 @@ Gandew's layout is drawn from the front, as a mountainside. `town/src/terraces.r
 
 Behind the doors of every step is a hall inside the mountain (`town/src/halls.rs`), and its elevators and stairs lead to the other two. They are `town::Passage`s: a line to walk over, where one stands then, and how long the way takes. A hall lies beside everything else on the same flat ground, so any place with something above or below it can be made this way: [decision 11](decisions/11-passages.md). Inside, `Plan::indoors` says so, and `Light::indoors` takes the place of the sky.
 
+## The quarters of Forway and the Sweet Stings
+
+Inside Forway's outer ring the ground between the houses has the colour of its quarter, and most roofs do too: brown, red, blue and green, clockwise from the north west. The ring and the roofs are the Atlas's (`quarters` in `drafts/pixel.json`), and `town/src/quarters.rs` paves what the houses and the streets leave open.
+
+`town/src/stings.rs` lets the Sweet Stings of Sweetlake fly around their nests, among flowers as big as a person. The Atlas says where the nests are and how many stings and flowers its picture shows (`swarm` and `flowers`); one of those stands for three stings or six flowers here. A sting is never stored: like the people in the streets, its name and the time say where it is. They only fly.
+
+![The quarters of Forway, and Sweetlake's nests](pictures/quarters-and-stings.png)
+
 ## Sundeath
 
 Sundeath lies inside its mountain: [decision 13](decisions/13-sundeath-lies-under-its-mountain.md). `town/src/cavern.rs` measures how far every spot is from the streets and the houses, turns the rest into rock, and stands a wall along the edge and a roof over it. Both are ordinary things, so the painters know nothing of it. `Town::cave` says that there is neither sky nor weather anywhere in the town. The roads end at the main door, and the two public ways that begin there, the Pathway, come from `drafts/sides.json`.

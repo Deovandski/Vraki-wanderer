@@ -36,11 +36,24 @@ pub enum Kind {
     RedStone,
     /// Nothing at all: beyond the edge of a step that is cut into a mountain.
     Air,
+    /// The paving of Forway's quarters, clockwise from the north west.
+    BrownQuarter,
+    RedQuarter,
+    BlueQuarter,
+    GreenQuarter,
 }
 
 impl Kind {
+    /// The paving of Forway's quarters, clockwise from the north west.
+    pub const QUARTERS: [Kind; 4] = [
+        Kind::BrownQuarter,
+        Kind::RedQuarter,
+        Kind::BlueQuarter,
+        Kind::GreenQuarter,
+    ];
+
     /// Every kind, in the order of its number.
-    pub const ALL: [Kind; 26] = [
+    pub const ALL: [Kind; 30] = [
         Kind::Water,
         Kind::HotWater,
         Kind::Reeds,
@@ -67,6 +80,10 @@ impl Kind {
         Kind::Paving,
         Kind::RedStone,
         Kind::Air,
+        Kind::BrownQuarter,
+        Kind::RedQuarter,
+        Kind::BlueQuarter,
+        Kind::GreenQuarter,
     ];
 
     /// The kind an Atlas scenery letter stands for.
@@ -134,6 +151,10 @@ impl Kind {
             Kind::Paving => "paving",
             Kind::RedStone => "red stone",
             Kind::Air => "thin air",
+            Kind::BrownQuarter => "the brown quarter",
+            Kind::RedQuarter => "the red quarter",
+            Kind::BlueQuarter => "the blue quarter",
+            Kind::GreenQuarter => "the green quarter",
         }
     }
 }

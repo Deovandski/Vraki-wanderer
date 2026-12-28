@@ -57,7 +57,11 @@ pub fn screen(w: &Wanderer) -> String {
         ("pace", format!("{:.1} m/s", w.walker.pace())),
         (
             "ground",
-            format!("{}, a cell of {:.2} m", kind.name(), town.ground.cell),
+            if town.room_at(w.walker.at.map(|v| v as f32)).is_some() {
+                "a floor".into()
+            } else {
+                format!("{}, a cell of {:.2} m", kind.name(), town.ground.cell)
+            },
         ),
         (
             "clock",
@@ -123,6 +127,7 @@ fn looked_at(town: &Town, hit: Hit) -> Vec<Line> {
                 Stand::Palace => "Forway's palace".into(),
                 Stand::BrickCastle => "a castle of red brick".into(),
                 Stand::Hive => "the Sweetlake Sting Hive".into(),
+                Stand::Nest => "a nest of Sweet Stings".into(),
                 Stand::Pyramid => "a pyramid".into(),
                 Stand::SmartLadies => "the statue of the Smart Ladies".into(),
                 Stand::Arch => "an arch".into(),

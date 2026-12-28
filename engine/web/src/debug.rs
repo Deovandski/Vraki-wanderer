@@ -3,7 +3,7 @@
 use crate::Wanderer;
 use atlas::Sort;
 use look::{Hit, pick};
-use town::{Source, Stand, Town};
+use town::{Bay, Furniture, Source, Stand, Town};
 
 /// One line: what it is, and what it says.
 type Line = (&'static str, String);
@@ -15,7 +15,7 @@ pub fn screen(w: &Wanderer) -> String {
     };
     let town = &scene.town;
     let camera = w.camera();
-    let [x, z] = w.walker.at;
+    let [x, z] = town.really_at(w.walker.at);
     let map = town.plan.on_map(x, z, w.heavens.metres_per_pixel);
     let unit = town.plan.layout(x, z);
     let degrees = w.walker.yaw.to_degrees().rem_euclid(360.0);
@@ -127,6 +127,11 @@ fn looked_at(town: &Town, hit: Hit) -> Vec<Line> {
                 Stand::Lift => "an elevator".into(),
                 Stand::Ferry => "a boat".into(),
                 Stand::Room { .. } => "a room".into(),
+                Stand::Slab { .. } => "a floor".into(),
+                Stand::Panel(_, Bay::Door) => "a door".into(),
+                Stand::Panel(..) => "a wall".into(),
+                Stand::Flight { .. } => "stairs".into(),
+                Stand::Furniture(Furniture::Quests) => "quest boards".into(),
                 Stand::Furniture(f) => format!("a {f:?}").to_lowercase(),
                 Stand::Stairs { up: true } => "stairs up".into(),
                 Stand::Stairs { up: false } => "stairs down".into(),

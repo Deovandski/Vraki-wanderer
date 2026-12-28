@@ -149,6 +149,40 @@ pub enum Furniture {
     Shelf,
     Hearth,
     Barrel,
+    Crate,
+    Tub,
+    /// A carpet: one walks over it.
+    Rug,
+    /// A blackboard: every embassy has the Forway Prosperity Treaty on one.
+    Blackboard,
+    /// The quest boards.
+    Quests,
+}
+
+/// What the walls and the floors of a room are made of.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Finish {
+    /// Plaster between timbers, over boards.
+    Cream,
+    /// White plaster, as in Sanbi.
+    White,
+    /// The black halls of Forway.
+    Black,
+    /// Tolerideme's: striped paper over brick.
+    Brick,
+}
+
+/// A piece of a room's wall, as wide as one bay.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Bay {
+    /// Nothing but wall.
+    Plain,
+    /// With a window in it.
+    Window,
+    /// With a door to the street.
+    Door,
+    /// Only the piece over an open doorway.
+    Lintel,
 }
 
 /// Walls on four corners, with a gable roof.
@@ -219,13 +253,29 @@ pub enum Stand {
     Lift,
     /// A room from the inside: its walls, its floor and its ceiling. The door is on the same side as its house's.
     Room {
-        /// The walls of its house.
-        wall: Wall,
+        /// What its walls are made of.
+        finish: Finish,
         /// The side its door is on, as in [`Building`].
         door: u8,
     },
     /// Something in a room.
     Furniture(Furniture),
+    /// A piece of a wall inside of a great building. Its front looks into the room.
+    Panel(Finish, Bay),
+    /// The floor and the ceiling of one storey of it.
+    Slab {
+        /// What the floor is made of.
+        finish: Finish,
+        /// Is the storey round, like a tower? Then its outer wall is part of this.
+        round: bool,
+    },
+    /// Stairs, with their foot in front.
+    Flight {
+        /// Do they go up from here, or down?
+        up: bool,
+        /// What the walls beside them are made of.
+        finish: Finish,
+    },
     /// A flat boat that takes people over the water, with a roof on posts.
     Ferry,
     /// A stairway to the next level of the mountain.
@@ -310,4 +360,6 @@ pub struct Source {
     pub origin: Origin,
     /// What this engine added by itself: `None` when it only stood the item up.
     pub rule: Option<&'static str>,
+    /// The file it is in, when that isn't the town's layout or the world's scenery.
+    pub file: Option<&'static str>,
 }

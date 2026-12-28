@@ -1,7 +1,7 @@
 //! What is in the middle of the view? The debug screen asks.
 
 use crate::{Camera, Layer, TEXELS};
-use town::{Stand, Thing, Town, V2};
+use town::{Bay, Furniture, Stand, Thing, Town, V2};
 
 /// What a ray met first.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -72,7 +72,8 @@ impl Ray {
 
     fn meets(&self, t: &Thing, camera: &Camera, textures: &[u8]) -> Option<f32> {
         let high = match t.stand {
-            Stand::Atrium | Stand::Room { .. } => return None,
+            Stand::Atrium | Stand::Room { .. } | Stand::Slab { .. } => return None,
+            Stand::Panel(_, Bay::Lintel) | Stand::Furniture(Furniture::Rug) => return None,
             Stand::Sprite(s) => return self.meets_picture(t, Layer::Sprite(s), camera, textures),
             Stand::Building(b) => {
                 let foot = if b.stilts { 1.6 } else { 0.0 };
@@ -96,6 +97,8 @@ impl Ray {
             | Stand::Lift
             | Stand::Ferry
             | Stand::Furniture(_)
+            | Stand::Panel(..)
+            | Stand::Flight { .. }
             | Stand::Stairs { .. }
             | Stand::GrandHall => {
                 return self.within(&box_planes(t, [t.w / 2.0, t.d / 2.0], [0.0, t.high]));

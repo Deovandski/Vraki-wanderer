@@ -1,6 +1,6 @@
 //! The great buildings of the capitals stand where one sees them, and one can walk up to their doors.
 
-use atlas::{Layout, Looks, Scenery, View, WorldMap};
+use atlas::{Layout, Looks, Scenery, Sides, View, WorldMap};
 use town::{Country, Roof, Sprite, Stand, Thing, Town, raise};
 
 fn read(file: &str) -> String {
@@ -15,10 +15,18 @@ fn town(id: &str) -> Town {
         names: WorldMap::read("map", &read("world/world-map.json"))
             .unwrap()
             .names(),
+        sides: Sides::read("sides", &read("drafts/sides.json")).unwrap(),
     };
     let layout = Layout::read(id, &read(&format!("drafts/layouts/{id}.json"))).unwrap();
     let view = View::read(id, &read(&format!("views/{id}.json"))).unwrap();
     raise(&layout, Some(&view), &country).unwrap()
+}
+
+/// The passages of a town that aren't doors or stairs of a house.
+fn streets(town: &Town) -> impl Iterator<Item = &town::Passage> {
+    let inside = |at| town.room_at(at).is_some();
+    let ways = town.passages.iter();
+    ways.filter(move |p| !inside(p.at) && !inside(p.to.0))
 }
 
 fn find(town: &Town, stand: Stand) -> Thing {
@@ -156,14 +164,13 @@ fn gandew_has_three_steps_around_its_mountain() {
 #[test]
 fn one_gets_from_step_to_step_inside_the_mountain() {
     let town = town("gandew");
-    let ways = |kind: &'static str| town.passages.iter().filter(move |p| p.kind == kind);
+    let ways = |kind: &'static str| streets(&town).filter(move |p| p.kind == kind);
     let count = |kind: &'static str| ways(kind).count();
     assert_eq!((count("into"), count("out")), (12, 12));
     assert_eq!(count("elevator"), 12);
     // Two stairs up from each of the two lower steps, and two down from each of the higher ones.
     assert_eq!((count("stairs-up"), count("stairs-down")), (4, 4));
-    let doors = ["indoors", "outdoors"];
-    for p in town.passages.iter().filter(|p| !doors.contains(&p.kind)) {
+    for p in streets(&town) {
         // One can get over its line, and stands clear of every other line then.
         let on = |far: f32| [p.at[0] + p.way[0] * far, p.at[1] + p.way[1] * far];
         for far in [-2.0, -0.5, 0.1] {
@@ -199,8 +206,7 @@ fn boats_and_elevators_reach_every_part_of_a_town() {
         let shut = found.iter().find(|f| f.what.contains("can't be reached"));
         assert!(shut.is_none(), "{id}: {shut:?}");
         assert!(!town.passages.is_empty(), "{id}");
-        let doors = ["indoors", "outdoors"];
-        for p in town.passages.iter().filter(|p| !doors.contains(&p.kind)) {
+        for p in streets(&town) {
             let line = [p.at[0] + p.way[0] * 0.1, p.at[1] + p.way[1] * 0.1];
             assert!(p.takes(line));
             for at in [line, p.to.0] {
@@ -212,7 +218,7 @@ fn boats_and_elevators_reach_every_part_of_a_town() {
     }
     let kinds = |id: &str, kind: &str| {
         let town = town(id);
-        town.passages.iter().filter(|p| p.kind == kind).count()
+        streets(&town).filter(|p| p.kind == kind).count()
     };
     assert_eq!(kinds("waterfall", "elevator"), 8);
     // A town on one shore needs none.

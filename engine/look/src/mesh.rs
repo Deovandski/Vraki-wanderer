@@ -2,7 +2,7 @@
 
 use crate::Layer;
 use std::f32::consts::TAU;
-use town::{Building, Furniture, Person, Roof, Sprite, Stand, TREE_FOOT, Thing, Wall};
+use town::{Bay, Building, Finish, Furniture, Person, Roof, Sprite, Stand, TREE_FOOT, Thing, Wall};
 
 /// A corner of a triangle.
 #[derive(Debug, Clone, Copy, PartialEq, Default)]
@@ -28,6 +28,16 @@ pub struct Mesh {
 
 /// How high a floor is.
 const FLOOR: f32 = 3.0;
+
+/// The three bays of a wall: with nothing in it, with a window, and with a door.
+fn walls(finish: Finish) -> [Layer; 3] {
+    match finish {
+        Finish::Cream => [Layer::RoomWall, Layer::RoomWindow, Layer::RoomDoor],
+        Finish::White => [Layer::WhiteWall, Layer::WhiteWindow, Layer::WhiteDoor],
+        Finish::Black => [Layer::ForwayWall, Layer::ForwayWindow, Layer::ForwayDoor],
+        Finish::Brick => [Layer::PaperWall, Layer::PaperWindow, Layer::PaperDoor],
+    }
+}
 
 /// The light on a wall, by which way it runs.
 fn shade_of(way: [f32; 2]) -> f32 {
@@ -122,7 +132,10 @@ impl Mesh {
             Stand::Atrium => self.atrium(t),
             Stand::HallWall => self.hall_wall(t),
             Stand::LiftShaft => self.lift_shaft(t),
-            Stand::Room { door, .. } => self.room(t, door),
+            Stand::Room { finish, door } => self.room(t, finish, door),
+            Stand::Panel(finish, bay) => self.panel(t, finish, bay),
+            Stand::Slab { finish, round } => self.slab(t, finish, round),
+            Stand::Flight { up, finish } => self.flight(t, up, finish),
             Stand::Furniture(f) => self.furniture(t, f),
             Stand::Ferry => self.ferry(t),
             Stand::Lift => self.way_in(t, Layer::LiftDoor),
@@ -441,13 +454,12 @@ impl Mesh {
 
     /// Two long floors. Where its doors are, above them is a balcony with a door of its own.
     fn castle_house(&mut self, t: &Thing) {
-        const DOORS: [f32; 3] = [0.118, 0.488, 0.859];
         const WALL: Wall = Wall::White;
         let own = Own::of(t);
         let half = [t.w / 2.0, t.d / 2.0];
         let ([w, d], high) = (half, t.high / 2.0);
         let bays = (t.w / FLOOR).round();
-        let doors = DOORS.map(|u| (u * bays) as usize);
+        let doors = town::CASTLE_DOORS.map(|u| (u * bays) as usize);
         for side in [-1.0, 1.0] {
             let long = |k: usize| own.at(t.w * k as f32 / bays - w, side * d);
             let deep = (t.d / FLOOR).round();
@@ -819,13 +831,13 @@ impl Mesh {
 
     /// Turns the windows of a room to the night.
     pub(crate) fn night_falls(&mut self) {
-        let day = Layer::RoomWindow.index() as u8;
+        let day = Layer::Outlook.index() as u8;
         let windows = self.corners.iter_mut().filter(|v| v.layer == day);
-        windows.for_each(|v| v.layer = Layer::RoomNight.index() as u8);
+        windows.for_each(|v| v.layer = Layer::OutlookNight.index() as u8);
     }
 
     /// Four walls from the inside with the bays of their house, a floor, and a ceiling on beams.
-    fn room(&mut self, t: &Thing, door: u8) {
+    fn room(&mut self, t: &Thing, finish: Finish, door: u8) {
         let own = Own::of(t);
         let (w, d) = (t.w / 2.0, t.d / 2.0);
         let p = [own.at(-w, -d), own.at(w, -d), own.at(w, d), own.at(-w, d)];
@@ -838,30 +850,28 @@ impl Mesh {
                 let u = k as f32 / bays as f32;
                 [m[0] + (n[0] - m[0]) * u, m[1] + (n[1] - m[1]) * u]
             };
+            let [_, window, shut] = walls(finish);
+            // What one sees through the windows lies a little behind them.
+            let out = |p: [f32; 2]| {
+                let far = [p[0] - t.x, p[1] - t.z];
+                [t.x + far[0] * 1.012, t.z + far[1] * 1.012]
+            };
+            let shade = [0.95, 0.85, 1.0, 0.8][side];
             for bay in 0..bays {
-                let layer = if side == usize::from(door) && bay == bays / 2 {
-                    Layer::RoomDoor
-                } else {
-                    Layer::RoomWindow
-                };
-                let shade = [0.95, 0.85, 1.0, 0.8][side];
-                self.wall(
-                    spot(bay),
-                    spot(bay + 1),
-                    [0.0, t.high],
-                    layer,
-                    [1.0, 1.0],
-                    shade,
-                );
+                let door = side == usize::from(door) && bay == bays / 2;
+                let layer = if door { shut } else { window };
+                let (a, b) = (spot(bay), spot(bay + 1));
+                self.wall(a, b, [0.0, t.high], layer, [1.0, 1.0], shade);
+                if !door {
+                    let up = [0.0, t.high];
+                    self.wall(out(a), out(b), up, Layer::Outlook, [1.0, 1.0], 1.0);
+                }
             }
         }
         for (y, shade) in [(0.03, 0.8), (t.high, 0.6)] {
             let uv = [[0.0, 0.0], [t.w / 2.0, 0.0], [t.w / 2.0, 1.0], [0.0, 1.0]];
-            self.quad(
-                [0, 1, 2, 3].map(|k| ([p[k][0], y, p[k][1]], uv[k])),
-                Layer::Boards,
-                shade,
-            );
+            let corners = [0, 1, 2, 3].map(|k| ([p[k][0], y, p[k][1]], uv[k]));
+            self.quad(corners, Layer::Boards, shade);
         }
         let beams = (t.w / 2.4).round().max(1.0) as i32;
         for k in 0..beams {
@@ -874,6 +884,141 @@ impl Mesh {
                 Layer::Beam,
                 1.0,
             );
+        }
+    }
+
+    /// One bay of a wall inside of a great building.
+    fn panel(&mut self, t: &Thing, finish: Finish, bay: Bay) {
+        let own = Own::of(t);
+        let half = [t.w / 2.0, t.d / 2.0];
+        let [plain, window, door] = walls(finish);
+        let edge = match finish {
+            Finish::Black => Layer::BlackStone,
+            _ => Layer::Beam,
+        };
+        let v = -half[1];
+        let (a, b) = (own.at(-half[0], v), own.at(half[0], v));
+        let shade = shade_of([(b[0] - a[0]) / t.w, 0.0]).max(0.8);
+        let up = [0.0, t.high];
+        match bay {
+            Bay::Plain => {
+                let times = [(t.w / FLOOR).round().max(1.0), 1.0];
+                self.oblong(&own, [0.0; 2], half, up, edge, FLOOR);
+                for (v, turn) in [(v - 0.01, false), (half[1] + 0.01, true)] {
+                    let (a, b) = (own.at(-half[0], v), own.at(half[0], v));
+                    let (a, b) = if turn { (b, a) } else { (a, b) };
+                    self.wall(a, b, up, plain, times, shade);
+                }
+            }
+            Bay::Lintel => {
+                self.oblong(&own, [0.0; 2], half, [2.3, t.high], edge, FLOOR);
+            }
+            Bay::Door => self.wall(a, b, up, door, [1.0, 1.0], shade),
+            Bay::Window => {
+                self.wall(a, b, up, window, [1.0, 1.0], shade);
+                let (a, b) = (own.at(-half[0], half[1]), own.at(half[0], half[1]));
+                self.wall(a, b, up, Layer::Outlook, [1.0, 1.0], 1.0);
+            }
+        }
+    }
+
+    /// The floor and the ceiling of a storey, and the outer wall of a round one.
+    fn slab(&mut self, t: &Thing, finish: Finish, round: bool) {
+        const SIDES: usize = 16;
+        let ground = match finish {
+            Finish::White => Layer::Tiles,
+            Finish::Black | Finish::Cream | Finish::Brick => Layer::Boards,
+        };
+        let above = match finish {
+            Finish::Black => Layer::BlackStone,
+            _ => Layer::Boards,
+        };
+        let levels = [(0.03, ground, 0.9), (t.high, above, 0.62)];
+        if round {
+            let (m, r) = ([t.x, t.z], t.w / 2.0);
+            let [_, window, _] = walls(finish);
+            // The corners of the ring lie on the round wall, so the ring is a little inside of it.
+            let r = r / (TAU / SIDES as f32 / 2.0).cos();
+            self.ring(m, [r, r], [0.0, t.high], window, 1.0, SIDES);
+            let out = r + 0.1;
+            self.ring(m, [out, out], [0.0, t.high], Layer::Outlook, 1.0, SIDES);
+            for (y, layer, shade) in levels {
+                for k in 0..SIDES {
+                    let spot = |k: usize| {
+                        let (s, c) = (k as f32 / SIDES as f32 * TAU).sin_cos();
+                        [m[0] + c * out, m[1] + s * out]
+                    };
+                    let corners = [m, spot(k), spot(k + 1), spot(k + 1)];
+                    let uv = |p: [f32; 2]| [(p[0] - m[0]) / 2.0, (p[1] - m[1]) / 2.0];
+                    self.quad(corners.map(|p| ([p[0], y, p[1]], uv(p))), layer, shade);
+                }
+            }
+            return;
+        }
+        let own = Own::of(t);
+        let (w, d) = (t.w / 2.0, t.d / 2.0);
+        for (y, layer, shade) in levels {
+            let corners = [(-w, -d), (w, -d), (w, d), (-w, d)].map(|(u, v)| {
+                let p = own.at(u, v);
+                ([p[0], y, p[1]], [u / 2.0, v / 2.0])
+            });
+            self.quad(corners, layer, shade);
+        }
+        if finish != Finish::Black {
+            let beams = (t.w / 3.0).round().max(1.0) as i32;
+            for k in 0..beams {
+                let u = (k as f32 + 0.5) / beams as f32 * t.w - w;
+                let up = [t.high - 0.25, t.high];
+                self.oblong(&own, [u, 0.0], [0.1, d], up, Layer::Beam, 1.0);
+            }
+        }
+    }
+
+    /// Stairs up as steps, and stairs down as an opening in the floor with rails around it.
+    fn flight(&mut self, t: &Thing, up: bool, finish: Finish) {
+        let own = Own::of(t);
+        let (w, d) = (t.w / 2.0, t.d / 2.0);
+        if up {
+            let steps = (t.high / 0.25).round();
+            let deep = t.d / steps;
+            let layer = match finish {
+                Finish::White => Layer::Stone,
+                _ => Layer::Boards,
+            };
+            for k in 0..steps as i32 {
+                let v = -d + (k as f32 + 0.5) * deep;
+                let high = (k as f32 + 1.0) * t.high / steps;
+                let shade = if k % 2 == 0 { 0.9 } else { 0.8 };
+                let (a, b) = (v - deep / 2.0, v + deep / 2.0);
+                // The front of a step and its top. What is under them shows only at the sides.
+                let (p, q) = (own.at(-w, a), own.at(w, a));
+                let low = high - t.high / steps;
+                self.wall(p, q, [low, high], layer, [1.0, 0.2], shade * 0.7);
+                let top = [(-w, a), (w, a), (w, b), (-w, b)].map(|(u, v)| {
+                    let p = own.at(u, v);
+                    ([p[0], high, p[1]], [u / 2.0, v / 2.0])
+                });
+                self.quad(top, layer, shade);
+                for u in [-w, w] {
+                    let up = [0.0, high];
+                    let long = [0.2, high / 3.0];
+                    self.wall(own.at(u, a), own.at(u, b), up, layer, long, 0.6);
+                }
+            }
+            return;
+        }
+        let hole = [(-w, -d), (w, -d), (w, d), (-w, d)];
+        let uv = [[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]];
+        let corners = [0, 1, 2, 3].map(|k| {
+            let p = own.at(hole[k].0, hole[k].1);
+            ([p[0], 0.05, p[1]], uv[k])
+        });
+        self.quad(corners, Layer::StairsBelow, 1.0);
+        for (a, b) in [((-w, -d), (-w, d)), ((-w, d), (w, d)), ((w, d), (w, -d))] {
+            let long = ((a.0 - b.0).abs() + (a.1 - b.1).abs()) / 2.0;
+            let times = [long.round().max(1.0), 1.0];
+            let (a, b) = (own.at(a.0, a.1), own.at(b.0, b.1));
+            self.wall(a, b, [0.0, 0.95], Layer::Rail, times, 0.95);
         }
     }
 
@@ -942,6 +1087,33 @@ impl Mesh {
                 self.oblong(&own, [0.0; 2], half, [0.0, t.high], Layer::Stone, 2.0);
                 front(self, Layer::Hearth, 1.0, [0.0, 2.0]);
             }
+            Furniture::Crate => {
+                self.oblong(&own, [0.0; 2], half, [0.0, t.high], Layer::Boards, 0.9);
+                for v in [-d, d] {
+                    let (a, b) = (own.at(-w - 0.02, v), own.at(w + 0.02, v));
+                    self.wall(a, b, [t.high - 0.1, t.high], Layer::Beam, [1.0, 0.2], 1.0);
+                }
+            }
+            Furniture::Tub => {
+                let rim = [0.0, t.high];
+                self.oblong(&own, [0.0; 2], half, rim, Layer::WhiteWall, 9.0);
+                let corners = [(-1.0, -1.0), (1.0, -1.0), (1.0, 1.0), (-1.0, 1.0)];
+                let corners = corners.map(|(u, v)| {
+                    let p = own.at(u * (w - 0.12), v * (d - 0.12));
+                    ([p[0], t.high + 0.01, p[1]], [u, v])
+                });
+                self.quad(corners, Layer::Basin, 1.0);
+            }
+            Furniture::Rug => {
+                let corners = [(-1.0, -1.0), (1.0, -1.0), (1.0, 1.0), (-1.0, 1.0)];
+                let corners = corners.map(|(u, v)| {
+                    let p = own.at(u * w, v * d);
+                    ([p[0], 0.045, p[1]], [u / 2.0 + 0.5, v / 2.0 + 0.5])
+                });
+                self.quad(corners, Layer::Carpet, 0.95);
+            }
+            Furniture::Blackboard => front(self, Layer::Blackboard, 1.0, [0.7, t.high]),
+            Furniture::Quests => front(self, Layer::Quests, 1.0, [0.7, t.high]),
             Furniture::Barrel => {
                 let m = [t.x, t.z];
                 let up = |part: f32| part * t.high;
@@ -1420,9 +1592,26 @@ mod tests {
             Stand::Lift,
             Stand::Ferry,
             Stand::Room {
-                wall: Wall::White,
+                finish: Finish::White,
                 door: 1,
             },
+            Stand::Panel(Finish::Black, Bay::Window),
+            Stand::Panel(Finish::White, Bay::Lintel),
+            Stand::Slab {
+                finish: Finish::Brick,
+                round: true,
+            },
+            Stand::Flight {
+                up: true,
+                finish: Finish::Black,
+            },
+            Stand::Flight {
+                up: false,
+                finish: Finish::White,
+            },
+            Stand::Furniture(Furniture::Tub),
+            Stand::Furniture(Furniture::Rug),
+            Stand::Furniture(Furniture::Blackboard),
             Stand::Furniture(Furniture::Table),
             Stand::Furniture(Furniture::Hearth),
             Stand::Furniture(Furniture::Barrel),

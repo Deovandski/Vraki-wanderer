@@ -25,6 +25,10 @@ missing_docs = "warn"
 all = { level = "warn", priority = -1 }
 
 # The engine a visitor downloads: small and fast, however long it takes to build. The tools use plain --release.
+# The tests raise every town.
+[profile.test]
+opt-level = 2
+
 [profile.web]
 inherits = "release"
 lto = true

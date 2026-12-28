@@ -9,8 +9,8 @@ use crate::plan::Plan;
 use crate::rooms::{self, Room};
 use crate::solid::Solids;
 use crate::thing::{Building, Roof, Source, SourceId, Sprite, Stand, Thing, Wall};
-use crate::{Dice, boats, city, lamps, plants, terraces};
-use atlas::{Layout, Look, Looks, Origin, Part, Refused, Scenery, View};
+use crate::{Dice, boats, city, insides, lamps, plants, terraces};
+use atlas::{Layout, Look, Looks, Origin, Part, Refused, Scenery, Sides, View};
 use std::collections::HashMap;
 
 /// What the Atlas says about the whole world, which every town is raised in.
@@ -22,6 +22,8 @@ pub struct Country {
     pub looks: Looks,
     /// The names of places and landmarks by their ids, for a layout that only has the id.
     pub names: HashMap<String, String>,
+    /// What is inside of the great buildings.
+    pub sides: Sides,
 }
 
 /// A way out of a town, or a named spot in it.
@@ -191,6 +193,9 @@ impl Town {
 
     /// The file a source is in.
     pub fn file(&self, id: SourceId) -> String {
+        if let Some(file) = self.source(id).file {
+            return file.into();
+        }
         match self.source(id).part {
             Some(_) => format!("drafts/layouts/{}.json", self.id),
             None => "drafts/scenery.json".into(),
@@ -204,6 +209,7 @@ pub(crate) struct Raising<'a> {
     pub look: Look,
     pub looks: &'a Looks,
     pub names: &'a HashMap<String, String>,
+    pub sides: &'a Sides,
     pub plan: Plan,
     pub ground: Ground,
     pub things: Vec<Thing>,
@@ -265,6 +271,7 @@ pub fn raise(layout: &Layout, view: Option<&View>, country: &Country) -> Result<
         look,
         looks: &country.looks,
         names: &country.names,
+        sides: &country.sides,
         plan,
         ground: Ground::new(low, high, cell),
         things: Vec::new(),
@@ -335,6 +342,7 @@ impl Raising<'_> {
             label: label.into(),
             origin: Origin::default(),
             rule: Some(rule),
+            file: None,
         })
     }
 
@@ -356,6 +364,7 @@ impl Raising<'_> {
             label: name.map_or_else(|| kind.into(), |n| format!("{n} ({kind})")),
             origin: o.clone(),
             rule: None,
+            file: None,
         })
     }
 
@@ -1344,7 +1353,8 @@ impl Raising<'_> {
 
     fn finish(mut self, spots: Vec<Mark>, country: SourceId) -> Town {
         let layout = self.layout;
-        let rooms = rooms::open(&mut self, &spots);
+        let mut rooms = rooms::open(&mut self, &spots);
+        rooms.extend(insides::open(&mut self, &spots));
         let solids = Solids::new(&self.things);
         let ground = &self.ground;
         let stand = |at: V2| standing_room(ground, &solids, at);

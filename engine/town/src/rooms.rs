@@ -13,10 +13,10 @@ use crate::passage::Passage;
 use crate::people::{LOOKS, Person};
 use crate::raise::{BODY, Mark, Raising, Town};
 use crate::solid::{Solid, Solids};
-use crate::thing::{Building, Furniture, SourceId, Stand, Thing};
+use crate::thing::{Building, Finish, Furniture, SourceId, Stand, Thing};
 
 /// How thick a house's walls are, and how high its ground floor is.
-const WALL: f32 = 0.2;
+pub(crate) const WALL: f32 = 0.2;
 const HIGH: f32 = 3.0;
 /// How wide a bay of a wall is: the door fills one.
 const BAY: f32 = 3.0;
@@ -36,11 +36,17 @@ pub struct Room {
     pub kind: String,
     /// The room itself, and what stands in it.
     pub things: Vec<Thing>,
-    /// Who keeps it.
-    pub keeper: Person,
-    solids: Solids,
+    /// Who is in it. Whoever keeps it comes first.
+    pub people: Vec<Person>,
+    /// What has a name in it, and where that is.
+    pub marks: Vec<(String, V2)>,
+    /// How far from where it really is it lies: the floors over the ground have their place beside the town.
+    pub away: V2,
+    /// Is it round, like a tower?
+    pub round: bool,
+    pub(crate) solids: Solids,
     /// The walls from outside.
-    house: Thing,
+    pub(crate) house: Thing,
 }
 
 /// What a room is for.
@@ -299,7 +305,13 @@ pub(crate) fn open(r: &mut Raising<'_>, spots: &[Mark]) -> Vec<Room> {
         source.rule =
             Some("the room behind the door, furnished by the kind and the name of the place");
         let source = r.add_source(source);
-        let (things, keeper) = furnish(&frame, &house, b, what, source, &mut dice);
+        // "Most building interiors are white because lime is cheap to acquire" (the World Lore on Sanbi, Kingdoms.md).
+        let finish = if r.layout.id == "sanbi" {
+            Finish::White
+        } else {
+            Finish::Cream
+        };
+        let (things, keeper) = furnish(&frame, &house, (finish, door), what, source, &mut dice);
         let before = |a: f32| frame.at(frame.door, a);
         let yaw = frame.yaw();
         let half = 0.8;
@@ -329,7 +341,10 @@ pub(crate) fn open(r: &mut Raising<'_>, spots: &[Mark]) -> Vec<Room> {
             kind: spot.kind.clone(),
             solids: Solids::new(&things),
             things,
-            keeper,
+            people: vec![keeper],
+            marks: vec![],
+            away: [0.0; 2],
+            round: false,
             house,
         });
     }
@@ -339,13 +354,13 @@ pub(crate) fn open(r: &mut Raising<'_>, spots: &[Mark]) -> Vec<Room> {
 fn furnish(
     f: &Frame,
     house: &Thing,
-    Building { wall, door, .. }: Building,
+    (finish, door): (Finish, u8),
     what: Use,
     source: SourceId,
     dice: &mut Dice,
 ) -> (Vec<Thing>, Person) {
     let shell = Thing {
-        stand: Stand::Room { wall, door },
+        stand: Stand::Room { finish, door },
         w: house.w - 2.0 * WALL,
         d: house.d - 2.0 * WALL,
         high: HIGH,
@@ -448,6 +463,9 @@ impl Room {
         let (s, c) = t.turn.sin_cos();
         let d = [p[0] - t.x, p[1] - t.z];
         let own = [d[0] * c + d[1] * s, d[1] * c - d[0] * s];
+        if self.round {
+            return own[0].hypot(own[1]) < t.w / 2.0;
+        }
         own[0].abs() < t.w / 2.0 && own[1].abs() < t.d / 2.0
     }
 
@@ -458,7 +476,12 @@ impl Room {
         let d = [p[0] - t.x, p[1] - t.z];
         let own = [d[0] * c + d[1] * s, d[1] * c - d[0] * s];
         let most = [t.w, t.d].map(|v| v / 2.0 - WALL - body);
-        let near = [0, 1].map(|i| own[i].clamp(-most[i], most[i]));
+        let near = if self.round {
+            let part = (most[0] / own[0].hypot(own[1]).max(1e-3)).min(1.0);
+            own.map(|v| v * part)
+        } else {
+            [0, 1].map(|i| own[i].clamp(-most[i], most[i]))
+        };
         if near != own {
             // A hair farther in, so that it doesn't happen again at once.
             let near = near.map(|v| v * 0.9999);
@@ -492,6 +515,14 @@ impl Town {
             Some(n) => self.rooms[n].push_out(p, body),
             None => self.solids.near(p, body).find_map(|s| s.push_out(p, body)),
         }
+    }
+
+    /// Where somebody really is: a floor over the ground lies beside the town, and its building doesn't.
+    pub fn really_at(&self, p: [f64; 2]) -> [f64; 2] {
+        let away = self
+            .room_at(p.map(|v| v as f32))
+            .map_or([0.0; 2], |n| self.rooms[n].away);
+        [0, 1].map(|i| p[i] - f64::from(away[i]))
     }
 
     /// Can one stand on the ground here? What stands on it doesn't count.

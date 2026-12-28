@@ -20,6 +20,7 @@ mod dice;
 mod geometry;
 mod ground;
 mod halls;
+mod insides;
 mod lamps;
 mod passage;
 mod people;
@@ -31,6 +32,7 @@ mod solid;
 mod terraces;
 mod thing;
 
+pub use castle::DOORS as CASTLE_DOORS;
 pub use check::{Finding, check};
 pub use dice::Dice;
 pub use geometry::V2;
@@ -41,4 +43,6 @@ pub use plan::Plan;
 pub use raise::{Country, Mark, Town, raise};
 pub use rooms::Room;
 pub use solid::{Solid, Solids, TREE_FOOT};
-pub use thing::{Building, Furniture, Lot, Roof, Source, SourceId, Sprite, Stand, Thing, Wall};
+pub use thing::{
+    Bay, Building, Finish, Furniture, Lot, Roof, Source, SourceId, Sprite, Stand, Thing, Wall,
+};

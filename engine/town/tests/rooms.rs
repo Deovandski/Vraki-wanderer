@@ -1,6 +1,6 @@
 //! Behind the doors: one can come into every room, walk up to whoever keeps it, and leave again.
 
-use atlas::{Layout, Looks, Scenery, View, WorldMap};
+use atlas::{Layout, Looks, Scenery, Sides, View, WorldMap};
 use std::collections::VecDeque;
 use town::{Country, Furniture, Room, Stand, Town, V2, raise};
 
@@ -20,6 +20,7 @@ fn towns() -> Vec<Town> {
         names: WorldMap::read("map", &text("world/world-map.json"))
             .unwrap()
             .names(),
+        sides: Sides::read("sides", &text("drafts/sides.json")).unwrap(),
     };
     let folder = concat!(env!("CARGO_MANIFEST_DIR"), "/../../atlas/drafts/layouts");
     let files = std::fs::read_dir(folder).unwrap();
@@ -63,7 +64,8 @@ fn comes_near(town: &Town, from: V2, spot: V2) -> f32 {
 fn every_door_leads_in_and_out_again() {
     let mut rooms = 0;
     for town in towns() {
-        for (n, room) in town.rooms.iter().enumerate() {
+        let houses = town.rooms.iter().enumerate();
+        for (n, room) in houses.filter(|(_, r)| r.kind != "inside") {
             rooms += 1;
             let what = format!("{}: {} ({})", town.id, room.id, room.name);
             let (inside, _) = town.enter(&room.id).expect(&what);
@@ -84,7 +86,7 @@ fn every_door_leads_in_and_out_again() {
             assert!(town.holds(street), "{what}");
             assert!(town.through(street).is_none(), "{what}");
             // One gets to the counter, and the keeper is behind it.
-            let near = comes_near(&town, inside, room.keeper.at);
+            let near = comes_near(&town, inside, room.people[0].at);
             assert!(near < 2.1, "{what}: {near} m from its keeper");
             assert_eq!(town.people(inside, 160.0, 0.0, 12.0).len(), 1);
         }
@@ -105,4 +107,71 @@ fn an_inn_has_a_fire_and_a_hostel_has_beds() {
     assert!(has(hostel, Furniture::Bed) && has(hostel, Furniture::Counter));
     let hotel = named("Hotel");
     assert!(has(hotel, Furniture::Hearth) && has(hotel, Furniture::Table));
+}
+
+/// Every floor of the great buildings can be reached on foot from the street, by the front door and the stairs, and so
+/// can everything in it that has a name.
+#[test]
+fn all_the_stairs_of_the_great_buildings_lead_somewhere() {
+    let mut floors = 0;
+    for town in towns() {
+        let inside = |r: &&Room| r.kind == "inside";
+        for ground in town
+            .rooms
+            .iter()
+            .filter(inside)
+            .filter(|r| r.away == [0.0; 2])
+        {
+            let what = format!("{}: {}", town.id, ground.id);
+            let mut spots = vec![town.enter(&ground.id).unwrap_or_else(|| panic!("{what}"))];
+            let mut seen: Vec<usize> = vec![];
+            while let Some((at, _)) = spots.pop() {
+                let room = town.room_at(at).unwrap_or_else(|| panic!("{what}: {at:?}"));
+                if seen.contains(&room) {
+                    continue;
+                }
+                seen.push(room);
+                let here = &town.rooms[room];
+                let what = format!("{}: {}", town.id, here.id);
+                assert_eq!(town.push_out(at, BODY), None, "{what}: {at:?}");
+                assert!(town.through(at).is_none(), "{what}");
+                assert!(!here.people.is_empty(), "{what} is empty");
+                for (name, m) in &here.marks {
+                    println!(
+                        "{what}: {name} at {:.0} {:.0}, from {:.0} {:.0}",
+                        m[0], m[1], at[0], at[1]
+                    );
+                    let near = comes_near(&town, at, *m);
+                    assert!(
+                        near < 2.6,
+                        "{what}: {near} m from {name} at {m:?}, from {at:?}"
+                    );
+                }
+                for way in &town.passages {
+                    if town.room_at(way.at) != Some(room) {
+                        continue;
+                    }
+                    let line = [0, 1].map(|i| way.at[i] + way.way[i] * 0.1);
+                    let near = comes_near(&town, at, line);
+                    assert!(
+                        near < 0.4,
+                        "{what}: {near} m from the {} to {}",
+                        way.kind,
+                        way.name
+                    );
+                    assert!(town.through(line).is_some(), "{what}: {}", way.name);
+                    if way.kind != "outdoors" {
+                        spots.push(way.to);
+                    }
+                }
+                // A floor over the ground lies where nothing else is, and still says where it really is.
+                let really = town.really_at(at.map(f64::from)).map(|v| v as f32);
+                let far =
+                    (really[0] - ground.people[0].at[0]).hypot(really[1] - ground.people[0].at[1]);
+                assert!(far < 60.0, "{what}: {far} m");
+            }
+            floors += seen.len();
+        }
+    }
+    println!("{floors} floors");
 }

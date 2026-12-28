@@ -1,7 +1,7 @@
 //! What one bumps into.
 
 use crate::geometry::V2;
-use crate::thing::{Furniture, Sprite, Stand, Thing};
+use crate::thing::{Bay, Furniture, Sprite, Stand, Thing};
 use std::collections::HashMap;
 
 /// How much wider the Tastyleaf Tree is at its foot than higher up its trunk.
@@ -43,6 +43,8 @@ impl Solid {
         match t.stand {
             Stand::Building(b) if b.stilts => None,
             Stand::Atrium | Stand::Room { .. } => None,
+            Stand::Slab { .. } | Stand::Flight { .. } => None,
+            Stand::Panel(_, Bay::Lintel) | Stand::Furniture(Furniture::Rug) => None,
             Stand::Furniture(Furniture::Barrel) => round(t.w / 2.0),
             // One walks through the gate, between its two towers.
             Stand::Gatehouse | Stand::Arch => None,
@@ -59,6 +61,7 @@ impl Solid {
             | Stand::Lift
             | Stand::Ferry
             | Stand::Furniture(_)
+            | Stand::Panel(..)
             | Stand::Stairs { .. }
             | Stand::Rampart
             | Stand::Pyramid

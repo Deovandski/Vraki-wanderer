@@ -12,7 +12,9 @@ use crate::thing::{SourceId, Sprite, Stand, Thing};
 use std::f32::consts::TAU;
 
 /// Metres in one unit of the plan: the house comes out 68 m long, with rooms one could live in.
-const UNIT: f32 = 0.2;
+pub(crate) const UNIT: f32 = 0.2;
+/// How far along each long side of the house its three doors are.
+pub const DOORS: [f32; 3] = [0.118, 0.488, 0.859];
 /// The middle of the plan.
 const MIDDLE: V2 = [320.0, 204.0];
 /// Half as wide and half as deep as the walls go. They are an oval with full corners: a power of 3 where a circle has 2.

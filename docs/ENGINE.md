@@ -87,6 +87,18 @@ What stands in a room goes by the kind and the name of the place: tables and a h
 
 ![The rooms](pictures/rooms.png)
 
+## Inside the great buildings
+
+The embassies, Forway's palace, Sanbi Castle with its three towers and Tolerideme's castle have their floors from the Atlas (`drafts/sides.json`, read by `atlas::Sides` and raised by `town/src/insides.rs`). Sanbi Castle's are plans from above, after Deovandski's own, so every room, doorway and front door is where he drew it. The others are cut open from the side: the Atlas says which floors there are and what stands on each, and how far to the right, and this engine picks how far to the back.
+
+The ground floor lies in its building. The floors over it lie beside the town, out of sight, and the stairs are passages. `Town::really_at` says where somebody on such a floor really is, for the map and the debug screen. A floor that the Atlas keeps for staff has no stairs to it.
+
+![Inside](pictures/insides.png)
+
+To paint one of them: `inspect picture atlas sanbi hall.png sanbi-sanbi-embassy/1/inside`. The number is the floor, and Sanbi Castle has the ids of its views there, like `sanbi-sanbi-castle/sanbi-castle-2/inside`.
+
+[Decision 12](decisions/12-the-insides-are-the-atlass.md) says what is the Atlas's and what is this engine's own.
+
 ## The weather
 
 `atlas::Weathers` works out the weather of any spot on any day, from the date alone. The rules and the steps are the Atlas's (`weather/`), and a test holds this version to all 400 of the Atlas's worked examples, to the last digit they show. So a town here has the weather that the Atlas and the games give it on that day.

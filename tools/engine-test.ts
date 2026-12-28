@@ -103,6 +103,21 @@ w.paint();
 assert.match(words, /^\tMid Gandew\televator\t/);
 assert.ok(Math.hypot(w.at()[0] - below[0], w.at()[1] - below[1]) > 60, 'the elevator goes somewhere');
 console.log('gandew: took the elevator from Low Gandew to Mid Gandew');
+// Into the embassy of Sanbi, and up its stairs. The map still shows the embassy then.
+w.open(world('drafts/layouts/sanbi.json'), world('views/sanbi.json'), 'sanbi-sanbi-embassy', () => 0);
+w.stand(w.at()[0], w.at()[1], w.at()[2] + Math.PI);
+const within = () => w.debug().includes('drafts/sides.json');
+for (let n = 0; n < 60 && !within(); n++) w.go(0.1, 1, 0, 0, false);
+assert.ok(within(), `one can walk into the embassy, from ${w.at().join(' ')}`);
+w.paint();
+const hall = w.at();
+const onMap = w.on_picture();
+for (let n = 0; n < 5; n++) w.go(0.1, 0, 1, 0, false);
+for (let n = 0; n < 100 && Math.abs(w.at()[0] - hall[0]) < 1000; n++) w.go(0.1, 1, 0, 0, false);
+assert.ok(Math.abs(w.at()[0] - hall[0]) > 1000, `the stairs go up, from ${hall.join(' ')} by ${w.at().join(' ')}: ${w.near()}`);
+assert.ok(Math.hypot(w.on_picture()[0] - onMap[0], w.on_picture()[1] - onMap[1]) < 30, 'the map shows the embassy');
+w.paint();
+console.log('sanbi: climbed the stairs of the embassy');
 // From the end of a landing stage a boat goes to the other side.
 w.open(world('drafts/layouts/deltacross.json'), world('views/deltacross.json'), undefined, () => 0);
 const landing = w.spots().split('\n').map((l) => l.split('\t')).find((l) => l[2] === 'ferry')!;

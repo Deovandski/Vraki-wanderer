@@ -101,7 +101,7 @@ h2 { font-size: calc(32px * var(--scale)); line-height: 1.15; margin: 0 0 18px; 
 .found a, .found span { color: var(--ink); font-weight: 700; }
 .found .file { color: var(--ink-soft); font: 400 calc(14px * var(--scale)) ui-monospace, monospace; overflow-wrap: anywhere; }
 .finding summary { margin-top: 14px; cursor: pointer; font-weight: 700; }
-.tally { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 18px 0 0; padding: 0; color: var(--ink-soft); font: 400 calc(14px * var(--scale)) ui-monospace, monospace; }
+.tally { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 18px 0 0; padding: 0; color: inherit; font: 400 calc(14px * var(--scale)) ui-monospace, monospace; }
 footer { padding: 72px 0 48px; font-size: calc(14px * var(--scale)); color: var(--ink-soft); }
 footer p { margin: 4px 0; max-width: 52rem; }
 

@@ -79,7 +79,7 @@ pub fn pack(atlas: &Path, to: &Path) -> Result<(), String> {
         "metres_per_pixel": world.metres_per_pixel(),
     });
     write(to, "country.json", &country)?;
-    write(to, "findings.json", &findings::all(seen))?;
+    write(to, "findings.json", &findings::all(seen, &world.names()))?;
     let ready = ready.len();
     let index = json!({
         "atlas": { "repo": version["repo"], "commit": version["commit"], "date": version["date"] },

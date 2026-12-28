@@ -1,0 +1,79 @@
+---
+// What the walk finds wrong on the Atlas's maps. The engine writes the list while it packs the towns
+// (engine/inspect/src/findings.rs, into public/world/findings.json), so every build has today's. This page has the words
+// for each kind. A kind with nothing in it is hidden and not left out, so that its words stay translated.
+// The names, ids and files in the lists are the Atlas's own: translate="no".
+import fs from 'node:fs';
+import Base from '../layouts/Base.astro';
+import { REPO_URL, SITE_NAME, url } from '../lib/site';
+
+interface Finding { place: string; item?: string; what?: string; to?: string; spot?: string; file: string; line: number }
+interface Atlas { repo: string; commit: string; date: string }
+interface World { atlas: Atlas; places: { id: string; name?: string; ready: boolean }[] }
+
+const read = <T,>(file: string, none: T): T => {
+  const at = `public/world/${file}`;
+  return fs.existsSync(at) ? (JSON.parse(fs.readFileSync(at, 'utf8')) as T) : none;
+};
+const found = read<Record<string, Finding[]>>('findings.json', {});
+const { atlas, places } = read<World>('places.json', { atlas: { repo: '', commit: '', date: '' }, places: [] });
+const place = new Map(places.map((p) => [p.id, p]));
+
+const of = (kind: string): Finding[] => found[kind] ?? [];
+const name = (id: string): string => place.get(id)?.name || id;
+const walk = (f: Finding): string | undefined =>
+  place.get(f.place)?.ready ? `${url('walk/')}#${f.spot ? `${f.place}@${f.spot}` : f.place}` : undefined;
+const source = (f: Finding): string => `https://github.com/${atlas.repo}/blob/${atlas.commit}/${f.file}${f.line ? `#L${f.line}` : ''}`;
+/** "Wingarest · Mud Hole Hostel (landmark)", or "Banhia → Forway" for a way. */
+const words = (f: Finding): string => (f.to ? `${name(f.place)} → ${name(f.to)}` : [name(f.place), f.what ?? f.item].filter(Boolean).join(' · '));
+const short = (f: Finding): string => `${f.file.split('/').at(-1)}${f.line ? `#L${f.line}` : ''}`;
+const total = Object.values(found).reduce((n, list) => n + list.length, 0);
+---
+<Base title="Findings" section={SITE_NAME} description="What the 3D walk finds wrong on the maps of Vraki Atlas: houses in the water, places without a scale, and roads that only one map has.">
+  <div class="hero">
+    <h1>Findings</h1>
+    <p class="lead">To raise a town, the engine has to understand every line of its map. This is what it stumbled over, checked again each time the maps change.</p>
+    <p class="lede">Press a name to stand there and look at it. Press a file to see its line in Vraki Atlas.</p>
+    <ul class="tally" translate="no"><li><b>{total}</b></li><li>{atlas.date}</li><li>{atlas.commit.slice(0, 7)}</li></ul>
+  </div>
+
+  {[
+    { kind: 'scale', title: 'No scale yet', text: 'The map has no metres, so the engine can’t tell how large the place is. One can’t walk there until it has some.' },
+    { kind: 'shut', title: 'No room to walk', text: 'The place can be raised, but a visitor can’t get anywhere in it.' },
+    { kind: 'water', title: 'Standing in the water', text: 'The map puts the building where the water is. The walk leaves it there, so you can see it.' },
+    { kind: 'path', title: 'On a cliff, with no way up', text: 'The building stands on a cliff and no road, lane or stairs lead to it. The walk lays a small path of its own, so you can get there anyway.' },
+    { kind: 'street', title: 'Standing on a street', text: 'A house and a street are in the same spot.' },
+    { kind: 'unreached', title: 'Out of reach', text: 'The place is on the map, but one can’t walk to it from the rest of the town.' },
+    { kind: 'door', title: 'No side for a door', text: 'Other houses or water are on all four sides, so the house stays shut.' },
+    { kind: 'no-way', title: 'No way out', text: 'The map shows no road, lane or boat that leaves the place.' },
+    { kind: 'no-map', title: 'A road to a place without a map', text: 'The road leaves the town, but the place at its other end has no map of its own yet.' },
+  ].map((k) => (
+    <section class="finding" id={k.kind} hidden={of(k.kind).length === 0}>
+      <h2>{k.title}</h2>
+      <p class="lede">{k.text}</p>
+      <ul class="found" translate="no">
+        {of(k.kind).map((f) => (
+          <li>{walk(f) ? <a href={walk(f)}>{words(f)}</a> : <span>{words(f)}</span>}<a class="file" href={source(f)}>{short(f)}</a></li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <section class="finding" id="one-way" hidden={of('one-way').length === 0}>
+    <h2>Roads that only one map has</h2>
+    <p class="lede">The first place has a road to the second, and the second has none back. Many are lanes from a village to a city, so this may be just how you want it.</p>
+    <details>
+      <summary>Show them all</summary>
+      <ul class="found" translate="no">
+        {of('one-way').map((f) => (
+          <li>{walk(f) ? <a href={walk(f)}>{words(f)}</a> : <span>{words(f)}</span>}<a class="file" href={source(f)}>{short(f)}</a></li>
+        ))}
+      </ul>
+    </details>
+  </section>
+
+  <section>
+    <h2>Is one of them wrong?</h2>
+    <p class="lede">Then the mistake may be the engine's. Stand there, press R and write to the walk, or open <a href={`${REPO_URL}/issues`}>a GitHub issue</a>.</p>
+  </section>
+</Base>

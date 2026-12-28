@@ -26,7 +26,11 @@ impl Raised {
     pub fn why_not(&self) -> Option<&str> {
         match &self.town {
             Err(why) => Some(why),
-            Ok(_) => self.found.iter().find(|f| f.stops).map(|f| f.what.as_str()),
+            Ok(_) => self
+                .found
+                .iter()
+                .find(|f| f.stops())
+                .map(|f| f.what.as_str()),
         }
     }
 }

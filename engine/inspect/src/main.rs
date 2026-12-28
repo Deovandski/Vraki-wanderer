@@ -16,6 +16,7 @@ use std::process::ExitCode;
 mod check;
 mod copy;
 mod files;
+mod findings;
 mod pack;
 mod picture;
 

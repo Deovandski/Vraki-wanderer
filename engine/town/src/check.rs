@@ -3,17 +3,42 @@
 use crate::geometry::V2;
 use crate::ground::Kind;
 use crate::raise::{BODY, Town};
+use crate::rooms;
 use crate::thing::{SourceId, Stand};
+
+/// What can be wrong.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub enum Flaw {
+    /// Nobody can walk around in it.
+    Shut,
+    /// A house stands in the water.
+    Water,
+    /// A house stands on a cliff, and no way leads to it on the map.
+    Path,
+    /// A house stands on a street.
+    Street,
+    /// Nobody can walk to it.
+    Unreached,
+    /// A house with a name whose door no visitor gets to.
+    Door,
+}
 
 /// Something about a town that somebody should look at in the Atlas, or in this engine.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Finding {
-    /// True when the town can't be shown until it is fixed.
-    pub stops: bool,
+    /// What kind of thing is wrong.
+    pub flaw: Flaw,
     /// The item it is about.
     pub source: SourceId,
     /// What is wrong, in words.
     pub what: String,
+}
+
+impl Finding {
+    /// Can't the town be shown until it is fixed?
+    pub fn stops(&self) -> bool {
+        self.flaw == Flaw::Shut
+    }
 }
 
 /// How wide a square of the walking check is.
@@ -25,29 +50,51 @@ const NEAR: f32 = 4.0;
 pub fn check(town: &Town) -> Vec<Finding> {
     let mut found = vec![];
     for t in &town.things {
-        let Stand::Building(b) = t.stand else {
-            continue;
+        let on_ground = match t.stand {
+            Stand::Building(b) => t.lot.is_none() && !b.stilts,
+            Stand::Lighthouse => true,
+            _ => false,
         };
-        if t.lot.is_some() || b.stilts {
+        if !on_ground {
             continue;
         }
         let kind = town.ground.at(t.x, t.z);
-        let wrong = match kind {
-            k if k.wet() => "stands in the water",
-            Kind::Street => "stands on a street",
+        let (flaw, wrong) = match kind {
+            k if k.wet() => (Flaw::Water, "stands in the water"),
+            Kind::Street => (Flaw::Street, "stands on a street"),
             _ => continue,
         };
         found.push(Finding {
-            stops: false,
+            flaw,
             source: t.source,
             what: format!("{} {wrong}", town.source(t.source).item),
         });
+    }
+    for house in &town.led {
+        found.push(Finding {
+            flaw: Flaw::Path,
+            source: *house,
+            what: format!(
+                "{} stands on a cliff, and no way leads to it on the map",
+                town.source(*house).item
+            ),
+        });
+    }
+    for m in rooms::doorless(town) {
+        // What stands in the water is on the list already, and no door would help it.
+        if !found.iter().any(|f| f.source == m.source) {
+            found.push(Finding {
+                flaw: Flaw::Door,
+                source: m.source,
+                what: format!("{} ({}) has no side for a door", m.id, m.name),
+            });
+        }
     }
     let reached = walk_everywhere(town);
     let size = reached.iter().filter(|r| **r).count();
     if size < 500 {
         found.push(Finding {
-            stops: true,
+            flaw: Flaw::Shut,
             source: 0,
             what: format!("a visitor who starts here can only reach {size} square metres"),
         });
@@ -56,7 +103,7 @@ pub fn check(town: &Town) -> Vec<Finding> {
     for m in town.exits.iter().chain(&town.spots) {
         if !near_reached(town, &reached, m.at) {
             found.push(Finding {
-                stops: false,
+                flaw: Flaw::Unreached,
                 source: m.source,
                 what: format!("{} ({}) can't be reached on foot", m.id, m.name),
             });

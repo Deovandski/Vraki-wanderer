@@ -268,6 +268,19 @@ impl Furnishing<'_> {
     }
 }
 
+/// The houses that would have a room if one of their sides were free.
+pub(crate) fn doorless(town: &Town) -> impl Iterator<Item = &Mark> {
+    town.spots.iter().filter(|spot| {
+        let house = town.things.iter().find(|t| t.source == spot.source);
+        let shut = house.is_some_and(|house| {
+            let own = matches!(house.stand, Stand::Building(b) if !b.stilts);
+            own && house.lot.is_none() && Use::of(&spot.name, &spot.kind).is_some()
+        });
+        let same = |r: &Room| r.id == spot.id || Some(r.house.source) == house.map(|t| t.source);
+        shut && !town.rooms.iter().any(same)
+    })
+}
+
 /// Gives every named house its room and its door. The spots say which houses those are.
 pub(crate) fn open(r: &mut Raising<'_>, spots: &[Mark]) -> Vec<Room> {
     let mut rooms: Vec<Room> = vec![];

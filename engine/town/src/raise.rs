@@ -76,6 +76,8 @@ pub struct Town {
     pub exits: Vec<Mark>,
     /// The ways between parts of the town that no street joins.
     pub passages: Vec<Passage>,
+    /// The houses on a cliff that no way leads to on the map: the path to them is this engine's.
+    pub led: Vec<SourceId>,
     /// What is behind the doors of the named houses.
     pub rooms: Vec<Room>,
     /// Where a visitor starts, and which way they look (0 is north, clockwise, in radians).
@@ -133,23 +135,14 @@ impl Town {
     /// Where one stands to look at one of the town's own spots, and which way: as far before it as the way is free, up
     /// to where all of it is in sight. A spot in the water is looked at from the nearest dry ground.
     pub fn visit(&self, id: &str) -> Option<(V2, f32)> {
-        const LEAST: f32 = 12.0;
-        const MOST: f32 = 45.0;
-        /// How far to either side of straight ahead, in degrees: the straightest first.
-        const FAN: [f32; 9] = [0.0, 15.0, -15.0, 30.0, -30.0, 45.0, -45.0, 60.0, -60.0];
         let spot = self.spots.iter().find(|s| s.id == id)?;
         let house = self.things.iter().find(|t| t.source == spot.source);
         if spot.begin.is_some() {
             return self.arrive(id);
         }
-        let free = |p: V2| self.ground.at(p[0], p[1]).walkable() && self.solids.clear(p, BODY);
-        let door = if free(spot.at) {
-            spot.at
-        } else {
-            Self::dry_near(spot.at, free).unwrap_or(spot.at)
-        };
         let Some(house) = house else {
             // Nothing stands there to look at, so one looks at the town.
+            let door = self.dry_near(spot.at);
             let start = self.start.0;
             let yaw = (start[0] - door[0]).atan2(door[1] - start[1]);
             return if door == spot.at {
@@ -158,12 +151,38 @@ impl Town {
                 Some((door, yaw))
             };
         };
+        self.before(spot.at, house)
+    }
+
+    /// Where one stands to look at the building that comes from a source, whether it is one of the town's spots or not.
+    pub fn see(&self, source: SourceId) -> Option<(V2, f32)> {
+        if let Some(spot) = self.spots.iter().find(|s| s.source == source) {
+            return self.visit(&spot.id);
+        }
+        let house = self.things.iter().find(|t| t.source == source)?;
+        self.before([house.x, house.z], house)
+    }
+
+    /// Can one stand there?
+    fn free(&self, p: V2) -> bool {
+        self.ground.at(p[0], p[1]).walkable() && self.solids.clear(p, BODY)
+    }
+
+    /// As far before a house as the way is free, starting `from` its door or the dry ground nearest to that.
+    fn before(&self, from: V2, house: &Thing) -> Option<(V2, f32)> {
+        const LEAST: f32 = 12.0;
+        const MOST: f32 = 45.0;
+        /// How far to either side of straight ahead, in degrees: the straightest first.
+        const FAN: [f32; 9] = [0.0, 15.0, -15.0, 30.0, -30.0, 45.0, -45.0, 60.0, -60.0];
+        let door = self.dry_near(from);
         let straight = (door[0] - house.x).atan2(house.z - door[1]);
         let want = (house.w.max(house.d) * 0.8 + house.high).clamp(LEAST, MOST);
         let walk = |turn: f32| {
             let (sin, cos) = (straight + turn.to_radians()).sin_cos();
             let mut far = 0.0;
-            while far < want && free([door[0] + sin * (far + 1.0), door[1] - cos * (far + 1.0)]) {
+            while far < want
+                && self.free([door[0] + sin * (far + 1.0), door[1] - cos * (far + 1.0)])
+            {
                 far += 1.0;
             }
             (far, [door[0] + sin * far, door[1] - cos * far])
@@ -179,16 +198,20 @@ impl Town {
         Some((at, (house.x - at[0]).atan2(at[1] - house.z)))
     }
 
-    /// The nearest place to `p` that is `free` to stand on, looking outwards in rings.
-    fn dry_near(p: V2, free: impl Fn(V2) -> bool) -> Option<V2> {
+    /// The nearest place to `p` that one can stand on, looking outwards in rings: `p` itself, when that will do.
+    fn dry_near(&self, p: V2) -> V2 {
         const RINGS: u16 = 300;
-        (1..=RINGS).find_map(|ring| {
+        if self.free(p) {
+            return p;
+        }
+        let near = (1..=RINGS).find_map(|ring| {
             let far = f32::from(ring) * 1.5;
             (0..32u16)
                 .map(|n| f32::from(n) * std::f32::consts::TAU / 32.0)
                 .map(|a| [p[0] + a.sin() * far, p[1] - a.cos() * far])
-                .find(|q| free(*q))
-        })
+                .find(|q| self.free(*q))
+        });
+        near.unwrap_or(p)
     }
 
     /// The file a source is in.
@@ -219,6 +242,7 @@ pub(crate) struct Raising<'a> {
     /// Every street, dock and lane: its id, its line and half its width.
     pub streets: Vec<Street>,
     pub passages: Vec<Passage>,
+    led: Vec<SourceId>,
 }
 
 /// A street in metres.
@@ -280,6 +304,7 @@ pub fn raise(layout: &Layout, view: Option<&View>, country: &Country) -> Result<
         laid: Vec::new(),
         streets: Vec::new(),
         passages: Vec::new(),
+        led: Vec::new(),
     };
     let from_map = r.rule(
         None,
@@ -298,6 +323,7 @@ pub fn raise(layout: &Layout, view: Option<&View>, country: &Country) -> Result<
         r.stand_buildings();
     }
     spots.extend(r.stand_places());
+    r.level_yards();
     if plan.terraces.is_none() {
         let landings = boats::join(&mut r, &spots);
         spots.extend(landings);
@@ -624,6 +650,59 @@ impl Raising<'_> {
     ) {
         self.ground.line(line, half, &|k| on(k).then_some(kind));
         self.keep(source, line.to_vec(), Some(half), kind);
+    }
+
+    /// The world map draws a cliff with a broad brush, and a village can lie right on one. Its houses stand on level
+    /// ground, so there the rock is flat enough to walk on. A house that is farther from the walkable ground than that
+    /// gets a path to it, and is noted, because the map doesn't say how one gets there.
+    fn level_yards(&mut self) {
+        /// How far around a house, in metres: as far as the street before it.
+        const YARD: f32 = 12.0;
+        /// Half the width of a path.
+        const PATH: f32 = 2.0;
+        const MOST: u16 = 200;
+        let on_cliff = |t: &&Thing| {
+            let house = matches!(t.stand, Stand::Building(_) | Stand::Lighthouse);
+            house && self.ground.at(t.x, t.z) == Kind::Cliff
+        };
+        let near = |at: V2| {
+            (1..=MOST).map(f32::from).find_map(|far| {
+                let mut around = (0..64u16).map(|n| f32::from(n) * std::f32::consts::TAU / 64.0);
+                around.find_map(|a| {
+                    let p = [at[0] + a.sin() * far, at[1] - a.cos() * far];
+                    self.ground.at(p[0], p[1]).walkable().then_some((far, p))
+                })
+            })
+        };
+        let yards: Vec<_> = self
+            .things
+            .iter()
+            .filter(on_cliff)
+            .map(|t| {
+                let at = [t.x, t.z];
+                (t.source, at, t.w.hypot(t.d) / 2.0 + YARD, near(at))
+            })
+            .collect();
+        if yards.is_empty() {
+            return;
+        }
+        let source = self.rule(
+            None,
+            "yard",
+            "the ground around a house on a cliff",
+            "level rock, because a house stands on it",
+        );
+        let cliff = |k| k == Kind::Cliff;
+        for (house, at, half, near) in yards {
+            let spot = [at, [at[0] + 0.1, at[1]]];
+            self.lay_line(source, &spot, half, Kind::Rock, &cliff);
+            if let Some((far, to)) = near
+                && far > half
+            {
+                self.lay_line(source, &[at, to], PATH, Kind::Rock, &cliff);
+                self.led.push(house);
+            }
+        }
     }
 
     fn lay_streets(&mut self) {
@@ -1426,6 +1505,7 @@ impl Raising<'_> {
             spots,
             exits,
             passages: self.passages,
+            led: self.led,
             rooms,
             start,
             sources: self.sources,

@@ -1,0 +1,110 @@
+{
+ "09f710bdf16c": {
+  "en": "A house and a street are in the same spot.",
+  "t": "房屋和街道在同一个位置。"
+ },
+ "0f4c22ea686f": {
+  "en": "Standing on a street",
+  "t": "建在街道上"
+ },
+ "1e33c94d4aff": {
+  "en": "On a cliff, with no way up",
+  "t": "在悬崖上，没有路上去"
+ },
+ "27919d357a98": {
+  "en": "The place is on the map, but one can’t walk to it from the rest of the town.",
+  "t": "地图上有这个地方，但从城镇的其他部分走不过去。"
+ },
+ "3369116b24ee": {
+  "en": "To raise a town, the engine has to understand every line of its map. This is what it stumbled over, checked again each time the maps change.",
+  "t": "要建起一座城镇，引擎必须读懂地图上的每一行。这里列出了它遇到的问题，地图每次更改后都会重新检查。"
+ },
+ "3fed69be4728": {
+  "en": "What the 3D walk finds wrong on the maps of Vraki Atlas: houses in the water, places without a scale, and roads that only one map has.",
+  "t": "3D 漫步在 Vraki Atlas 的地图上发现的问题：建在水里的房屋、没有比例尺的地方，以及只有一张地图才有的道路。"
+ },
+ "421d151c1362": {
+  "en": "The map has no metres, so the engine can’t tell how large the place is. One can’t walk there until it has some.",
+  "t": "这张地图没有标明米数，所以引擎无法知道这个地方有多大。在有比例尺之前，无法在那里漫步。"
+ },
+ "59c26bbe923f": {
+  "en": "Other houses or water are on all four sides, so the house stays shut.",
+  "t": "房屋四面都是别的房屋或水，所以它一直关着。"
+ },
+ "5d333f195e02": {
+  "en": "No side for a door",
+  "t": "没有一面可以开门"
+ },
+ "7827f9a82c8f": {
+  "en": "Standing in the water",
+  "t": "建在水里"
+ },
+ "7ff63231aa3f": {
+  "en": "The road leaves the town, but the place at its other end has no map of its own yet.",
+  "t": "道路离开了城镇，但另一端的地方还没有自己的地图。"
+ },
+ "826bc2eb61c0": {
+  "en": "The place can be raised, but a visitor can’t get anywhere in it.",
+  "t": "这个地方可以建起来，但访客在里面哪儿也去不了。"
+ },
+ "89e1bf492db6": {
+  "en": "Findings · Vraki Wanderer",
+  "t": "发现的问题 · Vraki Wanderer"
+ },
+ "8c36880383fd": {
+  "en": "Press a name to stand there and look at it. Press a file to see its line in Vraki Atlas.",
+  "t": "按名称可以站到那里亲眼看看。按文件可以查看它在 Vraki Atlas 中的那一行。"
+ },
+ "908f29f23377": {
+  "en": "The map puts the building where the water is. The walk leaves it there, so you can see it.",
+  "t": "地图把建筑放在了有水的地方。漫步让它留在原处，好让你看到。"
+ },
+ "99f9d2947371": {
+  "en": "The first place has a road to the second, and the second has none back. Many are lanes from a village to a city, so this may be just how you want it.",
+  "t": "第一个地方有通往第二个地方的路，而第二个地方没有回来的路。其中许多是从村庄到城市的小路，所以这也许正是你想要的样子。"
+ },
+ "a0f8abe6ab33": {
+  "en": "The building stands on a cliff and no road, lane or stairs lead to it. The walk lays a small path of its own, so you can get there anyway.",
+  "t": "建筑立在悬崖上，没有大路、小路或楼梯通向它。漫步自己铺了一条小径，所以你仍然可以走到那里。"
+ },
+ "bcf14e274d6c": {
+  "en": "Roads that only one map has",
+  "t": "只有一张地图才有的道路"
+ },
+ "be2ef33fedbc": {
+  "en": "The map shows no road, lane or boat that leaves the place.",
+  "t": "地图上没有离开这个地方的大路、小路或船。"
+ },
+ "c78478c42c89": {
+  "en": "Out of reach",
+  "t": "走不到的地方"
+ },
+ "ca4fcff9b6fb": {
+  "en": "No room to walk",
+  "t": "没有可走的空间"
+ },
+ "e04fc789ce2c": {
+  "en": "A road to a place without a map",
+  "t": "通往没有地图之处的道路"
+ },
+ "e6f9b33152c7": {
+  "en": "Then the mistake may be the engine's. Stand there, press R and write to the walk, or open <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">a GitHub issue</a>.",
+  "t": "那么错的可能是引擎。站到那里，按 R 并写给漫步，或者打开<a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">一个 GitHub issue</a>。"
+ },
+ "f5481f975506": {
+  "en": "Show them all",
+  "t": "全部显示"
+ },
+ "f9500969669c": {
+  "en": "No scale yet",
+  "t": "还没有比例尺"
+ },
+ "fa45212cb0da": {
+  "en": "Is one of them wrong?",
+  "t": "其中有哪一条不对吗？"
+ },
+ "fc1e937990ef": {
+  "en": "No way out",
+  "t": "没有出路"
+ }
+}

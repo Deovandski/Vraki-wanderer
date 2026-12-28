@@ -303,6 +303,10 @@
   "en": "Find a place <input type=\"search\" data-walk=\"find\" autocomplete=\"off\" spellcheck=\"false\">",
   "t": "查找地点 <input type=\"search\" data-walk=\"find\" autocomplete=\"off\" spellcheck=\"false\">"
  },
+ "ca9b7e7e1f0d": {
+  "en": "Findings",
+  "t": "发现的问题"
+ },
  "ccd62e5d37a0": {
   "en": "To install it, open this page in Chrome, Edge or Samsung Internet. On iPhone or iPad: Share, then Add to Home Screen.",
   "t": "要安装，请用 Chrome、Edge 或 Samsung Internet 打开此页面。在 iPhone 或 iPad 上：共享 → 添加到主屏幕。"

@@ -1,0 +1,110 @@
+{
+ "09f710bdf16c": {
+  "en": "A house and a street are in the same spot.",
+  "t": "Uma casa e uma rua estão no mesmo ponto."
+ },
+ "0f4c22ea686f": {
+  "en": "Standing on a street",
+  "t": "Em cima de uma rua"
+ },
+ "1e33c94d4aff": {
+  "en": "On a cliff, with no way up",
+  "t": "Em um penhasco, sem caminho até lá"
+ },
+ "27919d357a98": {
+  "en": "The place is on the map, but one can’t walk to it from the rest of the town.",
+  "t": "O lugar está no mapa, mas não dá para ir a pé até ele a partir do resto da cidade."
+ },
+ "3369116b24ee": {
+  "en": "To raise a town, the engine has to understand every line of its map. This is what it stumbled over, checked again each time the maps change.",
+  "t": "Para erguer uma cidade, o motor precisa entender cada linha do mapa dela. Aqui está aquilo em que ele tropeçou, verificado de novo sempre que os mapas mudam."
+ },
+ "3fed69be4728": {
+  "en": "What the 3D walk finds wrong on the maps of Vraki Atlas: houses in the water, places without a scale, and roads that only one map has.",
+  "t": "O que o passeio em 3D encontra de errado nos mapas do Vraki Atlas: casas na água, lugares sem escala e estradas que só um dos mapas tem."
+ },
+ "421d151c1362": {
+  "en": "The map has no metres, so the engine can’t tell how large the place is. One can’t walk there until it has some.",
+  "t": "O mapa não tem metros, então o motor não sabe o tamanho do lugar. Não dá para andar lá até que ele tenha uma escala."
+ },
+ "59c26bbe923f": {
+  "en": "Other houses or water are on all four sides, so the house stays shut.",
+  "t": "Há outras casas ou água nos quatro lados, então a casa fica fechada."
+ },
+ "5d333f195e02": {
+  "en": "No side for a door",
+  "t": "Sem lado para uma porta"
+ },
+ "7827f9a82c8f": {
+  "en": "Standing in the water",
+  "t": "Dentro da água"
+ },
+ "7ff63231aa3f": {
+  "en": "The road leaves the town, but the place at its other end has no map of its own yet.",
+  "t": "A estrada sai da cidade, mas o lugar na outra ponta ainda não tem um mapa próprio."
+ },
+ "826bc2eb61c0": {
+  "en": "The place can be raised, but a visitor can’t get anywhere in it.",
+  "t": "O lugar pode ser erguido, mas um visitante não consegue ir a parte alguma dele."
+ },
+ "89e1bf492db6": {
+  "en": "Findings · Vraki Wanderer",
+  "t": "Achados · Vraki Wanderer"
+ },
+ "8c36880383fd": {
+  "en": "Press a name to stand there and look at it. Press a file to see its line in Vraki Atlas.",
+  "t": "Aperte um nome para ir até lá e olhar. Aperte um arquivo para ver a linha dele no Vraki Atlas."
+ },
+ "908f29f23377": {
+  "en": "The map puts the building where the water is. The walk leaves it there, so you can see it.",
+  "t": "O mapa põe o prédio onde fica a água. O passeio o deixa ali, para que você possa ver."
+ },
+ "99f9d2947371": {
+  "en": "The first place has a road to the second, and the second has none back. Many are lanes from a village to a city, so this may be just how you want it.",
+  "t": "O primeiro lugar tem uma estrada para o segundo, e o segundo não tem nenhuma de volta. Muitas são trilhas de uma vila até uma cidade, então talvez seja assim mesmo que você quer."
+ },
+ "a0f8abe6ab33": {
+  "en": "The building stands on a cliff and no road, lane or stairs lead to it. The walk lays a small path of its own, so you can get there anyway.",
+  "t": "O prédio fica em um penhasco, e nenhuma estrada, trilha ou escada leva até ele. O passeio abre um pequeno caminho próprio, para que você chegue lá mesmo assim."
+ },
+ "bcf14e274d6c": {
+  "en": "Roads that only one map has",
+  "t": "Estradas que só um dos mapas tem"
+ },
+ "be2ef33fedbc": {
+  "en": "The map shows no road, lane or boat that leaves the place.",
+  "t": "O mapa não mostra nenhuma estrada, trilha ou barco que saia do lugar."
+ },
+ "c78478c42c89": {
+  "en": "Out of reach",
+  "t": "Fora de alcance"
+ },
+ "ca4fcff9b6fb": {
+  "en": "No room to walk",
+  "t": "Sem espaço para andar"
+ },
+ "e04fc789ce2c": {
+  "en": "A road to a place without a map",
+  "t": "Uma estrada para um lugar sem mapa"
+ },
+ "e6f9b33152c7": {
+  "en": "Then the mistake may be the engine's. Stand there, press R and write to the walk, or open <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">a GitHub issue</a>.",
+  "t": "Então o erro pode ser do motor. Vá até lá, aperte R e escreva para o passeio, ou abra <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">uma issue no GitHub</a>."
+ },
+ "f5481f975506": {
+  "en": "Show them all",
+  "t": "Mostrar todas"
+ },
+ "f9500969669c": {
+  "en": "No scale yet",
+  "t": "Ainda sem escala"
+ },
+ "fa45212cb0da": {
+  "en": "Is one of them wrong?",
+  "t": "Algum deles está errado?"
+ },
+ "fc1e937990ef": {
+  "en": "No way out",
+  "t": "Sem saída"
+ }
+}

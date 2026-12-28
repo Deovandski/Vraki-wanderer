@@ -1,0 +1,110 @@
+{
+ "09f710bdf16c": {
+  "en": "A house and a street are in the same spot.",
+  "t": "家と通りが同じ位置にあります。"
+ },
+ "0f4c22ea686f": {
+  "en": "Standing on a street",
+  "t": "通りの上に立っている"
+ },
+ "1e33c94d4aff": {
+  "en": "On a cliff, with no way up",
+  "t": "崖の上にあり、上る道がない"
+ },
+ "27919d357a98": {
+  "en": "The place is on the map, but one can’t walk to it from the rest of the town.",
+  "t": "地図にはある場所ですが、町のほかの部分から歩いて行けません。"
+ },
+ "3369116b24ee": {
+  "en": "To raise a town, the engine has to understand every line of its map. This is what it stumbled over, checked again each time the maps change.",
+  "t": "町を建てるには、エンジンが地図のすべての行を理解する必要があります。ここにあるのは、そこでつまずいたところです。地図が変わるたびに調べ直します。"
+ },
+ "3fed69be4728": {
+  "en": "What the 3D walk finds wrong on the maps of Vraki Atlas: houses in the water, places without a scale, and roads that only one map has.",
+  "t": "3Dの散歩が Vraki Atlas の地図で見つけたおかしなところ：水の中の家、縮尺のない場所、片方の地図にしかない道。"
+ },
+ "421d151c1362": {
+  "en": "The map has no metres, so the engine can’t tell how large the place is. One can’t walk there until it has some.",
+  "t": "地図にメートルの記載がないため、エンジンにはその場所の大きさがわかりません。縮尺が決まるまで、そこは歩けません。"
+ },
+ "59c26bbe923f": {
+  "en": "Other houses or water are on all four sides, so the house stays shut.",
+  "t": "四方がほかの家か水なので、この家は閉まったままです。"
+ },
+ "5d333f195e02": {
+  "en": "No side for a door",
+  "t": "扉を付ける面がない"
+ },
+ "7827f9a82c8f": {
+  "en": "Standing in the water",
+  "t": "水の中に立っている"
+ },
+ "7ff63231aa3f": {
+  "en": "The road leaves the town, but the place at its other end has no map of its own yet.",
+  "t": "道は町の外へ出ていますが、その先の場所にはまだ地図がありません。"
+ },
+ "826bc2eb61c0": {
+  "en": "The place can be raised, but a visitor can’t get anywhere in it.",
+  "t": "場所を建てることはできますが、訪れた人は中のどこへも行けません。"
+ },
+ "89e1bf492db6": {
+  "en": "Findings · Vraki Wanderer",
+  "t": "見つかった問題 · Vraki Wanderer"
+ },
+ "8c36880383fd": {
+  "en": "Press a name to stand there and look at it. Press a file to see its line in Vraki Atlas.",
+  "t": "名前を押すと、そこに立って見ることができます。ファイルを押すと、Vraki Atlas のその行が開きます。"
+ },
+ "908f29f23377": {
+  "en": "The map puts the building where the water is. The walk leaves it there, so you can see it.",
+  "t": "地図では、水のある場所に建物が置かれています。見てわかるように、散歩ではそのままにしてあります。"
+ },
+ "99f9d2947371": {
+  "en": "The first place has a road to the second, and the second has none back. Many are lanes from a village to a city, so this may be just how you want it.",
+  "t": "一つ目の場所には二つ目への道がありますが、二つ目には戻る道がありません。多くは村から都市への小道なので、これで意図どおりかもしれません。"
+ },
+ "a0f8abe6ab33": {
+  "en": "The building stands on a cliff and no road, lane or stairs lead to it. The walk lays a small path of its own, so you can get there anyway.",
+  "t": "建物は崖の上に立っていて、道も小道も階段も通じていません。それでも行けるように、散歩が独自の細い道を敷いています。"
+ },
+ "bcf14e274d6c": {
+  "en": "Roads that only one map has",
+  "t": "片方の地図にしかない道"
+ },
+ "be2ef33fedbc": {
+  "en": "The map shows no road, lane or boat that leaves the place.",
+  "t": "地図には、この場所から出る道も小道も船もありません。"
+ },
+ "c78478c42c89": {
+  "en": "Out of reach",
+  "t": "たどり着けない"
+ },
+ "ca4fcff9b6fb": {
+  "en": "No room to walk",
+  "t": "歩く余地がない"
+ },
+ "e04fc789ce2c": {
+  "en": "A road to a place without a map",
+  "t": "地図のない場所へ続く道"
+ },
+ "e6f9b33152c7": {
+  "en": "Then the mistake may be the engine's. Stand there, press R and write to the walk, or open <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">a GitHub issue</a>.",
+  "t": "それなら、間違いはエンジンのほうかもしれません。そこに立って R を押し、散歩に書くか、<a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">GitHub の issue</a>を開いてください。"
+ },
+ "f5481f975506": {
+  "en": "Show them all",
+  "t": "すべて表示"
+ },
+ "f9500969669c": {
+  "en": "No scale yet",
+  "t": "まだ縮尺がない"
+ },
+ "fa45212cb0da": {
+  "en": "Is one of them wrong?",
+  "t": "間違っているものがありますか？"
+ },
+ "fc1e937990ef": {
+  "en": "No way out",
+  "t": "出口がない"
+ }
+}

@@ -1,0 +1,110 @@
+{
+ "09f710bdf16c": {
+  "en": "A house and a street are in the same spot.",
+  "t": "بيت وشارع في الموضع نفسه."
+ },
+ "0f4c22ea686f": {
+  "en": "Standing on a street",
+  "t": "في وسط شارع"
+ },
+ "1e33c94d4aff": {
+  "en": "On a cliff, with no way up",
+  "t": "على جرف بلا طريق إليه"
+ },
+ "27919d357a98": {
+  "en": "The place is on the map, but one can’t walk to it from the rest of the town.",
+  "t": "المكان على الخريطة، لكن لا يمكن الوصول إليه مشيًا من بقية المدينة."
+ },
+ "3369116b24ee": {
+  "en": "To raise a town, the engine has to understand every line of its map. This is what it stumbled over, checked again each time the maps change.",
+  "t": "لبناء مدينة، على المحرّك أن يفهم كل سطر في خريطتها. هذا ما تعثّر به، ويُفحص من جديد كلما تغيّرت الخرائط."
+ },
+ "3fed69be4728": {
+  "en": "What the 3D walk finds wrong on the maps of Vraki Atlas: houses in the water, places without a scale, and roads that only one map has.",
+  "t": "ما تجده الجولة ثلاثية الأبعاد خاطئًا في خرائط Vraki Atlas: بيوت في الماء، وأماكن بلا مقياس، وطرق لا توجد إلا في خريطة واحدة."
+ },
+ "421d151c1362": {
+  "en": "The map has no metres, so the engine can’t tell how large the place is. One can’t walk there until it has some.",
+  "t": "لا تذكر الخريطة الأمتار، فلا يعرف المحرّك حجم المكان. لا يمكن المشي هناك حتى يصبح له مقياس."
+ },
+ "59c26bbe923f": {
+  "en": "Other houses or water are on all four sides, so the house stays shut.",
+  "t": "تحيط به بيوت أخرى أو ماء من الجهات الأربع، فيبقى البيت مغلقًا."
+ },
+ "5d333f195e02": {
+  "en": "No side for a door",
+  "t": "لا جهة تصلح لباب"
+ },
+ "7827f9a82c8f": {
+  "en": "Standing in the water",
+  "t": "داخل الماء"
+ },
+ "7ff63231aa3f": {
+  "en": "The road leaves the town, but the place at its other end has no map of its own yet.",
+  "t": "يخرج الطريق من المدينة، لكن المكان عند طرفه الآخر ليست له خريطة خاصة به بعد."
+ },
+ "826bc2eb61c0": {
+  "en": "The place can be raised, but a visitor can’t get anywhere in it.",
+  "t": "يمكن بناء المكان، لكن الزائر لا يستطيع الوصول إلى أي موضع فيه."
+ },
+ "89e1bf492db6": {
+  "en": "Findings · Vraki Wanderer",
+  "t": "الملاحظات · Vraki Wanderer"
+ },
+ "8c36880383fd": {
+  "en": "Press a name to stand there and look at it. Press a file to see its line in Vraki Atlas.",
+  "t": "اضغط اسمًا لتقف هناك وتنظر إليه. اضغط ملفًا لترى سطره في Vraki Atlas."
+ },
+ "908f29f23377": {
+  "en": "The map puts the building where the water is. The walk leaves it there, so you can see it.",
+  "t": "تضع الخريطة المبنى حيث يوجد الماء. تتركه الجولة هناك لكي تراه."
+ },
+ "99f9d2947371": {
+  "en": "The first place has a road to the second, and the second has none back. Many are lanes from a village to a city, so this may be just how you want it.",
+  "t": "للمكان الأول طريق إلى الثاني، وليس للثاني طريق عودة. كثير منها ممرات من قرية إلى مدينة، فقد يكون هذا ما تريده تمامًا."
+ },
+ "a0f8abe6ab33": {
+  "en": "The building stands on a cliff and no road, lane or stairs lead to it. The walk lays a small path of its own, so you can get there anyway.",
+  "t": "يقف المبنى على جرف، ولا يؤدي إليه طريق ولا ممر ولا درج. تمدّ الجولة ممرًا صغيرًا من عندها، لتتمكن من الوصول على أي حال."
+ },
+ "bcf14e274d6c": {
+  "en": "Roads that only one map has",
+  "t": "طرق لا توجد إلا في خريطة واحدة"
+ },
+ "be2ef33fedbc": {
+  "en": "The map shows no road, lane or boat that leaves the place.",
+  "t": "لا تُظهر الخريطة أي طريق أو ممر أو قارب يغادر المكان."
+ },
+ "c78478c42c89": {
+  "en": "Out of reach",
+  "t": "بعيد عن المتناول"
+ },
+ "ca4fcff9b6fb": {
+  "en": "No room to walk",
+  "t": "لا مجال للمشي"
+ },
+ "e04fc789ce2c": {
+  "en": "A road to a place without a map",
+  "t": "طريق إلى مكان بلا خريطة"
+ },
+ "e6f9b33152c7": {
+  "en": "Then the mistake may be the engine's. Stand there, press R and write to the walk, or open <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">a GitHub issue</a>.",
+  "t": "إذن قد يكون الخطأ من المحرّك. قف هناك، واضغط R واكتب إلى الجولة، أو افتح <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">بلاغًا على GitHub</a>."
+ },
+ "f5481f975506": {
+  "en": "Show them all",
+  "t": "عرضها كلها"
+ },
+ "f9500969669c": {
+  "en": "No scale yet",
+  "t": "بلا مقياس بعد"
+ },
+ "fa45212cb0da": {
+  "en": "Is one of them wrong?",
+  "t": "هل إحداها خاطئة؟"
+ },
+ "fc1e937990ef": {
+  "en": "No way out",
+  "t": "لا مخرج"
+ }
+}

@@ -89,7 +89,8 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
     let started = Instant::now();
     soft.paint(&scene, &moving, &camera, &light);
     println!(
-        "{file}: {id} from {x:.0}, {z:.0}, {} triangles in sight, painted in {:.1} ms",
+        "{file}: {id} from {x:.0}, {z:.0}, {:.0} degrees, {} triangles in sight, painted in {:.1} ms",
+        yaw.to_degrees(),
         soft.triangles,
         started.elapsed().as_secs_f32() * 1000.0
     );

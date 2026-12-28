@@ -10,8 +10,9 @@ use crate::geometry::{V2, gap};
 use crate::ground::Kind;
 use crate::raise::{BODY, Raising, Town};
 use crate::solid::Solids;
-use crate::thing::{Sprite, Stand, Thing};
+use crate::thing::{Source, Sprite, Stand, Thing};
 use crate::{Dice, people};
+use atlas::Origin;
 
 /// How wide and how high a nest is, in metres: "taller than a house" (the Atlas's `landmarks.ts`).
 pub(crate) const NEST: V2 = [9.0, 13.0];
@@ -19,7 +20,7 @@ pub(crate) const NEST: V2 = [9.0, 13.0];
 const FLOWERS: f32 = 6.0;
 const STINGS: f32 = 3.0;
 /// How far from its nest a flower grows, and how far a sting flies, in metres.
-const GARDEN: f32 = 26.0;
+pub(crate) const GARDEN: f32 = 26.0;
 const FLIGHT: [f32; 2] = [9.0, 38.0];
 /// How fast a sting flies, in metres a second.
 const PACE: f32 = 5.0;
@@ -46,7 +47,7 @@ pub struct Sting {
 }
 
 /// Every nest, the great hive included.
-fn nests(r: &Raising<'_>) -> Vec<Thing> {
+pub(crate) fn nests(r: &Raising<'_>) -> Vec<Thing> {
     let nest = |t: &&Thing| matches!(t.stand, Stand::Nest | Stand::Hive);
     r.things.iter().filter(nest).copied().collect()
 }
@@ -56,7 +57,7 @@ fn share(of: Option<u16>, each: f32, nests: usize) -> u16 {
     (f32::from(of.unwrap_or(0)) * each / nests.max(1) as f32).ceil() as u16
 }
 
-/// Lets the flowers grow around the nests. The woods keep away from them.
+/// Lets the flowers grow around the nests. The woods keep away from them (`plants.rs`).
 pub(crate) fn grow(r: &mut Raising<'_>) {
     const BLOOMS: [Sprite; 5] = [
         Sprite::PinkBloom,
@@ -70,12 +71,14 @@ pub(crate) fn grow(r: &mut Raising<'_>) {
     if each == 0 {
         return;
     }
-    let source = r.rule(
-        None,
-        "flowers",
-        "a flower of the Sweet Stings",
-        "around every nest, by how many the Atlas's picture has",
-    );
+    let source = r.add_source(Source {
+        part: None,
+        item: "flowers".into(),
+        label: "a flower of the Sweet Stings".into(),
+        origin: Origin::default(),
+        rule: Some("around every nest, by how many the Atlas's picture has"),
+        file: Some("drafts/pixel.json"),
+    });
     let family = r.dice("flowers");
     let solids = Solids::new(&r.things);
     let mut flowers: Vec<Thing> = vec![];

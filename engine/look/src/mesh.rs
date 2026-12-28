@@ -1,6 +1,7 @@
 //! Things as triangles.
 
 use crate::Layer;
+use crate::chance;
 use std::f32::consts::TAU;
 use town::{
     Bay, Building, CAVE_RISE, Finish, Furniture, GALLERY, LAMP, LIGHTHOUSE_SIDES, Person, Roof,
@@ -1601,7 +1602,13 @@ impl Mesh {
     }
 
     fn sprite(&mut self, t: &Thing, s: Sprite) {
-        self.picture([t.x, t.z], t.w, t.high, Layer::Sprite(s));
+        let layer = if s == Sprite::RoundTree {
+            // Every tree has its own time to turn in fall.
+            Layer::Tree((chance((t.x * 8.0) as i32, (t.z * 8.0) as i32) & 3) as u8)
+        } else {
+            Layer::Sprite(s)
+        };
+        self.picture([t.x, t.z], t.w, t.high, layer);
     }
 
     /// A flat picture that turns to whoever looks.

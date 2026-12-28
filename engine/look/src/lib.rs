@@ -10,6 +10,7 @@ mod mesh;
 pub mod palette;
 mod pick;
 mod scene;
+mod seasons;
 mod textures;
 
 pub use air::Air;
@@ -18,6 +19,7 @@ pub use light::{Light, MOON_SIZE, SUN_SIZE, chance};
 pub use mesh::{Mesh, Vertex};
 pub use pick::{Hit, pick};
 pub use scene::{SQUARE, Scene, Square};
+pub use seasons::Dress;
 pub use textures::{GLOWS, LAYERS, Layer, RAINLIT, TEXELS, textures};
 
 /// How many lines high a picture is. The page enlarges it with hard pixels.

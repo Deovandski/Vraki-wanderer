@@ -4,9 +4,12 @@
 mod debug;
 mod gl;
 
-use atlas::{Calendar, Climate, Layout, Looks, Scenery, Sides, Sky, Sort, View, Weather, Weathers};
+use atlas::{
+    Calendar, Climate, Layout, Looks, Scenery, Season, Seasons, Sides, Sky, Sort, Turn, View,
+    Weather, Weathers,
+};
 use gl::GlPainter;
-use look::{Air, Camera, LINES, Light, Mesh, Scene, textures};
+use look::{Air, Camera, Dress, LINES, Light, Mesh, Scene, textures};
 use soft::Soft;
 use std::collections::HashMap;
 use town::{Country, Mark};
@@ -41,6 +44,12 @@ pub struct Wanderer {
     climate: Option<([f64; 2], Climate)>,
     /// A weather to look at instead of the day's.
     asked: Option<Sort>,
+    /// A season to look at instead of the day's.
+    asked_season: Option<Season>,
+    /// The season and the snow it is painted in. Nothing for a painter that doesn't know yet.
+    dress: Option<Dress>,
+    /// When it last looked which one that is, in steps of a quarter of an hour.
+    dressed_at: Option<i64>,
 }
 
 /// What `inspect pack` wrote about the whole world, `country.json`.
@@ -52,6 +61,7 @@ struct Heavens {
     sides: Sides,
     metres_per_pixel: f64,
     weathers: Weathers,
+    seasons: Seasons,
     /// Where every town is on the world map, and in which zone.
     spots: HashMap<String, ([f64; 2], String)>,
     /// The day the visit began.
@@ -110,6 +120,9 @@ impl Wanderer {
             lived: 0.0,
             climate: None,
             asked: None,
+            asked_season: None,
+            dress: None,
+            dressed_at: None,
         })
     }
 
@@ -151,6 +164,7 @@ impl Wanderer {
         }
         self.scene = Some(scene);
         self.view = view;
+        self.dressed_at = None;
         self.raised_in = time() - started;
         Ok(())
     }
@@ -160,6 +174,7 @@ impl Wanderer {
         canvas.set_width(self.width as u32);
         canvas.set_height(LINES as u32);
         self.painter = painter(canvas, webgl)?;
+        (self.dress, self.dressed_at) = (None, None);
         if let (Painter::Gl(gl), Some(scene)) = (&mut self.painter, &self.scene) {
             gl.open(scene)?;
         }
@@ -171,6 +186,7 @@ impl Wanderer {
         self.width = width;
         if let Painter::Soft(soft, _) = &mut self.painter {
             **soft = Soft::new(width);
+            (self.dress, self.dressed_at) = (None, None);
         }
     }
 
@@ -189,6 +205,20 @@ impl Wanderer {
     pub fn show_weather(&mut self, name: &str) -> bool {
         self.asked = Sort::ALL.into_iter().find(|s| s.name() == name);
         self.asked.is_some()
+    }
+
+    /// Shows one season all the year, by its name in the Atlas's files, to look at it. Any other word gives the day's own
+    /// season back. Says whether it knows the word.
+    pub fn show_season(&mut self, name: &str) -> bool {
+        self.asked_season = Season::ALL.into_iter().find(|s| s.name() == name);
+        self.dressed_at = None;
+        self.asked_season.is_some()
+    }
+
+    /// Lets the days go by until the middle of the next season.
+    pub fn next_season(&mut self) {
+        let days = self.heavens.seasons.to_next(self.date());
+        self.clock.pass(days * 24.0);
     }
 
     /// Lets some seconds go by.
@@ -215,6 +245,7 @@ impl Wanderer {
 
     /// Paints a picture.
     pub fn paint(&mut self) -> Result<(), JsValue> {
+        self.wear()?;
         let air = self.air();
         let mut camera = self.camera();
         camera.far *= air.far;
@@ -439,6 +470,48 @@ impl Wanderer {
 const PEOPLE_FAR: f32 = 160.0;
 
 impl Wanderer {
+    /// The season and the snow of the town on this day.
+    fn season(&self) -> (Turn, f64) {
+        let turn = match self.asked_season {
+            Some(season) => Turn::whole(season),
+            None => self.heavens.seasons.on(self.date()),
+        };
+        let snow = match (self.asked, &self.climate) {
+            // Who asks to see it snow wants to see it lie.
+            (Some(Sort::Snow), _) => 1.0,
+            (_, Some((at, climate))) => {
+                let h = &self.heavens;
+                h.seasons.snow(self.date(), *at, &h.weathers, climate)
+            }
+            _ => 0.0,
+        };
+        (turn, snow)
+    }
+
+    /// Gives the painter the colours of the day, when they have changed.
+    fn wear(&mut self) -> Result<(), JsValue> {
+        let now = (self.date() * 96.0) as i64;
+        let Some(scene) = &self.scene else {
+            return Ok(());
+        };
+        if self.dressed_at == Some(now) {
+            return Ok(());
+        }
+        self.dressed_at = Some(now);
+        let (turn, snow) = self.season();
+        let dress = Dress::of(turn, snow, &self.country.looks.of(&scene.town.id));
+        if self.dress == Some(dress) {
+            return Ok(());
+        }
+        self.dress = Some(dress);
+        self.textures = dress.textures();
+        match &mut self.painter {
+            Painter::Gl(gl) => gl.wear(&dress, &self.textures)?,
+            Painter::Soft(soft, _) => soft.wear(&dress, &self.textures),
+        }
+        Ok(())
+    }
+
     /// Everybody near enough to be seen.
     fn people(&self) -> Vec<town::Person> {
         let at = self.sees_from();

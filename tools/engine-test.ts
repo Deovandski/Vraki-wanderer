@@ -89,6 +89,23 @@ assert.ok(shown[1] > 1.5 * shown[2] && shown[1] > 1.5 * shown[0], 'and has the g
 w.pass(10);
 const memory = (module_memory() / 2 ** 20).toFixed(0);
 console.log(`Sanbi, where every walk begins: on the screen in ${Math.round(took)} ms, with ${memory} MB of memory.`);
+// The day of this test is in winter. Its moon is behind us, so the clock may go on by a year. Four times the next season is that season again, a year later.
+const season = (): string => /\tseason\t(.*)/.exec(w.debug())![1];
+assert.match(season(), /^winter, \d+% white$/);
+w.paint();
+const winter = shown;
+assert.ok(w.show_season('fall'));
+w.paint();
+assert.ok(winter.some((v, i) => v !== shown[i]), 'fall looks different');
+assert.equal(w.show_season(''), false);
+const year = ['spring', 'summer', 'fall', 'winter'].map((name) => {
+  w.next_season();
+  w.paint();
+  assert.ok(season().startsWith(`${name}, `), `${season()} and not ${name}`);
+  return shown;
+});
+assert.equal(new Set(year.map((p) => Buffer.from(p).toString('base64'))).size, 4);
+console.log(`the four seasons of Sanbi: back in ${season()}`);
 const boat = index.places.find((p) => p.id === 'cocona-island')!.leads![0];
 w.open(world('drafts/layouts/cocona-island.json'), world('views/cocona-island.json'), boat, () => 0);
 assert.match(w.near(), /\tboat\t/, `who comes from ${boat} arrives by boat`);

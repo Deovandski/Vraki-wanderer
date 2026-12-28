@@ -77,7 +77,10 @@ class Walk {
     const made = await library.engine(stage.dataset.engine!, () => this.fresh(), true);
     [this.wanderer, this.webgl] = [made.wanderer, made.why === undefined];
     // `?weather=storm#sanbi` shows one weather all the time, to look at it.
-    this.wanderer.show_weather(new URLSearchParams(location.search).get('weather') ?? '');
+    const asked = new URLSearchParams(location.search);
+    this.wanderer.show_weather(asked.get('weather') ?? '');
+    // `?season=fall` does the same with a season.
+    this.wanderer.show_season(asked.get('season') ?? '');
     this.map = new Minimap(this.wanderer);
     this.debug = new DebugScreen({ whole: $('debug'), left: $('debug-left'), right: $('debug-right') }, this.world.atlas, this.wanderer);
     if (made.why !== undefined) this.debug.notes.set('no WebGL 2', String(made.why));
@@ -301,10 +304,17 @@ class Walk {
       this.controls.letGo();
       if (document.pointerLockElement) document.exitPointerLock();
       this.wanderer.paint();
-      const weather = new URLSearchParams(location.search).get('weather');
-      const page = `${document.documentElement.dataset.base ?? ''}/walk/${weather ? `?weather=${encodeURIComponent(weather)}` : ''}`;
+      // What was asked for in the address is a part of what one sees.
+      const was = new URLSearchParams(location.search);
+      const asked = new URLSearchParams(['weather', 'season'].flatMap((k) => (was.get(k) ? [[k, was.get(k)!]] : [])));
+      const page = `${document.documentElement.dataset.base ?? ''}/walk/${asked.size ? `?${asked}` : ''}`;
       this.report.open(this.canvas, this.wanderer.debug(), new URL(page + this.spot(), location.href).href);
     };
+    const season = (): void => {
+      this.wanderer.show_season('');
+      this.wanderer.next_season();
+    };
+    from('menu-season', season);
     from('menu-report', report);
     from('menu-full', () => full());
     $('menu-debug').addEventListener('click', debug);
@@ -323,7 +333,7 @@ class Walk {
     $('full').hidden = $('menu-full').hidden = !stage.requestFullscreen;
     const list = (): void => { this.showKeys(!!$('keys').hidden); save({ keys: !$('keys').hidden }); };
     const does: Record<Pressed, () => void> = {
-      menu: pause, map, travel, report, debug, full, keys: list, later: () => this.wanderer.pass(1),
+      menu: pause, map, travel, report, debug, full, keys: list, later: () => this.wanderer.pass(1), season,
       ground: compare, painter: () => this.swap(!this.webgl), compare: () => this.compare(),
     };
     addEventListener('keydown', (e) => {

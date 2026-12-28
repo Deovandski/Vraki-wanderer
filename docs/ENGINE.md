@@ -135,6 +135,18 @@ To look at one weather, whatever the day's is, add it to the address: `/walk/?we
 
 [Decision 9](decisions/09-the-weather-is-the-atlass.md) says what is the Atlas's and what is this engine's own.
 
+## The seasons
+
+`atlas::Seasons` says which season a day has, how far a turn is, and how much snow lies. The days and the rules are the Atlas's (`seasons/seasons.json`), and a test holds this version to its 180 worked examples. Snow lies where the weather of the last five days left it, at the town's own spot on the map.
+
+`look::Dress` turns that into textures and tones of the ground, with the Atlas's own colours (`look/src/seasons.rs`). They are made anew only when something changes that one can see, so a season costs nothing between two such moments, and the painters know nothing of it. Trees that lose their leaves come in four kinds that look the same in summer, and each kind turns at its own moment, so a wood turns tree by tree. Pines stay green, rock stays rock, and Endlessfog, where it never gets cold, has a little of every season and no snow. There is no season inside a mountain.
+
+N goes to the middle of the next season. To look at one season whatever the day is, add it to the address: `/walk/?season=fall#sanbi`. With `?weather=snow` the ground is white too.
+
+[Decision 14](decisions/14-the-seasons-are-the-atlass.md) says what is the Atlas's and what is this engine's own.
+
+![Spring, fall, winter and snow](pictures/seasons.png)
+
 ## People and lamps
 
 Nobody in the street is stored. Everybody has a name (their street and a number), and `Town::people` works out from it and from the seconds gone by where they are, so the same second always finds the same people in the same places. Only those within 160 metres are worked out. Few are out at night. The painters get them as one more mesh, made anew for every picture (`Mesh::of_people`), and everything else stays in its squares.

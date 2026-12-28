@@ -1,5 +1,6 @@
 //! The small pictures on walls, roofs and sprites, drawn by code.
 
+use crate::chance;
 use crate::palette::{DARK, LAMPLIGHT, TIMBER, Tones, WINDOW, WOOD, roof, wall};
 use town::{LOOKS, Roof, Sprite, Wall};
 
@@ -143,6 +144,8 @@ pub enum Layer {
     Person(u8, bool, bool),
     /// A Sweet Sting in the air: does it fly to the left, and are its wings up?
     Sting(bool, bool),
+    /// One of the trees that turn in fall, each at its own time ([`TREES`]).
+    Tree(u8),
     /// A flat picture.
     Sprite(Sprite),
 }
@@ -153,9 +156,11 @@ const PLAIN: usize = 3 * WALLS + ROOFS;
 
 const PEOPLE: usize = 4 * LOOKS as usize;
 const STINGS: usize = 4;
+/// How many trees there are that lose their leaves. In summer they are all the same.
+pub(crate) const TREES: u8 = 4;
 
 /// How many textures there are.
-pub const LAYERS: usize = PLAIN + 64 + PEOPLE + STINGS + Sprite::ALL.len();
+pub const LAYERS: usize = PLAIN + 64 + PEOPLE + STINGS + TREES as usize + Sprite::ALL.len();
 
 impl Layer {
     /// Its place in [`textures`].
@@ -230,7 +235,8 @@ impl Layer {
                 PLAIN + 64 + 4 * (look % LOOKS) as usize + 2 * back as usize + step as usize
             }
             Layer::Sting(left, up) => PLAIN + 64 + PEOPLE + 2 * left as usize + up as usize,
-            Layer::Sprite(s) => PLAIN + 64 + PEOPLE + STINGS + s as usize,
+            Layer::Tree(n) => PLAIN + 64 + PEOPLE + STINGS + (n % TREES) as usize,
+            Layer::Sprite(s) => PLAIN + 64 + PEOPLE + STINGS + TREES as usize + s as usize,
         }
     }
 }
@@ -427,6 +433,9 @@ pub fn textures() -> Vec<u8> {
     }
     for (left, up) in [(false, false), (false, true), (true, false), (true, true)] {
         on(Layer::Sting(left, up), &|p| sting(p, left, up));
+    }
+    for n in 0..TREES {
+        on(Layer::Tree(n), &|p| sprite(p, Sprite::RoundTree));
     }
     for s in Sprite::ALL {
         on(Layer::Sprite(s), &|p| sprite(p, s));
@@ -1187,6 +1196,32 @@ fn sting(p: &mut Page<'_>, left: bool, up: bool) {
         bar(1.0, 9.0, -3.0, 1.0, 0xffffff);
         bar(3.0, 10.0, -4.0, 1.0, 0xeef3fa);
     }
+}
+
+/// A tree with these leaves, its middle, its shade and its light, and this much of them missing.
+pub(crate) fn turning_tree(page: &mut [u8], [base, shade, light]: [u32; 3], thin: f32) {
+    page.fill(CLEAR);
+    let p = &mut Page(page);
+    branches(p, DARK);
+    let leaves = &mut [0u8; TEXELS * TEXELS * 4];
+    crown(&mut Page(leaves), base, shade, light, DARK);
+    for (i, t) in leaves.as_chunks::<4>().0.iter().enumerate() {
+        let (x, y) = ((i % TEXELS) as i32, (i / TEXELS) as i32);
+        let gone = (chance(x / 2, y / 2 + 40) & 255) as f32 / 255.0 < thin;
+        // The trunk is always there.
+        if t[3] != CLEAR && (y >= 22 || !gone) {
+            p.0[i * 4..][..4].copy_from_slice(t);
+        }
+    }
+}
+
+/// The same tree without leaves.
+pub(crate) fn bare_tree(page: &mut [u8]) {
+    page.fill(CLEAR);
+    let p = &mut Page(page);
+    p.block(13, 23, 18, 31, DARK);
+    p.block(17, 23, 18, 31, 0x2b1c24);
+    branches(p, DARK);
 }
 
 fn crown(p: &mut Page<'_>, base: u32, shade: u32, light: u32, trunk: u32) {

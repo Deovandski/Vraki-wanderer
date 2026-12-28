@@ -95,6 +95,16 @@ pub fn screen(w: &Wanderer) -> String {
                 })
                 + if w.indoors() { ", outside" } else { "" },
         ),
+        ("season", {
+            let (turn, snow) = w.season();
+            let (from, to) = (turn.from.name(), turn.to.name());
+            let season = if from == to {
+                to.to_string()
+            } else {
+                format!("{from} to {to}, {:.0}%", turn.part * 100.0)
+            };
+            format!("{season}, {:.0}% white", snow * 100.0)
+        }),
         ("things", format!("{}", town.things.len())),
         ("people", format!("{} within 160 m", w.people().len())),
     ];

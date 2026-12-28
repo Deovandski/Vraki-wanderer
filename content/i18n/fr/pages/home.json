@@ -1,4 +1,8 @@
 {
+ "06d76c2361ac": {
+  "en": "The nests of Sweetlake",
+  "t": "Les nids de Sweetlake"
+ },
  "0a4470d64e9d": {
   "en": "Skip to content",
   "t": "Aller au contenu"
@@ -43,9 +47,17 @@
   "en": "Being built",
   "t": "En construction"
  },
+ "49cfb66c9588": {
+  "en": "Sundeath, under its mountain",
+  "t": "Sundeath, sous sa montagne"
+ },
  "4a480cd588f4": {
   "en": "The engine painted these itself. Press one to see it bigger, or its name to stand there.",
   "t": "C’est le moteur lui-même qui a peint ces images. Appuyez sur une image pour l’agrandir, ou sur son nom pour vous y retrouver."
+ },
+ "4d83c2092f88": {
+  "en": "<strong>It keeps Vraki's time.</strong> The date, the weather, the moon and the season are the ones that Vraki Atlas shows for today. Press N in the walk for the next season.",
+  "t": "<strong>Elle suit le temps de Vraki.</strong> La date, la météo, la lune et la saison sont celles que Vraki Atlas montre pour aujourd’hui. Appuyez sur N pendant la balade pour passer à la saison suivante."
  },
  "4df02cc740c3": {
   "en": "To open without a connection, the site saves copies of the pages you visit, with their styles and scripts, in your browser's storage. Images are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.",
@@ -71,6 +83,10 @@
   "en": "How the engine works",
   "t": "Comment fonctionne le moteur"
  },
+ "85d9625fa7a1": {
+  "en": "The great tree of Treetop with orange leaves, high above houses with yellow and green roofs",
+  "t": "Le grand arbre de Treetop aux feuilles orange, bien au-dessus de maisons aux toits jaunes et verts"
+ },
  "86071c024bd5": {
   "en": "A street of Forway that leads to the black palace, high above the houses",
   "t": "Une rue de Forway qui mène au palais noir, bien plus haut que les maisons"
@@ -91,9 +107,17 @@
   "en": "Another way to see the world of the novels, in the spirit of The Elder Scrolls II: Daggerfall. Every street, house and shore comes from Vraki Atlas, where Deovandski draws the maps. When a town changes there, it changes here.",
   "t": "Une autre façon de voir le monde des romans, dans l’esprit de The Elder Scrolls II: Daggerfall. Chaque rue, chaque maison et chaque rivage vient de Vraki Atlas, où Deovandski dessine les cartes. Quand une ville change là-bas, elle change ici."
  },
+ "9ba3ae53f81e": {
+  "en": "Fall in Freeish",
+  "t": "L’automne à Freeish"
+ },
  "a143c2294b6d": {
   "en": "Sanbi at night",
   "t": "Sanbi la nuit"
+ },
+ "a6f8cb9f8d14": {
+  "en": "A tall nest of red earth on a shore, flowers as big as a person, and Sweet Stings in the air: bees with black stripes",
+  "t": "Un haut nid de terre rouge sur un rivage, des fleurs aussi grandes qu’une personne et des Sweet Stings dans les airs : des abeilles à rayures noires"
  },
  "a97a900587bb": {
   "en": "<strong>Checked before it ships.</strong> The tests walk through every open door and back out again, and climb the stairs of every castle, palace and embassy.",
@@ -114,6 +138,10 @@
  "d187be30f40e": {
   "en": "A small 3D engine that raises the towns of <a href=\"https://husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a> from their official maps, so you can walk their streets in a browser. It starts in Sanbi, outside the castle's gate, and more than a hundred other places are a journey away.",
   "t": "Un petit moteur 3D qui élève les villes de <a href=\"https://husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a> à partir de leurs cartes officielles, pour en parcourir les rues dans un navigateur. La balade commence à Sanbi, devant la porte du château, et plus de cent autres lieux sont à un voyage de là."
+ },
+ "d2054e58211e": {
+  "en": "A wide street in a cavern, with lit windows on both sides and spikes of rock on the roof high above",
+  "t": "Une large rue dans une caverne, avec des fenêtres éclairées des deux côtés et des pointes de roche au plafond, très haut"
  },
  "d41b77319fdc": {
   "en": "A round hall inside the mountain of Gandew, with galleries and an elevator in the middle",

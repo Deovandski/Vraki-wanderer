@@ -1,4 +1,8 @@
 {
+ "06d76c2361ac": {
+  "en": "The nests of Sweetlake",
+  "t": "Sarang-sarang di Sweetlake"
+ },
  "0a4470d64e9d": {
   "en": "Skip to content",
   "t": "Langkau ke kandungan"
@@ -43,9 +47,17 @@
   "en": "Being built",
   "t": "Sedang dibina"
  },
+ "49cfb66c9588": {
+  "en": "Sundeath, under its mountain",
+  "t": "Sundeath, di bawah gunungnya"
+ },
  "4a480cd588f4": {
   "en": "The engine painted these itself. Press one to see it bigger, or its name to stand there.",
   "t": "Enjin ini sendiri yang melukis gambar-gambar ini. Tekan gambar untuk membesarkannya, atau namanya untuk berdiri di sana."
+ },
+ "4d83c2092f88": {
+  "en": "<strong>It keeps Vraki's time.</strong> The date, the weather, the moon and the season are the ones that Vraki Atlas shows for today. Press N in the walk for the next season.",
+  "t": "<strong>Mengikut masa Vraki.</strong> Tarikh, cuaca, bulan dan musimnya sama seperti yang ditunjukkan oleh Vraki Atlas untuk hari ini. Tekan N semasa berjalan untuk musim seterusnya."
  },
  "4df02cc740c3": {
   "en": "To open without a connection, the site saves copies of the pages you visit, with their styles and scripts, in your browser's storage. Images are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.",
@@ -71,6 +83,10 @@
   "en": "How the engine works",
   "t": "Cara enjin ini berfungsi"
  },
+ "85d9625fa7a1": {
+  "en": "The great tree of Treetop with orange leaves, high above houses with yellow and green roofs",
+  "t": "Pokok besar Treetop dengan daun jingga, tinggi di atas rumah-rumah berbumbung kuning dan hijau"
+ },
  "86071c024bd5": {
   "en": "A street of Forway that leads to the black palace, high above the houses",
   "t": "Jalan di Forway yang menuju ke istana hitam, tinggi melebihi rumah-rumah"
@@ -91,9 +107,17 @@
   "en": "Another way to see the world of the novels, in the spirit of The Elder Scrolls II: Daggerfall. Every street, house and shore comes from Vraki Atlas, where Deovandski draws the maps. When a town changes there, it changes here.",
   "t": "Satu lagi cara melihat dunia novel-novel ini, dalam semangat The Elder Scrolls II: Daggerfall. Setiap jalan, rumah dan pantai datang daripada Vraki Atlas, tempat Deovandski melukis petanya. Apabila sebuah bandar berubah di sana, ia berubah di sini."
  },
+ "9ba3ae53f81e": {
+  "en": "Fall in Freeish",
+  "t": "Musim luruh di Freeish"
+ },
  "a143c2294b6d": {
   "en": "Sanbi at night",
   "t": "Sanbi pada waktu malam"
+ },
+ "a6f8cb9f8d14": {
+  "en": "A tall nest of red earth on a shore, flowers as big as a person, and Sweet Stings in the air: bees with black stripes",
+  "t": "Sarang tinggi daripada tanah merah di tepi pantai, bunga sebesar manusia, dan Sweet Stings di udara: lebah berjalur hitam"
  },
  "a97a900587bb": {
   "en": "<strong>Checked before it ships.</strong> The tests walk through every open door and back out again, and climb the stairs of every castle, palace and embassy.",
@@ -114,6 +138,10 @@
  "d187be30f40e": {
   "en": "A small 3D engine that raises the towns of <a href=\"https://husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a> from their official maps, so you can walk their streets in a browser. It starts in Sanbi, outside the castle's gate, and more than a hundred other places are a journey away.",
   "t": "Enjin 3D kecil yang membina bandar-bandar <a href=\"https://husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a> daripada peta rasminya, supaya anda boleh menyusuri jalan-jalannya dalam pelayar. Ia bermula di Sanbi, di luar pintu gerbang istana, dan lebih seratus tempat lain boleh dilawati."
+ },
+ "d2054e58211e": {
+  "en": "A wide street in a cavern, with lit windows on both sides and spikes of rock on the roof high above",
+  "t": "Jalan yang lebar di dalam gua, dengan tingkap bercahaya di kedua-dua belah dan batu tajam pada bumbung yang tinggi di atas"
  },
  "d41b77319fdc": {
   "en": "A round hall inside the mountain of Gandew, with galleries and an elevator in the middle",

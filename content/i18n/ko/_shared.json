@@ -23,6 +23,10 @@
   "en": "Elevator to %",
   "t": "엘리베이터: %"
  },
+ "0bf69fd28269": {
+  "en": "Down from the beds: %",
+  "t": "침대가 있는 층에서 아래로: %"
+ },
  "123efa6f7762": {
   "en": "To-go restaurant",
   "t": "포장 전문 식당"
@@ -223,6 +227,10 @@
   "en": "Tribe hut",
   "t": "부족의 오두막"
  },
+ "9cd480db6715": {
+  "en": "Up to the beds: %",
+  "t": "침대가 있는 위층으로: %"
+ },
  "9d56e889112b": {
   "en": "Report what you see",
   "t": "보이는 것 신고하기"
@@ -402,6 +410,10 @@
  "fc4a695f02a8": {
   "en": "App",
   "t": "앱"
+ },
+ "fdbe08f10a53": {
+  "en": "The next season <kbd class=\"with-keys\">N</kbd>",
+  "t": "다음 계절 <kbd class=\"with-keys\">N</kbd>"
  },
  "fe6687820101": {
   "en": "Next photo",

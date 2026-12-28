@@ -23,6 +23,10 @@
   "en": "Elevator to %",
   "t": "Ascensor a %"
  },
+ "0bf69fd28269": {
+  "en": "Down from the beds: %",
+  "t": "Bajar de las camas: %"
+ },
  "123efa6f7762": {
   "en": "To-go restaurant",
   "t": "Restaurante para llevar"
@@ -223,6 +227,10 @@
   "en": "Tribe hut",
   "t": "Cabaña de la tribu"
  },
+ "9cd480db6715": {
+  "en": "Up to the beds: %",
+  "t": "Subir a las camas: %"
+ },
  "9d56e889112b": {
   "en": "Report what you see",
   "t": "Informar de lo que ves"
@@ -402,6 +410,10 @@
  "fc4a695f02a8": {
   "en": "App",
   "t": "App"
+ },
+ "fdbe08f10a53": {
+  "en": "The next season <kbd class=\"with-keys\">N</kbd>",
+  "t": "La siguiente estación <kbd class=\"with-keys\">N</kbd>"
  },
  "fe6687820101": {
   "en": "Next photo",

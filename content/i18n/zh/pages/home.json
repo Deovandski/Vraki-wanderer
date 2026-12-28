@@ -1,4 +1,8 @@
 {
+ "06d76c2361ac": {
+  "en": "The nests of Sweetlake",
+  "t": "斯威特莱克的蜂巢"
+ },
  "0a4470d64e9d": {
   "en": "Skip to content",
   "t": "跳到正文"
@@ -43,9 +47,17 @@
   "en": "Being built",
   "t": "建设中"
  },
+ "49cfb66c9588": {
+  "en": "Sundeath, under its mountain",
+  "t": "桑德斯，在山腹之中"
+ },
  "4a480cd588f4": {
   "en": "The engine painted these itself. Press one to see it bigger, or its name to stand there.",
   "t": "这些图都是引擎自己画的。点图可放大，点名称可站到那里。"
+ },
+ "4d83c2092f88": {
+  "en": "<strong>It keeps Vraki's time.</strong> The date, the weather, the moon and the season are the ones that Vraki Atlas shows for today. Press N in the walk for the next season.",
+  "t": "<strong>它遵循弗拉基的时间。</strong>日期、天气、月亮和季节，都与 Vraki Atlas 今天显示的一致。在漫步中按 N 可切换到下一个季节。"
  },
  "4df02cc740c3": {
   "en": "To open without a connection, the site saves copies of the pages you visit, with their styles and scripts, in your browser's storage. Images are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.",
@@ -71,6 +83,10 @@
   "en": "How the engine works",
   "t": "引擎如何运作"
  },
+ "85d9625fa7a1": {
+  "en": "The great tree of Treetop with orange leaves, high above houses with yellow and green roofs",
+  "t": "特里托普的大树满是橙色的叶子，高高耸立在黄色和绿色屋顶的房屋之上"
+ },
  "86071c024bd5": {
   "en": "A street of Forway that leads to the black palace, high above the houses",
   "t": "福威的一条街道通向黑色宫殿，宫殿高耸于房屋之上"
@@ -91,9 +107,17 @@
   "en": "Another way to see the world of the novels, in the spirit of The Elder Scrolls II: Daggerfall. Every street, house and shore comes from Vraki Atlas, where Deovandski draws the maps. When a town changes there, it changes here.",
   "t": "以《上古卷轴 II：匕首雨》的精神，换一种方式看小说的世界。每条街道、每座房屋、每片岸边都来自 Vraki Atlas，Deovandski 在那里绘制地图。那边的城镇一变，这里也跟着变。"
  },
+ "9ba3ae53f81e": {
+  "en": "Fall in Freeish",
+  "t": "弗里伊什之秋"
+ },
  "a143c2294b6d": {
   "en": "Sanbi at night",
   "t": "桑比之夜"
+ },
+ "a6f8cb9f8d14": {
+  "en": "A tall nest of red earth on a shore, flowers as big as a person, and Sweet Stings in the air: bees with black stripes",
+  "t": "岸边一座高高的红土巢，花朵有人那么大，空中飞着斯威特斯廷：带黑色条纹的蜜蜂"
  },
  "a97a900587bb": {
   "en": "<strong>Checked before it ships.</strong> The tests walk through every open door and back out again, and climb the stairs of every castle, palace and embassy.",
@@ -114,6 +138,10 @@
  "d187be30f40e": {
   "en": "A small 3D engine that raises the towns of <a href=\"https://husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a> from their official maps, so you can walk their streets in a browser. It starts in Sanbi, outside the castle's gate, and more than a hundred other places are a journey away.",
   "t": "一个小型 3D 引擎，依照官方地图建起<a href=\"https://husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a>的城镇，让你在浏览器里走上它们的街道。旅程从桑比的城堡大门外开始，还有一百多个地方等你前往。"
+ },
+ "d2054e58211e": {
+  "en": "A wide street in a cavern, with lit windows on both sides and spikes of rock on the roof high above",
+  "t": "洞窟中的一条宽阔街道，两侧窗户透着灯光，高高的洞顶上垂着石锥"
  },
  "d41b77319fdc": {
   "en": "A round hall inside the mountain of Gandew, with galleries and an elevator in the middle",

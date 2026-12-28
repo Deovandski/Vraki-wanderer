@@ -1,4 +1,8 @@
 {
+ "06d76c2361ac": {
+  "en": "The nests of Sweetlake",
+  "t": "스위트레이크의 둥지"
+ },
  "0a4470d64e9d": {
   "en": "Skip to content",
   "t": "본문으로 건너뛰기"
@@ -43,9 +47,17 @@
   "en": "Being built",
   "t": "짓는 중"
  },
+ "49cfb66c9588": {
+  "en": "Sundeath, under its mountain",
+  "t": "산 아래의 선데스"
+ },
  "4a480cd588f4": {
   "en": "The engine painted these itself. Press one to see it bigger, or its name to stand there.",
   "t": "모두 엔진이 직접 그린 그림입니다. 그림을 누르면 크게 보이고, 이름을 누르면 그곳에 서게 됩니다."
+ },
+ "4d83c2092f88": {
+  "en": "<strong>It keeps Vraki's time.</strong> The date, the weather, the moon and the season are the ones that Vraki Atlas shows for today. Press N in the walk for the next season.",
+  "t": "<strong>브라키의 시간을 따릅니다.</strong> 날짜, 날씨, 달, 계절은 Vraki Atlas가 오늘로 보여 주는 것과 같습니다. 산책 중에 N을 누르면 다음 계절로 넘어갑니다."
  },
  "4df02cc740c3": {
   "en": "To open without a connection, the site saves copies of the pages you visit, with their styles and scripts, in your browser's storage. Images are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.",
@@ -71,6 +83,10 @@
   "en": "How the engine works",
   "t": "엔진이 작동하는 방식"
  },
+ "85d9625fa7a1": {
+  "en": "The great tree of Treetop with orange leaves, high above houses with yellow and green roofs",
+  "t": "주황색 잎이 달린 트리톱의 거대한 나무가 노란 지붕과 초록 지붕의 집들 위로 높이 솟아 있다"
+ },
  "86071c024bd5": {
   "en": "A street of Forway that leads to the black palace, high above the houses",
   "t": "집들 위로 높이 솟은 검은 궁으로 이어지는 포웨이의 거리"
@@ -91,9 +107,17 @@
   "en": "Another way to see the world of the novels, in the spirit of The Elder Scrolls II: Daggerfall. Every street, house and shore comes from Vraki Atlas, where Deovandski draws the maps. When a town changes there, it changes here.",
   "t": "The Elder Scrolls II: Daggerfall의 정신으로 소설 속 세계를 보는 또 하나의 방법입니다. 모든 거리와 집과 물가는 Deovandski가 지도를 그리는 Vraki Atlas에서 옵니다. 그곳에서 도시가 바뀌면 여기서도 바뀝니다."
  },
+ "9ba3ae53f81e": {
+  "en": "Fall in Freeish",
+  "t": "프리이시의 가을"
+ },
  "a143c2294b6d": {
   "en": "Sanbi at night",
   "t": "산비의 밤"
+ },
+ "a6f8cb9f8d14": {
+  "en": "A tall nest of red earth on a shore, flowers as big as a person, and Sweet Stings in the air: bees with black stripes",
+  "t": "물가에 선 붉은 흙의 높은 둥지, 사람만큼 큰 꽃들, 그리고 하늘을 나는 스위트 스팅: 검은 줄무늬가 있는 벌"
  },
  "a97a900587bb": {
   "en": "<strong>Checked before it ships.</strong> The tests walk through every open door and back out again, and climb the stairs of every castle, palace and embassy.",
@@ -114,6 +138,10 @@
  "d187be30f40e": {
   "en": "A small 3D engine that raises the towns of <a href=\"https://husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a> from their official maps, so you can walk their streets in a browser. It starts in Sanbi, outside the castle's gate, and more than a hundred other places are a journey away.",
   "t": "공식 지도로 <a href=\"https://husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a>의 도시를 세우는 작은 3D 엔진입니다. 브라우저에서 그 거리를 걸을 수 있습니다. 산비의 성문 앞에서 시작하며, 다른 백여 곳으로도 여행할 수 있습니다."
+ },
+ "d2054e58211e": {
+  "en": "A wide street in a cavern, with lit windows on both sides and spikes of rock on the roof high above",
+  "t": "동굴 안의 넓은 거리. 양쪽 창문에 불이 켜져 있고, 높은 천장에는 뾰족한 바위들이 매달려 있다"
  },
  "d41b77319fdc": {
   "en": "A round hall inside the mountain of Gandew, with galleries and an elevator in the middle",

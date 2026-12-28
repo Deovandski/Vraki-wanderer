@@ -1,4 +1,8 @@
 {
+ "06d76c2361ac": {
+  "en": "The nests of Sweetlake",
+  "t": "รังแห่งสวีตเลก"
+ },
  "0a4470d64e9d": {
   "en": "Skip to content",
   "t": "ข้ามไปยังเนื้อหา"
@@ -43,9 +47,17 @@
   "en": "Being built",
   "t": "กำลังสร้าง"
  },
+ "49cfb66c9588": {
+  "en": "Sundeath, under its mountain",
+  "t": "ซันเดธ ใต้ภูเขาของเมือง"
+ },
  "4a480cd588f4": {
   "en": "The engine painted these itself. Press one to see it bigger, or its name to stand there.",
   "t": "เอนจินวาดภาพเหล่านี้เอง กดที่ภาพเพื่อดูขนาดใหญ่ หรือกดที่ชื่อเพื่อไปยืนตรงนั้น"
+ },
+ "4d83c2092f88": {
+  "en": "<strong>It keeps Vraki's time.</strong> The date, the weather, the moon and the season are the ones that Vraki Atlas shows for today. Press N in the walk for the next season.",
+  "t": "<strong>เดินตามเวลาของวรากี</strong> วันที่ อากาศ ดวงจันทร์ และฤดูกาล ตรงกับที่ Vraki Atlas แสดงสำหรับวันนี้ กด N ระหว่างเดินเพื่อไปยังฤดูถัดไป"
  },
  "4df02cc740c3": {
   "en": "To open without a connection, the site saves copies of the pages you visit, with their styles and scripts, in your browser's storage. Images are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.",
@@ -71,6 +83,10 @@
   "en": "How the engine works",
   "t": "เอนจินทำงานอย่างไร"
  },
+ "85d9625fa7a1": {
+  "en": "The great tree of Treetop with orange leaves, high above houses with yellow and green roofs",
+  "t": "ต้นไม้ใหญ่แห่งทรีท็อปที่มีใบสีส้ม สูงเด่นเหนือบ้านหลังคาสีเหลืองและสีเขียว"
+ },
  "86071c024bd5": {
   "en": "A street of Forway that leads to the black palace, high above the houses",
   "t": "ถนนในฟอร์เวย์ที่ทอดไปสู่พระราชวังสีดำ สูงเด่นเหนือบ้านเรือน"
@@ -91,9 +107,17 @@
   "en": "Another way to see the world of the novels, in the spirit of The Elder Scrolls II: Daggerfall. Every street, house and shore comes from Vraki Atlas, where Deovandski draws the maps. When a town changes there, it changes here.",
   "t": "อีกวิธีหนึ่งในการมองโลกของนิยาย ตามจิตวิญญาณของ The Elder Scrolls II: Daggerfall ถนน บ้าน และชายฝั่งทุกแห่งมาจาก Vraki Atlas ซึ่ง Deovandski เป็นผู้วาดแผนที่ เมื่อเมืองที่นั่นเปลี่ยน ที่นี่ก็เปลี่ยนตาม"
  },
+ "9ba3ae53f81e": {
+  "en": "Fall in Freeish",
+  "t": "ฤดูใบไม้ร่วงในฟรีอิช"
+ },
  "a143c2294b6d": {
   "en": "Sanbi at night",
   "t": "ซันบียามค่ำคืน"
+ },
+ "a6f8cb9f8d14": {
+  "en": "A tall nest of red earth on a shore, flowers as big as a person, and Sweet Stings in the air: bees with black stripes",
+  "t": "รังดินแดงสูงใหญ่ริมฝั่ง ดอกไม้ใหญ่เท่าตัวคน และสวีตสติงบินอยู่ในอากาศ: ผึ้งที่มีลายสีดำ"
  },
  "a97a900587bb": {
   "en": "<strong>Checked before it ships.</strong> The tests walk through every open door and back out again, and climb the stairs of every castle, palace and embassy.",
@@ -114,6 +138,10 @@
  "d187be30f40e": {
   "en": "A small 3D engine that raises the towns of <a href=\"https://husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a> from their official maps, so you can walk their streets in a browser. It starts in Sanbi, outside the castle's gate, and more than a hundred other places are a journey away.",
   "t": "เอนจิน 3D ขนาดเล็กที่สร้างเมืองต่าง ๆ ของ <a href=\"https://husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a> จากแผนที่ทางการ ให้คุณเดินบนถนนเหล่านั้นได้ในเบราว์เซอร์ เริ่มต้นที่ซันบี หน้าประตูปราสาท และยังมีอีกกว่าร้อยแห่งให้เดินทางไป"
+ },
+ "d2054e58211e": {
+  "en": "A wide street in a cavern, with lit windows on both sides and spikes of rock on the roof high above",
+  "t": "ถนนกว้างในถ้ำ มีหน้าต่างเปิดไฟอยู่ทั้งสองข้าง และแท่งหินแหลมห้อยจากเพดานสูงเหนือศีรษะ"
  },
  "d41b77319fdc": {
   "en": "A round hall inside the mountain of Gandew, with galleries and an elevator in the middle",

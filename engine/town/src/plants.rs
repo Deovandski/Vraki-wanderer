@@ -3,11 +3,12 @@
 //! The Atlas says what kind of land it is and how wild; which spot has a tree is this engine's own rule, and each spot
 //! throws its own dice.
 
-use crate::Dice;
+use crate::geometry::gap;
 use crate::ground::Kind;
 use crate::raise::{BODY, Raising};
 use crate::solid::Solids;
 use crate::thing::{Sprite, Stand, Thing};
+use crate::{Dice, stings};
 
 /// How full of trees each kind of land is (1 is a closed forest), and which ones grow there. The shares are the Atlas's
 /// own (`COUNTRY` in `src/atlas/pixel/nature.ts`).
@@ -54,6 +55,8 @@ pub(crate) fn plant(r: &mut Raising<'_>) {
         r.ground.w as f32 * r.ground.cell,
         r.ground.h as f32 * r.ground.cell,
     );
+    // No wood hides a nest of the Sweet Stings: the Atlas draws only flowers around them.
+    let nests = stings::nests(r);
     let mut trees = vec![];
     for j in 0..(h / apart) as i64 {
         for i in 0..(w / apart) as i64 {
@@ -65,6 +68,12 @@ pub(crate) fn plant(r: &mut Raising<'_>) {
                 continue;
             };
             if !dice.chance(full * wild) {
+                continue;
+            }
+            if nests
+                .iter()
+                .any(|n| gap([n.x, n.z], [x, z]) < stings::GARDEN)
+            {
                 continue;
             }
             if let (Some(far), Some(i)) = (&near_town, r.ground.index(x, z))

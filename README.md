@@ -10,6 +10,7 @@ It draws nothing of its own invention. Every street, house and shore is raised f
 |---|---|
 | ![Sanbi Castle behind its wall and Sanbi's Fountain, with people in the square](src/assets/walk/sanbi.webp) | ![The same square at night, green in the light of the moon](src/assets/walk/sanbi-night.webp) |
 | ![A street of Forway that leads to the black palace](src/assets/walk/forway.webp) | ![The drinking parlor of Sanbi Castle, with a fire, tables and a bar](src/assets/walk/castle.webp) |
+| ![A tall nest of red earth in Sweetlake, with flowers and Sweet Stings around it](src/assets/walk/sweetlake.webp) | ![A street of Sundeath, in a cavern under its mountain](src/assets/walk/sundeath.webp) |
 
 The engine painted these itself (`npm run pictures`).
 

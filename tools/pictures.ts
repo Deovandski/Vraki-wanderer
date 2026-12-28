@@ -8,7 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
-interface Picture { id: string; town: string; hour?: number; spot?: number[] }
+interface Picture { id: string; town: string; hour?: number; season?: string; seconds?: number; spot?: number[] }
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const OUT = path.join(ROOT, 'src/assets/walk');
@@ -23,7 +23,7 @@ for (const [n, p] of pictures.entries()) {
   const file = path.join(work, `${p.id}.png`);
   const paint = spawnSync(path.join(ROOT, 'engine/target/release/inspect'), ['picture', path.join(ROOT, 'atlas'), p.town, file, ...(p.spot ?? []).map(String)], {
     stdio: ['ignore', 'ignore', 'inherit'],
-    env: { ...process.env, ...(p.hour === undefined ? {} : { HOUR: String(p.hour) }) },
+    env: { ...process.env, HOUR: String(p.hour ?? 12), SEASON: p.season ?? 'summer', SECONDS: String(p.seconds ?? 0) },
   });
   if (paint.status !== 0) process.exit(paint.status ?? 1);
   await sharp(file).webp({ lossless: true, effort: 6 }).toFile(path.join(OUT, `${p.id}.webp`));

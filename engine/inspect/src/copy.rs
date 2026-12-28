@@ -13,7 +13,10 @@ use std::process::Command;
 /// What is copied: a folder of the Atlas, and which files in it.
 const WANTED: [(&str, Which); 7] = [
     ("drafts/layouts", Which::Ending(".json")),
-    ("drafts", Which::Named(&["scenery.json", "pixel.json"])),
+    (
+        "drafts",
+        Which::Named(&["scenery.json", "pixel.json", "sides.json"]),
+    ),
     ("daylight", Which::Named(&["daylight.json"])),
     // The examples are what this engine's own version of the steps is held to.
     ("weather", Which::Named(&["weather.json", "examples.json"])),

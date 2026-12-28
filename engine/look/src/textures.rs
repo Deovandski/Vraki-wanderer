@@ -97,8 +97,40 @@ pub enum Layer {
     StairsDown,
     /// A bay of a room's wall with a window, from the inside.
     RoomWindow,
+    /// What one sees through a window: the sky by day.
+    Outlook,
     /// The same at night.
-    RoomNight,
+    OutlookNight,
+    /// A bay of a room's wall with nothing in it.
+    RoomWall,
+    /// The same in white, as in Sanbi.
+    WhiteWall,
+    /// With a window.
+    WhiteWindow,
+    /// With a door.
+    WhiteDoor,
+    /// The same of Forway's halls.
+    ForwayWall,
+    /// With a window.
+    ForwayWindow,
+    /// With a door.
+    ForwayDoor,
+    /// The same of Tolerideme's castle.
+    PaperWall,
+    /// With a window.
+    PaperWindow,
+    /// With a door.
+    PaperDoor,
+    /// A floor of stone tiles.
+    Tiles,
+    /// A carpet.
+    Carpet,
+    /// White letters on a blackboard.
+    Blackboard,
+    /// Papers on a board.
+    Quests,
+    /// Stairs that go down, seen from above.
+    StairsBelow,
     /// A bay with the door, from the inside.
     RoomDoor,
     /// Dark timber: beams, table legs and the tops of counters.
@@ -120,7 +152,7 @@ const PLAIN: usize = 3 * WALLS + ROOFS;
 const PEOPLE: usize = 4 * LOOKS as usize;
 
 /// How many textures there are.
-pub const LAYERS: usize = PLAIN + 48 + PEOPLE + Sprite::ALL.len();
+pub const LAYERS: usize = PLAIN + 64 + PEOPLE + Sprite::ALL.len();
 
 impl Layer {
     /// Its place in [`textures`].
@@ -174,11 +206,27 @@ impl Layer {
             Layer::Beam => PLAIN + 44,
             Layer::Shelf => PLAIN + 45,
             Layer::Hearth => PLAIN + 46,
-            Layer::RoomNight => PLAIN + 47,
+            Layer::Outlook => PLAIN + 47,
+            Layer::OutlookNight => PLAIN + 48,
+            Layer::RoomWall => PLAIN + 49,
+            Layer::WhiteWall => PLAIN + 50,
+            Layer::WhiteWindow => PLAIN + 51,
+            Layer::WhiteDoor => PLAIN + 52,
+            Layer::ForwayWall => PLAIN + 53,
+            Layer::ForwayWindow => PLAIN + 54,
+            Layer::ForwayDoor => PLAIN + 55,
+            Layer::PaperWall => PLAIN + 56,
+            Layer::PaperWindow => PLAIN + 57,
+            Layer::PaperDoor => PLAIN + 58,
+            Layer::Tiles => PLAIN + 59,
+            Layer::Carpet => PLAIN + 60,
+            Layer::Blackboard => PLAIN + 61,
+            Layer::Quests => PLAIN + 62,
+            Layer::StairsBelow => PLAIN + 63,
             Layer::Person(look, step, back) => {
-                PLAIN + 48 + 4 * (look % LOOKS) as usize + 2 * back as usize + step as usize
+                PLAIN + 64 + 4 * (look % LOOKS) as usize + 2 * back as usize + step as usize
             }
-            Layer::Sprite(s) => PLAIN + 48 + PEOPLE + s as usize,
+            Layer::Sprite(s) => PLAIN + 64 + PEOPLE + s as usize,
         }
     }
 }
@@ -632,50 +680,201 @@ fn black(on: &mut Draw<'_>) {
 
 /// What one sees inside a house.
 fn rooms(on: &mut Draw<'_>) {
-    const PLASTER: u32 = 0xead4aa;
-    const DUSK: u32 = 0xdcc08e;
-    // Plaster between timbers, over boards as high as a table.
-    let wall = |p: &mut Page<'_>| {
+    const TIMBER_DARK: u32 = 0x733e39;
+    /// Plaster between timbers, over boards as high as a table: what is above, its specks, the boards and their gaps.
+    type Colours = [u32; 4];
+    const CREAM: Colours = [0xead4aa, 0xdcc08e, 0xb86f50, 0x8f4f3c];
+    const WHITE: Colours = [0xf4f1e8, 0xdfe0e4, 0xc0cbdc, 0x8b9bb4];
+    let wall = |p: &mut Page<'_>, [plain, speck, boards, gaps]: Colours| {
         p.each(|x, y| {
             Some(if (x * 7 + y * 11) % 37 == 0 {
-                DUSK
+                speck
             } else {
-                PLASTER
+                plain
             })
         });
-        p.block(0, 0, 31, 2, 0x733e39);
-        p.block(0, 0, 1, 31, 0x733e39);
-        p.block(2, 21, 31, 31, 0xb86f50);
-        p.block(2, 21, 31, 21, 0x733e39);
+        p.block(0, 0, 31, 2, TIMBER_DARK);
+        p.block(0, 0, 1, 31, TIMBER_DARK);
+        p.block(2, 21, 31, 31, boards);
+        p.block(2, 21, 31, 21, TIMBER_DARK);
         for x in [8, 14, 20, 26] {
-            p.block(x, 22, x, 31, 0x8f4f3c);
+            p.block(x, 22, x, 31, gaps);
         }
     };
-    // The night has the green of the moon, as outside.
-    for (layer, sky, gleam) in [
-        (Layer::RoomWindow, 0x8bd0ee, 0xffffff),
-        (Layer::RoomNight, 0x17382f, 0x3f7f62),
-    ] {
-        on(layer, &|p| {
-            wall(p);
-            p.block(9, 6, 24, 17, 0x733e39);
-            for (x, y) in [(10, 7), (18, 7), (10, 13), (18, 13)] {
-                p.block(x, y, x + 5, y + 3, sky);
-                p.block(x, y, x + 2, y, gleam);
-            }
-            p.block(8, 18, 25, 18, 0x8f4f3c);
-        });
-    }
-    on(Layer::RoomDoor, &|p| {
-        wall(p);
+    // Four panes one looks through, in their frame.
+    let window = |p: &mut Page<'_>, frame: u32, sill: u32| {
+        p.block(9, 6, 24, 17, frame);
+        for (x, y) in [(10, 7), (18, 7), (10, 13), (18, 13)] {
+            p.block_of(x, y, x + 5, y + 3, 0, CLEAR);
+        }
+        p.block(8, 18, 25, 18, sill);
+    };
+    let door = |p: &mut Page<'_>| {
         p.block(9, 8, 23, 31, 0x3f2832);
         p.block(10, 9, 22, 31, 0xb86f50);
         for x in [13, 16, 19] {
             p.block(x, 9, x, 31, 0x8f4f3c);
         }
-        p.block(10, 13, 22, 13, 0x733e39);
-        p.block(10, 26, 22, 26, 0x733e39);
+        p.block(10, 13, 22, 13, TIMBER_DARK);
+        p.block(10, 26, 22, 26, TIMBER_DARK);
         p.block(20, 20, 21, 21, 0xfeae34);
+    };
+    for (plain, open, shut, colours) in [
+        (Layer::RoomWall, Layer::RoomWindow, Layer::RoomDoor, CREAM),
+        (
+            Layer::WhiteWall,
+            Layer::WhiteWindow,
+            Layer::WhiteDoor,
+            WHITE,
+        ),
+    ] {
+        on(plain, &|p| wall(p, colours));
+        on(open, &|p| {
+            wall(p, colours);
+            window(p, TIMBER_DARK, 0x8f4f3c);
+        });
+        on(shut, &|p| {
+            wall(p, colours);
+            door(p);
+        });
+    }
+    // The night has the green of the moon, as outside.
+    for (layer, sky, gleam) in [
+        (Layer::Outlook, 0x8bd0ee, 0xffffff),
+        (Layer::OutlookNight, 0x17382f, 0x3f7f62),
+    ] {
+        on(layer, &|p| {
+            p.block(0, 0, 31, 31, sky);
+            for (x, y) in [(10, 7), (18, 7), (10, 13), (18, 13)] {
+                p.block(x, y, x + 2, y, gleam);
+            }
+        });
+    }
+    // The dark blue halls of the Atlas's embassy, with its orange lamps and its windows of many colours.
+    let hall = |p: &mut Page<'_>| {
+        p.each(|x, y| {
+            Some(match (x % 8, y) {
+                (_, 0..=2) => 0x262b44,
+                (_, 28..) => 0x4a3b3a,
+                (0, _) => 0x2b3150,
+                (1, _) => 0x46507a,
+                _ => 0x3a4466,
+            })
+        });
+    };
+    on(Layer::ForwayWall, &|p| {
+        hall(p);
+        p.block(14, 8, 17, 11, 0xb86f50);
+        p.block_of(15, 9, 16, 10, 0xfee761, SHINES);
+    });
+    on(Layer::ForwayWindow, &|p| {
+        hall(p);
+        const GLASS: [u32; 6] = [0xf6a5c0, 0xfee761, 0x9be28d, 0x8bd0ee, 0xb49be8, 0xf77622];
+        p.each(|x, y| {
+            let (u, v) = ((x as f32 - 15.5) / 5.5, (y as f32 - 13.5) / 8.5);
+            let far = u.hypot(v);
+            if far < 0.82 {
+                Some(GLASS[((x + y * 2) / 5 % 6) as usize])
+            } else if far < 1.0 {
+                Some(0x262b44)
+            } else {
+                None
+            }
+        });
+    });
+    on(Layer::ForwayDoor, &|p| {
+        hall(p);
+        p.block(6, 6, 25, 31, 0x181425);
+        p.block(7, 7, 24, 31, 0x5a6988);
+        p.block(15, 7, 16, 31, 0x181425);
+        for y in [12, 20] {
+            p.block(7, y, 24, y, 0x3a4466);
+        }
+        p.block(13, 20, 14, 22, 0xfeae34);
+        p.block(17, 20, 18, 22, 0xfeae34);
+    });
+    // Tolerideme likes its rooms in colour.
+    let paper = |p: &mut Page<'_>| {
+        p.each(|x, _| Some([0xfee0a0, 0xf6c46a][usize::from(x % 8 < 4)]));
+        p.block(0, 0, 31, 1, 0xa33b2e);
+        p.block(0, 24, 31, 31, 0xa33b2e);
+        p.block(0, 24, 31, 24, 0xf2e6da);
+        for (x, y) in [
+            (5, 27),
+            (15, 27),
+            (25, 27),
+            (0, 30),
+            (10, 30),
+            (20, 30),
+            (30, 30),
+        ] {
+            p.block(x, y, x + 1, y, 0x7a2a22);
+        }
+    };
+    on(Layer::PaperWall, &paper);
+    on(Layer::PaperWindow, &|p| {
+        paper(p);
+        window(p, 0xf2e6da, 0xf2e6da);
+    });
+    on(Layer::PaperDoor, &|p| {
+        paper(p);
+        door(p);
+    });
+    on(Layer::Tiles, &|p| {
+        p.each(|x, y| {
+            let (column, row) = (x / 8, y / 8);
+            Some(if x % 8 == 7 || y % 8 == 7 {
+                0xb7b3a2
+            } else if (column * 3 + row * 5) % 4 == 0 {
+                0xd2ceba
+            } else {
+                0xdedac8
+            })
+        });
+    });
+    on(Layer::Carpet, &|p| {
+        p.block(0, 0, 31, 31, 0xf2d9a0);
+        p.block(1, 1, 30, 30, 0xa33b4a);
+        p.block(3, 3, 28, 28, 0xf2d9a0);
+        p.block(4, 4, 27, 27, 0xc05561);
+        for (x, y) in [(10, 10), (20, 10), (10, 20), (20, 20), (15, 15)] {
+            p.block(x, y, x + 1, y + 1, 0xf2d9a0);
+        }
+    });
+    on(Layer::Blackboard, &|p| {
+        p.block(0, 0, 31, 31, 0x733e39);
+        p.block(1, 2, 30, 29, 0x181425);
+        for (row, y) in (5..28).step_by(3).enumerate() {
+            let mut x = 3;
+            for word in 0..6 {
+                let long = 2 + (row as i32 * 5 + word * 3) % 4;
+                if x + long > 28 {
+                    break;
+                }
+                p.block(x, y, x + long, y, 0xf4f1e8);
+                x += long + 2;
+            }
+        }
+    });
+    on(Layer::Quests, &|p| {
+        p.block(0, 0, 31, 31, 0x733e39);
+        p.block(1, 2, 30, 29, 0xe0a35c);
+        const PAPERS: [u32; 4] = [0xf4f1e8, 0xf6757a, 0xf4f1e8, 0xfee761];
+        for k in 0..12 {
+            let (x, y) = (3 + k % 4 * 7, 4 + k / 4 * 9 + k % 3);
+            p.block(x, y, x + 4, y + 5, PAPERS[(k * 5 % 4) as usize]);
+            p.block(x + 1, y + 2, x + 3, y + 2, 0x8b9bb4);
+            p.block(x + 2, y, x + 2, y, 0xe43b44);
+        }
+    });
+    on(Layer::StairsBelow, &|p| {
+        const DEEPER: [u32; 8] = [
+            0xc0b9a6, 0xa39d8d, 0x868176, 0x6b675f, 0x514e49, 0x3a3836, 0x262526, 0x181425,
+        ];
+        p.each(|_, y| {
+            let step = DEEPER[(y / 4).clamp(0, 7) as usize];
+            Some(if y % 4 == 3 { 0x181425 } else { step })
+        });
     });
     on(Layer::Beam, &|p| {
         p.each(|x, y| {

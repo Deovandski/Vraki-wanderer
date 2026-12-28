@@ -4,7 +4,7 @@
 mod debug;
 mod gl;
 
-use atlas::{Calendar, Climate, Layout, Looks, Scenery, Sky, Sort, View, Weather, Weathers};
+use atlas::{Calendar, Climate, Layout, Looks, Scenery, Sides, Sky, Sort, View, Weather, Weathers};
 use gl::GlPainter;
 use look::{Air, Camera, LINES, Light, Mesh, Scene, textures};
 use soft::Soft;
@@ -49,6 +49,7 @@ struct Heavens {
     sky: Sky,
     calendar: Calendar,
     names: HashMap<String, String>,
+    sides: Sides,
     metres_per_pixel: f64,
     weathers: Weathers,
     /// Where every town is on the world map, and in which zone.
@@ -90,6 +91,7 @@ impl Wanderer {
                 scenery: Scenery::read("drafts/scenery.json", scenery).map_err(words)?,
                 looks: Looks::read("drafts/pixel.json", looks).map_err(words)?,
                 names: std::mem::take(&mut heavens.names),
+                sides: std::mem::take(&mut heavens.sides),
             },
             heavens,
             scene: None,
@@ -242,7 +244,7 @@ impl Wanderer {
         let (Some(scene), Some(view)) = (&self.scene, &self.view) else {
             return vec![];
         };
-        let [x, z] = self.walker.at;
+        let [x, z] = scene.town.really_at(self.walker.at);
         let [u, v] = view.picture(scene.town.plan.layout(x, z));
         vec![u, v, self.walker.yaw]
     }
@@ -253,7 +255,7 @@ impl Wanderer {
             return vec![];
         };
         let g = &scene.town.ground;
-        let [x, z] = self.walker.at;
+        let [x, z] = scene.town.really_at(self.walker.at);
         let cell = f64::from(g.cell);
         let (u, v) = ((x - f64::from(g.x0)) / cell, (z - f64::from(g.z0)) / cell);
         vec![u, v, self.walker.yaw]
@@ -286,7 +288,9 @@ impl Wanderer {
             return false;
         };
         let at = at.map(f64::from);
-        let far = (at[0] - self.walker.at[0]).hypot(at[1] - self.walker.at[1]);
+        let here = self.scene.as_ref();
+        let here = here.map_or(self.walker.at, |s| s.town.really_at(self.walker.at));
+        let far = (at[0] - here[0]).hypot(at[1] - here[1]);
         self.clock.pass(far / METRES_AN_HOUR);
         self.walker = Walker::new(at, f64::from(yaw));
         true
@@ -377,8 +381,15 @@ impl Wanderer {
             let words = || format!("\t{}\t{}\t", p.name, p.kind);
             (far(p.at), Box::new(words) as Box<dyn Fn() -> String>)
         });
+        // What has a name inside of a great building.
+        let inside = here.iter().flat_map(|n| &scene.town.rooms[*n].marks);
+        let inside = inside.map(|(name, at)| {
+            let words = move || format!("\t{name}\tlandmark\t");
+            (far(*at), Box::new(words) as Box<dyn Fn() -> String>)
+        });
         marks
             .chain(ways)
+            .chain(inside)
             .filter(|m| m.0 < REACH)
             .min_by(|a, b| a.0.total_cmp(&b.0))
             .map_or_else(String::new, |m| m.1())

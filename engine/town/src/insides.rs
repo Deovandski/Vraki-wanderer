@@ -1,0 +1,1171 @@
+//! Inside the great buildings: the embassies, Forway's palace, Sanbi Castle with its towers, and Tolerideme's castle.
+//!
+//! The Atlas has their floors (`drafts/sides.json`): Sanbi Castle's from above, after Deovandski's own floor plans, with
+//! every room and doorway, and the others cut open from the side, with what stands on each floor. This file turns both
+//! into rooms one can walk in. How deep into the room something stands, and what each piece of furniture is, is this
+//! engine's own, because a building that is cut open doesn't show it.
+//!
+//! The ground floor lies where its building stands. The floors above it lie far outside of the town, at the same ground
+//! level, and the stairs are passages between them ([`Room::away`] says how far). A floor that the Atlas keeps for staff
+//! stays shut.
+
+use crate::castle::DOORS;
+use crate::dice::Dice;
+use crate::geometry::{V2, inside};
+use crate::passage::Passage;
+use crate::people::{LOOKS, Person};
+use crate::raise::{BODY, Mark, Raising};
+use crate::rooms::{Room, WALL};
+use crate::solid::Solids;
+use crate::thing::{Bay, Finish, Furniture, Source, SourceId, Stand, Thing};
+use atlas::{Chamber, Floor, Side};
+use std::f32::consts::TAU;
+
+/// How wide a bay of a wall is.
+const BAY: f32 = 3.0;
+/// How thick a wall between two rooms is.
+const THIN: f32 = 0.3;
+/// Half as wide as a doorway between two rooms.
+const OPENING: f32 = 0.95;
+/// Seconds on one flight of stairs, in hours.
+const CLIMB: f32 = 25.0 / 3600.0;
+
+/// Which way something looks, on its floor: to the front, to the right, to the back or to the left.
+#[derive(Clone, Copy, PartialEq)]
+enum To {
+    Front,
+    Right,
+    Back,
+    Left,
+}
+
+impl To {
+    fn way(self) -> V2 {
+        match self {
+            To::Front => [0.0, -1.0],
+            To::Right => [1.0, 0.0],
+            To::Back => [0.0, 1.0],
+            To::Left => [-1.0, 0.0],
+        }
+    }
+
+    fn turn(self) -> f32 {
+        self as u8 as f32 * TAU / 4.0
+    }
+
+    /// How far something this wide and deep reaches to the right and to the back.
+    fn reach(self, w: f32, d: f32) -> V2 {
+        match self {
+            To::Front | To::Back => [w / 2.0, d / 2.0],
+            To::Right | To::Left => [d / 2.0, w / 2.0],
+        }
+    }
+}
+
+/// The foot of a flight of stairs, or its head.
+#[derive(Clone, Copy)]
+struct Flight {
+    /// The middle of the line one walks over, and the way over it.
+    line: V2,
+    into: V2,
+    half: f32,
+    /// Where one stands who comes from the other floor, and which way one looks.
+    stand: (V2, f32),
+}
+
+/// One floor, while it is being furnished. Its own numbers go to the right and to the back from its middle, in metres.
+struct Storey {
+    /// How large it is inside, where it lies and how it is turned.
+    base: Thing,
+    round: bool,
+    away: V2,
+    finish: Finish,
+    source: SourceId,
+    things: Vec<Thing>,
+    /// What is taken: middles, and half of the sizes.
+    taken: Vec<(V2, V2)>,
+    marks: Vec<(String, V2)>,
+    people: Vec<Person>,
+    up: Vec<Flight>,
+    down: Vec<Flight>,
+    dice: Dice,
+}
+
+impl Storey {
+    fn at(&self, [u, v]: V2) -> V2 {
+        let [x, z] = self.way([u, v]);
+        [self.base.x + x, self.base.z + z]
+    }
+
+    fn way(&self, [u, v]: V2) -> V2 {
+        let (s, c) = self.base.turn.sin_cos();
+        [u * c - v * s, u * s + v * c]
+    }
+
+    fn yaw(&self, way: V2) -> f32 {
+        let [x, z] = self.way(way);
+        x.atan2(-z)
+    }
+
+    /// Stands something up without asking whether there is room.
+    fn stand(&mut self, stand: Stand, m: V2, [w, d, high]: [f32; 3], to: To) {
+        let [x, z] = self.at(m);
+        self.things.push(Thing {
+            stand,
+            x,
+            z,
+            w,
+            d,
+            turn: self.base.turn + to.turn(),
+            high,
+            source: self.source,
+            lot: None,
+        });
+    }
+
+    fn keep_free(&mut self, m: V2, half: V2) {
+        self.taken.push((m, half));
+    }
+
+    /// Is there room for something here?
+    fn fits(&self, m: V2, half: V2) -> bool {
+        let (w, d) = (self.base.w / 2.0 + 0.01, self.base.d / 2.0 + 0.01);
+        let within = if self.round {
+            (m[0].abs() + half[0]).hypot(m[1].abs() + half[1]) < w
+        } else {
+            m[0].abs() + half[0] < w && m[1].abs() + half[1] < d
+        };
+        let meets = |(o, size): &(V2, V2)| {
+            (o[0] - m[0]).abs() < size[0] + half[0] && (o[1] - m[1]).abs() < size[1] + half[1]
+        };
+        within && !self.taken.iter().any(meets)
+    }
+
+    /// Puts a piece of furniture where there is room for it, and says whether there was.
+    fn put(&mut self, what: Furniture, m: V2, size: [f32; 3], to: To) -> bool {
+        let half = to.reach(size[0], size[1]);
+        if !self.fits(m, half) {
+            return false;
+        }
+        if what != Furniture::Rug {
+            self.taken.push((m, half));
+        }
+        self.stand(Stand::Furniture(what), m, size, to);
+        true
+    }
+
+    fn person(&mut self, m: V2, to: To) {
+        if !self.fits(m, [0.2, 0.2]) {
+            return;
+        }
+        self.keep_free(m, [0.3, 0.3]);
+        let person = Person {
+            at: self.at(m),
+            way: self.way(to.way()),
+            look: (self.dice.roll() * f32::from(LOOKS)) as u8,
+            step: false,
+            stays: true,
+        };
+        self.people.push(person);
+    }
+
+    fn mark(&mut self, name: &str, m: V2) {
+        let at = self.at(m);
+        self.marks.push((name.into(), at));
+    }
+
+    /// A desk with somebody behind it, and shelves behind them when there is a wall.
+    fn desk(&mut self, m: V2, to: To, long: f32, shelf: bool) -> bool {
+        if !self.put(Furniture::Counter, m, [long, 0.7, 1.05], to) {
+            return false;
+        }
+        let back = |far: f32| {
+            let [u, v] = to.way();
+            [m[0] - u * far, m[1] - v * far]
+        };
+        self.person(back(0.85), to);
+        let half = to.reach(long, 0.9);
+        self.keep_free(back(0.85), half);
+        if shelf {
+            self.put(Furniture::Shelf, back(1.6), [long, 0.4, 2.55], to);
+        }
+        true
+    }
+
+    /// Tables with stools in an oblong from one corner to the other, with some people at them.
+    fn tables(&mut self, [u0, v0, u1, v1]: [f32; 4], most: usize, guests: f32) {
+        const APART: f32 = 2.9;
+        let across = ((u1 - u0) / APART).floor().max(1.0);
+        let down = ((v1 - v0) / 2.4).floor().max(1.0);
+        let mut count = 0;
+        for j in 0..down as i32 {
+            for i in 0..across as i32 {
+                let m = [
+                    u0 + (i as f32 + 0.5) / across * (u1 - u0),
+                    v0 + (j as f32 + 0.5) / down * (v1 - v0),
+                ];
+                if count >= most || !self.fits(m, [1.6, 0.9]) {
+                    continue;
+                }
+                self.put(Furniture::Table, m, [1.2, 0.9, 0.78], To::Front);
+                count += 1;
+                for side in [-0.85, 0.85] {
+                    let stool = [m[0] + side, m[1]];
+                    self.put(Furniture::Stool, stool, [0.38, 0.38, 0.46], To::Front);
+                }
+                if self.dice.chance(guests) {
+                    self.person([m[0], m[1] + 0.8], To::Front);
+                }
+                self.keep_free(m, [1.5, 0.85]);
+            }
+        }
+    }
+
+    /// Shelves along a line, as many as fit.
+    fn shelves(&mut self, from: V2, to: V2, looks: To) {
+        const LONG: f32 = 1.8;
+        let d = [to[0] - from[0], to[1] - from[1]];
+        let far = d[0].hypot(d[1]).max(0.01);
+        let mut along = LONG / 2.0;
+        while along + LONG / 2.0 <= far {
+            let m = [from[0] + d[0] / far * along, from[1] + d[1] / far * along];
+            self.put(Furniture::Shelf, m, [LONG, 0.4, 2.55], looks);
+            along += LONG + 0.1;
+        }
+    }
+
+    /// The floor, the ceiling and the outer walls. `doors` are how far along the wall they are, to the right or to the
+    /// back; each moves to the middle of its bay, and that is what comes back.
+    fn shell(&mut self, doors: &[(To, f32)]) -> Vec<(To, V2)> {
+        let (w, d, high) = (self.base.w, self.base.d, self.base.high);
+        let finish = self.finish;
+        let round = self.round;
+        self.stand(
+            Stand::Slab { finish, round },
+            [0.0; 2],
+            [w, d, high],
+            To::Front,
+        );
+        let mut found = vec![];
+        if round {
+            // One door, in the front, before the round wall.
+            for (to, _) in doors {
+                let m = [0.0, -d / 2.0 + 0.12];
+                let door = Stand::Panel(finish, Bay::Door);
+                self.stand(door, m, [2.4, 0.1, high], To::Back);
+                self.keep_free([0.0, -d / 2.0 + 1.3], [0.9, 1.3]);
+                found.push((*to, [0.0, -d / 2.0]));
+            }
+            return found;
+        }
+        for (side, long, out) in [
+            (To::Front, w, d / 2.0),
+            (To::Right, d, w / 2.0),
+            (To::Back, w, d / 2.0),
+            (To::Left, d, w / 2.0),
+        ] {
+            let mut bays = (long / BAY).round().max(1.0);
+            // A door in the middle needs a bay in the middle.
+            let central = doors.iter().any(|(to, at)| *to == side && at.abs() < 0.01);
+            if central && bays % 2.0 == 0.0 {
+                bays += 1.0;
+            }
+            let wide = long / bays;
+            for k in 0..bays as i32 {
+                let along = (k as f32 + 0.5) * wide - long / 2.0;
+                let m = |far: f32| match side {
+                    To::Front => [along, -far],
+                    To::Back => [along, far],
+                    To::Right => [far, along],
+                    To::Left => [-far, along],
+                };
+                let here = |(to, at): &&(To, f32)| *to == side && (at - along).abs() <= wide / 2.0;
+                let door = doors.iter().find(here).is_some();
+                let bay = if door { Bay::Door } else { Bay::Window };
+                // Its front looks into the room.
+                let inward = match side {
+                    To::Front => To::Back,
+                    To::Back => To::Front,
+                    To::Right => To::Left,
+                    To::Left => To::Right,
+                };
+                let panel = Stand::Panel(finish, bay);
+                self.stand(panel, m(out + 0.05), [wide, 0.1, high], inward);
+                if door {
+                    let half = inward.reach(1.8, 2.6);
+                    self.keep_free(m(out - 1.3), half);
+                    found.push((side, m(out)));
+                }
+            }
+        }
+        found
+    }
+
+    /// A flight of stairs, with its foot in front. `rises` when it goes up from here.
+    fn flight(&mut self, m: V2, [w, d]: V2, to: To, rises: bool) {
+        let finish = self.finish;
+        let stairs = Stand::Flight { up: rises, finish };
+        self.stand(stairs, m, [w, d, self.base.high], to);
+        self.keep_free(m, to.reach(w, d));
+        let front = |far: f32| {
+            let [u, v] = to.way();
+            [m[0] + u * (d / 2.0 + far), m[1] + v * (d / 2.0 + far)]
+        };
+        self.keep_free(front(0.9), to.reach(w, 1.8));
+        let flight = Flight {
+            line: self.at(front(-0.35)),
+            into: self.way(to.way().map(|v| -v)),
+            half: w / 2.0,
+            stand: (self.at(front(1.1)), self.yaw(to.way())),
+        };
+        if rises {
+            self.up.push(flight);
+        } else {
+            self.down.push(flight);
+        }
+    }
+
+    fn done(self, id: String, name: String, kind: String) -> Room {
+        let base = &self.base;
+        Room {
+            id,
+            name,
+            kind,
+            solids: Solids::new(&self.things),
+            people: self.people,
+            marks: self.marks,
+            away: self.away,
+            round: self.round,
+            house: Thing {
+                w: base.w + 2.0 * WALL,
+                d: base.d + 2.0 * WALL,
+                ..self.base
+            },
+            things: self.things,
+        }
+    }
+}
+
+/// A door of a building from the street: the middle of it, and the way out of it.
+type Doorway = (V2, V2);
+
+/// What all the floors of one building have in common.
+struct Building<'a> {
+    spot: &'a Mark,
+    /// The solid thing one sees from outside, with how large it is inside.
+    base: Thing,
+    round: bool,
+    finish: Finish,
+    /// Its doors: which wall, how far along it, and where that is outside.
+    doors: Vec<(To, f32, Doorway)>,
+    name: String,
+}
+
+/// Opens every great building of a town that the Atlas has the inside of.
+pub(crate) fn open(r: &mut Raising<'_>, spots: &[Mark]) -> Vec<Room> {
+    let mut out: Vec<Room> = vec![];
+    let behind = |s: &Mark| r.sides.behind(&r.layout.id, &s.id).is_some();
+    if !spots.iter().any(behind) {
+        return out;
+    }
+    let solids = Solids::new(&r.things);
+    for spot in spots {
+        let Some(side) = r.sides.behind(&r.layout.id, &spot.id) else {
+            continue;
+        };
+        let find = |stand: Stand| {
+            let mut things = r.things.iter();
+            things
+                .find(|t| t.stand == stand && t.source == spot.source)
+                .copied()
+        };
+        let own = |t: &Thing, u: f32, v: f32| {
+            let (s, c) = t.turn.sin_cos();
+            [t.x + u * c - v * s, t.z + u * s + v * c]
+        };
+        let doorway = |t: &Thing, to: To, along: f32| -> Doorway {
+            let [u, v] = to.way();
+            let out = if u == 0.0 { t.d / 2.0 } else { t.w / 2.0 };
+            let m = own(t, u * out + v.abs() * along, v * out + u.abs() * along);
+            let far = own(
+                t,
+                u * (out + 1.0) + v.abs() * along,
+                v * (out + 1.0) + u.abs() * along,
+            );
+            (m, [far[0] - m[0], far[1] - m[1]])
+        };
+        let within = |t: &Thing, high: f32| Thing {
+            w: t.w - 2.0 * WALL,
+            d: t.d - 2.0 * WALL,
+            high,
+            ..*t
+        };
+        let all = [To::Front, To::Right, To::Back, To::Left];
+        let name = spot.name.clone();
+        let mut buildings: Vec<(Building<'_>, Side)> = vec![];
+        if let Some(t) = find(Stand::Embassy) {
+            let building = Building {
+                spot,
+                base: within(&t, 3.0),
+                round: false,
+                finish: Finish::Black,
+                doors: vec![(To::Front, 0.0, doorway(&t, To::Front, 0.0))],
+                name,
+            };
+            buildings.push((building, side.clone()));
+        } else if let Some(t) = find(Stand::Palace) {
+            let building = Building {
+                spot,
+                base: within(&t, 3.4),
+                round: false,
+                finish: Finish::Black,
+                doors: all.map(|to| (to, 0.0, doorway(&t, to, 0.0))).into(),
+                name,
+            };
+            buildings.push((building, side.clone()));
+        } else if let (Some(t), Some(tower)) = (find(Stand::BrickCastle), find(Stand::BrickTower)) {
+            let building = Building {
+                spot,
+                base: within(&t, 3.4),
+                round: false,
+                finish: Finish::Brick,
+                doors: vec![(To::Front, 0.0, doorway(&tower, To::Front, 0.0))],
+                name,
+            };
+            buildings.push((building, side.clone()));
+        } else if let Some(t) = find(Stand::CastleHouse) {
+            buildings = castle(r, spot, side, &t, &doorway, &within);
+        }
+        for (building, side) in buildings {
+            let first = out.len();
+            let rooms = raise(r, &solids, &building, &side, first);
+            out.extend(rooms);
+        }
+    }
+    out
+}
+
+/// Sanbi Castle: the house, and the three towers, through the doors that the plan of its grounds has.
+fn castle<'a>(
+    r: &Raising<'_>,
+    spot: &'a Mark,
+    grounds: &Side,
+    house: &Thing,
+    doorway: &dyn Fn(&Thing, To, f32) -> Doorway,
+    within: &dyn Fn(&Thing, f32) -> Thing,
+) -> Vec<(Building<'a>, Side)> {
+    let mut doors = vec![];
+    for to in [To::Front, To::Back] {
+        for part in DOORS {
+            let bays = (house.w / BAY).round();
+            let along = (((part * bays).floor() + 0.5) / bays - 0.5) * house.w;
+            doors.push((to, along, doorway(house, to, along)));
+        }
+    }
+    let mut out = vec![];
+    let ways = r.sides.doors.iter().filter(|d| d.view == grounds.id);
+    for door in ways {
+        let Some(side) = r.sides.side(&door.to) else {
+            continue;
+        };
+        if side.side == "floor" && out.is_empty() {
+            let building = Building {
+                spot,
+                base: within(house, house.high / 2.0 - 0.2),
+                round: false,
+                finish: Finish::White,
+                doors: doors.clone(),
+                name: spot.name.clone(),
+            };
+            out.push((building, side.clone()));
+        }
+        if side.side == "tower" {
+            // The towers stand in a row, as on the plan, where the house has its middle at 320.
+            let x = house.x + (door.at.map_or(320.0, |a| a[0]) - 320.0) * crate::castle::UNIT;
+            let towers = r.things.iter().filter(|t| t.stand == Stand::CastleTower);
+            let near = |t: &&Thing| (t.x - x).abs();
+            let Some(t) = towers.min_by(|a, b| near(a).total_cmp(&near(b))) else {
+                continue;
+            };
+            let building = Building {
+                spot,
+                base: within(t, 3.6),
+                round: true,
+                finish: Finish::White,
+                doors: vec![(To::Front, 0.0, doorway(t, To::Front, 0.0))],
+                name: door.name.clone().unwrap_or_else(|| spot.name.clone()),
+            };
+            out.push((building, side.clone()));
+        }
+    }
+    out
+}
+
+/// A floor of the Atlas: cut open, or from above.
+enum Level<'a> {
+    Cut(&'a Floor, [f32; 2]),
+    Plan(&'a Side),
+}
+
+/// Raises all the floors of one building that one may go to, and joins them.
+fn raise(
+    r: &mut Raising<'_>,
+    solids: &Solids,
+    b: &Building<'_>,
+    side: &Side,
+    first: usize,
+) -> Vec<Room> {
+    let sides = r.sides;
+    let mut levels: Vec<Level<'_>> = vec![];
+    let mut floors: Vec<&Floor> = sides.floors.iter().filter(|f| f.view == side.id).collect();
+    if floors.is_empty() {
+        // From the first floor up its stairs, one plan after the other.
+        let mut next = Some(side);
+        while let Some(at) = next {
+            levels.push(Level::Plan(at));
+            let up = |d: &&atlas::Door| d.view == at.id && d.id == "up";
+            next = sides.doors.iter().find(up).and_then(|d| sides.side(&d.to));
+        }
+    } else {
+        floors.sort_by_key(|f| f.n);
+        let open = |f: &&Floor| {
+            f.n >= 1 && !matches!(f.access.as_deref(), Some("staff" | "closed" | "danger"))
+        };
+        let wide = floors.iter().find(|f| f.n == 1).map_or([0.0, 1.0], |f| f.x);
+        levels.extend(floors.into_iter().filter(open).map(|f| Level::Cut(f, wide)));
+    }
+    let count = levels.len();
+    let far = r.ground.w as f32 * r.ground.cell + 400.0;
+    let mut storeys: Vec<(Storey, String)> = vec![];
+    for (n, level) in levels.iter().enumerate() {
+        let (name, line, words, view) = match level {
+            Level::Cut(f, _) => (f.name.clone(), f.line, &f.source, &f.view),
+            Level::Plan(s) => {
+                let name = s.name.clone().unwrap_or_else(|| b.name.clone());
+                (name, s.line, &s.source, &s.id)
+            }
+        };
+        let source = r.add_source(Source {
+            part: None,
+            item: view.clone(),
+            label: format!("{name} ({})", b.name),
+            origin: atlas::Origin {
+                line,
+                basis: String::new(),
+                source: words.clone(),
+            },
+            rule: Some("what stands in it, and how deep in the room"),
+            file: Some("drafts/sides.json"),
+        });
+        // The ground floor lies in its building, the others beside the town.
+        let away = if n == 0 {
+            [0.0; 2]
+        } else {
+            [(first + n) as f32 * far, 0.0]
+        };
+        let mut storey = Storey {
+            base: Thing {
+                x: b.base.x + away[0],
+                z: b.base.z + away[1],
+                source,
+                ..b.base
+            },
+            round: b.round,
+            away,
+            finish: b.finish,
+            source,
+            things: vec![],
+            taken: vec![],
+            marks: vec![],
+            people: vec![],
+            up: vec![],
+            down: vec![],
+            dice: r.dice(&format!("{}/{view}/{n}", b.spot.id)),
+        };
+        let doors: Vec<(To, f32)> = match n {
+            0 => b.doors.iter().map(|(to, along, _)| (*to, *along)).collect(),
+            _ => vec![],
+        };
+        let found = storey.shell(&doors);
+        let (up, down) = (n + 1 < count, n > 0);
+        match level {
+            Level::Cut(f, wide) => cut(&mut storey, sides, f, *wide, up, down),
+            Level::Plan(s) => plan(&mut storey, sides, s, up, down),
+        }
+        for (to, m) in found {
+            let outside = b.doors.iter().filter(|d| d.0 == to);
+            let near = |d: &&(To, f32, Doorway)| (d.1 - along_of(to, m)).abs();
+            let Some((_, _, door)) = outside.min_by(|a, b| near(a).total_cmp(&near(b))) else {
+                continue;
+            };
+            join_street(r, solids, &storey, to, m, *door, &b.name);
+        }
+        storeys.push((storey, name));
+    }
+    for n in 1..storeys.len() {
+        let (low, high) = (&storeys[n - 1], &storeys[n]);
+        for (from, to, kind, name) in [
+            (&low.0.up, &high.0.down, "stairs-up", &high.1),
+            (&high.0.down, &low.0.up, "stairs-down", &low.1),
+        ] {
+            for (k, flight) in from.iter().enumerate() {
+                let Some(there) = to.get(k).or(to.first()) else {
+                    continue;
+                };
+                let source = if kind == "stairs-up" {
+                    low.0.source
+                } else {
+                    high.0.source
+                };
+                r.passages.push(Passage {
+                    kind,
+                    name: name.clone(),
+                    at: flight.line,
+                    way: flight.into,
+                    half: flight.half,
+                    to: there.stand,
+                    hours: CLIMB,
+                    source,
+                });
+            }
+        }
+    }
+    let rooms = storeys.into_iter().enumerate().map(|(n, (storey, name))| {
+        let id = match &levels[n] {
+            Level::Cut(f, _) => format!("{}/{}", b.spot.id, f.n),
+            Level::Plan(s) => format!("{}/{}", b.spot.id, s.id),
+        };
+        storey.done(id, name, "inside".into())
+    });
+    rooms.collect()
+}
+
+fn along_of(to: To, m: V2) -> f32 {
+    match to {
+        To::Front | To::Back => m[0],
+        To::Right | To::Left => m[1],
+    }
+}
+
+/// The two passages of a front door.
+fn join_street(
+    r: &mut Raising<'_>,
+    solids: &Solids,
+    s: &Storey,
+    to: To,
+    m: V2,
+    (door, out): Doorway,
+    name: &str,
+) {
+    let step = |far: f32| [door[0] + out[0] * far, door[1] + out[1] * far];
+    // Where one stands outside: past whatever the walls have in front of them.
+    let free = |far: f32| {
+        let p = step(far);
+        solids.clear(p, BODY) && r.ground.at(p[0], p[1]).walkable()
+    };
+    let Some(line) = (3..12).map(|k| k as f32 * 0.25).find(|f| free(*f)) else {
+        return;
+    };
+    if !free(line + 1.2) {
+        return;
+    }
+    let inward = to.way().map(|v| -v);
+    let inner = |far: f32| s.at([m[0] + inward[0] * far, m[1] + inward[1] * far]);
+    r.passages.push(Passage {
+        kind: "indoors",
+        name: name.into(),
+        at: step(line + 0.25),
+        way: out.map(|v| -v),
+        half: match s.finish {
+            Finish::Black => 2.1,
+            Finish::Brick => 1.8,
+            _ => 1.3,
+        },
+        to: (inner(1.6), s.yaw(inward)),
+        hours: 0.0,
+        source: s.source,
+    });
+    r.passages.push(Passage {
+        kind: "outdoors",
+        name: name.into(),
+        at: inner(0.6),
+        way: s.way(to.way()),
+        half: 1.0,
+        to: (step(line + 1.2), out[0].atan2(-out[1])),
+        hours: 0.0,
+        source: s.source,
+    });
+}
+
+/// A floor of a building that is cut open: the Atlas says what stands on it and how far to the right.
+fn cut(s: &mut Storey, sides: &atlas::Sides, floor: &Floor, wide: [f32; 2], up: bool, down: bool) {
+    let (w, d, high) = (s.base.w, s.base.d, s.base.high);
+    let (back, right) = (d / 2.0, w / 2.0);
+    let middle = (wide[0] + wide[1]) / 2.0;
+    let place = |x: f32| (x - middle) / (wide[1] - wide[0]) * w;
+    let wall = |s: &mut Storey, m: V2, long: f32, to: To| {
+        let panel = Stand::Panel(s.finish, Bay::Plain);
+        s.stand(panel, m, [long, THIN, high], to);
+        s.keep_free(m, to.reach(long, THIN));
+    };
+    if s.finish == Finish::Black {
+        // The stairs are "right in the middle", "like a spiral shape, but with hard corners" (the World Lore, City.md).
+        const HALF: f32 = 2.2;
+        for u in [-HALF, 0.0, HALF] {
+            wall(s, [u, 0.0], 2.0 * HALF, To::Right);
+        }
+        wall(s, [0.0, HALF], 2.0 * HALF, To::Front);
+        // Pillars in a hall as wide as the palace's.
+        if w > 26.0 {
+            for (i, j) in (0..16).map(|k| (k % 4, k / 4)) {
+                let m = [i, j].map(|n| (n as f32 - 1.5) * w / 4.0);
+                let pillar = Stand::Panel(s.finish, Bay::Plain);
+                s.stand(pillar, m, [1.1, 1.1, high], To::Front);
+                s.keep_free(m, [0.6, 0.6]);
+            }
+            s.put(
+                Furniture::Rug,
+                [0.0, -back * 0.55],
+                [3.0, back * 0.7, 0.02],
+                To::Front,
+            );
+        }
+        for (u, there, rises) in [(-HALF / 2.0, up, true), (HALF / 2.0, down, false)] {
+            if there {
+                let size = [HALF - THIN, 2.0 * HALF - THIN];
+                s.flight([u, 0.0], size, To::Front, rises);
+            } else {
+                wall(s, [u, -HALF + THIN / 2.0], HALF, To::Front);
+            }
+        }
+    } else {
+        // On the left, one flight beside the other.
+        for (v, there, rises) in [(back - 1.1, up, true), (-back + 1.1, down, false)] {
+            if there {
+                s.flight([-right + 2.6, v], [2.0, 5.0], To::Right, rises);
+            }
+        }
+    }
+    let dots = sides.points.iter().filter(|p| p.view == floor.view);
+    let dots = dots.filter(|p| (p.at[1] - floor.y).abs() < 2.0 && p.kind == "landmark");
+    for dot in dots {
+        let u = place(dot.at[0]);
+        let name = dot.name.as_deref().unwrap_or(&dot.id);
+        let side = if u < 0.0 { To::Right } else { To::Left };
+        let wall_side = if u < 0.0 { -right } else { right };
+        let near_wall = u.abs() > right * 0.55;
+        // A desk stands at the wall on its side of the floor when it is near one, and else at the back.
+        let desk = |s: &mut Storey, long: f32| {
+            let m = if near_wall {
+                [wall_side - wall_side.signum() * 2.0, back * 0.25]
+            } else {
+                [u, back - 2.0]
+            };
+            let to = if near_wall { side } else { To::Front };
+            s.desk(m, to, long, true);
+            m
+        };
+        let m = match dot.id.as_str() {
+            "quest-boards" | "treaty" => {
+                let (what, long) = if dot.id == "treaty" {
+                    (Furniture::Blackboard, 4.2)
+                } else {
+                    (Furniture::Quests, 3.0)
+                };
+                let m = [u, back - 0.08];
+                s.put(what, m, [long, 0.12, 2.5], To::Front);
+                s.keep_free([u, back - 0.8], [long / 2.0, 0.7]);
+                s.person([u - 0.6, back - 1.8], To::Back);
+                [u, back - 1.2]
+            }
+            "lounge" => {
+                let [u0, u1] = [2.6, right - 0.4];
+                s.tables([u0, -back + 0.6, u1, back - 3.0], 16, 0.6);
+                [u, -back * 0.3]
+            }
+            "library" => {
+                for k in 0..3 {
+                    let v = back - 1.0 - k as f32 * 2.0;
+                    let long = right * 0.42;
+                    s.shelves([u - long / 2.0, v], [u + long / 2.0, v], To::Front);
+                }
+                [u, back - 2.0]
+            }
+            "contract-room" => {
+                let table = [u, back * 0.35];
+                s.put(Furniture::Rug, table, [4.6, 3.6, 0.02], To::Front);
+                s.tables([u - 1.5, table[1] - 1.2, u + 1.5, table[1] + 1.2], 1, 1.0);
+                s.put(
+                    Furniture::Blackboard,
+                    [u, back - 0.08],
+                    [3.0, 0.12, 2.5],
+                    To::Front,
+                );
+                table
+            }
+            "administration" | "offices" => {
+                for v in [-0.55, 0.0, 0.55] {
+                    let m = [wall_side - wall_side.signum() * 2.0, back * v];
+                    s.desk(m, side, 1.8, true);
+                }
+                [wall_side - wall_side.signum() * 3.0, 0.0]
+            }
+            "winga-mail" => {
+                s.shelves([-right + 0.4, back - 0.25], [-2.4, back - 0.25], To::Front);
+                let m = [u, back - 2.2];
+                s.desk(m, To::Front, 3.2, false);
+                for k in 0..5 {
+                    let v = -back + 1.0 + k as f32 * 1.4;
+                    let crate_at = [-right + 0.6, v];
+                    s.put(Furniture::Crate, crate_at, [0.8, 0.8, 0.8], To::Right);
+                }
+                m
+            }
+            "fireplace" => {
+                let m = [u, back - 0.4];
+                s.put(Furniture::Hearth, m, [3.0, 0.8, high], To::Front);
+                s.put(Furniture::Rug, [u, back - 2.4], [3.6, 2.6, 0.02], To::Front);
+                s.keep_free([u, back - 1.6], [1.5, 0.8]);
+                [u, back - 1.8]
+            }
+            "bar" => {
+                let m = [u, back - 2.0];
+                s.desk(m, To::Front, 6.4, true);
+                for k in 0..5 {
+                    let stool = [u - 2.4 + k as f32 * 1.2, back - 2.8];
+                    s.put(Furniture::Stool, stool, [0.38, 0.38, 0.7], To::Front);
+                }
+                s.tables([4.0, -back + 1.0, right - 0.6, back - 4.0], 8, 0.6);
+                m
+            }
+            "feast-table" => {
+                long_table(s, [u, 0.0], (right * 0.8).min(14.0), To::Front);
+                [u, -1.6]
+            }
+            "toilets" => {
+                for k in 0..4 {
+                    let m = [u - 2.4 + k as f32 * 1.6, back - 0.4];
+                    s.put(Furniture::Stool, m, [0.6, 0.6, 0.5], To::Front);
+                }
+                wall(s, [u, back - 2.2], 4.8, To::Front);
+                [u, back - 2.8]
+            }
+            "courtroom" => {
+                s.put(
+                    Furniture::Blackboard,
+                    [u, back - 0.08],
+                    [4.0, 0.12, 2.5],
+                    To::Front,
+                );
+                s.desk([u - 2.2, back - 2.2], To::Front, 3.4, false);
+                s.desk([u + 2.2, back - 2.2], To::Front, 3.4, false);
+                for k in 0..3 {
+                    for side in [-2.0, 2.0] {
+                        let bench = [u + side, 0.6 - k as f32 * 1.6];
+                        s.put(Furniture::Stool, bench, [3.0, 0.5, 0.46], To::Back);
+                    }
+                }
+                [u, back - 3.4]
+            }
+            "scientist" => {
+                let m = [u, back - 2.0];
+                s.desk(m, To::Front, 3.0, true);
+                s.shelves([u - 3.0, -back + 0.3], [u + 3.0, -back + 0.3], To::Back);
+                m
+            }
+            "farm-king" | "alcohol-king" => {
+                let m = [u, back - 1.4];
+                s.put(Furniture::Rug, [u, back - 2.2], [5.0, 4.0, 0.02], To::Front);
+                s.put(Furniture::Bed, m, [2.2, 2.0, 0.6], To::Right);
+                s.person([u + 1.8, back - 2.6], To::Front);
+                for k in 0..4 {
+                    let barrel = [u - 1.6 + k as f32 * 1.0, -back + 0.6];
+                    s.put(Furniture::Barrel, barrel, [0.8, 0.8, 1.0], To::Front);
+                }
+                [u, back - 2.8]
+            }
+            _ => desk(s, 2.8),
+        };
+        s.mark(name, m);
+    }
+    // Whoever keeps the door.
+    if floor.n == 1 {
+        for u in [-2.0, 2.0] {
+            s.person([u, -back + 0.6], To::Back);
+        }
+    }
+}
+
+/// One long table with a stool every metre on both sides, along the wall that `to` looks at.
+fn long_table(s: &mut Storey, m: V2, long: f32, to: To) {
+    let [au, av] = to.reach(1.0, 0.0).map(|v| v * 2.0);
+    let half = to.reach(long + 1.2, 4.0);
+    s.put(Furniture::Rug, m, [long + 1.6, 4.6, 0.02], to);
+    s.put(Furniture::Table, m, [long, 1.4, 0.78], to);
+    let count = (long / 1.1).floor() as i32;
+    for k in 0..count {
+        let along = (k as f32 + 0.5) / count as f32 * long - long / 2.0;
+        for side in [-1.0, 1.0] {
+            let stool = [m[0] + au * along + av * side, m[1] + av * along + au * side];
+            s.put(Furniture::Stool, stool, [0.4, 0.4, 0.46], to);
+        }
+    }
+    for (side, looks) in [(-1.0, 0), (1.0, 1)] {
+        let far = (long / 2.0 + 1.1) * side;
+        let looks = [To::Right, To::Left, To::Back, To::Front][looks + 2 * usize::from(av > 0.5)];
+        s.person([m[0] + au * far, m[1] + av * far], looks);
+    }
+    s.keep_free(m, half);
+}
+
+/// A floor from above: its rooms with their outlines, and where one opens into the next.
+fn plan(s: &mut Storey, sides: &atlas::Sides, side: &Side, up: bool, down: bool) {
+    let rooms: Vec<&Chamber> = sides.rooms.iter().filter(|c| c.view == side.id).collect();
+    let corners = || rooms.iter().flat_map(|c| c.area.iter().copied());
+    let low = corners().fold([f32::MAX; 2], |a, p| [a[0].min(p[0]), a[1].min(p[1])]);
+    let high = corners().fold([f32::MIN; 2], |a, p| [a[0].max(p[0]), a[1].max(p[1])]);
+    let (w, d) = (s.base.w, s.base.d);
+    let scale = [w / (high[0] - low[0]), d / (high[1] - low[1])];
+    let place = |p: V2| {
+        [
+            (p[0] - (low[0] + high[0]) / 2.0) * scale[0],
+            (p[1] - (low[1] + high[1]) / 2.0) * scale[1],
+        ]
+    };
+    let ways: Vec<V2> = sides
+        .joins
+        .iter()
+        .filter(|j| j.view == side.id)
+        .map(|j| place(j.at))
+        .collect();
+    partitions(s, &rooms, &place, &ways);
+    for m in &ways {
+        s.keep_free(*m, [1.3, 1.3]);
+    }
+    if s.round {
+        // Against the wall behind, as on the plan of the South Tower's third floor.
+        let m = [w * 0.27, -d * 0.2];
+        if up || down {
+            s.flight(m, [1.5, 3.2], To::Back, up);
+        }
+    } else {
+        // One flight on each side of the atrium, around its open middle.
+        for u in [-1.0, 1.0] {
+            if up || down {
+                let m = [u * w * 0.12, -d * 0.02];
+                s.flight(m, [2.6, 8.0], To::Front, up);
+            }
+        }
+    }
+    for c in &rooms {
+        let area: Vec<V2> = c.area.iter().map(|p| place(*p)).collect();
+        let min = area
+            .iter()
+            .fold([f32::MAX; 2], |a, p| [a[0].min(p[0]), a[1].min(p[1])]);
+        let max = area
+            .iter()
+            .fold([f32::MIN; 2], |a, p| [a[0].max(p[0]), a[1].max(p[1])]);
+        let m = [(min[0] + max[0]) / 2.0, (min[1] + max[1]) / 2.0];
+        furnish(s, &c.kind, [min[0], min[1], max[0], max[1]], &|p| {
+            inside(&area, p)
+        });
+        s.mark(&c.name, m);
+    }
+}
+
+/// The walls between the rooms: every edge of an outline that isn't an outer wall, once, with its doorways left open.
+fn partitions(s: &mut Storey, rooms: &[&Chamber], place: &dyn Fn(V2) -> V2, ways: &[V2]) {
+    let (w, d, high) = (s.base.w / 2.0, s.base.d / 2.0, s.base.high);
+    // Whether it goes to the back, where it lies across that, and from where to where.
+    let mut walls: Vec<(bool, f32, f32, f32)> = vec![];
+    for c in rooms {
+        for (k, p) in c.area.iter().enumerate() {
+            let q = c.area[(k + 1) % c.area.len()];
+            let (p, q) = (place(*p), place(q));
+            let deep = (p[0] - q[0]).abs() < 0.05;
+            if !deep && (p[1] - q[1]).abs() > 0.05 {
+                continue; // a piece of the round wall
+            }
+            let (across, most) = if deep { (p[0], w) } else { (p[1], d) };
+            if across.abs() > most - 0.6 {
+                continue;
+            }
+            let (from, to) = if deep { (p[1], q[1]) } else { (p[0], q[0]) };
+            let (from, to) = (from.min(to), from.max(to));
+            // The room on the other side draws the same wall, a little farther over.
+            let same = |o: &&mut (bool, f32, f32, f32)| {
+                o.0 == deep && (o.1 - across).abs() < 1.8 && o.2 <= to + 0.5 && o.3 >= from - 0.5
+            };
+            if let Some(o) = walls.iter_mut().find(same) {
+                (o.2, o.3) = (o.2.min(from), o.3.max(to));
+            } else {
+                walls.push((deep, across, from, to));
+            }
+        }
+    }
+    let finish = s.finish;
+    for (deep, across, from, to) in walls {
+        let mut at = from - THIN / 2.0;
+        let end = to + THIN / 2.0;
+        let mut gaps: Vec<f32> = ways
+            .iter()
+            .map(|m| if deep { (m[0], m[1]) } else { (m[1], m[0]) })
+            .filter(|(a, b)| (a - across).abs() < 1.8 && *b > from && *b < to)
+            .map(|(_, b)| b)
+            .collect();
+        gaps.sort_by(f32::total_cmp);
+        for (stop, next) in gaps
+            .iter()
+            .map(|g| (g - OPENING, g + OPENING))
+            .chain([(end, end)])
+        {
+            if stop - at > 0.05 {
+                let m = (at + stop) / 2.0;
+                let m = if deep { [across, m] } else { [m, across] };
+                let way = if deep { To::Right } else { To::Front };
+                let panel = Stand::Panel(finish, Bay::Plain);
+                s.stand(panel, m, [stop - at, THIN, high], way);
+                s.keep_free(m, way.reach(stop - at, THIN));
+            }
+            at = next;
+        }
+        // Over a doorway the wall goes on.
+        for g in gaps {
+            let m = if deep { [across, g] } else { [g, across] };
+            let way = if deep { To::Right } else { To::Front };
+            let lintel = Stand::Panel(finish, Bay::Lintel);
+            s.stand(lintel, m, [2.0 * OPENING, THIN, high], way);
+        }
+    }
+}
+
+/// What stands in a room, by its kind.
+fn furnish(s: &mut Storey, kind: &str, [u0, v0, u1, v1]: [f32; 4], holds: &dyn Fn(V2) -> bool) {
+    let m = [(u0 + u1) / 2.0, (v0 + v1) / 2.0];
+    let (w, d) = (u1 - u0, v1 - v0);
+    let outer = u1 > s.base.w / 2.0 - 0.5;
+    let high = s.base.high;
+    match kind {
+        "kitchen" => {
+            s.put(
+                Furniture::Hearth,
+                [u1 - 0.45, m[1]],
+                [2.4, 0.8, high],
+                To::Left,
+            );
+            s.shelves([u0 + 1.0, v0 + 0.25], [m[0], v0 + 0.25], To::Back);
+            s.desk([m[0], m[1] - 0.6], To::Left, 3.2, false);
+            s.put(
+                Furniture::Counter,
+                [m[0] - 3.0, v1 - 0.7],
+                [4.0, 0.8, 1.0],
+                To::Front,
+            );
+            s.put(
+                Furniture::Barrel,
+                [u1 - 0.7, v0 + 0.7],
+                [0.8, 0.8, 1.0],
+                To::Left,
+            );
+        }
+        "parlor" => {
+            // "It has a bar with an alcohol cabinet behind it" (the World Lore, Kingdoms.md).
+            s.desk([u1 - 5.0, v1 - 2.0], To::Front, 4.4, true);
+            for k in 0..4 {
+                let stool = [u1 - 6.5 + k as f32, v1 - 2.8];
+                s.put(Furniture::Stool, stool, [0.38, 0.38, 0.7], To::Front);
+            }
+            if outer {
+                s.put(
+                    Furniture::Hearth,
+                    [u1 - 0.45, v0 + 2.6],
+                    [2.4, 0.8, high],
+                    To::Left,
+                );
+            }
+            s.put(
+                Furniture::Rug,
+                [m[0] - 2.0, m[1]],
+                [5.6, 4.0, 0.02],
+                To::Front,
+            );
+            s.tables([u0 + 1.4, v0 + 1.2, u1 - 3.6, v1 - 3.2], 4, 0.6);
+        }
+        "storage" => {
+            s.shelves([u0 + 0.6, v0 + 0.25], [u1 - 0.6, v0 + 0.25], To::Back);
+            for _ in 0..90 {
+                let p = [
+                    s.dice.between(u0 + 0.6, u1 - 0.6),
+                    s.dice.between(v0 + 1.8, v1 - 0.6),
+                ];
+                // Along the walls, with the middle left free.
+                let edge = (p[0] - u0).min(u1 - p[0]).min(v1 - p[1]);
+                if !holds(p) || edge > 2.2 {
+                    continue;
+                }
+                let barrel = s.dice.chance(0.4);
+                let what = if barrel {
+                    Furniture::Barrel
+                } else {
+                    Furniture::Crate
+                };
+                s.put(what, p, [0.85, 0.85, 0.9], To::Front);
+            }
+        }
+        "bathroom" => {
+            s.put(Furniture::Tub, [u0 + 1.3, m[1]], [2.0, 1.1, 0.6], To::Right);
+        }
+        "dining" => {
+            long_table(s, m, d * 0.62, To::Right);
+            s.shelves([u0 + 0.25, v0 + 2.0], [u0 + 0.25, v1 - 2.0], To::Right);
+        }
+        "office" => {
+            s.put(Furniture::Rug, m, [6.0, 4.4, 0.02], To::Front);
+            s.desk([u1 - 3.4, m[1]], To::Left, 2.6, false);
+            s.shelves([m[0] - 2.0, v0 + 0.3], [u1 - 3.0, v0 + 0.3], To::Back);
+            for v in [-1.0, 1.0] {
+                let stool = [u1 - 5.2, m[1] + v];
+                s.put(Furniture::Stool, stool, [0.5, 0.5, 0.5], To::Right);
+            }
+        }
+        "lab" => {
+            s.desk([0.0, 0.6], To::Front, 3.0, false);
+            for (u, to) in [(u0 + 1.4, To::Right), (u1 - 1.4, To::Left)] {
+                s.put(Furniture::Shelf, [u, m[1]], [2.4, 0.4, 2.55], to);
+            }
+            s.put(
+                Furniture::Shelf,
+                [0.0, v1 - 0.9],
+                [3.2, 0.4, 2.55],
+                To::Front,
+            );
+        }
+        "bedroom" => {
+            s.put(Furniture::Rug, m, [w * 0.6, d * 0.5, 0.02], To::Front);
+            s.put(Furniture::Bed, [m[0], v1 - 1.9], [2.1, 1.6, 0.6], To::Right);
+        }
+        _ if s.round => {
+            s.put(Furniture::Rug, m, [w * 0.45, d * 0.35, 0.02], To::Front);
+            s.person([m[0] - 1.2, m[1]], To::Front);
+            s.tables([u0 + 1.6, v0 + 3.0, u1 - 1.6, v1 - 1.6], 3, 0.6);
+            s.put(
+                Furniture::Shelf,
+                [0.0, v1 - 0.9],
+                [3.0, 0.4, 2.55],
+                To::Front,
+            );
+        }
+        _ => {
+            // The atrium: a carpet in the middle, between the stairs.
+            s.put(
+                Furniture::Rug,
+                m,
+                [(w * 0.3).min(9.0), d * 0.4, 0.02],
+                To::Front,
+            );
+            for (u, to) in [(u0 + 1.2, To::Right), (u1 - 1.2, To::Left)] {
+                s.person([u, v0 + 2.0], to);
+            }
+        }
+    }
+}

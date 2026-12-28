@@ -73,6 +73,7 @@ pub fn pack(atlas: &Path, to: &Path) -> Result<(), String> {
         "sky": files.sky()?,
         "calendar": files.calendar()?,
         "names": world.names(),
+        "sides": files.sides(),
         "metres_per_pixel": world.metres_per_pixel(),
     });
     write(to, "country.json", &country)?;

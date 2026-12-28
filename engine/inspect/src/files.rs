@@ -1,7 +1,8 @@
 //! The Atlas's files on this computer: a clone of the Atlas, or this repository's copy, which has the same folders.
 
 use atlas::{
-    Calendar, Layout, Looks, Paths, Scenery, Sky, TravelRules, View, Weathers, WorldMap, Zones,
+    Calendar, Layout, Looks, Paths, Scenery, Sides, Sky, TravelRules, View, Weathers, WorldMap,
+    Zones,
 };
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -18,11 +19,13 @@ impl Files {
         let words = |e: atlas::Refused| e.to_string();
         let (scenery, looks) = ("drafts/scenery.json", "drafts/pixel.json");
         let world = "world/world-map.json";
+        let sides = "drafts/sides.json";
         Ok(Files {
             country: Country {
                 scenery: Scenery::read(scenery, &read(scenery)?).map_err(words)?,
                 looks: Looks::read(looks, &read(looks)?).map_err(words)?,
                 names: WorldMap::read(world, &read(world)?).map_err(words)?.names(),
+                sides: Sides::read(sides, &read(sides)?).map_err(words)?,
             },
             folder: folder.into(),
         })
@@ -43,6 +46,10 @@ impl Files {
     /// One of the files, as text.
     pub fn text(&self, file: &str) -> Result<String, String> {
         read(&self.folder.join(file))
+    }
+
+    pub fn sides(&self) -> &Sides {
+        &self.country.sides
     }
 
     pub fn world(&self) -> Result<WorldMap, String> {

@@ -79,7 +79,7 @@ impl Town {
     /// Everybody within `far` metres of a spot: `seconds` after the visit began, at an `hour` of the day.
     pub fn people(&self, from: V2, far: f32, seconds: f64, hour: f32) -> Vec<Person> {
         if let Some(room) = self.room_at(from) {
-            return vec![self.rooms[room].keeper];
+            return self.rooms[room].people.clone();
         }
         let mut found = vec![];
         let awake = out(hour);

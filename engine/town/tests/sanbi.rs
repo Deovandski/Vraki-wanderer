@@ -1,7 +1,7 @@
 //! Sanbi, raised from the Atlas's own file: where every walk begins, and what changes when one of its streets moves
 //! (docs/decisions/04-names-not-dice.md).
 
-use atlas::{Layout, Looks, Scenery, WorldMap};
+use atlas::{Layout, Looks, Scenery, Sides, WorldMap};
 use std::collections::HashMap;
 use std::path::PathBuf;
 use town::{Country, Stand, Thing, Town, raise};
@@ -20,6 +20,7 @@ fn country() -> Country {
         names: WorldMap::read("map", &read("world/world-map.json"))
             .unwrap()
             .names(),
+        sides: Sides::read("sides", &read("drafts/sides.json")).unwrap(),
     }
 }
 

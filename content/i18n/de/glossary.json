@@ -8,10 +8,16 @@
   "Deovandski Skibinski Junior",
   "A.G.",
   "GitHub",
-  "MIT"
+  "MIT",
+  "Vraki Wanderer",
+  "Vraki Atlas",
+  "Rust",
+  "WebGL 2"
  ],
  "names": {
-  "The Prosperity Treaty": "der Wohlstandsvertrag"
+  "The Prosperity Treaty": "der Wohlstandsvertrag",
+  "Sanbi Castle": "Burg Sanbi",
+  "Sanbi's Fountain": "Brunnen von Sanbi"
  },
  "terms": {
   "Vraki typeface": "Vraki-Schrift",
@@ -19,6 +25,8 @@
   "converter": "Konverter",
   "Settings": "Einstellungen",
   "Text size": "Textgröße",
-  "Language": "Sprache"
+  "Language": "Sprache",
+  "debug screen": "Debug-Bildschirm",
+  "embassy": "Botschaft"
  }
 }

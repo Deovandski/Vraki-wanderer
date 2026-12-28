@@ -8,7 +8,11 @@
   "Deovandski Skibinski Junior",
   "A.G.",
   "GitHub",
-  "MIT"
+  "MIT",
+  "Vraki Wanderer",
+  "Vraki Atlas",
+  "Rust",
+  "WebGL 2"
  ],
  "names": {
   "Vraki": "فراكي",
@@ -16,7 +20,14 @@
   "Ganyrami": "غانيرامي",
   "Paulin": "باولين",
   "Harry": "هاري",
-  "The Prosperity Treaty": "معاهدة الرخاء"
+  "The Prosperity Treaty": "معاهدة الرخاء",
+  "Sanbi": "سانبي",
+  "Forway": "فورواي",
+  "Gandew": "غانديو",
+  "Tolerideme": "توليريديمي",
+  "Sting": "ستينغ",
+  "Sanbi Castle": "قلعة سانبي",
+  "Sanbi's Fountain": "نافورة سانبي"
  },
  "terms": {
   "Vraki typeface": "خط فراكي الطباعي",
@@ -24,6 +35,8 @@
   "converter": "المحوِّل",
   "Settings": "الإعدادات",
   "Text size": "حجم النص",
-  "Language": "اللغة"
+  "Language": "اللغة",
+  "debug screen": "شاشة التنقيح",
+  "embassy": "سفارة"
  }
 }

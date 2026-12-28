@@ -3,37 +3,169 @@
   "en": "Share this page",
   "t": "このページを共有"
  },
+ "040820783920": {
+  "en": "Stairs down to %",
+  "t": "%への下り階段"
+ },
+ "0569968210e0": {
+  "en": "% days",
+  "t": "%日"
+ },
  "09972524c11e": {
   "en": "Previous photo",
   "t": "前の写真"
+ },
+ "0a641f9efdd0": {
+  "en": "Elevator to %",
+  "t": "%へのエレベーター"
+ },
+ "123efa6f7762": {
+  "en": "To-go restaurant",
+  "t": "持ち帰りの食堂"
+ },
+ "13b8fe38a93b": {
+  "en": "Workshop",
+  "t": "工房"
+ },
+ "14e766384812": {
+  "en": "Raising the town…",
+  "t": "町を建てています…"
  },
  "15c61d430df1": {
   "en": "You’re using the installed app.",
   "t": "インストール済みのアプリで見ています。"
  },
+ "1babef5db0c3": {
+  "en": "Stairs up to %",
+  "t": "%への上り階段"
+ },
  "1e50990fb8a1": {
   "en": "Link copied. Paste it anywhere.",
   "t": "リンクをコピーしました。どこにでも貼り付けられます。"
+ },
+ "22fb76e46f64": {
+  "en": "Travel",
+  "t": "旅をする"
+ },
+ "27a20898595d": {
+  "en": "Inside %",
+  "t": "%の中"
+ },
+ "2d8a6f7c3446": {
+  "en": "1 day",
+  "t": "1日"
+ },
+ "31b05e0c12ab": {
+  "en": "Debug screen <kbd class=\"with-keys\">F3</kbd>",
+  "t": "デバッグ画面 <kbd class=\"with-keys\">F3</kbd>"
+ },
+ "3585d7553d86": {
+  "en": "Restaurant",
+  "t": "食堂"
+ },
+ "35a7d3325a57": {
+  "en": "Road",
+  "t": "道"
+ },
+ "369ea1be6998": {
+  "en": "Into the mountain: inside %",
+  "t": "山の中へ：%の中"
  },
  "3cc6e124a8e4": {
   "en": "Text size",
   "t": "文字サイズ"
  },
+ "40c6cfeb3972": {
+  "en": "Out of %",
+  "t": "%から出る"
+ },
  "486acbf65a77": {
   "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/Vraki-wanderer/#privacy\">Privacy</a>.",
   "t": "作者のオリジナルをもとに AI の支援で作られています：<a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/AI-DISCLOSURE.md\">AI に関する開示</a>。<a href=\"/Vraki-wanderer/#privacy\">プライバシー</a>。"
+ },
+ "4c9c67fc6d7b": {
+  "en": "Trail",
+  "t": "小道"
+ },
+ "4e06b21f91e7": {
+  "en": "Full screen <kbd class=\"with-keys\">Enter</kbd>",
+  "t": "全画面 <kbd class=\"with-keys\">Enter</kbd>"
+ },
+ "50b918557025": {
+  "en": "Embassy",
+  "t": "大使館"
  },
  "5442e2b64fa0": {
   "en": "GitHub",
   "t": "GitHub"
  },
+ "55b75f0e4e35": {
+  "en": "Scientist",
+  "t": "科学者"
+ },
+ "569bbd757e1b": {
+  "en": "Market",
+  "t": "市場"
+ },
+ "5701b5f6feaa": {
+  "en": "Gate",
+  "t": "門"
+ },
  "57f5f5efbc59": {
   "en": "Menu",
   "t": "メニュー"
  },
+ "5a0e1818803b": {
+  "en": "Gateway",
+  "t": "門口"
+ },
+ "5ab6355c0191": {
+  "en": "Out to %",
+  "t": "%へ出る"
+ },
+ "612707a71e2e": {
+  "en": "Food stall",
+  "t": "屋台"
+ },
+ "6160d65f747f": {
+  "en": "Camp",
+  "t": "野営地"
+ },
  "62bce9422ff2": {
   "en": "Main",
   "t": "メイン"
+ },
+ "62e7ef74c21e": {
+  "en": "Day %",
+  "t": "%日目"
+ },
+ "6fe15b203e41": {
+  "en": "Swap the Atlas's picture and the engine's ground",
+  "t": "Atlas の絵とエンジンの地面を切り替える"
+ },
+ "70f8bb9a8a53": {
+  "en": "Home",
+  "t": "住まい"
+ },
+ "721f96629429": {
+  "en": "Map <kbd class=\"with-keys\">M</kbd>",
+  "t": "地図 <kbd class=\"with-keys\">M</kbd>"
+ },
+ "7749fd698906": {
+  "en": "List of keys <kbd class=\"with-keys\">H</kbd>",
+  "t": "キー一覧 <kbd class=\"with-keys\">H</kbd>"
+ },
+ "7e05853b70ac": {
+  "en": "Boat to %",
+  "t": "%行きの船"
+ },
+ "850f3d8d0c38": {
+  "en": "Lender",
+  "t": "金貸し"
+ },
+ "8857213d8350": {
+  "en": "Travel <kbd class=\"with-keys\">F</kbd>",
+  "t": "旅をする <kbd class=\"with-keys\">F</kbd>"
  },
  "89b86ab0e66f": {
   "en": "Language",
@@ -43,13 +175,41 @@
   "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT license</a>.",
   "t": "制作：<a href=\"https://github.com/Deovandski\">Deovandski</a>。© 2026 Deovandski Skibinski Junior。コードは <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT ライセンス</a>です。"
  },
+ "8ccf7349a24f": {
+  "en": "Lane",
+  "t": "路地"
+ },
  "8f26c6520d61": {
   "en": "Loading",
   "t": "読み込み中"
  },
+ "8f625382acaa": {
+  "en": "Landmark",
+  "t": "名所"
+ },
+ "9b2c1e90d08f": {
+  "en": "Tribe hut",
+  "t": "部族の小屋"
+ },
  "9e3f4c60afcd": {
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
   "t": "インストールボタンがない？ このページを Chrome で開いて（⋮ → Chrome で開く）、⋮ → アプリをインストール。"
+ },
+ "b08bb4792245": {
+  "en": "A village without a name",
+  "t": "名前のない村"
+ },
+ "b0cbdba7340d": {
+  "en": "Door: %",
+  "t": "扉：%"
+ },
+ "b0e11c035f6d": {
+  "en": "Inn",
+  "t": "宿屋"
+ },
+ "b3e49de14010": {
+  "en": "Sting nest",
+  "t": "スティングの巣"
  },
  "b5608ea73b86": {
   "en": "Stats for nerds",
@@ -58,6 +218,14 @@
  "b7ac1c49db50": {
   "en": "Enlarge",
   "t": "拡大"
+ },
+ "b900c1e34202": {
+  "en": "You are here",
+  "t": "現在地"
+ },
+ "b9b7a907a7da": {
+  "en": "The world, with a dot for every place. The list below has them all.",
+  "t": "世界の地図です。点はそれぞれの場所を示します。下の一覧にすべてあります。"
  },
  "bbfa773e5a63": {
   "en": "Close",
@@ -71,9 +239,25 @@
   "en": "Couldn’t share it here. The address is {url}",
   "t": "ここでは共有できませんでした。アドレスは {url} です"
  },
+ "c0e851221827": {
+  "en": "The days follow the Atlas's roads and boats, a circle a day. Where no road is drawn, they are a guess in a straight line.",
+  "t": "日数は Atlas の道と船に沿って数え、丸一つが一日です。道が描かれていないところは、直線での見積もりです。"
+ },
+ "c5862c2a4dd9": {
+  "en": "What you see: streets, houses and trees in pixel art",
+  "t": "見えるもの：ドット絵の通り、家、木々"
+ },
+ "c6e31145c428": {
+  "en": "Ruin",
+  "t": "廃墟"
+ },
  "c7f73bb54d92": {
   "en": "Settings",
   "t": "設定"
+ },
+ "c96d416e3534": {
+  "en": "Find a place <input type=\"search\" data-walk=\"find\" autocomplete=\"off\" spellcheck=\"false\">",
+  "t": "場所を探す <input type=\"search\" data-walk=\"find\" autocomplete=\"off\" spellcheck=\"false\">"
  },
  "ccd62e5d37a0": {
   "en": "To install it, open this page in Chrome, Edge or Samsung Internet. On iPhone or iPad: Share, then Add to Home Screen.",
@@ -87,6 +271,10 @@
   "en": "Photo",
   "t": "写真"
  },
+ "d0a2b71b903d": {
+  "en": "The map of the town, with an arrow where you stand and a dot for every place. The list below has them all.",
+  "t": "町の地図です。矢印は今いる場所、点はそれぞれの場所を示します。下の一覧にすべてあります。"
+ },
  "d29f9d420fd0": {
   "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
   "t": "ちょっと待ってね<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>"
@@ -95,13 +283,69 @@
   "en": "Want a language added?",
   "t": "追加してほしい言語はありますか？"
  },
+ "d47ec5ed1b35": {
+  "en": "Travel to another place",
+  "t": "別の場所へ旅をする"
+ },
  "d5636c56abfd": {
   "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
   "t": "iPhone・iPad では：共有をタップして、ホーム画面に追加。"
  },
+ "da56f94abdfd": {
+  "en": "Back to the walk <kbd class=\"with-keys\">Esc</kbd>",
+  "t": "散歩に戻る <kbd class=\"with-keys\">Esc</kbd>"
+ },
+ "dc8745ba30be": {
+  "en": "House",
+  "t": "家"
+ },
+ "de5e04489960": {
+  "en": "Trader",
+  "t": "商人"
+ },
+ "e0b827d09c29": {
+  "en": "Watchtower",
+  "t": "見張り塔"
+ },
+ "e0c705d18e3f": {
+  "en": "Walk",
+  "t": "歩く"
+ },
+ "e3a579ba2c5e": {
+  "en": "Lighthouse",
+  "t": "灯台"
+ },
  "e5f79aa13bd5": {
   "en": "Install app",
   "t": "アプリをインストール"
+ },
+ "e60d5f3af653": {
+  "en": "This place could not be opened. Try again, or go to another one.",
+  "t": "この場所を開けませんでした。もう一度試すか、別の場所へ行ってください。"
+ },
+ "e8b5cbf904f4": {
+  "en": "Dock",
+  "t": "船着き場"
+ },
+ "e8ddf37bd554": {
+  "en": "Choose a place on the map or in the list.",
+  "t": "地図か一覧から場所を選んでください。"
+ },
+ "e9673f79baf0": {
+  "en": "Pick a place to go straight to it.",
+  "t": "場所を選ぶと、すぐそこへ行けます。"
+ },
+ "ef58de4ff02e": {
+  "en": "Boat",
+  "t": "船"
+ },
+ "f6ed6f9e7dd0": {
+  "en": "Boat to the other side",
+  "t": "向こう岸への船"
+ },
+ "f99d8be996c9": {
+  "en": "Pier",
+  "t": "桟橋"
  },
  "fc4a695f02a8": {
   "en": "App",

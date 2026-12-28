@@ -7,16 +7,140 @@
   "en": "Your Language and Text size choices are saved in this browser only, so the site remembers them next time. They never leave your device.",
   "t": "आपकी भाषा और टेक्स्ट के आकार की पसंद सिर्फ़ इसी ब्राउज़र में सेव होती है, ताकि साइट अगली बार उसे याद रखे। यह कभी आपके डिवाइस से बाहर नहीं जाती।"
  },
+ "1ac44b9a792a": {
+  "en": "Walk through the towns of Vraki",
+  "t": "व्राकी के शहरों में घूमें"
+ },
+ "2420742be655": {
+  "en": "The same square at night, green in the light of the moon, with yellow windows in the castle",
+  "t": "वही चौक रात में, चाँदनी में हरा, और क़िले की खिड़कियाँ पीली"
+ },
+ "2452ac676c7b": {
+  "en": "Inside Gandew's mountain",
+  "t": "गैंड्यू पर्वत के अंदर"
+ },
+ "24f360f55133": {
+  "en": "Your Language and Text size choices, and whether you turned off the walk's debug screen or its list of keys, are saved in this browser only, so the site remembers them next time. They never leave your device.",
+  "t": "आपकी भाषा और टेक्स्ट के आकार की पसंद, और यह कि आपने डीबग स्क्रीन या बटनों की सूची बंद की है या नहीं, सिर्फ़ इसी ब्राउज़र में सहेजे जाते हैं, ताकि साइट अगली बार याद रखे। ये आपके डिवाइस से कभी बाहर नहीं जाते।"
+ },
+ "299b04f71055": {
+  "en": "Walk through Sanbi",
+  "t": "सनबी में घूमें"
+ },
+ "34757c4b6f38": {
+  "en": "What you can see",
+  "t": "आप क्या देख सकते हैं"
+ },
+ "37f3cfb19e9d": {
+  "en": "<strong>Two painters, one picture.</strong> One uses the graphics card through WebGL 2. The other is plain Rust, for a computer without one, and it paints every picture on this page.",
+  "t": "<strong>दो चित्रकार, एक तस्वीर।</strong> एक WebGL 2 से ग्राफ़िक्स कार्ड इस्तेमाल करता है। दूसरा शुद्ध Rust है, बिना कार्ड वाले कंप्यूटर के लिए, और इस पेज की हर तस्वीर वही बनाता है।"
+ },
+ "4329cd050909": {
+  "en": "<strong>No house is placed by hand.</strong> The same maps raise the same town on every computer, down to the furniture.",
+  "t": "<strong>कोई घर हाथ से नहीं रखा गया।</strong> वही नक़्शे हर कंप्यूटर पर वही शहर खड़ा करते हैं, फ़र्नीचर तक।"
+ },
+ "43a8ad3cb94e": {
+  "en": "Vraki Wanderer",
+  "t": "Vraki Wanderer"
+ },
+ "45dae83b71c7": {
+  "en": "Being built",
+  "t": "बन रहा है"
+ },
+ "4a480cd588f4": {
+  "en": "The engine painted these itself. Press one to see it bigger, or its name to stand there.",
+  "t": "ये तस्वीरें ख़ुद इंजन ने बनाई हैं। बड़ा देखने के लिए तस्वीर दबाएँ, या वहाँ पहुँचने के लिए उसका नाम।"
+ },
  "4df02cc740c3": {
   "en": "To open without a connection, the site saves copies of the pages you visit, with their styles and scripts, in your browser's storage. Images are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.",
   "t": "बिना इंटरनेट के खुलने के लिए, साइट आपके देखे गए पेजों की कॉपी, उनकी स्टाइल और स्क्रिप्ट के साथ, आपके ब्राउज़र के स्टोरेज में रखती है। तस्वीरें कभी नहीं सहेजी जातीं। कॉपी आपके डिवाइस पर रहती हैं और कहीं नहीं भेजी जातीं; साइट का डेटा मिटाने से वे हट जाती हैं।"
+ },
+ "55cf064026e2": {
+  "en": "Walk through the towns of Vraki, the world of #HusbandOutWorld, in first person. A small 3D engine in Rust that raises every street and house from the maps of Vraki Atlas.",
+  "t": "#HusbandOutWorld की दुनिया, व्राकी के शहरों में फ़र्स्ट पर्सन में घूमें। Rust में लिखा एक छोटा 3D इंजन, जो Vraki Atlas के नक़्शों से हर सड़क और हर घर खड़ा करता है।"
+ },
+ "66735ce6be30": {
+  "en": "See the maps in Vraki Atlas",
+  "t": "Vraki Atlas में नक़्शे देखें"
+ },
+ "774b8c1b9610": {
+  "en": "<strong>Everything can be traced.</strong> Look at a house with the debug screen open, and it names the line in the maps that the house comes from.",
+  "t": "<strong>हर चीज़ का स्रोत मिल सकता है।</strong> डीबग स्क्रीन खोलकर किसी घर को देखें, और वह नक़्शों की वह पंक्ति बताएगी जिससे वह घर आया है।"
+ },
+ "78d7e884721c": {
+  "en": "Why it is built this way",
+  "t": "इसे ऐसे क्यों बनाया गया"
+ },
+ "79aebfefbb66": {
+  "en": "How the engine works",
+  "t": "इंजन कैसे काम करता है"
+ },
+ "86071c024bd5": {
+  "en": "A street of Forway that leads to the black palace, high above the houses",
+  "t": "फ़ॉरवे की एक सड़क, जो घरों से बहुत ऊँचे काले महल तक जाती है"
+ },
+ "860fa4fb3f40": {
+  "en": "Tolerideme",
+  "t": "टॉलरिडीम"
+ },
+ "8aaa0f7ec97e": {
+  "en": "The engine is written in Rust, from the ground up. It's here to be looked at too: the design, the decisions and the code are all in the open.",
+  "t": "इंजन शुरू से Rust में लिखा गया है। यह इसलिए भी है कि इसे परखा जाए: डिज़ाइन, फ़ैसले और कोड, सब खुले हैं।"
+ },
+ "94f8b3c408cf": {
+  "en": "Forway",
+  "t": "फ़ॉरवे"
+ },
+ "973edbb02a63": {
+  "en": "Another way to see the world of the novels, in the spirit of The Elder Scrolls II: Daggerfall. Every street, house and shore comes from Vraki Atlas, where Deovandski draws the maps. When a town changes there, it changes here.",
+  "t": "उपन्यासों की दुनिया को देखने का एक और तरीक़ा, The Elder Scrolls II: Daggerfall की भावना में। हर सड़क, घर और किनारा Vraki Atlas से आता है, जहाँ Deovandski नक़्शे बनाते हैं। वहाँ कोई शहर बदलता है, तो यहाँ भी बदल जाता है।"
+ },
+ "a143c2294b6d": {
+  "en": "Sanbi at night",
+  "t": "रात में सनबी"
+ },
+ "a97a900587bb": {
+  "en": "<strong>Checked before it ships.</strong> The tests walk through every open door and back out again, and climb the stairs of every castle, palace and embassy.",
+  "t": "<strong>ऑनलाइन जाने से पहले जाँचा हुआ।</strong> टेस्ट हर खुले दरवाज़े से अंदर जाकर बाहर आते हैं, और हर क़िले, महल और दूतावास की सीढ़ियाँ चढ़ते हैं।"
+ },
+ "b3c3c4e190e5": {
+  "en": "Sanbi Castle behind its wall and Sanbi's Fountain, with people in the square",
+  "t": "अपनी दीवार के पीछे सनबी क़िला और सनबी फ़व्वारा, चौक में लोगों के साथ"
+ },
+ "bf47ba9c1b24": {
+  "en": "Sanbi",
+  "t": "सनबी"
  },
  "c60f2f817f12": {
   "en": "Source on GitHub",
   "t": "GitHub पर सोर्स"
  },
+ "d187be30f40e": {
+  "en": "A small 3D engine that raises the towns of <a href=\"https://husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a> from their official maps, so you can walk their streets in a browser. It starts in Sanbi, outside the castle's gate, and more than a hundred other places are a journey away.",
+  "t": "एक छोटा 3D इंजन, जो <a href=\"https://husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a> के शहरों को उनके आधिकारिक नक़्शों से खड़ा करता है, ताकि आप ब्राउज़र में उनकी सड़कों पर चल सकें। शुरुआत सनबी में, क़िले के फाटक के बाहर से होती है, और सौ से ज़्यादा दूसरी जगहें बस एक सफ़र दूर हैं।"
+ },
+ "d41b77319fdc": {
+  "en": "A round hall inside the mountain of Gandew, with galleries and an elevator in the middle",
+  "t": "गैंड्यू पर्वत के अंदर एक गोल हॉल, जिसमें गलियारे हैं और बीच में लिफ़्ट"
+ },
+ "dbba41466fb6": {
+  "en": "The drinking parlor of Sanbi Castle: a fire, tables, a bar and a red carpet",
+  "t": "सनबी क़िले का मदिरा-कक्ष: आग, मेज़ें, बार और लाल क़ालीन"
+ },
+ "e173187c5ad7": {
+  "en": "Inside Sanbi Castle",
+  "t": "सनबी क़िले के अंदर"
+ },
  "f54bbd6a8e5b": {
   "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">GitHub issues</a>.",
   "t": "इस वेबसाइट पर न कुकीज़ हैं, न एनालिटिक्स, न विज्ञापन। यह GitHub Pages पर होस्ट है, इसलिए पेज भेजते समय <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> आपका IP पता देखता है। सवाल <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">GitHub इश्यू</a> में पूछें।"
+ },
+ "f8c94a3b4b1e": {
+  "en": "What it is",
+  "t": "यह क्या है"
+ },
+ "fc0539d2ac3f": {
+  "en": "The tall castle of red brick in Tolerideme, at the end of a street with red roofs",
+  "t": "टॉलरिडीम का लाल ईंटों वाला ऊँचा क़िला, लाल छतों वाली सड़क के छोर पर"
  }
 }

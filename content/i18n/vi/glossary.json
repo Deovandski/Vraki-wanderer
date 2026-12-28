@@ -8,10 +8,16 @@
   "Deovandski Skibinski Junior",
   "A.G.",
   "GitHub",
-  "MIT"
+  "MIT",
+  "Vraki Wanderer",
+  "Vraki Atlas",
+  "Rust",
+  "WebGL 2"
  ],
  "names": {
-  "The Prosperity Treaty": "Hiệp ước Thịnh vượng"
+  "The Prosperity Treaty": "Hiệp ước Thịnh vượng",
+  "Sanbi Castle": "lâu đài Sanbi",
+  "Sanbi's Fountain": "Đài phun nước Sanbi"
  },
  "terms": {
   "Vraki typeface": "phông chữ Vraki",
@@ -19,6 +25,8 @@
   "converter": "bộ chuyển đổi",
   "Settings": "Cài đặt",
   "Text size": "Cỡ chữ",
-  "Language": "Ngôn ngữ"
+  "Language": "Ngôn ngữ",
+  "debug screen": "Màn hình gỡ lỗi",
+  "embassy": "Đại sứ quán"
  }
 }

@@ -1,0 +1,114 @@
+{
+ "1aa4195c263c": {
+  "en": "Swap the painter",
+  "t": "화가 바꾸기"
+ },
+ "2553656e77c5": {
+  "en": "Hold to run",
+  "t": "누르고 있으면 달리기"
+ },
+ "368e8081b781": {
+  "en": "Turn",
+  "t": "돌기"
+ },
+ "3bcb91c4fc77": {
+  "en": "Walk · Vraki Wanderer",
+  "t": "걷기 · Vraki Wanderer"
+ },
+ "40cdbaa57775": {
+  "en": "Compare the painters",
+  "t": "화가 비교하기"
+ },
+ "42e70bddfe79": {
+  "en": "Sends about 300 KB when you press it.",
+  "t": "누르면 약 300 KB를 전송합니다."
+ },
+ "4c4d397680a4": {
+  "en": "Debug <kbd class=\"with-keys\">F3</kbd>",
+  "t": "디버그 <kbd class=\"with-keys\">F3</kbd>"
+ },
+ "4f8c59db6981": {
+  "en": "An hour later <kbd class=\"with-keys\">T</kbd>",
+  "t": "한 시간 뒤 <kbd class=\"with-keys\">T</kbd>"
+ },
+ "573dd2c2ed95": {
+  "en": "Mouse",
+  "t": "마우스"
+ },
+ "6112da23d87f": {
+  "en": "Walk through the towns of Vraki in first person, in your browser. Every street and house comes from the maps of Vraki Atlas.",
+  "t": "브라우저에서 브라키의 도시를 1인칭으로 걸어 보세요. 모든 거리와 집은 Vraki Atlas의 지도에서 옵니다."
+ },
+ "6b428445f731": {
+  "en": "Map of the engine’s ground",
+  "t": "엔진의 땅 지도"
+ },
+ "6bc682cbf6d8": {
+  "en": "Open the map",
+  "t": "지도 열기"
+ },
+ "6f72d2c8eec5": {
+  "en": "Look around",
+  "t": "둘러보기"
+ },
+ "72c6161e7356": {
+  "en": "Run <kbd class=\"with-keys\">Shift</kbd>",
+  "t": "달리기 <kbd class=\"with-keys\">Shift</kbd>"
+ },
+ "747bcc37b96a": {
+  "en": "Walk through Vraki",
+  "t": "브라키 걷기"
+ },
+ "801c31f12382": {
+  "en": "Menu <kbd class=\"with-keys\">Esc</kbd>",
+  "t": "메뉴 <kbd class=\"with-keys\">Esc</kbd>"
+ },
+ "8634b0b04e47": {
+  "en": "Left thumb",
+  "t": "왼쪽 엄지"
+ },
+ "9f7aa9843987": {
+  "en": "An hour later",
+  "t": "한 시간 뒤"
+ },
+ "9fdff9cca26f": {
+  "en": "Debug screen",
+  "t": "디버그 화면"
+ },
+ "ab478f3efc84": {
+  "en": "Map",
+  "t": "지도"
+ },
+ "b104824a81a0": {
+  "en": "A walk through a town of Vraki",
+  "t": "브라키의 한 도시를 걷는 산책"
+ },
+ "b9a0b9a60e28": {
+  "en": "Look around: click the picture first",
+  "t": "둘러보기: 먼저 그림을 클릭하세요"
+ },
+ "c56cbfe68e15": {
+  "en": "Right thumb",
+  "t": "오른쪽 엄지"
+ },
+ "d15f886d60b1": {
+  "en": "Full screen",
+  "t": "전체 화면"
+ },
+ "dc1e6866f7be": {
+  "en": "Hide these keys",
+  "t": "키 목록 숨기기"
+ },
+ "f36381cc68cd": {
+  "en": "Something looks wrong? Look straight at it, and send the file that the debug screen names in <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">a GitHub issue</a>. The page's address always holds the spot where you stand.",
+  "t": "잘못되어 보이는 것이 있나요? 똑바로 바라보고, 디버그 화면에 나온 파일을 <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">GitHub 이슈</a>로 보내 주세요. 페이지 주소에는 언제나 지금 서 있는 자리가 들어 있습니다."
+ },
+ "f70d3276c6e6": {
+  "en": "Menu, and free the mouse",
+  "t": "메뉴를 열고 마우스 놓기"
+ },
+ "fae9ccf2034d": {
+  "en": "Leave this way",
+  "t": "이 길로 나가기"
+ }
+}

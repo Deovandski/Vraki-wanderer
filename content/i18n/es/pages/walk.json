@@ -1,0 +1,114 @@
+{
+ "1aa4195c263c": {
+  "en": "Swap the painter",
+  "t": "Cambiar de pintor"
+ },
+ "2553656e77c5": {
+  "en": "Hold to run",
+  "t": "Mantener para correr"
+ },
+ "368e8081b781": {
+  "en": "Turn",
+  "t": "Girar"
+ },
+ "3bcb91c4fc77": {
+  "en": "Walk · Vraki Wanderer",
+  "t": "Pasear · Vraki Wanderer"
+ },
+ "40cdbaa57775": {
+  "en": "Compare the painters",
+  "t": "Comparar los pintores"
+ },
+ "42e70bddfe79": {
+  "en": "Sends about 300 KB when you press it.",
+  "t": "Envía unos 300 KB al pulsarlo."
+ },
+ "4c4d397680a4": {
+  "en": "Debug <kbd class=\"with-keys\">F3</kbd>",
+  "t": "Depuración <kbd class=\"with-keys\">F3</kbd>"
+ },
+ "4f8c59db6981": {
+  "en": "An hour later <kbd class=\"with-keys\">T</kbd>",
+  "t": "Una hora después <kbd class=\"with-keys\">T</kbd>"
+ },
+ "573dd2c2ed95": {
+  "en": "Mouse",
+  "t": "Ratón"
+ },
+ "6112da23d87f": {
+  "en": "Walk through the towns of Vraki in first person, in your browser. Every street and house comes from the maps of Vraki Atlas.",
+  "t": "Pasea en primera persona por las ciudades de Vraki, en tu navegador. Cada calle y cada casa viene de los mapas de Vraki Atlas."
+ },
+ "6b428445f731": {
+  "en": "Map of the engine’s ground",
+  "t": "Mapa del suelo del motor"
+ },
+ "6bc682cbf6d8": {
+  "en": "Open the map",
+  "t": "Abrir el mapa"
+ },
+ "6f72d2c8eec5": {
+  "en": "Look around",
+  "t": "Mirar alrededor"
+ },
+ "72c6161e7356": {
+  "en": "Run <kbd class=\"with-keys\">Shift</kbd>",
+  "t": "Correr <kbd class=\"with-keys\">Shift</kbd>"
+ },
+ "747bcc37b96a": {
+  "en": "Walk through Vraki",
+  "t": "Pasea por Vraki"
+ },
+ "801c31f12382": {
+  "en": "Menu <kbd class=\"with-keys\">Esc</kbd>",
+  "t": "Menú <kbd class=\"with-keys\">Esc</kbd>"
+ },
+ "8634b0b04e47": {
+  "en": "Left thumb",
+  "t": "Pulgar izquierdo"
+ },
+ "9f7aa9843987": {
+  "en": "An hour later",
+  "t": "Una hora después"
+ },
+ "9fdff9cca26f": {
+  "en": "Debug screen",
+  "t": "Pantalla de depuración"
+ },
+ "ab478f3efc84": {
+  "en": "Map",
+  "t": "Mapa"
+ },
+ "b104824a81a0": {
+  "en": "A walk through a town of Vraki",
+  "t": "Un paseo por una ciudad de Vraki"
+ },
+ "b9a0b9a60e28": {
+  "en": "Look around: click the picture first",
+  "t": "Mirar alrededor: haz clic primero en la imagen"
+ },
+ "c56cbfe68e15": {
+  "en": "Right thumb",
+  "t": "Pulgar derecho"
+ },
+ "d15f886d60b1": {
+  "en": "Full screen",
+  "t": "Pantalla completa"
+ },
+ "dc1e6866f7be": {
+  "en": "Hide these keys",
+  "t": "Ocultar estas teclas"
+ },
+ "f36381cc68cd": {
+  "en": "Something looks wrong? Look straight at it, and send the file that the debug screen names in <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">a GitHub issue</a>. The page's address always holds the spot where you stand.",
+  "t": "¿Algo no cuadra? Míralo de frente y envía el archivo que indica la pantalla de depuración en <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">una incidencia de GitHub</a>. La dirección de la página siempre contiene el punto donde estás."
+ },
+ "f70d3276c6e6": {
+  "en": "Menu, and free the mouse",
+  "t": "Menú, y soltar el ratón"
+ },
+ "fae9ccf2034d": {
+  "en": "Leave this way",
+  "t": "Salir por aquí"
+ }
+}

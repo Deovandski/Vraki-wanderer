@@ -1,7 +1,15 @@
 {
+ "2e9cf9f9d917": {
+  "en": "Page not found · Vraki Wanderer",
+  "t": "Page introuvable · Vraki Wanderer"
+ },
  "5e0172288a77": {
   "en": "There's no page at this address.",
   "t": "Il n’y a pas de page à cette adresse."
+ },
+ "8286653eb4d1": {
+  "en": "Sanbi Castle and Sanbi's Fountain in pixel art, with the words: Vraki Wanderer, walk through the towns of Vraki, in a 3D engine written in Rust",
+  "t": "Le château de Sanbi et la Fontaine de Sanbi en pixel art, avec les mots : Vraki Wanderer, walk through the towns of Vraki, in a 3D engine written in Rust"
  },
  "bc3023b36063": {
   "en": "Page not found",

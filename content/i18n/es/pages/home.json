@@ -7,16 +7,140 @@
   "en": "Your Language and Text size choices are saved in this browser only, so the site remembers them next time. They never leave your device.",
   "t": "Tus elecciones de Idioma y Tamaño del texto se guardan solo en este navegador, para que el sitio las recuerde la próxima vez. Nunca salen de tu dispositivo."
  },
+ "1ac44b9a792a": {
+  "en": "Walk through the towns of Vraki",
+  "t": "Pasea por las ciudades de Vraki"
+ },
+ "2420742be655": {
+  "en": "The same square at night, green in the light of the moon, with yellow windows in the castle",
+  "t": "La misma plaza de noche, verde a la luz de la luna, con ventanas amarillas en el castillo"
+ },
+ "2452ac676c7b": {
+  "en": "Inside Gandew's mountain",
+  "t": "Dentro de la montaña de Gandew"
+ },
+ "24f360f55133": {
+  "en": "Your Language and Text size choices, and whether you turned off the walk's debug screen or its list of keys, are saved in this browser only, so the site remembers them next time. They never leave your device.",
+  "t": "Tu idioma, tu tamaño del texto y si has quitado la pantalla de depuración o la lista de teclas del paseo se guardan solo en este navegador, para que el sitio los recuerde la próxima vez. Nunca salen de tu dispositivo."
+ },
+ "299b04f71055": {
+  "en": "Walk through Sanbi",
+  "t": "Pasear por Sanbi"
+ },
+ "34757c4b6f38": {
+  "en": "What you can see",
+  "t": "Lo que puedes ver"
+ },
+ "37f3cfb19e9d": {
+  "en": "<strong>Two painters, one picture.</strong> One uses the graphics card through WebGL 2. The other is plain Rust, for a computer without one, and it paints every picture on this page.",
+  "t": "<strong>Dos pintores, una imagen.</strong> Uno usa la tarjeta gráfica mediante WebGL 2. El otro es Rust puro, para un ordenador que no la tenga, y pinta todas las imágenes de esta página."
+ },
+ "4329cd050909": {
+  "en": "<strong>No house is placed by hand.</strong> The same maps raise the same town on every computer, down to the furniture.",
+  "t": "<strong>Ninguna casa está puesta a mano.</strong> Los mismos mapas levantan la misma ciudad en cualquier ordenador, hasta los muebles."
+ },
+ "43a8ad3cb94e": {
+  "en": "Vraki Wanderer",
+  "t": "Vraki Wanderer"
+ },
+ "45dae83b71c7": {
+  "en": "Being built",
+  "t": "En construcción"
+ },
+ "4a480cd588f4": {
+  "en": "The engine painted these itself. Press one to see it bigger, or its name to stand there.",
+  "t": "Estas imágenes las ha pintado el propio motor. Pulsa una para verla más grande, o su nombre para estar allí."
+ },
  "4df02cc740c3": {
   "en": "To open without a connection, the site saves copies of the pages you visit, with their styles and scripts, in your browser's storage. Images are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.",
   "t": "Para abrirse sin conexión, la web guarda copias de las páginas que visitas, con sus estilos y scripts, en el almacenamiento de tu navegador. Las imágenes nunca se guardan. Las copias se quedan en tu dispositivo y nunca se envían a ningún sitio; borrar los datos de la web las elimina."
+ },
+ "55cf064026e2": {
+  "en": "Walk through the towns of Vraki, the world of #HusbandOutWorld, in first person. A small 3D engine in Rust that raises every street and house from the maps of Vraki Atlas.",
+  "t": "Pasea en primera persona por las ciudades de Vraki, el mundo de #HusbandOutWorld. Un pequeño motor 3D en Rust que levanta cada calle y cada casa a partir de los mapas de Vraki Atlas."
+ },
+ "66735ce6be30": {
+  "en": "See the maps in Vraki Atlas",
+  "t": "Ver los mapas en Vraki Atlas"
+ },
+ "774b8c1b9610": {
+  "en": "<strong>Everything can be traced.</strong> Look at a house with the debug screen open, and it names the line in the maps that the house comes from.",
+  "t": "<strong>Todo se puede rastrear.</strong> Mira una casa con la pantalla de depuración abierta y te dirá de qué línea de los mapas sale."
+ },
+ "78d7e884721c": {
+  "en": "Why it is built this way",
+  "t": "Por qué está hecho así"
+ },
+ "79aebfefbb66": {
+  "en": "How the engine works",
+  "t": "Cómo funciona el motor"
+ },
+ "86071c024bd5": {
+  "en": "A street of Forway that leads to the black palace, high above the houses",
+  "t": "Una calle de Forway que lleva al palacio negro, muy por encima de las casas"
+ },
+ "860fa4fb3f40": {
+  "en": "Tolerideme",
+  "t": "Tolerideme"
+ },
+ "8aaa0f7ec97e": {
+  "en": "The engine is written in Rust, from the ground up. It's here to be looked at too: the design, the decisions and the code are all in the open.",
+  "t": "El motor está escrito en Rust, desde cero. También está aquí para que lo examines: el diseño, las decisiones y el código están a la vista de todos."
+ },
+ "94f8b3c408cf": {
+  "en": "Forway",
+  "t": "Forway"
+ },
+ "973edbb02a63": {
+  "en": "Another way to see the world of the novels, in the spirit of The Elder Scrolls II: Daggerfall. Every street, house and shore comes from Vraki Atlas, where Deovandski draws the maps. When a town changes there, it changes here.",
+  "t": "Otra forma de ver el mundo de las novelas, con el espíritu de The Elder Scrolls II: Daggerfall. Cada calle, casa y orilla viene de Vraki Atlas, donde Deovandski dibuja los mapas. Cuando una ciudad cambia allí, cambia aquí."
+ },
+ "a143c2294b6d": {
+  "en": "Sanbi at night",
+  "t": "Sanbi de noche"
+ },
+ "a97a900587bb": {
+  "en": "<strong>Checked before it ships.</strong> The tests walk through every open door and back out again, and climb the stairs of every castle, palace and embassy.",
+  "t": "<strong>Comprobado antes de publicarse.</strong> Las pruebas entran y salen por cada puerta abierta, y suben las escaleras de cada castillo, palacio y embajada."
+ },
+ "b3c3c4e190e5": {
+  "en": "Sanbi Castle behind its wall and Sanbi's Fountain, with people in the square",
+  "t": "El castillo de Sanbi tras su muralla y la Fuente de Sanbi, con gente en la plaza"
+ },
+ "bf47ba9c1b24": {
+  "en": "Sanbi",
+  "t": "Sanbi"
  },
  "c60f2f817f12": {
   "en": "Source on GitHub",
   "t": "Código en GitHub"
  },
+ "d187be30f40e": {
+  "en": "A small 3D engine that raises the towns of <a href=\"https://husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a> from their official maps, so you can walk their streets in a browser. It starts in Sanbi, outside the castle's gate, and more than a hundred other places are a journey away.",
+  "t": "Un pequeño motor 3D que levanta las ciudades de <a href=\"https://husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a> a partir de sus mapas oficiales, para que recorras sus calles en un navegador. Empieza en Sanbi, ante la puerta del castillo, y más de cien lugares más están a un viaje de distancia."
+ },
+ "d41b77319fdc": {
+  "en": "A round hall inside the mountain of Gandew, with galleries and an elevator in the middle",
+  "t": "Un salón redondo dentro de la montaña de Gandew, con galerías y un ascensor en el centro"
+ },
+ "dbba41466fb6": {
+  "en": "The drinking parlor of Sanbi Castle: a fire, tables, a bar and a red carpet",
+  "t": "El salón de copas del castillo de Sanbi: un fuego, mesas, una barra y una alfombra roja"
+ },
+ "e173187c5ad7": {
+  "en": "Inside Sanbi Castle",
+  "t": "Dentro del castillo de Sanbi"
+ },
  "f54bbd6a8e5b": {
   "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">GitHub issues</a>.",
   "t": "Este sitio no tiene cookies, ni analíticas, ni anuncios. Está alojado en GitHub Pages, así que <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> ve tu dirección IP cuando te envía la página. Las preguntas, en las <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">incidencias de GitHub</a>."
+ },
+ "f8c94a3b4b1e": {
+  "en": "What it is",
+  "t": "Qué es"
+ },
+ "fc0539d2ac3f": {
+  "en": "The tall castle of red brick in Tolerideme, at the end of a street with red roofs",
+  "t": "El alto castillo de ladrillo rojo de Tolerideme, al final de una calle de tejados rojos"
  }
 }

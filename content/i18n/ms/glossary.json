@@ -8,10 +8,16 @@
   "Deovandski Skibinski Junior",
   "A.G.",
   "GitHub",
-  "MIT"
+  "MIT",
+  "Vraki Wanderer",
+  "Vraki Atlas",
+  "Rust",
+  "WebGL 2"
  ],
  "names": {
-  "The Prosperity Treaty": "Perjanjian Kemakmuran"
+  "The Prosperity Treaty": "Perjanjian Kemakmuran",
+  "Sanbi Castle": "Istana Sanbi",
+  "Sanbi's Fountain": "Air Pancut Sanbi"
  },
  "terms": {
   "Vraki typeface": "fon Vraki",
@@ -19,6 +25,8 @@
   "converter": "penukar",
   "Settings": "Tetapan",
   "Text size": "Saiz teks",
-  "Language": "Bahasa"
+  "Language": "Bahasa",
+  "debug screen": "Skrin nyahpepijat",
+  "embassy": "Kedutaan"
  }
 }

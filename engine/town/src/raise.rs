@@ -1313,9 +1313,8 @@ impl Raising<'_> {
     /// people meet, and looks at it: the market, the inn, or the middle of the town.
     fn start(&self, spots: &[Mark], solids: &Solids) -> (V2, f32) {
         const STEPS_AWAY: std::ops::Range<f32> = 11.0..18.0;
-        let sights = spots
-            .iter()
-            .filter(|s| !boats::KINDS.contains(&s.kind.as_str()));
+        let elsewhere = |kind: &str| boats::KINDS.contains(&kind) || kind == "lighthouse";
+        let sights = spots.iter().filter(|s| !elsewhere(&s.kind));
         if let Some((from, sight)) = sights.into_iter().find_map(|s| s.begin) {
             return (from, (sight[0] - from[0]).atan2(from[1] - sight[1]));
         }

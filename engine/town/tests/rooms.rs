@@ -213,6 +213,9 @@ fn one_can_climb_every_lighthouse() {
             assert_eq!(town.room_at(down.to.0), None, "{what}");
             assert!(town.height(up.to.0) > 20.0, "{what}");
             assert!(!town.indoors(up.to.0), "{what}");
+            // A walk still begins where people meet, and not at the lighthouse.
+            let (door, _) = town.arrive(&room.id).expect(&what);
+            assert_ne!(town.start.0, door, "{what}");
             // The eyes are over the lighthouse, wherever on the gallery one is pushed to.
             let t = town.things.iter().find(|t| t.stand == Stand::Lighthouse);
             let t = t.unwrap();

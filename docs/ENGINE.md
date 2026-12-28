@@ -67,6 +67,7 @@ Metres. x to the east, z to the south, y up. A turn of 0 looks north and goes cl
 | Change a colour | The Atlas's palette in `look/src/palette.rs` |
 | Add a line to the debug screen | `web/src/debug.rs` |
 | Add a key | One line in `src/scripts/walk/keys.ts`, and what it does in `main.ts`. The list on the screen follows by itself |
+| Change what a report says | `src/scripts/walk/issue.ts`. The Atlas's form is its `change-request.yml`, filled in by the ids of its fields |
 | Add a button or anything else around the picture | `src/pages/walk.astro` and `src/scripts/walk/`. The engine has no words and knows no keys |
 
 ## Gandew

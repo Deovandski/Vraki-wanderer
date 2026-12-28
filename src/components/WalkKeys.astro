@@ -1,6 +1,7 @@
 ---
 // What each key does, from the one list the walk itself goes by (src/scripts/walk/keys.ts). With a finger instead of a
 // mouse the same list says what the thumbs do. `debug` leaves in the keys that work only with the debug screen on.
+// Keys side by side stay in the keyboard's order in a language that is written from right to left.
 import { LINES } from '../scripts/walk/keys';
 interface Props { debug?: boolean }
 const { debug = false } = Astro.props;
@@ -10,5 +11,5 @@ const lines = LINES.filter((l) => debug || !l.debug);
 <li class="with-thumbs"><kbd>Right thumb</kbd> <span>Look around</span></li>
 <li class="with-keys"><kbd>Mouse</kbd> <span>Look around: click the picture first</span></li>
 {lines.map((l) => (
-  <li class="with-keys" data-debug-key={l.debug ? '' : undefined}>{l.keys.map(([cap]) => <kbd translate="no">{cap}</kbd>)} <span>{l.says}</span></li>
+  <li class="with-keys" data-debug-key={l.debug ? '' : undefined}><bdi dir="ltr">{l.keys.map(([cap]) => <kbd translate="no">{cap}</kbd>)}</bdi> <span>{l.says}</span></li>
 ))}

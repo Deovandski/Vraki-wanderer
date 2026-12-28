@@ -194,6 +194,7 @@ html[lang^="zh"] body, html[lang="ja"] body, html[lang="ko"] body, html[lang="th
 /* The keys, from src/scripts/walk/keys.ts: on the first panel, and over the picture. */
 .walk-keys { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 7px 28px; width: min(620px, 84vw); color: #b9c8c9; font-size: calc(14.5px * var(--scale)); text-align: start; }
 .walk-keys li { display: flex; align-items: center; gap: 5px; }
+.walk-keys bdi { display: flex; gap: 5px; }
 .walk-keys li[hidden] { display: none; }
 .walk-keys span { margin-inline-start: 5px; }
 .walk-keys kbd { font: 700 .85em ui-monospace, Consolas, monospace; border: 1px solid #5a686a; border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px; color: #f2fbfb; background: rgba(7, 9, 10, .5); }
@@ -222,6 +223,9 @@ html[lang^="zh"] body, html[lang="ja"] body, html[lang="ko"] body, html[lang="th
 .walk-debug[hidden] { display: none; }
 .walk-debug > div { max-width: 50%; }
 .walk-debug > div + div { text-align: right; margin-top: 90px; }
+/* From right to left, the map and the list of keys change sides, so its two columns do too. */
+html[dir="rtl"] .walk-debug { flex-direction: row-reverse; text-align: right; }
+html[dir="rtl"] .walk-debug > div + div { text-align: left; }
 .walk-debug p { min-height: 1.45em; }
 .walk-debug span { background: rgba(7, 9, 10, .66); padding: 1px 5px; box-decoration-break: clone; -webkit-box-decoration-break: clone; overflow-wrap: anywhere; }
 .walk-debug b { color: #7fe3e8; font-weight: 600; }
@@ -251,6 +255,9 @@ html[lang^="zh"] body, html[lang="ja"] body, html[lang="ko"] body, html[lang="th
 .walk-sign button { margin-top: 8px; min-height: 40px; padding: 8px 14px; border: 0; border-radius: 999px; background: #ffd23f; color: #0b1012; pointer-events: auto; cursor: pointer; }
 .walk-after { max-width: 52rem; margin: 18px 0 0; color: var(--ink-soft); font-size: calc(15px * var(--scale)); }
 .walk-buttons kbd, .walk-choices kbd { font: 700 .85em ui-monospace, Consolas, monospace; border: 1px solid currentColor; border-radius: 4px; padding: 0 5px; opacity: .8; }
+.walk-report { width: min(680px, calc(100vw - 24px)); }
+.walk-report a.btn { flex: 1 1 200px; justify-content: center; }
+.walk-report .walk-note { overflow-wrap: anywhere; }
 .walk-menu { width: min(420px, calc(100vw - 24px)); }
 .walk-map .walk-choices { display: grid; justify-content: stretch; align-items: stretch; gap: 8px; margin: 0 0 14px; }
 .walk-map .walk-choices button { gap: 10px; width: 100%; height: auto; min-height: 46px; display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; border: 1px solid #2a3236; border-radius: 10px; background: #161c1f; font-size: calc(16px * var(--scale)); }

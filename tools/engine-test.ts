@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import type { Days, Wanderer, World } from '../src/scripts/walk/engine.ts';
+import { seen, toAtlas, toWalk } from '../src/scripts/walk/issue.ts';
 
 const PUBLIC = path.join(path.dirname(path.dirname(fileURLToPath(import.meta.url))), 'public');
 const world = (file: string): string => fs.readFileSync(path.join(PUBLIC, 'world', file), 'utf8');
@@ -63,6 +64,18 @@ const took = performance.now() - started;
 assert.match(w.debug(), /\titem\tsanbi-sanbi-fountain\n/);
 assert.match(w.debug(), /\tclock\t1\d:\d\d, day 1, Adrian 81st, 1100 A\.G\.\n/);
 assert.match(w.debug(), /\tweather\t(clear|cloudy|rain|storm|fog|snow)( and fog)?, -?\d+ °C, \d+% humid\n/);
+// A report about the fountain: the Atlas's form with its fields filled in, and this repository's own.
+const here = 'https://example.com/walk/#sanbi@378.0,173.5,0';
+const form = new URL(toAtlas(seen(w.debug()), index.atlas, here)).searchParams;
+const fields = fs.readFileSync(path.join(PUBLIC, '../atlas/version.json'), 'utf8');
+assert.ok(fields.includes(index.atlas.commit));
+assert.equal(form.get('template'), 'change-request.yml');
+assert.equal(form.get('title'), 'Sanbi: ');
+assert.match(form.get('where')!, /^Sanbi \(sanbi\), x \d+\.\d, y \d+\.\d$/);
+assert.match(form.get('issue')!, /`sanbi-sanbi-fountain`[^]*\/blob\/[0-9a-f]{40}\/drafts\/layouts\/sanbi\.json#L\d+[^]*sanbi@378/);
+const ours = toWalk(seen(w.debug()), index.atlas, here, 'https://github.com/Deovandski/Vraki-wanderer');
+assert.match(new URL(ours).searchParams.get('body')!, /\*\*Painter:\*\* software[^]*\*\*Atlas:\*\* [0-9a-f]{7} of \d{4}-/);
+assert.ok(ours.length < 6000, 'GitHub takes no address that is much longer');
 assert.ok(shown[2] > shown[1] && shown[1] > shown[0], 'the sky is blue by day');
 console.log(`Sanbi's weather: ${/\tweather\t(.*)/.exec(w.debug())?.[1]}`);
 const own = shown;

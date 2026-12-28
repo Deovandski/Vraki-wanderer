@@ -23,7 +23,7 @@ Vraki Atlas ──once a day, checked──▶ atlas/ ──▶ engine/ (Rust) �
 ```
 
 - **Data flows one way.** Nothing here can hold up the Atlas or the games. What the Atlas should add or fix is an [issue there](https://github.com/Deovandski/vraki-atlas/issues).
-- **Everything can be traced.** Press F3 (or the DEBUG button) and look at a house: the debug screen names the file, the line and the commit of the Atlas it came from.
+- **Everything can be traced.** Press F3 (or the DEBUG button) and look at a house: the debug screen names the file, the line and the commit of the Atlas it came from. Press R, and all of that is filled into an issue, on the Atlas's own form or here.
 - **The same files raise the same town,** on every computer. Moving one street in the Atlas moves its own houses and no others.
 
 The design is in [docs/ENGINE.md](docs/ENGINE.md), and why it is so in [docs/decisions/](docs/decisions/README.md).

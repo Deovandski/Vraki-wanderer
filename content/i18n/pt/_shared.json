@@ -11,6 +11,10 @@
   "en": "% days",
   "t": "% dias"
  },
+ "0858047f1a06": {
+  "en": "Write to the Atlas",
+  "t": "Escrever para o Atlas"
+ },
  "09972524c11e": {
   "en": "Previous photo",
   "t": "Foto anterior"
@@ -91,6 +95,10 @@
   "en": "Full screen <kbd class=\"with-keys\">Enter</kbd>",
   "t": "Tela cheia <kbd class=\"with-keys\">Enter</kbd>"
  },
+ "4e4f44332e54": {
+  "en": "The picture is copied. Paste it into the issue.",
+  "t": "A imagem foi copiada. Cole-a na issue."
+ },
  "50b918557025": {
   "en": "Embassy",
   "t": "Embaixada"
@@ -139,6 +147,10 @@
   "en": "Day %",
   "t": "Dia %"
  },
+ "663740d5f0c8": {
+  "en": "Report what you see <kbd class=\"with-keys\">R</kbd>",
+  "t": "Relatar o que você vê <kbd class=\"with-keys\">R</kbd>"
+ },
  "6fe15b203e41": {
   "en": "Swap the Atlas's picture and the engine's ground",
   "t": "Trocar entre a imagem do Atlas e o chão do motor"
@@ -155,9 +167,21 @@
   "en": "List of keys <kbd class=\"with-keys\">H</kbd>",
   "t": "Lista de teclas <kbd class=\"with-keys\">H</kbd>"
  },
+ "79cbf6e1eaf6": {
+  "en": "Copy the picture",
+  "t": "Copiar a imagem"
+ },
  "7e05853b70ac": {
   "en": "Boat to %",
   "t": "Barco para %"
+ },
+ "804dc8bcd04a": {
+  "en": "Write to the walk",
+  "t": "Escrever para o passeio"
+ },
+ "815a95ad450d": {
+  "en": "What you see, with a mark around the thing in the middle",
+  "t": "O que você vê, com uma marca em volta do que está no meio"
  },
  "850f3d8d0c38": {
   "en": "Lender",
@@ -179,6 +203,10 @@
   "en": "Lane",
   "t": "Viela"
  },
+ "8d4acb4f2fa1": {
+  "en": "Is something wrong on the map, like where a house stands or what it is called? That goes to Vraki Atlas. Is it drawn wrong, or can't you walk where you should? That goes to the walk.",
+  "t": "Há algo errado no mapa, como o lugar de uma casa ou o nome dela? Isso vai para o Vraki Atlas. Está desenhado errado, ou você não consegue andar onde deveria? Isso vai para o passeio."
+ },
  "8f26c6520d61": {
   "en": "Loading",
   "t": "Carregando"
@@ -187,13 +215,25 @@
   "en": "Landmark",
   "t": "Marco"
  },
+ "91533cbac45b": {
+  "en": "Down from the top: %",
+  "t": "Descer do topo: %"
+ },
  "9b2c1e90d08f": {
   "en": "Tribe hut",
   "t": "Cabana da tribo"
  },
+ "9d56e889112b": {
+  "en": "Report what you see",
+  "t": "Relatar o que você vê"
+ },
  "9e3f4c60afcd": {
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
   "t": "Sem botão de instalar? Abra esta página no Chrome (⋮ → Abrir no Chrome), depois ⋮ → Instalar app."
+ },
+ "a2c1a3d6bc23": {
+  "en": "Both open GitHub with the place, the file and the spot filled in. Say what is wrong and paste the picture. Nothing is posted until you submit it there, with your own GitHub account.",
+  "t": "Os dois abrem o GitHub com o lugar, o arquivo e o ponto já preenchidos. Diga o que está errado e cole a imagem. Nada é publicado até você enviar por lá, com a sua própria conta do GitHub."
  },
  "b08bb4792245": {
   "en": "A village without a name",
@@ -234,6 +274,10 @@
  "bd1cf21678f6": {
   "en": "Installed! Open it from your home screen or app list.",
   "t": "Instalado! Abra pela tela inicial ou pela lista de apps."
+ },
+ "bd8a3fa801d2": {
+  "en": "Up to the top: %",
+  "t": "Subir ao topo: %"
  },
  "bf218730a9e9": {
   "en": "Couldn’t share it here. The address is {url}",
@@ -290,6 +334,10 @@
  "d5636c56abfd": {
   "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
   "t": "No iPhone ou iPad: toque em Compartilhar e depois em Adicionar à Tela de Início."
+ },
+ "d8d7d7ef035a": {
+  "en": "The picture is saved as a file. Drag it into the issue.",
+  "t": "A imagem foi salva como arquivo. Arraste-a para a issue."
  },
  "da56f94abdfd": {
   "en": "Back to the walk <kbd class=\"with-keys\">Esc</kbd>",

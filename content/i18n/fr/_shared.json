@@ -11,6 +11,10 @@
   "en": "% days",
   "t": "% jours"
  },
+ "0858047f1a06": {
+  "en": "Write to the Atlas",
+  "t": "Écrire à l’Atlas"
+ },
  "09972524c11e": {
   "en": "Previous photo",
   "t": "Photo précédente"
@@ -91,6 +95,10 @@
   "en": "Full screen <kbd class=\"with-keys\">Enter</kbd>",
   "t": "Plein écran <kbd class=\"with-keys\">Enter</kbd>"
  },
+ "4e4f44332e54": {
+  "en": "The picture is copied. Paste it into the issue.",
+  "t": "L’image est copiée. Collez-la dans le ticket."
+ },
  "50b918557025": {
   "en": "Embassy",
   "t": "Ambassade"
@@ -139,6 +147,10 @@
   "en": "Day %",
   "t": "Jour %"
  },
+ "663740d5f0c8": {
+  "en": "Report what you see <kbd class=\"with-keys\">R</kbd>",
+  "t": "Signaler ce que vous voyez <kbd class=\"with-keys\">R</kbd>"
+ },
  "6fe15b203e41": {
   "en": "Swap the Atlas's picture and the engine's ground",
   "t": "Passer de l’image de l’Atlas au sol du moteur"
@@ -155,9 +167,21 @@
   "en": "List of keys <kbd class=\"with-keys\">H</kbd>",
   "t": "Liste des touches <kbd class=\"with-keys\">H</kbd>"
  },
+ "79cbf6e1eaf6": {
+  "en": "Copy the picture",
+  "t": "Copier l’image"
+ },
  "7e05853b70ac": {
   "en": "Boat to %",
   "t": "Bateau pour %"
+ },
+ "804dc8bcd04a": {
+  "en": "Write to the walk",
+  "t": "Écrire à la balade"
+ },
+ "815a95ad450d": {
+  "en": "What you see, with a mark around the thing in the middle",
+  "t": "Ce que vous voyez, avec une marque autour de ce qui est au milieu"
  },
  "850f3d8d0c38": {
   "en": "Lender",
@@ -179,6 +203,10 @@
   "en": "Lane",
   "t": "Ruelle"
  },
+ "8d4acb4f2fa1": {
+  "en": "Is something wrong on the map, like where a house stands or what it is called? That goes to Vraki Atlas. Is it drawn wrong, or can't you walk where you should? That goes to the walk.",
+  "t": "Quelque chose est faux sur la carte, comme l’emplacement d’une maison ou son nom ? Cela va à Vraki Atlas. C’est mal dessiné, ou vous ne pouvez pas marcher là où vous devriez ? Cela va à la balade."
+ },
  "8f26c6520d61": {
   "en": "Loading",
   "t": "Chargement"
@@ -187,13 +215,25 @@
   "en": "Landmark",
   "t": "Lieu remarquable"
  },
+ "91533cbac45b": {
+  "en": "Down from the top: %",
+  "t": "Descendre du sommet : %"
+ },
  "9b2c1e90d08f": {
   "en": "Tribe hut",
   "t": "Hutte de la tribu"
  },
+ "9d56e889112b": {
+  "en": "Report what you see",
+  "t": "Signaler ce que vous voyez"
+ },
  "9e3f4c60afcd": {
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
   "t": "Pas de bouton d’installation ? Ouvre cette page dans Chrome (⋮ → Ouvrir dans Chrome), puis ⋮ → Installer l’application."
+ },
+ "a2c1a3d6bc23": {
+  "en": "Both open GitHub with the place, the file and the spot filled in. Say what is wrong and paste the picture. Nothing is posted until you submit it there, with your own GitHub account.",
+  "t": "Les deux ouvrent GitHub avec le lieu, le fichier et l’endroit déjà remplis. Dites ce qui ne va pas et collez l’image. Rien n’est publié tant que vous ne l’envoyez pas là-bas, avec votre propre compte GitHub."
  },
  "b08bb4792245": {
   "en": "A village without a name",
@@ -234,6 +274,10 @@
  "bd1cf21678f6": {
   "en": "Installed! Open it from your home screen or app list.",
   "t": "Installée ! Ouvre-la depuis l’écran d’accueil ou la liste des applications."
+ },
+ "bd8a3fa801d2": {
+  "en": "Up to the top: %",
+  "t": "Monter au sommet : %"
  },
  "bf218730a9e9": {
   "en": "Couldn’t share it here. The address is {url}",
@@ -290,6 +334,10 @@
  "d5636c56abfd": {
   "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
   "t": "Sur iPhone ou iPad : touche Partager, puis Sur l’écran d’accueil."
+ },
+ "d8d7d7ef035a": {
+  "en": "The picture is saved as a file. Drag it into the issue.",
+  "t": "L’image est enregistrée comme fichier. Faites-la glisser dans le ticket."
  },
  "da56f94abdfd": {
   "en": "Back to the walk <kbd class=\"with-keys\">Esc</kbd>",

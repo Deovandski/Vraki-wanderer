@@ -11,6 +11,10 @@
   "en": "% days",
   "t": "% hari"
  },
+ "0858047f1a06": {
+  "en": "Write to the Atlas",
+  "t": "Tulis kepada Atlas"
+ },
  "09972524c11e": {
   "en": "Previous photo",
   "t": "Foto sebelumnya"
@@ -91,6 +95,10 @@
   "en": "Full screen <kbd class=\"with-keys\">Enter</kbd>",
   "t": "Skrin penuh <kbd class=\"with-keys\">Enter</kbd>"
  },
+ "4e4f44332e54": {
+  "en": "The picture is copied. Paste it into the issue.",
+  "t": "Gambar sudah disalin. Tampalkan ke dalam isu."
+ },
  "50b918557025": {
   "en": "Embassy",
   "t": "Kedutaan"
@@ -139,6 +147,10 @@
   "en": "Day %",
   "t": "Hari %"
  },
+ "663740d5f0c8": {
+  "en": "Report what you see <kbd class=\"with-keys\">R</kbd>",
+  "t": "Laporkan apa yang anda lihat <kbd class=\"with-keys\">R</kbd>"
+ },
  "6fe15b203e41": {
   "en": "Swap the Atlas's picture and the engine's ground",
   "t": "Tukar antara gambar Atlas dengan tanah daripada enjin"
@@ -155,9 +167,21 @@
   "en": "List of keys <kbd class=\"with-keys\">H</kbd>",
   "t": "Senarai kekunci <kbd class=\"with-keys\">H</kbd>"
  },
+ "79cbf6e1eaf6": {
+  "en": "Copy the picture",
+  "t": "Salin gambar"
+ },
  "7e05853b70ac": {
   "en": "Boat to %",
   "t": "Bot ke %"
+ },
+ "804dc8bcd04a": {
+  "en": "Write to the walk",
+  "t": "Tulis kepada Vraki Wanderer"
+ },
+ "815a95ad450d": {
+  "en": "What you see, with a mark around the thing in the middle",
+  "t": "Apa yang anda lihat, dengan tanda di sekeliling benda di tengah"
  },
  "850f3d8d0c38": {
   "en": "Lender",
@@ -179,6 +203,10 @@
   "en": "Lane",
   "t": "Lorong"
  },
+ "8d4acb4f2fa1": {
+  "en": "Is something wrong on the map, like where a house stands or what it is called? That goes to Vraki Atlas. Is it drawn wrong, or can't you walk where you should? That goes to the walk.",
+  "t": "Ada yang salah pada peta, seperti kedudukan sebuah rumah atau namanya? Itu untuk Vraki Atlas. Lukisannya salah, atau anda tidak dapat berjalan di tempat yang sepatutnya boleh? Itu untuk Vraki Wanderer."
+ },
  "8f26c6520d61": {
   "en": "Loading",
   "t": "Sedang dimuatkan"
@@ -187,13 +215,25 @@
   "en": "Landmark",
   "t": "Mercu tanda"
  },
+ "91533cbac45b": {
+  "en": "Down from the top: %",
+  "t": "Turun dari puncak: %"
+ },
  "9b2c1e90d08f": {
   "en": "Tribe hut",
   "t": "Pondok puak"
  },
+ "9d56e889112b": {
+  "en": "Report what you see",
+  "t": "Laporkan apa yang anda lihat"
+ },
  "9e3f4c60afcd": {
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
   "t": "Tiada butang pasang? Buka halaman ini dalam Chrome (⋮ → Buka dalam Chrome), kemudian ⋮ → Pasang apl."
+ },
+ "a2c1a3d6bc23": {
+  "en": "Both open GitHub with the place, the file and the spot filled in. Say what is wrong and paste the picture. Nothing is posted until you submit it there, with your own GitHub account.",
+  "t": "Kedua-duanya membuka GitHub dengan tempat, fail dan titik yang sudah diisi. Nyatakan apa yang salah dan tampalkan gambar itu. Tiada apa-apa diterbitkan sehingga anda menghantarnya di sana, dengan akaun GitHub anda sendiri."
  },
  "b08bb4792245": {
   "en": "A village without a name",
@@ -234,6 +274,10 @@
  "bd1cf21678f6": {
   "en": "Installed! Open it from your home screen or app list.",
   "t": "Sudah dipasang! Buka dari skrin utama atau senarai apl."
+ },
+ "bd8a3fa801d2": {
+  "en": "Up to the top: %",
+  "t": "Naik ke puncak: %"
  },
  "bf218730a9e9": {
   "en": "Couldn’t share it here. The address is {url}",
@@ -290,6 +334,10 @@
  "d5636c56abfd": {
   "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
   "t": "Pada iPhone atau iPad: ketik Kongsi, kemudian Tambah ke Skrin Utama."
+ },
+ "d8d7d7ef035a": {
+  "en": "The picture is saved as a file. Drag it into the issue.",
+  "t": "Gambar sudah disimpan sebagai fail. Seret ke dalam isu."
  },
  "da56f94abdfd": {
   "en": "Back to the walk <kbd class=\"with-keys\">Esc</kbd>",

@@ -11,6 +11,10 @@
   "en": "% days",
   "t": "% วัน"
  },
+ "0858047f1a06": {
+  "en": "Write to the Atlas",
+  "t": "เขียนถึง Atlas"
+ },
  "09972524c11e": {
   "en": "Previous photo",
   "t": "รูปก่อนหน้า"
@@ -91,6 +95,10 @@
   "en": "Full screen <kbd class=\"with-keys\">Enter</kbd>",
   "t": "เต็มหน้าจอ <kbd class=\"with-keys\">Enter</kbd>"
  },
+ "4e4f44332e54": {
+  "en": "The picture is copied. Paste it into the issue.",
+  "t": "คัดลอกภาพแล้ว วางลงใน issue ได้เลย"
+ },
  "50b918557025": {
   "en": "Embassy",
   "t": "สถานทูต"
@@ -139,6 +147,10 @@
   "en": "Day %",
   "t": "วันที่ %"
  },
+ "663740d5f0c8": {
+  "en": "Report what you see <kbd class=\"with-keys\">R</kbd>",
+  "t": "รายงานสิ่งที่คุณเห็น <kbd class=\"with-keys\">R</kbd>"
+ },
  "6fe15b203e41": {
   "en": "Swap the Atlas's picture and the engine's ground",
   "t": "สลับระหว่างภาพของ Atlas กับพื้นดินของเอนจิน"
@@ -155,9 +167,21 @@
   "en": "List of keys <kbd class=\"with-keys\">H</kbd>",
   "t": "รายการปุ่ม <kbd class=\"with-keys\">H</kbd>"
  },
+ "79cbf6e1eaf6": {
+  "en": "Copy the picture",
+  "t": "คัดลอกภาพ"
+ },
  "7e05853b70ac": {
   "en": "Boat to %",
   "t": "เรือไป %"
+ },
+ "804dc8bcd04a": {
+  "en": "Write to the walk",
+  "t": "เขียนถึง Vraki Wanderer"
+ },
+ "815a95ad450d": {
+  "en": "What you see, with a mark around the thing in the middle",
+  "t": "สิ่งที่คุณเห็น พร้อมเครื่องหมายรอบสิ่งที่อยู่ตรงกลาง"
  },
  "850f3d8d0c38": {
   "en": "Lender",
@@ -179,6 +203,10 @@
   "en": "Lane",
   "t": "ตรอก"
  },
+ "8d4acb4f2fa1": {
+  "en": "Is something wrong on the map, like where a house stands or what it is called? That goes to Vraki Atlas. Is it drawn wrong, or can't you walk where you should? That goes to the walk.",
+  "t": "มีอะไรผิดบนแผนที่ เช่น ตำแหน่งหรือชื่อของบ้านหรือเปล่า เรื่องนั้นส่งไปที่ Vraki Atlas ภาพวาดผิด หรือเดินไม่ได้ในที่ที่ควรเดินได้หรือเปล่า เรื่องนั้นส่งไปที่ Vraki Wanderer"
+ },
  "8f26c6520d61": {
   "en": "Loading",
   "t": "กำลังโหลด"
@@ -187,13 +215,25 @@
   "en": "Landmark",
   "t": "สถานที่สำคัญ"
  },
+ "91533cbac45b": {
+  "en": "Down from the top: %",
+  "t": "ลงจากยอด: %"
+ },
  "9b2c1e90d08f": {
   "en": "Tribe hut",
   "t": "กระท่อมของเผ่า"
  },
+ "9d56e889112b": {
+  "en": "Report what you see",
+  "t": "รายงานสิ่งที่คุณเห็น"
+ },
  "9e3f4c60afcd": {
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
   "t": "ไม่เห็นปุ่มติดตั้ง? เปิดหน้านี้ใน Chrome (⋮ → เปิดใน Chrome) แล้ว ⋮ → ติดตั้งแอป"
+ },
+ "a2c1a3d6bc23": {
+  "en": "Both open GitHub with the place, the file and the spot filled in. Say what is wrong and paste the picture. Nothing is posted until you submit it there, with your own GitHub account.",
+  "t": "ทั้งสองปุ่มจะเปิด GitHub โดยกรอกสถานที่ ไฟล์ และจุดไว้ให้แล้ว บอกว่ามีอะไรผิดแล้ววางภาพลงไป จะไม่มีอะไรถูกเผยแพร่จนกว่าคุณจะส่งที่นั่นด้วยบัญชี GitHub ของคุณเอง"
  },
  "b08bb4792245": {
   "en": "A village without a name",
@@ -234,6 +274,10 @@
  "bd1cf21678f6": {
   "en": "Installed! Open it from your home screen or app list.",
   "t": "ติดตั้งแล้ว! เปิดได้จากหน้าจอโฮมหรือรายการแอป"
+ },
+ "bd8a3fa801d2": {
+  "en": "Up to the top: %",
+  "t": "ขึ้นไปบนยอด: %"
  },
  "bf218730a9e9": {
   "en": "Couldn’t share it here. The address is {url}",
@@ -290,6 +334,10 @@
  "d5636c56abfd": {
   "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
   "t": "บน iPhone หรือ iPad: แตะแชร์ แล้วเพิ่มไปยังหน้าจอโฮม"
+ },
+ "d8d7d7ef035a": {
+  "en": "The picture is saved as a file. Drag it into the issue.",
+  "t": "บันทึกภาพเป็นไฟล์แล้ว ลากไปใส่ใน issue ได้เลย"
  },
  "da56f94abdfd": {
   "en": "Back to the walk <kbd class=\"with-keys\">Esc</kbd>",

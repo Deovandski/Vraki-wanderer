@@ -67,6 +67,10 @@
   "en": "Left thumb",
   "t": "Polegar esquerdo"
  },
+ "9c30fbb02a8a": {
+  "en": "Something looks wrong? Look straight at it and press R, or choose \"Report what you see\" in the menu. That fills in <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">a GitHub issue</a> for you. The page's address always holds the spot where you stand.",
+  "t": "Algo parece errado? Olhe direto para aquilo e aperte R, ou escolha \"Relatar o que você vê\" no menu. Isso preenche <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">uma issue no GitHub</a> para você. O endereço da página sempre guarda o ponto onde você está."
+ },
  "9f7aa9843987": {
   "en": "An hour later",
   "t": "Uma hora depois"
@@ -98,10 +102,6 @@
  "dc1e6866f7be": {
   "en": "Hide these keys",
   "t": "Esconder estas teclas"
- },
- "f36381cc68cd": {
-  "en": "Something looks wrong? Look straight at it, and send the file that the debug screen names in <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">a GitHub issue</a>. The page's address always holds the spot where you stand.",
-  "t": "Algo parece errado? Olhe direto para aquilo e envie o arquivo que a tela de depuração mostra em <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">uma issue no GitHub</a>. O endereço da página sempre guarda o ponto onde você está."
  },
  "f70d3276c6e6": {
   "en": "Menu, and free the mouse",

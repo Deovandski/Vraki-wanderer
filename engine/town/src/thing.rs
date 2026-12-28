@@ -242,6 +242,16 @@ pub enum Stand {
     },
     /// A way into the mountain.
     MountainDoor,
+    /// A piece of the rock around a town that is inside a mountain. Its front looks at the town.
+    CaveWall,
+    /// A square piece of the roof over it, as [`crate::cave_roof`] says how high.
+    CaveRoof,
+    /// A spike of rock that hangs from that roof. `high` is how far down.
+    CaveSpike,
+    /// The main door of such a town, from the inside.
+    GreatDoor,
+    /// A part of an arena: seats in steps, the lowest in front.
+    Seats,
     /// The hall inside the mountain, as far as one can't touch it: its galleries and its roof. `d` is how wide the
     /// opening in the middle of them is.
     Atrium,

@@ -1,5 +1,5 @@
 //! `drafts/sides.json`: the second views of a place. This engine reads the insides of buildings in it: which floors there
-//! are, the rooms of each, and where one goes from one to the next.
+//! are, the rooms of each, and where one goes from one to the next. It also reads the public ways through a closed town.
 
 use crate::{Refused, refuse};
 use serde::{Deserialize, Serialize};
@@ -106,6 +106,29 @@ pub struct Join {
     pub at: [f32; 2],
 }
 
+/// A public way through a town that is closed to visitors, in the numbers of the town's layout.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Path {
+    /// The town.
+    pub view: String,
+    /// Its id.
+    pub id: String,
+    /// Its name.
+    #[serde(default)]
+    pub name: Option<String>,
+    /// Its line.
+    pub points: Vec<crate::Point>,
+    /// How sure the Atlas is of it.
+    #[serde(default)]
+    pub basis: String,
+    /// Where the Atlas took it from, in its own words.
+    #[serde(default)]
+    pub source: String,
+    /// Its line in the file.
+    #[serde(default)]
+    pub line: u32,
+}
+
 /// All of them.
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 #[allow(missing_docs)]
@@ -116,6 +139,8 @@ pub struct Sides {
     pub floors: Vec<Floor>,
     pub rooms: Vec<Chamber>,
     pub joins: Vec<Join>,
+    #[serde(default)]
+    pub ways: Vec<Path>,
 }
 
 impl Sides {
@@ -130,13 +155,16 @@ impl Sides {
             let key = format!(" \"{list}\": [");
             text.lines().position(|l| l == key).map_or(0, |n| n + 2)
         };
-        let (sides, floors) = (first("sides"), first("floors"));
+        let (sides, floors, ways) = (first("sides"), first("floors"), first("ways"));
         let line = |first: usize, n: usize| if first == 0 { 0 } else { (first + n) as u32 };
         for (n, s) in all.sides.iter_mut().enumerate() {
             s.line = line(sides, n);
         }
         for (n, f) in all.floors.iter_mut().enumerate() {
             f.line = line(floors, n);
+        }
+        for (n, w) in all.ways.iter_mut().enumerate() {
+            w.line = line(ways, n);
         }
         let kept = |id: &str| {
             let side = all.sides.iter().find(|s| s.id == id);
@@ -148,7 +176,8 @@ impl Sides {
         let views: Vec<String> = views.into_iter().filter(|id| kept(id)).collect();
         let is = |id: &String| views.contains(id);
         all.points.retain(|p| is(&p.view));
-        all.doors.retain(|d| is(&d.view) || is(&d.to));
+        all.doors
+            .retain(|d| is(&d.view) || is(&d.to) || d.at.is_some());
         all.floors.retain(|f| is(&f.view));
         all.rooms.retain(|r| is(&r.view));
         all.joins.retain(|j| is(&j.view));
@@ -187,6 +216,10 @@ mod tests {
             let line = lines[f.line as usize - 1];
             assert!(line.contains(&f.view) && line.contains(&format!("\"n\": {},", f.n)));
         }
+        for w in &all.ways {
+            assert!(lines[w.line as usize - 1].contains(&format!("\"id\": \"{}\"", w.id)));
+        }
+        assert!(all.ways.iter().any(|w| w.view == "sundeath"));
         assert!(all.rooms.iter().any(|r| r.id == "parlor"));
         assert!(all.side("triangle-lighthouse").is_none());
     }

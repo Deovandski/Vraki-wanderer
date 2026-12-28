@@ -1,7 +1,7 @@
 //! Pictures of a town, painted without a graphics card.
 
 use crate::files::Files;
-use atlas::{Season, Sort, Turn};
+use atlas::{Season, Sort, Turn, Wind};
 use look::{Air, Camera, Dress, LINES, Light, Mesh, Scene};
 use soft::Soft;
 use std::fs::File;
@@ -65,6 +65,11 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
             .ok_or(format!("there is no weather called {word}"))?,
         Err(_) => Air::CLEAR,
     };
+    // No wind, unless EAST and SOUTH say how many km/h it goes that way.
+    let air = air.blown(Wind {
+        east: f64::from(env("EAST", 0.0)),
+        south: f64::from(env("SOUTH", 0.0)),
+    });
     camera.far *= air.far;
     let over = sky.over(day, plan.on_map(f64::from(x), f64::from(z), per_pixel));
     let mut light = Light::of(&sky, &over, &air, day);

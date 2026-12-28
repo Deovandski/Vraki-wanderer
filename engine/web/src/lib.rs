@@ -5,8 +5,8 @@ mod debug;
 mod gl;
 
 use atlas::{
-    Calendar, Climate, Layout, Looks, Scenery, Season, Seasons, Sides, Sky, Sort, Turn, View,
-    Weather, Weathers,
+    Calendar, Climate, Ground, Layout, Looks, Scenery, Season, Seasons, Sides, Sky, Sort, Turn,
+    View, Weather, Weathers, Wind,
 };
 use gl::GlPainter;
 use look::{Air, Camera, Dress, LINES, Light, Mesh, Scene, textures};
@@ -61,6 +61,7 @@ struct Heavens {
     sides: Sides,
     metres_per_pixel: f64,
     weathers: Weathers,
+    ground: Ground,
     seasons: Seasons,
     /// Where every town is on the world map, and in which zone.
     spots: HashMap<String, ([f64; 2], String)>,
@@ -553,19 +554,32 @@ impl Wanderer {
         Some(self.heavens.weathers.over(day, *at, climate))
     }
 
+    /// The wind over the town on a day.
+    fn wind(&self, day: f64) -> Option<Wind> {
+        let (at, _) = self.climate.as_ref()?;
+        Some(
+            self.heavens
+                .weathers
+                .wind_over(day, *at, &self.heavens.ground),
+        )
+    }
+
     /// What the weather does to the picture now.
     fn air(&self) -> Air {
         if self.indoors() {
             return Air::CLEAR;
         }
         if let Some(sort) = self.asked {
-            return Air::of(sort, false);
+            return Air::of(sort, false).blown(self.wind(self.date()).unwrap_or_default());
         }
         let Some((at, climate)) = &self.climate else {
             return Air::CLEAR;
         };
-        let weathers = &self.heavens.weathers;
-        Air::over(self.date(), |day| weathers.over(day, *at, climate))
+        let h = &self.heavens;
+        Air::over(self.date(), |day| {
+            let wind = h.weathers.wind_over(day, *at, &h.ground);
+            (h.weathers.over(day, *at, climate), wind)
+        })
     }
 
     /// Where the sun and the moon are for the walker.

@@ -131,6 +131,8 @@ To paint one of them: `inspect picture atlas sanbi hall.png sanbi-sanbi-embassy/
 
 `look::Air` says what a weather does to the picture: how much of the sky the clouds cover, how much light comes through, how far one sees, and how much falls. The rain and the snow are in the same mesh as the people, so both painters draw them alike. The clouds are part of the sky, which each painter has its own version of. In a storm the lamps are lit by day, and the Tastyleaf Tree shines whenever it rains.
 
+`Weathers::wind_over` gives the wind, in the Atlas's own steps too: what usually blows there in the month, swirls around the fronts, gusts in the rain, and the mountains of `weather/ground.json`. The same 400 examples hold it. It slants the rain and carries the snow along. Down in the streets, 60 percent of it is left, which is this engine's own number. The debug screen shows the whole of it, and the side it comes from. The clouds drift as the Atlas's fronts do, not with the wind.
+
 To look at one weather, whatever the day's is, add it to the address: `/walk/?weather=storm#sanbi`. The names are `clear`, `cloudy`, `rain`, `storm`, `fog` and `snow`.
 
 [Decision 9](decisions/09-the-weather-is-the-atlass.md) says what is the Atlas's and what is this engine's own.

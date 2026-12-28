@@ -3,7 +3,7 @@
 use crate::Layer;
 use crate::mesh::Mesh;
 use crate::palette::rgb;
-use atlas::{HUNKS, Sort, Weather};
+use atlas::{HUNKS, Sort, Weather, Wind};
 
 /// The air of a moment.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -20,6 +20,8 @@ pub struct Air {
     pub rain: f32,
     /// How hard it snows, 0 to 1.
     pub snow: f32,
+    /// Which way the wind goes down in the streets: to the east and to the south, in metres a second.
+    pub wind: [f32; 2],
 }
 
 impl Air {
@@ -31,6 +33,7 @@ impl Air {
         far: 1.0,
         rain: 0.0,
         snow: 0.0,
+        wind: [0.0; 2],
     };
 
     /// The air of a weather. The clouds have the colours of the Atlas's own sky (its `src/atlas/sky.ts`). From below they
@@ -52,6 +55,7 @@ impl Air {
             far,
             rain,
             snow,
+            wind: [0.0; 2],
         };
         if fog && sort != Sort::Fog {
             // Rain in the fog is as pale as the two together, and as thick as the fog.
@@ -63,11 +67,22 @@ impl Air {
         air
     }
 
+    /// The same air in a wind. The Atlas's wind is the one over the land. Between the houses less is left of it, and how
+    /// much is this engine's own.
+    pub fn blown(self, wind: Wind) -> Air {
+        const LEFT: f64 = 0.6;
+        const KMH: f64 = 3.6;
+        Air {
+            wind: [wind.east, wind.south].map(|v| (v / KMH * LEFT) as f32),
+            ..self
+        }
+    }
+
     /// The air at a moment: the weather of its half timehunk, which goes over into the next one's during its last quarter.
-    /// `weather` tells the weather of any day.
-    pub fn over(day: f64, weather: impl Fn(f64) -> Weather) -> Air {
+    /// `weather` tells the weather and the wind of any day.
+    pub fn over(day: f64, weather: impl Fn(f64) -> (Weather, Wind)) -> Air {
         const TURNS: f64 = 0.75;
-        let of = |w: Weather| Air::of(w.sort, w.fog);
+        let of = |(w, wind): (Weather, Wind)| Air::of(w.sort, w.fog).blown(wind);
         let now = of(weather(day));
         let hunk = 1.0 / f64::from(HUNKS);
         let gone = (day / hunk).rem_euclid(1.0);
@@ -87,6 +102,7 @@ impl Air {
             far: by(self.far, next.far),
             rain: by(self.rain, next.rain),
             snow: by(self.snow, next.snow),
+            wind: [0, 1].map(|i| by(self.wind[i], next.wind[i])),
         }
     }
 
@@ -97,13 +113,15 @@ impl Air {
 }
 
 impl Mesh {
-    /// The rain and the snow around somebody's eyes. Every drop has a name, its square of the ground and its number there,
-    /// and falls by the seconds gone by, so nothing is kept from one picture to the next.
+    /// The rain and the snow around somebody's eyes. Every drop has a name, its square of a floor around the eyes and its
+    /// number there, and falls by the seconds gone by, so nothing is kept from one picture to the next. The wind takes it
+    /// along. What leaves the floor on one side comes back on the other, further away than one sees drops.
     pub fn falling(&mut self, air: &Air, eye: [f32; 3], seconds: f64) {
         /// The side of a square, how many squares one sees each way, and how high it falls from.
         const SIDE: f32 = 1.5;
         const REACH: i32 = 9;
         const HIGH: f32 = 9.0;
+        const FAR: f32 = SIDE * REACH as f32;
         /// Nearer than this a drop would be a bar across the picture.
         const NEAR: f32 = 1.0;
         for (much, most, speed, layer) in [
@@ -114,36 +132,40 @@ impl Mesh {
             if share <= 0.0 {
                 continue;
             }
-            let here = [eye[0], eye[2]].map(|v| (v / SIDE).floor() as i32);
             for n in 0..most as u32 {
-                for dz in -REACH..=REACH {
-                    for dx in -REACH..=REACH {
-                        let (cx, cz) = (here[0] + dx, here[1] + dz);
-                        let dice = name(cx, cz, n);
-                        let part = |k: u32| ((dice >> (8 * k)) & 255) as f32 / 255.0;
-                        if n as f32 + part(3) >= share {
-                            continue;
-                        }
-                        let fallen = seconds * speed * f64::from(0.85 + 0.3 * part(2))
-                            + f64::from(part(1) * HIGH * 7.0);
-                        let y = HIGH - fallen.rem_euclid(f64::from(HIGH)) as f32;
-                        let mut at = [(cx as f32 + part(0)) * SIDE, (cz as f32 + part(1)) * SIDE];
-                        if layer == Layer::Snow {
-                            // Flakes sway on their way down.
-                            at[0] += (y * 1.7 + part(0) * 6.0).sin() * 0.35;
-                        }
-                        let far = (at[0] - eye[0]).hypot(at[1] - eye[2]);
-                        if !(NEAR..SIDE * REACH as f32).contains(&far) {
-                            continue;
-                        }
-                        // As wide as a pixel, or a drop would come and go between two of them.
-                        let pixel = far * 0.0066;
-                        let (wide, high) = if layer == Layer::Snow {
-                            (pixel.max(0.035) * 1.2, pixel.max(0.035) * 1.2)
-                        } else {
-                            (pixel, 0.55)
-                        };
-                        self.hang(at, y, [wide, high], layer);
+                for square in 0..(4 * REACH * REACH) {
+                    let (cx, cz) = (square % (2 * REACH), square / (2 * REACH));
+                    let dice = name(cx, cz, n);
+                    let part = |k: u32| ((dice >> (8 * k)) & 255) as f32 / 255.0;
+                    if n as f32 + part(3) >= share {
+                        continue;
+                    }
+                    let falls = speed * (0.85 + 0.3 * part(2));
+                    let fallen = (seconds * f64::from(falls) + f64::from(part(1) * HIGH * 7.0))
+                        .rem_euclid(f64::from(HIGH)) as f32;
+                    let y = HIGH - fallen;
+                    // How far the wind takes it for every metre that it falls.
+                    let slant = air.wind.map(|w| w / falls);
+                    let mut from = [(cx as f32 + part(0)) * SIDE, (cz as f32 + part(1)) * SIDE];
+                    if layer == Layer::Snow {
+                        // Flakes sway on their way down.
+                        from[0] += (y * 1.7 + part(0) * 6.0).sin() * 0.35;
+                    }
+                    let at = [0, 1].map(|i| {
+                        let eye = eye[2 * i];
+                        eye + (from[i] + slant[i] * fallen - eye + FAR).rem_euclid(2.0 * FAR) - FAR
+                    });
+                    let far = (at[0] - eye[0]).hypot(at[1] - eye[2]);
+                    if !(NEAR..FAR).contains(&far) {
+                        continue;
+                    }
+                    // As wide as a pixel, or a drop would come and go between two of them.
+                    let pixel = far * 0.0066;
+                    if layer == Layer::Snow {
+                        let flake = pixel.max(0.035) * 1.2;
+                        self.hang(at, y, [flake, flake], layer);
+                    } else {
+                        self.streak(at, y, [pixel, 0.55], slant, layer);
                     }
                 }
             }
@@ -178,19 +200,22 @@ mod tests {
     #[test]
     fn the_weather_turns_without_a_jump() {
         let turns = |day: f64| {
-            weather(if day < 100.5 {
-                Sort::Clear
-            } else {
-                Sort::Storm
-            })
+            let late = day >= 100.5;
+            let wind = Wind {
+                east: if late { -40.0 } else { 0.0 },
+                south: 0.0,
+            };
+            (weather(if late { Sort::Storm } else { Sort::Clear }), wind)
         };
         let at = |minute: u32| Air::over(100.4 + f64::from(minute) / 14400.0, turns);
         for m in 0..2000 {
             let (a, b) = (at(m), at(m + 1));
             assert!((a.far - b.far).abs() < 0.02, "a tenth of minute {m}");
             assert!((a.rain - b.rain).abs() < 0.02);
+            assert!((a.wind[0] - b.wind[0]).abs() < 0.15);
         }
         assert_eq!((at(0).rain, at(2000).rain), (0.0, 1.0));
+        assert!(at(0).wind[0] == 0.0 && at(2000).wind[0] < -5.0);
     }
 
     #[test]
@@ -206,5 +231,44 @@ mod tests {
         );
         assert!(drops(Sort::Rain) > 300 && drops(Sort::Storm) > drops(Sort::Rain));
         assert!(drops(Sort::Snow) > 300 && drops(Sort::Snow) < 3000);
+    }
+
+    /// The middle of the foot of every drop or flake, and the middle of its head.
+    fn drops(air: &Air, seconds: f64) -> Vec<[[f32; 3]; 2]> {
+        let mut mesh = Mesh::default();
+        mesh.falling(air, [300.0, 1.7, -400.0], seconds);
+        mesh.corners.chunks(6).map(|c| [c[0].at, c[2].at]).collect()
+    }
+
+    #[test]
+    fn the_wind_slants_the_rain_and_carries_the_snow() {
+        let wind = Wind {
+            east: -30.0,
+            south: 12.0,
+        };
+        let rain = Air::of(Sort::Storm, false).blown(wind);
+        for [foot, head] in drops(&rain, 5.0) {
+            // Its head is where it came from: to the east and to the north.
+            assert!(head[1] > foot[1] && head[0] > foot[0] && head[2] < foot[2]);
+        }
+        let still = Air::of(Sort::Storm, false);
+        assert!(drops(&still, 5.0).iter().all(|[f, h]| f[0] == h[0]));
+        // As many fall in a wind as without one, all around the eyes.
+        let count = |air: &Air| drops(air, 5.0).len() as f32;
+        assert!((count(&rain) / count(&still) - 1.0).abs() < 0.1);
+        let snow = Air::of(Sort::Snow, false).blown(wind);
+        let west = drops(&snow, 5.0)
+            .iter()
+            .filter(|[f, _]| f[0] < 300.0)
+            .count() as f32;
+        assert!((0.4..0.6).contains(&(west / count(&snow))));
+        // In a twentieth of a second nearly every flake is a little further west.
+        let (a, b) = (drops(&snow, 5.0), drops(&snow, 5.05));
+        let gone = |f: &[f32; 3]| {
+            b.iter()
+                .any(|[g, _]| (-0.4..-0.15).contains(&(g[0] - f[0])))
+        };
+        let went = a.iter().filter(|[f, _]| gone(f)).count();
+        assert!(went as f32 > 0.9 * a.len() as f32);
     }
 }

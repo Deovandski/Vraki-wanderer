@@ -77,7 +77,8 @@ const ours = toWalk(seen(w.debug()), index.atlas, here, 'https://github.com/Deov
 assert.match(new URL(ours).searchParams.get('body')!, /\*\*Painter:\*\* software[^]*\*\*Atlas:\*\* [0-9a-f]{7} of \d{4}-/);
 assert.ok(ours.length < 6000, 'GitHub takes no address that is much longer');
 assert.ok(shown[2] > shown[1] && shown[1] > shown[0], 'the sky is blue by day');
-console.log(`Sanbi's weather: ${/\tweather\t(.*)/.exec(w.debug())?.[1]}`);
+assert.match(w.debug(), /\twind\t(calm|\d+ km\/h from the (north|south)?(east|west)?)\n/);
+console.log(`Sanbi's weather: ${/\tweather\t(.*)/.exec(w.debug())?.[1]}, wind ${/\twind\t(.*)/.exec(w.debug())?.[1]}`);
 const own = shown;
 assert.ok(w.show_weather('storm'));
 w.paint();

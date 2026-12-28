@@ -15,6 +15,7 @@ mod seasons;
 mod sides;
 mod view;
 mod weather;
+mod wind;
 mod world;
 
 pub use daylight::{Calendar, Heavens, Seen, Sky};
@@ -26,6 +27,7 @@ pub use seasons::{Season, Seasons, Turn};
 pub use sides::{Chamber, Door, Dot, Floor, Join, Side, Sides};
 pub use view::View;
 pub use weather::{Climate, HUNKS, Sort, Weather, Weathers, Zones};
+pub use wind::{Ground, Wind};
 pub use world::{Circle, MapPlace, WorldMap};
 
 /// A point or a corner: x to the east, y to the south, in whatever units its file uses.

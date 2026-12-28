@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import Base from '../layouts/Base.astro';
 import { REPO_URL, SITE_NAME, url } from '../lib/site';
 
-interface Finding { place: string; item?: string; what?: string; to?: string; spot?: string; file: string; line: number }
+interface Finding { place: string; item?: string; what?: string; to?: string; to_name?: string; spot?: string; file: string; line: number }
 interface Atlas { repo: string; commit: string; date: string }
 interface World { atlas: Atlas; places: { id: string; name?: string; ready: boolean }[] }
 
@@ -23,9 +23,9 @@ const of = (kind: string): Finding[] => found[kind] ?? [];
 const name = (id: string): string => place.get(id)?.name || id;
 const walk = (f: Finding): string | undefined =>
   place.get(f.place)?.ready ? `${url('walk/')}#${f.spot ? `${f.place}@${f.spot}` : f.place}` : undefined;
-const source = (f: Finding): string => `https://github.com/${atlas.repo}/blob/${atlas.commit}/${f.file}${f.line ? `#L${f.line}` : ''}`;
+const source = (f: Finding): string => `${atlas.repo}/blob/${atlas.commit}/${f.file}${f.line ? `#L${f.line}` : ''}`;
 /** "Wingarest · Mud Hole Hostel (landmark)", or "Banhia → Forway" for a way. */
-const words = (f: Finding): string => (f.to ? `${name(f.place)} → ${name(f.to)}` : [name(f.place), f.what ?? f.item].filter(Boolean).join(' · '));
+const words = (f: Finding): string => (f.to ? `${name(f.place)} → ${f.to_name || f.to}` : [name(f.place), f.what ?? f.item].filter(Boolean).join(' · '));
 const short = (f: Finding): string => `${f.file.split('/').at(-1)}${f.line ? `#L${f.line}` : ''}`;
 const total = Object.values(found).reduce((n, list) => n + list.length, 0);
 ---
@@ -33,7 +33,7 @@ const total = Object.values(found).reduce((n, list) => n + list.length, 0);
   <div class="hero">
     <h1>Findings</h1>
     <p class="lead">To raise a town, the engine has to understand every line of its map. This is what it stumbled over, checked again each time the maps change.</p>
-    <p class="lede">Press a name to stand there and look at it. Press a file to see its line in Vraki Atlas.</p>
+    <p class="lead">Press a name to stand there and look at it. Press a file to see its line in Vraki Atlas.</p>
     <ul class="tally" translate="no"><li><b>{total}</b></li><li>{atlas.date}</li><li>{atlas.commit.slice(0, 7)}</li></ul>
   </div>
 

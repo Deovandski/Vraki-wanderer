@@ -3,7 +3,7 @@
 
 use crate::check::Raised;
 use serde_json::{Value, json};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashMap};
 use town::{Flaw, Town};
 
 /// One way out of a town.
@@ -88,8 +88,9 @@ fn ways(town: &Town) -> Vec<Way> {
     town.exits.iter().map(way).collect()
 }
 
-/// Everything that is wrong, by kind, every kind in alphabetical order of the places.
-pub fn all(towns: BTreeMap<String, Seen>) -> Value {
+/// Everything that is wrong, by kind, every kind in alphabetical order of the places. `names` has the names on the
+/// world map, for the places that no town's file has.
+pub fn all(towns: BTreeMap<String, Seen>, names: &HashMap<String, String>) -> Value {
     let mut out: BTreeMap<&str, Vec<Value>> = KINDS.iter().map(|k| (*k, vec![])).collect();
     let mut tell = |kind: &'static str, one: Value| {
         out.get_mut(kind).expect("every kind is in KINDS").push(one);
@@ -116,7 +117,10 @@ pub fn all(towns: BTreeMap<String, Seen>) -> Value {
                 };
                 tell(
                     kind,
-                    json!({ "place": id, "item": way.id, "to": to, "file": layout(id), "line": way.line }),
+                    json!({
+                        "place": id, "item": way.id, "to": to, "to_name": names.get(to),
+                        "file": layout(id), "line": way.line,
+                    }),
                 );
             }
         }
@@ -150,7 +154,8 @@ mod tests {
             ("b", town(&[("lane-1", &["a"])])),
             ("c", town(&[])),
         ];
-        let all = all(towns.map(|(id, t)| (id.to_string(), t)).into());
+        let names = HashMap::from([("nowhere".to_string(), "Nowhere".to_string())]);
+        let all = all(towns.map(|(id, t)| (id.to_string(), t)).into(), &names);
         let places = |kind: &str| -> Vec<String> {
             let list = all[kind].as_array().unwrap().iter();
             list.map(|f| format!("{} {}", f["place"], f["to"]).replace('"', ""))
@@ -158,6 +163,7 @@ mod tests {
         };
         assert_eq!(places("one-way"), ["a c"]);
         assert_eq!(places("no-map"), ["a nowhere"]);
+        assert_eq!(all["no-map"][0]["to_name"], "Nowhere");
         assert_eq!(places("no-way"), ["c null"]);
         assert_eq!(all["one-way"][0]["line"], 7);
         assert_eq!(all.as_object().unwrap().len(), KINDS.len());

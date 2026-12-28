@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { gzipSync } from 'node:zlib';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import type { Days, Wanderer, World } from '../src/scripts/walk/engine.ts';
 import { seen, toAtlas, toWalk } from '../src/scripts/walk/issue.ts';
@@ -56,6 +57,14 @@ for (const id of ['cocona-island', 'cliffbay', 'sanbi', 'unnamed-16']) {
 
 assert.throws(() => w.open('{"format": 99}', undefined, undefined, () => 0), /format 99/, 'a file in a new format is refused in words');
 w.paint(); // and the engine goes on
+// The start screen says how much one press loads. GitHub Pages sends everything but pictures packed.
+const says = Number(/Sends about (\d+) KB/.exec(fs.readFileSync(path.join(PUBLIC, '../src/pages/walk.astro'), 'utf8'))![1]);
+const loads = [`engine/${name}.js`, `engine/${name}_bg.wasm`, ...['places.json', 'country.json', 'drafts/scenery.json', 'drafts/pixel.json', 'drafts/layouts/sanbi.json', 'views/sanbi.json', 'views/pixel/sanbi.png'].map((f) => `world/${f}`)]
+  .map((f) => ({ f, bytes: fs.readFileSync(path.join(PUBLIC, f)) }))
+  .reduce((sum, { f, bytes }) => sum + (f.endsWith('.png') ? bytes : gzipSync(bytes)).length, 0) / 1000;
+assert.ok(Math.abs(loads / says - 1) < 0.1, `one press loads ${loads.toFixed(0)} KB, and the walk page says ${says}`);
+console.log(`one press loads ${loads.toFixed(0)} KB, and the page says ${says}`);
+
 // What every visitor loads first: Sanbi, with its fountain in front and the castle behind that.
 const started = performance.now();
 w.open(world('drafts/layouts/sanbi.json'), world('views/sanbi.json'), 'sanbi-sanbi-castle', () => performance.now());

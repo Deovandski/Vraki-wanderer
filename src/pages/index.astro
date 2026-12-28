@@ -4,6 +4,11 @@ import { pictures } from '../data/pictures.json';
 import { REPO_URL, SITE_DESCRIPTION, SITE_NAME, url } from '../lib/site';
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/walk/*.webp', { eager: true });
 const shown = pictures.map((p) => ({ ...p, file: files[`../assets/walk/${p.id}.webp`]!.default }));
+/** What the walk is asked to show there, when it isn't a summer morning. */
+const asked = (p: (typeof shown)[number]): string => {
+  const all = [...(p.hour ? [`hour=${p.hour}`] : []), ...(p.season ? [`season=${p.season}`] : [])];
+  return all.length ? `?${all.join('&')}` : '';
+};
 ---
 <Base title={SITE_NAME} description={SITE_DESCRIPTION}>
   <div class="hero">
@@ -26,7 +31,7 @@ const shown = pictures.map((p) => ({ ...p, file: files[`../assets/walk/${p.id}.w
       {shown.map((p) => (
         <li>
           <img src={p.file.src} width={p.file.width} height={p.file.height} alt={p.alt} loading="lazy" decoding="async" />
-          <a href={`${url('walk/')}${p.season ? `?season=${p.season}` : ''}#${[p.town, ...(p.spot ? [p.spot.join(',')] : [])].join('@')}`}>{p.title}</a>
+          <a href={`${url('walk/')}${asked(p)}#${[p.town, ...(p.spot ? [p.spot.join(',')] : [])].join('@')}`}>{p.title}</a>
         </li>
       ))}
     </ul>

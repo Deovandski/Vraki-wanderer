@@ -19,10 +19,6 @@
   "en": "Compare the painters",
   "t": "चित्रकारों की तुलना करें"
  },
- "42e70bddfe79": {
-  "en": "Sends about 300 KB when you press it.",
-  "t": "दबाने पर लगभग 300 KB भेजता है।"
- },
  "4c4d397680a4": {
   "en": "Debug <kbd class=\"with-keys\">F3</kbd>",
   "t": "डीबग <kbd class=\"with-keys\">F3</kbd>"
@@ -98,6 +94,10 @@
  "d15f886d60b1": {
   "en": "Full screen",
   "t": "पूरी स्क्रीन"
+ },
+ "d8129b557295": {
+  "en": "Sends about 550 KB when you press it.",
+  "t": "दबाने पर लगभग 550 KB भेजता है।"
  },
  "dc1e6866f7be": {
   "en": "Hide these keys",

@@ -10,6 +10,7 @@
 use crate::Dice;
 use crate::geometry::{V2, along, gap, length};
 use crate::ground::Kind;
+use crate::quarters::Quarters;
 use crate::raise::{Raising, Street};
 use crate::thing::{Building, Lot, SourceId, Stand, Thing};
 
@@ -30,6 +31,7 @@ pub(crate) fn fill(r: &mut Raising<'_>) {
     if full <= 0.0 {
         return;
     }
+    let quarters = r.quarters();
     let mut taken = Taken(
         r.ground
             .kinds
@@ -59,7 +61,7 @@ pub(crate) fn fill(r: &mut Raising<'_>) {
     for row in 0..ROWS {
         for (street, source) in streets.iter().zip(&sources) {
             for left in [true, false] {
-                fill_row(r, &mut taken, street, *source, left, row, full);
+                fill_row(r, &mut taken, street, *source, left, row, (full, &quarters));
             }
         }
     }
@@ -82,7 +84,7 @@ fn fill_row(
     source: SourceId,
     left: bool,
     row: u8,
-    full: f32,
+    (full, quarters): (f32, &Option<Quarters>),
 ) {
     let family = Dice::new(&format!("{}/{}/lots", r.layout.id, street.id));
     let long = length(&street.line);
@@ -116,7 +118,10 @@ fn fill_row(
             // The front row's doors are on the street, and every other row's on the lane it has.
             let to_street = row == 0 || row.is_multiple_of(2);
             let stand = Stand::Building(Building {
-                roof: *dice.pick(&r.roofs),
+                roof: quarters
+                    .as_ref()
+                    .and_then(|q| q.roof(m, r.roofs[0], &mut dice))
+                    .unwrap_or_else(|| *dice.pick(&r.roofs)),
                 wall: r.wall(&mut dice),
                 door: if to_street != left { 0 } else { 2 },
                 floors,

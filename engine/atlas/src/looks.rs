@@ -36,6 +36,21 @@ pub struct Look {
     /// Is the town inside a mountain?
     #[serde(default)]
     pub cave: bool,
+    /// The quarters of Forway, inside one of its ring roads.
+    pub quarters: Option<Quarters>,
+    /// How many Sweet Stings fly around the nests.
+    pub swarm: Option<u16>,
+    /// How many flowers as tall as a person grow there.
+    pub flowers: Option<u16>,
+}
+
+/// The four quarters of a town, clockwise from the north west.
+#[derive(Debug, Clone, Default, Deserialize)]
+pub struct Quarters {
+    /// The way around them, by its id.
+    pub inside: String,
+    /// The roof most houses of each quarter have, by name.
+    pub roofs: [String; 4],
 }
 
 /// How a spot of a town looks.

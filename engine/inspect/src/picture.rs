@@ -75,6 +75,8 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
     let seconds = f64::from(env("SECONDS", 0.0));
     let people = scene.town.people([x, z], 160.0, seconds, env("HOUR", 12.0));
     let mut moving = Mesh::of_people(&people, [x, z]);
+    let stings = scene.town.stings([x, z], 160.0, seconds, env("HOUR", 12.0));
+    moving.swarming(&stings, [x, z]);
     moving.falling(&air, camera.eye, seconds);
     soft.paint(&scene, &moving, &camera, &light);
     let started = Instant::now();

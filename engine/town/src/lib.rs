@@ -29,9 +29,11 @@ mod passage;
 mod people;
 mod plan;
 mod plants;
+mod quarters;
 mod raise;
 mod rooms;
 mod solid;
+mod stings;
 mod terraces;
 mod thing;
 
@@ -48,6 +50,7 @@ pub use plan::Plan;
 pub use raise::{Country, Mark, Town, raise};
 pub use rooms::Room;
 pub use solid::{Solid, Solids, TREE_FOOT};
+pub use stings::Sting;
 pub use thing::{
     Bay, Building, Finish, Furniture, Lot, Roof, Source, SourceId, Sprite, Stand, Thing, Wall,
 };

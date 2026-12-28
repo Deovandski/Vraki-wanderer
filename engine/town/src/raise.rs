@@ -9,7 +9,9 @@ use crate::plan::Plan;
 use crate::rooms::{self, Room};
 use crate::solid::Solids;
 use crate::thing::{Building, Roof, Source, SourceId, Sprite, Stand, Thing, Wall};
-use crate::{Dice, boats, cavern, city, insides, lamps, lookouts, plants, terraces};
+use crate::{
+    Dice, boats, cavern, city, insides, lamps, lookouts, plants, quarters, stings, terraces,
+};
 use atlas::{Layout, Look, Looks, Origin, Part, Refused, Scenery, Sides, View};
 use std::collections::HashMap;
 
@@ -89,6 +91,8 @@ pub struct Town {
     country: SourceId,
     /// Where its people walk.
     pub(crate) paths: Vec<Path>,
+    /// Around what its Sweet Stings fly.
+    pub(crate) swarms: Vec<stings::Swarm>,
 }
 
 impl Town {
@@ -332,8 +336,10 @@ pub fn raise(layout: &Layout, view: Option<&View>, country: &Country) -> Result<
     }
     if !village {
         city::fill(&mut r);
+        quarters::pave(&mut r);
         lamps::light(&mut r, &spots);
     }
+    stings::grow(&mut r);
     if r.look.cave {
         cavern::close(&mut r, &spots);
     } else {
@@ -928,7 +934,12 @@ impl Raising<'_> {
                 "castle" => thing(Stand::Tower(self.roofs[0]), 34.0, 34.0, 40.0),
                 "gateway" => thing(Stand::Tower(self.roofs[0]), 9.0, 9.0, 11.0),
                 "ruin" | "ruined-house" => thing(Stand::Ruin, w, d, 2.2),
-                "sting-nest" => thing(Stand::Sprite(Sprite::Nest), 4.0, 0.0, 4.0),
+                "sting-nest" => thing(
+                    Stand::Nest,
+                    stings::NEST[0],
+                    stings::NEST[0],
+                    stings::NEST[1],
+                ),
                 "stilt-house" => thing(house(1, true, &mut dice), w, d, 3.0),
                 _ => thing(house(1, false, &mut dice), w, d, 3.0),
             };
@@ -1337,7 +1348,10 @@ impl Raising<'_> {
             !k.wet()
         });
         self.lay_area(source, &ring(MOAT), Kind::Water, &|_| true);
-        self.lay_area(source, &ring(QUARTERS), Kind::Green, &|_| true);
+        for (n, kind) in Kind::QUARTERS.into_iter().enumerate() {
+            let quarter = quarters::part(&ring(QUARTERS), at, n);
+            self.lay_area(source, &quarter, kind, &|_| true);
+        }
         self.lay_area(source, &ring(PAVEMENT), Kind::Paving, &|_| true);
         for [x, z] in [[0.0, -1.0], [1.0, 0.0], [0.0, 1.0], [-1.0, 0.0]] {
             let out = |r: f32| [at[0] + x * r, at[1] + z * r];
@@ -1516,6 +1530,7 @@ impl Raising<'_> {
             }
         });
         let paths = streets.chain(squares).collect();
+        let swarms = stings::swarms(&self);
         let exits = exits
             .into_iter()
             .map(|(at, e)| {
@@ -1549,6 +1564,7 @@ impl Raising<'_> {
             laid: self.laid,
             country,
             paths,
+            swarms,
         }
     }
 }

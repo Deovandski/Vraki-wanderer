@@ -18,7 +18,7 @@ mod world;
 
 pub use daylight::{Calendar, Heavens, Seen, Sky};
 pub use layout::{Exit, Frame, Layout, Origin, Part, Shape, Space, Spot};
-pub use looks::{Look, Looks};
+pub use looks::{Look, Looks, Quarters};
 pub use roads::{End, OffRoad, Path, Paths, Stage, TravelRules};
 pub use scenery::{Scenery, is_wet};
 pub use sides::{Chamber, Door, Dot, Floor, Join, Side, Sides};

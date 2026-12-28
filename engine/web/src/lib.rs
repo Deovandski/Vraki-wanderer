@@ -223,11 +223,14 @@ impl Wanderer {
         if self.indoors() {
             light = Light::indoors();
         }
-        let mut moving = Mesh::of_people(&self.people(), self.sees_from());
+        let from = self.sees_from();
+        let mut moving = Mesh::of_people(&self.people(), from);
+        let stings = self.stings(from);
         let Some(scene) = &mut self.scene else {
             return Ok(());
         };
         scene.dark = dark;
+        moving.swarming(&stings, from);
         moving.falling(&air, camera.eye, self.lived);
         match &mut self.painter {
             Painter::Gl(gl) => gl.paint(scene, &moving, &camera, &light),
@@ -442,6 +445,14 @@ impl Wanderer {
         self.scene.as_ref().map_or_else(Vec::new, |s| {
             s.town
                 .people(at, PEOPLE_FAR, self.lived, self.clock.hour as f32)
+        })
+    }
+
+    /// Every Sweet Sting near enough to be seen.
+    fn stings(&self, from: town::V2) -> Vec<town::Sting> {
+        self.scene.as_ref().map_or_else(Vec::new, |s| {
+            s.town
+                .stings(from, PEOPLE_FAR, self.lived, self.clock.hour as f32)
         })
     }
 

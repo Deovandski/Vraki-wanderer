@@ -1,4 +1,8 @@
 {
+ "06d76c2361ac": {
+  "en": "The nests of Sweetlake",
+  "t": "I nidi di Sweetlake"
+ },
  "0a4470d64e9d": {
   "en": "Skip to content",
   "t": "Vai al contenuto"
@@ -43,9 +47,17 @@
   "en": "Being built",
   "t": "In costruzione"
  },
+ "49cfb66c9588": {
+  "en": "Sundeath, under its mountain",
+  "t": "Sundeath, sotto la sua montagna"
+ },
  "4a480cd588f4": {
   "en": "The engine painted these itself. Press one to see it bigger, or its name to stand there.",
   "t": "Queste immagini le ha dipinte il motore stesso. Premi un'immagine per ingrandirla, o il suo nome per ritrovarti lì."
+ },
+ "4d83c2092f88": {
+  "en": "<strong>It keeps Vraki's time.</strong> The date, the weather, the moon and the season are the ones that Vraki Atlas shows for today. Press N in the walk for the next season.",
+  "t": "<strong>Segue il tempo di Vraki.</strong> La data, il meteo, la luna e la stagione sono quelli che Vraki Atlas mostra per oggi. Premi N nella passeggiata per passare alla stagione successiva."
  },
  "4df02cc740c3": {
   "en": "To open without a connection, the site saves copies of the pages you visit, with their styles and scripts, in your browser's storage. Images are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.",
@@ -71,6 +83,10 @@
   "en": "How the engine works",
   "t": "Come funziona il motore"
  },
+ "85d9625fa7a1": {
+  "en": "The great tree of Treetop with orange leaves, high above houses with yellow and green roofs",
+  "t": "Il grande albero di Treetop con le foglie arancioni, alto sopra case dai tetti gialli e verdi"
+ },
  "86071c024bd5": {
   "en": "A street of Forway that leads to the black palace, high above the houses",
   "t": "Una strada di Forway che porta al palazzo nero, alto sopra le case"
@@ -91,9 +107,17 @@
   "en": "Another way to see the world of the novels, in the spirit of The Elder Scrolls II: Daggerfall. Every street, house and shore comes from Vraki Atlas, where Deovandski draws the maps. When a town changes there, it changes here.",
   "t": "Un altro modo di vedere il mondo dei romanzi, nello spirito di The Elder Scrolls II: Daggerfall. Ogni strada, casa e riva viene da Vraki Atlas, dove Deovandski disegna le mappe. Quando una città cambia là, cambia anche qui."
  },
+ "9ba3ae53f81e": {
+  "en": "Fall in Freeish",
+  "t": "Autunno a Freeish"
+ },
  "a143c2294b6d": {
   "en": "Sanbi at night",
   "t": "Sanbi di notte"
+ },
+ "a6f8cb9f8d14": {
+  "en": "A tall nest of red earth on a shore, flowers as big as a person, and Sweet Stings in the air: bees with black stripes",
+  "t": "Un alto nido di terra rossa su una riva, fiori grandi come una persona e Sweet Stings in aria: api a strisce nere"
  },
  "a97a900587bb": {
   "en": "<strong>Checked before it ships.</strong> The tests walk through every open door and back out again, and climb the stairs of every castle, palace and embassy.",
@@ -114,6 +138,10 @@
  "d187be30f40e": {
   "en": "A small 3D engine that raises the towns of <a href=\"https://husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a> from their official maps, so you can walk their streets in a browser. It starts in Sanbi, outside the castle's gate, and more than a hundred other places are a journey away.",
   "t": "Un piccolo motore 3D che innalza le città di <a href=\"https://husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a> dalle loro mappe ufficiali, così puoi percorrerne le strade in un browser. Si parte da Sanbi, davanti al portone del castello, e più di cento altri luoghi sono a un viaggio di distanza."
+ },
+ "d2054e58211e": {
+  "en": "A wide street in a cavern, with lit windows on both sides and spikes of rock on the roof high above",
+  "t": "Una strada larga in una caverna, con finestre illuminate su entrambi i lati e punte di roccia sul soffitto, molto in alto"
  },
  "d41b77319fdc": {
   "en": "A round hall inside the mountain of Gandew, with galleries and an elevator in the middle",

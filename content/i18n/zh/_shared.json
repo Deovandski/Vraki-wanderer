@@ -23,6 +23,10 @@
   "en": "Elevator to %",
   "t": "乘电梯前往%"
  },
+ "0bf69fd28269": {
+  "en": "Down from the beds: %",
+  "t": "从床铺下楼：%"
+ },
  "123efa6f7762": {
   "en": "To-go restaurant",
   "t": "外带餐馆"
@@ -223,6 +227,10 @@
   "en": "Tribe hut",
   "t": "部落小屋"
  },
+ "9cd480db6715": {
+  "en": "Up to the beds: %",
+  "t": "上楼去床铺：%"
+ },
  "9d56e889112b": {
   "en": "Report what you see",
   "t": "报告你看到的"
@@ -402,6 +410,10 @@
  "fc4a695f02a8": {
   "en": "App",
   "t": "应用"
+ },
+ "fdbe08f10a53": {
+  "en": "The next season <kbd class=\"with-keys\">N</kbd>",
+  "t": "下一个季节 <kbd class=\"with-keys\">N</kbd>"
  },
  "fe6687820101": {
   "en": "Next photo",

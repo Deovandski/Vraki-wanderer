@@ -1,4 +1,8 @@
 {
+ "06d76c2361ac": {
+  "en": "The nests of Sweetlake",
+  "t": "أعشاش سويت ليك"
+ },
  "0a4470d64e9d": {
   "en": "Skip to content",
   "t": "انتقل إلى المحتوى"
@@ -43,9 +47,17 @@
   "en": "Being built",
   "t": "قيد البناء"
  },
+ "49cfb66c9588": {
+  "en": "Sundeath, under its mountain",
+  "t": "صنديث تحت جبلها"
+ },
  "4a480cd588f4": {
   "en": "The engine painted these itself. Press one to see it bigger, or its name to stand there.",
   "t": "المحرّك نفسه هو من رسم هذه الصور. اضغط على صورة لتكبيرها، أو على اسمها لتقف هناك."
+ },
+ "4d83c2092f88": {
+  "en": "<strong>It keeps Vraki's time.</strong> The date, the weather, the moon and the season are the ones that Vraki Atlas shows for today. Press N in the walk for the next season.",
+  "t": "<strong>تتبع توقيت فراكي.</strong> التاريخ والطقس والقمر والفصل هي نفسها التي يعرضها Vraki Atlas لهذا اليوم. اضغط N أثناء الجولة للانتقال إلى الفصل التالي."
  },
  "4df02cc740c3": {
   "en": "To open without a connection, the site saves copies of the pages you visit, with their styles and scripts, in your browser's storage. Images are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.",
@@ -71,6 +83,10 @@
   "en": "How the engine works",
   "t": "كيف يعمل المحرّك"
  },
+ "85d9625fa7a1": {
+  "en": "The great tree of Treetop with orange leaves, high above houses with yellow and green roofs",
+  "t": "شجرة تريتوب العظيمة بأوراق برتقالية، عاليةً فوق بيوت أسقفها صفراء وخضراء"
+ },
  "86071c024bd5": {
   "en": "A street of Forway that leads to the black palace, high above the houses",
   "t": "شارع في فورواي يؤدي إلى القصر الأسود المرتفع فوق البيوت"
@@ -91,9 +107,17 @@
   "en": "Another way to see the world of the novels, in the spirit of The Elder Scrolls II: Daggerfall. Every street, house and shore comes from Vraki Atlas, where Deovandski draws the maps. When a town changes there, it changes here.",
   "t": "طريقة أخرى لرؤية عالم الروايات، بروح The Elder Scrolls II: Daggerfall. كل شارع وبيت وشاطئ يأتي من Vraki Atlas، حيث يرسم Deovandski الخرائط. وحين تتغيّر مدينة هناك، تتغيّر هنا."
  },
+ "9ba3ae53f81e": {
+  "en": "Fall in Freeish",
+  "t": "الخريف في فريئيش"
+ },
  "a143c2294b6d": {
   "en": "Sanbi at night",
   "t": "سانبي ليلًا"
+ },
+ "a6f8cb9f8d14": {
+  "en": "A tall nest of red earth on a shore, flowers as big as a person, and Sweet Stings in the air: bees with black stripes",
+  "t": "عش عالٍ من التراب الأحمر على الشاطئ، وأزهار بحجم إنسان، وفي الهواء سويت ستينغ: نحل بخطوط سوداء"
  },
  "a97a900587bb": {
   "en": "<strong>Checked before it ships.</strong> The tests walk through every open door and back out again, and climb the stairs of every castle, palace and embassy.",
@@ -114,6 +138,10 @@
  "d187be30f40e": {
   "en": "A small 3D engine that raises the towns of <a href=\"https://husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a> from their official maps, so you can walk their streets in a browser. It starts in Sanbi, outside the castle's gate, and more than a hundred other places are a journey away.",
   "t": "محرّك ثلاثي الأبعاد صغير يبني مدن <a href=\"https://husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a> من خرائطها الرسمية، لتمشي في شوارعها داخل المتصفح. تبدأ الجولة في سانبي أمام بوابة القلعة، وهناك أكثر من مئة مكان آخر يمكنك السفر إليه."
+ },
+ "d2054e58211e": {
+  "en": "A wide street in a cavern, with lit windows on both sides and spikes of rock on the roof high above",
+  "t": "شارع واسع داخل كهف، نوافذه مضاءة على الجانبين، وتتدلى أشواك من الصخر من السقف العالي"
  },
  "d41b77319fdc": {
   "en": "A round hall inside the mountain of Gandew, with galleries and an elevator in the middle",

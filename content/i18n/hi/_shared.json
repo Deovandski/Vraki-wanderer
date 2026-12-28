@@ -23,6 +23,10 @@
   "en": "Elevator to %",
   "t": "% के लिए लिफ़्ट"
  },
+ "0bf69fd28269": {
+  "en": "Down from the beds: %",
+  "t": "बिस्तरों से नीचे: %"
+ },
  "123efa6f7762": {
   "en": "To-go restaurant",
   "t": "पार्सल वाला रेस्तराँ"
@@ -223,6 +227,10 @@
   "en": "Tribe hut",
   "t": "क़बीले की झोपड़ी"
  },
+ "9cd480db6715": {
+  "en": "Up to the beds: %",
+  "t": "ऊपर बिस्तरों तक: %"
+ },
  "9d56e889112b": {
   "en": "Report what you see",
   "t": "जो दिख रहा है उसकी सूचना दें"
@@ -402,6 +410,10 @@
  "fc4a695f02a8": {
   "en": "App",
   "t": "ऐप"
+ },
+ "fdbe08f10a53": {
+  "en": "The next season <kbd class=\"with-keys\">N</kbd>",
+  "t": "अगली ऋतु <kbd class=\"with-keys\">N</kbd>"
  },
  "fe6687820101": {
   "en": "Next photo",

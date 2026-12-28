@@ -1,4 +1,8 @@
 {
+ "06d76c2361ac": {
+  "en": "The nests of Sweetlake",
+  "t": "स्वीटलेक के छत्ते"
+ },
  "0a4470d64e9d": {
   "en": "Skip to content",
   "t": "सामग्री पर जाएँ"
@@ -43,9 +47,17 @@
   "en": "Being built",
   "t": "बन रहा है"
  },
+ "49cfb66c9588": {
+  "en": "Sundeath, under its mountain",
+  "t": "अपने पहाड़ के नीचे सनडेथ"
+ },
  "4a480cd588f4": {
   "en": "The engine painted these itself. Press one to see it bigger, or its name to stand there.",
   "t": "ये तस्वीरें ख़ुद इंजन ने बनाई हैं। बड़ा देखने के लिए तस्वीर दबाएँ, या वहाँ पहुँचने के लिए उसका नाम।"
+ },
+ "4d83c2092f88": {
+  "en": "<strong>It keeps Vraki's time.</strong> The date, the weather, the moon and the season are the ones that Vraki Atlas shows for today. Press N in the walk for the next season.",
+  "t": "<strong>यह व्राकी के समय पर चलता है।</strong> तारीख़, मौसम, चाँद और ऋतु वही हैं जो Vraki Atlas आज के लिए दिखाता है। अगली ऋतु के लिए सैर में N दबाएँ।"
  },
  "4df02cc740c3": {
   "en": "To open without a connection, the site saves copies of the pages you visit, with their styles and scripts, in your browser's storage. Images are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.",
@@ -71,6 +83,10 @@
   "en": "How the engine works",
   "t": "इंजन कैसे काम करता है"
  },
+ "85d9625fa7a1": {
+  "en": "The great tree of Treetop with orange leaves, high above houses with yellow and green roofs",
+  "t": "नारंगी पत्तों वाला ट्रीटॉप का विशाल पेड़, पीली और हरी छतों वाले घरों से बहुत ऊँचा"
+ },
  "86071c024bd5": {
   "en": "A street of Forway that leads to the black palace, high above the houses",
   "t": "फ़ॉरवे की एक सड़क, जो घरों से बहुत ऊँचे काले महल तक जाती है"
@@ -91,9 +107,17 @@
   "en": "Another way to see the world of the novels, in the spirit of The Elder Scrolls II: Daggerfall. Every street, house and shore comes from Vraki Atlas, where Deovandski draws the maps. When a town changes there, it changes here.",
   "t": "उपन्यासों की दुनिया को देखने का एक और तरीक़ा, The Elder Scrolls II: Daggerfall की भावना में। हर सड़क, घर और किनारा Vraki Atlas से आता है, जहाँ Deovandski नक़्शे बनाते हैं। वहाँ कोई शहर बदलता है, तो यहाँ भी बदल जाता है।"
  },
+ "9ba3ae53f81e": {
+  "en": "Fall in Freeish",
+  "t": "फ़्रीइश में पतझड़"
+ },
  "a143c2294b6d": {
   "en": "Sanbi at night",
   "t": "रात में सनबी"
+ },
+ "a6f8cb9f8d14": {
+  "en": "A tall nest of red earth on a shore, flowers as big as a person, and Sweet Stings in the air: bees with black stripes",
+  "t": "किनारे पर लाल मिट्टी का ऊँचा छत्ता, इंसान जितने बड़े फूल, और हवा में स्वीट स्टिंग: काली धारियों वाली मधुमक्खियाँ"
  },
  "a97a900587bb": {
   "en": "<strong>Checked before it ships.</strong> The tests walk through every open door and back out again, and climb the stairs of every castle, palace and embassy.",
@@ -114,6 +138,10 @@
  "d187be30f40e": {
   "en": "A small 3D engine that raises the towns of <a href=\"https://husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a> from their official maps, so you can walk their streets in a browser. It starts in Sanbi, outside the castle's gate, and more than a hundred other places are a journey away.",
   "t": "एक छोटा 3D इंजन, जो <a href=\"https://husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a> के शहरों को उनके आधिकारिक नक़्शों से खड़ा करता है, ताकि आप ब्राउज़र में उनकी सड़कों पर चल सकें। शुरुआत सनबी में, क़िले के फाटक के बाहर से होती है, और सौ से ज़्यादा दूसरी जगहें बस एक सफ़र दूर हैं।"
+ },
+ "d2054e58211e": {
+  "en": "A wide street in a cavern, with lit windows on both sides and spikes of rock on the roof high above",
+  "t": "गुफ़ा के अंदर एक चौड़ी सड़क, दोनों ओर रोशन खिड़कियाँ, और बहुत ऊपर छत से लटकते चट्टान के काँटे"
  },
  "d41b77319fdc": {
   "en": "A round hall inside the mountain of Gandew, with galleries and an elevator in the middle",

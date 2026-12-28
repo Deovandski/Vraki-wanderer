@@ -23,6 +23,10 @@
   "en": "Elevator to %",
   "t": "Thang máy đến %"
  },
+ "0bf69fd28269": {
+  "en": "Down from the beds: %",
+  "t": "Xuống từ chỗ giường ngủ: %"
+ },
  "123efa6f7762": {
   "en": "To-go restaurant",
   "t": "Nhà hàng bán mang về"
@@ -223,6 +227,10 @@
   "en": "Tribe hut",
   "t": "Lều của bộ tộc"
  },
+ "9cd480db6715": {
+  "en": "Up to the beds: %",
+  "t": "Lên chỗ giường ngủ: %"
+ },
  "9d56e889112b": {
   "en": "Report what you see",
   "t": "Báo lại điều bạn thấy"
@@ -402,6 +410,10 @@
  "fc4a695f02a8": {
   "en": "App",
   "t": "Ứng dụng"
+ },
+ "fdbe08f10a53": {
+  "en": "The next season <kbd class=\"with-keys\">N</kbd>",
+  "t": "Mùa tiếp theo <kbd class=\"with-keys\">N</kbd>"
  },
  "fe6687820101": {
   "en": "Next photo",

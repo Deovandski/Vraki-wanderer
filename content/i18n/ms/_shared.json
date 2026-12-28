@@ -23,6 +23,10 @@
   "en": "Elevator to %",
   "t": "Lif ke %"
  },
+ "0bf69fd28269": {
+  "en": "Down from the beds: %",
+  "t": "Turun dari katil: %"
+ },
  "123efa6f7762": {
   "en": "To-go restaurant",
   "t": "Restoran bawa pulang"
@@ -223,6 +227,10 @@
   "en": "Tribe hut",
   "t": "Pondok puak"
  },
+ "9cd480db6715": {
+  "en": "Up to the beds: %",
+  "t": "Naik ke katil: %"
+ },
  "9d56e889112b": {
   "en": "Report what you see",
   "t": "Laporkan apa yang anda lihat"
@@ -402,6 +410,10 @@
  "fc4a695f02a8": {
   "en": "App",
   "t": "Apl"
+ },
+ "fdbe08f10a53": {
+  "en": "The next season <kbd class=\"with-keys\">N</kbd>",
+  "t": "Musim seterusnya <kbd class=\"with-keys\">N</kbd>"
  },
  "fe6687820101": {
   "en": "Next photo",

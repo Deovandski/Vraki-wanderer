@@ -1,8 +1,8 @@
 //! The Atlas's files on this computer: a clone of the Atlas, or this repository's copy, which has the same folders.
 
 use atlas::{
-    Calendar, Layout, Looks, Paths, Scenery, Sides, Sky, TravelRules, View, Weathers, WorldMap,
-    Zones,
+    Calendar, Layout, Look, Looks, Paths, Scenery, Seasons, Sides, Sky, TravelRules, View,
+    Weathers, WorldMap, Zones,
 };
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -70,6 +70,16 @@ impl Files {
     pub fn weathers(&self) -> Result<Weathers, String> {
         let file = "weather/weather.json";
         Weathers::read(file, &self.text(file)?).map_err(|e| e.0)
+    }
+
+    pub fn seasons(&self) -> Result<Seasons, String> {
+        let file = "seasons/seasons.json";
+        Seasons::read(file, &self.text(file)?).map_err(|e| e.0)
+    }
+
+    /// How a place looks.
+    pub fn look(&self, id: &str) -> Look {
+        self.country.looks.of(id)
     }
 
     pub fn zones(&self) -> Result<Zones, String> {

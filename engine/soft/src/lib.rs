@@ -5,8 +5,8 @@
 //! Rust and in `web/src/shaders/` in GLSL. Change both.
 
 use look::{
-    Camera, GLOWS, LINES, Light, Mesh, RAINLIT, Scene, Square, TEXELS, Vertex, chance, palette,
-    textures,
+    Camera, Dress, GLOWS, LINES, Light, Mesh, RAINLIT, Scene, Square, TEXELS, Vertex, chance,
+    palette, textures,
 };
 use std::collections::HashMap;
 use town::Kind;
@@ -40,6 +40,12 @@ impl Soft {
             ground: Kind::ALL.map(|k| palette::ground(k).map(palette::rgb)),
             squares: HashMap::new(),
         }
+    }
+
+    /// Paints in a season's colours from now on, with the textures that [`Dress::textures`] made.
+    pub fn wear(&mut self, dress: &Dress, textures: &[u8]) {
+        self.textures.copy_from_slice(textures);
+        self.ground = Kind::ALL.map(|k| dress.ground(k).map(palette::rgb));
     }
 
     /// Forgets the last scene: call it before painting another one.

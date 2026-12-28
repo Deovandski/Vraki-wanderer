@@ -10,6 +10,8 @@ export interface Wanderer {
   steady(steady: boolean): void;
   paint(): void;
   show_weather(name: string): boolean;
+  show_season(name: string): boolean;
+  next_season(): void;
   debug(): string;
   on_picture(): Float64Array;
   on_ground_map(): Float64Array;

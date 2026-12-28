@@ -17,7 +17,7 @@ The alternative was to store the weather, or to run the Atlas's TypeScript in th
 | Which way the clouds drift, north west | How fast they do |
 | That the Tastyleaf Tree lights up in the rain (the World Lore) | That lamps and windows are lit in a storm by day |
 
-There is no lightning: flashes can harm people with photosensitive epilepsy. The wind isn't read, so rain falls straight, and snow doesn't stay on the ground.
+There is no lightning: flashes can harm people with photosensitive epilepsy. The wind isn't read, so rain falls straight. Snow stays on the ground since [decision 14](14-the-seasons-are-the-atlass.md).
 
 ## What would change it
 

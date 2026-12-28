@@ -1,8 +1,8 @@
 //! Pictures of a town, painted without a graphics card.
 
 use crate::files::Files;
-use atlas::Sort;
-use look::{Air, Camera, LINES, Light, Mesh, Scene};
+use atlas::{Season, Sort, Turn};
+use look::{Air, Camera, Dress, LINES, Light, Mesh, Scene};
 use soft::Soft;
 use std::fs::File;
 use std::io::BufWriter;
@@ -72,6 +72,13 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
     if scene.town.indoors([x, z]) {
         light = Light::indoors();
     }
+    // Summer, as the Atlas's own pictures, unless SEASON names another one. SNOW says how white it is.
+    let name = std::env::var("SEASON").unwrap_or("summer".into());
+    let season = Season::ALL.into_iter().find(|s| s.name() == name);
+    let season = season.ok_or(format!("there is no season called {name}"))?;
+    let snow = f64::from(env("SNOW", 0.0));
+    let dress = Dress::of(Turn::whole(season), snow, &files.look(id));
+    soft.wear(&dress, &dress.textures());
     let seconds = f64::from(env("SECONDS", 0.0));
     let people = scene.town.people([x, z], 160.0, seconds, env("HOUR", 12.0));
     let mut moving = Mesh::of_people(&people, [x, z]);

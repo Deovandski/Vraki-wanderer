@@ -1,7 +1,7 @@
 //! The WebGL 2 painter: one draw for the sky and the ground, and one for each square of the town in sight.
 
 use look::{
-    Camera, LAYERS, LINES, Light, MOON_SIZE, Mesh, SUN_SIZE, Scene, Square, TEXELS, palette,
+    Camera, Dress, LAYERS, LINES, Light, MOON_SIZE, Mesh, SUN_SIZE, Scene, Square, TEXELS, palette,
     textures,
 };
 use std::collections::{HashMap, hash_map::Entry};
@@ -80,18 +80,12 @@ impl GlPainter {
         let textures = Self::skins(&gl)?;
         let moving = Piece::new(&gl, &Mesh::default())?;
         gl.use_program(Some(&ground.program));
-        let tones: Vec<f32> = Kind::ALL
-            .iter()
-            .flat_map(|k| palette::ground(*k))
-            .flat_map(palette::rgb)
-            .collect();
-        gl.uniform3fv_with_f32_array(ground.at.get("tones"), &tones);
         gl.uniform1i(ground.at.get("kinds"), 0);
         gl.use_program(Some(&things.program));
         gl.uniform1i(things.at.get("textures"), 1);
         let light = palette::rgb(palette::LAMPLIGHT);
         gl.uniform3f(things.at.get("lamplight"), light[0], light[1], light[2]);
-        Ok(GlPainter {
+        GlPainter {
             gl,
             canvas,
             ground,
@@ -103,14 +97,28 @@ impl GlPainter {
             moving,
             triangles: 0,
             draws: 0,
-        })
+        }
+        .dressed()
     }
 
-    /// The textures of walls, roofs and sprites, as one array.
-    fn skins(gl: &Gl) -> Result<WebGlTexture, JsValue> {
-        let t = gl.create_texture().ok_or("no texture")?;
+    /// Ready to paint, as everything looks in summer.
+    fn dressed(self) -> Result<GlPainter, JsValue> {
+        self.wear(&Dress::SUMMER, &textures())?;
+        Ok(self)
+    }
+
+    /// Paints in a season's colours from now on, with the textures that [`Dress::textures`] made.
+    pub fn wear(&self, dress: &Dress, textures: &[u8]) -> Result<(), JsValue> {
+        let gl = &self.gl;
+        let tones: Vec<f32> = Kind::ALL
+            .iter()
+            .flat_map(|k| dress.ground(*k))
+            .flat_map(palette::rgb)
+            .collect();
+        gl.use_program(Some(&self.ground.program));
+        gl.uniform3fv_with_f32_array(self.ground.at.get("tones"), &tones);
         gl.active_texture(Gl::TEXTURE1);
-        gl.bind_texture(Gl::TEXTURE_2D_ARRAY, Some(&t));
+        gl.bind_texture(Gl::TEXTURE_2D_ARRAY, Some(&self.textures));
         gl.tex_image_3d_with_opt_u8_array(
             Gl::TEXTURE_2D_ARRAY,
             0,
@@ -121,8 +129,15 @@ impl GlPainter {
             0,
             Gl::RGBA,
             Gl::UNSIGNED_BYTE,
-            Some(&textures()),
-        )?;
+            Some(textures),
+        )
+    }
+
+    /// The textures of walls, roofs and sprites, as one array.
+    fn skins(gl: &Gl) -> Result<WebGlTexture, JsValue> {
+        let t = gl.create_texture().ok_or("no texture")?;
+        gl.active_texture(Gl::TEXTURE1);
+        gl.bind_texture(Gl::TEXTURE_2D_ARRAY, Some(&t));
         hard_pixels(gl, Gl::TEXTURE_2D_ARRAY, Gl::REPEAT);
         Ok(t)
     }

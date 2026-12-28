@@ -17,3 +17,4 @@ One file for each choice that shapes the engine: what was asked, what was weighe
 | [11](11-passages.md) | Passages join what lies above or below | Claude |
 | [12](12-the-insides-are-the-atlass.md) | The insides of the great buildings are the Atlas's | Claude |
 | [13](13-sundeath-lies-under-its-mountain.md) | Sundeath lies in a cavern under its mountain | Claude |
+| [14](14-the-seasons-are-the-atlass.md) | The seasons are the Atlas's, with its days, its snow and its colours | Claude |

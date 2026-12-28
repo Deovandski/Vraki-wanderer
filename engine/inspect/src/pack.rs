@@ -72,6 +72,7 @@ pub fn pack(atlas: &Path, to: &Path) -> Result<(), String> {
     let country = json!({
         "weathers": files.weathers()?,
         "spots": spots,
+        "seasons": files.seasons()?,
         "sky": files.sky()?,
         "calendar": files.calendar()?,
         "names": world.names(),

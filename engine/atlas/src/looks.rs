@@ -36,6 +36,8 @@ pub struct Look {
     /// Is the town inside a mountain?
     #[serde(default)]
     pub cave: bool,
+    /// `mild` where it never gets cold: a little of every season, and no snow.
+    pub seasons: Option<String>,
     /// The quarters of Forway, inside one of its ring roads.
     pub quarters: Option<Quarters>,
     /// How many Sweet Stings fly around the nests.

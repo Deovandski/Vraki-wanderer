@@ -14,6 +14,7 @@
 
 mod boats;
 mod castle;
+mod cavern;
 mod check;
 mod city;
 mod dice;
@@ -35,6 +36,7 @@ mod terraces;
 mod thing;
 
 pub use castle::DOORS as CASTLE_DOORS;
+pub use cavern::{RISE as CAVE_RISE, roof as cave_roof};
 pub use check::{Finding, Flaw, check};
 pub use dice::Dice;
 pub use geometry::V2;

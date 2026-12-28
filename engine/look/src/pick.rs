@@ -72,6 +72,7 @@ impl Ray {
 
     fn meets(&self, t: &Thing, camera: &Camera, textures: &[u8]) -> Option<f32> {
         let high = match t.stand {
+            Stand::CaveRoof | Stand::CaveSpike => return None,
             Stand::Atrium | Stand::Room { .. } | Stand::Slab { .. } => return None,
             Stand::Panel(_, Bay::Lintel) | Stand::Furniture(Furniture::Rug) => return None,
             Stand::Sprite(s) => return self.meets_picture(t, Layer::Sprite(s), camera, textures),
@@ -93,6 +94,9 @@ impl Ray {
             | Stand::MillWheel
             | Stand::Crag { .. }
             | Stand::MountainDoor
+            | Stand::GreatDoor
+            | Stand::CaveWall
+            | Stand::Seats
             | Stand::HallWall
             | Stand::Lift
             | Stand::Ferry

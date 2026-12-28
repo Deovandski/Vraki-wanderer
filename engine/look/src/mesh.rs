@@ -3,8 +3,8 @@
 use crate::Layer;
 use std::f32::consts::TAU;
 use town::{
-    Bay, Building, Finish, Furniture, GALLERY, LAMP, LIGHTHOUSE_SIDES, Person, Roof, Sprite, Stand,
-    TREE_FOOT, Thing, Wall,
+    Bay, Building, CAVE_RISE, Finish, Furniture, GALLERY, LAMP, LIGHTHOUSE_SIDES, Person, Roof,
+    Sprite, Stand, TREE_FOOT, Thing, Wall, cave_roof,
 };
 
 /// A corner of a triangle.
@@ -132,6 +132,11 @@ impl Mesh {
             Stand::GrandHall => self.grand_hall(t),
             Stand::Crag { cold } => self.crag(t, cold),
             Stand::MountainDoor => self.way_in(t, Layer::BlackDoor),
+            Stand::GreatDoor => self.great_door(t),
+            Stand::CaveWall => self.cave_wall(t),
+            Stand::CaveRoof => self.cave_roof(t),
+            Stand::CaveSpike => self.cave_spike(t),
+            Stand::Seats => self.seats(t),
             Stand::Atrium => self.atrium(t),
             Stand::HallWall => self.hall_wall(t),
             Stand::LiftShaft => self.lift_shaft(t),
@@ -1127,6 +1132,109 @@ impl Mesh {
         }
     }
 
+    /// The rock around a town in a mountain, in two rows, of which the upper one leans over the lower.
+    fn cave_wall(&mut self, t: &Thing) {
+        let own = Own::of(t);
+        let front = -t.d / 2.0;
+        let (a, b) = (own.at(-t.w / 2.0, front), own.at(t.w / 2.0, front));
+        let shade = shade_of([(b[0] - a[0]) / t.w, (b[1] - a[1]) / t.w]);
+        self.wall(
+            a,
+            b,
+            [0.0, t.high],
+            Layer::Crag,
+            [t.w / 14.0, t.high / 14.0],
+            0.95 * shade,
+        );
+    }
+
+    /// One piece of the roof over it, in sixteen squares whose corners are as high as the roof is there.
+    fn cave_roof(&mut self, t: &Thing) {
+        const PARTS: i32 = 4;
+        let step = t.w / PARTS as f32;
+        let corner = |i: i32, j: i32| {
+            let p = [
+                t.x - t.w / 2.0 + i as f32 * step,
+                t.z - t.d / 2.0 + j as f32 * step,
+            ];
+            let up = t.high + cave_roof(p);
+            // The pattern goes on from piece to piece.
+            ([p[0], up, p[1]], [p[0] / 14.0, p[1] / 14.0])
+        };
+        for j in 0..PARTS {
+            for i in 0..PARTS {
+                let around = [(0, 0), (1, 0), (1, 1), (0, 1)].map(|(a, b)| corner(i + a, j + b));
+                // What hangs lower gets more of the light of the lamps.
+                let up = around.iter().map(|c| c.0[1] - t.high).sum::<f32>() / 4.0;
+                self.quad(around, Layer::Crag, 0.72 - 0.3 * up / CAVE_RISE);
+            }
+        }
+    }
+
+    fn cave_spike(&mut self, t: &Thing) {
+        const HIGH: f32 = 52.0;
+        let top = HIGH + cave_roof([t.x, t.z]) + 1.0;
+        let up = [(top - t.high).max(0.0), top];
+        self.ring([t.x, t.z], [0.1, t.w / 2.0], up, Layer::Crag, 2.0, 7);
+    }
+
+    /// The main door of a town in a mountain: two pillars of white stone, a beam with a golden sign, and two shut wings.
+    fn great_door(&mut self, t: &Thing) {
+        let own = Own::of(t);
+        let (w, d) = (t.w / 2.0, t.d / 2.0);
+        let pillar = 3.0;
+        for side in [-1.0, 1.0] {
+            let m = [side * (w - pillar), 0.0];
+            self.oblong(&own, m, [pillar, d], [0.0, t.high], Layer::Stone, 4.0);
+        }
+        let beam = [(t.high - 4.0).max(0.0), t.high + 1.0];
+        self.oblong(&own, [0.0, -0.3], [w + 1.0, d], beam, Layer::Stone, 4.0);
+        let sign = [(t.high - 3.0).max(0.0), t.high];
+        self.oblong(
+            &own,
+            [0.0, -d - 0.3],
+            [3.0, 0.3],
+            sign,
+            Layer::LampGlass,
+            3.0,
+        );
+        let half = w - 2.0 * pillar;
+        let up = [0.0, (t.high - 4.0).max(0.1)];
+        let (a, b) = (own.at(-half, 0.0), own.at(half, 0.0));
+        self.wall(a, b, up, Layer::RedDoor, [1.0, 1.0], 0.9);
+    }
+
+    /// Five rows of seats, narrower in front, because they are a part of a ring.
+    fn seats(&mut self, t: &Thing) {
+        const ROWS: u8 = 5;
+        const NARROW: f32 = 0.53;
+        let own = Own::of(t);
+        let at = |side: f32, part: f32| {
+            let half = t.w / 2.0 * (NARROW + (1.0 - NARROW) * part);
+            own.at(side * half, (part - 0.5) * t.d)
+        };
+        for k in 0..ROWS {
+            let (from, to) = (f32::from(k) / 5.0, f32::from(k + 1) / 5.0);
+            let up = [t.high * from, t.high * to];
+            let wide = t.w * (NARROW + (1.0 - NARROW) * from) / 4.0;
+            let (a, b) = (at(-1.0, from), at(1.0, from));
+            // Every other row is darker, so that one can count them.
+            let shade = if k % 2 == 0 { 0.72 } else { 0.92 };
+            self.wall(a, b, up, Layer::Sandstone, [wide, 0.5], shade);
+            let top = [(-1.0, from), (1.0, from), (1.0, to), (-1.0, to)].map(|(side, part)| {
+                let p = at(side, part);
+                ([p[0], up[1], p[1]], [side * wide / 2.0, part * 4.0])
+            });
+            self.quad(top, Layer::Sandstone, 1.0);
+            for side in [-1.0, 1.0] {
+                let (a, b) = (at(side, from), at(side, to));
+                self.wall(a, b, [0.0, up[1]], Layer::Sandstone, [1.0, 1.0], 0.7);
+            }
+        }
+        let (a, b) = (at(1.0, 1.0), at(-1.0, 1.0));
+        self.wall(a, b, [0.0, t.high], Layer::Sandstone, [3.0, 2.0], 0.85);
+    }
+
     fn hall_wall(&mut self, t: &Thing) {
         let own = Own::of(t);
         let front = -t.d / 2.0;
@@ -1582,6 +1690,11 @@ mod tests {
             Stand::GrandHall,
             Stand::Crag { cold: true },
             Stand::MountainDoor,
+            Stand::GreatDoor,
+            Stand::CaveWall,
+            Stand::CaveRoof,
+            Stand::CaveSpike,
+            Stand::Seats,
             Stand::Atrium,
             Stand::HallWall,
             Stand::LiftShaft,

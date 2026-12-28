@@ -43,6 +43,9 @@ impl Solid {
         match t.stand {
             Stand::Building(b) if b.stilts => None,
             Stand::Atrium | Stand::Room { .. } => None,
+            Stand::CaveRoof | Stand::CaveSpike => None,
+            // Its front is narrower than its back.
+            Stand::Seats => oblong(t.w * 0.77, t.d),
             Stand::Slab { .. } | Stand::Flight { .. } => None,
             Stand::Panel(_, Bay::Lintel) | Stand::Furniture(Furniture::Rug) => None,
             Stand::Furniture(Furniture::Barrel) => round(t.w / 2.0),
@@ -57,6 +60,8 @@ impl Solid {
             | Stand::GrandHall
             | Stand::Crag { .. }
             | Stand::MountainDoor
+            | Stand::GreatDoor
+            | Stand::CaveWall
             | Stand::HallWall
             | Stand::Lift
             | Stand::Ferry

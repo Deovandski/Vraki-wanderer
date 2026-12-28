@@ -45,7 +45,7 @@ Everything a town holds has a source: an item of a layout, or a rule of this eng
 
 ## Great buildings
 
-Most places of a layout become an ordinary building of a fitting size. The ones that the World Lore or the Atlas describe have a shape of their own: Sanbi Castle (`town/src/castle.rs`), Forway's palace on its yard with a moat and four bridges, the embassies, Tolerideme's castle, the Tastyleaf Tree (104 metres high, its trunk 45 across), Sanbi's Fountain, the Sweetlake Sting Hive, Sundeath's pyramid, the statue of the Smart Ladies, the arch at Crossroads and the water mills. Their looks come from there. Where neither gives a size in metres, the size is this engine's.
+Most places of a layout become an ordinary building of a fitting size. The ones that the World Lore or the Atlas describe have a shape of their own: Sanbi Castle (`town/src/castle.rs`), Forway's palace on its yard with a moat and four bridges, the embassies, Tolerideme's castle, the Tastyleaf Tree (104 metres high, its trunk 45 across), Sanbi's Fountain, the Sweetlake Sting Hive, Sundeath's pyramid and its Trial Center, the statue of the Smart Ladies, the arch at Crossroads and the water mills. Their looks come from there. Where neither gives a size in metres, the size is this engine's.
 
 The Atlas draws such a building many times larger than its scale, so that it can be seen on a map, and ends the streets at the edge of the drawing. In metres that left an empty field around Forway's palace, so its streets go on here until they meet the yard.
 
@@ -76,6 +76,12 @@ Metres. x to the east, z to the south, y up. A turn of 0 looks north and goes cl
 Gandew's layout is drawn from the front, as a mountainside. `town/src/terraces.rs` raises each of its three steps as a ring around the mountain: [decision 10](decisions/10-gandew-is-three-rings.md). All three lie at the same height, and one never sees one from another, so the painters still have a single flat ground. What is beyond an edge is `Kind::Air`, which both painters show as haze.
 
 Behind the doors of every step is a hall inside the mountain (`town/src/halls.rs`), and its elevators and stairs lead to the other two. They are `town::Passage`s: a line to walk over, where one stands then, and how long the way takes. A hall lies beside everything else on the same flat ground, so any place with something above or below it can be made this way: [decision 11](decisions/11-passages.md). Inside, `Plan::indoors` says so, and `Light::indoors` takes the place of the sky.
+
+## Sundeath
+
+Sundeath lies inside its mountain: [decision 13](decisions/13-sundeath-lies-under-its-mountain.md). `town/src/cavern.rs` measures how far every spot is from the streets and the houses, turns the rest into rock, and stands a wall along the edge and a roof over it. Both are ordinary things, so the painters know nothing of it. `Town::cave` says that there is neither sky nor weather anywhere in the town. The roads end at the main door, and the two public ways that begin there, the Pathway, come from `drafts/sides.json`.
+
+![Sundeath](pictures/sundeath.png)
 
 ## Boats and elevators
 

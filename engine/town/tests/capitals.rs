@@ -244,3 +244,62 @@ fn smaller_landmarks_stand_as_the_atlas_draws_them() {
         assert!(town.visit(&spot.id).is_some(), "{} in {id}", spot.id);
     }
 }
+
+/// "A lot of Sundeath is inside the mountain, roads included. It has a main door on the front of the mountain" (the World
+/// Lore, City.md).
+#[test]
+fn sundeath_lies_inside_its_mountain() {
+    let town = town("sundeath");
+    assert!(town.cave);
+    let door = find(&town, Stand::GreatDoor);
+    // Every road ends at the main door, and nothing of the town is in the open.
+    for exit in &town.exits {
+        let far = (exit.at[0] - door.x).hypot(exit.at[1] - door.z);
+        assert!(far < 25.0, "{}: {far} m from the door", exit.id);
+    }
+    let marks = town.spots.iter().chain(&town.exits);
+    for m in marks {
+        assert!(town.indoors(m.at), "{}", m.id);
+        assert!(town.ground.at(m.at[0], m.at[1]).walkable(), "{}", m.id);
+    }
+    assert!(town.indoors(town.start.0));
+    let palm = |t: &Thing| t.stand == Stand::Sprite(Sprite::Palm);
+    assert!(!town.things.iter().any(palm), "no palm grows in there");
+
+    // From the start one gets to the door and to every spot, and never out of the rock: there is a roof over every step.
+    let step = 2.0;
+    let of = |p: [f32; 2]| p.map(|v| (v / step).round() as i32);
+    let at = |c: [i32; 2]| c.map(|v| v as f32 * step);
+    let roofs = town.things.iter().filter(|t| t.stand == Stand::CaveRoof);
+    let roofs: Vec<Thing> = roofs.copied().collect();
+    assert!(roofs.len() > 500, "{} pieces of roof", roofs.len());
+    let covered = |p: [f32; 2]| {
+        let over = |t: &Thing| (t.x - p[0]).abs() <= t.w / 2.0 && (t.z - p[1]).abs() <= t.d / 2.0;
+        roofs.iter().any(over)
+    };
+    let mut seen = std::collections::HashSet::from([of(town.start.0)]);
+    let mut next = vec![of(town.start.0)];
+    while let Some(c) = next.pop() {
+        for n in [[1, 0], [-1, 0], [0, 1], [0, -1]].map(|d| [c[0] + d[0], c[1] + d[1]]) {
+            let p = at(n);
+            if town.ground.at(p[0], p[1]).walkable() && town.solids.clear(p, 0.35) && seen.insert(n)
+            {
+                next.push(n);
+            }
+        }
+    }
+    let ([x0, z0], ground) = ([town.ground.x0, town.ground.z0], &town.ground);
+    let (w, h) = (ground.w as f32 * ground.cell, ground.h as f32 * ground.cell);
+    for c in &seen {
+        let p = at(*c);
+        assert!((x0..x0 + w).contains(&p[0]) && (z0..z0 + h).contains(&p[1]));
+        assert!(covered(p), "no roof over {p:?}");
+    }
+    for m in town.spots.iter().chain(&town.exits) {
+        let near = |c: &[i32; 2]| {
+            let p = at(*c);
+            (p[0] - m.at[0]).hypot(p[1] - m.at[1]) < 3.0
+        };
+        assert!(seen.iter().any(near), "one can't get to {}", m.id);
+    }
+}

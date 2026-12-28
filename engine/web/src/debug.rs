@@ -130,6 +130,11 @@ fn looked_at(town: &Town, hit: Hit) -> Vec<Line> {
                 Stand::GrandHall => "the Grand Hall".into(),
                 Stand::Crag { .. } => "the mountain".into(),
                 Stand::MountainDoor => "a way into the mountain".into(),
+                Stand::GreatDoor => "the main door of the mountain".into(),
+                Stand::CaveWall | Stand::CaveRoof | Stand::CaveSpike => {
+                    "the rock of the mountain".into()
+                }
+                Stand::Seats => "the seats of an arena".into(),
                 Stand::Atrium | Stand::HallWall => "the inside of the mountain".into(),
                 Stand::LiftShaft => "the shaft of the elevators".into(),
                 Stand::Lift => "an elevator".into(),

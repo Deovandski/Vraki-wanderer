@@ -9,7 +9,7 @@ use crate::plan::Plan;
 use crate::rooms::{self, Room};
 use crate::solid::Solids;
 use crate::thing::{Building, Roof, Source, SourceId, Sprite, Stand, Thing, Wall};
-use crate::{Dice, boats, city, insides, lamps, lookouts, plants, terraces};
+use crate::{Dice, boats, cavern, city, insides, lamps, lookouts, plants, terraces};
 use atlas::{Layout, Look, Looks, Origin, Part, Refused, Scenery, Sides, View};
 use std::collections::HashMap;
 
@@ -64,6 +64,8 @@ pub struct Town {
     pub name: Option<String>,
     /// How its metres relate to the Atlas's numbers.
     pub plan: Plan,
+    /// Is it inside a mountain, with a roof of rock over it?
+    pub cave: bool,
     /// What one walks on.
     pub ground: Ground,
     /// What stands on it.
@@ -332,7 +334,11 @@ pub fn raise(layout: &Layout, view: Option<&View>, country: &Country) -> Result<
         city::fill(&mut r);
         lamps::light(&mut r, &spots);
     }
-    plants::plant(&mut r);
+    if r.look.cave {
+        cavern::close(&mut r, &spots);
+    } else {
+        plants::plant(&mut r);
+    }
     Ok(r.finish(spots, from_map))
 }
 
@@ -762,6 +768,7 @@ impl Raising<'_> {
             });
         }
         self.streets_to_the_palace();
+        cavern::pathways(self);
         self.pave_streets();
     }
 
@@ -1136,6 +1143,31 @@ impl Raising<'_> {
                 push(self, Stand::Hive, at, 15.0, 15.0, 0.0, 26.0);
                 [at[0], at[1] + 10.0]
             }
+            Place::Arena => {
+                /// How far the lowest and the highest row are from the middle.
+                const ROWS: [f32; 2] = [18.0, 34.0];
+                const PARTS: u8 = 16;
+                let at = self.settle(at, ROWS[1]);
+                let (turn, v) = self.facing(at);
+                let part = std::f32::consts::TAU / f32::from(PARTS);
+                let wide = 2.0 * ROWS[1] * (part / 2.0).tan();
+                let floor = (0..PARTS).map(|k| (f32::from(k) * part).sin_cos());
+                let floor: Vec<V2> = floor
+                    .map(|(s, c)| [at[0] + s * ROWS[0], at[1] + c * ROWS[0]])
+                    .collect();
+                self.lay_area(source, &floor, Kind::Paving, &|k| !k.wet());
+                // One part is left out: the way in, on the side of the street.
+                for k in 1..PARTS {
+                    let turn = turn + f32::from(k) * part;
+                    let far = (ROWS[0] + ROWS[1]) / 2.0;
+                    let m = [at[0] + turn.sin() * far, at[1] - turn.cos() * far];
+                    let deep = ROWS[1] - ROWS[0];
+                    let inward = turn + std::f32::consts::PI;
+                    push(self, Stand::Seats, m, wide, deep, inward, 7.5);
+                }
+                let out = ROWS[1] + 4.0;
+                [at[0] + v[0] * out, at[1] + v[1] * out]
+            }
             Place::Pyramid => {
                 const WIDE: f32 = 46.0;
                 let at = self.settle(at, WIDE * 0.72);
@@ -1445,6 +1477,7 @@ impl Raising<'_> {
                 ..m
             })
             .collect();
+        let gate = cavern::gate(&self);
         let exits: Vec<(V2, &atlas::Exit)> = layout
             .exits
             .iter()
@@ -1454,6 +1487,9 @@ impl Raising<'_> {
                 // Every road to a town in a mountain ends inside it.
                 if let Some(t) = &self.plan.terraces {
                     at = t.door(at);
+                }
+                if let Some(gate) = gate {
+                    at = gate;
                 }
                 // A boat leaves from the end of the nearest street, not from the water the layout marks. So does a road
                 // that crosses a lake, like the one from Sweetlake to Blood.
@@ -1499,6 +1535,7 @@ impl Raising<'_> {
             id: layout.id.clone(),
             name: layout.name.clone(),
             plan: self.plan,
+            cave: self.look.cave,
             ground: self.ground,
             things: self.things,
             solids,
@@ -1573,6 +1610,8 @@ enum Place {
     SmartLadies,
     Arch,
     Mill,
+    /// Rows of seats around a floor.
+    Arena,
 }
 
 impl Place {
@@ -1603,10 +1642,7 @@ impl Place {
                 "home" | "house" | "trader" | "food-stall" | "stall" | "tribe-hut" | "hut"
                 | "farm" => house(9.0, 8.0, 1),
                 "factory" | "extractor" => house(26.0, 14.0, 1),
-                "stadium" => Place::Round {
-                    wide: 70.0,
-                    high: 12.0,
-                },
+                "stadium" => Place::Arena,
                 "bell" | "lighthouse" => Place::Round {
                     wide: 8.0,
                     high: 16.0,

@@ -33,6 +33,9 @@ pub struct Look {
     /// Streets with no houses along them, by id.
     #[serde(default)]
     pub bare: Vec<String>,
+    /// Is the town inside a mountain?
+    #[serde(default)]
+    pub cave: bool,
 }
 
 /// How a spot of a town looks.

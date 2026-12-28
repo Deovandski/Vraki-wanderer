@@ -67,6 +67,10 @@
   "en": "Left thumb",
   "t": "左の親指"
  },
+ "9c30fbb02a8a": {
+  "en": "Something looks wrong? Look straight at it and press R, or choose \"Report what you see\" in the menu. That fills in <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">a GitHub issue</a> for you. The page's address always holds the spot where you stand.",
+  "t": "おかしなところがありましたか？ まっすぐそれを見て R を押すか、メニューで「見えているものを報告する」を選んでください。<a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">GitHub の issue</a>が自動で記入されます。ページのアドレスには、いつも今立っている場所が入っています。"
+ },
  "9f7aa9843987": {
   "en": "An hour later",
   "t": "一時間後"
@@ -98,10 +102,6 @@
  "dc1e6866f7be": {
   "en": "Hide these keys",
   "t": "キー一覧を隠す"
- },
- "f36381cc68cd": {
-  "en": "Something looks wrong? Look straight at it, and send the file that the debug screen names in <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">a GitHub issue</a>. The page's address always holds the spot where you stand.",
-  "t": "おかしなところがありましたか？ まっすぐそれを見て、デバッグ画面に出るファイル名を<a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">GitHub の issue</a>で送ってください。ページのアドレスには、いつも今立っている場所が入っています。"
  },
  "f70d3276c6e6": {
   "en": "Menu, and free the mouse",

@@ -11,6 +11,10 @@
   "en": "% days",
   "t": "% दिन"
  },
+ "0858047f1a06": {
+  "en": "Write to the Atlas",
+  "t": "Atlas को लिखें"
+ },
  "09972524c11e": {
   "en": "Previous photo",
   "t": "पिछली फ़ोटो"
@@ -91,6 +95,10 @@
   "en": "Full screen <kbd class=\"with-keys\">Enter</kbd>",
   "t": "पूरी स्क्रीन <kbd class=\"with-keys\">Enter</kbd>"
  },
+ "4e4f44332e54": {
+  "en": "The picture is copied. Paste it into the issue.",
+  "t": "तस्वीर कॉपी हो गई। उसे इश्यू में चिपकाएँ।"
+ },
  "50b918557025": {
   "en": "Embassy",
   "t": "दूतावास"
@@ -139,6 +147,10 @@
   "en": "Day %",
   "t": "दिन %"
  },
+ "663740d5f0c8": {
+  "en": "Report what you see <kbd class=\"with-keys\">R</kbd>",
+  "t": "जो दिख रहा है उसकी सूचना दें <kbd class=\"with-keys\">R</kbd>"
+ },
  "6fe15b203e41": {
   "en": "Swap the Atlas's picture and the engine's ground",
   "t": "Atlas की तस्वीर और इंजन की ज़मीन के बीच बदलें"
@@ -155,9 +167,21 @@
   "en": "List of keys <kbd class=\"with-keys\">H</kbd>",
   "t": "बटनों की सूची <kbd class=\"with-keys\">H</kbd>"
  },
+ "79cbf6e1eaf6": {
+  "en": "Copy the picture",
+  "t": "तस्वीर कॉपी करें"
+ },
  "7e05853b70ac": {
   "en": "Boat to %",
   "t": "% के लिए नाव"
+ },
+ "804dc8bcd04a": {
+  "en": "Write to the walk",
+  "t": "सैर को लिखें"
+ },
+ "815a95ad450d": {
+  "en": "What you see, with a mark around the thing in the middle",
+  "t": "जो आपको दिख रहा है, बीच की चीज़ के चारों ओर निशान के साथ"
  },
  "850f3d8d0c38": {
   "en": "Lender",
@@ -179,6 +203,10 @@
   "en": "Lane",
   "t": "गली"
  },
+ "8d4acb4f2fa1": {
+  "en": "Is something wrong on the map, like where a house stands or what it is called? That goes to Vraki Atlas. Is it drawn wrong, or can't you walk where you should? That goes to the walk.",
+  "t": "क्या नक़्शे में कुछ ग़लत है, जैसे कोई घर कहाँ है या उसका नाम क्या है? वह Vraki Atlas को जाता है। क्या कुछ ग़लत बना है, या आप वहाँ नहीं चल पाते जहाँ चल पाना चाहिए? वह सैर को जाता है।"
+ },
  "8f26c6520d61": {
   "en": "Loading",
   "t": "लोड हो रहा है"
@@ -187,13 +215,25 @@
   "en": "Landmark",
   "t": "प्रसिद्ध स्थल"
  },
+ "91533cbac45b": {
+  "en": "Down from the top: %",
+  "t": "ऊपर से उतरें: %"
+ },
  "9b2c1e90d08f": {
   "en": "Tribe hut",
   "t": "क़बीले की झोपड़ी"
  },
+ "9d56e889112b": {
+  "en": "Report what you see",
+  "t": "जो दिख रहा है उसकी सूचना दें"
+ },
  "9e3f4c60afcd": {
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
   "t": "इंस्टॉल बटन नहीं दिख रहा? यह पेज Chrome में खोलें (⋮ → Chrome में खोलें), फिर ⋮ → ऐप इंस्टॉल करें।"
+ },
+ "a2c1a3d6bc23": {
+  "en": "Both open GitHub with the place, the file and the spot filled in. Say what is wrong and paste the picture. Nothing is posted until you submit it there, with your own GitHub account.",
+  "t": "दोनों GitHub खोलते हैं, जिसमें जगह, फ़ाइल और आपके खड़े होने का बिंदु पहले से भरा होता है। बताएँ कि क्या ग़लत है और तस्वीर चिपकाएँ। जब तक आप वहाँ अपने GitHub खाते से उसे जमा नहीं करते, कुछ भी प्रकाशित नहीं होता।"
  },
  "b08bb4792245": {
   "en": "A village without a name",
@@ -234,6 +274,10 @@
  "bd1cf21678f6": {
   "en": "Installed! Open it from your home screen or app list.",
   "t": "इंस्टॉल हो गया! इसे होम स्क्रीन या ऐप सूची से खोलें।"
+ },
+ "bd8a3fa801d2": {
+  "en": "Up to the top: %",
+  "t": "ऊपर चढ़ें: %"
  },
  "bf218730a9e9": {
   "en": "Couldn’t share it here. The address is {url}",
@@ -290,6 +334,10 @@
  "d5636c56abfd": {
   "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
   "t": "iPhone या iPad पर: शेयर करें दबाएँ, फिर होम स्क्रीन में जोड़ें।"
+ },
+ "d8d7d7ef035a": {
+  "en": "The picture is saved as a file. Drag it into the issue.",
+  "t": "तस्वीर फ़ाइल के रूप में सहेजी गई। उसे खींचकर इश्यू में डालें।"
  },
  "da56f94abdfd": {
   "en": "Back to the walk <kbd class=\"with-keys\">Esc</kbd>",

@@ -61,11 +61,15 @@
  },
  "801c31f12382": {
   "en": "Menu <kbd class=\"with-keys\">Esc</kbd>",
-  "t": "मेन्यू <kbd class=\"with-keys\">Esc</kbd>"
+  "t": "मेनू <kbd class=\"with-keys\">Esc</kbd>"
  },
  "8634b0b04e47": {
   "en": "Left thumb",
   "t": "बायाँ अँगूठा"
+ },
+ "9c30fbb02a8a": {
+  "en": "Something looks wrong? Look straight at it and press R, or choose \"Report what you see\" in the menu. That fills in <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">a GitHub issue</a> for you. The page's address always holds the spot where you stand.",
+  "t": "कुछ ग़लत दिख रहा है? सीधे उसकी ओर देखें और R दबाएँ, या मेनू में \"जो दिख रहा है उसकी सूचना दें\" चुनें। इससे आपके लिए <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">GitHub इश्यू</a> भर जाता है। पेज के पते में हमेशा वह जगह होती है जहाँ आप खड़े हैं।"
  },
  "9f7aa9843987": {
   "en": "An hour later",
@@ -99,13 +103,9 @@
   "en": "Hide these keys",
   "t": "ये बटन छिपाएँ"
  },
- "f36381cc68cd": {
-  "en": "Something looks wrong? Look straight at it, and send the file that the debug screen names in <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">a GitHub issue</a>. The page's address always holds the spot where you stand.",
-  "t": "कुछ ग़लत दिख रहा है? सीधे उसकी ओर देखें, और डीबग स्क्रीन जो फ़ाइल बताए उसे <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">GitHub इश्यू</a> में भेजें। पेज के पते में हमेशा वह जगह होती है जहाँ आप खड़े हैं।"
- },
  "f70d3276c6e6": {
   "en": "Menu, and free the mouse",
-  "t": "मेन्यू, और माउस छोड़ें"
+  "t": "मेनू, और माउस छोड़ें"
  },
  "fae9ccf2034d": {
   "en": "Leave this way",

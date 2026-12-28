@@ -11,6 +11,10 @@
   "en": "% days",
   "t": "% ngày"
  },
+ "0858047f1a06": {
+  "en": "Write to the Atlas",
+  "t": "Viết cho Atlas"
+ },
  "09972524c11e": {
   "en": "Previous photo",
   "t": "Ảnh trước"
@@ -91,6 +95,10 @@
   "en": "Full screen <kbd class=\"with-keys\">Enter</kbd>",
   "t": "Toàn màn hình <kbd class=\"with-keys\">Enter</kbd>"
  },
+ "4e4f44332e54": {
+  "en": "The picture is copied. Paste it into the issue.",
+  "t": "Hình đã được sao chép. Hãy dán vào issue."
+ },
  "50b918557025": {
   "en": "Embassy",
   "t": "Đại sứ quán"
@@ -139,6 +147,10 @@
   "en": "Day %",
   "t": "Ngày %"
  },
+ "663740d5f0c8": {
+  "en": "Report what you see <kbd class=\"with-keys\">R</kbd>",
+  "t": "Báo lại điều bạn thấy <kbd class=\"with-keys\">R</kbd>"
+ },
  "6fe15b203e41": {
   "en": "Swap the Atlas's picture and the engine's ground",
   "t": "Đổi giữa hình của Atlas và mặt đất của engine"
@@ -155,9 +167,21 @@
   "en": "List of keys <kbd class=\"with-keys\">H</kbd>",
   "t": "Danh sách phím <kbd class=\"with-keys\">H</kbd>"
  },
+ "79cbf6e1eaf6": {
+  "en": "Copy the picture",
+  "t": "Sao chép hình"
+ },
  "7e05853b70ac": {
   "en": "Boat to %",
   "t": "Thuyền đến %"
+ },
+ "804dc8bcd04a": {
+  "en": "Write to the walk",
+  "t": "Viết cho Vraki Wanderer"
+ },
+ "815a95ad450d": {
+  "en": "What you see, with a mark around the thing in the middle",
+  "t": "Điều bạn thấy, với dấu quanh thứ ở giữa"
  },
  "850f3d8d0c38": {
   "en": "Lender",
@@ -179,6 +203,10 @@
   "en": "Lane",
   "t": "Ngõ"
  },
+ "8d4acb4f2fa1": {
+  "en": "Is something wrong on the map, like where a house stands or what it is called? That goes to Vraki Atlas. Is it drawn wrong, or can't you walk where you should? That goes to the walk.",
+  "t": "Có gì sai trên bản đồ, như chỗ đứng hay tên của một ngôi nhà? Điều đó gửi đến Vraki Atlas. Hình vẽ sai, hay bạn không đi được ở nơi đáng lẽ đi được? Điều đó gửi đến Vraki Wanderer."
+ },
  "8f26c6520d61": {
   "en": "Loading",
   "t": "Đang tải"
@@ -187,13 +215,25 @@
   "en": "Landmark",
   "t": "Địa danh"
  },
+ "91533cbac45b": {
+  "en": "Down from the top: %",
+  "t": "Xuống từ đỉnh: %"
+ },
  "9b2c1e90d08f": {
   "en": "Tribe hut",
   "t": "Lều của bộ tộc"
  },
+ "9d56e889112b": {
+  "en": "Report what you see",
+  "t": "Báo lại điều bạn thấy"
+ },
  "9e3f4c60afcd": {
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
   "t": "Không thấy nút cài đặt? Mở trang này bằng Chrome (⋮ → Mở trong Chrome), rồi ⋮ → Cài đặt ứng dụng."
+ },
+ "a2c1a3d6bc23": {
+  "en": "Both open GitHub with the place, the file and the spot filled in. Say what is wrong and paste the picture. Nothing is posted until you submit it there, with your own GitHub account.",
+  "t": "Cả hai đều mở GitHub với nơi, tệp và vị trí đã điền sẵn. Hãy nói điều gì sai và dán hình vào. Không có gì được đăng cho đến khi bạn gửi ở đó, bằng tài khoản GitHub của chính bạn."
  },
  "b08bb4792245": {
   "en": "A village without a name",
@@ -234,6 +274,10 @@
  "bd1cf21678f6": {
   "en": "Installed! Open it from your home screen or app list.",
   "t": "Đã cài xong! Mở nó từ màn hình chính hoặc danh sách ứng dụng."
+ },
+ "bd8a3fa801d2": {
+  "en": "Up to the top: %",
+  "t": "Lên đỉnh: %"
  },
  "bf218730a9e9": {
   "en": "Couldn’t share it here. The address is {url}",
@@ -290,6 +334,10 @@
  "d5636c56abfd": {
   "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
   "t": "Trên iPhone hoặc iPad: chạm Chia sẻ, rồi Thêm vào MH chính."
+ },
+ "d8d7d7ef035a": {
+  "en": "The picture is saved as a file. Drag it into the issue.",
+  "t": "Hình đã được lưu thành tệp. Hãy kéo vào issue."
  },
  "da56f94abdfd": {
   "en": "Back to the walk <kbd class=\"with-keys\">Esc</kbd>",

@@ -143,7 +143,7 @@ To look at one weather, whatever the day's is, add it to the address: `/walk/?we
 
 `look::Dress` turns that into textures and tones of the ground, with the Atlas's own colours (`look/src/seasons.rs`). They are made anew only when something changes that one can see, so a season costs nothing between two such moments, and the painters know nothing of it. Trees that lose their leaves come in four kinds that look the same in summer, and each kind turns at its own moment, so a wood turns tree by tree. Pines stay green, rock stays rock, and Endlessfog, where it never gets cold, has a little of every season and no snow. There is no season inside a mountain.
 
-N goes to the middle of the next season. To look at one season whatever the day is, add it to the address: `/walk/?season=fall#sanbi`. With `?weather=snow` the ground is white too.
+N goes to the middle of the next season. To look at one season whatever the day is, add it to the address: `/walk/?season=fall#sanbi`. `?hour=22` begins at that hour of the day. With `?weather=snow` the ground is white too.
 
 [Decision 14](decisions/14-the-seasons-are-the-atlass.md) says what is the Atlas's and what is this engine's own.
 

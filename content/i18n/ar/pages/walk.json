@@ -19,10 +19,6 @@
   "en": "Compare the painters",
   "t": "مقارنة الرسّامين"
  },
- "42e70bddfe79": {
-  "en": "Sends about 300 KB when you press it.",
-  "t": "يُرسل نحو 300 كيلوبايت عند الضغط."
- },
  "4c4d397680a4": {
   "en": "Debug <kbd class=\"with-keys\">F3</kbd>",
   "t": "التنقيح <kbd class=\"with-keys\">F3</kbd>"
@@ -98,6 +94,10 @@
  "d15f886d60b1": {
   "en": "Full screen",
   "t": "ملء الشاشة"
+ },
+ "d8129b557295": {
+  "en": "Sends about 550 KB when you press it.",
+  "t": "يُرسل نحو 550 كيلوبايت عند الضغط."
  },
  "dc1e6866f7be": {
   "en": "Hide these keys",

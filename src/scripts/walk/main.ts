@@ -17,6 +17,8 @@ const library = new Library(document.documentElement.dataset.base ?? '', stage.d
 /** Where a walk begins when the address names no place: Sanbi, with its fountain in front and the castle behind that
  *  (Deovandski, 2026-12-27). The engine knows the spot, so an address that says only #sanbi begins there too. */
 const FIRST = 'sanbi';
+/** The hour at which every walk begins (engine/walk/src/clock.rs). */
+const BEGINS = 10;
 /** The picture is always this high, and at least this wide for its height, so that a phone held upright sees enough. */
 const LINES = 200;
 const NARROWEST = 0.8;
@@ -81,6 +83,9 @@ class Walk {
     this.wanderer.show_weather(asked.get('weather') ?? '');
     // `?season=fall` does the same with a season.
     this.wanderer.show_season(asked.get('season') ?? '');
+    // `?hour=22` begins at that hour, and time goes on from there.
+    const hour = Number(asked.get('hour') ?? NaN);
+    if (hour >= 0 && hour < 24) this.wanderer.pass((hour - BEGINS + 24) % 24);
     this.map = new Minimap(this.wanderer);
     this.debug = new DebugScreen({ whole: $('debug'), left: $('debug-left'), right: $('debug-right') }, this.world.atlas, this.wanderer);
     if (made.why !== undefined) this.debug.notes.set('no WebGL 2', String(made.why));

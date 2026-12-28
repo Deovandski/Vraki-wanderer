@@ -19,10 +19,6 @@
   "en": "Compare the painters",
   "t": "Bandingkan pelukis"
  },
- "42e70bddfe79": {
-  "en": "Sends about 300 KB when you press it.",
-  "t": "Mengirim sekitar 300 KB saat ditekan."
- },
  "4c4d397680a4": {
   "en": "Debug <kbd class=\"with-keys\">F3</kbd>",
   "t": "Debug <kbd class=\"with-keys\">F3</kbd>"
@@ -98,6 +94,10 @@
  "d15f886d60b1": {
   "en": "Full screen",
   "t": "Layar penuh"
+ },
+ "d8129b557295": {
+  "en": "Sends about 550 KB when you press it.",
+  "t": "Mengirim sekitar 550 KB saat ditekan."
  },
  "dc1e6866f7be": {
   "en": "Hide these keys",

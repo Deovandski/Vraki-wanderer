@@ -141,6 +141,18 @@ w.paint();
 assert.ok(Math.hypot(w.at()[0] - shore[0], w.at()[1] - shore[1]) > 40, 'the boat goes somewhere');
 console.log(`deltacross: took the boat to ${landing[1]}`);
 w.open(world('drafts/layouts/cocona-island.json'), world('views/cocona-island.json'), boat, () => 0);
+// Up the lighthouse: in at its door, and out on the gallery.
+assert.ok(w.visit('lighthouse-1'));
+const upstairs = () => w.near().split('\t')[2] === 'lookout-down';
+assert.ok(!upstairs());
+for (let n = 0; n < 400 && !upstairs(); n++) w.go(0.1, 1, 0, 0, false);
+assert.ok(upstairs(), 'one can walk up the lighthouse');
+assert.match(w.debug(), /\tposition\t.* east, .* south, 22 up\n/);
+w.paint();
+assert.ok(colours() > 40, `one sees the town from up there: ${colours()} colours`);
+for (let n = 0; n < 200; n++) w.go(0.1, 1, 0.3, 0.7, true);
+assert.ok(upstairs(), 'and nobody falls off');
+console.log('cocona-island: climbed the lighthouse');
 const spots = w.spots().trimEnd().split('\n').map((l) => l.split('\t'));
 assert.ok(spots.length > 3 && spots.every((s) => s.length === 7 && s.slice(3).every((n) => Number.isFinite(Number(n)))), 'every spot has its two places on the maps');
 for (const [id, name] of spots) {

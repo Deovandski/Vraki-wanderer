@@ -61,6 +61,10 @@ struct Heavens {
 
 /// How far one sees, in metres.
 const FAR: f32 = 420.0;
+/// Whose eyes are higher than this sees twice as far.
+const HIGH: f32 = 10.0;
+/// Who comes out on a lookout looks down at the town a little, in half pictures.
+const LOOK_DOWN: f64 = -0.35;
 
 fn words(e: atlas::Refused) -> JsValue {
     JsValue::from_str(&e.to_string())
@@ -200,6 +204,9 @@ impl Wanderer {
         if let Some(way) = scene.town.through(self.walker.at.map(|v| v as f32)) {
             let (at, yaw) = way.to;
             self.walker = Walker::new(at.map(f64::from), f64::from(yaw));
+            if scene.town.height(at) > 0.0 {
+                self.walker.look(0.0, LOOK_DOWN);
+            }
             self.clock.pass(f64::from(way.hours));
         }
         self.clock.go_on(seconds.min(1.0));
@@ -216,7 +223,7 @@ impl Wanderer {
         if self.indoors() {
             light = Light::indoors();
         }
-        let mut moving = Mesh::of_people(&self.people(), self.walker.at.map(|v| v as f32));
+        let mut moving = Mesh::of_people(&self.people(), self.sees_from());
         let Some(scene) = &mut self.scene else {
             return Ok(());
         };
@@ -431,11 +438,18 @@ const PEOPLE_FAR: f32 = 160.0;
 impl Wanderer {
     /// Everybody near enough to be seen.
     fn people(&self) -> Vec<town::Person> {
-        let at = self.walker.at.map(|v| v as f32);
+        let at = self.sees_from();
         self.scene.as_ref().map_or_else(Vec::new, |s| {
             s.town
                 .people(at, PEOPLE_FAR, self.lived, self.clock.hour as f32)
         })
+    }
+
+    /// Where the walker's eyes are on the map: over the town, for one who looks down from a lookout beside it.
+    fn sees_from(&self) -> town::V2 {
+        let at = self.walker.at;
+        let from = self.scene.as_ref().map_or(at, |s| s.town.sees_from(at));
+        from.map(|v| v as f32)
     }
 
     /// Is the walker inside a mountain, where there is no sky?
@@ -472,8 +486,8 @@ impl Wanderer {
 
     /// Where the sun and the moon are for the walker.
     fn over(&self) -> atlas::Heavens {
-        let [x, z] = self.walker.at;
         let at = self.scene.as_ref().map_or([0.0, 0.0], |s| {
+            let [x, z] = s.town.really_at(self.walker.at);
             s.town.plan.on_map(x, z, self.heavens.metres_per_pixel)
         });
         self.heavens.sky.over(self.date(), at)
@@ -481,15 +495,16 @@ impl Wanderer {
 
     fn camera(&self) -> Camera {
         let eye = match &self.scene {
-            Some(s) => self.walker.eyes(&s.town, !self.steady),
-            None => [0.0; 3],
+            Some(s) => self.walker.eyes(&s.town, !self.steady)[1] as f32,
+            None => 0.0,
         };
+        let [x, z] = self.sees_from();
         Camera {
-            eye: eye.map(|v| v as f32),
+            eye: [x, eye, z],
             yaw: self.walker.yaw as f32,
             pitch: self.walker.pitch as f32,
             shape: self.width as f32 / LINES as f32,
-            far: self.far,
+            far: if eye > HIGH { 2.0 * self.far } else { self.far },
         }
     }
 

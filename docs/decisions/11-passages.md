@@ -15,6 +15,8 @@ Gandew's three steps have no way between them from outside. The World Lore has i
 
 Passages. A `town::Passage` is a line to walk over, the spot where one stands then, and how long it takes. The check over all towns walks through them too, so it finds a level that nobody can get to.
 
+The gallery of a lighthouse is reached by one as well. It is the one place where the eyes aren't where the walker is: they look down on the town from where the gallery really is.
+
 The boats of the five cities that water parts, and the four elevators of Waterfall, are passages too.
 
 The door of every house that the Atlas names is a passage too, into one room that lies where the house stands.

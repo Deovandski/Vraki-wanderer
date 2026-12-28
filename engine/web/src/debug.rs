@@ -34,7 +34,15 @@ pub fn screen(w: &Wanderer) -> String {
                 .clone()
                 .map_or_else(|| town.id.clone(), |n| format!("{n} ({})", town.id)),
         ),
-        ("position", format!("{x:.1} east, {z:.1} south")),
+        ("position", {
+            let up = town.height(w.walker.at.map(|v| v as f32));
+            let up = if up > 0.0 {
+                format!(", {up:.0} up")
+            } else {
+                String::new()
+            };
+            format!("{x:.1} east, {z:.1} south{up}")
+        }),
         ("in the layout", format!("{:.2}, {:.2}", unit[0], unit[1])),
         ("on the map", format!("{:.3}, {:.3}", map[0], map[1])),
         (

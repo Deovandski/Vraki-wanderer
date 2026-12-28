@@ -65,7 +65,7 @@ fn every_door_leads_in_and_out_again() {
     let mut rooms = 0;
     for town in towns() {
         let houses = town.rooms.iter().enumerate();
-        for (n, room) in houses.filter(|(_, r)| r.kind != "inside") {
+        for (n, room) in houses.filter(|(_, r)| r.kind != "inside" && r.up.is_none()) {
             rooms += 1;
             let what = format!("{}: {} ({})", town.id, room.id, room.name);
             let (inside, _) = town.enter(&room.id).expect(&what);
@@ -174,4 +174,58 @@ fn all_the_stairs_of_the_great_buildings_lead_somewhere() {
         }
     }
     println!("{floors} floors");
+}
+
+/// Every lighthouse has a way up to its gallery and down again, and nobody gets off that but by the stairs.
+#[test]
+fn one_can_climb_every_lighthouse() {
+    let mut lookouts = 0;
+    for town in towns() {
+        let lighthouses = town.things.iter();
+        let lighthouses = lighthouses.filter(|t| t.stand == Stand::Lighthouse).count();
+        let rooms = town.rooms.iter().enumerate();
+        let rooms: Vec<_> = rooms.filter(|(_, r)| r.up.is_some()).collect();
+        // Triangle's stands in the water (vraki-atlas issue 95), so nobody gets to it.
+        let open = if town.id == "triangle" {
+            0
+        } else {
+            lighthouses
+        };
+        assert_eq!(rooms.len(), open, "{}", town.id);
+        for (n, room) in rooms {
+            lookouts += 1;
+            let what = format!("{}: {}", town.id, room.name);
+            let by = |kind: &str| {
+                let mut ways = town.passages.iter();
+                ways.find(|p| p.kind == kind && p.name == room.name)
+                    .expect(&what)
+            };
+            let (up, down) = (by("lookout"), by("lookout-down"));
+            for way in [up, down] {
+                let line = [0, 1].map(|i| way.at[i] + way.way[i] * 0.1);
+                assert_eq!(town.push_out(line, BODY), None, "{what}");
+                assert_eq!(town.through(line), Some(way), "{what}");
+                assert!(town.through(way.to.0).is_none(), "{what}");
+                assert_eq!(town.push_out(way.to.0, BODY), None, "{what}");
+                assert!(town.holds(way.to.0), "{what}");
+            }
+            assert_eq!(town.room_at(up.to.0), Some(n), "{what}");
+            assert_eq!(town.room_at(down.to.0), None, "{what}");
+            assert!(town.height(up.to.0) > 20.0, "{what}");
+            assert!(!town.indoors(up.to.0), "{what}");
+            // The eyes are over the lighthouse, wherever on the gallery one is pushed to.
+            let t = town.things.iter().find(|t| t.stand == Stand::Lighthouse);
+            let t = t.unwrap();
+            for k in 0..16 {
+                let (s, c) = (k as f32 / 16.0 * std::f32::consts::TAU).sin_cos();
+                let out = [room.away[0] + t.x + c * 4.6, room.away[1] + t.z + s * 4.6];
+                let at = town.push_out(out, BODY).expect(&what);
+                let [x, z] = town.sees_from(at.map(f64::from)).map(|v| v as f32);
+                let far = (x - t.x).hypot(z - t.z);
+                assert!((2.8..4.3).contains(&far), "{what}: {far} m");
+            }
+        }
+    }
+    println!("{lookouts} lookouts");
+    assert!(lookouts > 10, "{lookouts} lookouts");
 }

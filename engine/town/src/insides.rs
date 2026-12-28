@@ -335,6 +335,7 @@ impl Storey {
             people: self.people,
             marks: self.marks,
             away: self.away,
+            up: None,
             round: self.round,
             house: Thing {
                 w: base.w + 2.0 * WALL,

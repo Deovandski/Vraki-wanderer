@@ -1,8 +1,9 @@
 //! Packs the Atlas's files for the website: the same files under the same names, a list of the places, and how many days
-//! it is from each to each.
+//! it is from each to each, and what is wrong with the maps.
 
 use crate::check::{Raised, every};
 use crate::files::Files;
+use crate::findings;
 use roads::Roads;
 use serde_json::{Value, json};
 use std::collections::BTreeMap;
@@ -14,19 +15,20 @@ pub fn pack(atlas: &Path, to: &Path) -> Result<(), String> {
     let world = files.world()?;
     let text = files.text("version.json")?;
     let version: Value = serde_json::from_str(&text).map_err(|e| format!("version.json: {e}"))?;
-    let places = every(&files, |id, r| {
+    let towns = every(&files, |id, r| {
         let on_map = world
             .places
             .iter()
             .chain(&world.unnamed)
             .find(|p| p.id == id);
-        place(
-            id,
-            &r,
-            on_map,
-            atlas.join(format!("views/pixel/{id}.png")).exists(),
-        )
+        let picture = atlas.join(format!("views/pixel/{id}.png")).exists();
+        (place(id, &r, on_map, picture), findings::see(id, &r))
     })?;
+    let (mut places, mut seen) = (BTreeMap::new(), BTreeMap::new());
+    for (id, (place, found)) in towns {
+        places.insert(id.clone(), place);
+        seen.insert(id, found);
+    }
     if to.exists() {
         fs::remove_dir_all(to).map_err(|e| format!("{}: {e}", to.display()))?;
     }
@@ -77,6 +79,7 @@ pub fn pack(atlas: &Path, to: &Path) -> Result<(), String> {
         "metres_per_pixel": world.metres_per_pixel(),
     });
     write(to, "country.json", &country)?;
+    write(to, "findings.json", &findings::all(seen))?;
     let ready = ready.len();
     let index = json!({
         "atlas": { "repo": version["repo"], "commit": version["commit"], "date": version["date"] },

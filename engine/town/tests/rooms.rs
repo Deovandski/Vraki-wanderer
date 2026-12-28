@@ -2,7 +2,8 @@
 
 use atlas::{Layout, Looks, Scenery, Sides, View, WorldMap};
 use std::collections::VecDeque;
-use town::{Country, Furniture, Room, Stand, Town, V2, raise};
+use std::sync::LazyLock;
+use town::{Country, Flaw, Furniture, Room, Stand, Town, V2, raise};
 
 const BODY: f32 = 0.35;
 
@@ -12,7 +13,13 @@ fn read(file: &str) -> Option<String> {
 }
 
 /// Every place of the Atlas that can be raised.
-fn towns() -> Vec<Town> {
+/// Every town, raised once for all the tests here.
+fn towns() -> &'static [Town] {
+    static TOWNS: LazyLock<Vec<Town>> = LazyLock::new(raise_all);
+    &TOWNS
+}
+
+fn raise_all() -> Vec<Town> {
     let text = |file: &str| read(file).unwrap();
     let country = Country {
         scenery: Scenery::read("scenery", &text("drafts/scenery.json")).unwrap(),
@@ -86,7 +93,7 @@ fn every_door_leads_in_and_out_again() {
             assert!(town.holds(street), "{what}");
             assert!(town.through(street).is_none(), "{what}");
             // One gets to the counter, and the keeper is behind it.
-            let near = comes_near(&town, inside, room.people[0].at);
+            let near = comes_near(town, inside, room.people[0].at);
             assert!(near < 2.1, "{what}: {near} m from its keeper");
             assert_eq!(town.people(inside, 160.0, 0.0, 12.0).len(), 1);
         }
@@ -97,7 +104,7 @@ fn every_door_leads_in_and_out_again() {
 
 #[test]
 fn an_inn_has_a_fire_and_a_hostel_has_beds() {
-    let town = towns().into_iter().find(|t| t.id == "sanbi").unwrap();
+    let town = towns().iter().find(|t| t.id == "sanbi").unwrap();
     let has = |room: &Room, what: Furniture| {
         let mut things = room.things.iter();
         things.any(|t| t.stand == Stand::Furniture(what))
@@ -141,7 +148,7 @@ fn all_the_stairs_of_the_great_buildings_lead_somewhere() {
                         "{what}: {name} at {:.0} {:.0}, from {:.0} {:.0}",
                         m[0], m[1], at[0], at[1]
                     );
-                    let near = comes_near(&town, at, *m);
+                    let near = comes_near(town, at, *m);
                     assert!(
                         near < 2.6,
                         "{what}: {near} m from {name} at {m:?}, from {at:?}"
@@ -152,7 +159,7 @@ fn all_the_stairs_of_the_great_buildings_lead_somewhere() {
                         continue;
                     }
                     let line = [0, 1].map(|i| way.at[i] + way.way[i] * 0.1);
-                    let near = comes_near(&town, at, line);
+                    let near = comes_near(town, at, line);
                     assert!(
                         near < 0.4,
                         "{what}: {near} m from the {} to {}",
@@ -231,4 +238,26 @@ fn one_can_climb_every_lighthouse() {
     }
     println!("{lookouts} lookouts");
     assert!(lookouts > 10, "{lookouts} lookouts");
+}
+
+#[test]
+fn every_house_on_a_cliff_can_be_walked_to() {
+    let mut houses = 0;
+    for town in towns() {
+        for house in &town.led {
+            houses += 1;
+            let what = format!("{}: {}", town.id, town.source(*house).item);
+            let spot = town.spots.iter().find(|s| s.source == *house);
+            let spot = spot.expect(&what);
+            // Its door opens, so there is level ground before it, and `check` walks the path there from the town.
+            assert!(town.rooms.iter().any(|r| r.id == spot.id), "{what}");
+            let found = town::check(town);
+            let far = found.iter().any(|f| f.flaw == Flaw::Unreached);
+            assert!(!far, "{what}: {found:?}");
+        }
+    }
+    assert!(
+        houses > 0,
+        "no house stands on a cliff any more: this test has nothing to look at"
+    );
 }

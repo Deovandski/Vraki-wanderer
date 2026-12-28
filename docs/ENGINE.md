@@ -64,6 +64,7 @@ Metres. x to the east, z to the south, y up. A turn of 0 looks north and goes cl
 | Give a kind of building its own shape | A `Stand` in `town/src/thing.rs`, its triangles in `look/src/mesh.rs`, and its solid in `town/src/solid.rs` |
 | Change how a town is laid out | The Atlas. Open an issue there |
 | Read another file of the Atlas | A reader in `engine/atlas`, its name in `WANTED` (`inspect/src/copy.rs`), and a test with half a file |
+| Find another kind of mistake on the maps | A `Flaw` in `town/src/check.rs`, its code in `inspect/src/findings.rs`, and its words in `src/pages/findings.astro` |
 | Change a colour | The Atlas's palette in `look/src/palette.rs` |
 | Add a line to the debug screen | `web/src/debug.rs` |
 | Add a key | One line in `src/scripts/walk/keys.ts`, and what it does in `main.ts`. The list on the screen follows by itself |
@@ -127,6 +128,12 @@ Their coats, hair and skin are the colours of the Atlas's `creatures.ts`. How ma
 The whole map (**M**) has a dot for every place the Atlas names in a town. `Town::visit` picks where one stands to look at it: before its door, as far back as the way is free, up to where all of it is in sight. A place that stands in the water is looked at from the nearest dry ground.
 
 With the debug screen open, **P** swaps the painter and **C** paints the same picture with both and counts the pixels that differ. If both are wrong, look at the file the debug screen names. If one is, it's in `soft` or in the shaders. **G** puts the engine's own ground in place of the Atlas's picture on the map, so the two can be laid side by side.
+
+## What it finds wrong
+
+`town::check` looks at every raised town: does a house stand in the water or on a street, does a named house have a side for its door, and can one walk to everything? `inspect/src/findings.rs` adds what only shows when the towns are laid side by side: a road that one map has and the other doesn't, or that leads to a place without a map. `inspect pack` writes it all to `findings.json`, and the [Findings page](https://deovandski.github.io/Vraki-wanderer/findings/) shows it with a link to each spot in the walk and to its line in the Atlas. The website is built again whenever the maps change, so the list is never older than they are.
+
+The world map draws cliffs with a broad brush, and nobody can walk on one. Where a house stands on a cliff, `Raising::level_yards` makes the rock around it level. If that doesn't reach the walkable ground, it lays a path and the house goes on the list.
 
 ## Trying it
 

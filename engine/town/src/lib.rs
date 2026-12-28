@@ -34,7 +34,7 @@ mod terraces;
 mod thing;
 
 pub use castle::DOORS as CASTLE_DOORS;
-pub use check::{Finding, check};
+pub use check::{Finding, Flaw, check};
 pub use dice::Dice;
 pub use geometry::V2;
 pub use ground::{Ground, Kind};

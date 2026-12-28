@@ -42,6 +42,8 @@ pub struct Room {
     pub marks: Vec<(String, V2)>,
     /// How far from where it really is it lies: the floors over the ground have their place beside the town.
     pub away: V2,
+    /// How high over the street it is, when one looks out from it over the town (`lookouts.rs`).
+    pub up: Option<f32>,
     /// Is it round, like a tower?
     pub round: bool,
     pub(crate) solids: Solids,
@@ -344,6 +346,7 @@ pub(crate) fn open(r: &mut Raising<'_>, spots: &[Mark]) -> Vec<Room> {
             people: vec![keeper],
             marks: vec![],
             away: [0.0; 2],
+            up: None,
             round: false,
             house,
         });
@@ -532,6 +535,7 @@ impl Town {
 
     /// Is there neither sky nor weather here?
     pub fn indoors(&self, p: V2) -> bool {
-        self.plan.indoors(p) || self.room_at(p).is_some()
+        let room = self.room_at(p).map(|n| &self.rooms[n]);
+        self.plan.indoors(p) || room.is_some_and(|r| r.up.is_none())
     }
 }

@@ -40,12 +40,14 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
             .and_then(|v| v.parse().ok())
             .unwrap_or(usual)
     };
+    let up = town.height([x, z]);
+    let [x, z] = town.sees_from([x, z].map(f64::from)).map(|v| v as f32);
     let mut camera = Camera {
-        eye: [x, env("EYE", 1.7), z],
+        eye: [x, up + env("EYE", 1.7), z],
         yaw,
-        pitch: env("PITCH", 0.0),
+        pitch: env("PITCH", if up > 0.0 { -0.35 } else { 0.0 }),
         shape: WIDTH as f32 / LINES as f32,
-        far: env("FAR", 420.0),
+        far: env("FAR", if up > 0.0 { 840.0 } else { 420.0 }),
     };
     let plan = town.plan;
     let mut scene = Scene::new(town);

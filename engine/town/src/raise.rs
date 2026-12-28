@@ -9,7 +9,7 @@ use crate::plan::Plan;
 use crate::rooms::{self, Room};
 use crate::solid::Solids;
 use crate::thing::{Building, Roof, Source, SourceId, Sprite, Stand, Thing, Wall};
-use crate::{Dice, boats, city, insides, lamps, plants, terraces};
+use crate::{Dice, boats, city, insides, lamps, lookouts, plants, terraces};
 use atlas::{Layout, Look, Looks, Origin, Part, Refused, Scenery, Sides, View};
 use std::collections::HashMap;
 
@@ -1351,10 +1351,11 @@ impl Raising<'_> {
         (from, yaw)
     }
 
-    fn finish(mut self, spots: Vec<Mark>, country: SourceId) -> Town {
+    fn finish(mut self, mut spots: Vec<Mark>, country: SourceId) -> Town {
         let layout = self.layout;
         let mut rooms = rooms::open(&mut self, &spots);
         rooms.extend(insides::open(&mut self, &spots));
+        rooms.extend(lookouts::open(&mut self, &mut spots));
         let solids = Solids::new(&self.things);
         let ground = &self.ground;
         let stand = |at: V2| standing_room(ground, &solids, at);

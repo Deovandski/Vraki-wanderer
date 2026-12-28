@@ -88,6 +88,12 @@ What stands in a room goes by the kind and the name of the place: tables and a h
 
 ![The rooms](pictures/rooms.png)
 
+## Up the lighthouses
+
+A lighthouse has a door on the side of the street, and its stairs lead to the gallery around the lamp, 22 metres up (`town/src/lookouts.rs`). The gallery is a room beside the town, like every floor over the ground, so the walker stays on flat ground and can't walk off the edge. Only the eyes are elsewhere: `Town::sees_from` and `Town::height` put them over the lighthouse, and from there they see the town and not the room, twice as far as from the street. Any other tower can get a lookout the same way.
+
+![From the lighthouses](pictures/lookouts.png)
+
 ## Inside the great buildings
 
 The embassies, Forway's palace, Sanbi Castle with its three towers and Tolerideme's castle have their floors from the Atlas (`drafts/sides.json`, read by `atlas::Sides` and raised by `town/src/insides.rs`). Sanbi Castle's are plans from above, after Deovandski's own, so every room, doorway and front door is where he drew it. The others are cut open from the side: the Atlas says which floors there are and what stands on each, and how far to the right, and this engine picks how far to the back.

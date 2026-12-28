@@ -8,9 +8,9 @@ impl Land for Town {
         Town::holds(self, at.map(|v| v as f32))
     }
 
-    /// Flat, until the Atlas has heights.
-    fn height(&self, _at: Spot) -> f32 {
-        0.0
+    /// Flat, until the Atlas has heights, but for the lookouts.
+    fn height(&self, at: Spot) -> f32 {
+        Town::height(self, at.map(|v| v as f32))
     }
 
     fn push_out(&self, at: Spot, body: f64) -> Option<Spot> {

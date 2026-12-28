@@ -10,7 +10,8 @@ use crate::thing::SourceId;
 /// One way through, in one direction. The way back is another one.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Passage {
-    /// What it is: `into`, `out`, `elevator`, `stairs-up`, `stairs-down`, `ferry`, `indoors` or `outdoors`.
+    /// What it is: `into`, `out`, `elevator`, `stairs-up`, `stairs-down`, `ferry`, `indoors`, `outdoors`, `lookout`
+    /// or `lookout-down`.
     pub kind: &'static str,
     /// The name of where it leads.
     pub name: String,

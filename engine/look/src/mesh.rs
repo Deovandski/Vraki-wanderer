@@ -2,7 +2,10 @@
 
 use crate::Layer;
 use std::f32::consts::TAU;
-use town::{Bay, Building, Finish, Furniture, Person, Roof, Sprite, Stand, TREE_FOOT, Thing, Wall};
+use town::{
+    Bay, Building, Finish, Furniture, GALLERY, LAMP, LIGHTHOUSE_SIDES, Person, Roof, Sprite, Stand,
+    TREE_FOOT, Thing, Wall,
+};
 
 /// A corner of a triangle.
 #[derive(Debug, Clone, Copy, PartialEq, Default)]
@@ -296,40 +299,33 @@ impl Mesh {
     fn lighthouse(&mut self, t: &Thing) {
         let (m, r) = ([t.x, t.z], t.w / 2.0);
         let y = |part: f32| part * t.high;
-        self.ring(m, [r, r * 0.75], [0.0, y(0.76)], Layer::DarkStone, 6.0, 8);
+        let (deck, lamp, sides) = (y(GALLERY), r * LAMP, LIGHTHOUSE_SIDES);
+        let dark = Layer::DarkStone;
+        self.ring(m, [r, r * 0.75], [0.0, y(0.76)], dark, 6.0, sides);
+        self.ring(m, [r * 0.75, r], [y(0.76), y(0.78)], dark, 0.3, sides);
+        self.ring(m, [r, r], [y(0.78), deck], dark, 0.4, sides);
+        self.ring(m, [r, lamp], [deck, deck], dark, 0.5, sides);
+        self.ring(m, [r, r], [deck, deck + 1.0], Layer::Rail, 1.0, sides);
         self.ring(
             m,
-            [r * 0.75, r],
-            [y(0.76), y(0.78)],
-            Layer::DarkStone,
-            0.3,
-            8,
-        );
-        self.ring(m, [r, r], [y(0.78), y(0.82)], Layer::DarkStone, 0.4, 8);
-        self.ring(
-            m,
-            [r, r * 0.6],
-            [y(0.82), y(0.82)],
-            Layer::DarkStone,
-            0.5,
-            8,
-        );
-        self.ring(
-            m,
-            [r * 0.62, r * 0.62],
-            [y(0.82), y(0.92)],
+            [lamp, lamp],
+            [deck, y(0.92)],
             Layer::LampGlass,
             1.0,
-            8,
+            sides,
         );
-        self.ring(
-            m,
-            [r * 0.78, 0.05],
-            [y(0.92), y(1.04)],
-            Layer::DarkStone,
-            1.0,
-            8,
-        );
+        let roof = [y(0.92), y(1.04)];
+        self.ring(m, [r * 0.66, 0.05], roof, dark, 1.0, sides);
+        // A door at the foot, and one from the stairs onto the gallery.
+        let (s, c) = t.turn.sin_cos();
+        for (far, foot) in [(r, 0.0), (lamp, deck)] {
+            let out = far * (std::f32::consts::PI / sides as f32).cos() + 0.06;
+            let (x, z) = (m[0] + c * out, m[1] + s * out);
+            let half = 0.75;
+            let (a, b) = ([x + s * half, z - c * half], [x - s * half, z + c * half]);
+            let up = [foot, foot + 2.3];
+            self.wall(a, b, up, Layer::RedDoor, [1.0, 1.0], 1.0);
+        }
     }
 
     fn tower(&mut self, t: &Thing, roof: Roof) {

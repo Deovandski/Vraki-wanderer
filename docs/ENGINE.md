@@ -89,6 +89,10 @@ What stands in a room goes by the kind and the name of the place: tables and a h
 
 ![The rooms](pictures/rooms.png)
 
+Inns and hostels have stairs in the corner behind the hearth, up to where the guests sleep (`town/src/guests.rs`): a corridor with a room behind every window in an inn, and one long room full of beds in a hostel. That floor lies beside the town like every floor over the ground, west of it, and `Town::really_at` still says which house one is in. A test climbs all of these stairs and walks to every bed.
+
+![Upstairs](pictures/upstairs.png)
+
 ## Up the lighthouses
 
 A lighthouse has a door on the side of the street, and its stairs lead to the gallery around the lamp, 22 metres up (`town/src/lookouts.rs`). The gallery is a room beside the town, like every floor over the ground, so the walker stays on flat ground and can't walk off the edge. Only the eyes are elsewhere: `Town::sees_from` and `Town::height` put them over the lighthouse, and from there they see the town and not the room, twice as far as from the street. Any other tower can get a lookout the same way.

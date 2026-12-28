@@ -19,6 +19,7 @@ mod city;
 mod dice;
 mod geometry;
 mod ground;
+mod guests;
 mod halls;
 mod insides;
 mod lamps;

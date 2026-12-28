@@ -16,7 +16,7 @@ const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
 ---
 <Base title="Walk" section={SITE_NAME} description="Walk through the towns of Vraki in first person, in your browser. Every street and house comes from the maps of Vraki Atlas." bodyClass="page-walk">
   <h1 class="visually-hidden">Walk through Vraki</h1>
-  <div class="stage" data-walk="stage" data-state="waiting" data-engine={engine.name} data-atlas={atlas.commit} tabindex="0" role="application" aria-label="A walk through a town of Vraki">
+  <div class="stage" data-walk="stage" data-state="waiting" data-engine={engine.name} data-atlas={atlas.commit} data-repo={REPO_URL} tabindex="0" role="application" aria-label="A walk through a town of Vraki">
     <div class="walk-view" data-walk="view"></div>
 
     <div class="walk-panel">
@@ -64,6 +64,7 @@ const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
         <button autofocus>Back to the walk <kbd class="with-keys">Esc</kbd></button>
         <button type="button" data-walk="menu-map">Map <kbd class="with-keys">M</kbd></button>
         <button type="button" data-walk="menu-travel">Travel <kbd class="with-keys">F</kbd></button>
+        <button type="button" data-walk="menu-report">Report what you see <kbd class="with-keys">R</kbd></button>
         <button type="button" data-walk="menu-debug" aria-pressed="true">Debug screen <kbd class="with-keys">F3</kbd></button>
         <button type="button" data-walk="menu-keys" aria-pressed="true">List of keys <kbd class="with-keys">H</kbd></button>
         <button type="button" data-walk="menu-full">Full screen <kbd class="with-keys">Enter</kbd></button>
@@ -79,6 +80,18 @@ const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
         <button class="btn small ghost" type="button" data-walk="compare">Swap the Atlas's picture and the engine's ground</button></p>
     </dialog>
 
+    <dialog class="walk-map walk-report" data-walk="report" aria-labelledby="walk-report-title">
+      <form method="dialog"><h2 id="walk-report-title">Report what you see</h2><button aria-label="Close" autofocus>✕</button></form>
+      <canvas data-walk="report-picture" role="img" aria-label="What you see, with a mark around the thing in the middle"></canvas>
+      <p class="walk-note" data-walk="report-what" translate="no"></p>
+      <p class="walk-row"><button class="btn small ghost" type="button" data-walk="report-copy">Copy the picture</button>
+        <span data-walk="report-told" role="status"></span></p>
+      <p>Is something wrong on the map, like where a house stands or what it is called? That goes to Vraki Atlas. Is it drawn wrong, or can't you walk where you should? That goes to the walk.</p>
+      <p class="walk-row"><a class="btn small" data-walk="report-atlas" target="_blank" rel="noopener">Write to the Atlas</a>
+        <a class="btn small" data-walk="report-walk" target="_blank" rel="noopener">Write to the walk</a></p>
+      <p class="walk-note">Both open GitHub with the place, the file and the spot filled in. Say what is wrong and paste the picture. Nothing is posted until you submit it there, with your own GitHub account.</p>
+    </dialog>
+
     <dialog class="walk-map walk-travel" data-walk="travel" aria-labelledby="walk-travel-title">
       <form method="dialog"><h2 id="walk-travel-title">Travel</h2><button aria-label="Close">✕</button></form>
       <canvas data-walk="world-map" width="1000" height="500" role="img" aria-label="The world, with a dot for every place. The list below has them all."></canvas>
@@ -91,11 +104,13 @@ const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
       <p class="walk-note">The days follow the Atlas's roads and boats, a circle a day. Where no road is drawn, they are a guess in a straight line.</p>
     </dialog>
   </div>
-  <p class="walk-after">Something looks wrong? Look straight at it, and send the file that the debug screen names in <a href={`${REPO_URL}/issues`}>a GitHub issue</a>. The page's address always holds the spot where you stand.</p>
+  <p class="walk-after">Something looks wrong? Look straight at it and press R, or choose "Report what you see" in the menu. That fills in <a href={`${REPO_URL}/issues`}>a GitHub issue</a> for you. The page's address always holds the spot where you stand.</p>
 
   <Fragment slot="ui-strings">
     <span data-k="loading">Raising the town…</span>
     <span data-k="failed">This place could not be opened. Try again, or go to another one.</span>
+    <span data-k="copied">The picture is copied. Paste it into the issue.</span>
+    <span data-k="saved">The picture is saved as a file. Drag it into the issue.</span>
     <span data-k="day">Day %</span>
     <span data-k="here">You are here</span><span data-k="one-day">1 day</span><span data-k="days">% days</span>
     <span data-k="choose">Choose a place on the map or in the list.</span>

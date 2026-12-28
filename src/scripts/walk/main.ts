@@ -6,6 +6,7 @@ import { DebugScreen } from './debug';
 import { KEYS, type Pressed } from './keys';
 import { Library, type Place, type Wanderer, type World } from './engine';
 import { Minimap } from './minimap';
+import { Report } from './report';
 import { TimeKeeper } from './time-keeper';
 import { Travel } from './travel';
 
@@ -53,6 +54,7 @@ class Walk {
   private map!: Minimap;
   private debug!: DebugScreen;
   private travel!: Travel;
+  private report!: Report;
   private keeper?: TimeKeeper;
   private controls: Controls;
   private place?: Place;
@@ -92,6 +94,10 @@ class Walk {
         this.go(to.id, from).then(() => this.wanderer.pass(days * 24)).catch(failed);
       },
     });
+    this.report = new Report({
+      dialog: $<HTMLDialogElement>('report'), picture: $<HTMLCanvasElement>('report-picture'), what: $('report-what'), told: $('report-told'),
+      copy: $<HTMLButtonElement>('report-copy'), atlas: $<HTMLAnchorElement>('report-atlas'), walk: $<HTMLAnchorElement>('report-walk'),
+    }, this.world.atlas, stage.dataset.repo!);
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
     this.wanderer.steady(calm.matches);
     calm.addEventListener('change', () => this.wanderer.steady(calm.matches));
@@ -228,10 +234,15 @@ class Walk {
     this.wayOut = ends.find((p) => p.ready)?.id;
     if ($('leave').hidden === !!this.wayOut) $('leave').hidden = !this.wayOut;
     if ($('near').textContent !== words) $('near').textContent = words;
-    const [x, z, yaw] = this.wanderer.at();
-    const spot = `#${this.place!.id}@${x.toFixed(1)},${z.toFixed(1)},${Math.round((yaw * 180) / Math.PI)}`;
+    const spot = this.spot();
     // Browsers allow only so many changes of the address, so it follows once one stands still.
     if (location.hash !== spot && !Object.values(this.controls.intent).some(Boolean)) history.replaceState(null, '', spot);
+  }
+
+  /** Where one stands, as the page's address has it. */
+  private spot(): string {
+    const [x, z, yaw] = this.wanderer.at();
+    return `#${this.place!.id}@${x.toFixed(1)},${z.toFixed(1)},${Math.round((yaw * 180) / Math.PI)}`;
   }
 
   private buttons(): void {
@@ -286,6 +297,15 @@ class Walk {
     const from = (what: string, does: () => void): void => $(what).addEventListener('click', () => { menu.close(); does(); });
     from('menu-map', map);
     from('menu-travel', travel);
+    const report = (): void => {
+      this.controls.letGo();
+      if (document.pointerLockElement) document.exitPointerLock();
+      this.wanderer.paint();
+      const weather = new URLSearchParams(location.search).get('weather');
+      const page = `${document.documentElement.dataset.base ?? ''}/walk/${weather ? `?weather=${encodeURIComponent(weather)}` : ''}`;
+      this.report.open(this.canvas, this.wanderer.debug(), new URL(page + this.spot(), location.href).href);
+    };
+    from('menu-report', report);
     from('menu-full', () => full());
     $('menu-debug').addEventListener('click', debug);
     $('menu-keys').addEventListener('click', () => list());
@@ -303,7 +323,7 @@ class Walk {
     $('full').hidden = $('menu-full').hidden = !stage.requestFullscreen;
     const list = (): void => { this.showKeys(!!$('keys').hidden); save({ keys: !$('keys').hidden }); };
     const does: Record<Pressed, () => void> = {
-      menu: pause, map, travel, debug, full, keys: list, later: () => this.wanderer.pass(1),
+      menu: pause, map, travel, report, debug, full, keys: list, later: () => this.wanderer.pass(1),
       ground: compare, painter: () => this.swap(!this.webgl), compare: () => this.compare(),
     };
     addEventListener('keydown', (e) => {
@@ -320,7 +340,7 @@ class Walk {
       does[key.does as Pressed]();
     });
     addEventListener('hashchange', () => { const a = address(); if (a.id !== this.place?.id || a.spot) void this.go(a.id, undefined, a.spot).catch(failed); });
-    for (const d of [dialog, menu, $<HTMLDialogElement>('travel')]) d.addEventListener('close', () => stage.focus({ preventScroll: true }));
+    for (const d of [dialog, menu, $<HTMLDialogElement>('travel'), $<HTMLDialogElement>('report')]) d.addEventListener('close', () => stage.focus({ preventScroll: true }));
   }
 }
 

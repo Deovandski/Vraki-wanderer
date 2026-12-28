@@ -6,6 +6,13 @@ It draws nothing of its own invention. Every street, house and shore is raised f
 
 **Website:** https://deovandski.github.io/Vraki-wanderer/
 
+| | |
+|---|---|
+| ![Sanbi Castle behind its wall and Sanbi's Fountain, with people in the square](src/assets/walk/sanbi.webp) | ![The same square at night, green in the light of the moon](src/assets/walk/sanbi-night.webp) |
+| ![A street of Forway that leads to the black palace](src/assets/walk/forway.webp) | ![The drinking parlor of Sanbi Castle, with a fire, tables and a bar](src/assets/walk/castle.webp) |
+
+The engine painted these itself (`npm run pictures`).
+
 ## How it fits together
 
 ```
@@ -38,6 +45,7 @@ The design is in [docs/ENGINE.md](docs/ENGINE.md), and why it is so in [docs/dec
 |---|---|
 | `cargo test --manifest-path engine/Cargo.toml` | Tests the engine |
 | `npm run engine` | Builds the engine for the browser, and the town files it reads, into `public/` |
+| `npm run pictures` | Paints the pictures of the front page, the README and shared links |
 | `npm run time-keeper` | Fetches HusbandOutWorld's Time Keeper for the walk, into `public/` |
 | `npm run dev` | Live English site while editing (run `npm run engine` first) |
 | `npm run check` | Type check: TypeScript and `.astro` files |

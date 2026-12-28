@@ -303,6 +303,10 @@
   "en": "Find a place <input type=\"search\" data-walk=\"find\" autocomplete=\"off\" spellcheck=\"false\">",
   "t": "Trova un luogo <input type=\"search\" data-walk=\"find\" autocomplete=\"off\" spellcheck=\"false\">"
  },
+ "ca9b7e7e1f0d": {
+  "en": "Findings",
+  "t": "Anomalie"
+ },
  "ccd62e5d37a0": {
   "en": "To install it, open this page in Chrome, Edge or Samsung Internet. On iPhone or iPad: Share, then Add to Home Screen.",
   "t": "Per installarla, apri questa pagina in Chrome, Edge o Samsung Internet. Su iPhone o iPad: Condividi → Aggiungi alla schermata Home."

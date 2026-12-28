@@ -1,0 +1,110 @@
+{
+ "09f710bdf16c": {
+  "en": "A house and a street are in the same spot.",
+  "t": "บ้านกับถนนอยู่ตรงจุดเดียวกัน"
+ },
+ "0f4c22ea686f": {
+  "en": "Standing on a street",
+  "t": "ตั้งอยู่บนถนน"
+ },
+ "1e33c94d4aff": {
+  "en": "On a cliff, with no way up",
+  "t": "อยู่บนหน้าผา ไม่มีทางขึ้น"
+ },
+ "27919d357a98": {
+  "en": "The place is on the map, but one can’t walk to it from the rest of the town.",
+  "t": "สถานที่นี้อยู่บนแผนที่ แต่เดินจากส่วนอื่นของเมืองไปไม่ได้"
+ },
+ "3369116b24ee": {
+  "en": "To raise a town, the engine has to understand every line of its map. This is what it stumbled over, checked again each time the maps change.",
+  "t": "ในการสร้างเมือง เอนจินต้องเข้าใจทุกบรรทัดของแผนที่ นี่คือสิ่งที่ทำให้เอนจินสะดุด และจะตรวจใหม่ทุกครั้งที่แผนที่เปลี่ยน"
+ },
+ "3fed69be4728": {
+  "en": "What the 3D walk finds wrong on the maps of Vraki Atlas: houses in the water, places without a scale, and roads that only one map has.",
+  "t": "สิ่งที่ Vraki Wanderer พบว่าผิดบนแผนที่ของ Vraki Atlas: บ้านในน้ำ สถานที่ที่ไม่มีมาตราส่วน และถนนที่มีอยู่บนแผนที่เดียว"
+ },
+ "421d151c1362": {
+  "en": "The map has no metres, so the engine can’t tell how large the place is. One can’t walk there until it has some.",
+  "t": "แผนที่ไม่มีหน่วยเมตร เอนจินจึงไม่รู้ว่าสถานที่ใหญ่แค่ไหน จะเดินที่นั่นยังไม่ได้จนกว่าจะมีมาตราส่วน"
+ },
+ "59c26bbe923f": {
+  "en": "Other houses or water are on all four sides, so the house stays shut.",
+  "t": "ทั้งสี่ด้านเป็นบ้านหลังอื่นหรือน้ำ บ้านจึงปิดอยู่"
+ },
+ "5d333f195e02": {
+  "en": "No side for a door",
+  "t": "ไม่มีด้านสำหรับประตู"
+ },
+ "7827f9a82c8f": {
+  "en": "Standing in the water",
+  "t": "ตั้งอยู่ในน้ำ"
+ },
+ "7ff63231aa3f": {
+  "en": "The road leaves the town, but the place at its other end has no map of its own yet.",
+  "t": "ถนนออกจากเมือง แต่สถานที่ที่ปลายอีกด้านยังไม่มีแผนที่ของตัวเอง"
+ },
+ "826bc2eb61c0": {
+  "en": "The place can be raised, but a visitor can’t get anywhere in it.",
+  "t": "สร้างสถานที่นี้ได้ แต่ผู้มาเยือนไปไหนในนั้นไม่ได้เลย"
+ },
+ "89e1bf492db6": {
+  "en": "Findings · Vraki Wanderer",
+  "t": "สิ่งที่พบ · Vraki Wanderer"
+ },
+ "8c36880383fd": {
+  "en": "Press a name to stand there and look at it. Press a file to see its line in Vraki Atlas.",
+  "t": "กดชื่อเพื่อไปยืนดูที่นั่น กดไฟล์เพื่อดูบรรทัดนั้นใน Vraki Atlas"
+ },
+ "908f29f23377": {
+  "en": "The map puts the building where the water is. The walk leaves it there, so you can see it.",
+  "t": "แผนที่วางอาคารไว้ตรงที่เป็นน้ำ Vraki Wanderer ปล่อยไว้ตรงนั้นเพื่อให้คุณเห็น"
+ },
+ "99f9d2947371": {
+  "en": "The first place has a road to the second, and the second has none back. Many are lanes from a village to a city, so this may be just how you want it.",
+  "t": "สถานที่แรกมีถนนไปยังที่สอง แต่ที่สองไม่มีถนนกลับมา หลายเส้นเป็นตรอกจากหมู่บ้านไปเมือง จึงอาจเป็นอย่างที่คุณต้องการอยู่แล้ว"
+ },
+ "a0f8abe6ab33": {
+  "en": "The building stands on a cliff and no road, lane or stairs lead to it. The walk lays a small path of its own, so you can get there anyway.",
+  "t": "อาคารตั้งอยู่บนหน้าผา และไม่มีถนน ตรอก หรือบันไดไปถึง Vraki Wanderer จึงทำทางเล็ก ๆ ของตัวเองไว้ เพื่อให้คุณไปถึงได้"
+ },
+ "bcf14e274d6c": {
+  "en": "Roads that only one map has",
+  "t": "ถนนที่มีอยู่บนแผนที่เดียว"
+ },
+ "be2ef33fedbc": {
+  "en": "The map shows no road, lane or boat that leaves the place.",
+  "t": "แผนที่ไม่มีถนน ตรอก หรือเรือที่ออกจากสถานที่นี้"
+ },
+ "c78478c42c89": {
+  "en": "Out of reach",
+  "t": "ไปไม่ถึง"
+ },
+ "ca4fcff9b6fb": {
+  "en": "No room to walk",
+  "t": "ไม่มีที่ให้เดิน"
+ },
+ "e04fc789ce2c": {
+  "en": "A road to a place without a map",
+  "t": "ถนนไปยังที่ที่ไม่มีแผนที่"
+ },
+ "e6f9b33152c7": {
+  "en": "Then the mistake may be the engine's. Stand there, press R and write to the walk, or open <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">a GitHub issue</a>.",
+  "t": "ถ้าอย่างนั้นอาจเป็นความผิดพลาดของเอนจิน ไปยืนที่นั่น กด R แล้วเขียนถึง Vraki Wanderer หรือเปิด <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">issue บน GitHub</a>"
+ },
+ "f5481f975506": {
+  "en": "Show them all",
+  "t": "แสดงทั้งหมด"
+ },
+ "f9500969669c": {
+  "en": "No scale yet",
+  "t": "ยังไม่มีมาตราส่วน"
+ },
+ "fa45212cb0da": {
+  "en": "Is one of them wrong?",
+  "t": "มีข้อไหนผิดหรือเปล่า"
+ },
+ "fc1e937990ef": {
+  "en": "No way out",
+  "t": "ไม่มีทางออก"
+ }
+}

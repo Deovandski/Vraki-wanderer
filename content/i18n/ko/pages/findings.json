@@ -1,0 +1,110 @@
+{
+ "09f710bdf16c": {
+  "en": "A house and a street are in the same spot.",
+  "t": "집과 거리가 같은 자리에 있습니다."
+ },
+ "0f4c22ea686f": {
+  "en": "Standing on a street",
+  "t": "거리 위에 서 있음"
+ },
+ "1e33c94d4aff": {
+  "en": "On a cliff, with no way up",
+  "t": "절벽 위에 있고 올라갈 길이 없음"
+ },
+ "27919d357a98": {
+  "en": "The place is on the map, but one can’t walk to it from the rest of the town.",
+  "t": "지도에는 있지만, 도시의 다른 곳에서 걸어갈 수 없습니다."
+ },
+ "3369116b24ee": {
+  "en": "To raise a town, the engine has to understand every line of its map. This is what it stumbled over, checked again each time the maps change.",
+  "t": "도시를 세우려면 엔진이 지도의 모든 줄을 이해해야 합니다. 여기에는 엔진이 걸려 넘어진 것들이 있으며, 지도가 바뀔 때마다 다시 확인합니다."
+ },
+ "3fed69be4728": {
+  "en": "What the 3D walk finds wrong on the maps of Vraki Atlas: houses in the water, places without a scale, and roads that only one map has.",
+  "t": "3D 산책이 Vraki Atlas의 지도에서 찾아낸 잘못된 점: 물속의 집, 축척이 없는 곳, 한쪽 지도에만 있는 길."
+ },
+ "421d151c1362": {
+  "en": "The map has no metres, so the engine can’t tell how large the place is. One can’t walk there until it has some.",
+  "t": "지도에 미터 표시가 없어서 엔진은 그곳이 얼마나 큰지 알 수 없습니다. 축척이 생길 때까지는 걸을 수 없습니다."
+ },
+ "59c26bbe923f": {
+  "en": "Other houses or water are on all four sides, so the house stays shut.",
+  "t": "네 면이 모두 다른 집이나 물이어서 이 집은 닫혀 있습니다."
+ },
+ "5d333f195e02": {
+  "en": "No side for a door",
+  "t": "문을 낼 면이 없음"
+ },
+ "7827f9a82c8f": {
+  "en": "Standing in the water",
+  "t": "물속에 서 있음"
+ },
+ "7ff63231aa3f": {
+  "en": "The road leaves the town, but the place at its other end has no map of its own yet.",
+  "t": "길은 도시를 떠나지만, 반대쪽 끝에 있는 곳에는 아직 지도가 없습니다."
+ },
+ "826bc2eb61c0": {
+  "en": "The place can be raised, but a visitor can’t get anywhere in it.",
+  "t": "이곳을 세울 수는 있지만, 방문자는 안에서 어디로도 갈 수 없습니다."
+ },
+ "89e1bf492db6": {
+  "en": "Findings · Vraki Wanderer",
+  "t": "발견한 문제 · Vraki Wanderer"
+ },
+ "8c36880383fd": {
+  "en": "Press a name to stand there and look at it. Press a file to see its line in Vraki Atlas.",
+  "t": "이름을 누르면 그곳에 서서 볼 수 있습니다. 파일을 누르면 Vraki Atlas의 해당 줄이 나옵니다."
+ },
+ "908f29f23377": {
+  "en": "The map puts the building where the water is. The walk leaves it there, so you can see it.",
+  "t": "지도에는 물이 있는 자리에 건물이 놓여 있습니다. 직접 볼 수 있도록 산책에서는 그대로 두었습니다."
+ },
+ "99f9d2947371": {
+  "en": "The first place has a road to the second, and the second has none back. Many are lanes from a village to a city, so this may be just how you want it.",
+  "t": "첫 번째 장소에는 두 번째로 가는 길이 있지만, 두 번째에는 돌아오는 길이 없습니다. 대부분 마을에서 도시로 가는 오솔길이라, 원래 의도한 대로일 수도 있습니다."
+ },
+ "a0f8abe6ab33": {
+  "en": "The building stands on a cliff and no road, lane or stairs lead to it. The walk lays a small path of its own, so you can get there anyway.",
+  "t": "건물이 절벽 위에 서 있고, 도로도 오솔길도 계단도 이어지지 않습니다. 그래도 갈 수 있도록 산책이 작은 길을 직접 놓았습니다."
+ },
+ "bcf14e274d6c": {
+  "en": "Roads that only one map has",
+  "t": "한쪽 지도에만 있는 길"
+ },
+ "be2ef33fedbc": {
+  "en": "The map shows no road, lane or boat that leaves the place.",
+  "t": "지도에 이곳을 떠나는 도로, 오솔길, 배가 없습니다."
+ },
+ "c78478c42c89": {
+  "en": "Out of reach",
+  "t": "닿을 수 없음"
+ },
+ "ca4fcff9b6fb": {
+  "en": "No room to walk",
+  "t": "걸을 공간이 없음"
+ },
+ "e04fc789ce2c": {
+  "en": "A road to a place without a map",
+  "t": "지도가 없는 곳으로 가는 길"
+ },
+ "e6f9b33152c7": {
+  "en": "Then the mistake may be the engine's. Stand there, press R and write to the walk, or open <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">a GitHub issue</a>.",
+  "t": "그렇다면 엔진의 잘못일 수 있습니다. 그곳에 서서 R을 누르고 산책에 쓰거나, <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">GitHub 이슈</a>를 여세요."
+ },
+ "f5481f975506": {
+  "en": "Show them all",
+  "t": "모두 보기"
+ },
+ "f9500969669c": {
+  "en": "No scale yet",
+  "t": "아직 축척이 없음"
+ },
+ "fa45212cb0da": {
+  "en": "Is one of them wrong?",
+  "t": "이 중에 틀린 것이 있나요?"
+ },
+ "fc1e937990ef": {
+  "en": "No way out",
+  "t": "나가는 길이 없음"
+ }
+}

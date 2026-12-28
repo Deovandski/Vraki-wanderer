@@ -303,6 +303,10 @@
   "en": "Find a place <input type=\"search\" data-walk=\"find\" autocomplete=\"off\" spellcheck=\"false\">",
   "t": "जगह खोजें <input type=\"search\" data-walk=\"find\" autocomplete=\"off\" spellcheck=\"false\">"
  },
+ "ca9b7e7e1f0d": {
+  "en": "Findings",
+  "t": "मिली गड़बड़ियाँ"
+ },
  "ccd62e5d37a0": {
   "en": "To install it, open this page in Chrome, Edge or Samsung Internet. On iPhone or iPad: Share, then Add to Home Screen.",
   "t": "इंस्टॉल करने के लिए यह पेज Chrome, Edge या Samsung Internet में खोलें। iPhone या iPad पर: शेयर करें → होम स्क्रीन में जोड़ें।"

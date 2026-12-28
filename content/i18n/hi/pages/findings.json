@@ -1,0 +1,110 @@
+{
+ "09f710bdf16c": {
+  "en": "A house and a street are in the same spot.",
+  "t": "एक घर और एक सड़क एक ही जगह पर हैं।"
+ },
+ "0f4c22ea686f": {
+  "en": "Standing on a street",
+  "t": "सड़क पर खड़ा है"
+ },
+ "1e33c94d4aff": {
+  "en": "On a cliff, with no way up",
+  "t": "चट्टान पर, ऊपर जाने का रास्ता नहीं"
+ },
+ "27919d357a98": {
+  "en": "The place is on the map, but one can’t walk to it from the rest of the town.",
+  "t": "जगह नक़्शे पर है, लेकिन शहर के बाक़ी हिस्से से वहाँ पैदल नहीं जाया जा सकता।"
+ },
+ "3369116b24ee": {
+  "en": "To raise a town, the engine has to understand every line of its map. This is what it stumbled over, checked again each time the maps change.",
+  "t": "किसी शहर को खड़ा करने के लिए इंजन को उसके नक़्शे की हर पंक्ति समझनी होती है। यहाँ वह सब है जहाँ वह अटका, और नक़्शे बदलने पर हर बार फिर से जाँचा जाता है।"
+ },
+ "3fed69be4728": {
+  "en": "What the 3D walk finds wrong on the maps of Vraki Atlas: houses in the water, places without a scale, and roads that only one map has.",
+  "t": "3D सैर को Vraki Atlas के नक़्शों में जो ग़लत मिलता है: पानी में खड़े घर, बिना पैमाने की जगहें, और सड़कें जो सिर्फ़ एक नक़्शे में हैं।"
+ },
+ "421d151c1362": {
+  "en": "The map has no metres, so the engine can’t tell how large the place is. One can’t walk there until it has some.",
+  "t": "नक़्शे में मीटर नहीं हैं, इसलिए इंजन नहीं जान सकता कि जगह कितनी बड़ी है। जब तक पैमाना न हो, वहाँ चला नहीं जा सकता।"
+ },
+ "59c26bbe923f": {
+  "en": "Other houses or water are on all four sides, so the house stays shut.",
+  "t": "चारों तरफ़ दूसरे घर या पानी हैं, इसलिए घर बंद रहता है।"
+ },
+ "5d333f195e02": {
+  "en": "No side for a door",
+  "t": "दरवाज़े के लिए कोई तरफ़ नहीं"
+ },
+ "7827f9a82c8f": {
+  "en": "Standing in the water",
+  "t": "पानी में खड़ा है"
+ },
+ "7ff63231aa3f": {
+  "en": "The road leaves the town, but the place at its other end has no map of its own yet.",
+  "t": "सड़क शहर से निकलती है, लेकिन उसके दूसरे छोर की जगह का अभी अपना नक़्शा नहीं है।"
+ },
+ "826bc2eb61c0": {
+  "en": "The place can be raised, but a visitor can’t get anywhere in it.",
+  "t": "जगह खड़ी की जा सकती है, लेकिन आने वाला उसमें कहीं नहीं पहुँच सकता।"
+ },
+ "89e1bf492db6": {
+  "en": "Findings · Vraki Wanderer",
+  "t": "मिली गड़बड़ियाँ · Vraki Wanderer"
+ },
+ "8c36880383fd": {
+  "en": "Press a name to stand there and look at it. Press a file to see its line in Vraki Atlas.",
+  "t": "वहाँ खड़े होकर देखने के लिए नाम दबाएँ। Vraki Atlas में उसकी पंक्ति देखने के लिए फ़ाइल दबाएँ।"
+ },
+ "908f29f23377": {
+  "en": "The map puts the building where the water is. The walk leaves it there, so you can see it.",
+  "t": "नक़्शा इमारत को वहाँ रखता है जहाँ पानी है। सैर उसे वहीं छोड़ देती है, ताकि आप उसे देख सकें।"
+ },
+ "99f9d2947371": {
+  "en": "The first place has a road to the second, and the second has none back. Many are lanes from a village to a city, so this may be just how you want it.",
+  "t": "पहली जगह से दूसरी तक सड़क है, और दूसरी से वापस कोई नहीं। इनमें से कई गाँव से शहर जाने वाली गलियाँ हैं, इसलिए हो सकता है कि आप ऐसा ही चाहते हों।"
+ },
+ "a0f8abe6ab33": {
+  "en": "The building stands on a cliff and no road, lane or stairs lead to it. The walk lays a small path of its own, so you can get there anyway.",
+  "t": "इमारत चट्टान पर खड़ी है और कोई सड़क, गली या सीढ़ी उस तक नहीं जाती। सैर अपनी ओर से एक छोटा रास्ता बनाती है, ताकि आप फिर भी वहाँ पहुँच सकें।"
+ },
+ "bcf14e274d6c": {
+  "en": "Roads that only one map has",
+  "t": "सड़कें जो सिर्फ़ एक नक़्शे में हैं"
+ },
+ "be2ef33fedbc": {
+  "en": "The map shows no road, lane or boat that leaves the place.",
+  "t": "नक़्शे में इस जगह से निकलने वाली कोई सड़क, गली या नाव नहीं है।"
+ },
+ "c78478c42c89": {
+  "en": "Out of reach",
+  "t": "पहुँच से बाहर"
+ },
+ "ca4fcff9b6fb": {
+  "en": "No room to walk",
+  "t": "चलने की जगह नहीं"
+ },
+ "e04fc789ce2c": {
+  "en": "A road to a place without a map",
+  "t": "बिना नक़्शे वाली जगह की सड़क"
+ },
+ "e6f9b33152c7": {
+  "en": "Then the mistake may be the engine's. Stand there, press R and write to the walk, or open <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">a GitHub issue</a>.",
+  "t": "तो ग़लती इंजन की हो सकती है। वहाँ खड़े हों, R दबाएँ और सैर को लिखें, या <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">GitHub इश्यू</a> खोलें।"
+ },
+ "f5481f975506": {
+  "en": "Show them all",
+  "t": "सब दिखाएँ"
+ },
+ "f9500969669c": {
+  "en": "No scale yet",
+  "t": "अभी पैमाना नहीं है"
+ },
+ "fa45212cb0da": {
+  "en": "Is one of them wrong?",
+  "t": "क्या इनमें से कोई ग़लत है?"
+ },
+ "fc1e937990ef": {
+  "en": "No way out",
+  "t": "बाहर जाने का रास्ता नहीं"
+ }
+}

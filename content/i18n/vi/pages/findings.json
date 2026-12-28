@@ -1,0 +1,110 @@
+{
+ "09f710bdf16c": {
+  "en": "A house and a street are in the same spot.",
+  "t": "Một ngôi nhà và một con phố ở cùng một chỗ."
+ },
+ "0f4c22ea686f": {
+  "en": "Standing on a street",
+  "t": "Nằm trên đường phố"
+ },
+ "1e33c94d4aff": {
+  "en": "On a cliff, with no way up",
+  "t": "Trên vách đá, không có đường lên"
+ },
+ "27919d357a98": {
+  "en": "The place is on the map, but one can’t walk to it from the rest of the town.",
+  "t": "Nơi này có trên bản đồ, nhưng không đi bộ đến được từ phần còn lại của thành phố."
+ },
+ "3369116b24ee": {
+  "en": "To raise a town, the engine has to understand every line of its map. This is what it stumbled over, checked again each time the maps change.",
+  "t": "Để dựng một thành phố, engine phải hiểu từng dòng trên bản đồ của nó. Đây là những chỗ nó vấp phải, được kiểm tra lại mỗi khi bản đồ thay đổi."
+ },
+ "3fed69be4728": {
+  "en": "What the 3D walk finds wrong on the maps of Vraki Atlas: houses in the water, places without a scale, and roads that only one map has.",
+  "t": "Những gì Vraki Wanderer thấy sai trên bản đồ của Vraki Atlas: nhà nằm trong nước, nơi không có tỷ lệ, và những con đường chỉ có trên một bản đồ."
+ },
+ "421d151c1362": {
+  "en": "The map has no metres, so the engine can’t tell how large the place is. One can’t walk there until it has some.",
+  "t": "Bản đồ không ghi số mét, nên engine không biết nơi đó rộng bao nhiêu. Chưa thể đi bộ ở đó cho đến khi có tỷ lệ."
+ },
+ "59c26bbe923f": {
+  "en": "Other houses or water are on all four sides, so the house stays shut.",
+  "t": "Cả bốn mặt là nhà khác hoặc nước, nên ngôi nhà vẫn đóng."
+ },
+ "5d333f195e02": {
+  "en": "No side for a door",
+  "t": "Không có mặt nào cho cửa"
+ },
+ "7827f9a82c8f": {
+  "en": "Standing in the water",
+  "t": "Nằm trong nước"
+ },
+ "7ff63231aa3f": {
+  "en": "The road leaves the town, but the place at its other end has no map of its own yet.",
+  "t": "Con đường rời thành phố, nhưng nơi ở đầu kia chưa có bản đồ riêng."
+ },
+ "826bc2eb61c0": {
+  "en": "The place can be raised, but a visitor can’t get anywhere in it.",
+  "t": "Có thể dựng nơi này, nhưng khách không đi được đến đâu trong đó."
+ },
+ "89e1bf492db6": {
+  "en": "Findings · Vraki Wanderer",
+  "t": "Điều phát hiện · Vraki Wanderer"
+ },
+ "8c36880383fd": {
+  "en": "Press a name to stand there and look at it. Press a file to see its line in Vraki Atlas.",
+  "t": "Nhấn một cái tên để đến đứng ở đó và nhìn. Nhấn một tệp để xem dòng của nó trong Vraki Atlas."
+ },
+ "908f29f23377": {
+  "en": "The map puts the building where the water is. The walk leaves it there, so you can see it.",
+  "t": "Bản đồ đặt tòa nhà ở chỗ có nước. Vraki Wanderer để nguyên nó ở đó để bạn nhìn thấy."
+ },
+ "99f9d2947371": {
+  "en": "The first place has a road to the second, and the second has none back. Many are lanes from a village to a city, so this may be just how you want it.",
+  "t": "Nơi thứ nhất có đường đến nơi thứ hai, còn nơi thứ hai không có đường quay lại. Nhiều đường là ngõ từ làng ra thành phố, nên có thể đó đúng là điều bạn muốn."
+ },
+ "a0f8abe6ab33": {
+  "en": "The building stands on a cliff and no road, lane or stairs lead to it. The walk lays a small path of its own, so you can get there anyway.",
+  "t": "Tòa nhà nằm trên vách đá, và không có đường, ngõ hay cầu thang nào dẫn đến. Vraki Wanderer tự làm một lối nhỏ để bạn vẫn đến được."
+ },
+ "bcf14e274d6c": {
+  "en": "Roads that only one map has",
+  "t": "Những con đường chỉ có trên một bản đồ"
+ },
+ "be2ef33fedbc": {
+  "en": "The map shows no road, lane or boat that leaves the place.",
+  "t": "Bản đồ không có đường, ngõ hay thuyền nào rời khỏi nơi này."
+ },
+ "c78478c42c89": {
+  "en": "Out of reach",
+  "t": "Ngoài tầm với"
+ },
+ "ca4fcff9b6fb": {
+  "en": "No room to walk",
+  "t": "Không có chỗ để đi"
+ },
+ "e04fc789ce2c": {
+  "en": "A road to a place without a map",
+  "t": "Con đường đến nơi không có bản đồ"
+ },
+ "e6f9b33152c7": {
+  "en": "Then the mistake may be the engine's. Stand there, press R and write to the walk, or open <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">a GitHub issue</a>.",
+  "t": "Vậy thì lỗi có thể là của engine. Hãy đến đứng ở đó, nhấn R và viết cho Vraki Wanderer, hoặc mở <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">một issue trên GitHub</a>."
+ },
+ "f5481f975506": {
+  "en": "Show them all",
+  "t": "Hiện tất cả"
+ },
+ "f9500969669c": {
+  "en": "No scale yet",
+  "t": "Chưa có tỷ lệ"
+ },
+ "fa45212cb0da": {
+  "en": "Is one of them wrong?",
+  "t": "Có cái nào sai không?"
+ },
+ "fc1e937990ef": {
+  "en": "No way out",
+  "t": "Không có lối ra"
+ }
+}

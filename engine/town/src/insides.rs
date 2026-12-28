@@ -24,15 +24,15 @@ use std::f32::consts::TAU;
 /// How wide a bay of a wall is.
 const BAY: f32 = 3.0;
 /// How thick a wall between two rooms is.
-const THIN: f32 = 0.3;
+pub(crate) const THIN: f32 = 0.3;
 /// Half as wide as a doorway between two rooms.
 const OPENING: f32 = 0.95;
 /// Seconds on one flight of stairs, in hours.
-const CLIMB: f32 = 25.0 / 3600.0;
+pub(crate) const CLIMB: f32 = 25.0 / 3600.0;
 
 /// Which way something looks, on its floor: to the front, to the right, to the back or to the left.
 #[derive(Clone, Copy, PartialEq)]
-enum To {
+pub(crate) enum To {
     Front,
     Right,
     Back,
@@ -64,22 +64,22 @@ impl To {
 
 /// The foot of a flight of stairs, or its head.
 #[derive(Clone, Copy)]
-struct Flight {
+pub(crate) struct Flight {
     /// The middle of the line one walks over, and the way over it.
-    line: V2,
-    into: V2,
-    half: f32,
+    pub line: V2,
+    pub into: V2,
+    pub half: f32,
     /// Where one stands who comes from the other floor, and which way one looks.
-    stand: (V2, f32),
+    pub stand: (V2, f32),
 }
 
 /// One floor, while it is being furnished. Its own numbers go to the right and to the back from its middle, in metres.
-struct Storey {
+pub(crate) struct Storey {
     /// How large it is inside, where it lies and how it is turned.
-    base: Thing,
+    pub base: Thing,
     round: bool,
     away: V2,
-    finish: Finish,
+    pub finish: Finish,
     source: SourceId,
     things: Vec<Thing>,
     /// What is taken: middles, and half of the sizes.
@@ -87,12 +87,30 @@ struct Storey {
     marks: Vec<(String, V2)>,
     people: Vec<Person>,
     up: Vec<Flight>,
-    down: Vec<Flight>,
-    dice: Dice,
+    pub down: Vec<Flight>,
+    pub dice: Dice,
 }
 
 impl Storey {
-    fn at(&self, [u, v]: V2) -> V2 {
+    /// An empty floor with four corners, this far from where it really is.
+    pub fn new(base: Thing, away: V2, finish: Finish, dice: Dice) -> Storey {
+        Storey {
+            base,
+            round: false,
+            away,
+            finish,
+            source: base.source,
+            things: vec![],
+            taken: vec![],
+            marks: vec![],
+            people: vec![],
+            up: vec![],
+            down: vec![],
+            dice,
+        }
+    }
+
+    pub fn at(&self, [u, v]: V2) -> V2 {
         let [x, z] = self.way([u, v]);
         [self.base.x + x, self.base.z + z]
     }
@@ -102,13 +120,13 @@ impl Storey {
         [u * c - v * s, u * s + v * c]
     }
 
-    fn yaw(&self, way: V2) -> f32 {
+    pub fn yaw(&self, way: V2) -> f32 {
         let [x, z] = self.way(way);
         x.atan2(-z)
     }
 
     /// Stands something up without asking whether there is room.
-    fn stand(&mut self, stand: Stand, m: V2, [w, d, high]: [f32; 3], to: To) {
+    pub fn stand(&mut self, stand: Stand, m: V2, [w, d, high]: [f32; 3], to: To) {
         let [x, z] = self.at(m);
         self.things.push(Thing {
             stand,
@@ -123,7 +141,7 @@ impl Storey {
         });
     }
 
-    fn keep_free(&mut self, m: V2, half: V2) {
+    pub fn keep_free(&mut self, m: V2, half: V2) {
         self.taken.push((m, half));
     }
 
@@ -142,7 +160,7 @@ impl Storey {
     }
 
     /// Puts a piece of furniture where there is room for it, and says whether there was.
-    fn put(&mut self, what: Furniture, m: V2, size: [f32; 3], to: To) -> bool {
+    pub fn put(&mut self, what: Furniture, m: V2, size: [f32; 3], to: To) -> bool {
         let half = to.reach(size[0], size[1]);
         if !self.fits(m, half) {
             return false;
@@ -154,7 +172,7 @@ impl Storey {
         true
     }
 
-    fn person(&mut self, m: V2, to: To) {
+    pub fn person(&mut self, m: V2, to: To) {
         if !self.fits(m, [0.2, 0.2]) {
             return;
         }
@@ -193,7 +211,7 @@ impl Storey {
     }
 
     /// Tables with stools in an oblong from one corner to the other, with some people at them.
-    fn tables(&mut self, [u0, v0, u1, v1]: [f32; 4], most: usize, guests: f32) {
+    pub fn tables(&mut self, [u0, v0, u1, v1]: [f32; 4], most: usize, guests: f32) {
         const APART: f32 = 2.9;
         let across = ((u1 - u0) / APART).floor().max(1.0);
         let down = ((v1 - v0) / 2.4).floor().max(1.0);
@@ -302,7 +320,7 @@ impl Storey {
     }
 
     /// A flight of stairs, with its foot in front. `rises` when it goes up from here.
-    fn flight(&mut self, m: V2, [w, d]: V2, to: To, rises: bool) {
+    pub fn flight(&mut self, m: V2, [w, d]: V2, to: To, rises: bool) {
         let finish = self.finish;
         let stairs = Stand::Flight { up: rises, finish };
         self.stand(stairs, m, [w, d, self.base.high], to);
@@ -325,7 +343,7 @@ impl Storey {
         }
     }
 
-    fn done(self, id: String, name: String, kind: String) -> Room {
+    pub fn done(self, id: String, name: String, kind: String) -> Room {
         let base = &self.base;
         Room {
             id,
@@ -564,24 +582,16 @@ fn raise(
         } else {
             [(first + n) as f32 * far, 0.0]
         };
-        let mut storey = Storey {
-            base: Thing {
-                x: b.base.x + away[0],
-                z: b.base.z + away[1],
-                source,
-                ..b.base
-            },
-            round: b.round,
-            away,
-            finish: b.finish,
+        let base = Thing {
+            x: b.base.x + away[0],
+            z: b.base.z + away[1],
             source,
-            things: vec![],
-            taken: vec![],
-            marks: vec![],
-            people: vec![],
-            up: vec![],
-            down: vec![],
-            dice: r.dice(&format!("{}/{view}/{n}", b.spot.id)),
+            ..b.base
+        };
+        let dice = r.dice(&format!("{}/{view}/{n}", b.spot.id));
+        let mut storey = Storey {
+            round: b.round,
+            ..Storey::new(base, away, b.finish, dice)
         };
         let doors: Vec<(To, f32)> = match n {
             0 => b.doors.iter().map(|(to, along, _)| (*to, *along)).collect(),
@@ -976,7 +986,7 @@ fn plan(s: &mut Storey, sides: &atlas::Sides, side: &Side, up: bool, down: bool)
 
 /// The walls between the rooms: every edge of an outline that isn't an outer wall, once, with its doorways left open.
 fn partitions(s: &mut Storey, rooms: &[&Chamber], place: &dyn Fn(V2) -> V2, ways: &[V2]) {
-    let (w, d, high) = (s.base.w / 2.0, s.base.d / 2.0, s.base.high);
+    let (w, d) = (s.base.w / 2.0, s.base.d / 2.0);
     // Whether it goes to the back, where it lies across that, and from where to where.
     let mut walls: Vec<(bool, f32, f32, f32)> = vec![];
     for c in rooms {
@@ -1004,39 +1014,56 @@ fn partitions(s: &mut Storey, rooms: &[&Chamber], place: &dyn Fn(V2) -> V2, ways
             }
         }
     }
-    let finish = s.finish;
     for (deep, across, from, to) in walls {
-        let mut at = from - THIN / 2.0;
-        let end = to + THIN / 2.0;
-        let mut gaps: Vec<f32> = ways
+        let gaps = ways
             .iter()
             .map(|m| if deep { (m[0], m[1]) } else { (m[1], m[0]) })
             .filter(|(a, b)| (a - across).abs() < 1.8 && *b > from && *b < to)
-            .map(|(_, b)| b)
-            .collect();
+            .map(|(_, b)| b);
+        let mut gaps: Vec<f32> = gaps.collect();
         gaps.sort_by(f32::total_cmp);
-        for (stop, next) in gaps
-            .iter()
-            .map(|g| (g - OPENING, g + OPENING))
-            .chain([(end, end)])
-        {
-            if stop - at > 0.05 {
-                let m = (at + stop) / 2.0;
-                let m = if deep { [across, m] } else { [m, across] };
-                let way = if deep { To::Right } else { To::Front };
-                let panel = Stand::Panel(finish, Bay::Plain);
-                s.stand(panel, m, [stop - at, THIN, high], way);
-                s.keep_free(m, way.reach(stop - at, THIN));
-            }
-            at = next;
+        let ends = [from - THIN / 2.0, to + THIN / 2.0];
+        wall(s, deep, across, ends, &gaps, OPENING);
+    }
+}
+
+/// One wall between two rooms, to the back or across that, with doorways this wide on either side of their middles.
+pub(crate) fn wall(
+    s: &mut Storey,
+    deep: bool,
+    across: f32,
+    [from, end]: [f32; 2],
+    gaps: &[f32],
+    opening: f32,
+) {
+    let finish = s.finish;
+    let high = s.base.high;
+    let place = |along: f32| {
+        if deep {
+            [across, along]
+        } else {
+            [along, across]
         }
-        // Over a doorway the wall goes on.
-        for g in gaps {
-            let m = if deep { [across, g] } else { [g, across] };
-            let way = if deep { To::Right } else { To::Front };
-            let lintel = Stand::Panel(finish, Bay::Lintel);
-            s.stand(lintel, m, [2.0 * OPENING, THIN, high], way);
+    };
+    let way = if deep { To::Right } else { To::Front };
+    let mut at = from;
+    for (stop, next) in gaps
+        .iter()
+        .map(|g| (g - opening, g + opening))
+        .chain([(end, end)])
+    {
+        if stop - at > 0.05 {
+            let m = place((at + stop) / 2.0);
+            let panel = Stand::Panel(finish, Bay::Plain);
+            s.stand(panel, m, [stop - at, THIN, high], way);
+            s.keep_free(m, way.reach(stop - at, THIN));
         }
+        at = next;
+    }
+    // Over a doorway the wall goes on.
+    for g in gaps {
+        let lintel = Stand::Panel(finish, Bay::Lintel);
+        s.stand(lintel, place(*g), [2.0 * opening, THIN, high], way);
     }
 }
 

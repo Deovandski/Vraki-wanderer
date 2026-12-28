@@ -72,7 +72,9 @@ fn every_door_leads_in_and_out_again() {
     let mut rooms = 0;
     for town in towns() {
         let houses = town.rooms.iter().enumerate();
-        for (n, room) in houses.filter(|(_, r)| r.kind != "inside" && r.up.is_none()) {
+        for (n, room) in
+            houses.filter(|(_, r)| r.kind != "inside" && r.up.is_none() && r.away == [0.0; 2])
+        {
             rooms += 1;
             let what = format!("{}: {} ({})", town.id, room.id, room.name);
             let (inside, _) = town.enter(&room.id).expect(&what);
@@ -114,6 +116,54 @@ fn an_inn_has_a_fire_and_a_hostel_has_beds() {
     assert!(has(hostel, Furniture::Bed) && has(hostel, Furniture::Counter));
     let hotel = named("Hotel");
     assert!(has(hotel, Furniture::Hearth) && has(hotel, Furniture::Table));
+}
+
+/// Every inn and hostel has its beds upstairs, and one gets to each of them from the street and down again.
+#[test]
+fn one_can_go_up_to_the_guests_and_to_every_bed() {
+    let mut floors = 0;
+    for town in towns() {
+        for (n, room) in town.rooms.iter().enumerate() {
+            if room.kind != "upstairs" {
+                continue;
+            }
+            floors += 1;
+            let what = format!("{}: {} ({})", town.id, room.id, room.name);
+            let ground = room.id.strip_suffix("/upstairs").unwrap();
+            let below = town.rooms.iter().position(|r| r.id == ground).unwrap();
+            let way = |kind: &str, from: usize| {
+                let mut ways = town.passages.iter();
+                ways.find(|p| p.kind == kind && town.room_at(p.at) == Some(from))
+                    .expect(&what)
+            };
+            let (up, down) = (way("upstairs", below), way("downstairs", n));
+            let (inside, _) = town.enter(ground).expect(&what);
+            for (from, way, there) in [(inside, up, n), (up.to.0, down, below)] {
+                let line = [0, 1].map(|i| way.at[i] + way.way[i] * 0.1);
+                let near = comes_near(town, from, line);
+                assert!(near < 0.4, "{what}: {near} m from the {}", way.kind);
+                assert_eq!(town.through(line), Some(way), "{what}");
+                let to = way.to.0;
+                assert_eq!(town.room_at(to), Some(there), "{what}");
+                assert_eq!(town.push_out(to, BODY), None, "{what}");
+                assert!(town.through(to).is_none(), "{what}");
+            }
+            let bed = |t: &&town::Thing| t.stand == Stand::Furniture(Furniture::Bed);
+            let beds: Vec<_> = room.things.iter().filter(bed).collect();
+            assert!(beds.len() >= 6, "{what}: {} beds", beds.len());
+            for t in beds {
+                let near = comes_near(town, up.to.0, [t.x, t.z]);
+                assert!(near < 1.7, "{what}: {near} m from a bed");
+            }
+            // It says where it really is.
+            let really = town.really_at(up.to.0.map(f64::from)).map(|v| v as f32);
+            let house = &town.rooms[below];
+            assert!(town.room_at(really) == Some(below), "{what}: {really:?}");
+            assert!(house.people.len() == 1, "{what}");
+        }
+    }
+    println!("{floors} floors with guests");
+    assert!(floors > 50, "{floors} floors with guests");
 }
 
 /// Every floor of the great buildings can be reached on foot from the street, by the front door and the stairs, and so

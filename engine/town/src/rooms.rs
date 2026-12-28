@@ -5,10 +5,12 @@
 //! direction.
 //!
 //! What is in a room goes by the name and the kind of the place: an inn has a hearth and tables, a hostel beds, a
-//! workshop a bench. The Atlas and the World Lore don't say, so all of it is this engine's own rule.
+//! workshop a bench. Inns and hostels have stairs up to their guests (`guests.rs`). The Atlas and the World Lore don't say, so all of it is this engine's own rule.
 
 use crate::dice::Dice;
 use crate::geometry::V2;
+use crate::guests::{Below, STAIRS, upstairs};
+use crate::insides::Flight;
 use crate::passage::Passage;
 use crate::people::{LOOKS, Person};
 use crate::raise::{BODY, Mark, Raising, Town};
@@ -17,7 +19,7 @@ use crate::thing::{Building, Finish, Furniture, SourceId, Stand, Thing};
 
 /// How thick a house's walls are, and how high its ground floor is.
 pub(crate) const WALL: f32 = 0.2;
-const HIGH: f32 = 3.0;
+pub(crate) const HIGH: f32 = 3.0;
 /// How wide a bay of a wall is: the door fills one.
 const BAY: f32 = 3.0;
 /// How far from the middle of the wall the line of a door is, on either side.
@@ -213,6 +215,46 @@ impl Furnishing<'_> {
         true
     }
 
+    /// Stairs up in a corner at the back, with their foot toward the door, when there is room for them.
+    fn stairs(&mut self, right: bool, finish: Finish) -> Option<Flight> {
+        let f = self.frame;
+        let [w, d] = STAIRS;
+        let b = (f.half - WALL - w / 2.0) * if right { 1.0 } else { -1.0 };
+        let a = f.deep - WALL - d / 2.0;
+        // Before them one needs room to stand.
+        let foot = a - d / 2.0;
+        let free = ([b, foot - 0.9], [w / 2.0, 0.9]);
+        let stairs = ([b, a], [w / 2.0, d / 2.0]);
+        let meets = |(m, half): &(V2, V2)| {
+            let near = |i: usize, o: &(V2, V2)| (o.0[i] - m[i]).abs() < o.1[i] + half[i];
+            self.taken.iter().any(|o| near(0, o) && near(1, o))
+        };
+        if foot < 3.0 || meets(&free) || meets(&stairs) {
+            return None;
+        }
+        self.taken.extend([free, stairs]);
+        let front = f.into.map(|v| -v);
+        let turn = front[0].atan2(-front[1]);
+        let [x, z] = f.at(b, a);
+        self.things.push(Thing {
+            stand: Stand::Flight { up: true, finish },
+            x,
+            z,
+            w,
+            d,
+            turn,
+            high: HIGH,
+            source: self.source,
+            lot: None,
+        });
+        Some(Flight {
+            line: f.at(b, foot + 0.35),
+            into: f.into,
+            half: w / 2.0,
+            stand: (f.at(b, foot - 1.1), turn),
+        })
+    }
+
     /// Keeps a spot free, so that one can walk there.
     fn keep_free(&mut self, m: V2, half: V2) {
         self.taken.push((m, half));
@@ -284,6 +326,7 @@ pub(crate) fn doorless(town: &Town) -> impl Iterator<Item = &Mark> {
 /// Gives every named house its room and its door. The spots say which houses those are.
 pub(crate) fn open(r: &mut Raising<'_>, spots: &[Mark]) -> Vec<Room> {
     let mut rooms: Vec<Room> = vec![];
+    let mut above: Vec<Room> = vec![];
     let solids = Solids::new(&r.things);
     for spot in spots {
         let Some(what) = Use::of(&spot.name, &spot.kind) else {
@@ -326,7 +369,8 @@ pub(crate) fn open(r: &mut Raising<'_>, spots: &[Mark]) -> Vec<Room> {
         } else {
             Finish::Cream
         };
-        let (things, keeper) = furnish(&frame, &house, (finish, door), what, source, &mut dice);
+        let (things, keeper, stairs) =
+            furnish(&frame, &house, (finish, door), what, source, &mut dice);
         let before = |a: f32| frame.at(frame.door, a);
         let yaw = frame.yaw();
         let half = 0.8;
@@ -363,10 +407,24 @@ pub(crate) fn open(r: &mut Raising<'_>, spots: &[Mark]) -> Vec<Room> {
             round: false,
             house,
         });
+        if let Some((foot, right)) = stairs {
+            let below = Below {
+                spot,
+                house,
+                door,
+                finish,
+                foot,
+                right,
+                hostel: what == Use::Hostel,
+            };
+            above.push(upstairs(r, &below, above.len()));
+        }
     }
+    rooms.extend(above);
     rooms
 }
 
+/// Furnishes a room. Says what is in it, who keeps it, and where its stairs begin and whether they are on the right.
 fn furnish(
     f: &Frame,
     house: &Thing,
@@ -374,7 +432,7 @@ fn furnish(
     what: Use,
     source: SourceId,
     dice: &mut Dice,
-) -> (Vec<Thing>, Person) {
+) -> (Vec<Thing>, Person, Option<(Flight, bool)>) {
     let shell = Thing {
         stand: Stand::Room { finish, door },
         w: house.w - 2.0 * WALL,
@@ -420,11 +478,25 @@ fn furnish(
         }
     };
     let faces = |right: bool| if right { Faces::Left } else { Faces::Right };
+    let sleeps = matches!(what, Use::Inn | Use::Hostel);
+    let floors = match house.stand {
+        Stand::Building(b) => b.floors,
+        _ => 1,
+    };
+    let stairs = if sleeps && floors > 1 {
+        let foot = [right, !right].map(|right| (t.stairs(right, finish), right));
+        foot.into_iter()
+            .find_map(|(foot, right)| Some((foot?, right)))
+    } else {
+        None
+    };
     match what {
         Use::Inn => {
+            // The stairs are in the corner behind the hearth.
+            let deep = if stairs.is_some() { 0.36 } else { 0.5 };
             t.put(
                 Furniture::Hearth,
-                [place(right, 0.7), f.deep * 0.5],
+                [place(right, 0.7), f.deep * deep],
                 hearth,
                 faces(right),
             );
@@ -469,7 +541,7 @@ fn furnish(
             t.tables(8);
         }
     }
-    (t.things, keeper)
+    (t.things, keeper, stairs)
 }
 
 impl Room {

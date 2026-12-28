@@ -10,8 +10,8 @@ export const SITE_NAME = 'Vraki Wanderer';
 /** One or two sentences: the home page's description for search engines and link previews, and the app's. */
 export const SITE_DESCRIPTION = 'Walk through the towns of Vraki, the world of #HusbandOutWorld, in first person. A small 3D engine in Rust that raises every street and house from the maps of Vraki Atlas.';
 /** What a shared link shows (LinkedIn, WhatsApp, Discord…): a 1200 × 630 picture in public/, made from
- *  tools/link-preview.html, and its description. The template's is a placeholder: replace both. */
-export const LINK_PREVIEW = { src: 'link-preview.jpg', alt: SITE_NAME };
+ *  tools/pictures.ts, and its description. */
+export const LINK_PREVIEW = { src: 'link-preview.jpg', alt: "Sanbi Castle and Sanbi's Fountain in pixel art, with the words: Vraki Wanderer, walk through the towns of Vraki, in a 3D engine written in Rust" };
 /** Browser bar and app colour: the icon's background. CSS can't import this, so --night in site.css repeats it. */
 export const THEME_COLOR = '#07090a';
 /** localStorage key for Settings. Base.astro puts it on <html data-store>, where its inline script and

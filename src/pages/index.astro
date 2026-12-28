@@ -1,6 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
+import { pictures } from '../data/pictures.json';
 import { REPO_URL, SITE_DESCRIPTION, SITE_NAME, url } from '../lib/site';
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/walk/*.webp', { eager: true });
+const shown = pictures.map((p) => ({ ...p, file: files[`../assets/walk/${p.id}.webp`]!.default }));
 ---
 <Base title={SITE_NAME} description={SITE_DESCRIPTION}>
   <div class="hero">
@@ -8,7 +11,7 @@ import { REPO_URL, SITE_DESCRIPTION, SITE_NAME, url } from '../lib/site';
     <h1><span translate="no">{SITE_NAME}</span>
       <span class="sub">Walk through the towns of Vraki</span>
     </h1>
-    <p class="lead">A small 3D engine that raises the towns of <a href="https://husbandoutworld.com/" translate="no">#HusbandOutWorld</a> from their official maps, so you can walk their streets in a browser. It starts in Sanbi, outside the castle's gate, and 117 other places are a journey away.</p>
+    <p class="lead">A small 3D engine that raises the towns of <a href="https://husbandoutworld.com/" translate="no">#HusbandOutWorld</a> from their official maps, so you can walk their streets in a browser. It starts in Sanbi, outside the castle's gate, and more than a hundred other places are a journey away.</p>
     <div class="actions">
       <a class="btn" href={url('walk/')}>Walk through Sanbi</a>
       <a class="btn ghost" href={REPO_URL}>Source on GitHub</a>
@@ -16,10 +19,30 @@ import { REPO_URL, SITE_DESCRIPTION, SITE_NAME, url } from '../lib/site';
     </div>
   </div>
 
+  <section id="pictures">
+    <h2>What you can see</h2>
+    <p class="lede">The engine painted these itself. Press one to see it bigger, or its name to stand there.</p>
+    <ul class="views">
+      {shown.map((p) => (
+        <li>
+          <img src={p.file.src} width={p.file.width} height={p.file.height} alt={p.alt} loading="lazy" decoding="async" />
+          <a href={`${url('walk/')}#${[p.town, ...(p.spot ? [p.spot.join(',')] : [])].join('@')}`}>{p.title}</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
   <section id="about">
     <h2>What it is</h2>
     <p class="lede">Another way to see the world of the novels, in the spirit of The Elder Scrolls II: Daggerfall. Every street, house and shore comes from Vraki Atlas, where Deovandski draws the maps. When a town changes there, it changes here.</p>
     <p class="lede">The engine is written in Rust, from the ground up. It's here to be looked at too: the design, the decisions and the code are all in the open.</p>
+    <ul class="facts">
+      <li><strong>No house is placed by hand.</strong> The same maps raise the same town on every computer, down to the furniture.</li>
+      <li><strong>Two painters, one picture.</strong> One uses the graphics card through WebGL 2. The other is plain Rust, for a computer without one, and it paints every picture on this page.</li>
+      <li><strong>Everything can be traced.</strong> Look at a house with the debug screen open, and it names the line in the maps that the house comes from.</li>
+      <li><strong>Checked before it ships.</strong> The tests walk through every open door and back out again, and climb the stairs of every castle, palace and embassy.</li>
+    </ul>
+    <p class="lede"><a href={`${REPO_URL}/blob/main/docs/ENGINE.md`}>How the engine works</a> · <a href={`${REPO_URL}/blob/main/docs/decisions/README.md`}>Why it is built this way</a></p>
   </section>
 
   <section id="privacy">

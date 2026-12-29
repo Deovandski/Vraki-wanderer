@@ -15,6 +15,10 @@
   "en": "Walk through the towns of Vraki",
   "t": "Pasea por las ciudades de Vraki"
  },
+ "200d475f6871": {
+  "en": "A waterfall that comes down a cliff higher than one can see, behind red roofs and a tree with pink leaves",
+  "t": "Una cascada que cae por un acantilado tan alto que no se ve la cima, detrás de tejados rojos y un árbol de hojas rosadas"
+ },
  "2420742be655": {
   "en": "The same square at night, green in the light of the moon, with yellow windows in the castle",
   "t": "La misma plaza de noche, verde a la luz de la luna, con ventanas amarillas en el castillo"
@@ -38,6 +42,10 @@
  "37f3cfb19e9d": {
   "en": "<strong>Two painters, one picture.</strong> One uses the graphics card through WebGL 2. The other is plain Rust, for a computer without one, and it paints every picture on this page.",
   "t": "<strong>Dos pintores, una imagen.</strong> Uno usa la tarjeta gráfica mediante WebGL 2. El otro es Rust puro, para un ordenador que no la tenga, y pinta todas las imágenes de esta página."
+ },
+ "3dfd8a5e3026": {
+  "en": "The lower city of Waterfall",
+  "t": "La ciudad baja de Waterfall"
  },
  "4329cd050909": {
   "en": "<strong>No house is placed by hand.</strong> The same maps raise the same town on every computer, down to the furniture.",
@@ -71,6 +79,10 @@
   "en": "Walk through the towns of Vraki, the world of #HusbandOutWorld, in first person. A small 3D engine in Rust that raises every street and house from the maps of Vraki Atlas.",
   "t": "Pasea en primera persona por las ciudades de Vraki, el mundo de #HusbandOutWorld. Un pequeño motor 3D en Rust que levanta cada calle y cada casa a partir de los mapas de Vraki Atlas."
  },
+ "59362cfe34a7": {
+  "en": "A wooden statue as high as a tower, of an ape with a young palm in its hand, and small brown Bruntos in the garden of a white house",
+  "t": "Una estatua de madera alta como una torre, de un simio con una palmera joven en la mano, y pequeños Bruntos marrones en el jardín de una casa blanca"
+ },
  "5e0473f0d205": {
   "en": "Two high spires of red stone that throw hot water into the air, in a pond with yellow steps",
   "t": "Dos agujas altas de piedra roja que lanzan agua caliente al aire, en un estanque con escalones amarillos"
@@ -94,6 +106,10 @@
  "79aebfefbb66": {
   "en": "How the engine works",
   "t": "Cómo funciona el motor"
+ },
+ "8259e4bc6aba": {
+  "en": "The House of Bruntos in Endlessfog",
+  "t": "La Casa de los Bruntos en Endlessfog"
  },
  "85d9625fa7a1": {
   "en": "The great tree of Treetop with orange leaves, high above houses with yellow and green roofs",
@@ -135,6 +151,10 @@
   "en": "A tall nest of red earth on a shore, flowers as big as a person, and Sweet Stings in the air: bees with black stripes",
   "t": "Un nido alto de tierra roja en una orilla, flores del tamaño de una persona y Sweet Stings en el aire: abejas con rayas negras"
  },
+ "a83ea6eca7fc": {
+  "en": "A big boat of Deltacross",
+  "t": "Un gran barco de Deltacross"
+ },
  "a97a900587bb": {
   "en": "<strong>Checked before it ships.</strong> The tests walk through every open door and back out again, and climb the stairs of every castle, palace and embassy.",
   "t": "<strong>Comprobado antes de publicarse.</strong> Las pruebas entran y salen por cada puerta abierta, y suben las escaleras de cada castillo, palacio y embajada."
@@ -174,6 +194,10 @@
  "dbba41466fb6": {
   "en": "The drinking parlor of Sanbi Castle: a fire, tables, a bar and a red carpet",
   "t": "El salón de copas del castillo de Sanbi: un fuego, mesas, una barra y una alfombra roja"
+ },
+ "dec8c2ccf109": {
+  "en": "A wide boat under a striped roof, full of wagons, pulled over the water to a dock by Eguas: heavy brown horses",
+  "t": "Un barco ancho bajo un toldo a rayas, lleno de carretas, que unos Eguas, caballos marrones y robustos, arrastran sobre el agua hasta un muelle"
  },
  "e173187c5ad7": {
   "en": "Inside Sanbi Castle",

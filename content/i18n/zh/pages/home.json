@@ -15,6 +15,10 @@
   "en": "Walk through the towns of Vraki",
   "t": "漫步弗拉基的城镇"
  },
+ "200d475f6871": {
+  "en": "A waterfall that comes down a cliff higher than one can see, behind red roofs and a tree with pink leaves",
+  "t": "一道瀑布从高得看不到顶的悬崖上落下，前面是红色屋顶和一棵粉色叶子的树"
+ },
  "2420742be655": {
   "en": "The same square at night, green in the light of the moon, with yellow windows in the castle",
   "t": "夜晚的同一座广场，月光把它映成绿色，城堡的窗户透出黄光"
@@ -38,6 +42,10 @@
  "37f3cfb19e9d": {
   "en": "<strong>Two painters, one picture.</strong> One uses the graphics card through WebGL 2. The other is plain Rust, for a computer without one, and it paints every picture on this page.",
   "t": "<strong>两位画师，同一幅画。</strong>一位通过 WebGL 2 使用显卡；另一位是纯 Rust，供没有显卡的电脑使用，本页的每张图都出自它手。"
+ },
+ "3dfd8a5e3026": {
+  "en": "The lower city of Waterfall",
+  "t": "沃特福尔的下城"
  },
  "4329cd050909": {
   "en": "<strong>No house is placed by hand.</strong> The same maps raise the same town on every computer, down to the furniture.",
@@ -71,6 +79,10 @@
   "en": "Walk through the towns of Vraki, the world of #HusbandOutWorld, in first person. A small 3D engine in Rust that raises every street and house from the maps of Vraki Atlas.",
   "t": "以第一人称漫步弗拉基的城镇，走进 #HusbandOutWorld 的世界。一个用 Rust 写成的小型 3D 引擎，依照 Vraki Atlas 的地图建起每一条街道和每一座房屋。"
  },
+ "59362cfe34a7": {
+  "en": "A wooden statue as high as a tower, of an ape with a young palm in its hand, and small brown Bruntos in the garden of a white house",
+  "t": "一座像塔一样高的木雕像，是一只手拿小棕榈树的猿，白色房子的花园里有矮小的棕色布伦托斯"
+ },
  "5e0473f0d205": {
   "en": "Two high spires of red stone that throw hot water into the air, in a pond with yellow steps",
   "t": "两座高高的红色石尖把热水喷向空中，立在有黄色台阶的水池里"
@@ -94,6 +106,10 @@
  "79aebfefbb66": {
   "en": "How the engine works",
   "t": "引擎如何运作"
+ },
+ "8259e4bc6aba": {
+  "en": "The House of Bruntos in Endlessfog",
+  "t": "恩德莱斯福格的布伦托斯之家"
  },
  "85d9625fa7a1": {
   "en": "The great tree of Treetop with orange leaves, high above houses with yellow and green roofs",
@@ -135,6 +151,10 @@
   "en": "A tall nest of red earth on a shore, flowers as big as a person, and Sweet Stings in the air: bees with black stripes",
   "t": "岸边一座高高的红土巢，花朵有人那么大，空中飞着斯威特斯廷：带黑色条纹的蜜蜂"
  },
+ "a83ea6eca7fc": {
+  "en": "A big boat of Deltacross",
+  "t": "德尔塔克罗斯的大船"
+ },
  "a97a900587bb": {
   "en": "<strong>Checked before it ships.</strong> The tests walk through every open door and back out again, and climb the stairs of every castle, palace and embassy.",
   "t": "<strong>上线前先检查。</strong>测试会走进每一扇开着的门再走出来，并爬遍每座城堡、宫殿和大使馆的楼梯。"
@@ -174,6 +194,10 @@
  "dbba41466fb6": {
   "en": "The drinking parlor of Sanbi Castle: a fire, tables, a bar and a red carpet",
   "t": "桑比城堡的饮酒厅：炉火、桌子、吧台和红地毯"
+ },
+ "dec8c2ccf109": {
+  "en": "A wide boat under a striped roof, full of wagons, pulled over the water to a dock by Eguas: heavy brown horses",
+  "t": "一艘宽大的船，条纹顶篷下满是马车，由埃瓜拉着在水上驶向码头：它们是健壮的棕色马"
  },
  "e173187c5ad7": {
   "en": "Inside Sanbi Castle",

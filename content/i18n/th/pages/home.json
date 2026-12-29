@@ -15,6 +15,10 @@
   "en": "Walk through the towns of Vraki",
   "t": "เดินชมเมืองต่าง ๆ ของวรากี"
  },
+ "200d475f6871": {
+  "en": "A waterfall that comes down a cliff higher than one can see, behind red roofs and a tree with pink leaves",
+  "t": "น้ำตกที่ไหลลงมาจากหน้าผาสูงจนมองไม่เห็นยอด อยู่หลังหลังคาสีแดงและต้นไม้ใบสีชมพู"
+ },
  "2420742be655": {
   "en": "The same square at night, green in the light of the moon, with yellow windows in the castle",
   "t": "ลานเดียวกันในยามค่ำคืน เป็นสีเขียวใต้แสงจันทร์ หน้าต่างปราสาทเป็นสีเหลือง"
@@ -38,6 +42,10 @@
  "37f3cfb19e9d": {
   "en": "<strong>Two painters, one picture.</strong> One uses the graphics card through WebGL 2. The other is plain Rust, for a computer without one, and it paints every picture on this page.",
   "t": "<strong>จิตรกรสองคน ภาพเดียวกัน</strong> คนหนึ่งใช้การ์ดจอผ่าน WebGL 2 อีกคนเป็น Rust ล้วน สำหรับคอมพิวเตอร์ที่ไม่มีการ์ดจอ และเป็นผู้วาดทุกภาพในหน้านี้"
+ },
+ "3dfd8a5e3026": {
+  "en": "The lower city of Waterfall",
+  "t": "เมืองล่างของวอเตอร์ฟอลล์"
  },
  "4329cd050909": {
   "en": "<strong>No house is placed by hand.</strong> The same maps raise the same town on every computer, down to the furniture.",
@@ -71,6 +79,10 @@
   "en": "Walk through the towns of Vraki, the world of #HusbandOutWorld, in first person. A small 3D engine in Rust that raises every street and house from the maps of Vraki Atlas.",
   "t": "เดินชมเมืองต่าง ๆ ของวรากี โลกของ #HusbandOutWorld ในมุมมองบุคคลที่หนึ่ง เอนจิน 3D ขนาดเล็กที่เขียนด้วย Rust ซึ่งสร้างถนนทุกสายและบ้านทุกหลังจากแผนที่ของ Vraki Atlas"
  },
+ "59362cfe34a7": {
+  "en": "A wooden statue as high as a tower, of an ape with a young palm in its hand, and small brown Bruntos in the garden of a white house",
+  "t": "รูปปั้นไม้สูงเท่าหอคอย เป็นวานรถือต้นปาล์มอ่อนในมือ และบรุนโตสตัวเล็กสีน้ำตาลในสวนของบ้านสีขาว"
+ },
  "5e0473f0d205": {
   "en": "Two high spires of red stone that throw hot water into the air, in a pond with yellow steps",
   "t": "ยอดหินสีแดงสูงสองยอดพ่นน้ำร้อนขึ้นฟ้า อยู่กลางบ่อน้ำที่มีขั้นบันไดสีเหลือง"
@@ -94,6 +106,10 @@
  "79aebfefbb66": {
   "en": "How the engine works",
   "t": "เอนจินทำงานอย่างไร"
+ },
+ "8259e4bc6aba": {
+  "en": "The House of Bruntos in Endlessfog",
+  "t": "บ้านของบรุนโตสในเอนด์เลสฟอก"
  },
  "85d9625fa7a1": {
   "en": "The great tree of Treetop with orange leaves, high above houses with yellow and green roofs",
@@ -135,6 +151,10 @@
   "en": "A tall nest of red earth on a shore, flowers as big as a person, and Sweet Stings in the air: bees with black stripes",
   "t": "รังดินแดงสูงใหญ่ริมฝั่ง ดอกไม้ใหญ่เท่าตัวคน และสวีตสติงบินอยู่ในอากาศ: ผึ้งที่มีลายสีดำ"
  },
+ "a83ea6eca7fc": {
+  "en": "A big boat of Deltacross",
+  "t": "เรือลำใหญ่ของเดลตาครอส"
+ },
  "a97a900587bb": {
   "en": "<strong>Checked before it ships.</strong> The tests walk through every open door and back out again, and climb the stairs of every castle, palace and embassy.",
   "t": "<strong>ตรวจสอบก่อนเผยแพร่</strong> การทดสอบเดินเข้าออกประตูที่เปิดอยู่ทุกบาน และขึ้นบันไดของปราสาท พระราชวัง และสถานทูตทุกแห่ง"
@@ -174,6 +194,10 @@
  "dbba41466fb6": {
   "en": "The drinking parlor of Sanbi Castle: a fire, tables, a bar and a red carpet",
   "t": "ห้องดื่มของปราสาทซันบี มีกองไฟ โต๊ะ บาร์ และพรมแดง"
+ },
+ "dec8c2ccf109": {
+  "en": "A wide boat under a striped roof, full of wagons, pulled over the water to a dock by Eguas: heavy brown horses",
+  "t": "เรือลำกว้างใต้หลังคาลายทาง บรรทุกเกวียนเต็มลำ มีเอกัว ม้าสีน้ำตาลตัวกำยำ ลากข้ามน้ำไปยังท่าเรือ"
  },
  "e173187c5ad7": {
   "en": "Inside Sanbi Castle",

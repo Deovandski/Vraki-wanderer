@@ -15,6 +15,10 @@
   "en": "Walk through the towns of Vraki",
   "t": "تجوّل في مدن فراكي"
  },
+ "200d475f6871": {
+  "en": "A waterfall that comes down a cliff higher than one can see, behind red roofs and a tree with pink leaves",
+  "t": "شلال ينزل من جرف أعلى من أن تُرى قمته، خلف أسطح حمراء وشجرة أوراقها وردية"
+ },
  "2420742be655": {
   "en": "The same square at night, green in the light of the moon, with yellow windows in the castle",
   "t": "الساحة نفسها ليلًا، خضراء في ضوء القمر، ونوافذ القلعة صفراء"
@@ -38,6 +42,10 @@
  "37f3cfb19e9d": {
   "en": "<strong>Two painters, one picture.</strong> One uses the graphics card through WebGL 2. The other is plain Rust, for a computer without one, and it paints every picture on this page.",
   "t": "<strong>رسّامان وصورة واحدة.</strong> الأول يستخدم بطاقة الرسوميات عبر WebGL 2. والثاني Rust خالص، لحاسوب بلا بطاقة، وهو من رسم كل صورة في هذه الصفحة."
+ },
+ "3dfd8a5e3026": {
+  "en": "The lower city of Waterfall",
+  "t": "المدينة السفلى في ووترفول"
  },
  "4329cd050909": {
   "en": "<strong>No house is placed by hand.</strong> The same maps raise the same town on every computer, down to the furniture.",
@@ -71,6 +79,10 @@
   "en": "Walk through the towns of Vraki, the world of #HusbandOutWorld, in first person. A small 3D engine in Rust that raises every street and house from the maps of Vraki Atlas.",
   "t": "تجوّل من منظور الشخص الأول في مدن فراكي، عالم #HusbandOutWorld. محرّك ثلاثي الأبعاد صغير مكتوب بلغة Rust، يبني كل شارع وكل بيت من خرائط Vraki Atlas."
  },
+ "59362cfe34a7": {
+  "en": "A wooden statue as high as a tower, of an ape with a young palm in its hand, and small brown Bruntos in the garden of a white house",
+  "t": "تمثال خشبي بارتفاع برج لقرد في يده نخلة صغيرة، وبرونتوس بنيون صغار في حديقة بيت أبيض"
+ },
  "5e0473f0d205": {
   "en": "Two high spires of red stone that throw hot water into the air, in a pond with yellow steps",
   "t": "برجان عاليان من الحجر الأحمر يقذفان الماء الساخن في الهواء، وسط بركة ذات درجات صفراء"
@@ -94,6 +106,10 @@
  "79aebfefbb66": {
   "en": "How the engine works",
   "t": "كيف يعمل المحرّك"
+ },
+ "8259e4bc6aba": {
+  "en": "The House of Bruntos in Endlessfog",
+  "t": "بيت البرونتوس في إندلس فوغ"
  },
  "85d9625fa7a1": {
   "en": "The great tree of Treetop with orange leaves, high above houses with yellow and green roofs",
@@ -135,6 +151,10 @@
   "en": "A tall nest of red earth on a shore, flowers as big as a person, and Sweet Stings in the air: bees with black stripes",
   "t": "عش عالٍ من التراب الأحمر على الشاطئ، وأزهار بحجم إنسان، وفي الهواء سويت ستينغ: نحل بخطوط سوداء"
  },
+ "a83ea6eca7fc": {
+  "en": "A big boat of Deltacross",
+  "t": "قارب كبير من دلتاكروس"
+ },
  "a97a900587bb": {
   "en": "<strong>Checked before it ships.</strong> The tests walk through every open door and back out again, and climb the stairs of every castle, palace and embassy.",
   "t": "<strong>يُفحص قبل النشر.</strong> تدخل الاختبارات من كل باب مفتوح وتخرج منه، وتصعد أدراج كل قلعة وقصر وسفارة."
@@ -174,6 +194,10 @@
  "dbba41466fb6": {
   "en": "The drinking parlor of Sanbi Castle: a fire, tables, a bar and a red carpet",
   "t": "صالة الشراب في قلعة سانبي: نار وطاولات وبار وسجادة حمراء"
+ },
+ "dec8c2ccf109": {
+  "en": "A wide boat under a striped roof, full of wagons, pulled over the water to a dock by Eguas: heavy brown horses",
+  "t": "قارب عريض تحت سقف مخطط، مليء بالعربات، تجره فوق الماء إلى رصيف حيوانات إيغوا: خيول بنية قوية"
  },
  "e173187c5ad7": {
   "en": "Inside Sanbi Castle",

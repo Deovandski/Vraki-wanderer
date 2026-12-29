@@ -15,6 +15,10 @@
   "en": "Walk through the towns of Vraki",
   "t": "Berjalan di bandar-bandar Vraki"
  },
+ "200d475f6871": {
+  "en": "A waterfall that comes down a cliff higher than one can see, behind red roofs and a tree with pink leaves",
+  "t": "Air terjun yang turun dari cenuram yang terlalu tinggi untuk dilihat puncaknya, di belakang bumbung merah dan sebatang pokok berdaun merah jambu"
+ },
  "2420742be655": {
   "en": "The same square at night, green in the light of the moon, with yellow windows in the castle",
   "t": "Dataran yang sama pada waktu malam, hijau dalam cahaya bulan, dengan tingkap kuning di istana"
@@ -38,6 +42,10 @@
  "37f3cfb19e9d": {
   "en": "<strong>Two painters, one picture.</strong> One uses the graphics card through WebGL 2. The other is plain Rust, for a computer without one, and it paints every picture on this page.",
   "t": "<strong>Dua pelukis, satu gambar.</strong> Satu menggunakan kad grafik melalui WebGL 2. Satu lagi Rust semata-mata, untuk komputer tanpa kad grafik, dan ia melukis setiap gambar di halaman ini."
+ },
+ "3dfd8a5e3026": {
+  "en": "The lower city of Waterfall",
+  "t": "Kota bawah Waterfall"
  },
  "4329cd050909": {
   "en": "<strong>No house is placed by hand.</strong> The same maps raise the same town on every computer, down to the furniture.",
@@ -71,6 +79,10 @@
   "en": "Walk through the towns of Vraki, the world of #HusbandOutWorld, in first person. A small 3D engine in Rust that raises every street and house from the maps of Vraki Atlas.",
   "t": "Berjalan di bandar-bandar Vraki, dunia #HusbandOutWorld, dari sudut pandangan orang pertama. Enjin 3D kecil dalam Rust yang membina setiap jalan dan rumah daripada peta Vraki Atlas."
  },
+ "59362cfe34a7": {
+  "en": "A wooden statue as high as a tower, of an ape with a young palm in its hand, and small brown Bruntos in the garden of a white house",
+  "t": "Patung kayu setinggi menara, seekor beruk dengan pokok palma muda di tangannya, dan Bruntos kecil berwarna perang di taman sebuah rumah putih"
+ },
  "5e0473f0d205": {
   "en": "Two high spires of red stone that throw hot water into the air, in a pond with yellow steps",
   "t": "Dua menara tinggi batu merah yang memancutkan air panas ke udara, di dalam kolam dengan tangga kuning"
@@ -94,6 +106,10 @@
  "79aebfefbb66": {
   "en": "How the engine works",
   "t": "Cara enjin ini berfungsi"
+ },
+ "8259e4bc6aba": {
+  "en": "The House of Bruntos in Endlessfog",
+  "t": "Rumah Bruntos di Endlessfog"
  },
  "85d9625fa7a1": {
   "en": "The great tree of Treetop with orange leaves, high above houses with yellow and green roofs",
@@ -135,6 +151,10 @@
   "en": "A tall nest of red earth on a shore, flowers as big as a person, and Sweet Stings in the air: bees with black stripes",
   "t": "Sarang tinggi daripada tanah merah di tepi pantai, bunga sebesar manusia, dan Sweet Stings di udara: lebah berjalur hitam"
  },
+ "a83ea6eca7fc": {
+  "en": "A big boat of Deltacross",
+  "t": "Bot besar Deltacross"
+ },
  "a97a900587bb": {
   "en": "<strong>Checked before it ships.</strong> The tests walk through every open door and back out again, and climb the stairs of every castle, palace and embassy.",
   "t": "<strong>Diperiksa sebelum diterbitkan.</strong> Ujiannya masuk dan keluar melalui setiap pintu yang terbuka, dan menaiki tangga setiap istana dan kedutaan."
@@ -174,6 +194,10 @@
  "dbba41466fb6": {
   "en": "The drinking parlor of Sanbi Castle: a fire, tables, a bar and a red carpet",
   "t": "Ruang minum Istana Sanbi: unggun api, meja, bar dan permaidani merah"
+ },
+ "dec8c2ccf109": {
+  "en": "A wide boat under a striped roof, full of wagons, pulled over the water to a dock by Eguas: heavy brown horses",
+  "t": "Bot lebar di bawah bumbung berjalur, penuh dengan kereta kuda, ditarik di atas air ke jeti oleh Egua: kuda perang yang tegap"
  },
  "e173187c5ad7": {
   "en": "Inside Sanbi Castle",

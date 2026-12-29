@@ -15,6 +15,10 @@
   "en": "Walk through the towns of Vraki",
   "t": "Dạo bước qua các thành phố của Vraki"
  },
+ "200d475f6871": {
+  "en": "A waterfall that comes down a cliff higher than one can see, behind red roofs and a tree with pink leaves",
+  "t": "Một thác nước đổ xuống từ vách đá cao đến mức không nhìn thấy đỉnh, phía sau những mái nhà đỏ và một cái cây lá hồng"
+ },
  "2420742be655": {
   "en": "The same square at night, green in the light of the moon, with yellow windows in the castle",
   "t": "Vẫn quảng trường ấy vào ban đêm, xanh lục dưới ánh trăng, với những ô cửa sổ vàng trong lâu đài"
@@ -38,6 +42,10 @@
  "37f3cfb19e9d": {
   "en": "<strong>Two painters, one picture.</strong> One uses the graphics card through WebGL 2. The other is plain Rust, for a computer without one, and it paints every picture on this page.",
   "t": "<strong>Hai họa sĩ, một bức tranh.</strong> Một bên dùng card đồ họa qua WebGL 2. Bên kia là Rust thuần, dành cho máy không có card, và vẽ mọi hình trên trang này."
+ },
+ "3dfd8a5e3026": {
+  "en": "The lower city of Waterfall",
+  "t": "Khu thành phố dưới của Waterfall"
  },
  "4329cd050909": {
   "en": "<strong>No house is placed by hand.</strong> The same maps raise the same town on every computer, down to the furniture.",
@@ -71,6 +79,10 @@
   "en": "Walk through the towns of Vraki, the world of #HusbandOutWorld, in first person. A small 3D engine in Rust that raises every street and house from the maps of Vraki Atlas.",
   "t": "Dạo bước ở góc nhìn thứ nhất qua các thành phố của Vraki, thế giới của #HusbandOutWorld. Một engine 3D nhỏ viết bằng Rust, dựng từng con đường và ngôi nhà từ bản đồ của Vraki Atlas."
  },
+ "59362cfe34a7": {
+  "en": "A wooden statue as high as a tower, of an ape with a young palm in its hand, and small brown Bruntos in the garden of a white house",
+  "t": "Một bức tượng gỗ cao như ngọn tháp, hình một con vượn cầm cây cọ non trong tay, và những Bruntos nhỏ màu nâu trong vườn của một ngôi nhà trắng"
+ },
  "5e0473f0d205": {
   "en": "Two high spires of red stone that throw hot water into the air, in a pond with yellow steps",
   "t": "Hai ngọn tháp cao bằng đá đỏ phun nước nóng lên không trung, giữa một hồ nước có những bậc màu vàng"
@@ -94,6 +106,10 @@
  "79aebfefbb66": {
   "en": "How the engine works",
   "t": "Engine hoạt động như thế nào"
+ },
+ "8259e4bc6aba": {
+  "en": "The House of Bruntos in Endlessfog",
+  "t": "Ngôi nhà của Bruntos ở Endlessfog"
  },
  "85d9625fa7a1": {
   "en": "The great tree of Treetop with orange leaves, high above houses with yellow and green roofs",
@@ -135,6 +151,10 @@
   "en": "A tall nest of red earth on a shore, flowers as big as a person, and Sweet Stings in the air: bees with black stripes",
   "t": "Một tổ cao bằng đất đỏ bên bờ nước, những bông hoa to bằng người, và Sweet Stings bay trên không: loài ong có sọc đen"
  },
+ "a83ea6eca7fc": {
+  "en": "A big boat of Deltacross",
+  "t": "Một chiếc thuyền lớn ở Deltacross"
+ },
  "a97a900587bb": {
   "en": "<strong>Checked before it ships.</strong> The tests walk through every open door and back out again, and climb the stairs of every castle, palace and embassy.",
   "t": "<strong>Được kiểm tra trước khi đưa lên.</strong> Các bài kiểm thử đi vào rồi đi ra qua mọi cánh cửa mở, và leo hết cầu thang của mọi lâu đài, cung điện và đại sứ quán."
@@ -174,6 +194,10 @@
  "dbba41466fb6": {
   "en": "The drinking parlor of Sanbi Castle: a fire, tables, a bar and a red carpet",
   "t": "Phòng uống rượu của lâu đài Sanbi: lò sưởi, bàn, quầy rượu và tấm thảm đỏ"
+ },
+ "dec8c2ccf109": {
+  "en": "A wide boat under a striped roof, full of wagons, pulled over the water to a dock by Eguas: heavy brown horses",
+  "t": "Một chiếc thuyền rộng dưới mái che kẻ sọc, chở đầy xe ngựa, được những con Egua, loài ngựa nâu vạm vỡ, kéo trên mặt nước vào bến"
  },
  "e173187c5ad7": {
   "en": "Inside Sanbi Castle",

@@ -14,6 +14,7 @@
 
 mod animals;
 mod arena;
+mod baths;
 mod boats;
 mod bruntos;
 mod castle;

@@ -38,6 +38,8 @@ fn every_town_has_its_own_sights() {
         ("flatland", Sight::Spur, 1),
         ("flatland", Sight::LineEnd, 1),
         ("flatland", Sight::Sunshade, 6),
+        ("flatland", Sight::Spring, 2),
+        ("flatland", Sight::Screen, 8),
         ("waterfall", Sight::Porch, 4),
         ("flatland", Sight::Mine { cold: false }, 1),
         ("blood", Sight::Fireplace, 5),
@@ -572,4 +574,35 @@ fn a_crowd_comes_to_the_arenas_by_day_and_one_can_walk_in() {
         let (start, _) = town.start;
         assert!((start[0] - at[0]).hypot(start[1] - at[1]) > 60.0);
     }
+}
+
+#[test]
+fn one_walks_into_outballs_and_inballs_and_sits_in_hot_water_all_year() {
+    let town = town("flatland");
+    let baths = town.spots.iter().find(|s| s.id.ends_with("bathhouses"));
+    let baths = baths.unwrap();
+    let all = sights(&town);
+    for (inner, least) in [(false, 11), (true, 8)] {
+        let gate = all.iter().find(|s| s.0 == Sight::BathGate { inner });
+        let gate = gate.unwrap().1;
+        assert_eq!(gate.source, baths.source);
+        // From three metres before the gate up to the water nothing is in the way.
+        let (s, c) = gate.turn.sin_cos();
+        let on = |v: f32| [gate.x - v * s, gate.z + v * c];
+        let wet = (-6..30i8).map(|n| on(f32::from(n) * 0.5)).find(|p| {
+            let kind = town.ground.at(p[0], p[1]);
+            assert!(kind.walkable() && town.solids.clear(*p, 0.35), "{p:?}");
+            kind == Kind::Spring
+        });
+        let wet = wet.expect("a hot spring behind the gate");
+        for summer in [true, false] {
+            let guests = town.bathers(wet, 19.0, 14.0, summer);
+            assert!(guests.len() >= least, "{}", guests.len());
+            for p in guests {
+                assert_eq!(town.ground.at(p.at[0], p.at[1]), Kind::Spring, "{p:?}");
+            }
+        }
+    }
+    let (start, _) = town.start;
+    assert!((start[0] - baths.at[0]).hypot(start[1] - baths.at[1]) > 60.0);
 }

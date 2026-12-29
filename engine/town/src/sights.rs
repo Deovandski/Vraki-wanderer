@@ -115,6 +115,17 @@ pub enum Sight {
     },
     /// The stage in its middle.
     Stage,
+    /// `baths.rs`: the stones around a hot spring, and its steam.
+    Spring,
+    /// A screen of bamboo.
+    Screen,
+    /// The gate of a bathhouse, with its banner.
+    BathGate {
+        /// Is it that of InBalls?
+        inner: bool,
+    },
+    /// A table with soap that is shaped like balls.
+    Soap,
 }
 
 impl Sight {
@@ -160,7 +171,20 @@ impl Sight {
             Sight::Arcade => "the arches of the stadium",
             Sight::Flag { .. } => "a flag",
             Sight::Stage => "a stage",
+            Sight::Spring => "a hot spring",
+            Sight::Screen => "a screen of bamboo",
+            Sight::BathGate { inner: false } => "the gate of OutBalls",
+            Sight::BathGate { inner: true } => "the gate of InBalls",
+            Sight::Soap => "ball-shaped soap",
         }
+    }
+
+    /// Is it a part of Flatland's bathhouses?
+    pub(crate) fn in_baths(self) -> bool {
+        matches!(
+            self,
+            Sight::Spring | Sight::Screen | Sight::BathGate { .. } | Sight::Soap
+        )
     }
 
     /// Is it round, for whoever walks into it?
@@ -194,6 +218,8 @@ impl Sight {
                 | Sight::Outfall
                 | Sight::Arcade
                 | Sight::Stage
+                | Sight::Screen
+                | Sight::Soap
         )
     }
 
@@ -210,6 +236,7 @@ impl Sight {
                 | Sight::Spray
                 | Sight::Cloud
                 | Sight::Outfall
+                | Sight::Spring
         )
     }
 }

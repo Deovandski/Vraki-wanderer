@@ -276,7 +276,7 @@ pub(crate) struct Raising<'a> {
     /// Every street, dock and lane: its id, its line and half its width.
     pub streets: Vec<Street>,
     pub passages: Vec<Passage>,
-    led: Vec<SourceId>,
+    pub(crate) led: Vec<SourceId>,
     /// The Woolies in its pastures.
     pub(crate) herds: Vec<Herd>,
     pub(crate) routes: Vec<Route>,
@@ -763,6 +763,8 @@ impl Raising<'_> {
         let half = |t: &Thing| t.w.hypot(t.d) / 2.0 + YARD;
         let on_cliff = |t: &&Thing| match t.stand {
             Stand::Building(_) | Stand::Lighthouse => self.ground.at(t.x, t.z) == Kind::Cliff,
+            // The bathhouses lay their own ground, and a way to it.
+            Stand::Sight(s) if s.in_baths() => false,
             // A geyser has its own pond under it, so what counts is the ground around that.
             Stand::Sight(_) => (0..16u8).any(|n| {
                 let (s, c) = (f32::from(n) / 16.0 * std::f32::consts::TAU).sin_cos();
@@ -1108,6 +1110,11 @@ impl Raising<'_> {
                     (door, Some((from, seen)))
                 }
                 Place::EndLake => (at, self.end_lake(at, source)),
+                Place::Baths => {
+                    let roof = roof.unwrap_or(self.roofs[0]);
+                    let (gate, from, seen) = self.baths(at, source, roof);
+                    (gate, Some((from, seen)))
+                }
                 Place::Arena | Place::Stadium => {
                     let grand = matches!(what, Place::Stadium);
                     let arena = if grand { &STADIUM } else { &TRIAL_CENTER };
@@ -1172,7 +1179,7 @@ impl Raising<'_> {
             });
         };
         match what {
-            Place::Nothing | Place::EndLake | Place::Arena | Place::Stadium => at,
+            Place::Nothing | Place::EndLake | Place::Arena | Place::Stadium | Place::Baths => at,
             Place::SanbiCastle => at,
             Place::Market => {
                 const STALLS: [V2; 5] = [
@@ -1767,6 +1774,8 @@ enum Place {
     EndLake,
     /// Lonida Stadium.
     Stadium,
+    /// OutBalls and InBalls.
+    Baths,
     Nothing,
     Market,
     Round {
@@ -1891,6 +1900,7 @@ impl Place {
                     high: 7.0,
                 },
                 "gate" => Place::Nothing,
+                "bathhouses" => Place::Baths,
                 _ => return None,
             })
         };
@@ -1917,6 +1927,7 @@ impl Place {
                     ("mining", "mine"),
                     ("mine", "mine"),
                     ("stadium", "stadium"),
+                    ("bathhouses", "bathhouses"),
                     ("factory", "factory"),
                     ("extract", "factory"),
                     ("processing", "factory"),

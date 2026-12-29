@@ -27,10 +27,10 @@ const BEHIND: f32 = 14.0;
 const EDGE: f32 = 46.0;
 /// The ledge of the inn: half as wide as it is, and how far it reaches before the wall.
 const LEDGE: V2 = [34.0, 46.0];
-/// How high the cliff is, and how fast one goes up and down its steps, in metres an hour.
-const CLIFF: f32 = 2152.8;
-const UP_AN_HOUR: f32 = 400.0;
-const DOWN_AN_HOUR: f32 = 650.0;
+/// How long the whole Cliff Walk takes, up and down, in hours: "about 4 hours up and 2 and a half hours down" (the World
+/// Lore, Economy.md). The Atlas has it in minutes, in `world/travel.json`, and a test compares the two.
+const UP: f32 = 4.0;
+const DOWN: f32 = 2.5;
 
 /// A line from west to east: for every x the z of the wall, or of the edge.
 struct Brow(Vec<V2>);
@@ -304,18 +304,13 @@ fn steps(
         }
     }
     let names = [spots[inn].name.clone(), city(r, foot), city(r, top)];
-    let half = CLIFF / 2.0;
     for (from, to, kind, name) in [
         (below, down, "stairs-up", &names[0]),
         (down, below, "stairs-down", &names[1]),
         (up, above, "stairs-up", &names[2]),
         (above, up, "stairs-down", &names[0]),
     ] {
-        let pace = if kind == "stairs-up" {
-            UP_AN_HOUR
-        } else {
-            DOWN_AN_HOUR
-        };
+        let whole = if kind == "stairs-up" { UP } else { DOWN };
         r.passages.push(Passage {
             kind,
             name: name.clone(),
@@ -330,7 +325,8 @@ fn steps(
                     0.0
                 },
             ),
-            hours: half / pace,
+            // The inn is half way.
+            hours: whole / 2.0,
             source,
         });
     }

@@ -133,7 +133,7 @@ The Atlas draws Waterfall's cliff from the front, as a wide strip between the up
 - **From below** one looks up at a wall of rock along the north of the lower city, with a fall wherever the map has water. Clouds take it from 170 metres on, and the elevators go up into them.
 - **From far away** the wall doesn't end where the haze hides a house. `Mesh::far_face` draws it nearer and as much smaller, so its picture on the screen is the right one, only pale.
 - **From above** there is nothing but air beyond the edge (`Kind::Air`), with clouds that drift by and spray where the rivers go over.
-- **Half way** the Halfway Inn stands on a ledge of its own. The Cliff Walk is a way through the rock (`Passage`), from the foot to the inn in under three hours and from there on to the top.
+- **Half way** the Halfway Inn stands on a ledge of its own. The Cliff Walk is a way through the rock (`Passage`), from the foot to the inn and from there on to the top. It takes the four hours up and the two and a half down that the World Lore gives it, half of them on each side of the inn.
 
 ![The left fall from the lower city, the ledge of the Halfway Inn, the elevators, and the edge of the upper city](pictures/waterfall.png)
 

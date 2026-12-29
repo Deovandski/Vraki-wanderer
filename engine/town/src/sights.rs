@@ -1,0 +1,230 @@
+//! The sights that only a town or two have: what they are, and how they are laid out.
+
+use crate::{
+    Kind, Stand,
+    geometry::V2,
+    raise::Raising,
+    thing::{SourceId, Thing},
+};
+use std::f32::consts::{PI, TAU};
+
+/// A piece of a sight.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum Sight {
+    /// A stone dome with a fire behind every opening, and a hole for the smoke.
+    Fireplace,
+    /// A low mound with hot water in it, that throws it up every now and then.
+    Geyser,
+    /// Flatland's Skin Peeler: spires of red and yellow stone that never stop.
+    SkinPeeler,
+    /// Rock that is cut away in steps, the lowest in front.
+    Ledges,
+    /// Blocks of cut stone, ready to go.
+    Blocks,
+    /// A crane that lifts them.
+    Crane,
+    /// A hill with a way into it.
+    Mine {
+        /// Does snow lie on it?
+        cold: bool,
+    },
+    /// Wingarest's Red Winga.
+    RedWinga,
+    /// A tent.
+    Tent,
+    /// A fire between stones.
+    Campfire,
+    /// Gandew's ballista. It aims at what lies in front of it.
+    Ballista,
+}
+
+impl Sight {
+    /// What it is, for the debug screen.
+    pub fn name(self) -> &'static str {
+        match self {
+            Sight::Fireplace => "a stone fireplace",
+            Sight::Geyser => "a geyser",
+            Sight::SkinPeeler => "the Skin Peeler Geyser",
+            Sight::Ledges => "the rock of a quarry",
+            Sight::Blocks => "cut stone",
+            Sight::Crane => "a crane",
+            Sight::Mine { .. } => "a mine",
+            Sight::RedWinga => "the Red Winga Statue",
+            Sight::Tent => "a tent",
+            Sight::Campfire => "a campfire",
+            Sight::Ballista => "a ballista",
+        }
+    }
+
+    /// Is it round, for whoever walks into it?
+    pub fn is_round(self) -> bool {
+        !matches!(
+            self,
+            Sight::Ledges | Sight::Blocks | Sight::Tent | Sight::Ballista
+        )
+    }
+
+    /// Does something rise from it that moves: smoke, steam, water or a flame?
+    pub fn moves(self) -> bool {
+        matches!(
+            self,
+            Sight::Fireplace | Sight::Geyser | Sight::SkinPeeler | Sight::Campfire
+        )
+    }
+}
+
+impl Raising<'_> {
+    fn sight(&mut self, sight: Sight, at: V2, [w, d, high]: [f32; 3], turn: f32, from: SourceId) {
+        self.things.push(Thing {
+            stand: Stand::Sight(sight),
+            x: at[0],
+            z: at[1],
+            w,
+            d,
+            turn,
+            high,
+            source: from,
+            lot: None,
+        });
+    }
+
+    /// Blood City's: "The main fireplaces on the city center where the fire goes non-stop", a "conglomeration of stone
+    /// fireplaces" (the World Lore, City.md, which also has a drawing of one). How many there are is this engine's.
+    pub(crate) fn fireplaces(&mut self, at: V2, source: SourceId) -> V2 {
+        const FAR: f32 = 12.5;
+        let at = self.settle(at, FAR + 4.0);
+        let (turn, v) = self.facing(at);
+        let round: Vec<V2> = (0..24)
+            .map(|n| (n as f32 / 24.0 * TAU).sin_cos())
+            .map(|(s, c)| [at[0] + s * (FAR + 4.0), at[1] + c * (FAR + 4.0)])
+            .collect();
+        self.lay_area(source, &round, Kind::Paving, &|k| !k.wet());
+        self.sight(Sight::Fireplace, at, [13.0, 13.0, 8.0], turn, source);
+        for (n, wide) in [6.0, 5.0, 6.5, 5.5].into_iter().enumerate() {
+            // None of them stands between the big one and the street.
+            let a = turn + TAU * (n as f32 + 1.0) / 5.0;
+            let m = [at[0] + a.sin() * FAR, at[1] - a.cos() * FAR];
+            self.sight(Sight::Fireplace, m, [wide, wide, wide * 0.62], a, source);
+        }
+        [at[0] + v[0] * (FAR + 3.0), at[1] + v[1] * (FAR + 3.0)]
+    }
+
+    /// Flatland's. The Skin Peeler has "a scalding hot pond around it" (the World Lore, City.md).
+    pub(crate) fn geyser(&mut self, at: V2, source: SourceId, great: bool) -> V2 {
+        let (sight, size, pond) = if great {
+            (Sight::SkinPeeler, [13.0, 13.0, 11.0], 15.0)
+        } else {
+            (Sight::Geyser, [5.0, 5.0, 1.0], 4.2)
+        };
+        let at = self.settle(at, pond + 2.0);
+        let ring = |far: f32| -> Vec<V2> {
+            (0..28)
+                .map(|n| {
+                    // Water doesn't dry in a perfect circle.
+                    let far = far * (1.0 + 0.09 * (n as f32 * 1.9 + at[0]).sin());
+                    let (s, c) = (n as f32 / 28.0 * TAU).sin_cos();
+                    [at[0] + s * far, at[1] + c * far]
+                })
+                .collect()
+        };
+        self.lay_area(source, &ring(pond + 1.6), Kind::Shore, &|k| !k.wet());
+        self.lay_area(source, &ring(pond), Kind::HotWater, &|_| true);
+        let (turn, v) = self.facing(at);
+        self.sight(sight, at, size, turn, source);
+        let out = pond + 3.5;
+        [at[0] + v[0] * out, at[1] + v[1] * out]
+    }
+
+    /// Blood City's: "a popular source for stone" (the World Lore, City.md). The ground here is flat, so the rock stands
+    /// around the floor of the quarry instead of lying under the town.
+    pub(crate) fn quarry(&mut self, at: V2, source: SourceId) -> V2 {
+        const ROWS: [f32; 2] = [14.0, 27.0];
+        const PARTS: u8 = 14;
+        let at = self.settle(at, ROWS[1]);
+        let turn = self.facing(at).0;
+        let part = TAU / f32::from(PARTS);
+        let floor: Vec<V2> = (0..PARTS)
+            .map(|k| (f32::from(k) * part).sin_cos())
+            .map(|(s, c)| [at[0] + s * ROWS[0] * 1.1, at[1] + c * ROWS[0] * 1.1])
+            .collect();
+        self.lay_area(source, &floor, Kind::Rock, &|k| !k.wet());
+        let (far, deep) = ((ROWS[0] + ROWS[1]) / 2.0, ROWS[1] - ROWS[0]);
+        let wide = 2.0 * ROWS[1] * (part / 2.0).tan();
+        // Open for carts on the side of the street.
+        for k in 3..=PARTS - 3 {
+            let a = turn + f32::from(k) * part;
+            let m = [at[0] + a.sin() * far, at[1] - a.cos() * far];
+            let high = 7.0 + 2.5 * (f32::from(k) * 2.3).sin();
+            self.sight(Sight::Ledges, m, [wide, deep, high], a + PI, source);
+        }
+        let spot = |a: f32, far: f32| {
+            let (s, c) = (turn + a).sin_cos();
+            [at[0] + s * far, at[1] - c * far]
+        };
+        self.sight(Sight::Crane, spot(2.6, 6.0), [2.4, 2.4, 9.0], turn, source);
+        for (a, far, lean) in [(1.6, 8.0, 0.3), (4.4, 9.0, -0.2)] {
+            let size = [4.4, 3.0, 2.4];
+            self.sight(Sight::Blocks, spot(a, far), size, turn + lean, source);
+        }
+        spot(0.0, ROWS[0])
+    }
+
+    /// A way into a mountain, under a hill of its own rock.
+    pub(crate) fn mine(&mut self, at: V2, source: SourceId) -> V2 {
+        const WIDE: f32 = 20.0;
+        let at = self.settle(at, WIDE / 2.0 + 1.0);
+        let cold = self.ground.at(at[0], at[1]) == Kind::Snow;
+        let (turn, v) = self.facing(at);
+        let size = [WIDE, WIDE, 9.0];
+        self.sight(Sight::Mine { cold }, at, size, turn, source);
+        let out = WIDE / 2.0 + 4.0;
+        [at[0] + v[0] * out, at[1] + v[1] * out]
+    }
+
+    /// "The only thing to see on Wingarest if you're a tourist" (the World Lore, City.md). As high as three people.
+    pub(crate) fn red_winga(&mut self, at: V2, source: SourceId) -> V2 {
+        let at = self.settle(at, 5.0);
+        let (turn, v) = self.facing(at);
+        self.sight(Sight::RedWinga, at, [4.6, 4.6, 8.0], turn, source);
+        [at[0] + v[0] * 9.0, at[1] + v[1] * 9.0]
+    }
+
+    /// Three tents around a fire.
+    pub(crate) fn camp(&mut self, at: V2, source: SourceId) -> V2 {
+        const FAR: f32 = 6.0;
+        let at = self.settle(at, FAR + 2.5);
+        let (turn, v) = self.facing(at);
+        self.sight(Sight::Campfire, at, [1.6, 1.6, 1.0], turn, source);
+        for k in 1..4u8 {
+            let a = turn + f32::from(k) * TAU / 4.0;
+            let m = [at[0] + a.sin() * FAR, at[1] - a.cos() * FAR];
+            self.sight(Sight::Tent, m, [3.4, 4.4, 2.6], a + PI, source);
+        }
+        [at[0] + v[0] * 4.0, at[1] + v[1] * 4.0]
+    }
+
+    /// "A colossal ballista mounted on the cliff edge launches Wozefaries and Sorefaries babies, and troublemakers [...]
+    /// into the desert" (the World Lore, Kingdoms.md, the Goodbye Cliff). It stands beside the arch.
+    pub(crate) fn ballista(&mut self, arch: V2, turn: f32, source: SourceId) {
+        /// How far it can be from the arch, and from the edge.
+        const ASIDE: [f32; 6] = [11.0, 14.0, 18.0, 23.0, 29.0, 36.0];
+        const BACK: f32 = 5.5;
+        let (s, c) = turn.sin_cos();
+        // The arch looks at the street, and the ballista away from it.
+        let at = ASIDE
+            .into_iter()
+            .flat_map(|u| [-u, u])
+            .map(|u| [arch[0] + u * c + BACK * s, arch[1] + u * s - BACK * c])
+            .find(|p| {
+                self.ground.at(p[0], p[1]).walkable()
+                    && self.things.iter().all(|t| {
+                        let far = crate::geometry::gap([t.x, t.z], *p);
+                        // The low wall along the edge is no hindrance.
+                        t.stand == Stand::Rampart || far > 5.2 + t.w.hypot(t.d) / 2.0
+                    })
+            });
+        if let Some(at) = at {
+            self.sight(Sight::Ballista, at, [6.0, 9.0, 6.0], turn + PI, source);
+        }
+    }
+}

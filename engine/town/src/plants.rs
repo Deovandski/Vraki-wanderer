@@ -3,12 +3,12 @@
 //! The Atlas says what kind of land it is and how wild; which spot has a tree is this engine's own rule, and each spot
 //! throws its own dice.
 
-use crate::geometry::gap;
+use crate::geometry::{V2, gap};
 use crate::ground::Kind;
 use crate::raise::{BODY, Raising};
 use crate::solid::Solids;
 use crate::thing::{Sprite, Stand, Thing};
-use crate::{Dice, stings};
+use crate::{Dice, Sight, stings};
 
 /// How full of trees each kind of land is (1 is a closed forest), and which ones grow there. The shares are the Atlas's
 /// own (`COUNTRY` in `src/atlas/pixel/nature.ts`).
@@ -55,8 +55,16 @@ pub(crate) fn plant(r: &mut Raising<'_>) {
         r.ground.w as f32 * r.ground.cell,
         r.ground.h as f32 * r.ground.cell,
     );
-    // No wood hides a nest of the Sweet Stings: the Atlas draws only flowers around them.
-    let nests = stings::nests(r);
+    // No wood hides a nest of the Sweet Stings: the Atlas draws only flowers around them. Nor does one hide a sight.
+    let mut kept: Vec<(V2, f32)> = stings::nests(r)
+        .iter()
+        .map(|n| ([n.x, n.z], stings::GARDEN))
+        .collect();
+    kept.extend(r.things.iter().filter_map(|t| match t.stand {
+        Stand::Sight(Sight::Tent | Sight::Campfire) => None,
+        Stand::Sight(_) => Some(([t.x, t.z], t.w * 0.7 + 11.0)),
+        _ => None,
+    }));
     let mut trees = vec![];
     for j in 0..(h / apart) as i64 {
         for i in 0..(w / apart) as i64 {
@@ -70,10 +78,7 @@ pub(crate) fn plant(r: &mut Raising<'_>) {
             if !dice.chance(full * wild) {
                 continue;
             }
-            if nests
-                .iter()
-                .any(|n| gap([n.x, n.z], [x, z]) < stings::GARDEN)
-            {
+            if kept.iter().any(|(at, far)| gap(*at, [x, z]) < *far) {
                 continue;
             }
             if let (Some(far), Some(i)) = (&near_town, r.ground.index(x, z))

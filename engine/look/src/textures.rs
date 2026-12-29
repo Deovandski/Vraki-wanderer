@@ -1,7 +1,7 @@
 //! The small pictures on walls, roofs and sprites, drawn by code.
 
-use crate::chance;
 use crate::palette::{DARK, LAMPLIGHT, TIMBER, Tones, WINDOW, WOOD, roof, wall};
+use crate::{chance, sights::Stuff};
 use town::{LOOKS, Roof, Sprite, Wall};
 
 /// How many texels a texture has each way.
@@ -146,6 +146,8 @@ pub enum Layer {
     Sting(bool, bool),
     /// One of the trees that turn in fall, each at its own time ([`TREES`]).
     Tree(u8),
+    /// What one of the rare sights is made of.
+    Sight(Stuff),
     /// A flat picture.
     Sprite(Sprite),
 }
@@ -160,7 +162,8 @@ const STINGS: usize = 4;
 pub(crate) const TREES: u8 = 4;
 
 /// How many textures there are.
-pub const LAYERS: usize = PLAIN + 64 + PEOPLE + STINGS + TREES as usize + Sprite::ALL.len();
+pub const LAYERS: usize =
+    PLAIN + 64 + PEOPLE + STINGS + TREES as usize + Stuff::COUNT + Sprite::ALL.len();
 
 impl Layer {
     /// Its place in [`textures`].
@@ -236,7 +239,10 @@ impl Layer {
             }
             Layer::Sting(left, up) => PLAIN + 64 + PEOPLE + 2 * left as usize + up as usize,
             Layer::Tree(n) => PLAIN + 64 + PEOPLE + STINGS + (n % TREES) as usize,
-            Layer::Sprite(s) => PLAIN + 64 + PEOPLE + STINGS + TREES as usize + s as usize,
+            Layer::Sight(s) => PLAIN + 64 + PEOPLE + STINGS + TREES as usize + s as usize,
+            Layer::Sprite(s) => {
+                PLAIN + 64 + PEOPLE + STINGS + TREES as usize + Stuff::COUNT + s as usize
+            }
         }
     }
 }
@@ -250,7 +256,7 @@ pub const GLOWS: u8 = 215;
 /// How a texture says that a texel shines in the rain.
 pub const RAINLIT: u8 = 230;
 
-struct Page<'a>(&'a mut [u8]);
+pub(crate) struct Page<'a>(&'a mut [u8]);
 
 impl Page<'_> {
     fn dot(&mut self, x: i32, y: i32, c: u32, a: u8) {
@@ -260,11 +266,11 @@ impl Page<'_> {
         }
     }
 
-    fn block(&mut self, x0: i32, y0: i32, x1: i32, y1: i32, c: u32) {
+    pub fn block(&mut self, x0: i32, y0: i32, x1: i32, y1: i32, c: u32) {
         self.block_of(x0, y0, x1, y1, c, SOLID);
     }
 
-    fn block_of(&mut self, x0: i32, y0: i32, x1: i32, y1: i32, c: u32, a: u8) {
+    pub fn block_of(&mut self, x0: i32, y0: i32, x1: i32, y1: i32, c: u32, a: u8) {
         for y in y0..=y1 {
             for x in x0..=x1 {
                 self.dot(x, y, c, a);
@@ -272,7 +278,7 @@ impl Page<'_> {
         }
     }
 
-    fn each(&mut self, paint: impl Fn(i32, i32) -> Option<u32>) {
+    pub fn each(&mut self, paint: impl Fn(i32, i32) -> Option<u32>) {
         for y in 0..TEXELS as i32 {
             for x in 0..TEXELS as i32 {
                 if let Some(c) = paint(x, y) {
@@ -402,6 +408,7 @@ pub fn textures() -> Vec<u8> {
         }
     });
     black(&mut on);
+    crate::sights::paint(&mut on);
     brick(&mut on);
     on(Layer::Fish, &|p| {
         p.each(|x, y| {
@@ -443,7 +450,7 @@ pub fn textures() -> Vec<u8> {
     all
 }
 
-type Draw<'a> = dyn FnMut(Layer, &dyn Fn(&mut Page<'_>)) + 'a;
+pub(crate) type Draw<'a> = dyn FnMut(Layer, &dyn Fn(&mut Page<'_>)) + 'a;
 
 /// The Tastyleaf Tree, in the colours the Atlas draws it with (`sprites.ts`).
 fn tastyleaf(on: &mut Draw<'_>) {
@@ -995,7 +1002,7 @@ fn frame(p: &mut Page<'_>) {
     p.block(0, 30, 31, 31, 0x8b9bb4);
 }
 
-fn stones(p: &mut Page<'_>, base: u32, joint: u32, light: u32) {
+pub(crate) fn stones(p: &mut Page<'_>, base: u32, joint: u32, light: u32) {
     p.each(|x, y| {
         let row = y >> 3;
         let along = x + if row & 1 == 1 { 8 } else { 0 };

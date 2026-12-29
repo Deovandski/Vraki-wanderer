@@ -32,6 +32,7 @@ mod plants;
 mod quarters;
 mod raise;
 mod rooms;
+mod sights;
 mod solid;
 mod stings;
 mod terraces;
@@ -50,6 +51,7 @@ pub use people::{LOOKS, Person};
 pub use plan::Plan;
 pub use raise::{Country, Mark, Town, raise};
 pub use rooms::Room;
+pub use sights::Sight;
 pub use solid::{Solid, Solids, TREE_FOOT};
 pub use stings::Sting;
 pub use thing::{

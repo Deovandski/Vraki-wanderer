@@ -85,6 +85,14 @@ Inside Forway's outer ring the ground between the houses has the colour of its q
 
 ![The quarters of Forway, and Sweetlake's nests](pictures/quarters-and-stings.png)
 
+## Geysers, fireplaces and other sights
+
+Some landmarks are in one town or two only: Flatland's geysers, Blood City's fireplaces and quarries, the mines, the Red Winga Statue, a camp, the ballista on Gandew's Goodbye Cliff. `town/src/sights.rs` says how each is laid out, with the words of the World Lore that it goes by, and `look/src/sights.rs` how it is built and what rises from it. Smoke, steam, water and flames are flat pictures that go by the time alone, like the rain, so nothing is kept from one frame to the next. The wind of the day bends them. Sizes are this engine's, unless the World Lore has one.
+
+![The Skin Peeler Geyser, Blood City's fireplaces at night, the ballista, the Red Winga Statue, a quarry and a mine](pictures/sights.png)
+
+What a landmark stands up as goes by the Atlas's drawing of it, then its kind, then a word in its id, in the Atlas's own order (`Place::of` in `town/src/raise.rs`). A landmark that none of them knows is a plain house. When the Atlas learns a new word, that list needs it too.
+
 ## Sundeath
 
 Sundeath lies inside its mountain: [decision 13](decisions/13-sundeath-lies-under-its-mountain.md). `town/src/cavern.rs` measures how far every spot is from the streets and the houses, turns the rest into rock, and stands a wall along the edge and a roof over it. Both are ordinary things, so the painters know nothing of it. `Town::cave` says that there is neither sky nor weather anywhere in the town. The roads end at the main door, and the two public ways that begin there, the Pathway, come from `drafts/sides.json`.

@@ -1,0 +1,773 @@
+//! How the sights of a town or two are built, and what rises from them: smoke, steam, water and flames.
+
+use crate::{
+    Layer, Mesh, TEXELS,
+    mesh::Own,
+    textures::{Draw, Page, stones},
+};
+use std::f32::consts::{PI, TAU};
+use town::{Sight, Stand, Thing};
+
+/// What the sights are made of.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[repr(u8)]
+pub enum Stuff {
+    /// Pale stone with a square opening, and a fire in it.
+    FireHole,
+    /// The dark stones of a fireplace's dome.
+    Dome,
+    /// What hot water leaves behind: red.
+    RedCrust,
+    /// The same in yellow.
+    YellowCrust,
+    /// The face of a quarry, with the marks of the drills.
+    Quarried,
+    /// A way into a mine: timber, a lamp and the dark.
+    MineMouth,
+    /// Red feathers. One sees through between them.
+    RedWing,
+    /// A tent's cloth.
+    Canvas,
+    /// Its front, with a way in.
+    TentDoor,
+    /// Thick steam or smoke.
+    Steam,
+    /// The same, almost gone.
+    ThinSteam,
+    /// Water that is thrown up.
+    Jet,
+    /// A flame.
+    Flame,
+}
+
+impl Stuff {
+    /// How many there are.
+    pub const COUNT: usize = Stuff::Flame as usize + 1;
+}
+
+/// How far from the eye something still rises.
+const FAR: f32 = 420.0;
+
+/// Something between 0 and 1 that belongs to a spot.
+fn own_time(t: &Thing) -> f32 {
+    (t.x * 0.137 + t.z * 0.311).rem_euclid(1.0)
+}
+
+/// How high a geyser throws its water, as a part of the most it can: nothing for most of its time.
+fn eruption(t: &Thing, seconds: f64) -> f32 {
+    const EVERY: f64 = 26.0;
+    const PART: f32 = 0.36;
+    let now = (seconds / EVERY + f64::from(own_time(t))).rem_euclid(1.0) as f32;
+    if now > PART {
+        return 0.0;
+    }
+    (now / PART * PI).sin().powf(0.5)
+}
+
+impl Mesh {
+    /// Adds a sight's triangles.
+    pub(crate) fn sight(&mut self, t: &Thing, sight: Sight) {
+        match sight {
+            Sight::Fireplace => self.fireplace(t),
+            Sight::Geyser => self.geyser(t),
+            Sight::SkinPeeler => self.skin_peeler(t),
+            Sight::Ledges => self.ledges(t),
+            Sight::Blocks => self.blocks(t),
+            Sight::Crane => self.crane(t),
+            Sight::Mine { cold } => self.mine(t, cold),
+            Sight::RedWinga => self.red_winga(t),
+            Sight::Tent => self.tent(t),
+            Sight::Campfire => self.campfire(t),
+            Sight::Ballista => self.ballista(t),
+        }
+    }
+
+    /// Adds what rises from the sights at one moment, for an eye at one spot and in a wind, in metres a second.
+    pub fn rising<'a>(
+        &mut self,
+        sights: impl IntoIterator<Item = &'a Thing>,
+        eye: [f32; 2],
+        wind: [f32; 2],
+        seconds: f64,
+    ) {
+        for t in sights {
+            let Stand::Sight(sight) = t.stand else {
+                continue;
+            };
+            if (t.x - eye[0]).hypot(t.z - eye[1]) > FAR {
+                continue;
+            }
+            let m = [t.x, t.z];
+            // What moves up and down fast, but never as a machine would.
+            let shake = |n: f32| {
+                let s = (seconds % 1000.0) as f32;
+                (s * 9.0 + n).sin() * 0.05 + (s * 14.3 + n * 2.0).sin() * 0.04
+            };
+            match sight {
+                Sight::Fireplace => {
+                    self.puffs(t, m, [t.high, t.high * 1.5], t.w * 0.22, wind, seconds);
+                }
+                Sight::Campfire => {
+                    let high = 1.2 * (1.0 + 2.0 * shake(own_time(t) * 9.0));
+                    self.hang(m, 0.15, [1.0, high], Layer::Sight(Stuff::Flame));
+                    self.puffs(t, m, [1.2, 5.0], 0.5, wind, seconds);
+                }
+                Sight::Geyser => {
+                    let up = eruption(t, seconds);
+                    if up > 0.0 {
+                        let high = 13.0 * up * (1.0 + shake(1.0));
+                        self.hang(m, 0.8, [2.2, high], Layer::Sight(Stuff::Jet));
+                    }
+                    let steam = [1.0, 5.0 + 14.0 * up];
+                    self.puffs(t, m, steam, 1.1 + 1.4 * up, wind, seconds);
+                }
+                Sight::SkinPeeler => {
+                    let own = Own::of(t);
+                    for (n, (u, v, y, high)) in JETS.into_iter().enumerate() {
+                        let from = own.at(u * t.w, v * t.w);
+                        let high = high * (1.0 + 1.6 * shake(n as f32 * 3.0));
+                        let low = y * t.high - 0.5;
+                        self.hang(from, low, [2.6, high], Layer::Sight(Stuff::Jet));
+                    }
+                    self.puffs(t, m, [t.high * 0.8, 30.0], 3.6, wind, seconds);
+                }
+                _ => {}
+            }
+        }
+    }
+
+    /// Clouds that rise from a spot, grow, and are gone: from how high, how far, and how wide the first one is.
+    fn puffs(
+        &mut self,
+        t: &Thing,
+        m: [f32; 2],
+        [low, far]: [f32; 2],
+        wide: f32,
+        wind: [f32; 2],
+        seconds: f64,
+    ) {
+        const COUNT: usize = 9;
+        /// Metres a second.
+        const SPEED: f64 = 1.6;
+        let time = (seconds * SPEED / f64::from(far)) as f32 + own_time(t);
+        for n in 0..COUNT {
+            let gone = (time + n as f32 / COUNT as f32).rem_euclid(1.0);
+            let sway = (gone * 5.0 + n as f32 * 2.1).sin() * wide * gone;
+            // The wind bends it more and more on its way up.
+            let blown = wind.map(|w| (w * 0.3).clamp(-1.2, 1.2) * far * gone * gone);
+            let at = [m[0] + sway + blown[0], m[1] - sway * 0.6 + blown[1]];
+            let size = wide * (1.0 + 2.2 * gone);
+            let stuff = if gone < 0.45 {
+                Stuff::Steam
+            } else {
+                Stuff::ThinSteam
+            };
+            let up = low + far * gone - size * 0.3;
+            self.hang(at, up.max(0.0), [size, size], Layer::Sight(stuff));
+        }
+    }
+
+    /// A round dome over a wall with a fire in every bay, as in the drawing in the World Lore.
+    fn fireplace(&mut self, t: &Thing) {
+        const SIDES: usize = 10;
+        const STEPS: usize = 5;
+        const WALL: f32 = 0.38;
+        let (m, r) = ([t.x, t.z], t.w / 2.0);
+        let low = t.high * WALL;
+        let hole = Layer::Sight(Stuff::FireHole);
+        self.ring(m, [r, r * 1.04], [0.0, low], hole, 1.0, SIDES);
+        let at = |k: usize| {
+            let (s, c) = (k as f32 / STEPS as f32 * PI * 0.43).sin_cos();
+            (r * 1.04 * c, low + (t.high - low) * s)
+        };
+        let dome = Layer::Sight(Stuff::Dome);
+        for k in 0..STEPS {
+            let ((r0, y0), (r1, y1)) = (at(k), at(k + 1));
+            self.ring(m, [r0, r1], [y0, y1], dome, 0.7, SIDES);
+        }
+        let (r1, y1) = at(STEPS);
+        let rim = [y1 - 0.05, y1 + r * 0.1];
+        self.ring(m, [r1 * 1.15, r1 * 1.25], rim, Layer::Stone, 0.3, SIDES);
+        let lid = [rim[1] - 0.05; 2];
+        self.ring(m, [r1 * 1.25, 0.05], lid, Layer::Beam, 0.3, SIDES);
+    }
+
+    fn geyser(&mut self, t: &Thing) {
+        const SIDES: usize = 10;
+        let (m, r) = ([t.x, t.z], t.w / 2.0);
+        let (red, yellow) = (Stuff::RedCrust, Stuff::YellowCrust);
+        let (a, b) = (t.high * 0.45, t.high);
+        self.ring(m, [r, r * 0.8], [0.0, a], Layer::Sight(yellow), 0.5, SIDES);
+        self.ring(
+            m,
+            [r * 0.8, r * 0.42],
+            [a, b],
+            Layer::Sight(red),
+            0.5,
+            SIDES,
+        );
+        let hole = [b - 0.15; 2];
+        self.ring(m, [r * 0.44, 0.05], hole, Layer::Basin, 0.5, SIDES);
+    }
+
+    /// Two high spires and small ones, on wide flat steps.
+    fn skin_peeler(&mut self, t: &Thing) {
+        /// Where each spire stands, how thick it is, and its part of the height.
+        const SPIRES: [(f32, f32, f32, f32); 5] = [
+            (0.1, 0.0, 0.3, 1.0),
+            (-0.18, 0.06, 0.24, 0.86),
+            (-0.4, -0.02, 0.14, 0.48),
+            (0.36, -0.08, 0.17, 0.42),
+            (0.02, -0.28, 0.2, 0.34),
+        ];
+        const STEPS: usize = 6;
+        let own = Own::of(t);
+        let m = own.m;
+        let yellow = Layer::Sight(Stuff::YellowCrust);
+        for (n, wide) in [0.98, 0.84, 0.7].into_iter().enumerate() {
+            let (r, y) = (t.w * wide, n as f32 * 0.55);
+            self.ring(m, [r, r * 0.97], [y, y + 0.55], yellow, 0.3, 16);
+            let top = [y + 0.55; 2];
+            self.ring(m, [r * 0.97, r * 0.5], top, yellow, 1.0, 16);
+        }
+        let red = Layer::Sight(Stuff::RedCrust);
+        for (n, (u, v, wide, high)) in SPIRES.into_iter().enumerate() {
+            let p = own.at(u * t.w, v * t.w);
+            let at = |k: usize| {
+                let up = k as f32 / STEPS as f32;
+                let bulge = 1.0 + 0.13 * (k as f32 * 2.1 + n as f32 * 1.3).sin();
+                let r = wide * t.w * (1.0 - up * 0.82) * bulge;
+                (r, 1.4 + (high * t.high - 1.4) * up)
+            };
+            for k in 0..STEPS {
+                let ((r0, y0), (r1, y1)) = (at(k), at(k + 1));
+                self.ring(p, [r0, r1], [y0, y1], red, 0.6, 9);
+            }
+            let (r, y) = at(STEPS);
+            self.ring(p, [r, 0.05], [y, y], Layer::Basin, 0.3, 9);
+        }
+    }
+
+    fn ledges(&mut self, t: &Thing) {
+        const ROWS: usize = 3;
+        /// How wide its front is, as a part of its back: it is a piece of a ring.
+        const NARROW: f32 = 0.55;
+        let own = Own::of(t);
+        let at = |side: f32, part: f32| {
+            let half = t.w / 2.0 * (NARROW + (1.0 - NARROW) * part);
+            own.at(side * half, (part - 0.5) * t.d)
+        };
+        let rock = Layer::Sight(Stuff::Quarried);
+        for k in 0..ROWS {
+            let (from, to) = (k as f32 / 3.0, (k + 1) as f32 / 3.0);
+            let (low, high) = (t.high * from, t.high * to);
+            let wide = (t.w * (NARROW + (1.0 - NARROW) * from) / 3.5).max(1.0);
+            self.wall(
+                at(-1.0, from),
+                at(1.0, from),
+                [low, high],
+                rock,
+                [wide, 1.0],
+                0.86,
+            );
+            let top = [(-1.0, from), (1.0, from), (1.0, to), (-1.0, to)].map(|(side, part)| {
+                let p = at(side, part);
+                ([p[0], high, p[1]], [side * wide / 2.0, part * 3.0])
+            });
+            self.quad(top, rock, 1.0);
+            for side in [-1.0, 1.0] {
+                let (a, b) = (at(side, from), at(side, to));
+                self.wall(a, b, [0.0, high], rock, [1.0, high / 3.0], 0.7);
+            }
+        }
+        let (a, b) = (at(1.0, 1.0), at(-1.0, 1.0));
+        self.wall(a, b, [0.0, t.high], rock, [3.0, 2.0], 0.76);
+    }
+
+    fn blocks(&mut self, t: &Thing) {
+        let own = Own::of(t);
+        for (u, v, y) in [
+            (-1.4, -0.7, 0.0),
+            (0.2, -0.75, 0.0),
+            (1.6, -0.5, 0.0),
+            (-0.9, 0.8, 0.0),
+            (0.8, 0.75, 0.0),
+            (-0.7, -0.4, 1.2),
+        ] {
+            let up = [y, y + 1.15];
+            self.oblong(&own, [u, v], [0.72, 0.6], up, Layer::Stone, 1.6);
+        }
+    }
+
+    /// A mast, an arm that leans out from it, and a block on its rope.
+    fn crane(&mut self, t: &Thing) {
+        let own = Own::of(t);
+        let at = |u: f32, y: f32, v: f32| {
+            let p = own.at(u, v);
+            [p[0], y, p[1]]
+        };
+        let top = t.high;
+        self.oblong(&own, [0.0; 2], [1.2, 1.2], [0.0, 0.3], Layer::Boards, 2.0);
+        self.beam(at(0.0, 0.0, 0.0), at(0.0, top, 0.0), 0.36, Layer::Beam);
+        for (u, v) in [(1.1, 0.0), (-1.1, 0.0), (0.0, 1.1), (0.0, -1.1)] {
+            self.beam(at(u, 0.2, v), at(0.0, 2.6, 0.0), 0.2, Layer::Beam);
+        }
+        let tip = at(4.6, top - 0.6, -1.6);
+        self.beam(at(0.0, top * 0.55, 0.0), tip, 0.28, Layer::Beam);
+        self.beam(at(0.0, top, 0.0), tip, 0.08, Layer::Cloth);
+        let load = at(4.6, 3.2, -1.6);
+        self.beam(tip, load, 0.08, Layer::Cloth);
+        let up = [2.1, 3.2];
+        self.oblong(&own, [4.6, -1.6], [0.75, 0.6], up, Layer::Stone, 1.6);
+    }
+
+    fn mine(&mut self, t: &Thing, cold: bool) {
+        const SIDES: usize = 9;
+        let own = Own::of(t);
+        let r = t.w / 2.0;
+        let rock = if cold { Layer::ColdCrag } else { Layer::Crag };
+        /// Heaps that grew into one: where each lies, how wide it is, and its part of the height.
+        const HEAPS: [(f32, f32, f32, f32); 5] = [
+            (0.0, 0.12, 0.84, 0.8),
+            (0.2, 0.34, 0.62, 1.0),
+            (-0.42, 0.2, 0.5, 0.62),
+            (0.5, -0.1, 0.42, 0.46),
+            (-0.3, -0.42, 0.36, 0.34),
+        ];
+        const STEPS: [(f32, f32); 4] = [(1.0, 0.0), (0.8, 0.4), (0.5, 0.78), (0.16, 1.0)];
+        for (n, (u, v, wide, high)) in HEAPS.into_iter().enumerate() {
+            let m = own.at(u * r, v * r);
+            for (k, pair) in STEPS.windows(2).enumerate() {
+                let ((r0, y0), (r1, y1)) = (pair[0], pair[1]);
+                let bump = |k: usize| 1.0 + 0.1 * ((n * 3 + k * 2) as f32 * 1.7).sin();
+                let round = [r0 * wide * r * bump(k), r1 * wide * r * bump(k + 1)];
+                let up = [y0 * high * t.high, y1 * high * t.high];
+                self.ring(m, round, up, rock, 0.5, SIDES - n % 3);
+            }
+            let top = [high * t.high; 2];
+            self.ring(m, [0.18 * wide * r, 0.05], top, rock, 0.3, SIDES - n % 3);
+        }
+        // The way in stands out of the hill, on the side of the street.
+        let (half, high) = (2.1, 3.6);
+        let front = -r * 0.86;
+        self.oblong(
+            &own,
+            [0.0, front + 2.4],
+            [half, 2.4],
+            [0.0, high],
+            Layer::Beam,
+            1.2,
+        );
+        let (a, b) = (own.at(-half, front - 0.05), own.at(half, front - 0.05));
+        let mouth = Layer::Sight(Stuff::MineMouth);
+        self.wall(a, b, [0.0, high], mouth, [1.0, 1.0], 1.0);
+    }
+
+    /// A bird on a stone, about to fly, in the colours of the Atlas's `sprites.ts`.
+    fn red_winga(&mut self, t: &Thing) {
+        const SIDES: usize = 8;
+        let own = Own::of(t);
+        let half = t.w / 2.0;
+        self.oblong(&own, [0.0; 2], [half, half], [0.0, 0.7], Layer::Stone, 2.0);
+        let (thin, foot) = (half * 0.66, 2.4);
+        self.oblong(&own, [0.0; 2], [thin, thin], [0.7, foot], Layer::Stone, 2.0);
+        let m = own.m;
+        let red = Layer::Sight(Stuff::RedCrust);
+        for u in [-0.35, 0.35] {
+            let leg = own.at(u, 0.0);
+            self.ring(leg, [0.12, 0.12], [foot, foot + 0.9], Layer::Hat, 0.5, 5);
+        }
+        let body = [
+            (0.35, 0.8),
+            (0.95, 1.5),
+            (1.05, 2.4),
+            (0.6, 3.4),
+            (0.42, 3.9),
+        ];
+        for pair in body.windows(2) {
+            let ((r0, y0), (r1, y1)) = (pair[0], pair[1]);
+            self.ring(m, [r0, r1], [foot + y0, foot + y1], Layer::Clay, 0.6, SIDES);
+        }
+        let head = own.at(0.0, -0.25);
+        let up = foot + 3.8;
+        self.ring(head, [0.42, 0.6], [up, up + 0.45], red, 0.4, SIDES);
+        self.ring(head, [0.6, 0.1], [up + 0.45, up + 1.1], red, 0.4, SIDES);
+        let beak = |u: f32, y: f32, v: f32| {
+            let p = own.at(u, v);
+            [p[0], y, p[1]]
+        };
+        self.beam(
+            beak(0.0, up + 0.45, -0.7),
+            beak(0.0, up + 0.25, -1.5),
+            0.3,
+            Layer::Sight(Stuff::YellowCrust),
+        );
+        // The wings go up and back, and the tail down behind it.
+        let wing = Layer::Sight(Stuff::RedWing);
+        for side in [-1.0, 1.0] {
+            let corner = |u: f32, y: f32, v: f32| {
+                let p = own.at(side * u, v);
+                [p[0], foot + y, p[1]]
+            };
+            self.quad(
+                [
+                    (corner(0.6, 1.3, 0.3), [0.0, 1.0]),
+                    (corner(4.4, 3.6, 1.5), [1.0, 1.0]),
+                    (corner(4.0, 6.6, 1.3), [1.0, 0.0]),
+                    (corner(0.5, 3.3, 0.1), [0.0, 0.0]),
+                ],
+                wing,
+                0.95,
+            );
+        }
+        let tail = |u: f32, y: f32, v: f32| {
+            let p = own.at(u, v);
+            [p[0], foot + y, p[1]]
+        };
+        self.quad(
+            [
+                (tail(-0.4, 1.6, 0.7), [0.0, 1.0]),
+                (tail(-1.1, 0.5, 2.6), [1.0, 1.0]),
+                (tail(1.1, 0.5, 2.6), [1.0, 0.0]),
+                (tail(0.4, 1.6, 0.7), [0.0, 0.0]),
+            ],
+            wing,
+            0.8,
+        );
+    }
+
+    fn tent(&mut self, t: &Thing) {
+        let own = Own::of(t);
+        let (w, d) = (t.w / 2.0, t.d / 2.0);
+        let at = |u: f32, y: f32, v: f32| {
+            let p = own.at(u, v);
+            [p[0], y, p[1]]
+        };
+        let cloth = Layer::Sight(Stuff::Canvas);
+        for (side, shade) in [(-1.0, 1.0), (1.0, 0.8)] {
+            self.quad(
+                [
+                    (at(side * w, 0.0, -d), [0.0, 1.0]),
+                    (at(side * w, 0.0, d), [2.0, 1.0]),
+                    (at(0.0, t.high, d), [2.0, 0.0]),
+                    (at(0.0, t.high, -d), [0.0, 0.0]),
+                ],
+                cloth,
+                shade,
+            );
+        }
+        for (v, layer) in [(-d, Layer::Sight(Stuff::TentDoor)), (d, cloth)] {
+            // The ends are a little inside, so that the roof stands over them.
+            let v = v * 0.94;
+            self.quad(
+                [
+                    (at(-w * 0.94, 0.0, v), [0.0, 1.0]),
+                    (at(w * 0.94, 0.0, v), [1.0, 1.0]),
+                    (at(0.02, t.high * 0.95, v), [0.52, 0.0]),
+                    (at(-0.02, t.high * 0.95, v), [0.48, 0.0]),
+                ],
+                layer,
+                0.9,
+            );
+        }
+    }
+
+    fn campfire(&mut self, t: &Thing) {
+        let (m, r) = ([t.x, t.z], t.w / 2.0);
+        self.ring(m, [r, r * 0.9], [0.0, 0.28], Layer::Stone, 0.2, 9);
+        self.ring(m, [r * 0.9, r * 0.6], [0.28, 0.1], Layer::Stone, 0.2, 9);
+        self.ring(m, [r * 0.6, 0.05], [0.1, 0.1], Layer::Beam, 0.2, 9);
+        let own = Own::of(t);
+        for a in [0.4_f32, 2.5, 4.6] {
+            let (s, c) = a.sin_cos();
+            let p = own.at(c * r * 0.6, s * r * 0.6);
+            let top = [m[0], 0.62, m[1]];
+            self.beam([p[0], 0.12, p[1]], top, 0.16, Layer::OldBark);
+        }
+    }
+
+    /// Two towers of rope with an arm in each, a slide between them, and a frame under all that. The World Lore has a
+    /// drawing of such a one.
+    fn ballista(&mut self, t: &Thing) {
+        let own = Own::of(t);
+        let at = |u: f32, y: f32, v: f32| {
+            let p = own.at(u, v);
+            [p[0], y, p[1]]
+        };
+        let (w, d, high) = (t.w / 2.0, t.d / 2.0, t.high);
+        let (wood, dark) = (Layer::Boards, Layer::Beam);
+        // The frame, and the box that carries the slide.
+        for u in [-w * 0.6, w * 0.6] {
+            self.oblong(&own, [u, 0.0], [0.28, d], [0.0, 0.5], dark, 1.5);
+        }
+        for v in [-d * 0.9, 0.0, d * 0.9] {
+            self.oblong(&own, [0.0, v], [w * 0.75, 0.22], [0.05, 0.45], wood, 1.5);
+        }
+        let front = -d * 0.45;
+        let deck = high * 0.42;
+        self.oblong(&own, [0.0, front], [1.0, 1.0], [0.5, deck], wood, 1.5);
+        // The slide leans: low where it is loaded, high where it aims.
+        let (low, tip) = (at(0.0, 0.9, d * 0.95), at(0.0, high * 0.72, -d * 1.1));
+        self.beam(low, tip, 0.75, wood);
+        for u in [-1.35, 1.35] {
+            let post = [deck - 0.3, high];
+            self.oblong(&own, [u, front], [0.42, 0.5], post, dark, 1.2);
+            let rope = [deck + 0.3, high - 0.4];
+            self.ring(
+                own.at(u, front - 0.55),
+                [0.24, 0.24],
+                rope,
+                Layer::Cloth,
+                3.0,
+                6,
+            );
+        }
+        let head = [high, high + 0.4];
+        self.oblong(&own, [0.0, front], [2.0, 0.6], head, dark, 1.2);
+        let arm = high * 0.7;
+        for side in [-1.0, 1.0] {
+            let end = at(side * w * 1.25, arm, front + 1.6);
+            self.beam(at(side * 1.4, arm, front - 0.3), end, 0.3, dark);
+            self.beam(end, at(0.0, 2.0, d * 0.45), 0.07, Layer::Cloth);
+        }
+    }
+
+    /// A straight piece of timber or rope from one spot to another.
+    fn beam(&mut self, a: [f32; 3], b: [f32; 3], thick: f32, layer: Layer) {
+        let way = [0, 1, 2].map(|i| b[i] - a[i]);
+        let long = way[0].hypot(way[1]).hypot(way[2]).max(1e-3);
+        let flat = way[0].hypot(way[2]);
+        // One side that is level, and one that is square to both.
+        let level = if flat > 1e-3 {
+            [-way[2] / flat, 0.0, way[0] / flat]
+        } else {
+            [1.0, 0.0, 0.0]
+        };
+        let n = way.map(|v| v / long);
+        let up = [
+            level[1] * n[2] - level[2] * n[1],
+            level[2] * n[0] - level[0] * n[2],
+            level[0] * n[1] - level[1] * n[0],
+        ];
+        let h = thick / 2.0;
+        let edge = |p: [f32; 3], l: f32, u: f32| {
+            let q = [0, 1, 2].map(|i| p[i] + (level[i] * l + up[i] * u) * h);
+            [q[0], q[1].max(0.0), q[2]]
+        };
+        let times = (long / 2.0).max(1.0);
+        let around = [(-1.0, -1.0), (1.0, -1.0), (1.0, 1.0), (-1.0, 1.0)];
+        for k in 0..4 {
+            let ((l0, u0), (l1, u1)) = (around[k], around[(k + 1) % 4]);
+            self.quad(
+                [
+                    (edge(a, l0, u0), [0.0, times]),
+                    (edge(a, l1, u1), [0.3, times]),
+                    (edge(b, l1, u1), [0.3, 0.0]),
+                    (edge(b, l0, u0), [0.0, 0.0]),
+                ],
+                layer,
+                [0.7, 0.85, 1.0, 0.8][k],
+            );
+        }
+    }
+}
+
+/// The Skin Peeler's two jets: where, from what part of the height, and how high.
+const JETS: [(f32, f32, f32, f32); 2] = [(0.1, 0.0, 1.0, 9.0), (-0.18, 0.06, 0.86, 7.5)];
+
+/// A cloud: how much of it is left, from 0 to 1.
+fn cloud(p: &mut Page<'_>, left: f32) {
+    p.each(|x, y| {
+        let far = |u: f32, v: f32, r: f32| ((x as f32 - u).hypot(y as f32 - v) - r).min(9.0);
+        let edge = [
+            (11.0, 18.0, 8.5),
+            (20.0, 19.0, 8.0),
+            (16.0, 11.0, 8.0),
+            (15.0, 16.0, 10.0),
+        ]
+        .into_iter()
+        .map(|(u, v, r)| far(u, v, r))
+        .fold(9.0, f32::min);
+        // In fours, so that a thin cloud is a pattern and not a fog of dots.
+        let grain = [0.1, 0.6, 0.85, 0.35][((x & 1) + 2 * (y & 1)) as usize];
+        let thick = left * (-edge / 4.0).clamp(0.0, 1.0).sqrt();
+        (thick > grain).then_some(if y < 14 { 0xffffff } else { 0xdfe6ee })
+    });
+}
+
+/// Paints all of it.
+pub(crate) fn paint(on: &mut Draw<'_>) {
+    const DARK: u32 = 0x3f2832;
+    const TIMBER: u32 = 0x733e39;
+    on(Layer::Sight(Stuff::FireHole), &|p| {
+        stones(p, 0xc9ccd2, 0xa8adb8, 0xdde0e6);
+        p.block(8, 9, 23, 27, 0x5a5a66);
+        p.block(10, 11, 21, 27, 0x2b2422);
+        // The fire: taller in the middle.
+        for x in 10..=21 {
+            let mid = (x as f32 - 15.5).abs();
+            let top = 14 + (mid * 1.5) as i32 + (x * 5 % 3);
+            p.block_of(x, top, x, 27, 0xe85a1c, crate::GLOWS);
+            p.block_of(x, top + 4, x, 27, 0xf7a622, crate::GLOWS);
+            p.block_of(x, top + 8, x, 27, 0xfee761, crate::GLOWS);
+        }
+    });
+    on(Layer::Sight(Stuff::Dome), &|p| {
+        stones(p, 0x6d6a72, 0x46434c, 0x8b8890)
+    });
+    let crust = |p: &mut Page<'_>, [base, dark, light, drip]: [u32; 4]| {
+        p.each(|x, y| {
+            let wave = ((x as f32 * 0.9).sin() * 2.0 + (x as f32 * 0.37).cos() * 3.0) as i32;
+            Some(match (y + wave).rem_euclid(16) {
+                0 => light,
+                7 | 8 if x % 5 < 3 => dark,
+                n if n > 11 && x % 7 < 2 => drip,
+                _ => base,
+            })
+        });
+    };
+    on(Layer::Sight(Stuff::RedCrust), &|p| {
+        crust(p, [0xbe4a2f, 0x8a2a22, 0xe0703a, 0xf7a622]);
+    });
+    on(Layer::Sight(Stuff::YellowCrust), &|p| {
+        crust(p, [0xd9b23a, 0xa8822a, 0xf4dc6a, 0xe08a3a]);
+    });
+    on(Layer::Sight(Stuff::Quarried), &|p| {
+        p.each(|x, y| {
+            Some(if y < 2 {
+                0xb4b0ac
+            } else if x % 8 == 3 && y % 16 < 11 {
+                0x6a6666
+            } else if (x * 7 + y * 13) % 41 == 0 {
+                0xa8a4a0
+            } else if y > 29 {
+                0x6e6a6a
+            } else {
+                0x8a8684
+            })
+        });
+    });
+    on(Layer::Sight(Stuff::MineMouth), &|p| {
+        p.block(0, 0, 31, 31, 0x181425);
+        for (x, y, c) in [(6, 8, 0x262030), (10, 12, 0x201a2a)] {
+            p.block(x, y, 31 - x, 31, c);
+        }
+        p.block(0, 0, 31, 3, TIMBER);
+        p.block(0, 0, 3, 31, 0xb86f50);
+        p.block(28, 0, 31, 31, 0xb86f50);
+        p.block(3, 0, 3, 31, DARK);
+        p.block(28, 0, 28, 31, DARK);
+        // Rails, and a lamp under the beam.
+        for y in 20..32 {
+            let out = (y - 18) / 2;
+            p.block(14 - out, y, 14 - out, y, 0x8b9bb4);
+            p.block(17 + out, y, 17 + out, y, 0x8b9bb4);
+        }
+        p.block(15, 4, 15, 6, 0x8b9bb4);
+        p.block_of(14, 7, 17, 10, 0xfee761, crate::GLOWS);
+    });
+    on(Layer::Sight(Stuff::RedWing), &|p| {
+        p.each(|x, y| {
+            // Feathers hang from the wing's upper edge, the longer the farther out.
+            let feather = x / 4;
+            let long = 14 + feather * 2 + (feather % 2) * 2;
+            (y < long && (x % 4 != 3 || y < long / 2)).then_some(if y < 4 {
+                0x8a2a22
+            } else if x % 4 == 0 {
+                0xe0703a
+            } else if y > long - 4 {
+                0x6a1c22
+            } else {
+                0xbe4a2f
+            })
+        });
+    });
+    let canvas = |p: &mut Page<'_>| {
+        p.each(|x, y| {
+            Some(if y > 29 {
+                DARK
+            } else if x % 16 < 8 {
+                0xd9c49a
+            } else {
+                0xbe4a2f
+            })
+        });
+    };
+    on(Layer::Sight(Stuff::Canvas), &canvas);
+    on(Layer::Sight(Stuff::TentDoor), &|p| {
+        p.block(0, 0, 31, 31, 0xd9c49a);
+        for y in 6..32 {
+            let half = (y - 6) / 4;
+            p.block(15 - half, y, 16 + half, y, 0x2b2422);
+        }
+    });
+    on(Layer::Sight(Stuff::Steam), &|p| cloud(p, 1.0));
+    on(Layer::Sight(Stuff::ThinSteam), &|p| cloud(p, 0.52));
+    on(Layer::Sight(Stuff::Jet), &|p| {
+        p.each(|x, y| {
+            // Wide and torn at the top, narrow at the foot.
+            let half = 3.0 + (TEXELS as i32 - 1 - y) as f32 * 0.32;
+            let off = (x as f32 - 15.5).abs();
+            let whole = off < half * 0.45;
+            let torn = off < half && (x * 5 + y * 3) % 7 < 3;
+            (whole || torn).then_some(match (x + y * 2) % 5 {
+                0 => 0x8bd0ee,
+                1 => 0xc0e8ff,
+                _ => 0xffffff,
+            })
+        });
+    });
+    on(Layer::Sight(Stuff::Flame), &|p| {
+        for y in 0..32 {
+            let wide = |far: f32| (far * (y as f32 / 31.0 * PI * 0.86).sin().max(0.0)) as i32;
+            let lean = ((y as f32 / 32.0 * TAU).sin() * 2.0) as i32;
+            for (far, top, c) in [(9.0, 0, 0xe85a1c), (6.0, 9, 0xf7a622), (3.5, 17, 0xfee761)] {
+                let half = wide(far);
+                if y >= top && half > 0 {
+                    p.block_of(16 - half + lean, y, 15 + half + lean, y, c, crate::GLOWS);
+                }
+            }
+        }
+    });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn geyser() -> Thing {
+        Thing {
+            stand: Stand::Sight(Sight::Geyser),
+            x: 10.0,
+            z: -20.0,
+            w: 5.0,
+            d: 5.0,
+            turn: 0.0,
+            high: 1.0,
+            source: 0,
+            lot: None,
+        }
+    }
+
+    #[test]
+    fn a_geyser_rests_and_comes_back() {
+        let t = geyser();
+        let up: Vec<bool> = (0..52).map(|s| eruption(&t, f64::from(s)) > 0.0).collect();
+        assert!(up[..26].contains(&true) && up[..26].contains(&false));
+        assert_eq!(up[..26], up[26..]);
+    }
+
+    #[test]
+    fn steam_is_never_under_the_ground_and_only_seen_from_near() {
+        let t = geyser();
+        for n in 0..200 {
+            let mut m = Mesh::default();
+            m.rising([&t], [0.0; 2], [2.0, -1.0], f64::from(n) * 0.37);
+            assert!(m.triangles() >= 18);
+            assert!(m.corners.iter().all(|c| c.at[1] >= 0.0));
+        }
+        let mut m = Mesh::default();
+        m.rising([&t], [5000.0, 0.0], [0.0; 2], 3.0);
+        assert_eq!(m.triangles(), 0);
+    }
+}

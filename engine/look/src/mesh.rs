@@ -54,7 +54,7 @@ impl Mesh {
         self.corners.len() / 3
     }
 
-    fn quad(&mut self, q: [([f32; 3], [f32; 2]); 4], layer: Layer, shade: f32) {
+    pub(crate) fn quad(&mut self, q: [([f32; 3], [f32; 2]); 4], layer: Layer, shade: f32) {
         let layer = layer.index() as u8;
         for k in [0, 1, 2, 0, 2, 3] {
             let (at, uv) = q[k];
@@ -69,7 +69,7 @@ impl Mesh {
     }
 
     /// An upright piece of wall from one spot to another, with its texture `n` times along and `m` times up.
-    fn wall(
+    pub(crate) fn wall(
         &mut self,
         a: [f32; 2],
         b: [f32; 2],
@@ -176,6 +176,7 @@ impl Mesh {
             Stand::CastleTower => self.castle_tower(t),
             Stand::Chimney => self.chimney(t),
             Stand::Fountain => self.fountain(t),
+            Stand::Sight(s) => self.sight(t, s),
             Stand::Sprite(s) => self.sprite(t, s),
         }
     }
@@ -290,7 +291,7 @@ impl Mesh {
     }
 
     /// The side of something round, from one height and width to another.
-    fn ring(
+    pub(crate) fn ring(
         &mut self,
         m: [f32; 2],
         [r0, r1]: [f32; 2],
@@ -606,7 +607,7 @@ impl Mesh {
         self.oblong(own, m, [half, half], up, layer, bay);
     }
 
-    fn oblong(
+    pub(crate) fn oblong(
         &mut self,
         own: &Own,
         m: [f32; 2],
@@ -1668,20 +1669,20 @@ impl Mesh {
 }
 
 /// A thing's own directions.
-struct Own {
-    m: [f32; 2],
+pub(crate) struct Own {
+    pub m: [f32; 2],
     turn: (f32, f32),
 }
 
 impl Own {
-    fn of(t: &Thing) -> Own {
+    pub fn of(t: &Thing) -> Own {
         Own {
             m: [t.x, t.z],
             turn: t.turn.sin_cos(),
         }
     }
 
-    fn at(&self, u: f32, v: f32) -> [f32; 2] {
+    pub fn at(&self, u: f32, v: f32) -> [f32; 2] {
         let (s, c) = self.turn;
         [self.m[0] + u * c - v * s, self.m[1] + u * s + v * c]
     }
@@ -1785,6 +1786,17 @@ mod tests {
             Stand::Arch,
             Stand::MillWheel,
             Stand::Fountain,
+            Stand::Sight(town::Sight::Fireplace),
+            Stand::Sight(town::Sight::Geyser),
+            Stand::Sight(town::Sight::SkinPeeler),
+            Stand::Sight(town::Sight::Ledges),
+            Stand::Sight(town::Sight::Blocks),
+            Stand::Sight(town::Sight::Crane),
+            Stand::Sight(town::Sight::Mine { cold: true }),
+            Stand::Sight(town::Sight::RedWinga),
+            Stand::Sight(town::Sight::Tent),
+            Stand::Sight(town::Sight::Campfire),
+            Stand::Sight(town::Sight::Ballista),
             Stand::Sprite(Sprite::Pine),
         ] {
             let mut m = Mesh::default();

@@ -186,6 +186,12 @@ In one of those pictures two guards stand before the pipe. They do here, at ever
 
 ![Forway's sewer by day and at night, and guards in a street](pictures/guards.png)
 
+## OutBalls and InBalls
+
+Flatland's two famous bathhouses stand side by side, because the Atlas has one spot for both (`town/src/baths.rs`). OutBalls has "the biggest hot spring", InBalls the smaller one (City.md). One goes in under the banner and wades into the water, in every season. The screens, the houses and the banners are this engine's, and so is the way that leads there: the map has the spot on a cliff, which the findings page says too. The table with ball-shaped soap is there because of the children who renamed the banner.
+
+![OutBalls from its gate and by its hot spring, by day and at night, and both from above](pictures/baths.png)
+
 ## The arenas
 
 `town/src/arena.rs` builds two of them, with people in the seats by day (`Town::crowd`): how many come goes with the hour, as in the streets.

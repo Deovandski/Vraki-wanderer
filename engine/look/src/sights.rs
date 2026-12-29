@@ -110,11 +110,19 @@ pub enum Stuff {
     Slurry,
     /// `arena.rs`: pale stone with an arch in it.
     Arches,
+    /// `baths.rs`, from here on: bamboo.
+    Bamboo,
+    /// The banner of OutBalls.
+    OutBanner,
+    /// That of InBalls.
+    InBanner,
+    /// Soap.
+    Soap,
 }
 
 impl Stuff {
     /// How many there are.
-    pub const COUNT: usize = Stuff::Arches as usize + 1;
+    pub const COUNT: usize = Stuff::Soap as usize + 1;
 }
 
 /// How far from the eye something still rises.
@@ -183,6 +191,10 @@ impl Mesh {
             Sight::Arcade => self.arcade(t),
             Sight::Flag { n } => self.flag(t, n),
             Sight::Stage => self.stage(t),
+            Sight::Spring => self.spring(t),
+            Sight::Screen => self.screen(t),
+            Sight::BathGate { inner } => self.bath_gate(t, inner),
+            Sight::Soap => self.soap(t),
         }
     }
 
@@ -245,6 +257,15 @@ impl Mesh {
                 Sight::Spray => self.puffs(t, m, [0.0, 15.0], 4.5, wind, seconds),
                 Sight::Cloud => self.low_cloud(t, seconds),
                 Sight::Outfall => self.slurry(t, seconds),
+                Sight::Spring => {
+                    for n in 0..3u8 {
+                        let (s, c) = (f32::from(n) * 2.1 + 0.4).sin_cos();
+                        let far = t.w * 0.27;
+                        let from = [m[0] + c * far, m[1] + s * far];
+                        let high = 5.0 + f32::from(n);
+                        self.puffs(t, from, [0.1, high], 0.8, wind, seconds);
+                    }
+                }
                 _ => {}
             }
         }

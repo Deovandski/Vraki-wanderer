@@ -298,7 +298,7 @@ impl Wanderer {
         let bathers = scene
             .town
             .bathers(at, PEOPLE_FAR, self.clock.hour as f32, summer);
-        moving.bathing(bathers, from);
+        moving.bathing(&bathers, from);
         let crowd = scene.town.crowd(at, PEOPLE_FAR, self.clock.hour as f32);
         moving.watching(&crowd, from);
         if let Some(line) = scene.town.line() {

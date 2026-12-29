@@ -1813,6 +1813,10 @@ mod tests {
             Stand::Sight(town::Sight::Arcade),
             Stand::Sight(town::Sight::Flag { n: 2 }),
             Stand::Sight(town::Sight::Stage),
+            Stand::Sight(town::Sight::Spring),
+            Stand::Sight(town::Sight::Screen),
+            Stand::Sight(town::Sight::BathGate { inner: true }),
+            Stand::Sight(town::Sight::Soap),
             Stand::Sprite(Sprite::Pine),
         ] {
             let mut m = Mesh::default();

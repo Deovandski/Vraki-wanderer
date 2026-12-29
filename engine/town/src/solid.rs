@@ -82,7 +82,9 @@ impl Solid {
                 | Sight::Spray
                 | Sight::Cloud
                 | Sight::OpenGate
-                | Sight::Flag { .. },
+                | Sight::Flag { .. }
+                | Sight::Spring
+                | Sight::BathGate { .. },
             ) => None,
             Stand::Sight(s) if s.is_round() => round(t.w / 2.0),
             Stand::Sight(_) => oblong(t.w, t.d),

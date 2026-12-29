@@ -7,6 +7,10 @@
   "en": "Skip to content",
   "t": "ข้ามไปยังเนื้อหา"
  },
+ "0ee5e11fcf07": {
+  "en": "The Skin Peeler Geyser",
+  "t": "น้ำพุร้อนลอกหนัง"
+ },
  "1ac44b9a792a": {
   "en": "Walk through the towns of Vraki",
   "t": "เดินชมเมืองต่าง ๆ ของวรากี"
@@ -67,6 +71,14 @@
   "en": "Walk through the towns of Vraki, the world of #HusbandOutWorld, in first person. A small 3D engine in Rust that raises every street and house from the maps of Vraki Atlas.",
   "t": "เดินชมเมืองต่าง ๆ ของวรากี โลกของ #HusbandOutWorld ในมุมมองบุคคลที่หนึ่ง เอนจิน 3D ขนาดเล็กที่เขียนด้วย Rust ซึ่งสร้างถนนทุกสายและบ้านทุกหลังจากแผนที่ของ Vraki Atlas"
  },
+ "5e0473f0d205": {
+  "en": "Two high spires of red stone that throw hot water into the air, in a pond with yellow steps",
+  "t": "ยอดหินสีแดงสูงสองยอดพ่นน้ำร้อนขึ้นฟ้า อยู่กลางบ่อน้ำที่มีขั้นบันไดสีเหลือง"
+ },
+ "5faccb69ac03": {
+  "en": "A pasture with a fence in front of a barn, where big Woolies with brown fleece and long horns graze",
+  "t": "ทุ่งหญ้าล้อมรั้วหน้าโรงนา มีวูลลีตัวใหญ่ขนสีน้ำตาลเขายาวกำลังเล็มหญ้า"
+ },
  "66735ce6be30": {
   "en": "See the maps in Vraki Atlas",
   "t": "ดูแผนที่ใน Vraki Atlas"
@@ -111,6 +123,10 @@
   "en": "Fall in Freeish",
   "t": "ฤดูใบไม้ร่วงในฟรีอิช"
  },
+ "a0e4189a1407": {
+  "en": "The Woolies of Gandew",
+  "t": "วูลลีแห่งแกนดิว"
+ },
  "a143c2294b6d": {
   "en": "Sanbi at night",
   "t": "ซันบียามค่ำคืน"
@@ -123,6 +139,10 @@
   "en": "<strong>Checked before it ships.</strong> The tests walk through every open door and back out again, and climb the stairs of every castle, palace and embassy.",
   "t": "<strong>ตรวจสอบก่อนเผยแพร่</strong> การทดสอบเดินเข้าออกประตูที่เปิดอยู่ทุกบาน และขึ้นบันไดของปราสาท พระราชวัง และสถานทูตทุกแห่ง"
  },
+ "abb2c957b02f": {
+  "en": "Stone domes with a fire behind every opening and smoke above them, in the green light of the moon",
+  "t": "โดมหินที่มีไฟอยู่หลังทุกช่องและมีควันลอยอยู่ด้านบน ในแสงจันทร์สีเขียว"
+ },
  "b3c3c4e190e5": {
   "en": "Sanbi Castle behind its wall and Sanbi's Fountain, with people in the square",
   "t": "ปราสาทซันบีหลังกำแพงและน้ำพุซันบี มีผู้คนอยู่ในลานกว้าง"
@@ -130,6 +150,10 @@
  "bf47ba9c1b24": {
   "en": "Sanbi",
   "t": "ซันบี"
+ },
+ "c3a1c568c865": {
+  "en": "The fireplaces of Blood City",
+  "t": "เตาไฟแห่งเมืองบลัด"
  },
  "c60f2f817f12": {
   "en": "Source on GitHub",

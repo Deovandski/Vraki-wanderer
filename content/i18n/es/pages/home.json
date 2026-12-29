@@ -7,6 +7,10 @@
   "en": "Skip to content",
   "t": "Saltar al contenido"
  },
+ "0ee5e11fcf07": {
+  "en": "The Skin Peeler Geyser",
+  "t": "El Géiser Despellejador"
+ },
  "1ac44b9a792a": {
   "en": "Walk through the towns of Vraki",
   "t": "Pasea por las ciudades de Vraki"
@@ -67,6 +71,14 @@
   "en": "Walk through the towns of Vraki, the world of #HusbandOutWorld, in first person. A small 3D engine in Rust that raises every street and house from the maps of Vraki Atlas.",
   "t": "Pasea en primera persona por las ciudades de Vraki, el mundo de #HusbandOutWorld. Un pequeño motor 3D en Rust que levanta cada calle y cada casa a partir de los mapas de Vraki Atlas."
  },
+ "5e0473f0d205": {
+  "en": "Two high spires of red stone that throw hot water into the air, in a pond with yellow steps",
+  "t": "Dos agujas altas de piedra roja que lanzan agua caliente al aire, en un estanque con escalones amarillos"
+ },
+ "5faccb69ac03": {
+  "en": "A pasture with a fence in front of a barn, where big Woolies with brown fleece and long horns graze",
+  "t": "Un prado cercado delante de un granero, donde pastan Woolies grandes de lana marrón y cuernos largos"
+ },
  "66735ce6be30": {
   "en": "See the maps in Vraki Atlas",
   "t": "Ver los mapas en Vraki Atlas"
@@ -111,6 +123,10 @@
   "en": "Fall in Freeish",
   "t": "Otoño en Freeish"
  },
+ "a0e4189a1407": {
+  "en": "The Woolies of Gandew",
+  "t": "Los Woolies de Gandew"
+ },
  "a143c2294b6d": {
   "en": "Sanbi at night",
   "t": "Sanbi de noche"
@@ -123,6 +139,10 @@
   "en": "<strong>Checked before it ships.</strong> The tests walk through every open door and back out again, and climb the stairs of every castle, palace and embassy.",
   "t": "<strong>Comprobado antes de publicarse.</strong> Las pruebas entran y salen por cada puerta abierta, y suben las escaleras de cada castillo, palacio y embajada."
  },
+ "abb2c957b02f": {
+  "en": "Stone domes with a fire behind every opening and smoke above them, in the green light of the moon",
+  "t": "Cúpulas de piedra con fuego detrás de cada abertura y humo encima, a la luz verde de la luna"
+ },
  "b3c3c4e190e5": {
   "en": "Sanbi Castle behind its wall and Sanbi's Fountain, with people in the square",
   "t": "El castillo de Sanbi tras su muralla y la Fuente de Sanbi, con gente en la plaza"
@@ -130,6 +150,10 @@
  "bf47ba9c1b24": {
   "en": "Sanbi",
   "t": "Sanbi"
+ },
+ "c3a1c568c865": {
+  "en": "The fireplaces of Blood City",
+  "t": "Los hogares de la Ciudad de Blood"
  },
  "c60f2f817f12": {
   "en": "Source on GitHub",

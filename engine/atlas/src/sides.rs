@@ -9,7 +9,7 @@ use serde::{Deserialize, Serialize};
 pub struct Side {
     /// Its id.
     pub id: String,
-    /// What it shows: `floor`, `tower`, `embassy`, `grounds` and others.
+    /// What it shows: `floor`, `tower`, `embassy`, `grounds`, `outside` and others.
     pub side: String,
     /// The floor's name.
     #[serde(default)]
@@ -144,7 +144,7 @@ pub struct Sides {
 }
 
 impl Sides {
-    /// Reads the file, and keeps what is inside of a building.
+    /// Reads the file, and keeps what is inside of a building or before a town's mountain.
     pub fn read(file: &str, text: &str) -> Result<Sides, Refused> {
         let mut all: Sides = match serde_json::from_str(text) {
             Ok(all) => all,
@@ -169,7 +169,7 @@ impl Sides {
         let kept = |id: &str| {
             let side = all.sides.iter().find(|s| s.id == id);
             side.is_some_and(|s| {
-                ["floor", "tower", "embassy", "grounds"].contains(&s.side.as_str())
+                ["floor", "tower", "embassy", "grounds", "outside"].contains(&s.side.as_str())
             })
         };
         let views: Vec<String> = all.sides.iter().map(|s| s.id.clone()).collect();

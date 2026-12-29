@@ -14,7 +14,9 @@ Nothing yet: Sundeath stood in the open, with sun, rain and palms. The World Lor
 
 ## What was chosen
 
-The Atlas's cavern. `cave` in `drafts/pixel.json` says which town has one, so a second one needs no code. The rock begins about 30 metres from a street or right behind the last house, as on the Atlas's picture. All roads end at the main door, and the Pathway begins there (`drafts/sides.json`).
+The Atlas's cavern. `cave` in `drafts/pixel.json` says which town has one, so a second one needs no code. The rock begins about 30 metres from a street or right behind the last house, as on the Atlas's picture. The Pathway begins at the main door (`drafts/sides.json`).
+
+Since 2026-12-29 that door leads out, to the front of the mountain in the desert, as the Atlas draws it from the outside. The roads to other places end there.
 
 ## What is this engine's own
 
@@ -23,9 +25,11 @@ The Atlas's cavern. `cave` in `drafts/pixel.json` says which town has one, so a 
 - The size of the main door, 30 metres wide and 25 high.
 - That it is as light at noon as at midnight, by lamps alone.
 - That everybody may walk everywhere. Non-citizens may only use the Pathway in the World Lore.
+- How high the mountain is: 250 metres over the door, and 90 at least. How large the holes, the wall and the beasts are, and how far one can go into the desert.
+- That one still begins inside, although whoever comes by a road comes to the desert first.
 - How the Trial Center looks: an arena with five rows of seats. The Atlas draws it as a round one, too.
 
 ## What would change it
 
 - The Atlas or the World Lore says how high the cavern is, or how light.
-- Walking outside: then the door opens, and the mountain's front stands in the desert.
+- The Atlas gets a view of the outside from above.

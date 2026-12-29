@@ -19,6 +19,10 @@
   "en": "Previous photo",
   "t": "Photo précédente"
  },
+ "09e83df7010b": {
+  "en": "Main door",
+  "t": "Porte principale"
+ },
  "0a641f9efdd0": {
   "en": "Elevator to %",
   "t": "Ascenseur vers %"
@@ -230,6 +234,10 @@
  "924014334e32": {
   "en": "Ride down on the zip line: %",
   "t": "Descendre par la tyrolienne : %"
+ },
+ "9249c82d0f9e": {
+  "en": "Out of the mountain",
+  "t": "Sortir de la montagne"
  },
  "93d57f40c99a": {
   "en": "In from the terrace: %",

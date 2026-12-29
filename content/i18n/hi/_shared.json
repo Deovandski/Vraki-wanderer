@@ -19,6 +19,10 @@
   "en": "Previous photo",
   "t": "पिछली फ़ोटो"
  },
+ "09e83df7010b": {
+  "en": "Main door",
+  "t": "मुख्य द्वार"
+ },
  "0a641f9efdd0": {
   "en": "Elevator to %",
   "t": "% के लिए लिफ़्ट"
@@ -230,6 +234,10 @@
  "924014334e32": {
   "en": "Ride down on the zip line: %",
   "t": "ज़िप लाइन से नीचे जाएँ: %"
+ },
+ "9249c82d0f9e": {
+  "en": "Out of the mountain",
+  "t": "पहाड़ से बाहर"
  },
  "93d57f40c99a": {
   "en": "In from the terrace: %",

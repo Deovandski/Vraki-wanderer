@@ -1825,6 +1825,13 @@ mod tests {
             Stand::Sight(town::Sight::LineEnd),
             Stand::Sight(town::Sight::Tent),
             Stand::Sight(town::Sight::Campfire),
+            Stand::Sight(town::Sight::Slope { n: 3 }),
+            Stand::Sight(town::Sight::Hole),
+            Stand::Sight(town::Sight::OpenGate),
+            Stand::Sight(town::Sight::MudWall),
+            Stand::Sight(town::Sight::Guardhouse),
+            Stand::Sight(town::Sight::MudBeast),
+            Stand::Sight(town::Sight::Cactus),
             Stand::Sight(town::Sight::Ballista),
             Stand::Sprite(Sprite::Pine),
         ] {

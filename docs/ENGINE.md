@@ -155,9 +155,13 @@ The Atlas draws Waterfall's cliff from the front, as a wide strip between the up
 
 ## Sundeath
 
-Sundeath lies inside its mountain: [decision 13](decisions/13-sundeath-lies-under-its-mountain.md). `town/src/cavern.rs` measures how far every spot is from the streets and the houses, turns the rest into rock, and stands a wall along the edge and a roof over it. Both are ordinary things, so the painters know nothing of it. `Town::cave` says that there is neither sky nor weather anywhere in the town. The roads end at the main door, and the two public ways that begin there, the Pathway, come from `drafts/sides.json`.
+Sundeath lies inside its mountain: [decision 13](decisions/13-sundeath-lies-under-its-mountain.md). `town/src/cavern.rs` measures how far every spot is from the streets and the houses, turns the rest into rock, and stands a wall along the edge and a roof over it. Both are ordinary things, so the painters know nothing of it. `Town::cave` says that there is neither sky nor weather anywhere in the town. The two public ways that begin at the main door, the Pathway, come from `drafts/sides.json`.
 
 ![Sundeath](pictures/sundeath.png)
+
+Through the door one comes out before the mountain (`town/src/outside.rs`), where the roads to other places end. What stands there is the Atlas's second view of Sundeath: the two holes of the Pathway, the wall with the open door, a house at each end of it, and four beasts of mud with eyes of Fost stone. The Atlas draws it from the front, so where things are to the left and to the right is its own, and how far apart and how large they are is this engine's. It lies on the same ground as the town, right before the door, and `Town::before_the_mountain` says who is there: they have a sky and weather, and `Town::hides` keeps the town from being painted for them. The minimap shows the engine's own map there, because the Atlas's picture of the town ends at the door.
+
+![The front of the mountain, the larger hole, the way out through the open door, and the wall at night](pictures/outside.png)
 
 ## Boats and elevators
 

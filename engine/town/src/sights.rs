@@ -71,6 +71,25 @@ pub enum Sight {
     Spray,
     /// A cloud beyond the edge.
     Cloud,
+    /// A piece of the front of the mountain that Sundeath lies in, so many to the left of the main door.
+    Slope {
+        /// Which piece it is.
+        n: i8,
+    },
+    /// One of the two holes in it.
+    Hole,
+    /// The door in the wall before it: what lies over it, and its two wings, that stand open.
+    OpenGate,
+    /// One of its two pillars.
+    GatePost,
+    /// A piece of that wall.
+    MudWall,
+    /// The house at the end of it.
+    Guardhouse,
+    /// A statue of a beast of the land, "their eyes are pure Fost stone, and their bodies are made from mud" (City.md).
+    MudBeast,
+    /// A cactus.
+    Cactus,
     /// Gandew's ballista. It aims at what lies in front of it.
     Ballista,
 }
@@ -101,6 +120,13 @@ impl Sight {
             Sight::Cloud => "a cloud",
             Sight::Fence => "a fence",
             Sight::Vines => "Rakuja vines",
+            Sight::Slope { .. } => "the front of the mountain",
+            Sight::Hole => "a way into the mountain",
+            Sight::OpenGate | Sight::GatePost => "the main door",
+            Sight::MudWall => "the wall before the mountain",
+            Sight::Guardhouse => "a guard house",
+            Sight::MudBeast => "a beast of mud with eyes of Fost stone",
+            Sight::Cactus => "a cactus",
             Sight::Ballista => "a ballista",
         }
     }
@@ -112,6 +138,12 @@ impl Sight {
             Sight::Ledges
                 | Sight::Blocks
                 | Sight::GreatBrunto
+                | Sight::Slope { .. }
+                | Sight::Hole
+                | Sight::GatePost
+                | Sight::MudWall
+                | Sight::Guardhouse
+                | Sight::MudBeast
                 | Sight::Tent
                 | Sight::Ballista
                 | Sight::Barn

@@ -7,6 +7,7 @@ use crate::falls;
 use crate::geometry::{V2, gap, inside, middle, nearest_on, walk};
 use crate::ground::{Ground, Kind, distances};
 use crate::line::{self, Line};
+use crate::outside::Outside;
 use crate::passage::Passage;
 use crate::people::{Path, Person};
 use crate::plan::Plan;
@@ -14,7 +15,8 @@ use crate::rooms::{self, Room};
 use crate::solid::Solids;
 use crate::thing::{Building, Roof, Source, SourceId, Sprite, Stand, Thing, Wall};
 use crate::{
-    Dice, boats, cavern, city, insides, lamps, lookouts, plants, quarters, stings, terraces,
+    Dice, boats, cavern, city, insides, lamps, lookouts, outside, plants, quarters, stings,
+    terraces,
 };
 use atlas::{Layout, Look, Looks, Origin, Part, Refused, Scenery, Sides, View};
 use std::collections::HashMap;
@@ -105,6 +107,8 @@ pub struct Town {
     pub(crate) bathers: Vec<Person>,
     /// Are they there in every season, and not only in summer?
     pub(crate) bathes_all_year: bool,
+    /// What is before the mountain that it lies in.
+    pub(crate) outside: Option<Outside>,
     /// Its zip line.
     pub(crate) line: Option<Line>,
 }
@@ -269,8 +273,9 @@ pub(crate) struct Raising<'a> {
     pub(crate) bathers: Vec<Person>,
     /// Are they there in every season, and not only in summer?
     pub(crate) bathes_all_year: bool,
-    /// Ground that no house may take, and how far around it.
+    pub(crate) outside: Option<Outside>,
     pub(crate) line: Option<Line>,
+    /// Ground that no house may take, and how far around it.
     pub(crate) kept: Vec<(V2, f32)>,
 }
 
@@ -309,12 +314,22 @@ pub fn raise(layout: &Layout, view: Option<&View>, country: &Country) -> Result<
         let far = t.reach() + 12.0;
         (low, high) = ([-far, -far], [far, far]);
     }
+    let look = country.looks.of(&layout.id);
+    if look.cave
+        && let Some(gate) = cavern::door(&country.sides, &layout.id, &plan)
+    {
+        // Before the mountain one can go farther.
+        let into = cavern::inward(gate);
+        for i in 0..2 {
+            low[i] -= outside::FARTHER * into[i].max(0.0);
+            high[i] += outside::FARTHER * (-into[i]).max(0.0);
+        }
+    }
     let long = (high[0] - low[0]).max(high[1] - low[1]);
     let cell = (if village { 0.75 } else { 1.0f32 })
         .max((long / (ENOUGH_CELLS - 1.0)).min(LARGEST_CELL))
         .max(long / (MOST_CELLS - 1.0));
 
-    let look = country.looks.of(&layout.id);
     let mut roofs: Vec<Roof> = look.roofs.iter().filter_map(|r| Roof::named(r)).collect();
     if roofs.is_empty() {
         roofs = vec![Roof::Blue, Roof::Brown, Roof::Slate];
@@ -339,6 +354,7 @@ pub fn raise(layout: &Layout, view: Option<&View>, country: &Country) -> Result<
         routes: Vec::new(),
         bathers: Vec::new(),
         bathes_all_year: false,
+        outside: None,
         line: None,
     };
     let from_map = r.rule(
@@ -372,7 +388,7 @@ pub fn raise(layout: &Layout, view: Option<&View>, country: &Country) -> Result<
     }
     stings::grow(&mut r);
     if r.look.cave {
-        cavern::close(&mut r, &spots);
+        cavern::close(&mut r, &mut spots);
     } else {
         plants::plant(&mut r);
     }
@@ -417,6 +433,23 @@ impl Raising<'_> {
 
     pub(crate) fn source_of(&self, id: SourceId) -> Source {
         self.sources[id as usize].clone()
+    }
+
+    /// A source for what the Atlas shows on a second view of the place.
+    pub(crate) fn item_of_side(&mut self, view: &str, label: &str) -> SourceId {
+        let side = self.sides.side(view);
+        self.add_source(Source {
+            part: None,
+            item: view.into(),
+            label: label.into(),
+            origin: Origin {
+                line: side.map_or(0, |s| s.line),
+                basis: String::new(),
+                source: side.map(|s| s.source.clone()).unwrap_or_default(),
+            },
+            rule: Some("how large it is, and how far apart things stand"),
+            file: Some("drafts/sides.json"),
+        })
     }
 
     pub(crate) fn item(
@@ -1524,8 +1557,15 @@ impl Raising<'_> {
         if let Some(view) = falls::view(self, solids) {
             return view;
         }
-        let elsewhere = |kind: &str| boats::KINDS.contains(&kind) || kind == "lighthouse";
-        let sights = spots.iter().filter(|s| !elsewhere(&s.kind));
+        let elsewhere = |kind: &str| {
+            boats::KINDS.contains(&kind) || ["lighthouse", "main-door"].contains(&kind)
+        };
+        // Nor does a town begin at an ordinary house, only because one looks at that from a spot of its own.
+        let house = |s: &Mark| {
+            let what = self.things.iter().find(|t| t.source == s.source);
+            what.is_some_and(|t| matches!(t.stand, Stand::Building(_)))
+        };
+        let sights = spots.iter().filter(|s| !elsewhere(&s.kind) && !house(s));
         if let Some((from, sight)) = sights.into_iter().find_map(|s| s.begin) {
             return (from, (sight[0] - from[0]).atan2(from[1] - sight[1]));
         }
@@ -1579,19 +1619,18 @@ impl Raising<'_> {
                 ..m
             })
             .collect();
-        let gate = cavern::gate(&self);
         let exits: Vec<(V2, &atlas::Exit)> = layout
             .exits
             .iter()
             .filter(|e| e.kind != "village")
             .map(|e| {
                 let mut at = self.plan.ground(e.at);
-                // Every road to a town in a mountain ends inside it.
+                // Every road to Gandew ends inside its mountain, and those to Sundeath before it.
                 if let Some(t) = &self.plan.terraces {
                     at = t.door(at);
                 }
-                if let Some(gate) = gate {
-                    at = gate;
+                if let Some(end) = self.outside.as_ref().and_then(|o| o.end(&e.id)) {
+                    at = end;
                 }
                 // A boat leaves from the end of the nearest street, not from the water the layout marks. So does a road
                 // that crosses a lake, like the one from Sweetlake to Blood.
@@ -1660,6 +1699,7 @@ impl Raising<'_> {
             routes: self.routes,
             bathers: self.bathers,
             bathes_all_year: self.bathes_all_year,
+            outside: self.outside,
             line: self.line,
         }
     }

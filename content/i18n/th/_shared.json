@@ -19,6 +19,10 @@
   "en": "Previous photo",
   "t": "รูปก่อนหน้า"
  },
+ "09e83df7010b": {
+  "en": "Main door",
+  "t": "ประตูหลัก"
+ },
  "0a641f9efdd0": {
   "en": "Elevator to %",
   "t": "ลิฟต์ไป %"
@@ -230,6 +234,10 @@
  "924014334e32": {
   "en": "Ride down on the zip line: %",
   "t": "โหนสลิงลงไป: %"
+ },
+ "9249c82d0f9e": {
+  "en": "Out of the mountain",
+  "t": "ออกจากภูเขา"
  },
  "93d57f40c99a": {
   "en": "In from the terrace: %",

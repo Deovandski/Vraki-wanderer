@@ -65,7 +65,9 @@ impl Scene {
                 // No square has things from two parts of a town in it, so its first one speaks for all.
                 let first = self.squares[&(*i, *j)][0];
                 let t = &self.town.things[first as usize];
+                let mid = [middle(*i), middle(*j)];
                 self.town.plan.in_reach(here, [t.x, t.z])
+                    && !self.town.hides(here, mid, SQUARE / 2.0)
                     && camera.sees(middle(*i), middle(*j), REACH)
             })
             .map(|s| ((s.0 - cx).pow(2) + (s.1 - cz).pow(2), s))

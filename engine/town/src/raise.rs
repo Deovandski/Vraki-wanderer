@@ -1560,7 +1560,12 @@ impl Raising<'_> {
         let elsewhere = |kind: &str| {
             boats::KINDS.contains(&kind) || ["lighthouse", "main-door"].contains(&kind)
         };
-        let sights = spots.iter().filter(|s| !elsewhere(&s.kind));
+        // Nor does a town begin at an ordinary house, only because one looks at that from a spot of its own.
+        let house = |s: &Mark| {
+            let what = self.things.iter().find(|t| t.source == s.source);
+            what.is_some_and(|t| matches!(t.stand, Stand::Building(_)))
+        };
+        let sights = spots.iter().filter(|s| !elsewhere(&s.kind) && !house(s));
         if let Some((from, sight)) = sights.into_iter().find_map(|s| s.begin) {
             return (from, (sight[0] - from[0]).atan2(from[1] - sight[1]));
         }

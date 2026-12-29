@@ -396,4 +396,8 @@ fn one_bathes_at_the_resort_all_year() {
     let wings = wings.filter(|t| matches!(t.stand, Stand::Building(_)));
     assert_eq!(wings.count(), 3);
     assert!(town.rooms.iter().any(|r| r.id == resort.id));
+    // One looks at it from its gate, but a walk through Flatland still begins on one of the town's streets.
+    let (gate, _) = town.visit(&resort.id).unwrap();
+    let far = (gate[0] - town.start.0[0]).hypot(gate[1] - town.start.0[1]);
+    assert!(far > 200.0, "{far} m from the resort");
 }

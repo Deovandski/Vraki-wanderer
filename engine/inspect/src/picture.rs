@@ -106,6 +106,7 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
     let summer = season == Season::Summer;
     let bathers = scene.town.bathers(here, 160.0, env("HOUR", 12.0), summer);
     moving.bathing(bathers, [x, z]);
+    moving.watching(&scene.town.crowd(here, 160.0, env("HOUR", 12.0)), [x, z]);
     if let Some(line) = scene.town.line() {
         let riders = scene.town.riders(seconds, env("HOUR", 12.0));
         moving.zip_line(line, &riders, camera.eye, camera.far);

@@ -57,6 +57,8 @@ fn every_town_has_its_own_sights() {
         ("sundeath", Sight::MudSayna, 2),
         ("forway", Sight::Outfall, 1),
         ("forway", Sight::Rod, 3),
+        ("forway", Sight::Arcade, 15),
+        ("sundeath", Sight::Arcade, 0),
         ("sanbi", Sight::Geyser, 0),
     ] {
         let town = town(id);
@@ -544,4 +546,30 @@ fn only_forway_has_guards_and_a_sewer() {
     let people = town.people(town.start.0, 500.0, 0.0, 12.0);
     assert!(people.iter().all(|p| p.look != GUARD));
     assert!(town.ground.kinds.iter().all(|k| *k != Kind::Sewage));
+}
+
+#[test]
+fn a_crowd_comes_to_the_arenas_by_day_and_one_can_walk_in() {
+    for (id, spot, least) in [
+        ("forway", "forway-lonida-stadium", 300),
+        ("sundeath", "sundeath-trial-center", 80),
+    ] {
+        let town = town(id);
+        let (at, yaw) = town.visit(spot).unwrap();
+        assert!(town.ground.at(at[0], at[1]).walkable());
+        let crowd = town.crowd(at, 160.0, 12.0);
+        assert!(crowd.len() > least, "{id}: {}", crowd.len());
+        assert!(town.crowd(at, 160.0, 2.0).is_empty());
+        // Everybody sits on a row, and nobody floats above the highest.
+        assert!(crowd.iter().all(|g| (0.5..11.5).contains(&g.up)));
+        // From the gate to where one looks from, nothing is in the way.
+        for far in 0..20u8 {
+            let far = f32::from(far);
+            let p = [at[0] - yaw.sin() * far, at[1] + yaw.cos() * far];
+            assert!(town.solids.clear(p, 0.4), "{id}: {far} metres back");
+        }
+        // A town doesn't begin in its arena.
+        let (start, _) = town.start;
+        assert!((start[0] - at[0]).hypot(start[1] - at[1]) > 60.0);
+    }
 }

@@ -1,6 +1,7 @@
 //! Raises a town: lays its ground, stands its buildings up, and remembers where each came from.
 
 use crate::animals::Herd;
+use crate::arena::{Guest, STADIUM, TRIAL_CENTER};
 use crate::crossings::Route;
 use crate::dice::Drift;
 use crate::falls;
@@ -110,6 +111,8 @@ pub struct Town {
     pub(crate) visitors: Vec<Person>,
     /// The guards who stand somewhere at every hour.
     pub(crate) posts: Vec<Person>,
+    /// Who comes to an arena.
+    pub(crate) crowd: Vec<Guest>,
     /// Are they there in every season, and not only in summer?
     pub(crate) bathes_all_year: bool,
     /// Where White Roundies lie in winter.
@@ -280,6 +283,7 @@ pub(crate) struct Raising<'a> {
     pub(crate) bathers: Vec<Person>,
     pub(crate) visitors: Vec<Person>,
     pub(crate) posts: Vec<Person>,
+    pub(crate) crowd: Vec<Guest>,
     /// Are they there in every season, and not only in summer?
     pub(crate) bathes_all_year: bool,
     pub(crate) outside: Option<Outside>,
@@ -364,6 +368,7 @@ pub fn raise(layout: &Layout, view: Option<&View>, country: &Country) -> Result<
         bathers: Vec::new(),
         visitors: Vec::new(),
         posts: Vec::new(),
+        crowd: Vec::new(),
         bathes_all_year: false,
         outside: None,
         line: None,
@@ -1103,6 +1108,12 @@ impl Raising<'_> {
                     (door, Some((from, seen)))
                 }
                 Place::EndLake => (at, self.end_lake(at, source)),
+                Place::Arena | Place::Stadium => {
+                    let grand = matches!(what, Place::Stadium);
+                    let arena = if grand { &STADIUM } else { &TRIAL_CENTER };
+                    let (door, from, seen) = self.arena(arena, at, source);
+                    (door, Some((from, seen)))
+                }
                 Place::Resort => {
                     let front = self.stand_place(what, at, source, roof, &p.id);
                     let house = self.things.iter().find(|t| t.source == source);
@@ -1161,7 +1172,7 @@ impl Raising<'_> {
             });
         };
         match what {
-            Place::Nothing | Place::EndLake => at,
+            Place::Nothing | Place::EndLake | Place::Arena | Place::Stadium => at,
             Place::SanbiCastle => at,
             Place::Market => {
                 const STALLS: [V2; 5] = [
@@ -1292,31 +1303,6 @@ impl Raising<'_> {
                 // keeps its spot in the water. Its height is this engine's.
                 push(self, Stand::Hive, at, 15.0, 15.0, 0.0, 26.0);
                 [at[0], at[1] + 10.0]
-            }
-            Place::Arena => {
-                /// How far the lowest and the highest row are from the middle.
-                const ROWS: [f32; 2] = [18.0, 34.0];
-                const PARTS: u8 = 16;
-                let at = self.settle(at, ROWS[1]);
-                let (turn, v) = self.facing(at);
-                let part = std::f32::consts::TAU / f32::from(PARTS);
-                let wide = 2.0 * ROWS[1] * (part / 2.0).tan();
-                let floor = (0..PARTS).map(|k| (f32::from(k) * part).sin_cos());
-                let floor: Vec<V2> = floor
-                    .map(|(s, c)| [at[0] + s * ROWS[0], at[1] + c * ROWS[0]])
-                    .collect();
-                self.lay_area(source, &floor, Kind::Paving, &|k| !k.wet());
-                // One part is left out: the way in, on the side of the street.
-                for k in 1..PARTS {
-                    let turn = turn + f32::from(k) * part;
-                    let far = (ROWS[0] + ROWS[1]) / 2.0;
-                    let m = [at[0] + turn.sin() * far, at[1] - turn.cos() * far];
-                    let deep = ROWS[1] - ROWS[0];
-                    let inward = turn + std::f32::consts::PI;
-                    push(self, Stand::Seats, m, wide, deep, inward, 7.5);
-                }
-                let out = ROWS[1] + 4.0;
-                [at[0] + v[0] * out, at[1] + v[1] * out]
             }
             Place::Pyramid => {
                 const WIDE: f32 = 46.0;
@@ -1591,13 +1577,13 @@ impl Raising<'_> {
         let elsewhere = |kind: &str| {
             boats::KINDS.contains(&kind) || ["lighthouse", "main-door"].contains(&kind)
         };
-        // Nor does a town begin at an ordinary house or at its sewer, only because one looks at that from a spot of its own.
+        // Nor does a town begin at an ordinary house, in its arena or at its sewer, only because one looks at that from a spot of its own.
         let house = |s: &Mark| {
             let what = self.things.iter().find(|t| t.source == s.source);
             what.is_some_and(|t| {
                 matches!(
                     t.stand,
-                    Stand::Building(_) | Stand::Sight(crate::Sight::Outfall)
+                    Stand::Building(_) | Stand::Seats | Stand::Sight(crate::Sight::Outfall)
                 )
             })
         };
@@ -1737,6 +1723,7 @@ impl Raising<'_> {
             bathers: self.bathers,
             visitors: self.visitors,
             posts: self.posts,
+            crowd: self.crowd,
             bathes_all_year: self.bathes_all_year,
             beaches,
             outside: self.outside,
@@ -1778,6 +1765,8 @@ fn standing_room(ground: &Ground, solids: &Solids, at: V2) -> V2 {
 enum Place {
     /// Forway's sewer, and the lake that it runs into.
     EndLake,
+    /// Lonida Stadium.
+    Stadium,
     Nothing,
     Market,
     Round {
@@ -1879,6 +1868,7 @@ impl Place {
                 "home" | "house" | "trader" | "food-stall" | "stall" | "tribe-hut" | "hut"
                 | "farm" => house(9.0, 8.0, 1),
                 "factory" | "extractor" => house(26.0, 14.0, 1),
+                "stadium" if id == "lonida-stadium" => Place::Stadium,
                 "stadium" => Place::Arena,
                 // The homestead of the White Bell. Gandew's Tower Training is drawn as a bell too, and is a tower.
                 "bell" if id.starts_with("white-bell") => Place::WhiteBell,

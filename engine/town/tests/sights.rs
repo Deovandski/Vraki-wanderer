@@ -41,6 +41,11 @@ fn every_town_has_its_own_sights() {
         ("flatland", Sight::Spring, 2),
         ("flatland", Sight::Screen, 8),
         ("waterfall", Sight::Porch, 4),
+        ("waterfall", Sight::Cog { teeth: 18 }, 1),
+        ("waterfall", Sight::Smokestack, 2),
+        ("waterfall", Sight::Cakes, 1),
+        ("tolerideme", Sight::ScaleDial, 1),
+        ("tolerideme", Sight::Weight, 2),
         ("flatland", Sight::Mine { cold: false }, 1),
         ("blood", Sight::Fireplace, 5),
         ("blood", Sight::Crane, 4),
@@ -605,4 +610,39 @@ fn one_walks_into_outballs_and_inballs_and_sits_in_hot_water_all_year() {
     }
     let (start, _) = town.start;
     assert!((start[0] - baths.at[0]).hypot(start[1] - baths.at[1]) > 60.0);
+}
+
+#[test]
+fn one_walks_into_the_cake_factory_and_past_the_scale_into_the_300kg_club() {
+    for (id, end, sight, wide) in [
+        ("waterfall", "finger-cake-factory", Sight::CakeSign, 25.0),
+        ("tolerideme", "the-300kg-club", Sight::ScalePlate, 18.0),
+    ] {
+        let town = town(id);
+        let spot = town.spots.iter().find(|s| s.id.ends_with(end)).unwrap();
+        let house = town.things.iter().find(|t| t.source == spot.source);
+        let house = house.unwrap();
+        assert!(matches!(house.stand, Stand::Building(b) if b.door == 0));
+        assert!(house.w > wide, "{id}: {}", house.w);
+        // The way from where one arrives up to the door is free, and behind it is a room.
+        let (from, _) = town.visit(&spot.id).unwrap();
+        for n in 0..=20u8 {
+            let on = f32::from(n) / 20.0;
+            let p = [0, 1].map(|i| from[i] + (spot.at[i] - from[i]) * on);
+            assert!(town.ground.at(p[0], p[1]).walkable(), "{id}: {p:?}");
+            assert!(town.solids.clear(p, 0.35), "{id}: {p:?}");
+        }
+        assert!(town.enter(&spot.id).is_some());
+        // Nothing of it stands in the water or in a street.
+        let own = town.things.iter().filter(|t| t.source == spot.source);
+        for t in own {
+            let kind = town.ground.at(t.x, t.z);
+            assert!(!kind.wet() && kind != Kind::Street, "{id}: {t:?}");
+        }
+        // One can stand on the scale, and walk under the sign.
+        let it = sights(&town).into_iter().find(|s| s.0 == sight).unwrap().1;
+        assert!(town.solids.clear([it.x, it.z], 0.1) || sight == Sight::CakeSign);
+        let (start, _) = town.start;
+        assert!((start[0] - spot.at[0]).hypot(start[1] - spot.at[1]) > 60.0);
+    }
 }

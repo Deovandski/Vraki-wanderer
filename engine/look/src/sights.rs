@@ -118,11 +118,21 @@ pub enum Stuff {
     InBanner,
     /// Soap.
     Soap,
+    /// `works.rs`, from here on: dark iron.
+    Iron,
+    /// The front of a weight, that says how heavy it is.
+    Heavy,
+    /// The dial of a scale.
+    Dial,
+    /// The sign of a bakery of finger cakes.
+    CakeSign,
+    /// Eight trays of them.
+    Trays,
 }
 
 impl Stuff {
     /// How many there are.
-    pub const COUNT: usize = Stuff::Soap as usize + 1;
+    pub const COUNT: usize = Stuff::Trays as usize + 1;
 }
 
 /// How far from the eye something still rises.
@@ -195,6 +205,14 @@ impl Mesh {
             Sight::Screen => self.screen(t),
             Sight::BathGate { inner } => self.bath_gate(t, inner),
             Sight::Soap => self.soap(t),
+            Sight::Cog { .. } => self.cog(t),
+            Sight::Smokestack => self.smokestack(t),
+            Sight::CakeSign => self.cake_sign(t),
+            Sight::Cakes => self.cakes(t),
+            Sight::Sacks => self.sacks(t),
+            Sight::ScalePlate => self.scale_plate(t),
+            Sight::ScaleDial => self.scale_dial(t),
+            Sight::Weight => self.weight(t),
         }
     }
 
@@ -253,6 +271,10 @@ impl Mesh {
                     self.high_clouds(t, seconds);
                     let foot = Own::of(t).at(0.0, 9.0);
                     self.puffs(t, foot, [0.0, 26.0], 6.0, wind, seconds);
+                }
+                Sight::Cog { teeth } => self.turning_cog(t, teeth, seconds),
+                Sight::Smokestack => {
+                    self.puffs(t, m, [t.high, 13.0], t.w * 0.45, wind, seconds);
                 }
                 Sight::Spray => self.puffs(t, m, [0.0, 15.0], 4.5, wind, seconds),
                 Sight::Cloud => self.low_cloud(t, seconds),

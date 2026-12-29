@@ -25,6 +25,7 @@ mod scene;
 mod seasons;
 mod sights;
 mod textures;
+mod works;
 
 pub use air::Air;
 pub use camera::Camera;

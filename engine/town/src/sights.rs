@@ -126,6 +126,25 @@ pub enum Sight {
     },
     /// A table with soap that is shaped like balls.
     Soap,
+    /// `works.rs`: a cog on the front of Waterfall's Finger Cake Factory. It turns.
+    Cog {
+        /// How many teeth it has.
+        teeth: u8,
+    },
+    /// One of its chimneys.
+    Smokestack,
+    /// The sign over its door.
+    CakeSign,
+    /// A table with trays of finger cakes.
+    Cakes,
+    /// Sacks of flour.
+    Sacks,
+    /// The plate of the scale before Tolerideme's 300kg Club. One can stand on it.
+    ScalePlate,
+    /// Its dial, on a post.
+    ScaleDial,
+    /// A weight of iron.
+    Weight,
 }
 
 impl Sight {
@@ -176,6 +195,13 @@ impl Sight {
             Sight::BathGate { inner: false } => "the gate of OutBalls",
             Sight::BathGate { inner: true } => "the gate of InBalls",
             Sight::Soap => "ball-shaped soap",
+            Sight::Cog { .. } => "a cog",
+            Sight::Smokestack => "a chimney",
+            Sight::CakeSign => "the sign of the Finger Cake Factory",
+            Sight::Cakes => "finger cakes",
+            Sight::Sacks => "sacks of flour",
+            Sight::ScalePlate | Sight::ScaleDial => "a scale",
+            Sight::Weight => "a weight of 300 kg",
         }
     }
 
@@ -220,6 +246,13 @@ impl Sight {
                 | Sight::Stage
                 | Sight::Screen
                 | Sight::Soap
+                | Sight::Cog { .. }
+                | Sight::CakeSign
+                | Sight::Cakes
+                | Sight::Sacks
+                | Sight::ScalePlate
+                | Sight::ScaleDial
+                | Sight::Weight
         )
     }
 
@@ -237,6 +270,8 @@ impl Sight {
                 | Sight::Cloud
                 | Sight::Outfall
                 | Sight::Spring
+                | Sight::Smokestack
+                | Sight::Cog { .. }
         )
     }
 }

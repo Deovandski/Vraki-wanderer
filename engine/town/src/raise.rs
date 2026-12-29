@@ -1225,6 +1225,14 @@ impl Raising<'_> {
                 let roof = roof.unwrap_or(self.roofs[0]);
                 self.white_bell(at, source, roof)
             }
+            Place::CakeFactory => {
+                let roof = roof.unwrap_or(self.roofs[0]);
+                self.cake_factory(at, source, roof)
+            }
+            Place::HeavyClub => {
+                let roof = roof.unwrap_or(self.roofs[0]);
+                self.heavy_club(at, source, roof)
+            }
             Place::Camp => self.camp(at, source),
             Place::Line => self.spur(at, source),
             Place::DeltaBar => self.delta_bar(at, source),
@@ -1820,6 +1828,9 @@ enum Place {
     /// `monuments.rs`.
     TriangleHall,
     WhiteBell,
+    /// `works.rs`.
+    CakeFactory,
+    HeavyClub,
     /// `crossings.rs`.
     DeltaBar,
     /// `line.rs`.
@@ -1871,6 +1882,9 @@ impl Place {
                 "grand-hall" => Place::GrandHall,
                 "hot-pit" | "warm-pit" | "snow-pit" | "pit" => Place::Pit,
                 "castle" | "moody" => house(56.0, 30.0, 5),
+                // The Atlas draws both as halls, and the World Lore says what they are.
+                "hall" if id == "finger-cake-factory" => Place::CakeFactory,
+                "hall" if id == "the-300kg-club" => Place::HeavyClub,
                 "workshop" | "lender" | "restaurant" | "scientist" | "tailor" | "hall" => {
                     house(13.0, 10.0, 2)
                 }

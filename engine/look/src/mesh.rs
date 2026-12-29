@@ -1817,6 +1817,14 @@ mod tests {
             Stand::Sight(town::Sight::Screen),
             Stand::Sight(town::Sight::BathGate { inner: true }),
             Stand::Sight(town::Sight::Soap),
+            Stand::Sight(town::Sight::Cog { teeth: 18 }),
+            Stand::Sight(town::Sight::Smokestack),
+            Stand::Sight(town::Sight::CakeSign),
+            Stand::Sight(town::Sight::Cakes),
+            Stand::Sight(town::Sight::Sacks),
+            Stand::Sight(town::Sight::ScalePlate),
+            Stand::Sight(town::Sight::ScaleDial),
+            Stand::Sight(town::Sight::Weight),
             Stand::Sprite(Sprite::Pine),
         ] {
             let mut m = Mesh::default();

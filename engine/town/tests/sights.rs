@@ -282,8 +282,18 @@ fn one_climbs_the_cliff_walk_past_the_inn() {
     // From the foot one comes to the inn, and from the inn to the city above: "10,764 steps".
     assert!(far(up[0].to.0, inn.at) < 40.0 && far(up[1].at, inn.at) < 40.0);
     assert!(up[1].to.0[1] < inn.at[1] - 300.0);
-    let hours: f32 = up.iter().map(|p| p.hours).sum();
-    assert!((4.0..8.0).contains(&hours), "{hours} hours");
+    // It takes as long as the Atlas says, and the inn is half way.
+    let file = concat!(env!("CARGO_MANIFEST_DIR"), "/../../atlas/world/travel.json");
+    let travel: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(file).unwrap()).unwrap();
+    let mut crossings = travel["crossings"].as_array().unwrap().iter();
+    let walk = crossings.find(|c| c["walk_name"] == "Cliff Walk").unwrap();
+    for (n, half) in [&up, &down].into_iter().enumerate() {
+        let minutes = walk["walk_minutes_to"][n].as_f64().unwrap() as f32;
+        for p in half {
+            assert!((p.hours * 60.0 - minutes / 2.0).abs() < 0.01, "{p:?}");
+        }
+    }
     // Around its ledge there is nothing to stand on, and nobody comes with a boat.
     assert_eq!(town.ground.at(inn.at[0], inn.at[1] + 80.0), Kind::Air);
     assert!(

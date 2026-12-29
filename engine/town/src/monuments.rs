@@ -68,6 +68,15 @@ impl Raising<'_> {
     /// "She has a big well known homestead where some parties occur" (the World Lore, City.md). The Atlas draws a bell. That
     /// it is white and hangs before the house, and how the house looks, is this engine's.
     pub(crate) fn white_bell(&mut self, at: V2, source: SourceId, roof: Roof) -> V2 {
+        let (at, size, turn) = self.homestead(at, source, roof);
+        let bell = beside(at, turn, 0.0, -7.0 * size);
+        self.sight(Sight::WhiteBell, bell, [5.6, 1.8, 6.4], turn, source);
+        beside(at, turn, 0.0, -24.0 * size)
+    }
+
+    /// A great house with two wings and a garden before it. It says where its middle is, how large it is as a part of the
+    /// largest, and which way it is turned. Before the house, from 14 metres to where it begins, is a round place.
+    pub(crate) fn homestead(&mut self, at: V2, source: SourceId, roof: Roof) -> (V2, f32, f32) {
         let (at, r) = self.meadow(at, [28.0, 25.0, 22.0, 18.0]);
         let size = r / 28.0;
         let turn = self.facing(at).0;
@@ -79,7 +88,7 @@ impl Raising<'_> {
             .map(|(s, c)| spot(c * 7.0, s * 7.0 - 7.0))
             .collect();
         self.lay_area(source, &round, Kind::Paving, &|k| !k.wet());
-        // The house first: whoever arrives looks at it, past the bell.
+        // The house first: whoever arrives looks at it.
         for (u, v, w, d, lean, floors) in [
             (0.0, 11.0, 26.0, 11.0, 0.0, 3u8),
             (-17.5, 6.5, 15.0, 9.0, FRAC_PI_2, 2),
@@ -104,8 +113,6 @@ impl Raising<'_> {
                 lot: None,
             });
         }
-        let bell = [5.6, 1.8, 6.4];
-        self.sight(Sight::WhiteBell, spot(0.0, -7.0), bell, turn, source);
         for side in [-1.0, 1.0] {
             for (u, v, sprite, w, high) in [
                 (5.5, -21.0, Sprite::Flowers, 3.0, 1.5),
@@ -129,6 +136,6 @@ impl Raising<'_> {
                 });
             }
         }
-        spot(0.0, -24.0)
+        (at, size, turn)
     }
 }

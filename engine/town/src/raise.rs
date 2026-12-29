@@ -17,8 +17,8 @@ use crate::roundies::{self, Beach};
 use crate::solid::Solids;
 use crate::thing::{Building, Roof, Source, SourceId, Sprite, Stand, Thing, Wall};
 use crate::{
-    Dice, boats, cavern, city, insides, lamps, lookouts, outside, plants, quarters, stings,
-    terraces,
+    Dice, boats, cavern, city, insides, lamps, lookouts, outside, plants, quarters, schools,
+    stings, terraces,
 };
 use atlas::{Layout, Look, Looks, Origin, Part, Refused, Scenery, Sides, View};
 use std::collections::HashMap;
@@ -406,7 +406,7 @@ pub fn raise(layout: &Layout, view: Option<&View>, country: &Country) -> Result<
     if r.look.cave {
         cavern::close(&mut r, &mut spots);
     } else {
-        plants::plant(&mut r);
+        plants::plant(&mut r, &spots);
     }
     Ok(r.finish(spots, from_map))
 }
@@ -1225,6 +1225,11 @@ impl Raising<'_> {
                 let roof = roof.unwrap_or(self.roofs[0]);
                 self.white_bell(at, source, roof)
             }
+            Place::School(n) => self.school(at, source, roof, n),
+            Place::Mansion => {
+                let roof = roof.unwrap_or(self.roofs[0]);
+                self.mansion(at, source, roof)
+            }
             Place::CakeFactory => {
                 let roof = roof.unwrap_or(self.roofs[0]);
                 self.cake_factory(at, source, roof)
@@ -1828,6 +1833,9 @@ enum Place {
     /// `monuments.rs`.
     TriangleHall,
     WhiteBell,
+    /// `schools.rs`: one of Forway's, and that of a guild in Triangle.
+    School(u8),
+    Mansion,
     /// `works.rs`.
     CakeFactory,
     HeavyClub,
@@ -1885,6 +1893,12 @@ impl Place {
                 // The Atlas draws both as halls, and the World Lore says what they are.
                 "hall" if id == "finger-cake-factory" => Place::CakeFactory,
                 "hall" if id == "the-300kg-club" => Place::HeavyClub,
+                "hall" if ["ronaldo-lazyeye", "purple-magina", "angry-jin"].contains(&id) => {
+                    Place::Mansion
+                }
+                "hall" if schools::number(id).is_some() => {
+                    schools::number(id).map_or(ANY, Place::School)
+                }
                 "workshop" | "lender" | "restaurant" | "scientist" | "tailor" | "hall" => {
                     house(13.0, 10.0, 2)
                 }

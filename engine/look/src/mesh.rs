@@ -1825,6 +1825,12 @@ mod tests {
             Stand::Sight(town::Sight::ScalePlate),
             Stand::Sight(town::Sight::ScaleDial),
             Stand::Sight(town::Sight::Weight),
+            Stand::Sight(town::Sight::SchoolSign { n: 5 }),
+            Stand::Sight(town::Sight::Cauldron),
+            Stand::Sight(town::Sight::Cloths { n: 1 }),
+            Stand::Sight(town::Sight::Anvil),
+            Stand::Sight(town::Sight::Dummy),
+            Stand::Sight(town::Sight::FostStone),
             Stand::Sprite(Sprite::Pine),
         ] {
             let mut m = Mesh::default();

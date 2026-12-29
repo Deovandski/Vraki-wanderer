@@ -145,6 +145,24 @@ pub enum Sight {
     ScaleDial,
     /// A weight of iron.
     Weight,
+    /// `schools.rs`: the sign of one of Forway's nine schools, on its post.
+    SchoolSign {
+        /// Which one, from 0: the World Lore's E1 to E9.
+        n: u8,
+    },
+    /// A pot over a fire.
+    Cauldron,
+    /// A line with cloth on it.
+    Cloths {
+        /// Which colours.
+        n: u8,
+    },
+    /// An anvil on its block.
+    Anvil,
+    /// A dummy of straw, to fight against.
+    Dummy,
+    /// A Fost stone on a pedestal.
+    FostStone,
 }
 
 impl Sight {
@@ -202,6 +220,12 @@ impl Sight {
             Sight::Sacks => "sacks of flour",
             Sight::ScalePlate | Sight::ScaleDial => "a scale",
             Sight::Weight => "a weight of 300 kg",
+            Sight::SchoolSign { .. } => "the sign of a school",
+            Sight::Cauldron => "a pot over a fire",
+            Sight::Cloths { .. } => "cloth on a line",
+            Sight::Anvil => "an anvil",
+            Sight::Dummy => "a dummy of straw",
+            Sight::FostStone => "a Fost stone",
         }
     }
 
@@ -253,6 +277,9 @@ impl Sight {
                 | Sight::ScalePlate
                 | Sight::ScaleDial
                 | Sight::Weight
+                | Sight::SchoolSign { .. }
+                | Sight::Cloths { .. }
+                | Sight::Anvil
         )
     }
 
@@ -272,6 +299,7 @@ impl Sight {
                 | Sight::Spring
                 | Sight::Smokestack
                 | Sight::Cog { .. }
+                | Sight::Cauldron
         )
     }
 }

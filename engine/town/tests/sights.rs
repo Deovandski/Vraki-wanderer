@@ -60,6 +60,10 @@ fn every_town_has_its_own_sights() {
         ("triangle", Sight::Triangle, 1),
         ("triangle", Sight::Pillar, 11),
         ("forway", Sight::WhiteBell, 1),
+        ("forway", Sight::Cauldron, 3),
+        ("forway", Sight::Cloths { n: 1 }, 1),
+        ("forway", Sight::Anvil, 3),
+        ("forway", Sight::Dummy, 4),
         ("gandew", Sight::WhiteBell, 0),
         ("sundeath", Sight::MudSayna, 2),
         ("forway", Sight::Outfall, 1),
@@ -644,5 +648,63 @@ fn one_walks_into_the_cake_factory_and_past_the_scale_into_the_300kg_club() {
         assert!(town.solids.clear([it.x, it.z], 0.1) || sight == Sight::CakeSign);
         let (start, _) = town.start;
         assert!((start[0] - spot.at[0]).hypot(start[1] - spot.at[1]) > 60.0);
+    }
+}
+
+#[test]
+fn each_of_forways_nine_schools_has_a_sign_and_an_open_gate() {
+    let town = town("forway");
+    let schools: Vec<_> = town
+        .spots
+        .iter()
+        .filter(|s| s.id.ends_with("-school"))
+        .collect();
+    assert_eq!(schools.len(), 9);
+    let mut signs = vec![];
+    for spot in schools {
+        let own = town.things.iter().filter(|t| t.source == spot.source);
+        let sign = own.clone().find_map(|t| match t.stand {
+            Stand::Sight(Sight::SchoolSign { n }) => Some(n),
+            _ => None,
+        });
+        signs.push(sign.expect(&spot.id));
+        // Nothing of it stands in the water or in a street, and no tree in the way.
+        for t in own {
+            let kind = town.ground.at(t.x, t.z);
+            assert!(!kind.wet() && kind != Kind::Street, "{}: {t:?}", spot.id);
+        }
+        let (from, _) = town.visit(&spot.id).unwrap();
+        for n in 0..=40u8 {
+            let on = f32::from(n) / 40.0;
+            let p = [0, 1].map(|i| from[i] + (spot.at[i] - from[i]) * on);
+            assert!(town.solids.clear(p, 0.35), "{}: {p:?}", spot.id);
+        }
+        assert!(town.enter(&spot.id).is_some(), "{}", spot.id);
+        assert!(town.people(spot.at, 25.0, 0.0, 12.0).len() >= 6);
+    }
+    signs.sort_unstable();
+    assert_eq!(signs, (0..9).collect::<Vec<u8>>());
+}
+
+#[test]
+fn triangles_three_guilds_have_mansions() {
+    let town = town("triangle");
+    let mut roofs = vec![];
+    for id in ["ronaldo-lazyeye", "purple-magina", "angry-jin"] {
+        let spot = town.spots.iter().find(|s| s.id.ends_with(id)).unwrap();
+        let houses: Vec<_> = town
+            .things
+            .iter()
+            .filter(|t| t.source == spot.source)
+            .filter_map(|t| match t.stand {
+                Stand::Building(b) => Some(b),
+                _ => None,
+            })
+            .collect();
+        assert_eq!(houses.len(), 3, "{id}");
+        assert_eq!(houses[0].floors, 3);
+        assert!(!roofs.contains(&houses[0].roof));
+        roofs.push(houses[0].roof);
+        assert!(town.enter(&spot.id).is_some(), "{id}");
     }
 }

@@ -201,6 +201,17 @@ Flatland's two famous bathhouses stand side by side, because the Atlas has one s
 
 ![The factory from the street, its cogs and its cakes, and the club with its scale](pictures/works.png)
 
+## Forway's schools and Triangle's mansions
+
+`town/src/schools.rs` builds both. The Atlas draws them all as ordinary halls.
+
+- **Forway's nine specialized schools** (Education.md, E1 to E9) have a fenced yard each, with a sign, a teacher with pupils by day, and what one learns with: pots over fires, cloth on lines, a crane, desks, a ruin, anvils, dummies of straw, a camp, Fost stones. All of that is this engine's, after the subjects that the World Lore names.
+- **The mansions of Triangle's three guilds** (City.md) are great houses with two wings, like the White Bell's homestead, with a three-sided bed of flowers. Their roofs have the Atlas's colours.
+
+No tree stands between a named house and the spot from where one looks at it (`town/src/plants.rs`).
+
+![Four of the schools, a yard from inside, and a mansion](pictures/schools.png)
+
 ## The arenas
 
 `town/src/arena.rs` builds two of them, with people in the seats by day (`Town::crowd`): how many come goes with the hour, as in the streets.

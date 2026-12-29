@@ -46,6 +46,7 @@ mod raise;
 mod resort;
 mod rooms;
 mod roundies;
+mod schools;
 mod sights;
 mod solid;
 mod stings;

@@ -4,9 +4,9 @@
 //! throws its own dice.
 
 use crate::bruntos::{self, LONLLOW};
-use crate::geometry::{V2, gap};
+use crate::geometry::{V2, gap, nearest_on};
 use crate::ground::Kind;
-use crate::raise::{BODY, Raising};
+use crate::raise::{BODY, Mark, Raising};
 use crate::solid::Solids;
 use crate::thing::{Sprite, Stand, Thing};
 use crate::{Dice, Sight, stings};
@@ -34,7 +34,28 @@ const APART_IN_VILLAGE: f32 = 6.5;
 const APART_IN_CITY: f32 = 8.5;
 const IN_SIGHT_OF_CITY: f32 = 220.0;
 
-pub(crate) fn plant(r: &mut Raising<'_>) {
+/// How wide the view from the street to a named house stays free of trees, on either side.
+const VIEW: f32 = 4.5;
+
+/// What one looks at who arrives at one of the town's own spots, from where to where.
+fn views(r: &Raising<'_>, spots: &[Mark]) -> Vec<[V2; 2]> {
+    spots
+        .iter()
+        .filter_map(|s| {
+            if let Some((from, seen)) = s.begin {
+                return Some([from, seen]);
+            }
+            let house = r.things.iter().find(|t| t.source == s.source)?;
+            let way = [s.at[0] - house.x, s.at[1] - house.z];
+            let long = way[0].hypot(way[1]).max(1e-3);
+            // As far as `Town::visit` goes back.
+            let far = (house.w.max(house.d) * 0.8 + house.high).clamp(12.0, 45.0) + 3.0;
+            Some([s.at, [0, 1].map(|i| s.at[i] + way[i] / long * far)])
+        })
+        .collect()
+}
+
+pub(crate) fn plant(r: &mut Raising<'_>, spots: &[Mark]) {
     let source = r.rule(
         None,
         "trees",
@@ -70,6 +91,7 @@ pub(crate) fn plant(r: &mut Raising<'_>) {
         _ => None,
     }));
     kept.extend(r.line.iter().flat_map(|l| l.low()));
+    let views = views(r, spots);
     let mut trees = vec![];
     for j in 0..(h / apart) as i64 {
         for i in 0..(w / apart) as i64 {
@@ -84,6 +106,12 @@ pub(crate) fn plant(r: &mut Raising<'_>) {
                 continue;
             }
             if kept.iter().any(|(at, far)| gap(*at, [x, z]) < *far) {
+                continue;
+            }
+            if views
+                .iter()
+                .any(|v| nearest_on(v, [x, z]).is_some_and(|n| n.1 < VIEW))
+            {
                 continue;
             }
             if let (Some(far), Some(i)) = (&near_town, r.ground.index(x, z))

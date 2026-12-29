@@ -1,5 +1,5 @@
 {
-  "_about": "The pictures of the walk on the front page and in the README. `npm run pictures` paints them with the engine (tools/pictures.ts). `spot` is where it is painted from, as in the address of the walk (metres east, metres south, degrees); without one it is where a walk through the town begins. `hour` is the time of day, `season` one of the four when it isn't summer, and `seconds` how long the people have been walking. The first picture is also the one that a shared link shows.",
+  "_about": "The pictures of the walk on the front page and in the README. `npm run pictures` paints them with the engine (tools/pictures.ts). `spot` is where it is painted from, as in the address of the walk (metres east, metres south, degrees); without one it is where a walk through the town begins. `hour` is the time of day, `season` one of the four when it isn't summer, `seconds` how long the people have been walking, and `eye` how many metres high the picture is taken when that isn't the height of a person. The first picture is also the one that a shared link shows.",
   "pictures": [
     { "id": "sanbi", "town": "sanbi", "title": "Sanbi", "alt": "Sanbi Castle behind its wall and Sanbi's Fountain, with people in the square" },
     { "id": "sanbi-night", "town": "sanbi", "hour": 22, "title": "Sanbi at night", "alt": "The same square at night, green in the light of the moon, with yellow windows in the castle" },
@@ -15,6 +15,9 @@
     { "id": "gandew-herd", "town": "gandew", "spot": [645, 855, 135], "title": "The Woolies of Gandew", "alt": "A pasture with a fence in front of a barn, where big Woolies with brown fleece and long horns graze" },
     { "id": "waterfall", "town": "waterfall", "title": "The lower city of Waterfall", "alt": "A waterfall that comes down a cliff higher than one can see, behind red roofs and a tree with pink leaves" },
     { "id": "deltacross", "town": "deltacross", "spot": [396, -546, -111], "seconds": 91, "title": "A big boat of Deltacross", "alt": "A wide boat under a striped roof, full of wagons, pulled over the water to a dock by Eguas: heavy brown horses" },
-    { "id": "endlessfog", "town": "endlessfog", "spot": [-20, -38, -4], "title": "The House of Bruntos in Endlessfog", "alt": "A wooden statue as high as a tower, of an ape with a young palm in its hand, and small brown Bruntos in the garden of a white house" }
+    { "id": "endlessfog", "town": "endlessfog", "spot": [-20, -38, -4], "title": "The House of Bruntos in Endlessfog", "alt": "A wooden statue as high as a tower, of an ape with a young palm in its hand, and small brown Bruntos in the garden of a white house" },
+    { "id": "roundies", "town": "freeish", "spot": [-568, 290, -155], "season": "winter", "title": "White Roundies in Freeish", "alt": "A big dark seal with an orange collar and a pale belly on a beach, others in the sea behind it, and two people" },
+    { "id": "triangle", "town": "triangle", "spot": [-88, 352, 100], "title": "The Triangle Hall", "alt": "An open hall of stone pillars under a violet roof, with people around a golden triangle in the middle" },
+    { "id": "saynas", "town": "sundeath", "spot": [342.6, 318.2, 300], "eye": 0.35, "title": "Saynas in Sundeath", "alt": "A small striped fox with enormous ears on a sandy street, in a cavern with lit windows" }
   ]
 }

@@ -7,6 +7,10 @@
   "en": "Skip to content",
   "t": "सामग्री पर जाएँ"
  },
+ "0dc203272c23": {
+  "en": "A big dark seal with an orange collar and a pale belly on a beach, others in the sea behind it, and two people",
+  "t": "समुद्र तट पर नारंगी गर्दन और हल्के पेट वाली एक बड़ी गहरे रंग की सील, उसके पीछे समुद्र में कुछ और, और दो लोग"
+ },
  "0ee5e11fcf07": {
   "en": "The Skin Peeler Geyser",
   "t": "खाल-छील गर्म सोता"
@@ -87,6 +91,10 @@
   "en": "Two high spires of red stone that throw hot water into the air, in a pond with yellow steps",
   "t": "लाल पत्थर के दो ऊँचे शिखर, जो पीली सीढ़ियों वाले तालाब में से गर्म पानी हवा में फेंकते हैं"
  },
+ "5f0b4a418dbf": {
+  "en": "An open hall of stone pillars under a violet roof, with people around a golden triangle in the middle",
+  "t": "बैंगनी छत के नीचे पत्थर के खंभों वाला एक खुला हॉल, जिसके बीच में सुनहरे त्रिकोण के चारों ओर लोग खड़े हैं"
+ },
  "5faccb69ac03": {
   "en": "A pasture with a fence in front of a barn, where big Woolies with brown fleece and long horns graze",
   "t": "खलिहान के सामने बाड़ से घिरा चरागाह, जहाँ भूरे ऊन और लंबे सींगों वाले बड़े वूली चर रहे हैं"
@@ -94,6 +102,14 @@
  "66735ce6be30": {
   "en": "See the maps in Vraki Atlas",
   "t": "Vraki Atlas में नक़्शे देखें"
+ },
+ "68083cc73b52": {
+  "en": "The Triangle Hall",
+  "t": "त्रिकोण हॉल"
+ },
+ "6c60825cd864": {
+  "en": "A small striped fox with enormous ears on a sandy street, in a cavern with lit windows",
+  "t": "रेतीली सड़क पर बहुत बड़े कानों वाली एक छोटी धारीदार लोमड़ी, एक गुफा में जहाँ खिड़कियों में रोशनी है"
  },
  "774b8c1b9610": {
   "en": "<strong>Everything can be traced.</strong> Look at a house with the debug screen open, and it names the line in the maps that the house comes from.",
@@ -162,6 +178,14 @@
  "abb2c957b02f": {
   "en": "Stone domes with a fire behind every opening and smoke above them, in the green light of the moon",
   "t": "पत्थर के गुंबद, जिनके हर झरोखे के पीछे आग है और ऊपर धुआँ, चाँद की हरी रोशनी में"
+ },
+ "afea6e47feb1": {
+  "en": "White Roundies in Freeish",
+  "t": "फ़्रीइश में व्हाइट राउंडीज़"
+ },
+ "b3c2a47155b2": {
+  "en": "Saynas in Sundeath",
+  "t": "सनडेथ में सायना"
  },
  "b3c3c4e190e5": {
   "en": "Sanbi Castle behind its wall and Sanbi's Fountain, with people in the square",

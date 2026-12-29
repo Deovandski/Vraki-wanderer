@@ -7,6 +7,10 @@
   "en": "Skip to content",
   "t": "انتقل إلى المحتوى"
  },
+ "0dc203272c23": {
+  "en": "A big dark seal with an orange collar and a pale belly on a beach, others in the sea behind it, and two people",
+  "t": "فقمة كبيرة داكنة بطوق برتقالي وبطن فاتح على شاطئ، وأخرى في البحر خلفها، وشخصان"
+ },
  "0ee5e11fcf07": {
   "en": "The Skin Peeler Geyser",
   "t": "الينبوع السالخ"
@@ -87,6 +91,10 @@
   "en": "Two high spires of red stone that throw hot water into the air, in a pond with yellow steps",
   "t": "برجان عاليان من الحجر الأحمر يقذفان الماء الساخن في الهواء، وسط بركة ذات درجات صفراء"
  },
+ "5f0b4a418dbf": {
+  "en": "An open hall of stone pillars under a violet roof, with people around a golden triangle in the middle",
+  "t": "قاعة مفتوحة بأعمدة حجرية تحت سقف بنفسجي، والناس حول مثلث ذهبي في وسطها"
+ },
  "5faccb69ac03": {
   "en": "A pasture with a fence in front of a barn, where big Woolies with brown fleece and long horns graze",
   "t": "مرعى مسيّج أمام حظيرة، ترعى فيه حيوانات وولي كبيرة بصوف بني وقرون طويلة"
@@ -94,6 +102,14 @@
  "66735ce6be30": {
   "en": "See the maps in Vraki Atlas",
   "t": "شاهد الخرائط في Vraki Atlas"
+ },
+ "68083cc73b52": {
+  "en": "The Triangle Hall",
+  "t": "قاعة ترايانغل"
+ },
+ "6c60825cd864": {
+  "en": "A small striped fox with enormous ears on a sandy street, in a cavern with lit windows",
+  "t": "ثعلب صغير مخطط بأذنين ضخمتين في شارع رملي، داخل كهف نوافذه مضاءة"
  },
  "774b8c1b9610": {
   "en": "<strong>Everything can be traced.</strong> Look at a house with the debug screen open, and it names the line in the maps that the house comes from.",
@@ -162,6 +178,14 @@
  "abb2c957b02f": {
   "en": "Stone domes with a fire behind every opening and smoke above them, in the green light of the moon",
   "t": "قباب من الحجر خلف كل فتحة فيها نار وفوقها دخان، في ضوء القمر الأخضر"
+ },
+ "afea6e47feb1": {
+  "en": "White Roundies in Freeish",
+  "t": "وايت راونديز في فريئيش"
+ },
+ "b3c2a47155b2": {
+  "en": "Saynas in Sundeath",
+  "t": "ساينا في صنديث"
  },
  "b3c3c4e190e5": {
   "en": "Sanbi Castle behind its wall and Sanbi's Fountain, with people in the square",

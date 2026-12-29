@@ -1,11 +1,12 @@
 //! Raises a town: lays its ground, stands its buildings up, and remembers where each came from.
 
 use crate::animals::Herd;
+use crate::crossings::Route;
 use crate::dice::Drift;
 use crate::geometry::{V2, gap, inside, middle, nearest_on, walk};
 use crate::ground::{Ground, Kind, distances};
 use crate::passage::Passage;
-use crate::people::Path;
+use crate::people::{Path, Person};
 use crate::plan::Plan;
 use crate::rooms::{self, Room};
 use crate::solid::Solids;
@@ -96,6 +97,10 @@ pub struct Town {
     pub(crate) swarms: Vec<stings::Swarm>,
     /// The Woolies in its pastures.
     pub(crate) herds: Vec<Herd>,
+    /// Where its big boats go.
+    pub(crate) routes: Vec<Route>,
+    /// Who stands in the water at its bar.
+    pub(crate) bathers: Vec<Person>,
 }
 
 impl Town {
@@ -254,6 +259,8 @@ pub(crate) struct Raising<'a> {
     led: Vec<SourceId>,
     /// The Woolies in its pastures.
     pub(crate) herds: Vec<Herd>,
+    pub(crate) routes: Vec<Route>,
+    pub(crate) bathers: Vec<Person>,
     /// Ground that no house may take, and how far around it.
     pub(crate) kept: Vec<(V2, f32)>,
 }
@@ -320,6 +327,8 @@ pub fn raise(layout: &Layout, view: Option<&View>, country: &Country) -> Result<
         led: Vec::new(),
         herds: Vec::new(),
         kept: Vec::new(),
+        routes: Vec::new(),
+        bathers: Vec::new(),
     };
     let from_map = r.rule(
         None,
@@ -340,7 +349,7 @@ pub fn raise(layout: &Layout, view: Option<&View>, country: &Country) -> Result<
     spots.extend(r.stand_places());
     r.level_yards();
     if plan.terraces.is_none() {
-        let landings = boats::join(&mut r, &spots);
+        let landings = boats::join(&mut r, &mut spots);
         spots.extend(landings);
     }
     if !village {
@@ -1105,6 +1114,7 @@ impl Raising<'_> {
             Place::Mine => self.mine(at, source),
             Place::RedWinga => self.red_winga(at, source),
             Place::Camp => self.camp(at, source),
+            Place::DeltaBar => self.delta_bar(at, source),
             Place::Farm => self.farm(at, source),
             Place::Herd => self.herd(at, source),
             Place::Ruin => {
@@ -1611,6 +1621,8 @@ impl Raising<'_> {
             paths,
             swarms,
             herds: self.herds,
+            routes: self.routes,
+            bathers: self.bathers,
         }
     }
 }
@@ -1683,6 +1695,8 @@ enum Place {
     Camp,
     Farm,
     Herd,
+    /// `crossings.rs`.
+    DeltaBar,
     Ruin,
 }
 
@@ -1712,6 +1726,7 @@ impl Place {
                 "statue" if id == "red-winga-statue" => Place::RedWinga,
                 "market" => Place::Market,
                 "inn" | "hostel" | "hotel" => house(14.0, 10.0, 2),
+                "delta-bar" => Place::DeltaBar,
                 "central-farm" => Place::Farm,
                 "central-herd" => Place::Herd,
                 "embassy" => Place::Embassy,
@@ -1784,6 +1799,9 @@ impl Place {
                     ("mill", "mill"),
                     // The two of Gandew.
                     ("central-farm", "central-farm"),
+                    // Deltacross's own: `crossings.rs` builds the first, once it knows where the water is.
+                    ("crossing-bd", "none"),
+                    ("delta-bar", "delta-bar"),
                     ("central-herd", "central-herd"),
                 ]
                 .into_iter()

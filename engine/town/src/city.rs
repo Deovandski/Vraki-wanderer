@@ -39,12 +39,15 @@ pub(crate) fn fill(r: &mut Raising<'_>) {
             .map(|k| !k.country() || k.wet() || *k == Kind::Cliff)
             .collect(),
     );
-    for (at, far) in r.kept.clone() {
-        for (i, taken) in taken.0.iter_mut().enumerate() {
-            let cell = r.ground.cell;
-            let x = r.ground.x0 + ((i % r.ground.w) as f32 + 0.5) * cell;
-            let z = r.ground.z0 + ((i / r.ground.w) as f32 + 0.5) * cell;
-            *taken |= gap([x, z], at) < far;
+    for (at, far) in &r.kept {
+        let g = &r.ground;
+        let from = |v: f32, edge: f32| (((v - far - edge) / g.cell).max(0.0)) as usize;
+        let to = |v: f32, edge: f32| (((v + far - edge) / g.cell).max(0.0)) as usize + 1;
+        for z in from(at[1], g.z0)..to(at[1], g.z0).min(g.h) {
+            for x in from(at[0], g.x0)..to(at[0], g.x0).min(g.w) {
+                let index = z * g.w + x;
+                taken.0[index] |= gap(g.spot(index), *at) < *far;
+            }
         }
     }
     for t in r.things.clone() {

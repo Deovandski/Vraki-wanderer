@@ -103,6 +103,18 @@ What a landmark stands up as goes by the Atlas's drawing of it, then its kind, t
 
 ![An Egua with its wagon, a Winga over Wingarest, the Rakuja vines of Gandew's Central Farm, and the Woolies of its Central Herd](pictures/animals.png)
 
+## Deltacross's crossings
+
+`town/src/crossings.rs` builds what the World Lore tells of Deltacross (City.md), and `look/src/boats.rs` what it looks like.
+
+- **Six crossing buildings** stand at the water, in pairs: the two nearest to each other with water in between. Each is a hall that the wagons drive through, onto a dock.
+- **A big boat** goes back and forth between every two of them, with up to 15 wagons on it. Six Eguas in uniform pull it, three on each side, because they can walk on water. Whoever walks to the end of a dock is on the other side.
+- **The Delta Bar** has no seats: its stands are in the water, and one wades there from the shore (`Kind::Shallows`). Its guests are there in summer only.
+
+Where the Atlas marks no crossing, `town/src/boats.rs` still adds the small boats that every place needs to be within reach.
+
+![A crossing building, a big boat with its Eguas and its wagons, and the Delta Bar](pictures/deltacross.png)
+
 ## Sundeath
 
 Sundeath lies inside its mountain: [decision 13](decisions/13-sundeath-lies-under-its-mountain.md). `town/src/cavern.rs` measures how far every spot is from the streets and the houses, turns the rest into rock, and stands a wall along the edge and a roof over it. Both are ordinary things, so the painters know nothing of it. `Town::cave` says that there is neither sky nor weather anywhere in the town. The roads end at the main door, and the two public ways that begin there, the Pathway, come from `drafts/sides.json`.

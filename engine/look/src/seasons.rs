@@ -270,7 +270,13 @@ fn ground_dye(kind: Kind, desert: bool) -> Option<Dye> {
             let to = [(c, 0.0), (c, 0.0), (0x8c8478, 0.12), (SNOW, 0.66)];
             towards(c, to)
         },
-        Kind::Water | Kind::HotWater | Kind::Reeds | Kind::Snow | Kind::Ash | Kind::Air => {
+        Kind::Water
+        | Kind::HotWater
+        | Kind::Shallows
+        | Kind::Reeds
+        | Kind::Snow
+        | Kind::Ash
+        | Kind::Air => {
             return None;
         }
     })

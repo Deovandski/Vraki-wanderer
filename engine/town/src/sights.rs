@@ -41,6 +41,12 @@ pub enum Sight {
     Fence,
     /// A row of Rakuja vines on wires, as long as it is deep.
     Vines,
+    /// The roof of a crossing building in Deltacross, on its posts. One walks under it.
+    HallRoof,
+    /// One of its long sides.
+    HallSide,
+    /// A stand of the Delta Bar, in the water.
+    BarStand,
     /// Gandew's ballista. It aims at what lies in front of it.
     Ballista,
 }
@@ -60,6 +66,8 @@ impl Sight {
             Sight::Tent => "a tent",
             Sight::Campfire => "a campfire",
             Sight::Barn => "a barn",
+            Sight::HallRoof | Sight::HallSide => "a crossing building",
+            Sight::BarStand => "a stand of the Delta Bar",
             Sight::Fence => "a fence",
             Sight::Vines => "Rakuja vines",
             Sight::Ballista => "a ballista",
@@ -75,6 +83,8 @@ impl Sight {
                 | Sight::Tent
                 | Sight::Ballista
                 | Sight::Barn
+                | Sight::HallRoof
+                | Sight::HallSide
                 | Sight::Fence
                 | Sight::Vines
         )

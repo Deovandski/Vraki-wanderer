@@ -41,6 +41,8 @@ pub enum Kind {
     RedQuarter,
     BlueQuarter,
     GreenQuarter,
+    /// Water that one can wade in.
+    Shallows,
 }
 
 impl Kind {
@@ -53,7 +55,7 @@ impl Kind {
     ];
 
     /// Every kind, in the order of its number.
-    pub const ALL: [Kind; 30] = [
+    pub const ALL: [Kind; 31] = [
         Kind::Water,
         Kind::HotWater,
         Kind::Reeds,
@@ -84,6 +86,7 @@ impl Kind {
         Kind::RedQuarter,
         Kind::BlueQuarter,
         Kind::GreenQuarter,
+        Kind::Shallows,
     ];
 
     /// The kind an Atlas scenery letter stands for.
@@ -155,6 +158,7 @@ impl Kind {
             Kind::RedQuarter => "the red quarter",
             Kind::BlueQuarter => "the blue quarter",
             Kind::GreenQuarter => "the green quarter",
+            Kind::Shallows => "shallow water",
         }
     }
 }

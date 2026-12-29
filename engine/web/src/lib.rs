@@ -259,12 +259,20 @@ impl Wanderer {
         let mut moving = Mesh::of_people(&self.people(), from);
         let stings = self.stings();
         let beasts = self.animals();
+        let turn = self.season().0;
+        let summer = (if turn.part < 0.5 { turn.from } else { turn.to }) == Season::Summer;
         let Some(scene) = &mut self.scene else {
             return Ok(());
         };
         scene.dark = dark;
         moving.swarming(&stings, from);
         moving.beasts(&beasts, from);
+        let at = self.walker.at.map(|v| v as f32);
+        moving.boats(&scene.town.boats(at, BOATS_FAR, self.lived), from);
+        if summer {
+            let bathers = scene.town.bathers(at, PEOPLE_FAR, self.clock.hour as f32);
+            moving.bathing(bathers, from);
+        }
         scene.rising(&mut moving, camera.eye, air.wind, self.lived);
         moving.falling(&air, camera.eye, self.lived);
         match &mut self.painter {
@@ -472,6 +480,8 @@ impl Wanderer {
 
 /// How far away one still sees people: farther than this they would be a pixel or two.
 const PEOPLE_FAR: f32 = 160.0;
+/// How far away one sees a big boat.
+const BOATS_FAR: f32 = 400.0;
 
 impl Wanderer {
     /// The season and the snow of the town on this day.

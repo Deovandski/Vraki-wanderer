@@ -92,6 +92,10 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
     moving.swarming(&stings, [x, z]);
     let beasts = scene.town.animals(here, 160.0, seconds, env("HOUR", 12.0));
     moving.beasts(&beasts, [x, z]);
+    moving.boats(&scene.town.boats(here, 400.0, seconds), [x, z]);
+    if season == Season::Summer {
+        moving.bathing(scene.town.bathers(here, 160.0, env("HOUR", 12.0)), [x, z]);
+    }
     scene.rising(&mut moving, camera.eye, air.wind, seconds);
     moving.falling(&air, camera.eye, seconds);
     soft.paint(&scene, &moving, &camera, &light);

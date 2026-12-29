@@ -5,6 +5,7 @@
 
 mod air;
 mod animals;
+mod boats;
 mod camera;
 mod light;
 mod mesh;

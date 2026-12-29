@@ -7,6 +7,10 @@
   "en": "Skip to content",
   "t": "Chuyển đến nội dung"
  },
+ "0ee5e11fcf07": {
+  "en": "The Skin Peeler Geyser",
+  "t": "Mạch nước phun Lột Da"
+ },
  "1ac44b9a792a": {
   "en": "Walk through the towns of Vraki",
   "t": "Dạo bước qua các thành phố của Vraki"
@@ -67,6 +71,14 @@
   "en": "Walk through the towns of Vraki, the world of #HusbandOutWorld, in first person. A small 3D engine in Rust that raises every street and house from the maps of Vraki Atlas.",
   "t": "Dạo bước ở góc nhìn thứ nhất qua các thành phố của Vraki, thế giới của #HusbandOutWorld. Một engine 3D nhỏ viết bằng Rust, dựng từng con đường và ngôi nhà từ bản đồ của Vraki Atlas."
  },
+ "5e0473f0d205": {
+  "en": "Two high spires of red stone that throw hot water into the air, in a pond with yellow steps",
+  "t": "Hai ngọn tháp cao bằng đá đỏ phun nước nóng lên không trung, giữa một hồ nước có những bậc màu vàng"
+ },
+ "5faccb69ac03": {
+  "en": "A pasture with a fence in front of a barn, where big Woolies with brown fleece and long horns graze",
+  "t": "Một đồng cỏ có hàng rào trước nhà kho, nơi những con Wooly to lông nâu, sừng dài đang gặm cỏ"
+ },
  "66735ce6be30": {
   "en": "See the maps in Vraki Atlas",
   "t": "Xem bản đồ trong Vraki Atlas"
@@ -111,6 +123,10 @@
   "en": "Fall in Freeish",
   "t": "Mùa thu ở Freeish"
  },
+ "a0e4189a1407": {
+  "en": "The Woolies of Gandew",
+  "t": "Những con Wooly ở Gandew"
+ },
  "a143c2294b6d": {
   "en": "Sanbi at night",
   "t": "Sanbi về đêm"
@@ -123,6 +139,10 @@
   "en": "<strong>Checked before it ships.</strong> The tests walk through every open door and back out again, and climb the stairs of every castle, palace and embassy.",
   "t": "<strong>Được kiểm tra trước khi đưa lên.</strong> Các bài kiểm thử đi vào rồi đi ra qua mọi cánh cửa mở, và leo hết cầu thang của mọi lâu đài, cung điện và đại sứ quán."
  },
+ "abb2c957b02f": {
+  "en": "Stone domes with a fire behind every opening and smoke above them, in the green light of the moon",
+  "t": "Những mái vòm đá có lửa sau mỗi ô cửa và khói bên trên, dưới ánh trăng xanh lục"
+ },
  "b3c3c4e190e5": {
   "en": "Sanbi Castle behind its wall and Sanbi's Fountain, with people in the square",
   "t": "Lâu đài Sanbi sau bức tường thành và Đài phun nước Sanbi, với người qua lại trên quảng trường"
@@ -130,6 +150,10 @@
  "bf47ba9c1b24": {
   "en": "Sanbi",
   "t": "Sanbi"
+ },
+ "c3a1c568c865": {
+  "en": "The fireplaces of Blood City",
+  "t": "Những lò lửa của Thành phố Blood"
  },
  "c60f2f817f12": {
   "en": "Source on GitHub",

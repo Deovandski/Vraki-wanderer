@@ -7,6 +7,10 @@
   "en": "Skip to content",
   "t": "跳到正文"
  },
+ "0ee5e11fcf07": {
+  "en": "The Skin Peeler Geyser",
+  "t": "剥皮间歇泉"
+ },
  "1ac44b9a792a": {
   "en": "Walk through the towns of Vraki",
   "t": "漫步弗拉基的城镇"
@@ -67,6 +71,14 @@
   "en": "Walk through the towns of Vraki, the world of #HusbandOutWorld, in first person. A small 3D engine in Rust that raises every street and house from the maps of Vraki Atlas.",
   "t": "以第一人称漫步弗拉基的城镇，走进 #HusbandOutWorld 的世界。一个用 Rust 写成的小型 3D 引擎，依照 Vraki Atlas 的地图建起每一条街道和每一座房屋。"
  },
+ "5e0473f0d205": {
+  "en": "Two high spires of red stone that throw hot water into the air, in a pond with yellow steps",
+  "t": "两座高高的红色石尖把热水喷向空中，立在有黄色台阶的水池里"
+ },
+ "5faccb69ac03": {
+  "en": "A pasture with a fence in front of a barn, where big Woolies with brown fleece and long horns graze",
+  "t": "谷仓前一片围着栅栏的牧场，长着棕色长毛和长角的大伍利在吃草"
+ },
  "66735ce6be30": {
   "en": "See the maps in Vraki Atlas",
   "t": "在 Vraki Atlas 查看地图"
@@ -111,6 +123,10 @@
   "en": "Fall in Freeish",
   "t": "弗里伊什之秋"
  },
+ "a0e4189a1407": {
+  "en": "The Woolies of Gandew",
+  "t": "甘杜的伍利"
+ },
  "a143c2294b6d": {
   "en": "Sanbi at night",
   "t": "桑比之夜"
@@ -123,6 +139,10 @@
   "en": "<strong>Checked before it ships.</strong> The tests walk through every open door and back out again, and climb the stairs of every castle, palace and embassy.",
   "t": "<strong>上线前先检查。</strong>测试会走进每一扇开着的门再走出来，并爬遍每座城堡、宫殿和大使馆的楼梯。"
  },
+ "abb2c957b02f": {
+  "en": "Stone domes with a fire behind every opening and smoke above them, in the green light of the moon",
+  "t": "一座座石砌圆顶，每个开口后面都有火，上方升起烟，笼罩在绿色的月光里"
+ },
  "b3c3c4e190e5": {
   "en": "Sanbi Castle behind its wall and Sanbi's Fountain, with people in the square",
   "t": "城墙后的桑比城堡与桑比喷泉，广场上有行人"
@@ -130,6 +150,10 @@
  "bf47ba9c1b24": {
   "en": "Sanbi",
   "t": "桑比"
+ },
+ "c3a1c568c865": {
+  "en": "The fireplaces of Blood City",
+  "t": "布拉德城的火炉"
  },
  "c60f2f817f12": {
   "en": "Source on GitHub",

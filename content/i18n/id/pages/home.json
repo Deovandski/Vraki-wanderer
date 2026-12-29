@@ -7,6 +7,10 @@
   "en": "Skip to content",
   "t": "Langsung ke konten"
  },
+ "0ee5e11fcf07": {
+  "en": "The Skin Peeler Geyser",
+  "t": "Geiser Pengelupas Kulit"
+ },
  "1ac44b9a792a": {
   "en": "Walk through the towns of Vraki",
   "t": "Berjalan-jalan di kota-kota Vraki"
@@ -67,6 +71,14 @@
   "en": "Walk through the towns of Vraki, the world of #HusbandOutWorld, in first person. A small 3D engine in Rust that raises every street and house from the maps of Vraki Atlas.",
   "t": "Jelajahi kota-kota Vraki, dunia #HusbandOutWorld, dari sudut pandang orang pertama. Mesin 3D kecil dalam Rust yang mendirikan setiap jalan dan rumah dari peta Vraki Atlas."
  },
+ "5e0473f0d205": {
+  "en": "Two high spires of red stone that throw hot water into the air, in a pond with yellow steps",
+  "t": "Dua menara tinggi dari batu merah yang menyemburkan air panas ke udara, di kolam dengan undakan kuning"
+ },
+ "5faccb69ac03": {
+  "en": "A pasture with a fence in front of a barn, where big Woolies with brown fleece and long horns graze",
+  "t": "Padang rumput berpagar di depan lumbung, tempat Wooly besar berbulu cokelat dan bertanduk panjang merumput"
+ },
  "66735ce6be30": {
   "en": "See the maps in Vraki Atlas",
   "t": "Lihat petanya di Vraki Atlas"
@@ -111,6 +123,10 @@
   "en": "Fall in Freeish",
   "t": "Musim gugur di Freeish"
  },
+ "a0e4189a1407": {
+  "en": "The Woolies of Gandew",
+  "t": "Wooly di Gandew"
+ },
  "a143c2294b6d": {
   "en": "Sanbi at night",
   "t": "Sanbi pada malam hari"
@@ -123,6 +139,10 @@
   "en": "<strong>Checked before it ships.</strong> The tests walk through every open door and back out again, and climb the stairs of every castle, palace and embassy.",
   "t": "<strong>Diperiksa sebelum terbit.</strong> Pengujiannya masuk dan keluar lewat setiap pintu yang terbuka, dan menaiki tangga setiap kastil, istana, dan kedutaan."
  },
+ "abb2c957b02f": {
+  "en": "Stone domes with a fire behind every opening and smoke above them, in the green light of the moon",
+  "t": "Kubah batu dengan api di balik setiap lubang dan asap di atasnya, dalam cahaya hijau bulan"
+ },
  "b3c3c4e190e5": {
   "en": "Sanbi Castle behind its wall and Sanbi's Fountain, with people in the square",
   "t": "Kastil Sanbi di balik temboknya dan Air Mancur Sanbi, dengan orang-orang di alun-alun"
@@ -130,6 +150,10 @@
  "bf47ba9c1b24": {
   "en": "Sanbi",
   "t": "Sanbi"
+ },
+ "c3a1c568c865": {
+  "en": "The fireplaces of Blood City",
+  "t": "Perapian Kota Blood"
  },
  "c60f2f817f12": {
   "en": "Source on GitHub",

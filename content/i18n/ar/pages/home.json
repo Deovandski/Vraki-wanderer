@@ -7,6 +7,10 @@
   "en": "Skip to content",
   "t": "انتقل إلى المحتوى"
  },
+ "0ee5e11fcf07": {
+  "en": "The Skin Peeler Geyser",
+  "t": "الينبوع السالخ"
+ },
  "1ac44b9a792a": {
   "en": "Walk through the towns of Vraki",
   "t": "تجوّل في مدن فراكي"
@@ -67,6 +71,14 @@
   "en": "Walk through the towns of Vraki, the world of #HusbandOutWorld, in first person. A small 3D engine in Rust that raises every street and house from the maps of Vraki Atlas.",
   "t": "تجوّل من منظور الشخص الأول في مدن فراكي، عالم #HusbandOutWorld. محرّك ثلاثي الأبعاد صغير مكتوب بلغة Rust، يبني كل شارع وكل بيت من خرائط Vraki Atlas."
  },
+ "5e0473f0d205": {
+  "en": "Two high spires of red stone that throw hot water into the air, in a pond with yellow steps",
+  "t": "برجان عاليان من الحجر الأحمر يقذفان الماء الساخن في الهواء، وسط بركة ذات درجات صفراء"
+ },
+ "5faccb69ac03": {
+  "en": "A pasture with a fence in front of a barn, where big Woolies with brown fleece and long horns graze",
+  "t": "مرعى مسيّج أمام حظيرة، ترعى فيه حيوانات وولي كبيرة بصوف بني وقرون طويلة"
+ },
  "66735ce6be30": {
   "en": "See the maps in Vraki Atlas",
   "t": "شاهد الخرائط في Vraki Atlas"
@@ -111,6 +123,10 @@
   "en": "Fall in Freeish",
   "t": "الخريف في فريئيش"
  },
+ "a0e4189a1407": {
+  "en": "The Woolies of Gandew",
+  "t": "وولي غانديو"
+ },
  "a143c2294b6d": {
   "en": "Sanbi at night",
   "t": "سانبي ليلًا"
@@ -123,6 +139,10 @@
   "en": "<strong>Checked before it ships.</strong> The tests walk through every open door and back out again, and climb the stairs of every castle, palace and embassy.",
   "t": "<strong>يُفحص قبل النشر.</strong> تدخل الاختبارات من كل باب مفتوح وتخرج منه، وتصعد أدراج كل قلعة وقصر وسفارة."
  },
+ "abb2c957b02f": {
+  "en": "Stone domes with a fire behind every opening and smoke above them, in the green light of the moon",
+  "t": "قباب من الحجر خلف كل فتحة فيها نار وفوقها دخان، في ضوء القمر الأخضر"
+ },
  "b3c3c4e190e5": {
   "en": "Sanbi Castle behind its wall and Sanbi's Fountain, with people in the square",
   "t": "قلعة سانبي خلف سورها ونافورة سانبي، وناس في الساحة"
@@ -130,6 +150,10 @@
  "bf47ba9c1b24": {
   "en": "Sanbi",
   "t": "سانبي"
+ },
+ "c3a1c568c865": {
+  "en": "The fireplaces of Blood City",
+  "t": "مواقد مدينة بلاد"
  },
  "c60f2f817f12": {
   "en": "Source on GitHub",

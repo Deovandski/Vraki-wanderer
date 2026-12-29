@@ -43,6 +43,8 @@ fn every_town_has_its_own_sights() {
         ("gandew", Sight::Ballista, 1),
         ("fork-point", Sight::Tent, 3),
         ("gandew", Sight::Barn, 2),
+        ("deltacross", Sight::HallRoof, 6),
+        ("deltacross", Sight::BarStand, 3),
         ("sanbi", Sight::Geyser, 0),
     ] {
         let town = town(id);
@@ -136,4 +138,66 @@ fn wagons_keep_to_the_streets_and_off_each_other() {
         let night = town.animals(at, 400.0, 0.0, 2.0).len();
         assert!(night * 2 < town.animals(at, 400.0, 0.0, 12.0).len(), "{id}");
     }
+}
+
+#[test]
+fn the_big_boats_of_deltacross_stay_on_the_water_and_between_two_halls() {
+    let town = town("deltacross");
+    let halls: Vec<&Thing> = sights(&town)
+        .into_iter()
+        .filter(|(s, _)| *s == Sight::HallRoof)
+        .map(|(_, t)| t)
+        .collect();
+    for t in 0..60 {
+        let boats = town.boats(town.start.0, 5000.0, f64::from(t) * 5.0);
+        assert_eq!(boats.len(), 3);
+        for b in boats {
+            // All of it, its Eguas included, and no house in its way.
+            let [w, d] = town::BOAT;
+            for (u, v) in [
+                (-w - 2.5, 0.0),
+                (w + 2.5, 0.0),
+                (0.0, -d),
+                (0.0, d),
+                (0.0, 0.0),
+            ] {
+                let p = [
+                    b.at[0] - b.way[1] * u + b.way[0] * v,
+                    b.at[1] + b.way[0] * u + b.way[1] * v,
+                ];
+                let ground = town.ground.at(p[0], p[1]);
+                assert!(ground.wet() || ground == Kind::Planks, "{b:?}: {ground:?}");
+            }
+            let near = |far: f32| {
+                let to = |t: &&&Thing| (t.x - b.at[0]).hypot(t.z - b.at[1]) < far;
+                halls.iter().filter(to).count()
+            };
+            assert!(near(260.0) >= 2, "{b:?}");
+        }
+    }
+    // Each hall has a way over, and one arrives before the hall on the other side.
+    for t in halls {
+        let over: Vec<_> = town
+            .passages
+            .iter()
+            .filter(|p| p.source == t.source)
+            .collect();
+        assert_eq!(over.len(), 1);
+        assert!(town.solids.clear(over[0].to.0, 0.4));
+        assert!(town.ground.at(over[0].to.0[0], over[0].to.0[1]).walkable());
+    }
+}
+
+#[test]
+fn one_wades_to_the_delta_bar() {
+    let town = town("deltacross");
+    let bar = town.spots.iter().find(|m| m.id.ends_with("delta-bar"));
+    let at = bar.unwrap().at;
+    let guests = town.bathers(at, 160.0, 14.0);
+    assert_eq!(guests.len(), 15);
+    for p in guests {
+        assert_eq!(town.ground.at(p.at[0], p.at[1]), Kind::Shallows, "{p:?}");
+    }
+    assert!(town.bathers(at, 160.0, 3.0).is_empty());
+    assert!(Kind::Shallows.walkable());
 }

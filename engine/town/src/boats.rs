@@ -8,6 +8,7 @@
 //!
 //! One steps from the end of a landing stage onto a [`Passage`].
 
+use crate::crossings;
 use crate::geometry::{V2, along, gap};
 use crate::ground::{Ground, Kind};
 use crate::passage::Passage;
@@ -131,7 +132,7 @@ struct Shore {
 }
 
 /// Joins what water parts. Gives back a spot for every landing.
-pub(crate) fn join(r: &mut Raising<'_>, spots: &[Mark]) -> Vec<Mark> {
+pub(crate) fn join(r: &mut Raising<'_>, spots: &mut [Mark]) -> Vec<Mark> {
     let mut marks = elevators(r);
     let parts = Parts::of(&r.ground);
     let g = &r.ground;
@@ -152,20 +153,28 @@ pub(crate) fn join(r: &mut Raising<'_>, spots: &[Mark]) -> Vec<Mark> {
     if wanted.len() < 2 {
         return marks;
     }
+    // The Atlas's own crossings come first.
+    let over = crossings::lay(r, spots, &|r, p| parts.near(&r.ground, p));
     let shores = shores(r, &parts, &wanted, spots);
     let mut ways = crossings(&r.ground, &shores);
     ways.sort_by(|a, b| a.0.total_cmp(&b.0));
     // The cheapest first, as long as it joins two parts that nothing has joined yet.
     let mut joined: BTreeMap<u32, u32> = wanted.iter().map(|p| (*p, *p)).collect();
-    for (_, a, b) in ways {
-        let (from, to) = (joined[&a.part], joined[&b.part]);
-        if from == to {
-            continue;
-        }
+    let mut join = |a: u32, b: u32| {
+        let (from, to) = (joined[&a], joined[&b]);
         joined
             .values_mut()
             .filter(|p| **p == to)
             .for_each(|p| *p = from);
+        from != to
+    };
+    for (a, b) in over {
+        join(a, b);
+    }
+    for (_, a, b) in ways {
+        if !join(a.part, b.part) {
+            continue;
+        }
         let name = |s: &Shore| -> String {
             spots
                 .iter()

@@ -60,7 +60,7 @@ const CORNER: f32 = 6.0;
 const SKY: f32 = 110.0;
 
 /// The part of a round that is over: kept small, so that a long visit stays as smooth as a short one.
-fn part(seconds: f64, every: f32, from: f32) -> f32 {
+pub(crate) fn part(seconds: f64, every: f32, from: f32) -> f32 {
     (seconds / f64::from(every) + f64::from(from)).rem_euclid(1.0) as f32
 }
 

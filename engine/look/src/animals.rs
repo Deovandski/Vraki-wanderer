@@ -63,7 +63,7 @@ impl Mesh {
     }
 
     /// "Heavy horse with Hippopotamus characteristics to its head", about 2.15 metres high (Fauna.md).
-    fn egua(&mut self, own: &Own, step: Option<f32>, near: bool) {
+    pub(crate) fn egua(&mut self, own: &Own, step: Option<f32>, near: bool) {
         const FRONT: f32 = -3.0;
         const BACK: f32 = -1.7;
         let hide = Layer::Sight(Stuff::EguaHide);
@@ -113,7 +113,7 @@ impl Mesh {
     }
 
     /// A covered wagon with a trader on its bench, as the Atlas draws them on its map.
-    fn wagon(&mut self, own: &Own, step: f32) {
+    pub(crate) fn wagon(&mut self, own: &Own, step: f32) {
         const FRONT: f32 = 0.2;
         const BACK: f32 = 3.0;
         const HALF: f32 = 0.85;

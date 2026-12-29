@@ -1690,6 +1690,14 @@ impl Own {
         }
     }
 
+    /// For something that belongs to this and stands beside its middle.
+    pub fn beside(&self, u: f32, v: f32) -> Own {
+        Own {
+            m: self.at(u, v),
+            turn: self.turn,
+        }
+    }
+
     /// The same as [`Own::at`], this high.
     pub fn spot(&self, u: f32, y: f32, v: f32) -> [f32; 3] {
         let p = self.at(u, v);

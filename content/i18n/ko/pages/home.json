@@ -15,6 +15,10 @@
   "en": "Walk through the towns of Vraki",
   "t": "브라키의 도시를 걸어 보세요"
  },
+ "200d475f6871": {
+  "en": "A waterfall that comes down a cliff higher than one can see, behind red roofs and a tree with pink leaves",
+  "t": "꼭대기가 보이지 않을 만큼 높은 절벽에서 떨어지는 폭포, 그 앞의 빨간 지붕들과 분홍 잎 나무"
+ },
  "2420742be655": {
   "en": "The same square at night, green in the light of the moon, with yellow windows in the castle",
   "t": "밤의 같은 광장. 달빛에 초록으로 물들고, 성의 창문은 노랗게 빛난다"
@@ -38,6 +42,10 @@
  "37f3cfb19e9d": {
   "en": "<strong>Two painters, one picture.</strong> One uses the graphics card through WebGL 2. The other is plain Rust, for a computer without one, and it paints every picture on this page.",
   "t": "<strong>두 화가, 하나의 그림.</strong> 하나는 WebGL 2로 그래픽 카드를 씁니다. 다른 하나는 그래픽 카드가 없는 컴퓨터를 위한 순수 Rust이며, 이 페이지의 모든 그림을 그렸습니다."
+ },
+ "3dfd8a5e3026": {
+  "en": "The lower city of Waterfall",
+  "t": "워터폴의 아랫도시"
  },
  "4329cd050909": {
   "en": "<strong>No house is placed by hand.</strong> The same maps raise the same town on every computer, down to the furniture.",
@@ -71,6 +79,10 @@
   "en": "Walk through the towns of Vraki, the world of #HusbandOutWorld, in first person. A small 3D engine in Rust that raises every street and house from the maps of Vraki Atlas.",
   "t": "#HusbandOutWorld의 세계, 브라키의 도시를 1인칭으로 걸어 보세요. Vraki Atlas의 지도로 모든 거리와 집을 세우는, Rust로 만든 작은 3D 엔진입니다."
  },
+ "59362cfe34a7": {
+  "en": "A wooden statue as high as a tower, of an ape with a young palm in its hand, and small brown Bruntos in the garden of a white house",
+  "t": "어린 야자나무를 손에 든 유인원의 탑만큼 높은 나무 조각상과, 하얀 집 정원에 있는 작은 갈색 브룬토스"
+ },
  "5e0473f0d205": {
   "en": "Two high spires of red stone that throw hot water into the air, in a pond with yellow steps",
   "t": "노란 단이 있는 못 한가운데에서 뜨거운 물을 하늘로 뿜는 높은 붉은 돌탑 두 개"
@@ -94,6 +106,10 @@
  "79aebfefbb66": {
   "en": "How the engine works",
   "t": "엔진이 작동하는 방식"
+ },
+ "8259e4bc6aba": {
+  "en": "The House of Bruntos in Endlessfog",
+  "t": "엔들리스포그의 브룬토스의 집"
  },
  "85d9625fa7a1": {
   "en": "The great tree of Treetop with orange leaves, high above houses with yellow and green roofs",
@@ -135,6 +151,10 @@
   "en": "A tall nest of red earth on a shore, flowers as big as a person, and Sweet Stings in the air: bees with black stripes",
   "t": "물가에 선 붉은 흙의 높은 둥지, 사람만큼 큰 꽃들, 그리고 하늘을 나는 스위트 스팅: 검은 줄무늬가 있는 벌"
  },
+ "a83ea6eca7fc": {
+  "en": "A big boat of Deltacross",
+  "t": "델타크로스의 큰 배"
+ },
  "a97a900587bb": {
   "en": "<strong>Checked before it ships.</strong> The tests walk through every open door and back out again, and climb the stairs of every castle, palace and embassy.",
   "t": "<strong>공개하기 전에 확인합니다.</strong> 테스트가 열린 문마다 들어갔다 나오고, 모든 성과 궁과 대사관의 계단을 오릅니다."
@@ -174,6 +194,10 @@
  "dbba41466fb6": {
   "en": "The drinking parlor of Sanbi Castle: a fire, tables, a bar and a red carpet",
   "t": "산비 성의 술 마시는 방: 난롯불, 탁자, 바, 붉은 양탄자"
+ },
+ "dec8c2ccf109": {
+  "en": "A wide boat under a striped roof, full of wagons, pulled over the water to a dock by Eguas: heavy brown horses",
+  "t": "줄무늬 지붕 아래 마차를 가득 실은 넓은 배. 튼튼한 갈색 말인 에구아들이 물 위로 끌어 부두로 향한다"
  },
  "e173187c5ad7": {
   "en": "Inside Sanbi Castle",

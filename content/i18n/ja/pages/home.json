@@ -15,6 +15,10 @@
   "en": "Walk through the towns of Vraki",
   "t": "ヴラキの町を歩こう"
  },
+ "200d475f6871": {
+  "en": "A waterfall that comes down a cliff higher than one can see, behind red roofs and a tree with pink leaves",
+  "t": "頂上が見えないほど高い崖を流れ落ちる滝。手前には赤い屋根と、ピンクの葉の木"
+ },
  "2420742be655": {
   "en": "The same square at night, green in the light of the moon, with yellow windows in the castle",
   "t": "夜の同じ広場。月明かりで緑に染まり、城の窓は黄色く光る"
@@ -38,6 +42,10 @@
  "37f3cfb19e9d": {
   "en": "<strong>Two painters, one picture.</strong> One uses the graphics card through WebGL 2. The other is plain Rust, for a computer without one, and it paints every picture on this page.",
   "t": "<strong>二人の絵描き、一枚の絵。</strong>一方は WebGL 2 でグラフィックカードを使います。もう一方は純粋な Rust で、カードのないコンピューターのためのもの。このページの絵はすべてこちらが描きました。"
+ },
+ "3dfd8a5e3026": {
+  "en": "The lower city of Waterfall",
+  "t": "ウォーターフォールの下の街"
  },
  "4329cd050909": {
   "en": "<strong>No house is placed by hand.</strong> The same maps raise the same town on every computer, down to the furniture.",
@@ -71,6 +79,10 @@
   "en": "Walk through the towns of Vraki, the world of #HusbandOutWorld, in first person. A small 3D engine in Rust that raises every street and house from the maps of Vraki Atlas.",
   "t": "#HusbandOutWorld の世界、ヴラキの町を一人称視点で歩けます。Vraki Atlas の地図からすべての通りと家を建てる、Rust 製の小さな3Dエンジンです。"
  },
+ "59362cfe34a7": {
+  "en": "A wooden statue as high as a tower, of an ape with a young palm in its hand, and small brown Bruntos in the garden of a white house",
+  "t": "若いヤシの木を手にした猿の、塔ほど高い木の像と、白い家の庭にいる小さな茶色のブルントス"
+ },
  "5e0473f0d205": {
   "en": "Two high spires of red stone that throw hot water into the air, in a pond with yellow steps",
   "t": "黄色い段のある池の中で、熱湯を空へ噴き上げる二本の高い赤い岩の塔"
@@ -94,6 +106,10 @@
  "79aebfefbb66": {
   "en": "How the engine works",
   "t": "エンジンのしくみ"
+ },
+ "8259e4bc6aba": {
+  "en": "The House of Bruntos in Endlessfog",
+  "t": "エンドレスフォグのブルントスの家"
  },
  "85d9625fa7a1": {
   "en": "The great tree of Treetop with orange leaves, high above houses with yellow and green roofs",
@@ -135,6 +151,10 @@
   "en": "A tall nest of red earth on a shore, flowers as big as a person, and Sweet Stings in the air: bees with black stripes",
   "t": "岸辺に立つ赤土の高い巣、人の背丈ほどの花、そして空を飛ぶスイートスティング（黒いしまのあるハチ）"
  },
+ "a83ea6eca7fc": {
+  "en": "A big boat of Deltacross",
+  "t": "デルタクロスの大きな船"
+ },
  "a97a900587bb": {
   "en": "<strong>Checked before it ships.</strong> The tests walk through every open door and back out again, and climb the stairs of every castle, palace and embassy.",
   "t": "<strong>公開の前に確かめています。</strong>テストが、開いているすべての扉を入って出て、すべての城、宮殿、大使館の階段を上ります。"
@@ -174,6 +194,10 @@
  "dbba41466fb6": {
   "en": "The drinking parlor of Sanbi Castle: a fire, tables, a bar and a red carpet",
   "t": "サンビ城の酒の間。暖炉、テーブル、バー、赤いじゅうたん"
+ },
+ "dec8c2ccf109": {
+  "en": "A wide boat under a striped roof, full of wagons, pulled over the water to a dock by Eguas: heavy brown horses",
+  "t": "縞模様の屋根の下に馬車をたくさん載せた幅の広い船。がっしりした茶色の馬、エグアに引かれて水の上を桟橋へ向かう"
  },
  "e173187c5ad7": {
   "en": "Inside Sanbi Castle",

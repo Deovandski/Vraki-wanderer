@@ -9,6 +9,9 @@
     { "id": "tolerideme", "town": "tolerideme", "title": "Tolerideme", "alt": "The tall castle of red brick in Tolerideme, at the end of a street with red roofs" },
     { "id": "sundeath", "town": "sundeath", "seconds": 20, "title": "Sundeath, under its mountain", "alt": "A wide street in a cavern, with lit windows on both sides and spikes of rock on the roof high above" },
     { "id": "sweetlake", "town": "sweetlake", "spot": [-838, 556, 165], "seconds": 26, "title": "The nests of Sweetlake", "alt": "A tall nest of red earth on a shore, flowers as big as a person, and Sweet Stings in the air: bees with black stripes" },
-    { "id": "fall", "town": "freeish", "spot": [-1052, 420, -27], "season": "fall", "title": "Fall in Freeish", "alt": "The great tree of Treetop with orange leaves, high above houses with yellow and green roofs" }
+    { "id": "fall", "town": "freeish", "spot": [-1052, 420, -27], "season": "fall", "title": "Fall in Freeish", "alt": "The great tree of Treetop with orange leaves, high above houses with yellow and green roofs" },
+    { "id": "blood-night", "town": "blood", "spot": [-5, 61, -82], "hour": 22, "title": "The fireplaces of Blood City", "alt": "Stone domes with a fire behind every opening and smoke above them, in the green light of the moon" },
+    { "id": "flatland", "town": "flatland", "spot": [-99, -345, -20], "title": "The Skin Peeler Geyser", "alt": "Two high spires of red stone that throw hot water into the air, in a pond with yellow steps" },
+    { "id": "gandew-herd", "town": "gandew", "spot": [645, 855, 135], "title": "The Woolies of Gandew", "alt": "A pasture with a fence in front of a barn, where big Woolies with brown fleece and long horns graze" }
   ]
 }

@@ -92,11 +92,23 @@ pub enum Stuff {
     Gold,
     /// The metal of a white bell.
     Bell,
+    /// `saynas.rs`, from here on: the hide of a male.
+    Spotted,
+    /// That of a female.
+    Striped,
+    /// A face with large black eyes.
+    SaynaFace,
+    /// An ear from the front.
+    SaynaEar,
+    /// The same from behind.
+    SaynaEarBack,
+    /// The face of one that is made of mud.
+    MudFace,
 }
 
 impl Stuff {
     /// How many there are.
-    pub const COUNT: usize = Stuff::Bell as usize + 1;
+    pub const COUNT: usize = Stuff::MudFace as usize + 1;
 }
 
 /// How far from the eye something still rises.
@@ -153,6 +165,7 @@ impl Mesh {
             Sight::MudWall => self.mud_wall(t),
             Sight::Guardhouse => self.guardhouse(t),
             Sight::MudBeast => self.mud_beast(t),
+            Sight::MudSayna => self.mud_sayna(t),
             Sight::Cactus => self.cactus(t),
             Sight::Ballista => self.ballista(t),
             Sight::Triangle => self.triangle(t),

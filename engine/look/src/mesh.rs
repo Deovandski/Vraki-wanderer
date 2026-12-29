@@ -1831,6 +1831,7 @@ mod tests {
             Stand::Sight(town::Sight::MudWall),
             Stand::Sight(town::Sight::Guardhouse),
             Stand::Sight(town::Sight::MudBeast),
+            Stand::Sight(town::Sight::MudSayna),
             Stand::Sight(town::Sight::Cactus),
             Stand::Sight(town::Sight::Ballista),
             Stand::Sight(town::Sight::Triangle),

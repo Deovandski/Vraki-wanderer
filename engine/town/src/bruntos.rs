@@ -1,23 +1,17 @@
 //! Endlessfog: its Bruntos, their house, and the Lonllows they taught people to plant.
 //!
 //! "Mostly Bruntos with humans coordinating with them" (the World Lore, City.md). What they look like is in Beasts.md.
-//! How many there are and where each one goes is this engine's own rule, as with the people and the other animals.
+//! How they go about in the streets is in `companions.rs`.
 
-use crate::animals::{Animal, Beast, Herd};
+use crate::animals::{Animal, Herd};
 use crate::geometry::{V2, gap};
 use crate::ground::Kind;
-use crate::people;
-use crate::raise::{BODY, Raising, Town};
+use crate::raise::Raising;
 use crate::sights::{Sight, beside};
 use crate::thing::{Building, Roof, SourceId, Sprite, Stand, Thing};
 
 /// The only town they live in.
 const HOME: &str = "endlessfog";
-/// How many metres of street there are for each Brunto that is out alone.
-const APART: f32 = 13.0;
-/// How many of the people have bonded with one, and how far beside them it walks.
-const BONDED: f32 = 0.6;
-const BESIDE: f32 = 0.95;
 /// "It is 20 meters tall and made out of wood" (City.md).
 const STATUE: f32 = 20.0;
 /// How far apart Lonllows are planted: from row to row, and in a row.
@@ -32,47 +26,6 @@ pub(crate) fn home(town: &str) -> bool {
 
 /// How high a Lonllow grows, from its picture in the World Lore.
 pub(crate) const LONLLOW: V2 = [2.3, 2.9];
-
-impl Town {
-    /// The Bruntos in the streets: some beside a person they have bonded with, the others on their own.
-    pub(crate) fn bruntos(&self, from: V2, far: f32, seconds: f64, awake: f32) -> Vec<Beast> {
-        if !home(&self.id) {
-            return vec![];
-        }
-        let mut found = vec![];
-        for p in self
-            .paths
-            .iter()
-            .filter(|p| people::near(&p.line, from, far))
-        {
-            let bonded = (0..p.count(p.apart)).filter_map(|n| {
-                let friend = p.family.numbered([n, 3, 0]).chance(BONDED);
-                let w = p.walker(n, people::PERSON, seconds, awake)?;
-                // On the inner side of the street, so that no wall comes between the two.
-                let side = if w.side > 0.0 { -BESIDE } else { BESIDE };
-                let at = [w.at[0] - w.way[1] * side, w.at[1] + w.way[0] * side];
-                friend.then_some((n, people::Walker { at, ..w }))
-            });
-            let alone = (0..p.count(APART)).filter_map(|n| {
-                let w = p.walker(n, people::BRUNTO, seconds, awake)?;
-                Some((n + 1, w))
-            });
-            for (n, w) in bonded.chain(alone) {
-                let free = self.ground.at(w.at[0], w.at[1]).walkable();
-                if gap(w.at, from) < far && free && self.solids.clear(w.at, BODY) {
-                    found.push(Beast {
-                        animal: Animal::Brunto { male: n % 2 == 0 },
-                        at: w.at,
-                        high: 0.0,
-                        way: w.way,
-                        step: Some((w.gone / 1.1).fract()),
-                    });
-                }
-            }
-        }
-        found
-    }
-}
 
 impl Raising<'_> {
     /// "A house where unbounded Bruntos have all to themselves", and beside it the statue of the one "who taught us to

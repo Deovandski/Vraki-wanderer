@@ -170,6 +170,14 @@ They are built after the World Lore's picture: 4.6 metres long, and with their h
 
 ![The Triangle Hall from outside and inside, and the White Bell's homestead](pictures/halls.png)
 
+## The Saynas
+
+"A highly sought-after companion for adventurers and traders alike", "worshiped in some sense by the Sundeath citizens" (Fauna.md). They go about in Sundeath's streets, two in five people with one beside them. `town/src/companions.rs` holds the rule, for them and for Endlessfog's Bruntos.
+
+`look/src/saynas.rs` builds them after the World Lore's picture: "about 25 cm tall, to the ear tips", the males with spots and the females with stripes. The same shape in mud, three metres high, stands on both sides of the Fost Eye Inn's door: "Its mud protectors are Saynas: mud figures with Fost stone eyes" (City.md).
+
+![Saynas in Sundeath, and those of mud at the Fost Eye Inn](pictures/saynas.png)
+
 ## Sundeath
 
 Sundeath lies inside its mountain: [decision 13](decisions/13-sundeath-lies-under-its-mountain.md). `town/src/cavern.rs` measures how far every spot is from the streets and the houses, turns the rest into rock, and stands a wall along the edge and a roof over it. Both are ordinary things, so the painters know nothing of it. `Town::cave` says that there is neither sky nor weather anywhere in the town. The two public ways that begin at the main door, the Pathway, come from `drafts/sides.json`.

@@ -12,6 +12,7 @@ use town::{Animal, Beast, Roof, Thing};
 const NEAR: f32 = 1.6;
 /// Farther than this, nobody can tell a leg from another.
 const LEGS_FAR: f32 = 90.0;
+const SAYNA_FAR: f32 = 60.0;
 
 /// Where a leg is in its step, from -1 at the back to 1 in front.
 pub(crate) fn swing(step: Option<f32>, from: f32) -> f32 {
@@ -23,7 +24,9 @@ impl Mesh {
     pub fn beasts(&mut self, beasts: &[Beast], eye: [f32; 2]) {
         for b in beasts {
             let far = (b.at[0] - eye[0]).hypot(b.at[1] - eye[1]);
-            if far < NEAR {
+            // One can step up to a Sayna: it is no higher than an ankle or two.
+            let small = matches!(b.animal, Animal::Sayna { .. });
+            if far < if small { 0.35 * NEAR } else { NEAR } {
                 continue;
             }
             let own = Own::facing(b.at, b.way);
@@ -40,6 +43,12 @@ impl Mesh {
                     // They are long, and people come close to them.
                     if far > 1.4 * NEAR {
                         self.roundie(&own, b.step, [male, swims], far < LEGS_FAR);
+                    }
+                }
+                // So small that nobody sees it from farther away.
+                Animal::Sayna { male } => {
+                    if far < SAYNA_FAR {
+                        self.sayna(&own, b.step, male, far < 0.4 * SAYNA_FAR);
                     }
                 }
                 Animal::Winga { pink } => self.winga(&own, b, pink),

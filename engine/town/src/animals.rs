@@ -35,6 +35,11 @@ pub enum Animal {
         /// Is it in the water?
         swims: bool,
     },
+    /// "Looks like a fox, but it is as rocky as a horned lizard. Very friendly with humans" (Fauna.md).
+    Sayna {
+        /// Is it one of the males, which have spots? The females have stripes.
+        male: bool,
+    },
 }
 
 /// An animal at one moment.
@@ -89,7 +94,7 @@ impl Town {
         if !self.indoors(at) {
             self.wingas(&mut found, from, far, seconds, awake);
         }
-        found.extend(self.bruntos(from, far, seconds, awake));
+        found.extend(self.companions(from, far, seconds, awake));
         for h in self.herds.iter().filter(|h| gap(h.at, from) < far + h.r) {
             // At night they lie down where they are; standing still has to do for that.
             found

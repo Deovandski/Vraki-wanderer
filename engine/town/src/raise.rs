@@ -1107,6 +1107,9 @@ impl Raising<'_> {
                 }
                 _ => (self.stand_place(what, at, source, roof, &p.id), None),
             };
+            if p.id.ends_with("-fost-eye-inn") {
+                self.mud_protectors(source);
+            }
             if p.id.ends_with("-lonllow-guild") {
                 self.lonllows(at, source);
             }

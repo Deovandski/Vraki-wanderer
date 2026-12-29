@@ -88,6 +88,8 @@ pub enum Sight {
     Guardhouse,
     /// A statue of a beast of the land, "their eyes are pure Fost stone, and their bodies are made from mud" (City.md).
     MudBeast,
+    /// `companions.rs`: a Sayna made of the same, by the door of the Fost Eye Inn.
+    MudSayna,
     /// A cactus.
     Cactus,
     /// Gandew's ballista. It aims at what lies in front of it.
@@ -134,6 +136,7 @@ impl Sight {
             Sight::MudWall => "the wall before the mountain",
             Sight::Guardhouse => "a guard house",
             Sight::MudBeast => "a beast of mud with eyes of Fost stone",
+            Sight::MudSayna => "a Sayna of mud with eyes of Fost stone",
             Sight::Cactus => "a cactus",
             Sight::Ballista => "a ballista",
             Sight::Triangle => "the original triangle",
@@ -155,6 +158,7 @@ impl Sight {
                 | Sight::MudWall
                 | Sight::Guardhouse
                 | Sight::MudBeast
+                | Sight::MudSayna
                 | Sight::Tent
                 | Sight::Ballista
                 | Sight::Barn

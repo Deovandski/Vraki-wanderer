@@ -51,9 +51,9 @@ impl Path {
     }
 }
 
-/// The dice that the people throw, and those of the Bruntos that go about alone.
+/// The dice that the people throw, and those of the animals that go about alone.
 pub(crate) const PERSON: i64 = 0;
-pub(crate) const BRUNTO: i64 = 4;
+pub(crate) const ALONE: i64 = 4;
 
 /// Whoever goes up and down a street, at one moment.
 pub(crate) struct Walker {

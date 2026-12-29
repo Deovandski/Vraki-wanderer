@@ -1833,6 +1833,10 @@ mod tests {
             Stand::Sight(town::Sight::MudBeast),
             Stand::Sight(town::Sight::Cactus),
             Stand::Sight(town::Sight::Ballista),
+            Stand::Sight(town::Sight::Triangle),
+            Stand::Sight(town::Sight::Pillar),
+            Stand::Sight(town::Sight::TriangleRoof),
+            Stand::Sight(town::Sight::WhiteBell),
             Stand::Sprite(Sprite::Pine),
         ] {
             let mut m = Mesh::default();

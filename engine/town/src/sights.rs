@@ -92,6 +92,14 @@ pub enum Sight {
     Cactus,
     /// Gandew's ballista. It aims at what lies in front of it.
     Ballista,
+    /// `monuments.rs`: the original triangle, on its stone.
+    Triangle,
+    /// A pillar of the hall around it.
+    Pillar,
+    /// The roof on those. One walks under it.
+    TriangleRoof,
+    /// The bell before the White Bell's homestead.
+    WhiteBell,
 }
 
 impl Sight {
@@ -128,6 +136,9 @@ impl Sight {
             Sight::MudBeast => "a beast of mud with eyes of Fost stone",
             Sight::Cactus => "a cactus",
             Sight::Ballista => "a ballista",
+            Sight::Triangle => "the original triangle",
+            Sight::Pillar | Sight::TriangleRoof => "the Triangle Hall",
+            Sight::WhiteBell => "a white bell",
         }
     }
 
@@ -155,6 +166,9 @@ impl Sight {
                 | Sight::LineEnd
                 | Sight::Fence
                 | Sight::Vines
+                | Sight::Triangle
+                | Sight::TriangleRoof
+                | Sight::WhiteBell
         )
     }
 

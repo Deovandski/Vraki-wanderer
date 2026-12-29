@@ -30,6 +30,7 @@ mod insides;
 mod lamps;
 mod line;
 mod lookouts;
+mod monuments;
 mod outside;
 mod passage;
 mod people;

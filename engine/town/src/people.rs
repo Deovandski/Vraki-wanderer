@@ -158,6 +158,9 @@ impl Town {
                 }
             }
         }
+        let there = (self.visitors.len() as f32 * awake).round() as usize;
+        let visitors = self.visitors.iter().take(there);
+        found.extend(visitors.filter(|p| gap(p.at, from) < far));
         found
     }
 }

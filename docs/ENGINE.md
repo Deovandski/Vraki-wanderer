@@ -93,6 +93,16 @@ Some landmarks are in one town or two only: Flatland's geysers, Blood City's fir
 
 What a landmark stands up as goes by the Atlas's drawing of it, then its kind, then a word in its id, in the Atlas's own order (`Place::of` in `town/src/raise.rs`). A landmark that none of them knows is a plain house. When the Atlas learns a new word, that list needs it too.
 
+## Animals
+
+`town/src/animals.rs` says where every animal is at a moment, and `look/src/animals.rs` builds it from a few boxes, so that one can walk around it. Like the people, none is stored. Their looks and sizes are the World Lore's (Fauna.md, with its drawings); how many there are and where they go is this engine's rule.
+
+- **Eguas** pull covered wagons through every street that is wide enough, on its right side. All wagons of a street go at one pace, so none drives into another. At night most are at home.
+- **Wingas** fly over the roofs. Wingarest has the most, and Tolerideme's are pink and bigger.
+- **Woolies** graze at Gandew's Central Herd, a pasture with a fence and a barn. Beside the Central Farm's barn grow rows of Rakuja. No house of the city takes that ground (`Raising::kept`).
+
+![An Egua with its wagon, a Winga over Wingarest, the Rakuja vines of Gandew's Central Farm, and the Woolies of its Central Herd](pictures/animals.png)
+
 ## Sundeath
 
 Sundeath lies inside its mountain: [decision 13](decisions/13-sundeath-lies-under-its-mountain.md). `town/src/cavern.rs` measures how far every spot is from the streets and the houses, turns the rest into rock, and stands a wall along the edge and a roof over it. Both are ordinary things, so the painters know nothing of it. `Town::cave` says that there is neither sky nor weather anywhere in the town. The roads end at the main door, and the two public ways that begin there, the Pathway, come from `drafts/sides.json`.

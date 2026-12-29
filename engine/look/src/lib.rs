@@ -4,6 +4,7 @@
 //! every pixel shows. This crate says *what* to draw. The painters (`soft`, and WebGL 2 in `web`) say how.
 
 mod air;
+mod animals;
 mod camera;
 mod light;
 mod mesh;

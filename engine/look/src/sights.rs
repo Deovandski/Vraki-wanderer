@@ -38,11 +38,29 @@ pub enum Stuff {
     Jet,
     /// A flame.
     Flame,
+    /// `animals.rs`, from here on: an Egua's dappled coat.
+    EguaHide,
+    /// Its orange mane.
+    Mane,
+    /// A Wooly's.
+    Wool,
+    /// The cloth over a wagon.
+    Cover,
+    /// A wagon's wheel.
+    CartWheel,
+    /// The feathers of a Winga: blue, yellow and red.
+    BlueWing,
+    /// Those of a Winga of Tolerideme.
+    PinkWing,
+    /// The door of a barn.
+    BarnDoor,
+    /// Rakuja, with its fruits.
+    Vine,
 }
 
 impl Stuff {
     /// How many there are.
-    pub const COUNT: usize = Stuff::Flame as usize + 1;
+    pub const COUNT: usize = Stuff::Vine as usize + 1;
 }
 
 /// How far from the eye something still rises.
@@ -78,6 +96,9 @@ impl Mesh {
             Sight::RedWinga => self.red_winga(t),
             Sight::Tent => self.tent(t),
             Sight::Campfire => self.campfire(t),
+            Sight::Barn => self.barn(t),
+            Sight::Fence => self.fence(t),
+            Sight::Vines => self.vines(t),
             Sight::Ballista => self.ballista(t),
         }
     }
@@ -533,7 +554,7 @@ impl Mesh {
     }
 
     /// A straight piece of timber or rope from one spot to another.
-    fn beam(&mut self, a: [f32; 3], b: [f32; 3], thick: f32, layer: Layer) {
+    pub(crate) fn beam(&mut self, a: [f32; 3], b: [f32; 3], thick: f32, layer: Layer) {
         let way = [0, 1, 2].map(|i| b[i] - a[i]);
         let long = way[0].hypot(way[1]).hypot(way[2]).max(1e-3);
         let flat = way[0].hypot(way[2]);

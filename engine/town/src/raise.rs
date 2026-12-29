@@ -1,5 +1,6 @@
 //! Raises a town: lays its ground, stands its buildings up, and remembers where each came from.
 
+use crate::animals::Herd;
 use crate::dice::Drift;
 use crate::geometry::{V2, gap, inside, middle, nearest_on, walk};
 use crate::ground::{Ground, Kind, distances};
@@ -93,6 +94,8 @@ pub struct Town {
     pub(crate) paths: Vec<Path>,
     /// Around what its Sweet Stings fly.
     pub(crate) swarms: Vec<stings::Swarm>,
+    /// The Woolies in its pastures.
+    pub(crate) herds: Vec<Herd>,
 }
 
 impl Town {
@@ -249,6 +252,10 @@ pub(crate) struct Raising<'a> {
     pub streets: Vec<Street>,
     pub passages: Vec<Passage>,
     led: Vec<SourceId>,
+    /// The Woolies in its pastures.
+    pub(crate) herds: Vec<Herd>,
+    /// Ground that no house may take, and how far around it.
+    pub(crate) kept: Vec<(V2, f32)>,
 }
 
 /// A street in metres.
@@ -311,6 +318,8 @@ pub fn raise(layout: &Layout, view: Option<&View>, country: &Country) -> Result<
         streets: Vec::new(),
         passages: Vec::new(),
         led: Vec::new(),
+        herds: Vec::new(),
+        kept: Vec::new(),
     };
     let from_map = r.rule(
         None,
@@ -1096,6 +1105,8 @@ impl Raising<'_> {
             Place::Mine => self.mine(at, source),
             Place::RedWinga => self.red_winga(at, source),
             Place::Camp => self.camp(at, source),
+            Place::Farm => self.farm(at, source),
+            Place::Herd => self.herd(at, source),
             Place::Ruin => {
                 let at = self.settle(at, 6.0);
                 let (turn, v) = self.facing(at);
@@ -1411,12 +1422,20 @@ impl Raising<'_> {
     }
 
     pub(crate) fn settle(&self, at: V2, r: f32) -> V2 {
+        self.room_for(at, r).unwrap_or(at)
+    }
+
+    /// The same, or nothing where there is no such spot.
+    pub(crate) fn room_for(&self, at: V2, r: f32) -> Option<V2> {
         let free = |p: V2| {
             let built = self
                 .things
                 .iter()
                 .any(|t| gap([t.x, t.z], p) < r + t.w.hypot(t.d) / 2.0);
+            // Ground that is kept for a pasture or a field.
+            let kept = self.kept.iter().any(|(at, far)| gap(*at, p) < r + far);
             !built
+                && !kept
                 && self.nearest_street(p).is_none_or(|n| n.1 > r + 0.5)
                 && (0..12).all(|n| {
                     let a = n as f32 * std::f32::consts::TAU / 12.0;
@@ -1432,7 +1451,6 @@ impl Raising<'_> {
                 })
             })
             .find(|p| free(*p))
-            .unwrap_or(at)
     }
 
     fn houses_near(&self, p: V2) -> usize {
@@ -1540,7 +1558,10 @@ impl Raising<'_> {
         let start = self.start(&spots, &solids);
         let streets = self.streets.iter().map(|s| {
             let family = self.dice(&format!("{}/people", s.id));
-            Path::street(s.line.clone(), s.half, family)
+            Path {
+                carts: s.is_street(),
+                ..Path::street(s.line.clone(), s.half, family)
+            }
         });
         // People gather where there is something to see or to buy.
         let squares = spots.iter().filter_map(|m| {
@@ -1589,6 +1610,7 @@ impl Raising<'_> {
             country,
             paths,
             swarms,
+            herds: self.herds,
         }
     }
 }
@@ -1659,6 +1681,8 @@ enum Place {
     Mine,
     RedWinga,
     Camp,
+    Farm,
+    Herd,
     Ruin,
 }
 
@@ -1688,6 +1712,8 @@ impl Place {
                 "statue" if id == "red-winga-statue" => Place::RedWinga,
                 "market" => Place::Market,
                 "inn" | "hostel" | "hotel" => house(14.0, 10.0, 2),
+                "central-farm" => Place::Farm,
+                "central-herd" => Place::Herd,
                 "embassy" => Place::Embassy,
                 "sanbi-castle" => Place::SanbiCastle,
                 "palace" => Place::ForwayPalace,
@@ -1756,6 +1782,9 @@ impl Place {
                     ("bell", "bell"),
                     ("ruin", "ruin"),
                     ("mill", "mill"),
+                    // The two of Gandew.
+                    ("central-farm", "central-farm"),
+                    ("central-herd", "central-herd"),
                 ]
                 .into_iter()
                 .find(|(word, _)| id.contains(word))

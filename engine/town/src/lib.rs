@@ -12,6 +12,7 @@
 //! 3. **Everything can say where it came from.** [`Town::source`] names the Atlas file, item and line, or the rule here
 //!    that made it up.
 
+mod animals;
 mod boats;
 mod castle;
 mod cavern;
@@ -38,6 +39,7 @@ mod stings;
 mod terraces;
 mod thing;
 
+pub use animals::{Animal, Beast};
 pub use castle::DOORS as CASTLE_DOORS;
 pub use cavern::{RISE as CAVE_RISE, roof as cave_roof};
 pub use check::{Finding, Flaw, check};

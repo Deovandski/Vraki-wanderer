@@ -409,6 +409,7 @@ pub fn textures() -> Vec<u8> {
     });
     black(&mut on);
     crate::sights::paint(&mut on);
+    crate::animals::paint(&mut on);
     brick(&mut on);
     on(Layer::Fish, &|p| {
         p.each(|x, y| {

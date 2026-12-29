@@ -258,11 +258,13 @@ impl Wanderer {
         let from = self.sees_from();
         let mut moving = Mesh::of_people(&self.people(), from);
         let stings = self.stings();
+        let beasts = self.animals();
         let Some(scene) = &mut self.scene else {
             return Ok(());
         };
         scene.dark = dark;
         moving.swarming(&stings, from);
+        moving.beasts(&beasts, from);
         scene.rising(&mut moving, camera.eye, air.wind, self.lived);
         moving.falling(&air, camera.eye, self.lived);
         match &mut self.painter {
@@ -529,6 +531,15 @@ impl Wanderer {
         self.scene.as_ref().map_or_else(Vec::new, |s| {
             s.town
                 .stings(at, PEOPLE_FAR, self.lived, self.clock.hour as f32)
+        })
+    }
+
+    /// Every animal near enough to be seen.
+    fn animals(&self) -> Vec<town::Beast> {
+        let at = self.walker.at.map(|v| v as f32);
+        self.scene.as_ref().map_or_else(Vec::new, |s| {
+            s.town
+                .animals(at, PEOPLE_FAR, self.lived, self.clock.hour as f32)
         })
     }
 

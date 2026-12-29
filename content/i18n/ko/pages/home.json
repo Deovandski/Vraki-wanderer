@@ -7,6 +7,10 @@
   "en": "Skip to content",
   "t": "본문으로 건너뛰기"
  },
+ "0dc203272c23": {
+  "en": "A big dark seal with an orange collar and a pale belly on a beach, others in the sea behind it, and two people",
+  "t": "해변에 엎드린, 주황색 목털과 옅은 색 배를 가진 크고 짙은 물범. 뒤쪽 바다에도 몇 마리가 있고 사람 둘이 서 있다"
+ },
  "0ee5e11fcf07": {
   "en": "The Skin Peeler Geyser",
   "t": "살갗 벗기는 간헐천"
@@ -87,6 +91,10 @@
   "en": "Two high spires of red stone that throw hot water into the air, in a pond with yellow steps",
   "t": "노란 단이 있는 못 한가운데에서 뜨거운 물을 하늘로 뿜는 높은 붉은 돌탑 두 개"
  },
+ "5f0b4a418dbf": {
+  "en": "An open hall of stone pillars under a violet roof, with people around a golden triangle in the middle",
+  "t": "보라색 지붕을 돌기둥이 받치는 벽 없는 홀. 사람들이 한가운데의 금빛 삼각형을 둘러싸고 있다"
+ },
  "5faccb69ac03": {
   "en": "A pasture with a fence in front of a barn, where big Woolies with brown fleece and long horns graze",
   "t": "헛간 앞 울타리를 두른 목초지에서 갈색 털과 긴 뿔을 가진 커다란 울리들이 풀을 뜯는 모습"
@@ -94,6 +102,14 @@
  "66735ce6be30": {
   "en": "See the maps in Vraki Atlas",
   "t": "Vraki Atlas에서 지도 보기"
+ },
+ "68083cc73b52": {
+  "en": "The Triangle Hall",
+  "t": "트라이앵글 홀"
+ },
+ "6c60825cd864": {
+  "en": "A small striped fox with enormous ears on a sandy street, in a cavern with lit windows",
+  "t": "귀가 아주 큰 줄무늬 작은 여우가 모랫길에 서 있다. 동굴 안이고 창문마다 불이 켜져 있다"
  },
  "774b8c1b9610": {
   "en": "<strong>Everything can be traced.</strong> Look at a house with the debug screen open, and it names the line in the maps that the house comes from.",
@@ -162,6 +178,14 @@
  "abb2c957b02f": {
   "en": "Stone domes with a fire behind every opening and smoke above them, in the green light of the moon",
   "t": "초록빛 달빛 속, 구멍마다 안에서 불이 타오르고 위로 연기가 피어오르는 돌 돔들"
+ },
+ "afea6e47feb1": {
+  "en": "White Roundies in Freeish",
+  "t": "프리이시의 화이트 라운디스"
+ },
+ "b3c2a47155b2": {
+  "en": "Saynas in Sundeath",
+  "t": "선데스의 사이나"
  },
  "b3c3c4e190e5": {
   "en": "Sanbi Castle behind its wall and Sanbi's Fountain, with people in the square",

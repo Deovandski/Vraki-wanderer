@@ -78,11 +78,21 @@ pub enum Stuff {
     Fost,
     /// The skin of a cactus.
     Cactus,
+    /// `roundies.rs`, from here on: a White Roundie's dark fur.
+    RoundieFur,
+    /// Its pale belly.
+    RoundieBelly,
+    /// The orange fur around its neck.
+    RoundieCollar,
+    /// One of the striped tendrils that hang from that.
+    Tendril,
+    /// Its face.
+    RoundieFace,
 }
 
 impl Stuff {
     /// How many there are.
-    pub const COUNT: usize = Stuff::Cactus as usize + 1;
+    pub const COUNT: usize = Stuff::RoundieFace as usize + 1;
 }
 
 /// How far from the eye something still rises.

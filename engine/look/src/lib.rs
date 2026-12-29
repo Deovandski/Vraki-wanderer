@@ -15,6 +15,7 @@ mod mesh;
 mod mountain;
 pub mod palette;
 mod pick;
+mod roundies;
 mod scene;
 mod seasons;
 mod sights;

@@ -28,6 +28,13 @@ pub enum Animal {
         /// Is it one of the males, which are bigger?
         male: bool,
     },
+    /// "A seal-like mammal that lives in the far south most of the year" (Beasts.md, White Roundies).
+    Roundie {
+        /// Is it one of the males, which are bigger?
+        male: bool,
+        /// Is it in the water?
+        swims: bool,
+    },
 }
 
 /// An animal at one moment.

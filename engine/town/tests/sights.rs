@@ -401,3 +401,29 @@ fn one_bathes_at_the_resort_all_year() {
     let far = (gate[0] - town.start.0[0]).hypot(gate[1] - town.start.0[1]);
     assert!(far > 200.0, "{far} m from the resort");
 }
+
+/// "Every winter, white roundies arrive" at Endlessfog and Triangle, and they come "from Freeish to as far as Sanbi".
+#[test]
+fn white_roundies_lie_on_four_shores() {
+    for id in ["endlessfog", "freeish", "sanbi", "triangle"] {
+        let town = town(id);
+        let beaches = town.roundie_beaches();
+        assert!(!beaches.is_empty(), "{id}");
+        for (at, sea) in beaches {
+            println!("{id} {at:?} {sea:?}");
+            let all = town.roundies(at, 60.0, 0.0);
+            let swims = |b: &town::Beast| matches!(b.animal, Animal::Roundie { swims: true, .. });
+            assert!(all.iter().filter(|b| !swims(b)).count() >= 5, "{id}");
+            for t in 0..120 {
+                for b in town.roundies(at, 60.0, 9_000.0 + f64::from(t) * 1.3) {
+                    let wet = town.ground.at(b.at[0], b.at[1]) == Kind::Water;
+                    assert_eq!(wet, swims(&b), "{id}: {b:?}");
+                }
+            }
+            // People come close to them by day, but not in Triangle.
+            let day = town.with_roundies(at, 60.0, 14.0).len();
+            assert_eq!(day > 2, id != "triangle", "{id}: {day}");
+        }
+    }
+    assert!(town("cliffbay").roundie_beaches().is_empty());
+}

@@ -39,6 +39,7 @@ mod quarters;
 mod raise;
 mod resort;
 mod rooms;
+mod roundies;
 mod sights;
 mod solid;
 mod stings;

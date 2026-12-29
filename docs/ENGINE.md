@@ -192,6 +192,15 @@ Flatland's two famous bathhouses stand side by side, because the Atlas has one s
 
 ![OutBalls from its gate and by its hot spring, by day and at night, and both from above](pictures/baths.png)
 
+## The Finger Cake Factory and the 300kg Club
+
+`town/src/works.rs` builds both. The Atlas draws them as ordinary halls, in the colours of roof that they have here.
+
+- **Waterfall's Finger Cake Factory** is "a large factory that makes all kinds of Finger Cakes" (City.md). They were thought of "after someone lost a finger on the cogs", so three cogs turn on its front, tooth in gap. On the table before it lie the eight kinds that City.md names. What each looks like is this engine's.
+- **Tolerideme's 300kg Club** lets in only "citizens who weigh more than 300kg" (City.md). So a scale stands before its door. The walk lets everybody in.
+
+![The factory from the street, its cogs and its cakes, and the club with its scale](pictures/works.png)
+
 ## The arenas
 
 `town/src/arena.rs` builds two of them, with people in the seats by day (`Town::crowd`): how many come goes with the hour, as in the streets.

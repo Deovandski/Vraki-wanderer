@@ -51,6 +51,7 @@ mod solid;
 mod stings;
 mod terraces;
 mod thing;
+mod works;
 
 pub use animals::{Animal, Beast};
 pub use arena::{Guest, NARROW as ARENA_NARROW, ROWS as ARENA_ROWS};

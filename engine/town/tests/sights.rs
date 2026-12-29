@@ -54,6 +54,7 @@ fn every_town_has_its_own_sights() {
         ("triangle", Sight::Pillar, 11),
         ("forway", Sight::WhiteBell, 1),
         ("gandew", Sight::WhiteBell, 0),
+        ("sundeath", Sight::MudSayna, 2),
         ("sanbi", Sight::Geyser, 0),
     ] {
         let town = town(id);
@@ -472,4 +473,32 @@ fn gandews_tower_training_is_a_tower() {
     assert_eq!(own.len(), 1);
     assert!(matches!(own[0].stand, Stand::Tower(_)));
     assert!(own[0].high > 12.0);
+}
+
+/// "A highly sought-after companion", "worshiped in some sense by the Sundeath citizens" (Fauna.md).
+#[test]
+fn saynas_walk_with_the_people_of_sundeath() {
+    let sayna = |b: &town::Beast| matches!(b.animal, Animal::Sayna { .. });
+    let sundeath = town("sundeath");
+    let at = sundeath.start.0;
+    let people = sundeath.people(at, 160.0, 500.0, 12.0);
+    let all = sundeath.animals(at, 160.0, 500.0, 12.0);
+    let saynas: Vec<_> = all.into_iter().filter(sayna).collect();
+    assert!(saynas.len() > 10);
+    let far = |a: [f32; 2], b: [f32; 2]| (a[0] - b[0]).hypot(a[1] - b[1]);
+    let beside = |b: &&town::Beast| people.iter().any(|p| (far(p.at, b.at) - 0.6).abs() < 0.01);
+    assert!(saynas.iter().filter(beside).count() > 3);
+    assert!(saynas.iter().all(|b| sundeath.solids.clear(b.at, 0.3)));
+    let kinds = |male| {
+        let same = |b: &&town::Beast| b.animal == Animal::Sayna { male };
+        saynas.iter().filter(same).count()
+    };
+    assert!(kinds(true) > 0 && kinds(false) > 0);
+    let sanbi = town("sanbi");
+    let there = sanbi.animals(sanbi.start.0, 160.0, 500.0, 12.0);
+    assert!(!there.iter().any(sayna));
+    // Neither of the two at the inn stands in the way of its door.
+    let inn = (sundeath.spots.iter()).find(|m| m.id == "sundeath-fost-eye-inn");
+    let inn = inn.unwrap();
+    assert!(sundeath.solids.clear(inn.at, 0.4));
 }

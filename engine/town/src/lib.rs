@@ -19,6 +19,7 @@ mod castle;
 mod cavern;
 mod check;
 mod city;
+mod companions;
 mod crossings;
 mod dice;
 mod falls;

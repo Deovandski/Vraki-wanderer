@@ -1855,8 +1855,9 @@ impl Place {
                 | "farm" => house(9.0, 8.0, 1),
                 "factory" | "extractor" => house(26.0, 14.0, 1),
                 "stadium" => Place::Arena,
-                "bell" => Place::WhiteBell,
-                "lighthouse" => Place::Round {
+                // The homestead of the White Bell. Gandew's Tower Training is drawn as a bell too, and is a tower.
+                "bell" if id.starts_with("white-bell") => Place::WhiteBell,
+                "bell" | "lighthouse" => Place::Round {
                     wide: 8.0,
                     high: 16.0,
                 },

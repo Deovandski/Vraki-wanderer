@@ -113,6 +113,12 @@ What a landmark stands up as goes by the Atlas's drawing of it, then its kind, t
 
 ![The statue beside the House of Bruntos, Bruntos and people in a street, a field of Lonllows, and the same street in the fog](pictures/endlessfog.png)
 
+## The Life 'n' Oasis Resort
+
+"A large resort frequented by rich people" in Flatland (City.md) is all that is told of it, and the Atlas draws a large inn. `town/src/resort.rs` gives it three houses around a pool, with a bar, palms and sunshades. One wades into the pool as at the Delta Bar (`Kind::Shallows`), but here there are guests in every season. The main house has the usual rooms of an inn.
+
+![The resort from its gate, its pool, all of it from above, and the pool at night](pictures/resort.png)
+
 ## Deltacross's crossings
 
 `town/src/crossings.rs` builds what the World Lore tells of Deltacross (City.md), and `look/src/boats.rs` what it looks like.

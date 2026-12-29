@@ -159,6 +159,28 @@ impl Mesh {
         }
     }
 
+    /// A striped cloth on a pole, and a lounger on either side of it.
+    pub(crate) fn sunshade(&mut self, t: &Thing) {
+        const SIDES: usize = 8;
+        let (m, r) = ([t.x, t.z], t.w / 2.0);
+        let own = Own::of(t);
+        self.ring(m, [0.05, 0.05], [0.0, t.high], Layer::Beam, 2.0, 5);
+        let eaves = t.high * 0.8;
+        self.ring(m, [r, 0.04], [eaves, t.high], Layer::Stripes, 4.0, SIDES);
+        for side in [-1.0, 1.0] {
+            let u = side * 0.62;
+            let cloth = Layer::Sight(Stuff::Cover);
+            self.oblong(&own, [u, 0.0], [0.33, 0.95], [0.0, 0.32], cloth, 1.0);
+            // Its back.
+            self.beam(
+                own.spot(u, 0.4, 0.5),
+                own.spot(u, 0.8, 1.05),
+                0.3,
+                Layer::Quarter(2),
+            );
+        }
+    }
+
     /// People who stand in the water: one sees them from the hips up.
     pub fn bathing(&mut self, people: &[Person], eye: [f32; 2]) {
         const HIGH: f32 = 1.75;

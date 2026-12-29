@@ -304,7 +304,7 @@ impl Wanderer {
             let riders = scene.town.riders(self.lived, self.clock.hour as f32);
             moving.zip_line(line, &riders, camera.eye, camera.far);
         }
-        scene.rising(&mut moving, camera.eye, air.wind, self.lived);
+        scene.rising(&mut moving, &camera, air.wind, self.lived);
         moving.falling(&air, camera.eye, self.lived);
         match &mut self.painter {
             Painter::Gl(gl) => gl.paint(scene, &moving, &camera, &light),

@@ -207,7 +207,7 @@ fn shores(r: &Raising<'_>, parts: &Parts, wanted: &[u32], spots: &[Mark]) -> Vec
             for i in (run.from.max(1)..run.to.min(g.w as u32 - 1)).map(|i| j * g.w + i as usize) {
                 if [i - 1, i + 1, i - g.w, i + g.w]
                     .iter()
-                    .any(|n| g.kinds[*n].wet())
+                    .any(|n| g.kinds[*n].floats())
                 {
                     let at = g.spot(i);
                     let square = at.map(|v| (v / EVERY).floor() as i32);
@@ -297,7 +297,7 @@ fn open(g: &Ground, a: V2, b: V2) -> bool {
         let t = n as f32 / steps as f32;
         let off = (t * long).min((1.0 - t) * long);
         let p = along(a, b, t);
-        off < 2.5 || g.at(p[0], p[1]).wet()
+        off < 2.5 || g.at(p[0], p[1]).floats()
     })
 }
 
@@ -406,7 +406,8 @@ fn elevators(r: &mut Raising<'_>) -> Vec<Mark> {
         };
         let source = r.item(Part::Ways, &w.id, &w.kind, w.name.as_deref(), &w.origin);
         let mut ends = vec![];
-        for (p, high) in [(first, 12.0), (last, 90.0)] {
+        // From below one sees them go up into the clouds.
+        for (p, high) in [(first, 12.0), (last, crate::falls::HIGH)] {
             let at = r.settle(r.plan.ground(*p), 13.0);
             let (turn, v) = r.facing(at);
             let before = |far: f32| [at[0] + v[0] * far, at[1] + v[1] * far];

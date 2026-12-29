@@ -3,6 +3,7 @@
 use crate::animals::Herd;
 use crate::crossings::Route;
 use crate::dice::Drift;
+use crate::falls;
 use crate::geometry::{V2, gap, inside, middle, nearest_on, walk};
 use crate::ground::{Ground, Kind, distances};
 use crate::line::{self, Line};
@@ -353,6 +354,7 @@ pub fn raise(layout: &Layout, view: Option<&View>, country: &Country) -> Result<
     }
     spots.extend(r.stand_places());
     r.level_yards();
+    falls::raise(&mut r, &mut spots);
     if plan.terraces.is_none() {
         let landings = boats::join(&mut r, &mut spots);
         spots.extend(landings);
@@ -1497,6 +1499,9 @@ impl Raising<'_> {
     /// people meet, and looks at it: the market, the inn, or the middle of the town.
     fn start(&self, spots: &[Mark], solids: &Solids) -> (V2, f32) {
         const STEPS_AWAY: std::ops::Range<f32> = 11.0..18.0;
+        if let Some(view) = falls::view(self, solids) {
+            return view;
+        }
         let elsewhere = |kind: &str| boats::KINDS.contains(&kind) || kind == "lighthouse";
         let sights = spots.iter().filter(|s| !elsewhere(&s.kind));
         if let Some((from, sight)) = sights.into_iter().find_map(|s| s.begin) {

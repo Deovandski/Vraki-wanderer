@@ -75,6 +75,10 @@
   "en": "Debug screen",
   "t": "디버그 화면"
  },
+ "a98a5221b676": {
+  "en": "Sends about 650 KB when you press it.",
+  "t": "누르면 약 650 KB를 전송합니다."
+ },
  "ab478f3efc84": {
   "en": "Map",
   "t": "지도"
@@ -94,10 +98,6 @@
  "d15f886d60b1": {
   "en": "Full screen",
   "t": "전체 화면"
- },
- "d8129b557295": {
-  "en": "Sends about 550 KB when you press it.",
-  "t": "누르면 약 550 KB를 전송합니다."
  },
  "dc1e6866f7be": {
   "en": "Hide these keys",

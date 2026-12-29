@@ -75,6 +75,10 @@
   "en": "Debug screen",
   "t": "Écran de débogage"
  },
+ "a98a5221b676": {
+  "en": "Sends about 650 KB when you press it.",
+  "t": "Envoie environ 650 Ko quand vous appuyez dessus."
+ },
  "ab478f3efc84": {
   "en": "Map",
   "t": "Carte"
@@ -94,10 +98,6 @@
  "d15f886d60b1": {
   "en": "Full screen",
   "t": "Plein écran"
- },
- "d8129b557295": {
-  "en": "Sends about 550 KB when you press it.",
-  "t": "Envoie environ 550 Ko quand vous appuyez dessus."
  },
  "dc1e6866f7be": {
   "en": "Hide these keys",

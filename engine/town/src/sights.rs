@@ -53,6 +53,20 @@ pub enum Sight {
     Porch,
     /// The frame at the lower end of the line.
     LineEnd,
+    /// A piece of the cliff that Waterfall lies above and below.
+    Face {
+        /// Does one see it from far away? Not the piece behind the inn half way up.
+        far: bool,
+    },
+    /// The same, with water that falls down in front of it.
+    Falls {
+        /// See [`Sight::Face`].
+        far: bool,
+    },
+    /// Where that water goes over the edge.
+    Spray,
+    /// A cloud beyond the edge.
+    Cloud,
     /// Gandew's ballista. It aims at what lies in front of it.
     Ballista,
 }
@@ -76,6 +90,9 @@ impl Sight {
             Sight::BarStand => "a stand of the Delta Bar",
             Sight::Spur | Sight::Porch => "a spur of the mountain",
             Sight::LineEnd => "the end of the Sorefaries Line",
+            Sight::Face { .. } => "the great cliff",
+            Sight::Falls { .. } | Sight::Spray => "the Rainy Waterfalls",
+            Sight::Cloud => "a cloud",
             Sight::Fence => "a fence",
             Sight::Vines => "Rakuja vines",
             Sight::Ballista => "a ballista",
@@ -94,6 +111,8 @@ impl Sight {
                 | Sight::HallRoof
                 | Sight::HallSide
                 | Sight::Porch
+                | Sight::Face { .. }
+                | Sight::Falls { .. }
                 | Sight::LineEnd
                 | Sight::Fence
                 | Sight::Vines
@@ -104,7 +123,14 @@ impl Sight {
     pub fn moves(self) -> bool {
         matches!(
             self,
-            Sight::Fireplace | Sight::Geyser | Sight::SkinPeeler | Sight::Campfire
+            Sight::Fireplace
+                | Sight::Geyser
+                | Sight::SkinPeeler
+                | Sight::Campfire
+                | Sight::Face { .. }
+                | Sight::Falls { .. }
+                | Sight::Spray
+                | Sight::Cloud
         )
     }
 }

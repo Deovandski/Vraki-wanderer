@@ -126,6 +126,17 @@ Where the Atlas marks no crossing, `town/src/boats.rs` still adds the small boat
 
 ![The spur and its door, the view from the top, on the way, and the lower end at the geyser](pictures/zip-line.png)
 
+## Waterfall
+
+The Atlas draws Waterfall's cliff from the front, as a wide strip between the upper city and the lower one. The World Lore says how high it is: the Cliff Walk has 10,764 steps of 20 cm, and the falls "are so big and tall that they create clouds over the entire region" (City.md). `town/src/falls.rs` turns the strip into what it stands for, and `look/src/falls.rs` draws it.
+
+- **From below** one looks up at a wall of rock along the north of the lower city, with a fall wherever the map has water. Clouds take it from 170 metres on, and the elevators go up into them.
+- **From far away** the wall doesn't end where the haze hides a house. `Mesh::far_face` draws it nearer and as much smaller, so its picture on the screen is the right one, only pale.
+- **From above** there is nothing but air beyond the edge (`Kind::Air`), with clouds that drift by and spray where the rivers go over.
+- **Half way** the Halfway Inn stands on a ledge of its own. The Cliff Walk is a way through the rock (`Passage`), from the foot to the inn in under three hours and from there on to the top.
+
+![The left fall from the lower city, the ledge of the Halfway Inn, the elevators, and the edge of the upper city](pictures/waterfall.png)
+
 ## Sundeath
 
 Sundeath lies inside its mountain: [decision 13](decisions/13-sundeath-lies-under-its-mountain.md). `town/src/cavern.rs` measures how far every spot is from the streets and the houses, turns the rest into rock, and stands a wall along the edge and a roof over it. Both are ordinary things, so the painters know nothing of it. `Town::cave` says that there is neither sky nor weather anywhere in the town. The roads end at the main door, and the two public ways that begin there, the Pathway, come from `drafts/sides.json`.

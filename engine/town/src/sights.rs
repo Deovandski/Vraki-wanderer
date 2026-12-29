@@ -47,6 +47,12 @@ pub enum Sight {
     HallSide,
     /// A stand of the Delta Bar, in the water.
     BarStand,
+    /// The spur of the mountain that Flatland's zip line begins on, with the frame that holds the line on top.
+    Spur,
+    /// The way into it.
+    Porch,
+    /// The frame at the lower end of the line.
+    LineEnd,
     /// Gandew's ballista. It aims at what lies in front of it.
     Ballista,
 }
@@ -68,6 +74,8 @@ impl Sight {
             Sight::Barn => "a barn",
             Sight::HallRoof | Sight::HallSide => "a crossing building",
             Sight::BarStand => "a stand of the Delta Bar",
+            Sight::Spur | Sight::Porch => "a spur of the mountain",
+            Sight::LineEnd => "the end of the Sorefaries Line",
             Sight::Fence => "a fence",
             Sight::Vines => "Rakuja vines",
             Sight::Ballista => "a ballista",
@@ -85,6 +93,8 @@ impl Sight {
                 | Sight::Barn
                 | Sight::HallRoof
                 | Sight::HallSide
+                | Sight::Porch
+                | Sight::LineEnd
                 | Sight::Fence
                 | Sight::Vines
         )

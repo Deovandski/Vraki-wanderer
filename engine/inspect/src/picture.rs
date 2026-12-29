@@ -50,6 +50,12 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
         shape: WIDTH as f32 / LINES as f32,
         far: env("FAR", if up > 0.0 { 840.0 } else { 420.0 }),
     };
+    // RIDE says how many seconds somebody has been on the zip line.
+    let ride = std::env::var("RIDE").ok().and_then(|v| v.parse().ok());
+    if let Some(on) = ride.and_then(|since| town.line()?.at(since)) {
+        camera.eye = [on[0], on[1] - 1.0, on[2]];
+    }
+    let [x, _, z] = camera.eye;
     let plan = town.plan;
     let mut scene = Scene::new(town);
     let mut soft = Soft::new(WIDTH);
@@ -95,6 +101,10 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
     moving.boats(&scene.town.boats(here, 400.0, seconds), [x, z]);
     if season == Season::Summer {
         moving.bathing(scene.town.bathers(here, 160.0, env("HOUR", 12.0)), [x, z]);
+    }
+    if let Some(line) = scene.town.line() {
+        let riders = scene.town.riders(seconds, env("HOUR", 12.0));
+        moving.zip_line(line, &riders, camera.eye, camera.far);
     }
     scene.rising(&mut moving, camera.eye, air.wind, seconds);
     moving.falling(&air, camera.eye, seconds);

@@ -251,6 +251,8 @@ fn one_can_climb_every_lighthouse() {
         } else {
             lighthouses
         };
+        // One also looks over Flatland from where its zip line begins.
+        let open = open + usize::from(town.line().is_some());
         assert_eq!(rooms.len(), open, "{}", town.id);
         for (n, room) in rooms {
             lookouts += 1;
@@ -278,7 +280,7 @@ fn one_can_climb_every_lighthouse() {
             assert_ne!(town.start.0, door, "{what}");
             // The eyes are over the lighthouse, wherever on the gallery one is pushed to.
             let t = town.things.iter().find(|t| t.stand == Stand::Lighthouse);
-            let t = t.unwrap();
+            let Some(t) = t else { continue };
             for k in 0..16 {
                 let (s, c) = (k as f32 / 16.0 * std::f32::consts::TAU).sin_cos();
                 let out = [room.away[0] + t.x + c * 4.6, room.away[1] + t.z + s * 4.6];

@@ -167,6 +167,34 @@ for (let n = 0; n < 40 && Math.hypot(w.at()[0] - shore[0], w.at()[1] - shore[1])
 w.paint();
 assert.ok(Math.hypot(w.at()[0] - shore[0], w.at()[1] - shore[1]) > 40, 'the boat goes somewhere');
 console.log(`deltacross: took the boat to ${landing[1]}`);
+// Up the spur of the mountain, over its edge, and down the zip line to the geyser.
+const toTheLine = (): void => {
+  w.open(world('drafts/layouts/flatland.json'), world('views/flatland.json'), undefined, () => 0);
+  assert.ok(w.visit('flatland-sorefaries-line'));
+  for (let n = 0; n < 400 && w.near().split('\t')[2] !== 'lookout-down'; n++) w.go(0.1, 1, 0, 0, false);
+  assert.match(w.debug(), /\tposition\t.*, 52 up\n/, 'one can walk up the spur');
+};
+toTheLine();
+let seconds = 0;
+let fastest = 0;
+for (let still = 0; seconds < 60 && still < 20; seconds += 0.1) {
+  const before = w.at();
+  // Whoever has left the edge can't walk any more, and only looks around.
+  w.go(0.1, seconds < 5 ? 1 : 0, 0, seconds > 10 && seconds < 11 ? 0.5 : 0, false);
+  const far = Math.hypot(w.at()[0] - before[0], w.at()[1] - before[1]);
+  if (far < 100) fastest = Math.max(fastest, far / 0.1);
+  still = far < 0.001 ? still + 1 : 0;
+  if (Math.round(seconds * 10) === 150) w.paint();
+}
+assert.ok(fastest > 30 && seconds > 20, `the ride is fast, and it is one: ${fastest} m/s, ${seconds} s`);
+assert.match(w.debug(), /\tposition\t(?!.* up\n)/, 'it ends on the ground');
+const landed = w.at();
+w.steady(true);
+toTheLine();
+for (let n = 0; n < 60; n++) w.go(0.1, Math.hypot(w.at()[0] - landed[0], w.at()[1] - landed[1]) < 9 ? 0 : 1, 0, 0, false);
+assert.ok(Math.hypot(w.at()[0] - landed[0], w.at()[1] - landed[1]) < 9, 'less motion: one is down there at once');
+w.steady(false);
+console.log(`flatland: rode the zip line at ${Math.round(fastest * 3.6)} km/h`);
 w.open(world('drafts/layouts/cocona-island.json'), world('views/cocona-island.json'), boat, () => 0);
 // Up the lighthouse: in at its door, and out on the gallery.
 assert.ok(w.visit('lighthouse-1'));

@@ -35,7 +35,9 @@ pub fn screen(w: &Wanderer) -> String {
                 .map_or_else(|| town.id.clone(), |n| format!("{n} ({})", town.id)),
         ),
         ("position", {
-            let up = town.height(w.walker.at.map(|v| v as f32));
+            let up = w
+                .riding()
+                .map_or_else(|| town.height(w.walker.at.map(|v| v as f32)), |on| on[1]);
             let up = if up > 0.0 {
                 format!(", {up:.0} up")
             } else {

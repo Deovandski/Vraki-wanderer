@@ -65,6 +65,7 @@ pub(crate) fn plant(r: &mut Raising<'_>) {
         Stand::Sight(_) => Some(([t.x, t.z], t.w * 0.7 + 11.0)),
         _ => None,
     }));
+    kept.extend(r.line.iter().flat_map(|l| l.low()));
     let mut trees = vec![];
     for j in 0..(h / apart) as i64 {
         for i in 0..(w / apart) as i64 {

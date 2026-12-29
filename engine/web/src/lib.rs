@@ -32,6 +32,8 @@ pub struct Wanderer {
     scene: Option<Scene>,
     view: Option<View>,
     walker: Walker,
+    /// Seconds since the walker let go of the frame at the top of a zip line, while they are on it.
+    ride: Option<f32>,
     clock: Clock,
     textures: Vec<u8>,
     width: usize,
@@ -74,6 +76,8 @@ struct Heavens {
 const FAR: f32 = 420.0;
 /// Whose eyes are higher than this sees twice as far.
 const HIGH: f32 = 10.0;
+/// How far below a zip line the eyes of its rider are.
+const UNDER_LINE: f32 = 1.0;
 /// Who comes out on a lookout looks down at the town a little, in half pictures.
 const LOOK_DOWN: f64 = -0.35;
 
@@ -112,6 +116,7 @@ impl Wanderer {
             scene: None,
             view: None,
             walker: Walker::new([0.0, 0.0], 0.0),
+            ride: None,
             clock: Clock::default(),
             textures: textures(),
             width,
@@ -151,6 +156,7 @@ impl Wanderer {
         let town = town::raise(&layout, view.as_ref(), &self.country).map_err(words)?;
         let (at, yaw) = door.and_then(|d| town.arrive(&d)).unwrap_or(town.start);
         self.walker = Walker::new(at.map(f64::from), f64::from(yaw));
+        self.ride = None;
         self.climate = match self.heavens.spots.get(&town.id) {
             Some((at, zone)) => Some((
                 *at,
@@ -225,6 +231,23 @@ impl Wanderer {
     /// Lets some seconds go by.
     pub fn go(&mut self, seconds: f64, ahead: f64, aside: f64, turn: f64, run: bool) {
         let Some(scene) = &self.scene else { return };
+        self.lived += seconds.min(1.0);
+        if let (Some(since), Some(line)) = (self.ride, scene.town.line()) {
+            // One only looks around on the way. A slow frame doesn't throw anybody ahead.
+            let seconds = seconds.min(0.25);
+            self.walker.look(turn * seconds, 0.0);
+            let now = since + seconds as f32;
+            self.ride = line.at(now).map(|[x, _, z]| {
+                self.walker.at = [x, z].map(f64::from);
+                now
+            });
+            if self.ride.is_none() {
+                let (at, yaw) = line.land;
+                self.walker = Walker::new(at.map(f64::from), f64::from(yaw));
+            }
+            self.clock.go_on(seconds);
+            return;
+        }
         let intent = Intent {
             ahead,
             aside,
@@ -233,6 +256,11 @@ impl Wanderer {
         };
         self.walker.go(&scene.town, &intent, seconds);
         if let Some(way) = scene.town.through(self.walker.at.map(|v| v as f32)) {
+            if way.kind == "ride" && !self.steady {
+                self.ride = Some(0.0);
+                return;
+            }
+            // Whoever wants less motion is down there at once.
             let (at, yaw) = way.to;
             self.walker = Walker::new(at.map(f64::from), f64::from(yaw));
             if scene.town.height(at) > 0.0 {
@@ -241,7 +269,6 @@ impl Wanderer {
             self.clock.pass(f64::from(way.hours));
         }
         self.clock.go_on(seconds.min(1.0));
-        self.lived += seconds.min(1.0);
     }
 
     /// Paints a picture.
@@ -272,6 +299,10 @@ impl Wanderer {
         if summer {
             let bathers = scene.town.bathers(at, PEOPLE_FAR, self.clock.hour as f32);
             moving.bathing(bathers, from);
+        }
+        if let Some(line) = scene.town.line() {
+            let riders = scene.town.riders(self.lived, self.clock.hour as f32);
+            moving.zip_line(line, &riders, camera.eye, camera.far);
         }
         scene.rising(&mut moving, camera.eye, air.wind, self.lived);
         moving.falling(&air, camera.eye, self.lived);
@@ -346,6 +377,7 @@ impl Wanderer {
         let far = (at[0] - here[0]).hypot(at[1] - here[1]);
         self.clock.pass(far / METRES_AN_HOUR);
         self.walker = Walker::new(at, f64::from(yaw));
+        self.ride = None;
         true
     }
 
@@ -415,6 +447,9 @@ impl Wanderer {
         let Some(scene) = &self.scene else {
             return String::new();
         };
+        if self.ride.is_some() {
+            return String::new();
+        }
         let [x, z] = self.walker.at;
         let far = |at: town::V2| (f64::from(at[0]) - x).hypot(f64::from(at[1]) - z);
         // Inside a house one only comes to its own door.
@@ -474,6 +509,7 @@ impl Wanderer {
             && scene.town.holds([x as f32, z as f32])
         {
             self.walker = Walker::new([x, z], yaw);
+            self.ride = None;
         }
     }
 }
@@ -614,8 +650,15 @@ impl Wanderer {
         self.heavens.sky.over(self.date(), at)
     }
 
+    /// Where the walker holds on to the zip line, while on it: east, up and south.
+    fn riding(&self) -> Option<[f32; 3]> {
+        self.scene.as_ref()?.town.line()?.at(self.ride?)
+    }
+
     fn camera(&self) -> Camera {
         let eye = match &self.scene {
+            // One hangs below the line.
+            Some(_) if let Some(on) = self.riding() => on[1] - UNDER_LINE,
             Some(s) => self.walker.eyes(&s.town, !self.steady)[1] as f32,
             None => 0.0,
         };

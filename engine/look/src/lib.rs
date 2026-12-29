@@ -8,6 +8,7 @@ mod animals;
 mod boats;
 mod camera;
 mod light;
+mod line;
 mod mesh;
 pub mod palette;
 mod pick;

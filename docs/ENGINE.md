@@ -115,6 +115,17 @@ Where the Atlas marks no crossing, `town/src/boats.rs` still adds the small boat
 
 ![A crossing building, a big boat with its Eguas and its wagons, and the Delta Bar](pictures/deltacross.png)
 
+## Flatland's zip line
+
+"A zip line from the mountain into the base of the Skin Peeler Geyser. Goes really fast" (the World Lore, City.md). `town/src/line.rs` hangs the Sorefaries Line between the two, and `look/src/line.rs` draws it.
+
+- **The mountain** reaches the Atlas's spot with a spur of rock, 52 metres high, because the ground of a town is flat. Its top is a room beside the town, like the gallery of a lighthouse.
+- **The ride** begins where one walks over the edge, under the frame. `Line::at` says where one is after so many seconds, at up to 130 km/h, and one can look around on the way. Whoever asks their device for less motion is at the bottom at once.
+- **Houses** keep away from where the line hangs low, and a test looks for anything in its way.
+- **Others** ride too, from 6 AM to 10 PM. Like the people in the streets, nobody of them is stored.
+
+![The spur and its door, the view from the top, on the way, and the lower end at the geyser](pictures/zip-line.png)
+
 ## Sundeath
 
 Sundeath lies inside its mountain: [decision 13](decisions/13-sundeath-lies-under-its-mountain.md). `town/src/cavern.rs` measures how far every spot is from the streets and the houses, turns the rest into rock, and stands a wall along the edge and a roof over it. Both are ordinary things, so the painters know nothing of it. `Town::cave` says that there is neither sky nor weather anywhere in the town. The roads end at the main door, and the two public ways that begin there, the Pathway, come from `drafts/sides.json`.

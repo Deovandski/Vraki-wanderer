@@ -75,7 +75,7 @@ impl Solid {
             | Stand::MillWheel
             | Stand::Chimney => oblong(t.w, t.d),
             Stand::Ruin => oblong(t.w, 0.6),
-            Stand::Sight(Sight::HallRoof) => None,
+            Stand::Sight(Sight::HallRoof | Sight::LineEnd) => None,
             Stand::Sight(s) if s.is_round() => round(t.w / 2.0),
             Stand::Sight(_) => oblong(t.w, t.d),
             Stand::Lighthouse

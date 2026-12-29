@@ -14,7 +14,7 @@ const NEAR: f32 = 1.6;
 const LEGS_FAR: f32 = 90.0;
 
 /// Where a leg is in its step, from -1 at the back to 1 in front.
-fn swing(step: Option<f32>, from: f32) -> f32 {
+pub(crate) fn swing(step: Option<f32>, from: f32) -> f32 {
     step.map_or(0.0, |s| ((s + from) * std::f32::consts::TAU).sin())
 }
 
@@ -35,6 +35,7 @@ impl Mesh {
                         self.egua(&own, b.step, far < LEGS_FAR);
                     }
                 }
+                Animal::Brunto { male } => self.brunto(&own, b.step, male, far < LEGS_FAR),
                 Animal::Winga { pink } => self.winga(&own, b, pink),
                 Animal::Wooly { male } => self.wooly(&own, b.step, male, far < LEGS_FAR),
             }
@@ -393,18 +394,20 @@ impl Mesh {
     }
 }
 
+/// Fur in three colours, with locks this long.
+pub(crate) fn fur(p: &mut Page<'_>, [base, dark, light]: [u32; 3], long: i32) {
+    p.each(|x, y| {
+        let lock = (x * 7 + (y / long) * 11).rem_euclid(13);
+        Some(match (lock, y % long) {
+            (0 | 5, 1..) => dark,
+            (2 | 9, 0..=1) => light,
+            _ => base,
+        })
+    });
+}
+
 /// Paints what they are made of.
 pub(crate) fn paint(on: &mut Draw<'_>) {
-    let fur = |p: &mut Page<'_>, [base, dark, light]: [u32; 3], long: i32| {
-        p.each(|x, y| {
-            let lock = (x * 7 + (y / long) * 11).rem_euclid(13);
-            Some(match (lock, y % long) {
-                (0 | 5, 1..) => dark,
-                (2 | 9, 0..=1) => light,
-                _ => base,
-            })
-        });
-    };
     // The colours of the World Lore's own drawings.
     on(Layer::Sight(Stuff::EguaHide), &|p| {
         fur(p, [0x7d4526, 0x5c3520, 0x945630], 6);

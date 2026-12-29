@@ -58,11 +58,23 @@ pub enum Stuff {
     Vine,
     /// `falls.rs`: water that falls a long way.
     Falling,
+    /// `bruntos.rs`, from here on: a Brunto's red brown fur.
+    Russet,
+    /// Its pale mane.
+    Ruff,
+    /// Its hands, its feet and its face.
+    PinkSkin,
+    /// Wood that is cut into fur.
+    Carved,
+    /// The same, for a mane of long locks.
+    CarvedRuff,
+    /// A leaf of a Lonllow, cut from wood.
+    CarvedLeaf,
 }
 
 impl Stuff {
     /// How many there are.
-    pub const COUNT: usize = Stuff::Falling as usize + 1;
+    pub const COUNT: usize = Stuff::CarvedLeaf as usize + 1;
 }
 
 /// How far from the eye something still rises.
@@ -96,6 +108,7 @@ impl Mesh {
             Sight::Crane => self.crane(t),
             Sight::Mine { cold } => self.mine(t, cold),
             Sight::RedWinga => self.red_winga(t),
+            Sight::GreatBrunto => self.great_brunto(t),
             Sight::Tent => self.tent(t),
             Sight::Campfire => self.campfire(t),
             Sight::Barn => self.barn(t),

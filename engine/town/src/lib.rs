@@ -14,6 +14,7 @@
 
 mod animals;
 mod boats;
+mod bruntos;
 mod castle;
 mod cavern;
 mod check;

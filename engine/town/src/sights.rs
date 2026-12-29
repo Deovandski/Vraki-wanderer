@@ -2,7 +2,7 @@
 
 use crate::{
     Kind, Stand,
-    animals::Herd,
+    animals::{Animal, Herd},
     geometry::V2,
     raise::Raising,
     thing::{SourceId, Thing},
@@ -31,6 +31,8 @@ pub enum Sight {
     },
     /// Wingarest's Red Winga.
     RedWinga,
+    /// Endlessfog's statue of the Brunto who taught people to plant Lonllows.
+    GreatBrunto,
     /// A tent.
     Tent,
     /// A fire between stones.
@@ -83,6 +85,7 @@ impl Sight {
             Sight::Crane => "a crane",
             Sight::Mine { .. } => "a mine",
             Sight::RedWinga => "the Red Winga Statue",
+            Sight::GreatBrunto => "the statue of the great Brunto",
             Sight::Tent => "a tent",
             Sight::Campfire => "a campfire",
             Sight::Barn => "a barn",
@@ -105,6 +108,7 @@ impl Sight {
             self,
             Sight::Ledges
                 | Sight::Blocks
+                | Sight::GreatBrunto
                 | Sight::Tent
                 | Sight::Ballista
                 | Sight::Barn
@@ -136,13 +140,20 @@ impl Sight {
 }
 
 /// A spot some way to the right of another, and behind it, for whoever looks along `turn`.
-fn beside(at: V2, turn: f32, u: f32, v: f32) -> V2 {
+pub(crate) fn beside(at: V2, turn: f32, u: f32, v: f32) -> V2 {
     let (s, c) = turn.sin_cos();
     [at[0] + u * c - v * s, at[1] + u * s + v * c]
 }
 
 impl Raising<'_> {
-    fn sight(&mut self, sight: Sight, at: V2, [w, d, high]: [f32; 3], turn: f32, from: SourceId) {
+    pub(crate) fn sight(
+        &mut self,
+        sight: Sight,
+        at: V2,
+        [w, d, high]: [f32; 3],
+        turn: f32,
+        from: SourceId,
+    ) {
         self.things.push(Thing {
             stand: Stand::Sight(sight),
             x: at[0],
@@ -327,6 +338,7 @@ impl Raising<'_> {
         }
         let r = far - 3.5;
         self.herds.push(Herd {
+            animal: Animal::Wooly { male: true },
             at: m,
             r,
             // One for every 36 square metres.
@@ -337,7 +349,7 @@ impl Raising<'_> {
     }
 
     /// The nearest free round of the first of these sizes that fits, which no house may take from then on.
-    fn meadow(&mut self, at: V2, sizes: [f32; 4]) -> (V2, f32) {
+    pub(crate) fn meadow(&mut self, at: V2, sizes: [f32; 4]) -> (V2, f32) {
         let found = sizes
             .into_iter()
             .find_map(|r| self.room_for(at, r).map(|at| (at, r)));

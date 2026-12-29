@@ -526,11 +526,12 @@ impl Mesh {
     fn castle_tower(&mut self, t: &Thing) {
         const STRIPES: usize = 9;
         let (m, r) = ([t.x, t.z], t.w / 2.0);
-        let ledge = t.high * 0.62;
+        let [ledge, brim, drum] = town::TOWER_WALK;
+        let (ledge, brim, drum) = (t.high * ledge, r * brim, r * drum);
         let floors = [
             (r, [0.0, ledge * 0.5], Layer::Stripes),
             (r, [ledge * 0.5, ledge], Layer::StripesWindow),
-            (r * 0.68, [ledge, t.high], Layer::StripesWindow),
+            (drum, [ledge, t.high], Layer::StripesWindow),
         ];
         for (r, y, layer) in floors {
             self.ring(m, [r, r], y, layer, 1.0, STRIPES);
@@ -540,10 +541,20 @@ impl Mesh {
         let door = Layer::Door(Wall::White);
         let (a, b) = ([t.x - wide, z], [t.x + wide, z]);
         self.wall(a, b, [0.0, FLOOR], door, [1.0, 1.0], 1.0);
-        let brim = [ledge - 0.5, ledge + 0.3];
-        self.ring(m, [r * 1.07, r * 1.07], brim, Layer::Stone, 0.1, STRIPES);
-        let flat = [ledge + 0.3, ledge + 0.3];
-        self.ring(m, [r * 1.07, r * 0.6], flat, Layer::Stone, 0.3, STRIPES);
+        // One walks around the upper half, and there is a door to that too.
+        let walk = ledge + town::STONES;
+        self.ring(
+            m,
+            [brim; 2],
+            [ledge - 0.5, walk],
+            Layer::Stone,
+            0.1,
+            STRIPES,
+        );
+        self.ring(m, [brim, r * 0.6], [walk; 2], Layer::Stone, 0.3, STRIPES);
+        let z = t.z + drum + 0.06;
+        let (a, b) = ([t.x + 0.9, z], [t.x - 0.9, z]);
+        self.wall(a, b, [walk, walk + 2.5], door, [1.0, 1.0], 1.0);
         self.ring(
             m,
             [r * 0.82, 0.05],
@@ -670,8 +681,8 @@ impl Mesh {
     fn palace(&mut self, t: &Thing) {
         /// How wide each storey of the tower is, and the part of the height it ends at.
         const TIERS: [(f32, f32); 5] = [
-            (1.0, 0.14),
-            (0.58, 0.48),
+            (1.0, town::TERRACE[0]),
+            (town::TERRACE[2], 0.48),
             (0.42, 0.68),
             (0.27, 0.87),
             (0.16, 1.0),
@@ -691,6 +702,11 @@ impl Mesh {
         for side in 0..4 {
             self.black_door(&own, side as f32, half + 0.6, 3.4);
         }
+        // The door to the terrace, over the one in front.
+        let walk = t.high * town::TERRACE[0] + town::STONES;
+        let v = -half * town::TERRACE[2] - 0.1;
+        let (a, b) = (own.at(-1.5, v), own.at(1.5, v));
+        self.wall(a, b, [walk, walk + 3.2], Layer::BlackDoor, [1.0, 1.0], 1.0);
     }
 
     /// Three halls, one over the other, each under a wide roof, and a red flag on top.

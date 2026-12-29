@@ -42,7 +42,7 @@ impl Scene {
     /// The squares with something in them that the eye could see, near ones first.
     pub fn in_sight(&self, camera: &Camera) -> Vec<Square> {
         // Inside a room one sees nothing else, and from outside never a room.
-        if let Some(room) = self.town.room_at([camera.eye[0], camera.eye[2]]) {
+        if let Some(room) = self.town.room_around(camera.eye) {
             return vec![(ROOM, room as i32 * 2 + i32::from(self.dark))];
         }
         // A little more than half a square's diagonal: a house stands over its square's border.

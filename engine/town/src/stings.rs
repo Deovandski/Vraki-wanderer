@@ -134,9 +134,10 @@ pub(crate) fn swarms(r: &Raising<'_>) -> Vec<Swarm> {
 }
 
 impl Town {
-    /// Every Sweet Sting within `far` metres of a spot: `seconds` after the visit began, at an `hour` of the day.
-    pub fn stings(&self, from: V2, far: f32, seconds: f64, hour: f32) -> Vec<Sting> {
-        if self.room_at(from).is_some() {
+    /// Every Sweet Sting within `far` metres of whoever stands at a spot: `seconds` after the visit began, at an `hour` of the day.
+    pub fn stings(&self, at: V2, far: f32, seconds: f64, hour: f32) -> Vec<Sting> {
+        let (from, room) = self.eyes(at);
+        if room.is_some() {
             return vec![];
         }
         let awake = people::out(hour);

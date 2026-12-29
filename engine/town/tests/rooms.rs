@@ -192,7 +192,10 @@ fn all_the_stairs_of_the_great_buildings_lead_somewhere() {
                 let what = format!("{}: {}", town.id, here.id);
                 assert_eq!(town.push_out(at, BODY), None, "{what}: {at:?}");
                 assert!(town.through(at).is_none(), "{what}");
-                assert!(!here.people.is_empty(), "{what} is empty");
+                assert!(
+                    here.up.is_some() || !here.people.is_empty(),
+                    "{what} is empty"
+                );
                 for (name, m) in &here.marks {
                     println!(
                         "{what}: {name} at {:.0} {:.0}, from {:.0} {:.0}",
@@ -241,7 +244,7 @@ fn one_can_climb_every_lighthouse() {
         let lighthouses = town.things.iter();
         let lighthouses = lighthouses.filter(|t| t.stand == Stand::Lighthouse).count();
         let rooms = town.rooms.iter().enumerate();
-        let rooms: Vec<_> = rooms.filter(|(_, r)| r.up.is_some()).collect();
+        let rooms: Vec<_> = rooms.filter(|(_, r)| r.kind == "lookout").collect();
         // Triangle's stands in the water (vraki-atlas issue 95), so nobody gets to it.
         let open = if town.id == "triangle" {
             0
@@ -288,6 +291,68 @@ fn one_can_climb_every_lighthouse() {
     }
     println!("{lookouts} lookouts");
     assert!(lookouts > 10, "{lookouts} lookouts");
+}
+
+/// One looks over Sanbi from each of its castle's three towers, and over Forway from the terrace of its palace.
+#[test]
+fn one_can_step_out_on_the_towers_and_the_terrace() {
+    let mut found = vec![];
+    for town in towns() {
+        for (n, room) in town.rooms.iter().enumerate() {
+            if room.kind != "roof" {
+                continue;
+            }
+            let what = format!("{}: {}", town.id, room.name);
+            let mut ways = town.passages.iter();
+            let out = ways.find(|p| town.room_at(p.to.0) == Some(n)).expect(&what);
+            let at = out.to.0;
+            println!(
+                "{what}: {:.1} {:.1}, {:.1} m high",
+                at[0],
+                at[1],
+                town.height(at)
+            );
+            assert!(town.height(at) > 8.0 && !town.indoors(at), "{what}");
+            assert!(town.through(at).is_none(), "{what}");
+            let mut ways = town.passages.iter();
+            let back = ways.find(|p| town.room_at(p.at) == Some(n)).expect(&what);
+            assert_eq!(town.room_at(back.to.0), town.room_at(out.at), "{what}");
+            // All around, one stays between the wall and the edge, and the eyes are over the building.
+            let [x, z] = town.sees_from(at.map(f64::from)).map(|v| v as f32);
+            let mut things = town.things.iter();
+            let house = things.find(|t| {
+                let high = matches!(t.stand, Stand::Palace | Stand::CastleTower);
+                high && (t.x - x).hypot(t.z - z) < t.w * 0.6
+            });
+            let house = house.expect(&what);
+            for k in 0..32 {
+                let (s, c) = (k as f32 / 32.0 * std::f32::consts::TAU).sin_cos();
+                for far in [house.w * 0.3, house.w * 0.48] {
+                    let m = [house.x + room.away[0], house.z + room.away[1]];
+                    let mut p = [m[0] + c * far, m[1] + s * far];
+                    for _ in 0..4 {
+                        p = town.push_out(p, BODY).unwrap_or(p);
+                    }
+                    // So far beside the town, a millimetre is as exact as it gets.
+                    assert_eq!(town.push_out(p, BODY - 0.01), None, "{what}");
+                    assert_eq!(town.room_at(p), Some(n), "{what}");
+                    let out = (p[0] - m[0]).hypot(p[1] - m[1]);
+                    assert!(out > house.w * 0.29, "{what}: {out} m from its middle");
+                }
+            }
+            found.push(what);
+        }
+    }
+    found.sort();
+    assert_eq!(
+        found,
+        [
+            "forway: Forway Palace",
+            "sanbi: South Tower",
+            "sanbi: Southeast Tower",
+            "sanbi: Southwest Tower"
+        ]
+    );
 }
 
 #[test]

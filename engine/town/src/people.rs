@@ -76,9 +76,10 @@ pub(crate) fn out(hour: f32) -> f32 {
 }
 
 impl Town {
-    /// Everybody within `far` metres of a spot: `seconds` after the visit began, at an `hour` of the day.
-    pub fn people(&self, from: V2, far: f32, seconds: f64, hour: f32) -> Vec<Person> {
-        if let Some(room) = self.room_at(from) {
+    /// Everybody within `far` metres of whoever stands at a spot: `seconds` after the visit began, at an `hour` of the day.
+    pub fn people(&self, at: V2, far: f32, seconds: f64, hour: f32) -> Vec<Person> {
+        let (from, room) = self.eyes(at);
+        if let Some(room) = room {
             return self.rooms[room].people.clone();
         }
         let mut found = vec![];

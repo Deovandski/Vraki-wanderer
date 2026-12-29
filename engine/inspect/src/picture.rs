@@ -41,6 +41,7 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
             .unwrap_or(usual)
     };
     let up = town.height([x, z]);
+    let here = [x, z];
     let [x, z] = town.sees_from([x, z].map(f64::from)).map(|v| v as f32);
     let mut camera = Camera {
         eye: [x, up + env("EYE", 1.7), z],
@@ -74,7 +75,7 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
     let over = sky.over(day, plan.on_map(f64::from(x), f64::from(z), per_pixel));
     let mut light = Light::of(&sky, &over, &air, day);
     scene.dark = light.night > 0.5;
-    if scene.town.indoors([x, z]) {
+    if scene.town.indoors(here) {
         light = Light::indoors();
     }
     // Summer, as the Atlas's own pictures, unless SEASON names another one. SNOW says how white it is.
@@ -85,9 +86,9 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
     let dress = Dress::of(Turn::whole(season), snow, &files.look(id));
     soft.wear(&dress, &dress.textures());
     let seconds = f64::from(env("SECONDS", 0.0));
-    let people = scene.town.people([x, z], 160.0, seconds, env("HOUR", 12.0));
+    let people = scene.town.people(here, 160.0, seconds, env("HOUR", 12.0));
     let mut moving = Mesh::of_people(&people, [x, z]);
-    let stings = scene.town.stings([x, z], 160.0, seconds, env("HOUR", 12.0));
+    let stings = scene.town.stings(here, 160.0, seconds, env("HOUR", 12.0));
     moving.swarming(&stings, [x, z]);
     moving.falling(&air, camera.eye, seconds);
     soft.paint(&scene, &moving, &camera, &light);

@@ -43,6 +43,7 @@ pub use check::{Finding, Flaw, check};
 pub use dice::Dice;
 pub use geometry::V2;
 pub use ground::{Ground, Kind};
+pub use insides::{STONES, TERRACE, TOWER_WALK};
 pub use lookouts::{GALLERY, LAMP, SIDES as LIGHTHOUSE_SIDES};
 pub use passage::Passage;
 pub use people::{LOOKS, Person};

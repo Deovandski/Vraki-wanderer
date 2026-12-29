@@ -260,12 +260,13 @@ impl Town {
         boats.filter(|b| gap(b.at, from) < far).collect()
     }
 
-    /// Whoever stands in the water at the Delta Bar at an hour of the day. "Only opened during the summer" (the World Lore,
-    /// City.md): what season it is, only the caller knows.
-    pub fn bathers(&self, at: V2, far: f32, hour: f32) -> &[Person] {
+    /// Whoever stands in the water at an hour of the day. The Delta Bar is "only opened during the summer" (the World Lore,
+    /// City.md), while the pool of Flatland's resort is open all year. What season it is, only the caller knows.
+    pub fn bathers(&self, at: V2, far: f32, hour: f32, summer: bool) -> &[Person] {
         let (from, room) = self.eyes(at);
         let near = self.bathers.first().is_some_and(|p| gap(p.at, from) < far);
-        if room.is_none() && near && (9.0..23.0).contains(&hour) {
+        let open = summer || self.bathes_all_year;
+        if room.is_none() && near && open && (9.0..23.0).contains(&hour) {
             &self.bathers
         } else {
             &[]

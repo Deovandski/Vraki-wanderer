@@ -109,6 +109,7 @@ impl Mesh {
             Sight::Mine { cold } => self.mine(t, cold),
             Sight::RedWinga => self.red_winga(t),
             Sight::GreatBrunto => self.great_brunto(t),
+            Sight::Sunshade => self.sunshade(t),
             Sight::Tent => self.tent(t),
             Sight::Campfire => self.campfire(t),
             Sight::Barn => self.barn(t),

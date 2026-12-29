@@ -37,6 +37,7 @@ fn every_town_has_its_own_sights() {
         ("flatland", Sight::SkinPeeler, 1),
         ("flatland", Sight::Spur, 1),
         ("flatland", Sight::LineEnd, 1),
+        ("flatland", Sight::Sunshade, 6),
         ("waterfall", Sight::Porch, 4),
         ("flatland", Sight::Mine { cold: false }, 1),
         ("blood", Sight::Fireplace, 5),
@@ -197,12 +198,13 @@ fn one_wades_to_the_delta_bar() {
     let town = town("deltacross");
     let bar = town.spots.iter().find(|m| m.id.ends_with("delta-bar"));
     let at = bar.unwrap().at;
-    let guests = town.bathers(at, 160.0, 14.0);
+    let guests = town.bathers(at, 160.0, 14.0, true);
     assert_eq!(guests.len(), 15);
     for p in guests {
         assert_eq!(town.ground.at(p.at[0], p.at[1]), Kind::Shallows, "{p:?}");
     }
-    assert!(town.bathers(at, 160.0, 3.0).is_empty());
+    assert!(town.bathers(at, 160.0, 3.0, true).is_empty());
+    assert!(town.bathers(at, 160.0, 14.0, false).is_empty());
     assert!(Kind::Shallows.walkable());
 }
 
@@ -376,4 +378,22 @@ fn bruntos_live_in_endlessfog_among_the_people() {
         let own = own.filter(|t| t.source == hall.source).count();
         assert!(own >= 9, "{month}: {own}");
     }
+}
+
+/// The pool of the Life 'n' Oasis Resort: one wades into it, in every season, and behind it is the door.
+#[test]
+fn one_bathes_at_the_resort_all_year() {
+    let town = town("flatland");
+    let resort = town.spots.iter().find(|s| s.id.ends_with("oasis-resort"));
+    let resort = resort.unwrap();
+    let guests = town.bathers(resort.at, 160.0, 14.0, false);
+    assert_eq!(guests.len(), 9);
+    for p in guests {
+        assert_eq!(town.ground.at(p.at[0], p.at[1]), Kind::Shallows, "{p:?}");
+        assert!(town.solids.clear(p.at, 0.3), "{p:?}");
+    }
+    let wings = town.things.iter().filter(|t| t.source == resort.source);
+    let wings = wings.filter(|t| matches!(t.stand, Stand::Building(_)));
+    assert_eq!(wings.count(), 3);
+    assert!(town.rooms.iter().any(|r| r.id == resort.id));
 }

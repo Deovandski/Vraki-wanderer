@@ -296,10 +296,10 @@ impl Wanderer {
         moving.beasts(&beasts, from);
         let at = self.walker.at.map(|v| v as f32);
         moving.boats(&scene.town.boats(at, BOATS_FAR, self.lived), from);
-        if summer {
-            let bathers = scene.town.bathers(at, PEOPLE_FAR, self.clock.hour as f32);
-            moving.bathing(bathers, from);
-        }
+        let bathers = scene
+            .town
+            .bathers(at, PEOPLE_FAR, self.clock.hour as f32, summer);
+        moving.bathing(bathers, from);
         if let Some(line) = scene.town.line() {
             let riders = scene.town.riders(self.lived, self.clock.hour as f32);
             moving.zip_line(line, &riders, camera.eye, camera.far);

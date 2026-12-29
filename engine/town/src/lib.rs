@@ -36,6 +36,7 @@ mod plan;
 mod plants;
 mod quarters;
 mod raise;
+mod resort;
 mod rooms;
 mod sights;
 mod solid;

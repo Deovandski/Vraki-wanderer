@@ -1817,6 +1817,7 @@ mod tests {
             Stand::Sight(town::Sight::Mine { cold: true }),
             Stand::Sight(town::Sight::RedWinga),
             Stand::Sight(town::Sight::GreatBrunto),
+            Stand::Sight(town::Sight::Sunshade),
             Stand::Sight(town::Sight::Face { far: true }),
             Stand::Sight(town::Sight::Falls { far: true }),
             Stand::Sight(town::Sight::Spur),

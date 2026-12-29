@@ -103,6 +103,8 @@ pub struct Town {
     pub(crate) routes: Vec<Route>,
     /// Who stands in the water at its bar.
     pub(crate) bathers: Vec<Person>,
+    /// Are they there in every season, and not only in summer?
+    pub(crate) bathes_all_year: bool,
     /// Its zip line.
     pub(crate) line: Option<Line>,
 }
@@ -265,6 +267,8 @@ pub(crate) struct Raising<'a> {
     pub(crate) herds: Vec<Herd>,
     pub(crate) routes: Vec<Route>,
     pub(crate) bathers: Vec<Person>,
+    /// Are they there in every season, and not only in summer?
+    pub(crate) bathes_all_year: bool,
     /// Ground that no house may take, and how far around it.
     pub(crate) line: Option<Line>,
     pub(crate) kept: Vec<(V2, f32)>,
@@ -334,6 +338,7 @@ pub fn raise(layout: &Layout, view: Option<&View>, country: &Country) -> Result<
         kept: Vec::new(),
         routes: Vec::new(),
         bathers: Vec::new(),
+        bathes_all_year: false,
         line: None,
     };
     let from_map = r.rule(
@@ -1042,6 +1047,12 @@ impl Raising<'_> {
                     let (door, from, seen) = self.castle(at, source, roof.unwrap_or(self.roofs[0]));
                     (door, Some((from, seen)))
                 }
+                Place::Resort => {
+                    let front = self.stand_place(what, at, source, roof, &p.id);
+                    let house = self.things.iter().find(|t| t.source == source);
+                    // From the gate one sees the pool, and not only roofs.
+                    (front, house.map(|t| (front, [t.x, t.z])))
+                }
                 Place::ForwayPalace
                 | Place::ToleridemeCastle
                 | Place::TastyleafTree
@@ -1127,6 +1138,10 @@ impl Raising<'_> {
             Place::HouseOfBruntos => {
                 let roof = roof.unwrap_or(self.roofs[0]);
                 self.house_of_bruntos(at, source, roof)
+            }
+            Place::Resort => {
+                let roof = roof.unwrap_or(self.roofs[0]);
+                self.resort(at, source, roof)
             }
             Place::Camp => self.camp(at, source),
             Place::Line => self.spur(at, source),
@@ -1644,6 +1659,7 @@ impl Raising<'_> {
             herds: self.herds,
             routes: self.routes,
             bathers: self.bathers,
+            bathes_all_year: self.bathes_all_year,
             line: self.line,
         }
     }
@@ -1719,6 +1735,8 @@ enum Place {
     Herd,
     /// `bruntos.rs`.
     HouseOfBruntos,
+    /// `resort.rs`.
+    Resort,
     /// `crossings.rs`.
     DeltaBar,
     /// `line.rs`.
@@ -1753,6 +1771,7 @@ impl Place {
                 // The Atlas draws its stalls, and the World Lore says what it is.
                 "market" if id.contains("sorefaries-line") => Place::Line,
                 "market" => Place::Market,
+                "inn" if id.ends_with("oasis-resort") => Place::Resort,
                 "inn" | "hostel" | "hotel" => house(14.0, 10.0, 2),
                 "delta-bar" => Place::DeltaBar,
                 "house-of-bruntos" => Place::HouseOfBruntos,

@@ -99,9 +99,9 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
     let beasts = scene.town.animals(here, 160.0, seconds, env("HOUR", 12.0));
     moving.beasts(&beasts, [x, z]);
     moving.boats(&scene.town.boats(here, 400.0, seconds), [x, z]);
-    if season == Season::Summer {
-        moving.bathing(scene.town.bathers(here, 160.0, env("HOUR", 12.0)), [x, z]);
-    }
+    let summer = season == Season::Summer;
+    let bathers = scene.town.bathers(here, 160.0, env("HOUR", 12.0), summer);
+    moving.bathing(bathers, [x, z]);
     if let Some(line) = scene.town.line() {
         let riders = scene.town.riders(seconds, env("HOUR", 12.0));
         moving.zip_line(line, &riders, camera.eye, camera.far);

@@ -33,6 +33,8 @@ pub enum Sight {
     RedWinga,
     /// Endlessfog's statue of the Brunto who taught people to plant Lonllows.
     GreatBrunto,
+    /// A sunshade with two loungers under it.
+    Sunshade,
     /// A tent.
     Tent,
     /// A fire between stones.
@@ -86,6 +88,7 @@ impl Sight {
             Sight::Mine { .. } => "a mine",
             Sight::RedWinga => "the Red Winga Statue",
             Sight::GreatBrunto => "the statue of the great Brunto",
+            Sight::Sunshade => "a sunshade",
             Sight::Tent => "a tent",
             Sight::Campfire => "a campfire",
             Sight::Barn => "a barn",

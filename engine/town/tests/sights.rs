@@ -35,6 +35,8 @@ fn every_town_has_its_own_sights() {
     for (id, sight, count) in [
         ("flatland", Sight::Geyser, 5),
         ("flatland", Sight::SkinPeeler, 1),
+        ("flatland", Sight::Spur, 1),
+        ("flatland", Sight::LineEnd, 1),
         ("flatland", Sight::Mine { cold: false }, 1),
         ("blood", Sight::Fireplace, 5),
         ("blood", Sight::Crane, 4),
@@ -200,4 +202,56 @@ fn one_wades_to_the_delta_bar() {
     }
     assert!(town.bathers(at, 160.0, 3.0).is_empty());
     assert!(Kind::Shallows.walkable());
+}
+
+/// The Sorefaries Line: one goes up the spur, over its edge, and comes down beside the Skin Peeler.
+#[test]
+fn one_rides_from_the_mountain_to_the_geyser() {
+    let town = town("flatland");
+    let line = town.line().expect("Flatland has its zip line");
+    let way = |kind: &str| {
+        let own = |p: &&town::Passage| p.kind == kind && p.name == "Sorefaries Line";
+        town.passages.iter().find(own).expect(kind)
+    };
+    let (up, ride, down) = (way("lookout"), way("ride"), way("lookout-down"));
+    assert!(town.holds([up.at[0] - up.way[0], up.at[1] - up.way[1]]));
+    // One comes out on top, and both ways on from there can be walked to.
+    let top = up.to.0;
+    assert!(town.height(top) > 40.0);
+    assert!(town.through(top).is_none(), "one stands there first");
+    for on in [ride, down] {
+        for n in 0..=20u8 {
+            let part = f32::from(n) / 20.0;
+            let p = [0, 1].map(|i| top[i] + (on.at[i] - top[i]) * part);
+            assert!(town.holds(p), "{} at {p:?}", on.kind);
+        }
+        let over = [on.at[0] + on.way[0] * 0.2, on.at[1] + on.way[1] * 0.2];
+        assert_eq!(town.through(over).map(|p| p.kind), Some(on.kind));
+    }
+    // It ends at the geyser, on dry ground, and nothing is in its way.
+    let peeler = sights(&town)
+        .into_iter()
+        .find(|s| s.0 == Sight::SkinPeeler)
+        .unwrap()
+        .1;
+    let (land, _) = line.land;
+    assert_eq!(ride.to.0, land);
+    assert!(town.holds(land));
+    assert!((peeler.x - land[0]).hypot(peeler.z - land[1]) < 35.0);
+    for n in 5..=100u8 {
+        let [x, y, z] = line.on(f32::from(n) / 100.0);
+        for t in &town.things {
+            let far = (t.x - x).hypot(t.z - z) - t.w.hypot(t.d) / 2.0;
+            let own = matches!(t.stand, Stand::Sight(Sight::Spur | Sight::LineEnd));
+            assert!(own || far > 0.5 || t.high < y - 2.0, "{t:?} at {n}");
+        }
+    }
+}
+
+#[test]
+fn others_ride_too_but_not_at_night() {
+    let town = town("flatland");
+    let many = (0..60u8).map(|n| town.riders(f64::from(n) * 7.0, 12.0).len());
+    assert!(many.sum::<usize>() > 30);
+    assert!(town.riders(50.0, 23.5).is_empty());
 }

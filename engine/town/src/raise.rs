@@ -5,6 +5,7 @@ use crate::crossings::Route;
 use crate::dice::Drift;
 use crate::geometry::{V2, gap, inside, middle, nearest_on, walk};
 use crate::ground::{Ground, Kind, distances};
+use crate::line::{self, Line};
 use crate::passage::Passage;
 use crate::people::{Path, Person};
 use crate::plan::Plan;
@@ -101,6 +102,8 @@ pub struct Town {
     pub(crate) routes: Vec<Route>,
     /// Who stands in the water at its bar.
     pub(crate) bathers: Vec<Person>,
+    /// Its zip line.
+    pub(crate) line: Option<Line>,
 }
 
 impl Town {
@@ -262,6 +265,7 @@ pub(crate) struct Raising<'a> {
     pub(crate) routes: Vec<Route>,
     pub(crate) bathers: Vec<Person>,
     /// Ground that no house may take, and how far around it.
+    pub(crate) line: Option<Line>,
     pub(crate) kept: Vec<(V2, f32)>,
 }
 
@@ -329,6 +333,7 @@ pub fn raise(layout: &Layout, view: Option<&View>, country: &Country) -> Result<
         kept: Vec::new(),
         routes: Vec::new(),
         bathers: Vec::new(),
+        line: None,
     };
     let from_map = r.rule(
         None,
@@ -352,6 +357,7 @@ pub fn raise(layout: &Layout, view: Option<&View>, country: &Country) -> Result<
         let landings = boats::join(&mut r, &mut spots);
         spots.extend(landings);
     }
+    line::hang(&mut r);
     if !village {
         city::fill(&mut r);
         quarters::pave(&mut r);
@@ -1114,6 +1120,7 @@ impl Raising<'_> {
             Place::Mine => self.mine(at, source),
             Place::RedWinga => self.red_winga(at, source),
             Place::Camp => self.camp(at, source),
+            Place::Line => self.spur(at, source),
             Place::DeltaBar => self.delta_bar(at, source),
             Place::Farm => self.farm(at, source),
             Place::Herd => self.herd(at, source),
@@ -1531,7 +1538,9 @@ impl Raising<'_> {
         let layout = self.layout;
         let mut rooms = rooms::open(&mut self, &spots);
         rooms.extend(insides::open(&mut self, &spots));
-        rooms.extend(lookouts::open(&mut self, &mut spots));
+        let lookouts = lookouts::open(&mut self, &mut spots);
+        rooms.extend(line::open(&mut self, lookouts.len()));
+        rooms.extend(lookouts);
         let solids = Solids::new(&self.things);
         let ground = &self.ground;
         let stand = |at: V2| standing_room(ground, &solids, at);
@@ -1623,6 +1632,7 @@ impl Raising<'_> {
             herds: self.herds,
             routes: self.routes,
             bathers: self.bathers,
+            line: self.line,
         }
     }
 }
@@ -1697,6 +1707,8 @@ enum Place {
     Herd,
     /// `crossings.rs`.
     DeltaBar,
+    /// `line.rs`.
+    Line,
     Ruin,
 }
 
@@ -1724,6 +1736,8 @@ impl Place {
                 // The Atlas's fountain here is a stand-in: "The main fireplaces on the city center".
                 "fountain" if id.contains("fireplaces") => Place::Fireplaces,
                 "statue" if id == "red-winga-statue" => Place::RedWinga,
+                // The Atlas draws its stalls, and the World Lore says what it is.
+                "market" if id.contains("sorefaries-line") => Place::Line,
                 "market" => Place::Market,
                 "inn" | "hostel" | "hotel" => house(14.0, 10.0, 2),
                 "delta-bar" => Place::DeltaBar,

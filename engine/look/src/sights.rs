@@ -100,6 +100,9 @@ impl Mesh {
             Sight::HallRoof => self.hall_roof(t),
             Sight::HallSide => self.hall_side(t),
             Sight::BarStand => self.bar_stand(t),
+            Sight::Spur => self.spur(t),
+            Sight::Porch => self.porch(t, [t.w / 2.0, t.d / 2.0], 0.0, t.high),
+            Sight::LineEnd => self.line_end(t),
             Sight::Fence => self.fence(t),
             Sight::Vines => self.vines(t),
             Sight::Ballista => self.ballista(t),
@@ -374,15 +377,15 @@ impl Mesh {
         // The way in stands out of the hill, on the side of the street.
         let (half, high) = (2.1, 3.6);
         let front = -r * 0.86;
-        self.oblong(
-            &own,
-            [0.0, front + 2.4],
-            [half, 2.4],
-            [0.0, high],
-            Layer::Beam,
-            1.2,
-        );
-        let (a, b) = (own.at(-half, front - 0.05), own.at(half, front - 0.05));
+        self.porch(t, [half, 2.4], front + 2.4, high);
+    }
+
+    /// The way into a rock: half as wide and deep as `half`, its middle `v` behind the middle of the thing.
+    fn porch(&mut self, t: &Thing, [half, deep]: [f32; 2], v: f32, high: f32) {
+        let own = Own::of(t);
+        self.oblong(&own, [0.0, v], [half, deep], [0.0, high], Layer::Beam, 1.2);
+        let front = v - deep - 0.05;
+        let (a, b) = (own.at(-half, front), own.at(half, front));
         let mouth = Layer::Sight(Stuff::MineMouth);
         self.wall(a, b, [0.0, high], mouth, [1.0, 1.0], 1.0);
     }

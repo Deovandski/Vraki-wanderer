@@ -262,6 +262,7 @@ fn ground_dye(kind: Kind, desert: bool) -> Option<Dye> {
         Kind::Floor
         | Kind::Verge
         | Kind::Paving
+        | Kind::Muck
         | Kind::RedStone
         | Kind::BrownQuarter
         | Kind::RedQuarter
@@ -273,6 +274,7 @@ fn ground_dye(kind: Kind, desert: bool) -> Option<Dye> {
         Kind::Water
         | Kind::HotWater
         | Kind::Shallows
+        | Kind::Sewage
         | Kind::Reeds
         | Kind::Snow
         | Kind::Ash

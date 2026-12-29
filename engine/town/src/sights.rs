@@ -102,6 +102,10 @@ pub enum Sight {
     TriangleRoof,
     /// The bell before the White Bell's homestead.
     WhiteBell,
+    /// `end_lake.rs`: a wall with a great pipe in it, that Forway's sewage comes out of.
+    Outfall,
+    /// A fishing rod that stands in the ground, with its line in the water.
+    Rod,
 }
 
 impl Sight {
@@ -142,6 +146,8 @@ impl Sight {
             Sight::Triangle => "the original triangle",
             Sight::Pillar | Sight::TriangleRoof => "the Triangle Hall",
             Sight::WhiteBell => "a white bell",
+            Sight::Outfall => "Forway's sewer",
+            Sight::Rod => "a fishing rod",
         }
     }
 
@@ -173,6 +179,7 @@ impl Sight {
                 | Sight::Triangle
                 | Sight::TriangleRoof
                 | Sight::WhiteBell
+                | Sight::Outfall
         )
     }
 
@@ -188,6 +195,7 @@ impl Sight {
                 | Sight::Falls { .. }
                 | Sight::Spray
                 | Sight::Cloud
+                | Sight::Outfall
         )
     }
 }

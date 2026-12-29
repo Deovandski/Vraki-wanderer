@@ -43,6 +43,10 @@ pub enum Kind {
     GreenQuarter,
     /// Water that one can wade in.
     Shallows,
+    /// What a city pours into a lake to be rid of it.
+    Sewage,
+    /// The mud around that.
+    Muck,
 }
 
 impl Kind {
@@ -55,7 +59,7 @@ impl Kind {
     ];
 
     /// Every kind, in the order of its number.
-    pub const ALL: [Kind; 31] = [
+    pub const ALL: [Kind; 33] = [
         Kind::Water,
         Kind::HotWater,
         Kind::Reeds,
@@ -87,6 +91,8 @@ impl Kind {
         Kind::BlueQuarter,
         Kind::GreenQuarter,
         Kind::Shallows,
+        Kind::Sewage,
+        Kind::Muck,
     ];
 
     /// The kind an Atlas scenery letter stands for.
@@ -112,12 +118,15 @@ impl Kind {
 
     /// Water of any kind, or thin air: nothing can be built on it.
     pub const fn wet(self) -> bool {
-        matches!(self, Kind::Water | Kind::HotWater | Kind::Reeds | Kind::Air)
+        matches!(
+            self,
+            Kind::Water | Kind::HotWater | Kind::Reeds | Kind::Sewage | Kind::Air
+        )
     }
 
     /// Does a boat swim on it?
     pub const fn floats(self) -> bool {
-        self.wet() && !matches!(self, Kind::Air)
+        self.wet() && !matches!(self, Kind::Air | Kind::Sewage)
     }
 
     /// Can one stand on it?
@@ -164,6 +173,8 @@ impl Kind {
             Kind::BlueQuarter => "the blue quarter",
             Kind::GreenQuarter => "the green quarter",
             Kind::Shallows => "shallow water",
+            Kind::Sewage => "sewage",
+            Kind::Muck => "mud",
         }
     }
 }

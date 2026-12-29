@@ -104,11 +104,15 @@ pub enum Stuff {
     SaynaEarBack,
     /// The face of one that is made of mud.
     MudFace,
+    /// `end_lake.rs`, from here on: old concrete, with its cracks.
+    Concrete,
+    /// What runs out of a sewer.
+    Slurry,
 }
 
 impl Stuff {
     /// How many there are.
-    pub const COUNT: usize = Stuff::MudFace as usize + 1;
+    pub const COUNT: usize = Stuff::Slurry as usize + 1;
 }
 
 /// How far from the eye something still rises.
@@ -172,6 +176,8 @@ impl Mesh {
             Sight::Pillar => self.pillar(t),
             Sight::TriangleRoof => self.triangle_roof(t),
             Sight::WhiteBell => self.white_bell(t),
+            Sight::Outfall => self.outfall(t),
+            Sight::Rod => self.rod(t),
         }
     }
 
@@ -233,6 +239,7 @@ impl Mesh {
                 }
                 Sight::Spray => self.puffs(t, m, [0.0, 15.0], 4.5, wind, seconds),
                 Sight::Cloud => self.low_cloud(t, seconds),
+                Sight::Outfall => self.slurry(t, seconds),
                 _ => {}
             }
         }

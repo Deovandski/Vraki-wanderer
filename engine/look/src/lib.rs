@@ -8,6 +8,7 @@ mod animals;
 mod boats;
 mod bruntos;
 mod camera;
+mod end_lake;
 mod falls;
 mod light;
 mod line;

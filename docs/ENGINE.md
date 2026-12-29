@@ -153,6 +153,14 @@ The Atlas draws Waterfall's cliff from the front, as a wide strip between the up
 
 ![The left fall from the lower city, the ledge of the Halfway Inn, the elevators, and the edge of the upper city](pictures/waterfall.png)
 
+## The White Roundies
+
+"Every winter, white roundies arrive" (City.md), and lie on the shores of Endlessfog, Freeish, Sanbi and Triangle until spring. `town/src/roundies.rs` finds the beaches: a shore with open sea before it, as near to the places of the town as there is room, and three to a city at most. From five to nine of them lie there and look at the sea, and three more swim. People stand with them by day, but not in Triangle, whose citizens "tend to keep them at bay". Who paints them asks for them only in winter (`Town::roundies` and `Town::with_roundies`), so a town knows nothing of the seasons.
+
+They are built after the World Lore's picture: 4.6 metres long, and with their heads up as high as a person (`look/src/roundies.rs`).
+
+![White Roundies on the shores of Freeish, Sanbi and Endlessfog](pictures/roundies.png)
+
 ## Sundeath
 
 Sundeath lies inside its mountain: [decision 13](decisions/13-sundeath-lies-under-its-mountain.md). `town/src/cavern.rs` measures how far every spot is from the streets and the houses, turns the rest into rock, and stands a wall along the edge and a roof over it. Both are ordinary things, so the painters know nothing of it. `Town::cave` says that there is neither sky nor weather anywhere in the town. The two public ways that begin at the main door, the Pathway, come from `drafts/sides.json`.

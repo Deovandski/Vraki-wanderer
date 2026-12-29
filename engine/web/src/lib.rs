@@ -286,8 +286,7 @@ impl Wanderer {
         let mut moving = Mesh::of_people(&self.people(), from);
         let stings = self.stings();
         let beasts = self.animals();
-        let turn = self.season().0;
-        let summer = (if turn.part < 0.5 { turn.from } else { turn.to }) == Season::Summer;
+        let summer = self.in_season() == Season::Summer;
         let Some(scene) = &mut self.scene else {
             return Ok(());
         };
@@ -574,8 +573,12 @@ impl Wanderer {
     fn people(&self) -> Vec<town::Person> {
         let at = self.walker.at.map(|v| v as f32);
         self.scene.as_ref().map_or_else(Vec::new, |s| {
-            s.town
-                .people(at, PEOPLE_FAR, self.lived, self.clock.hour as f32)
+            let hour = self.clock.hour as f32;
+            let mut all = s.town.people(at, PEOPLE_FAR, self.lived, hour);
+            if self.in_season() == Season::Winter {
+                all.extend(s.town.with_roundies(at, PEOPLE_FAR, hour));
+            }
+            all
         })
     }
 
@@ -592,9 +595,19 @@ impl Wanderer {
     fn animals(&self) -> Vec<town::Beast> {
         let at = self.walker.at.map(|v| v as f32);
         self.scene.as_ref().map_or_else(Vec::new, |s| {
-            s.town
-                .animals(at, PEOPLE_FAR, self.lived, self.clock.hour as f32)
+            let hour = self.clock.hour as f32;
+            let mut all = s.town.animals(at, PEOPLE_FAR, self.lived, hour);
+            if self.in_season() == Season::Winter {
+                all.extend(s.town.roundies(at, PEOPLE_FAR, self.lived));
+            }
+            all
         })
+    }
+
+    /// The season that this day belongs to, also while one turns into the next.
+    fn in_season(&self) -> Season {
+        let turn = self.season().0;
+        if turn.part < 0.5 { turn.from } else { turn.to }
     }
 
     /// Where the walker's eyes are on the map: over the town, for one who looks down from a lookout beside it.

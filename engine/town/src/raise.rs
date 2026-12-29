@@ -12,6 +12,7 @@ use crate::passage::Passage;
 use crate::people::{Path, Person};
 use crate::plan::Plan;
 use crate::rooms::{self, Room};
+use crate::roundies::{self, Beach};
 use crate::solid::Solids;
 use crate::thing::{Building, Roof, Source, SourceId, Sprite, Stand, Thing, Wall};
 use crate::{
@@ -107,6 +108,8 @@ pub struct Town {
     pub(crate) bathers: Vec<Person>,
     /// Are they there in every season, and not only in summer?
     pub(crate) bathes_all_year: bool,
+    /// Where White Roundies lie in winter.
+    pub(crate) beaches: Vec<Beach>,
     /// What is before the mountain that it lies in.
     pub(crate) outside: Option<Outside>,
     /// Its zip line.
@@ -1661,6 +1664,7 @@ impl Raising<'_> {
         });
         let paths = streets.chain(squares).collect();
         let swarms = stings::swarms(&self);
+        let beaches = roundies::beaches(&self, &spots, &solids);
         let exits = exits
             .into_iter()
             .map(|(at, e)| {
@@ -1699,6 +1703,7 @@ impl Raising<'_> {
             routes: self.routes,
             bathers: self.bathers,
             bathes_all_year: self.bathes_all_year,
+            beaches,
             outside: self.outside,
             line: self.line,
         }

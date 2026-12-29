@@ -36,6 +36,12 @@ impl Mesh {
                     }
                 }
                 Animal::Brunto { male } => self.brunto(&own, b.step, male, far < LEGS_FAR),
+                Animal::Roundie { male, swims } => {
+                    // They are long, and people come close to them.
+                    if far > 1.4 * NEAR {
+                        self.roundie(&own, b.step, [male, swims], far < LEGS_FAR);
+                    }
+                }
                 Animal::Winga { pink } => self.winga(&own, b, pink),
                 Animal::Wooly { male } => self.wooly(&own, b.step, male, far < LEGS_FAR),
             }

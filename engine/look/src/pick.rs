@@ -115,6 +115,7 @@ impl Ray {
             | Stand::BrickTower
             | Stand::LiftShaft
             | Stand::Fountain
+            | Stand::Sight(_)
             | Stand::Hive
             | Stand::Nest => t.high,
             Stand::TastyleafTree | Stand::GreatTree => {

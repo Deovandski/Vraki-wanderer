@@ -320,6 +320,8 @@ pub enum Stand {
     Chimney,
     /// A round basin with a column in it, and water all around that.
     Fountain,
+    /// One of the sights that only a town or two have.
+    Sight(crate::Sight),
     /// A flat picture.
     Sprite(Sprite),
 }

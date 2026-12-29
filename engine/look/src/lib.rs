@@ -11,6 +11,7 @@ pub mod palette;
 mod pick;
 mod scene;
 mod seasons;
+mod sights;
 mod textures;
 
 pub use air::Air;
@@ -20,6 +21,7 @@ pub use mesh::{Mesh, Vertex};
 pub use pick::{Hit, pick};
 pub use scene::{SQUARE, Scene, Square};
 pub use seasons::Dress;
+pub use sights::Stuff;
 pub use textures::{GLOWS, LAYERS, Layer, RAINLIT, TEXELS, textures};
 
 /// How many lines high a picture is. The page enlarges it with hard pixels.

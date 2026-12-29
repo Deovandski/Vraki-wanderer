@@ -365,7 +365,9 @@ fn every_house_on_a_cliff_can_be_walked_to() {
             let spot = town.spots.iter().find(|s| s.source == *house);
             let spot = spot.expect(&what);
             // Its door opens, so there is level ground before it, and `check` walks the path there from the town.
-            assert!(town.rooms.iter().any(|r| r.id == spot.id), "{what}");
+            let sight = |t: &town::Thing| t.source == *house && matches!(t.stand, Stand::Sight(_));
+            let open = town.rooms.iter().any(|r| r.id == spot.id);
+            assert!(open || town.things.iter().any(sight), "{what}");
             let found = town::check(town);
             let far = found.iter().any(|f| f.flaw == Flaw::Unreached);
             assert!(!far, "{what}: {found:?}");

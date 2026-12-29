@@ -263,6 +263,7 @@ impl Wanderer {
         };
         scene.dark = dark;
         moving.swarming(&stings, from);
+        scene.rising(&mut moving, camera.eye, air.wind, self.lived);
         moving.falling(&air, camera.eye, self.lived);
         match &mut self.painter {
             Painter::Gl(gl) => gl.paint(scene, &moving, &camera, &light),

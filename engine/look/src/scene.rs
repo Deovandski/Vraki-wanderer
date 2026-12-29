@@ -2,7 +2,7 @@
 
 use crate::{Camera, Mesh};
 use std::collections::BTreeMap;
-use town::Town;
+use town::{Stand, Thing, Town};
 
 /// How wide a square is, in metres.
 pub const SQUARE: f32 = 64.0;
@@ -22,6 +22,8 @@ pub struct Scene {
     /// Is it night outside? One sees that through the windows of a room.
     pub dark: bool,
     squares: BTreeMap<Square, Vec<u32>>,
+    /// The things that something rises from.
+    rising: Vec<Thing>,
 }
 
 impl Scene {
@@ -32,7 +34,9 @@ impl Scene {
             let at = ((t.x / SQUARE).floor() as i32, (t.z / SQUARE).floor() as i32);
             squares.entry(at).or_default().push(n as u32);
         }
+        let moves = |t: &&Thing| matches!(t.stand, Stand::Sight(s) if s.moves());
         Scene {
+            rising: town.things.iter().filter(moves).copied().collect(),
             town,
             dark: false,
             squares,
@@ -87,6 +91,14 @@ impl Scene {
             mesh.stand(&self.town.things[*n as usize]);
         }
         mesh
+    }
+
+    /// Adds the smoke, the steam and the flames of the town at one moment, for an eye at one spot and in
+    /// a wind.
+    pub fn rising(&self, moving: &mut Mesh, eye: [f32; 3], wind: [f32; 2], seconds: f64) {
+        if self.town.room_around(eye).is_none() {
+            moving.rising(&self.rising, [eye[0], eye[2]], wind, seconds);
+        }
     }
 
     /// How many squares have something in them.

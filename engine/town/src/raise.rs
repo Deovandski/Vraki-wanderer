@@ -673,12 +673,19 @@ impl Raising<'_> {
         /// Half the width of a path.
         const PATH: f32 = 2.0;
         const MOST: u16 = 200;
-        let on_cliff = |t: &&Thing| {
-            let house = matches!(t.stand, Stand::Building(_) | Stand::Lighthouse);
-            house && self.ground.at(t.x, t.z) == Kind::Cliff
+        let half = |t: &Thing| t.w.hypot(t.d) / 2.0 + YARD;
+        let on_cliff = |t: &&Thing| match t.stand {
+            Stand::Building(_) | Stand::Lighthouse => self.ground.at(t.x, t.z) == Kind::Cliff,
+            // A geyser has its own pond under it, so what counts is the ground around that.
+            Stand::Sight(_) => (0..16u8).any(|n| {
+                let (s, c) = (f32::from(n) / 16.0 * std::f32::consts::TAU).sin_cos();
+                let far = half(t);
+                self.ground.at(t.x + s * far, t.z + c * far) == Kind::Cliff
+            }),
+            _ => false,
         };
-        let near = |at: V2| {
-            (1..=MOST).map(f32::from).find_map(|far| {
+        let near = |at: V2, least: u16| {
+            (least..=MOST).map(f32::from).find_map(|far| {
                 let mut around = (0..64u16).map(|n| f32::from(n) * std::f32::consts::TAU / 64.0);
                 around.find_map(|a| {
                     let p = [at[0] + a.sin() * far, at[1] - a.cos() * far];
@@ -692,7 +699,9 @@ impl Raising<'_> {
             .filter(on_cliff)
             .map(|t| {
                 let at = [t.x, t.z];
-                (t.source, at, t.w.hypot(t.d) / 2.0 + YARD, near(at))
+                let sight = matches!(t.stand, Stand::Sight(_));
+                let least = if sight { half(t) as u16 + 1 } else { 1 };
+                (t.source, at, half(t), near(at, least))
             })
             .collect();
         if yards.is_empty() {
@@ -989,7 +998,9 @@ impl Raising<'_> {
             let at = self.plan.ground(p.at);
             let drawn = self.looks.drawn_as(&layout.id, &p.id);
             let roof = self.looks.roof_of(&layout.id, &p.id).and_then(Roof::named);
-            let what = Place::of(drawn, &p.kind, &p.id);
+            // A town's own name says nothing about its places: not everything in Sweetlake is a lake.
+            let own = p.id.strip_prefix(&format!("{}-", layout.id));
+            let what = Place::of(drawn, &p.kind, own.unwrap_or(&p.id));
             let (at, begin) = match what {
                 Place::SanbiCastle => {
                     let front = crate::castle::build(self, at, source);
@@ -1078,6 +1089,18 @@ impl Raising<'_> {
                 let at = self.settle(at, WIDE / 2.0);
                 push(self, Stand::Fountain, at, WIDE, WIDE, 0.0, 5.5);
                 [at[0], at[1] + WIDE / 2.0 + 1.5]
+            }
+            Place::Fireplaces => self.fireplaces(at, source),
+            Place::Geyser => self.geyser(at, source, id.contains("skin-peeler")),
+            Place::Quarry => self.quarry(at, source),
+            Place::Mine => self.mine(at, source),
+            Place::RedWinga => self.red_winga(at, source),
+            Place::Camp => self.camp(at, source),
+            Place::Ruin => {
+                let at = self.settle(at, 6.0);
+                let (turn, v) = self.facing(at);
+                push(self, Stand::Ruin, at, 9.0, 7.0, turn, 2.6);
+                [at[0] + v[0] * 6.0, at[1] + v[1] * 6.0]
             }
             Place::Embassy => {
                 const WIDE: f32 = 18.0;
@@ -1198,6 +1221,7 @@ impl Raising<'_> {
                 let at = self.plan.terraces.as_ref().map_or(at, |t| t.edge(at));
                 let (turn, v) = self.facing(at);
                 push(self, Stand::Arch, at, 9.0, 1.8, turn, 7.0);
+                self.ballista(at, turn, source);
                 [at[0] + v[0] * 4.0, at[1] + v[1] * 4.0]
             }
             Place::Mill => {
@@ -1628,11 +1652,24 @@ enum Place {
     Mill,
     /// Rows of seats around a floor.
     Arena,
+    /// `sights.rs`, from here on.
+    Fireplaces,
+    Geyser,
+    Quarry,
+    Mine,
+    RedWinga,
+    Camp,
+    Ruin,
 }
 
 impl Place {
     /// By what the Atlas draws it as, then by its kind, then by a word in its id: the order the Atlas itself uses.
     fn of(drawn: Option<&str>, kind: &str, id: &str) -> Place {
+        /// What has no look of its own.
+        const ANY: Place = Place::House {
+            size: [14.0, 11.0],
+            floors: 2,
+        };
         let house = |w, d, floors| Place::House {
             size: [w, d],
             floors,
@@ -1640,7 +1677,15 @@ impl Place {
         let named = |word: &str| -> Option<Place> {
             Some(match word {
                 "tree" if drawn == Some("tree") => Place::GreatTree,
-                "none" | "dock" | "pier" | "sewage" | "tree" | "camp" | "tent" => Place::Nothing,
+                "none" | "dock" | "pier" | "sewage" | "tree" => Place::Nothing,
+                "camp" | "tent" => Place::Camp,
+                "ruin" => Place::Ruin,
+                "mine" => Place::Mine,
+                "quarry" => Place::Quarry,
+                "geyser" => Place::Geyser,
+                // The Atlas's fountain here is a stand-in: "The main fireplaces on the city center".
+                "fountain" if id.contains("fireplaces") => Place::Fireplaces,
+                "statue" if id == "red-winga-statue" => Place::RedWinga,
                 "market" => Place::Market,
                 "inn" | "hostel" | "hotel" => house(14.0, 10.0, 2),
                 "embassy" => Place::Embassy,
@@ -1664,7 +1709,7 @@ impl Place {
                     high: 16.0,
                 },
                 "fountain" => Place::Fountain,
-                "well" | "geyser" => Place::Round {
+                "well" => Place::Round {
                     wide: 5.0,
                     high: 1.6,
                 },
@@ -1685,24 +1730,44 @@ impl Place {
             .and_then(named)
             .or_else(|| named(kind))
             .or_else(|| {
-                [
-                    "embassy", "castle", "palace", "market", "fountain", "stadium", "factory",
-                    "statue", "bell", "mill",
-                ]
-                .into_iter()
-                .find(|w| id.contains(w))
-                .and_then(named)
+                // Whoever sleeps by a geyser doesn't sleep in it.
+                ["hostel", "inn", "hotel", "resort"]
+                    .into_iter()
+                    .find(|w| id.ends_with(w))
+                    .map(|_| ANY)
             })
             .or_else(|| {
+                // The Atlas's own words (`BY_WORD` in its `view.ts`), and what each stands for.
                 [
-                    "dock", "wharf", "port", "pier", "field", "lake", "ruin", "quarry", "mine",
-                    "district",
+                    ("embassy", "embassy"),
+                    ("castle", "castle"),
+                    ("palace", "palace"),
+                    ("market", "market"),
+                    ("fountain", "fountain"),
+                    ("geyser", "geyser"),
+                    ("quarry", "quarry"),
+                    ("mining", "mine"),
+                    ("mine", "mine"),
+                    ("stadium", "stadium"),
+                    ("factory", "factory"),
+                    ("extract", "factory"),
+                    ("processing", "factory"),
+                    ("statue", "statue"),
+                    ("bell", "bell"),
+                    ("ruin", "ruin"),
+                    ("mill", "mill"),
                 ]
-                .iter()
-                .any(|w| id.contains(w))
-                .then_some(Place::Nothing)
+                .into_iter()
+                .find(|(word, _)| id.contains(word))
+                .and_then(|(_, what)| named(what))
             })
-            .unwrap_or(house(14.0, 11.0, 2))
+            .or_else(|| {
+                ["dock", "wharf", "port", "pier", "field", "lake", "district"]
+                    .iter()
+                    .any(|w| id.contains(w))
+                    .then_some(Place::Nothing)
+            })
+            .unwrap_or(ANY)
     }
 }
 

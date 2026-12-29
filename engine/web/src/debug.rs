@@ -178,6 +178,7 @@ fn looked_at(town: &Town, hit: Hit) -> Vec<Line> {
                 Stand::CastleTower => "a castle tower".into(),
                 Stand::Chimney => "a chimney".into(),
                 Stand::Fountain => "a fountain".into(),
+                Stand::Sight(s) => s.name().into(),
                 Stand::Sprite(s) => format!("a flat picture, {s:?}").to_lowercase(),
             };
             (t.source, what, far, t.lot.map(|l| l.to_string()))

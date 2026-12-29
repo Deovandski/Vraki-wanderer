@@ -1838,6 +1838,8 @@ mod tests {
             Stand::Sight(town::Sight::Pillar),
             Stand::Sight(town::Sight::TriangleRoof),
             Stand::Sight(town::Sight::WhiteBell),
+            Stand::Sight(town::Sight::Outfall),
+            Stand::Sight(town::Sight::Rod),
             Stand::Sprite(Sprite::Pine),
         ] {
             let mut m = Mesh::default();

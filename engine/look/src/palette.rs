@@ -41,6 +41,9 @@ pub const fn ground(kind: Kind) -> Tones {
         Kind::BlueQuarter => [0x3a5fb0, 0x2f4a94, 0x4a6fc8],
         Kind::GreenQuarter => [0x2f7a45, 0x1d5c33, 0x3e8948],
         Kind::Shallows => [0x4cb4de, 0x38a0cc, 0x8ad4ee],
+        // The Atlas's `WATERS.sewage`, and the ground that it has around it.
+        Kind::Sewage => [0x5a4522, 0x4a371c, 0x8f7a3a],
+        Kind::Muck => [0x7d6a44, 0x5e4a2a, 0x94804e],
         // Both painters show the haze instead.
         Kind::Air => [0xbfe3f2, 0xbfe3f2, 0xbfe3f2],
     }

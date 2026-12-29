@@ -14,7 +14,7 @@ uniform vec3 sun_at, moon_at, moon;  // the ways to them, and the moon's colour
 uniform vec4 heavens;                // how much night, the halo of the moon, the size of the moon, the size of the sun
 uniform vec4 clouds;                 // their colour, and how much of the sky they cover
 uniform vec2 drift;                  // how far they have drifted
-uniform vec3 tones[93];
+uniform vec3 tones[99];
 uniform usampler2D kinds;
 out vec4 colour;
 

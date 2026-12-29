@@ -108,6 +108,8 @@ pub struct Town {
     pub(crate) bathers: Vec<Person>,
     /// Who stands somewhere by day, instead of walking.
     pub(crate) visitors: Vec<Person>,
+    /// The guards who stand somewhere at every hour.
+    pub(crate) posts: Vec<Person>,
     /// Are they there in every season, and not only in summer?
     pub(crate) bathes_all_year: bool,
     /// Where White Roundies lie in winter.
@@ -277,6 +279,7 @@ pub(crate) struct Raising<'a> {
     pub(crate) routes: Vec<Route>,
     pub(crate) bathers: Vec<Person>,
     pub(crate) visitors: Vec<Person>,
+    pub(crate) posts: Vec<Person>,
     /// Are they there in every season, and not only in summer?
     pub(crate) bathes_all_year: bool,
     pub(crate) outside: Option<Outside>,
@@ -360,6 +363,7 @@ pub fn raise(layout: &Layout, view: Option<&View>, country: &Country) -> Result<
         routes: Vec::new(),
         bathers: Vec::new(),
         visitors: Vec::new(),
+        posts: Vec::new(),
         bathes_all_year: false,
         outside: None,
         line: None,
@@ -558,7 +562,9 @@ impl Raising<'_> {
                 if !own_sea {
                     self.lay_area(source, &points, Kind::Water, &|k| !k.wet());
                 }
-                self.keep(source, points, None, Kind::Water);
+                let foul = self.looks.drawn_as(&layout.id, &s.id) == Some("sewage");
+                let kind = if foul { Kind::Sewage } else { Kind::Water };
+                self.keep(source, points, None, kind);
             }
         }
         for s in layout.ways.iter().filter(|w| w.kind == "canal") {
@@ -574,6 +580,11 @@ impl Raising<'_> {
         }
         self.dry_where_people_live(home);
         self.lay_shore();
+        for s in lakes {
+            if self.looks.drawn_as(&layout.id, &s.id) == Some("sewage") {
+                self.foul(&self.metres(&s.points));
+            }
+        }
     }
 
     /// Inside its border a village's own shoreline counts, outside it the world map's, and in between one turns into
@@ -1091,6 +1102,7 @@ impl Raising<'_> {
                     let (door, from, seen) = self.castle(at, source, roof.unwrap_or(self.roofs[0]));
                     (door, Some((from, seen)))
                 }
+                Place::EndLake => (at, self.end_lake(at, source)),
                 Place::Resort => {
                     let front = self.stand_place(what, at, source, roof, &p.id);
                     let house = self.things.iter().find(|t| t.source == source);
@@ -1149,7 +1161,7 @@ impl Raising<'_> {
             });
         };
         match what {
-            Place::Nothing => at,
+            Place::Nothing | Place::EndLake => at,
             Place::SanbiCastle => at,
             Place::Market => {
                 const STALLS: [V2; 5] = [
@@ -1579,10 +1591,15 @@ impl Raising<'_> {
         let elsewhere = |kind: &str| {
             boats::KINDS.contains(&kind) || ["lighthouse", "main-door"].contains(&kind)
         };
-        // Nor does a town begin at an ordinary house, only because one looks at that from a spot of its own.
+        // Nor does a town begin at an ordinary house or at its sewer, only because one looks at that from a spot of its own.
         let house = |s: &Mark| {
             let what = self.things.iter().find(|t| t.source == s.source);
-            what.is_some_and(|t| matches!(t.stand, Stand::Building(_)))
+            what.is_some_and(|t| {
+                matches!(
+                    t.stand,
+                    Stand::Building(_) | Stand::Sight(crate::Sight::Outfall)
+                )
+            })
         };
         let sights = spots.iter().filter(|s| !elsewhere(&s.kind) && !house(s));
         if let Some((from, sight)) = sights.into_iter().find_map(|s| s.begin) {
@@ -1719,6 +1736,7 @@ impl Raising<'_> {
             routes: self.routes,
             bathers: self.bathers,
             visitors: self.visitors,
+            posts: self.posts,
             bathes_all_year: self.bathes_all_year,
             beaches,
             outside: self.outside,
@@ -1758,6 +1776,8 @@ fn standing_room(ground: &Ground, solids: &Solids, at: V2) -> V2 {
 /// What a named spot stands up as.
 #[derive(Debug, Clone, Copy, PartialEq)]
 enum Place {
+    /// Forway's sewer, and the lake that it runs into.
+    EndLake,
     Nothing,
     Market,
     Round {
@@ -1824,6 +1844,8 @@ impl Place {
         let named = |word: &str| -> Option<Place> {
             Some(match word {
                 "tree" if drawn == Some("tree") => Place::GreatTree,
+                // The Atlas draws nothing there but the lake.
+                "none" if id == "end-lake" => Place::EndLake,
                 "none" | "dock" | "pier" | "sewage" | "tree" => Place::Nothing,
                 "camp" | "tent" => Place::Camp,
                 "ruin" => Place::Ruin,

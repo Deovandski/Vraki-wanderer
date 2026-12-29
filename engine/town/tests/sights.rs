@@ -1,7 +1,7 @@
 //! What only a town or two have stands there, and can be walked to.
 
 use atlas::{Layout, Looks, Scenery, Sides, View, WorldMap};
-use town::{Animal, Country, Kind, Sight, Sprite, Stand, Thing, Town, raise};
+use town::{Animal, Country, GUARD, Kind, Sight, Sprite, Stand, Thing, Town, raise};
 
 fn town(id: &str) -> Town {
     let folder = concat!(env!("CARGO_MANIFEST_DIR"), "/../../atlas");
@@ -55,6 +55,8 @@ fn every_town_has_its_own_sights() {
         ("forway", Sight::WhiteBell, 1),
         ("gandew", Sight::WhiteBell, 0),
         ("sundeath", Sight::MudSayna, 2),
+        ("forway", Sight::Outfall, 1),
+        ("forway", Sight::Rod, 3),
         ("sanbi", Sight::Geyser, 0),
     ] {
         let town = town(id);
@@ -501,4 +503,45 @@ fn saynas_walk_with_the_people_of_sundeath() {
     let inn = (sundeath.spots.iter()).find(|m| m.id == "sundeath-fost-eye-inn");
     let inn = inn.unwrap();
     assert!(sundeath.solids.clear(inn.at, 0.4));
+}
+
+#[test]
+fn guards_are_by_forways_sewer_at_every_hour_and_walk_the_streets_in_groups() {
+    let town = town("forway");
+    let (at, _) = town.visit("forway-end-lake").unwrap();
+    assert!(town.ground.at(at[0], at[1]).walkable());
+    let guards = |p: [f32; 2], far, seconds, hour| -> Vec<_> {
+        let people = town.people(p, far, seconds, hour);
+        people.into_iter().filter(|p| p.look == GUARD).collect()
+    };
+    let pipe = sights(&town).into_iter().find(|s| s.0 == Sight::Outfall);
+    let pipe = pipe.unwrap().1;
+    for hour in [3.0, 12.0] {
+        assert_eq!(guards([pipe.x, pipe.z], 14.0, 0.0, hour).len(), 2);
+    }
+    // The lake is not blue, and what runs out of the pipe reaches it.
+    let (s, c) = pipe.turn.sin_cos();
+    for far in [6.0, 14.0, 22.0, 29.0, 60.0] {
+        let kind = town.ground.at(pipe.x + s * far, pipe.z - c * far);
+        assert_eq!(kind, Kind::Sewage, "{far} metres from the pipe");
+    }
+    let (from, _) = town.start;
+    let far = 700.0;
+    let found = guards(from, far, 100.0, 12.0);
+    assert!(found.len() > 12, "{}", found.len());
+    let alone = found.iter().filter(|p| {
+        let near = |o: &&town::Person| (o.at[0] - p.at[0]).hypot(o.at[1] - p.at[1]) < 4.0;
+        found.iter().filter(near).count() < 2
+    });
+    // A wall or a tree can be in somebody's way, and the edge of the view can cut a group.
+    assert!(alone.count() * 10 <= found.len());
+    println!("{found:?}");
+}
+
+#[test]
+fn only_forway_has_guards_and_a_sewer() {
+    let town = town("sanbi");
+    let people = town.people(town.start.0, 500.0, 0.0, 12.0);
+    assert!(people.iter().all(|p| p.look != GUARD));
+    assert!(town.ground.kinds.iter().all(|k| *k != Kind::Sewage));
 }

@@ -178,6 +178,14 @@ They are built after the World Lore's picture: 4.6 metres long, and with their h
 
 ![Saynas in Sundeath, and those of mud at the Fost Eye Inn](pictures/saynas.png)
 
+## Forway's sewer and its guards
+
+End Lake is "a man-made lake where sewage from Forway is dumped" (City.md), so it is brown and has mud around it: the Atlas says so in `drafts/pixel.json`, and `Raising::foul` does it. The World Lore has two pictures of the pipe that the sewage comes out of. `town/src/end_lake.rs` stands it in a wall on the bank, by the Atlas's spot for the lake, with a ditch from there to the water. "Some fishers try it anyway", so three of them stand at the shore by day.
+
+In one of those pictures two guards stand before the pipe. They do here, at every hour (`Town::guards`). "They always travel in groups" and are "somewhat slow" (City.md), so in Forway's wide streets they walk in fours, slower than everybody else, in the middle of the street. How many groups there are is this engine's: one for every 260 metres of such a street.
+
+![Forway's sewer by day and at night, and guards in a street](pictures/guards.png)
+
 ## Sundeath
 
 Sundeath lies inside its mountain: [decision 13](decisions/13-sundeath-lies-under-its-mountain.md). `town/src/cavern.rs` measures how far every spot is from the streets and the houses, turns the rest into rock, and stands a wall along the edge and a roof over it. Both are ordinary things, so the painters know nothing of it. `Town::cave` says that there is neither sky nor weather anywhere in the town. The two public ways that begin at the main door, the Pathway, come from `drafts/sides.json`.

@@ -2,7 +2,7 @@
 
 use crate::palette::{DARK, LAMPLIGHT, TIMBER, Tones, WINDOW, WOOD, roof, wall};
 use crate::{chance, sights::Stuff};
-use town::{LOOKS, Roof, Sprite, Wall};
+use town::{GUARD, Roof, Sprite, Wall};
 
 /// How many texels a texture has each way.
 pub const TEXELS: usize = 32;
@@ -156,7 +156,8 @@ const WALLS: usize = Wall::ALL.len();
 const ROOFS: usize = Roof::ALL.len();
 const PLAIN: usize = 3 * WALLS + ROOFS;
 
-const PEOPLE: usize = 4 * LOOKS as usize;
+/// Everybody's, and the guards' after those.
+const PEOPLE: usize = 4 * (GUARD as usize + 1);
 const STINGS: usize = 4;
 /// How many trees there are that lose their leaves. In summer they are all the same.
 pub(crate) const TREES: u8 = 4;
@@ -235,7 +236,7 @@ impl Layer {
             Layer::Quests => PLAIN + 62,
             Layer::StairsBelow => PLAIN + 63,
             Layer::Person(look, step, back) => {
-                PLAIN + 64 + 4 * (look % LOOKS) as usize + 2 * back as usize + step as usize
+                PLAIN + 64 + 4 * (look % (GUARD + 1)) as usize + 2 * back as usize + step as usize
             }
             Layer::Sting(left, up) => PLAIN + 64 + PEOPLE + 2 * left as usize + up as usize,
             Layer::Tree(n) => PLAIN + 64 + PEOPLE + STINGS + (n % TREES) as usize,
@@ -415,6 +416,7 @@ pub fn textures() -> Vec<u8> {
     crate::roundies::paint(&mut on);
     crate::monuments::paint(&mut on);
     crate::saynas::paint(&mut on);
+    crate::end_lake::paint(&mut on);
     brick(&mut on);
     on(Layer::Fish, &|p| {
         p.each(|x, y| {
@@ -435,11 +437,15 @@ pub fn textures() -> Vec<u8> {
     });
     tastyleaf(&mut on);
     landmarks(&mut on);
-    for look in 0..LOOKS {
+    for look in 0..=GUARD {
         for step in [false, true] {
             for back in [false, true] {
                 on(Layer::Person(look, step, back), &|p| {
-                    person(p, look, step, back)
+                    if look == GUARD {
+                        crate::end_lake::guard(p, step, back);
+                    } else {
+                        person(p, look, step, back);
+                    }
                 });
             }
         }

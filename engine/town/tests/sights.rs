@@ -53,6 +53,7 @@ fn every_town_has_its_own_sights() {
         ("triangle", Sight::Triangle, 1),
         ("triangle", Sight::Pillar, 11),
         ("forway", Sight::WhiteBell, 1),
+        ("gandew", Sight::WhiteBell, 0),
         ("sanbi", Sight::Geyser, 0),
     ] {
         let town = town(id);
@@ -457,4 +458,18 @@ fn people_touch_the_original_triangle_by_day() {
     let mark = town.spots.iter().find(|m| m.name == "Triangle Central");
     let mark = mark.unwrap();
     assert!((mark.at[0] - at[0]).hypot(mark.at[1] - at[1]) < 25.0);
+}
+
+#[test]
+fn gandews_tower_training_is_a_tower() {
+    // The Atlas draws it with the same bell as the homestead of Forway's White Bell.
+    let town = town("gandew");
+    let mark = (town.spots.iter()).find(|m| m.id == "gandew-tower-training");
+    let mark = mark.unwrap();
+    let own: Vec<&Thing> = (town.things.iter())
+        .filter(|t| t.source == mark.source)
+        .collect();
+    assert_eq!(own.len(), 1);
+    assert!(matches!(own[0].stand, Stand::Tower(_)));
+    assert!(own[0].high > 12.0);
 }

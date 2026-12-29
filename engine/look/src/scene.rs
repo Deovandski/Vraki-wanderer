@@ -94,10 +94,12 @@ impl Scene {
     }
 
     /// Adds the smoke, the steam and the flames of the town at one moment, for an eye at one spot and in
-    /// a wind.
-    pub fn rising(&self, moving: &mut Mesh, eye: [f32; 3], wind: [f32; 2], seconds: f64) {
-        if self.town.room_around(eye).is_none() {
-            moving.rising(&self.rising, [eye[0], eye[2]], wind, seconds);
+    /// a wind. And what one still sees beyond where everything else ends.
+    pub fn rising(&self, moving: &mut Mesh, camera: &Camera, wind: [f32; 2], seconds: f64) {
+        if self.town.room_around(camera.eye).is_none() {
+            let eye = [camera.eye[0], camera.eye[2]];
+            moving.rising(&self.rising, eye, wind, seconds);
+            moving.beyond(&self.rising, eye, camera.far);
         }
     }
 

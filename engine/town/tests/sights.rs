@@ -37,6 +37,7 @@ fn every_town_has_its_own_sights() {
         ("flatland", Sight::SkinPeeler, 1),
         ("flatland", Sight::Spur, 1),
         ("flatland", Sight::LineEnd, 1),
+        ("waterfall", Sight::Porch, 4),
         ("flatland", Sight::Mine { cold: false }, 1),
         ("blood", Sight::Fireplace, 5),
         ("blood", Sight::Crane, 4),
@@ -254,4 +255,63 @@ fn others_ride_too_but_not_at_night() {
     let many = (0..60u8).map(|n| town.riders(f64::from(n) * 7.0, 12.0).len());
     assert!(many.sum::<usize>() > 30);
     assert!(town.riders(50.0, 23.5).is_empty());
+}
+
+/// Waterfall lies above and below a cliff, and the Cliff Walk leads from the one half to the inn and on to the other.
+#[test]
+fn one_climbs_the_cliff_walk_past_the_inn() {
+    let town = town("waterfall");
+    let stairs = |kind: &str| -> Vec<&town::Passage> {
+        let outside = |p: &&town::Passage| p.kind == kind && town.room_at(p.at).is_none();
+        town.passages.iter().filter(outside).collect()
+    };
+    let (up, down) = (stairs("stairs-up"), stairs("stairs-down"));
+    assert_eq!((up.len(), down.len()), (2, 2));
+    for p in up.iter().chain(&down) {
+        let before = [0, 1].map(|i| p.at[i] - p.way[i] * 1.5);
+        let over = [0, 1].map(|i| p.at[i] + p.way[i] * 0.1);
+        assert!(town.holds(before) && town.holds(over), "{p:?}");
+        assert_eq!(town.through(over).map(|q| q.to), Some(p.to), "{p:?}");
+        assert!(
+            town.holds(p.to.0) && town.through(p.to.0).is_none(),
+            "{p:?}"
+        );
+    }
+    let inn = town.spots.iter().find(|s| s.name == "Halfway Inn").unwrap();
+    let far = |a: [f32; 2], b: [f32; 2]| (a[0] - b[0]).hypot(a[1] - b[1]);
+    // From the foot one comes to the inn, and from the inn to the city above: "10,764 steps".
+    assert!(far(up[0].to.0, inn.at) < 40.0 && far(up[1].at, inn.at) < 40.0);
+    assert!(up[1].to.0[1] < inn.at[1] - 300.0);
+    let hours: f32 = up.iter().map(|p| p.hours).sum();
+    assert!((4.0..8.0).contains(&hours), "{hours} hours");
+    // Around its ledge there is nothing to stand on, and nobody comes with a boat.
+    assert_eq!(town.ground.at(inn.at[0], inn.at[1] + 80.0), Kind::Air);
+    assert!(
+        town.passages
+            .iter()
+            .all(|p| p.kind != "ferry" || far(p.at, inn.at) > 300.0)
+    );
+}
+
+/// Both rivers go over the edge above and come down in front of the wall below.
+#[test]
+fn the_water_falls_where_the_map_has_it() {
+    let town = town("waterfall");
+    let falls: Vec<&Thing> = sights(&town)
+        .into_iter()
+        .filter(|s| s.0 == Sight::Falls { far: true })
+        .map(|s| s.1)
+        .collect();
+    let rivers = 1 + falls.windows(2).filter(|t| t[1].x - t[0].x > 30.0).count();
+    assert!(
+        falls.len() > 30 && rivers >= 2,
+        "{} in {rivers}",
+        falls.len()
+    );
+    for t in &falls {
+        assert!(town.ground.at(t.x, t.z + 14.0).wet(), "{t:?} falls on land");
+        assert_eq!(town.ground.at(t.x, t.z - 14.0), Kind::Air, "{t:?}");
+    }
+    // The walk begins in the city, and not on the ledge of the inn.
+    assert!(town.start.0[1] > falls[0].z);
 }

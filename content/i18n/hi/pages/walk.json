@@ -75,6 +75,10 @@
   "en": "Debug screen",
   "t": "डीबग स्क्रीन"
  },
+ "a98a5221b676": {
+  "en": "Sends about 650 KB when you press it.",
+  "t": "दबाने पर लगभग 650 KB भेजता है।"
+ },
  "ab478f3efc84": {
   "en": "Map",
   "t": "नक़्शा"
@@ -94,10 +98,6 @@
  "d15f886d60b1": {
   "en": "Full screen",
   "t": "पूरी स्क्रीन"
- },
- "d8129b557295": {
-  "en": "Sends about 550 KB when you press it.",
-  "t": "दबाने पर लगभग 550 KB भेजता है।"
  },
  "dc1e6866f7be": {
   "en": "Hide these keys",

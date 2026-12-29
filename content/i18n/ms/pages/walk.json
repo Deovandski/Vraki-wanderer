@@ -75,6 +75,10 @@
   "en": "Debug screen",
   "t": "Skrin nyahpepijat"
  },
+ "a98a5221b676": {
+  "en": "Sends about 650 KB when you press it.",
+  "t": "Menghantar kira-kira 650 KB apabila ditekan."
+ },
  "ab478f3efc84": {
   "en": "Map",
   "t": "Peta"
@@ -94,10 +98,6 @@
  "d15f886d60b1": {
   "en": "Full screen",
   "t": "Skrin penuh"
- },
- "d8129b557295": {
-  "en": "Sends about 550 KB when you press it.",
-  "t": "Menghantar kira-kira 550 KB apabila ditekan."
  },
  "dc1e6866f7be": {
   "en": "Hide these keys",

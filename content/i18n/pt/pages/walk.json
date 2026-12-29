@@ -75,6 +75,10 @@
   "en": "Debug screen",
   "t": "Tela de depuração"
  },
+ "a98a5221b676": {
+  "en": "Sends about 650 KB when you press it.",
+  "t": "Envia cerca de 650 KB quando você aperta."
+ },
  "ab478f3efc84": {
   "en": "Map",
   "t": "Mapa"
@@ -94,10 +98,6 @@
  "d15f886d60b1": {
   "en": "Full screen",
   "t": "Tela cheia"
- },
- "d8129b557295": {
-  "en": "Sends about 550 KB when you press it.",
-  "t": "Envia cerca de 550 KB quando você aperta."
  },
  "dc1e6866f7be": {
   "en": "Hide these keys",

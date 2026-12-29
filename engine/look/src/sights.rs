@@ -56,11 +56,13 @@ pub enum Stuff {
     BarnDoor,
     /// Rakuja, with its fruits.
     Vine,
+    /// `falls.rs`: water that falls a long way.
+    Falling,
 }
 
 impl Stuff {
     /// How many there are.
-    pub const COUNT: usize = Stuff::Vine as usize + 1;
+    pub const COUNT: usize = Stuff::Falling as usize + 1;
 }
 
 /// How far from the eye something still rises.
@@ -103,6 +105,9 @@ impl Mesh {
             Sight::Spur => self.spur(t),
             Sight::Porch => self.porch(t, [t.w / 2.0, t.d / 2.0], 0.0, t.high),
             Sight::LineEnd => self.line_end(t),
+            Sight::Face { .. } => self.cliff_face(t, 1.0),
+            Sight::Falls { .. } => self.cliff_face(t, 0.6),
+            Sight::Spray | Sight::Cloud => {}
             Sight::Fence => self.fence(t),
             Sight::Vines => self.vines(t),
             Sight::Ballista => self.ballista(t),
@@ -158,6 +163,31 @@ impl Mesh {
                     }
                     self.puffs(t, m, [t.high * 0.8, 30.0], 3.6, wind, seconds);
                 }
+                Sight::Face { .. } => self.high_clouds(t, seconds),
+                Sight::Falls { .. } => {
+                    self.falling_water(t, seconds);
+                    self.high_clouds(t, seconds);
+                    let foot = Own::of(t).at(0.0, 9.0);
+                    self.puffs(t, foot, [0.0, 26.0], 6.0, wind, seconds);
+                }
+                Sight::Spray => self.puffs(t, m, [0.0, 15.0], 4.5, wind, seconds),
+                Sight::Cloud => self.low_cloud(t, seconds),
+                _ => {}
+            }
+        }
+    }
+
+    /// Adds what one sees of a great cliff from farther away than anything else, for an eye that sees so far.
+    pub fn beyond<'a>(
+        &mut self,
+        sights: impl IntoIterator<Item = &'a Thing>,
+        eye: [f32; 2],
+        far: f32,
+    ) {
+        for t in sights {
+            match t.stand {
+                Stand::Sight(Sight::Face { far: true }) => self.far_face(t, false, eye, far),
+                Stand::Sight(Sight::Falls { far: true }) => self.far_face(t, true, eye, far),
                 _ => {}
             }
         }
@@ -741,6 +771,20 @@ pub(crate) fn paint(on: &mut Draw<'_>) {
                 0 => 0x8bd0ee,
                 1 => 0xc0e8ff,
                 _ => 0xffffff,
+            })
+        });
+    });
+    on(Layer::Sight(Stuff::Falling), &|p| {
+        p.each(|x, y| {
+            // Threads of water, each as long as it likes, over the darker water behind them.
+            let thread = (x * 7 + x / 3 * 5) % 11;
+            let along = (y + x * 13).rem_euclid(32);
+            Some(match (thread, along) {
+                (0..=2, 0..=21) => 0xffffff,
+                (3..=5, 6..=27) => 0xd6f0ff,
+                (6 | 7, 10..=20) => 0xa8dcf6,
+                (9, 0..=8) => 0x4fa8dc,
+                _ => 0x84c8ee,
             })
         });
     });

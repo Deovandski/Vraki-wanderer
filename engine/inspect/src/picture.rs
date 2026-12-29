@@ -106,7 +106,7 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
         let riders = scene.town.riders(seconds, env("HOUR", 12.0));
         moving.zip_line(line, &riders, camera.eye, camera.far);
     }
-    scene.rising(&mut moving, camera.eye, air.wind, seconds);
+    scene.rising(&mut moving, &camera, air.wind, seconds);
     moving.falling(&air, camera.eye, seconds);
     soft.paint(&scene, &moving, &camera, &light);
     let started = Instant::now();

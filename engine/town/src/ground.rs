@@ -115,6 +115,11 @@ impl Kind {
         matches!(self, Kind::Water | Kind::HotWater | Kind::Reeds | Kind::Air)
     }
 
+    /// Does a boat swim on it?
+    pub const fn floats(self) -> bool {
+        self.wet() && !matches!(self, Kind::Air)
+    }
+
     /// Can one stand on it?
     pub const fn walkable(self) -> bool {
         !self.wet() && !matches!(self, Kind::Cliff)

@@ -216,19 +216,20 @@ html[lang^="zh"] body, html[lang="ja"] body, html[lang="ko"] body, html[lang="th
 .walk-cross { position: absolute; left: 50%; top: 0; width: 4px; height: 4px; margin: -2px; background: rgba(255, 255, 255, .75); mix-blend-mode: difference; pointer-events: none; }
 /* The keys and the buttons stand on each other, so a second row of buttons pushes the keys up. */
 .walk-foot { position: absolute; bottom: 12px; inset-inline-end: 12px; max-width: calc(100% - 150px); display: grid; justify-items: end; gap: 10px; pointer-events: none; }
-.walk-buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; pointer-events: auto; }
+.walk-buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
 /* HusbandOutWorld's Time Keeper brings its own look; here it only gets its place, its size and the dark colours. */
 .walk-watch { position: absolute; bottom: 12px; inset-inline-start: 12px; display: grid; justify-items: start; gap: 4px; pointer-events: none; --time-keeper-size: clamp(3.4rem, 9vw, 5.6rem); --time-keeper-bg: #10181a; --time-keeper-ink: #f2fbfb; --time-keeper-muted: #b9c8c9; --time-keeper-line: rgba(242, 251, 251, .3); --time-keeper-accent: #ffd23f; --time-keeper-link: #7fe3e8; }
 .walk-watch > div { pointer-events: auto; }
 .walk-watch > span { padding: 2px 10px; border-radius: 999px; background: rgba(7, 9, 10, .66); font-size: calc(14px * var(--scale)); font-weight: 600; line-height: 1.5; white-space: nowrap; }
-.walk-buttons button { min-height: 40px; padding: 8px 14px; border: 1px solid rgba(242, 251, 251, .35); border-radius: 999px; background: rgba(7, 9, 10, .62); color: #f2fbfb; cursor: pointer; }
+.walk-buttons button { pointer-events: auto; min-height: 40px; padding: 8px 14px; border: 1px solid rgba(242, 251, 251, .35); border-radius: 999px; background: rgba(7, 9, 10, .62); color: #f2fbfb; cursor: pointer; }
 .walk-buttons button[aria-pressed="true"] { background: #f2fbfb; color: #0b1012; }
 .walk-stick { position: absolute; left: 0; top: 0; width: 104px; height: 104px; margin: -52px; border: 2px solid rgba(242, 251, 251, .5); border-radius: 50%; background: rgba(7, 9, 10, .25); pointer-events: none; opacity: 0; }
 .walk-stick[data-held] { opacity: 1; }
 .walk-stick::after { content: ""; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px; border-radius: 50%; background: rgba(242, 251, 251, .75); transform: translate(var(--x, 0), var(--y, 0)); }
-.walk-debug { position: absolute; inset: 74px 8px 60px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; direction: ltr; text-align: left; font: calc(13px * var(--scale))/1.45 ui-monospace, "Cascadia Mono", Consolas, monospace; pointer-events: none; }
+.walk-debug { position: absolute; inset: 74px 8px 60px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; direction: ltr; text-align: left; font: calc(13px * var(--scale))/1.45 ui-monospace, "Cascadia Mono", Consolas, monospace; pointer-events: none; container-type: size; }
 .walk-debug[hidden] { display: none; }
-.walk-debug > div { max-width: 50%; }
+/* Its lines end over the Time Keeper: 26 of them share the height that is left. */
+.walk-debug > div { max-width: 50%; font-size: clamp(9px * var(--scale), (100cqh - 95px) / 38, 13px * var(--scale)); }
 .walk-debug > div + div { text-align: right; margin-top: 90px; }
 /* From right to left, the map and the list of keys change sides, so its two columns do too. */
 html[dir="rtl"] .walk-debug { flex-direction: row-reverse; text-align: right; }
@@ -272,8 +273,15 @@ html[dir="rtl"] .walk-debug > div + div { text-align: left; }
 .walk-map .walk-choices button[aria-pressed="true"]::before { content: "✓"; order: 1; margin-inline-start: 0; }
 /* On a small screen the debug screen keeps to what one needs to report a mistake, so that the walk stays in sight. */
 @media (max-width: 700px), (max-height: 520px) {
-  .walk-debug { font-size: calc(10.5px * var(--scale)); inset-block-start: 58px; }
+  .walk-debug { font-size: calc(10.5px * var(--scale)); inset-block-start: 82px; }
+  .walk-debug > div { font-size: 1em; }
   .walk-debug p { display: none; min-height: 0; }
   .walk-debug p:is([data-line="frames"], [data-line="painter"], [data-line="position"], [data-line="looking at"], [data-line="item"], [data-line="file"]) { display: block; }
+}
+/* In a narrow window with a mouse, the keys get the whole width, over the Time Keeper. */
+@media (max-width: 700px) {
+  .walk-foot { max-width: calc(100% - 24px); }
+  .walk-buttons { min-height: 118px; align-content: flex-end; margin-inline-start: 126px; }
+  .walk-keys-here { font-size: calc(12px * var(--scale)); padding: 6px 10px; }
 }
 @media (max-width: 520px) { .walk-buttons { max-width: none; } .walk-buttons kbd { display: none; } }

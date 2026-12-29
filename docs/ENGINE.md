@@ -186,6 +186,15 @@ In one of those pictures two guards stand before the pipe. They do here, at ever
 
 ![Forway's sewer by day and at night, and guards in a street](pictures/guards.png)
 
+## The arenas
+
+`town/src/arena.rs` builds two of them, with people in the seats by day (`Town::crowd`): how many come goes with the hour, as in the streets.
+
+- **Lonida Stadium** in Forway is "a privately owned stadium where some big events occur" (City.md). The Atlas draws it round and of pale stone. That it is 92 metres wide, with two rows of arches, flags in the colours of Forway's quarters and a stage, is this engine's.
+- **The Trial Center** in Sundeath is smaller and plain. "Often people are judged and executed in front of everyone else" (City.md): here one only sees who came to watch.
+
+![Lonida Stadium from its gate, from the street and from above, and the Trial Center](pictures/arenas.png)
+
 ## Sundeath
 
 Sundeath lies inside its mountain: [decision 13](decisions/13-sundeath-lies-under-its-mountain.md). `town/src/cavern.rs` measures how far every spot is from the streets and the houses, turns the rest into rock, and stands a wall along the edge and a roof over it. Both are ordinary things, so the painters know nothing of it. `Town::cave` says that there is neither sky nor weather anywhere in the town. The two public ways that begin at the main door, the Pathway, come from `drafts/sides.json`.

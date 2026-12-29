@@ -13,6 +13,7 @@
 //!    that made it up.
 
 mod animals;
+mod arena;
 mod boats;
 mod bruntos;
 mod castle;
@@ -51,6 +52,7 @@ mod terraces;
 mod thing;
 
 pub use animals::{Animal, Beast};
+pub use arena::{Guest, NARROW as ARENA_NARROW, ROWS as ARENA_ROWS};
 pub use castle::DOORS as CASTLE_DOORS;
 pub use cavern::{RISE as CAVE_RISE, roof as cave_roof};
 pub use check::{Finding, Flaw, check};

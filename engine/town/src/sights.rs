@@ -106,6 +106,15 @@ pub enum Sight {
     Outfall,
     /// A fishing rod that stands in the ground, with its line in the water.
     Rod,
+    /// `arena.rs`: a piece of the wall with arches around Lonida Stadium.
+    Arcade,
+    /// A flag on it, in the colour of one of Forway's quarters.
+    Flag {
+        /// Which one.
+        n: u8,
+    },
+    /// The stage in its middle.
+    Stage,
 }
 
 impl Sight {
@@ -148,6 +157,9 @@ impl Sight {
             Sight::WhiteBell => "a white bell",
             Sight::Outfall => "Forway's sewer",
             Sight::Rod => "a fishing rod",
+            Sight::Arcade => "the arches of the stadium",
+            Sight::Flag { .. } => "a flag",
+            Sight::Stage => "a stage",
         }
     }
 
@@ -180,6 +192,8 @@ impl Sight {
                 | Sight::TriangleRoof
                 | Sight::WhiteBell
                 | Sight::Outfall
+                | Sight::Arcade
+                | Sight::Stage
         )
     }
 

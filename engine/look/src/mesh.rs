@@ -1240,36 +1240,6 @@ impl Mesh {
     }
 
     /// Five rows of seats, narrower in front, because they are a part of a ring.
-    fn seats(&mut self, t: &Thing) {
-        const ROWS: u8 = 5;
-        const NARROW: f32 = 0.53;
-        let own = Own::of(t);
-        let at = |side: f32, part: f32| {
-            let half = t.w / 2.0 * (NARROW + (1.0 - NARROW) * part);
-            own.at(side * half, (part - 0.5) * t.d)
-        };
-        for k in 0..ROWS {
-            let (from, to) = (f32::from(k) / 5.0, f32::from(k + 1) / 5.0);
-            let up = [t.high * from, t.high * to];
-            let wide = t.w * (NARROW + (1.0 - NARROW) * from) / 4.0;
-            let (a, b) = (at(-1.0, from), at(1.0, from));
-            // Every other row is darker, so that one can count them.
-            let shade = if k % 2 == 0 { 0.72 } else { 0.92 };
-            self.wall(a, b, up, Layer::Sandstone, [wide, 0.5], shade);
-            let top = [(-1.0, from), (1.0, from), (1.0, to), (-1.0, to)].map(|(side, part)| {
-                let p = at(side, part);
-                ([p[0], up[1], p[1]], [side * wide / 2.0, part * 4.0])
-            });
-            self.quad(top, Layer::Sandstone, 1.0);
-            for side in [-1.0, 1.0] {
-                let (a, b) = (at(side, from), at(side, to));
-                self.wall(a, b, [0.0, up[1]], Layer::Sandstone, [1.0, 1.0], 0.7);
-            }
-        }
-        let (a, b) = (at(1.0, 1.0), at(-1.0, 1.0));
-        self.wall(a, b, [0.0, t.high], Layer::Sandstone, [3.0, 2.0], 0.85);
-    }
-
     fn hall_wall(&mut self, t: &Thing) {
         let own = Own::of(t);
         let front = -t.d / 2.0;
@@ -1840,6 +1810,9 @@ mod tests {
             Stand::Sight(town::Sight::WhiteBell),
             Stand::Sight(town::Sight::Outfall),
             Stand::Sight(town::Sight::Rod),
+            Stand::Sight(town::Sight::Arcade),
+            Stand::Sight(town::Sight::Flag { n: 2 }),
+            Stand::Sight(town::Sight::Stage),
             Stand::Sprite(Sprite::Pine),
         ] {
             let mut m = Mesh::default();

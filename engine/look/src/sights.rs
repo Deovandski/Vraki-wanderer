@@ -108,11 +108,13 @@ pub enum Stuff {
     Concrete,
     /// What runs out of a sewer.
     Slurry,
+    /// `arena.rs`: pale stone with an arch in it.
+    Arches,
 }
 
 impl Stuff {
     /// How many there are.
-    pub const COUNT: usize = Stuff::Slurry as usize + 1;
+    pub const COUNT: usize = Stuff::Arches as usize + 1;
 }
 
 /// How far from the eye something still rises.
@@ -178,6 +180,9 @@ impl Mesh {
             Sight::WhiteBell => self.white_bell(t),
             Sight::Outfall => self.outfall(t),
             Sight::Rod => self.rod(t),
+            Sight::Arcade => self.arcade(t),
+            Sight::Flag { n } => self.flag(t, n),
+            Sight::Stage => self.stage(t),
         }
     }
 

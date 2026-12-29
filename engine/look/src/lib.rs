@@ -5,6 +5,7 @@
 
 mod air;
 mod animals;
+mod arena;
 mod boats;
 mod bruntos;
 mod camera;

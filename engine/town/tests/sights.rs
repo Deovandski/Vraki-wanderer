@@ -50,6 +50,9 @@ fn every_town_has_its_own_sights() {
         ("gandew", Sight::Barn, 2),
         ("deltacross", Sight::HallRoof, 6),
         ("deltacross", Sight::BarStand, 3),
+        ("triangle", Sight::Triangle, 1),
+        ("triangle", Sight::Pillar, 11),
+        ("forway", Sight::WhiteBell, 1),
         ("sanbi", Sight::Geyser, 0),
     ] {
         let town = town(id);
@@ -426,4 +429,32 @@ fn white_roundies_lie_on_four_shores() {
         }
     }
     assert!(town("cliffbay").roundie_beaches().is_empty());
+}
+
+#[test]
+fn people_touch_the_original_triangle_by_day() {
+    let town = town("triangle");
+    let found = sights(&town);
+    let (_, stone) = found.iter().find(|(s, _)| *s == Sight::Triangle).unwrap();
+    let at = [stone.x, stone.z];
+    let there = |hour: f32| -> Vec<f32> {
+        let all = town.people(at, 6.0, 0.0, hour);
+        let stay = all.iter().filter(|p| p.stays);
+        stay.map(|p| (p.at[0] - at[0]).hypot(p.at[1] - at[1]))
+            .collect()
+    };
+    let day = there(14.0);
+    assert!(day.len() >= 5, "{day:?}");
+    assert!(day.iter().filter(|far| **far < 2.0).count() == 2, "{day:?}");
+    assert!(there(3.0).len() < day.len());
+    // One walks in between the pillars, on the side of the street.
+    let (s, c) = stone.turn.sin_cos();
+    for far in [4.0f32, 7.0, 10.0, 13.0] {
+        let p = [at[0] + s * far, at[1] - c * far];
+        assert!(town.solids.clear(p, 0.4), "{far} metres before it");
+    }
+    // The hall is where the Atlas has it, or as near as there is room.
+    let mark = town.spots.iter().find(|m| m.name == "Triangle Central");
+    let mark = mark.unwrap();
+    assert!((mark.at[0] - at[0]).hypot(mark.at[1] - at[1]) < 25.0);
 }

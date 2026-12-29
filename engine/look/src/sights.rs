@@ -88,11 +88,15 @@ pub enum Stuff {
     Tendril,
     /// Its face.
     RoundieFace,
+    /// `monuments.rs`: gold.
+    Gold,
+    /// The metal of a white bell.
+    Bell,
 }
 
 impl Stuff {
     /// How many there are.
-    pub const COUNT: usize = Stuff::RoundieFace as usize + 1;
+    pub const COUNT: usize = Stuff::Bell as usize + 1;
 }
 
 /// How far from the eye something still rises.
@@ -151,6 +155,10 @@ impl Mesh {
             Sight::MudBeast => self.mud_beast(t),
             Sight::Cactus => self.cactus(t),
             Sight::Ballista => self.ballista(t),
+            Sight::Triangle => self.triangle(t),
+            Sight::Pillar => self.pillar(t),
+            Sight::TriangleRoof => self.triangle_roof(t),
+            Sight::WhiteBell => self.white_bell(t),
         }
     }
 

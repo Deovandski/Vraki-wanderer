@@ -106,6 +106,8 @@ pub struct Town {
     pub(crate) routes: Vec<Route>,
     /// Who stands in the water at its bar.
     pub(crate) bathers: Vec<Person>,
+    /// Who stands somewhere by day, instead of walking.
+    pub(crate) visitors: Vec<Person>,
     /// Are they there in every season, and not only in summer?
     pub(crate) bathes_all_year: bool,
     /// Where White Roundies lie in winter.
@@ -274,6 +276,7 @@ pub(crate) struct Raising<'a> {
     pub(crate) herds: Vec<Herd>,
     pub(crate) routes: Vec<Route>,
     pub(crate) bathers: Vec<Person>,
+    pub(crate) visitors: Vec<Person>,
     /// Are they there in every season, and not only in summer?
     pub(crate) bathes_all_year: bool,
     pub(crate) outside: Option<Outside>,
@@ -356,6 +359,7 @@ pub fn raise(layout: &Layout, view: Option<&View>, country: &Country) -> Result<
         kept: Vec::new(),
         routes: Vec::new(),
         bathers: Vec::new(),
+        visitors: Vec::new(),
         bathes_all_year: false,
         outside: None,
         line: None,
@@ -1067,7 +1071,11 @@ impl Raising<'_> {
             let roof = self.looks.roof_of(&layout.id, &p.id).and_then(Roof::named);
             // A town's own name says nothing about its places: not everything in Sweetlake is a lake.
             let own = p.id.strip_prefix(&format!("{}-", layout.id));
-            let what = Place::of(drawn, &p.kind, own.unwrap_or(&p.id));
+            let what = match name.unwrap_or_default() {
+                // The Atlas has no id for it, only its name.
+                "Triangle Central" => Place::TriangleHall,
+                _ => Place::of(drawn, &p.kind, own.unwrap_or(&p.id)),
+            };
             let (at, begin) = match what {
                 Place::SanbiCastle => {
                     let front = crate::castle::build(self, at, source);
@@ -1178,6 +1186,11 @@ impl Raising<'_> {
             Place::Resort => {
                 let roof = roof.unwrap_or(self.roofs[0]);
                 self.resort(at, source, roof)
+            }
+            Place::TriangleHall => self.triangle_hall(at, source),
+            Place::WhiteBell => {
+                let roof = roof.unwrap_or(self.roofs[0]);
+                self.white_bell(at, source, roof)
             }
             Place::Camp => self.camp(at, source),
             Place::Line => self.spur(at, source),
@@ -1702,6 +1715,7 @@ impl Raising<'_> {
             herds: self.herds,
             routes: self.routes,
             bathers: self.bathers,
+            visitors: self.visitors,
             bathes_all_year: self.bathes_all_year,
             beaches,
             outside: self.outside,
@@ -1782,6 +1796,9 @@ enum Place {
     HouseOfBruntos,
     /// `resort.rs`.
     Resort,
+    /// `monuments.rs`.
+    TriangleHall,
+    WhiteBell,
     /// `crossings.rs`.
     DeltaBar,
     /// `line.rs`.
@@ -1838,7 +1855,8 @@ impl Place {
                 | "farm" => house(9.0, 8.0, 1),
                 "factory" | "extractor" => house(26.0, 14.0, 1),
                 "stadium" => Place::Arena,
-                "bell" | "lighthouse" => Place::Round {
+                "bell" => Place::WhiteBell,
+                "lighthouse" => Place::Round {
                     wide: 8.0,
                     high: 16.0,
                 },

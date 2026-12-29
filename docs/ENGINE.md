@@ -161,6 +161,15 @@ They are built after the World Lore's picture: 4.6 metres long, and with their h
 
 ![White Roundies on the shores of Freeish, Sanbi and Endlessfog](pictures/roundies.png)
 
+## The Triangle Hall and the White Bell
+
+`town/src/monuments.rs` builds two houses that the World Lore names and doesn't describe.
+
+- **The Triangle Hall** stands where the Atlas has Triangle Central, because "they are the same building" (City.md). "People come here to touch" the original triangle, so it has pillars instead of walls. Seven people stand around the triangle by day, and two of them touch it (`Town::visitors`).
+- **The White Bell's homestead** in Forway is "big" and "well known" (City.md), and the Atlas draws a bell. Here it is a house with two wings, and the bell hangs before its door.
+
+![The Triangle Hall from outside and inside, and the White Bell's homestead](pictures/halls.png)
+
 ## Sundeath
 
 Sundeath lies inside its mountain: [decision 13](decisions/13-sundeath-lies-under-its-mountain.md). `town/src/cavern.rs` measures how far every spot is from the streets and the houses, turns the rest into rock, and stands a wall along the edge and a roof over it. Both are ordinary things, so the painters know nothing of it. `Town::cave` says that there is neither sky nor weather anywhere in the town. The two public ways that begin at the main door, the Pathway, come from `drafts/sides.json`.

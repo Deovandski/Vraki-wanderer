@@ -70,11 +70,19 @@ pub enum Stuff {
     CarvedRuff,
     /// A leaf of a Lonllow, cut from wood.
     CarvedLeaf,
+    /// `mountain.rs`, from here on: rock that the sand of a desert has worn.
+    SandRock,
+    /// The mud of a statue.
+    Mud,
+    /// Fost stone.
+    Fost,
+    /// The skin of a cactus.
+    Cactus,
 }
 
 impl Stuff {
     /// How many there are.
-    pub const COUNT: usize = Stuff::CarvedLeaf as usize + 1;
+    pub const COUNT: usize = Stuff::Cactus as usize + 1;
 }
 
 /// How far from the eye something still rises.
@@ -124,6 +132,14 @@ impl Mesh {
             Sight::Spray | Sight::Cloud => {}
             Sight::Fence => self.fence(t),
             Sight::Vines => self.vines(t),
+            Sight::Slope { n } => self.slope(t, n),
+            Sight::Hole => self.hole(t),
+            Sight::OpenGate => self.open_gate(t),
+            Sight::GatePost => self.gate_post(t),
+            Sight::MudWall => self.mud_wall(t),
+            Sight::Guardhouse => self.guardhouse(t),
+            Sight::MudBeast => self.mud_beast(t),
+            Sight::Cactus => self.cactus(t),
             Sight::Ballista => self.ballista(t),
         }
     }

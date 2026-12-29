@@ -65,8 +65,10 @@ export class Minimap {
   /** Paints the map around the walker, or all of it, with an arrow for the walker. */
   paint(canvas: HTMLCanvasElement, whole = false): void {
     const ctx = canvas.getContext('2d')!;
-    const own = !this.picture || this.raised;
-    const spot = own ? this.wanderer.on_ground_map() : this.wanderer.on_picture();
+    // Before the mountain that a town lies in, the Atlas's picture of the town has nothing to show.
+    const there = this.picture && !this.raised ? this.wanderer.on_picture() : [];
+    const own = there.length < 3;
+    const spot = own ? this.wanderer.on_ground_map() : there;
     if (spot.length < 3) return;
     const [x, y, yaw] = spot;
     const { image, wide, high } = own ? this.fromAbove() : { image: this.picture!, wide: 640, high: 400 };

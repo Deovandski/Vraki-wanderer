@@ -13,7 +13,7 @@ use crate::thing::{Sprite, Stand, Thing};
 
 /// How far it is from one lamp to the next, which stands on the other side.
 const APART: f32 = 26.0;
-const HIGH: f32 = 3.4;
+pub(crate) const HIGH: f32 = 3.4;
 const TREE: f32 = 9.5;
 /// "In the Freeish Kingdom and around."
 const TRUNK_PEOPLE: [&str; 2] = ["freeish", "new-freeish"];

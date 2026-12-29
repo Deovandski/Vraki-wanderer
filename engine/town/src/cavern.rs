@@ -9,8 +9,11 @@
 use crate::boats;
 use crate::geometry::{V2, gap, walk};
 use crate::ground::Kind;
+use crate::outside;
+use crate::plan::Plan;
 use crate::raise::{Mark, Raising, Street};
 use crate::thing::{Source, Stand, Thing};
+use atlas::Sides;
 
 /// How far apart the points are at which the outline is measured, in metres.
 const STEP: f32 = 8.0;
@@ -28,20 +31,25 @@ pub const RISE: f32 = 16.0;
 /// Half as wide as one of the two public ways.
 const PATHWAY: f32 = 5.5;
 /// The main door: how wide, deep and high it is.
-const DOOR: [f32; 3] = [30.0, 5.0, 25.0];
+pub(crate) const DOOR: [f32; 3] = [30.0, 5.0, 25.0];
 
-/// The door of a town inside a mountain, where all its roads end.
-pub(crate) fn gate(r: &Raising<'_>) -> Option<V2> {
-    if !r.look.cave {
-        return None;
-    }
-    let doors = r.sides.doors.iter();
-    let at = doors.filter(|d| d.view == r.layout.id).find_map(|d| d.at)?;
-    Some(r.plan.ground(at.map(f64::from)))
+/// The door of a town inside a mountain, where all its roads begin.
+fn gate(r: &Raising<'_>) -> Option<V2> {
+    r.look
+        .cave
+        .then(|| door(r.sides, &r.layout.id, &r.plan))
+        .flatten()
+}
+
+/// The same, before anything of the town is raised.
+pub(crate) fn door(sides: &Sides, town: &str, plan: &Plan) -> Option<V2> {
+    let doors = sides.doors.iter();
+    let at = doors.filter(|d| d.view == town).find_map(|d| d.at)?;
+    Some(plan.ground(at.map(f64::from)))
 }
 
 /// Which way the door leads in: along the axis that the town lies on.
-fn inward(gate: V2) -> V2 {
+pub(crate) fn inward(gate: V2) -> V2 {
     if gate[0].abs() > gate[1].abs() {
         [-gate[0].signum(), 0.0]
     } else {
@@ -164,7 +172,7 @@ impl Hollow {
 }
 
 /// Hollows the cavern out around everything that stands, and closes it with a wall and a roof.
-pub(crate) fn close(r: &mut Raising<'_>, spots: &[Mark]) {
+pub(crate) fn close(r: &mut Raising<'_>, spots: &mut Vec<Mark>) {
     let Some(gate) = gate(r) else {
         return;
     };
@@ -307,6 +315,7 @@ pub(crate) fn close(r: &mut Raising<'_>, spots: &[Mark]) {
         source,
         lot: None,
     });
+    outside::lay(r, spots, gate, [x, z]);
 }
 
 /// How much higher than its wall the roof is over a spot, in metres. Its low folds are where the walls are.

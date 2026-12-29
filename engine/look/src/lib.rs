@@ -12,6 +12,7 @@ mod falls;
 mod light;
 mod line;
 mod mesh;
+mod mountain;
 pub mod palette;
 mod pick;
 mod scene;

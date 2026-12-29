@@ -323,11 +323,18 @@ impl Wanderer {
     }
 
     /// Where the walker is on the Atlas's picture of the town, in the picture's units, and which way it looks. Empty when
-    /// there is no picture.
+    /// there is no picture, or when the walker is before the mountain that hides the town: there the engine's own map
+    /// has more to show.
     pub fn on_picture(&self) -> Vec<f64> {
         let (Some(scene), Some(view)) = (&self.scene, &self.view) else {
             return vec![];
         };
+        if scene
+            .town
+            .before_the_mountain(self.walker.at.map(|v| v as f32))
+        {
+            return vec![];
+        }
         let [x, z] = scene.town.really_at(self.walker.at);
         let [u, v] = view.picture(scene.town.plan.layout(x, z));
         vec![u, v, self.walker.yaw]
@@ -354,7 +361,8 @@ impl Wanderer {
         let (town, g) = (&scene.town, &scene.town.ground);
         let line = |m: &Mark| {
             let own = [(m.at[0] - g.x0) / g.cell, (m.at[1] - g.z0) / g.cell].map(f64::from);
-            let layout = town.plan.layout(f64::from(m.at[0]), f64::from(m.at[1]));
+            let [x, z] = town.on_the_map(m.at).map(f64::from);
+            let layout = town.plan.layout(x, z);
             let [u, v] = self.view.as_ref().map_or(own, |view| view.picture(layout));
             let (x, y) = (own[0], own[1]);
             format!(

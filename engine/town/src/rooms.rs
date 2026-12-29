@@ -621,6 +621,8 @@ impl Town {
     /// Is there neither sky nor weather here?
     pub fn indoors(&self, p: V2) -> bool {
         let room = self.room_at(p).map(|n| &self.rooms[n]);
-        self.cave || self.plan.indoors(p) || room.is_some_and(|r| r.up.is_none())
+        (self.cave && !self.before_the_mountain(p))
+            || self.plan.indoors(p)
+            || room.is_some_and(|r| r.up.is_none())
     }
 }

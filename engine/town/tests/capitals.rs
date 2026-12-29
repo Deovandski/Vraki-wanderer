@@ -1,7 +1,7 @@
 //! The great buildings of the capitals stand where one sees them, and one can walk up to their doors.
 
 use atlas::{Layout, Looks, Scenery, Sides, View, WorldMap};
-use town::{Country, Kind, Roof, Sprite, Stand, Thing, Town, raise};
+use town::{Country, Kind, Roof, Sight, Sprite, Stand, Thing, Town, raise};
 
 fn read(file: &str) -> String {
     let path = format!("{}/../../atlas/{file}", env!("CARGO_MANIFEST_DIR"));
@@ -252,19 +252,18 @@ fn sundeath_lies_inside_its_mountain() {
     let town = town("sundeath");
     assert!(town.cave);
     let door = find(&town, Stand::GreatDoor);
-    // Every road ends at the main door, and nothing of the town is in the open.
-    for exit in &town.exits {
-        let far = (exit.at[0] - door.x).hypot(exit.at[1] - door.z);
-        assert!(far < 25.0, "{}: {far} m from the door", exit.id);
-    }
-    let marks = town.spots.iter().chain(&town.exits);
-    for m in marks {
+    // The door is the end of the town: nothing but itself is before it.
+    let inside = || town.spots.iter().filter(|m| m.id != "main-door");
+    assert!(inside().count() > 5);
+    for m in inside() {
+        assert!(town.start.0[1] < door.z && m.at[1] < door.z, "{}", m.id);
         assert!(town.indoors(m.at), "{}", m.id);
         assert!(town.ground.at(m.at[0], m.at[1]).walkable(), "{}", m.id);
     }
     assert!(town.indoors(town.start.0));
     let palm = |t: &Thing| t.stand == Stand::Sprite(Sprite::Palm);
-    assert!(!town.things.iter().any(palm), "no palm grows in there");
+    let grows = |t: &Thing| palm(t) && town.indoors([t.x, t.z]);
+    assert!(!town.things.iter().any(grows), "no palm grows in there");
 
     // From the start one gets to the door and to every spot, and never out of the rock: there is a roof over every step.
     let step = 2.0;
@@ -295,7 +294,7 @@ fn sundeath_lies_inside_its_mountain() {
         assert!((x0..x0 + w).contains(&p[0]) && (z0..z0 + h).contains(&p[1]));
         assert!(covered(p), "no roof over {p:?}");
     }
-    for m in town.spots.iter().chain(&town.exits) {
+    for m in inside() {
         let near = |c: &[i32; 2]| {
             let p = at(*c);
             (p[0] - m.at[0]).hypot(p[1] - m.at[1]) < 3.0
@@ -373,4 +372,68 @@ fn sweet_stings_fly_around_every_nest_of_sweetlake() {
             .stings([0.0; 2], 5000.0, 0.0, 12.0)
             .is_empty()
     );
+}
+
+/// "I think we need to actually propose two views.. Initially, one from the outside in, and then another from the inside"
+/// (Deovandski, in the Atlas's `drafts/sides.json`).
+#[test]
+fn one_walks_out_of_sundeath_and_in_again() {
+    let town = town("sundeath");
+    let way = |kind: &'static str| town.passages.iter().filter(move |p| p.kind == kind);
+    let out = way("outside").next().expect("a way out");
+    assert!(town.indoors(out.at) && !town.indoors(out.to.0));
+    assert!(town.before_the_mountain(out.to.0));
+    // Both holes lead in, and one gets to each of them from the end of every road, through the open door in the wall.
+    let steps = |from: [f32; 2]| {
+        let of = |p: [f32; 2]| p.map(|v| v.round() as i32);
+        let mut seen = std::collections::HashSet::from([of(from)]);
+        let mut next = vec![of(from)];
+        while let Some(c) = next.pop() {
+            for d in [[1, 0], [-1, 0], [0, 1], [0, -1]] {
+                let n = [c[0] + d[0], c[1] + d[1]];
+                let p = n.map(|v| v as f32);
+                let ground = &town.ground;
+                let far = [p[0] - ground.x0, p[1] - ground.z0];
+                let near = far[0] > 0.0
+                    && far[0] < ground.w as f32 * ground.cell
+                    && far[1] < ground.h as f32 * ground.cell;
+                let free = near && ground.at(p[0], p[1]).walkable() && town.solids.clear(p, 0.35);
+                if free && town.through(p).is_none() && seen.insert(n) {
+                    next.push(n);
+                }
+            }
+        }
+        seen
+    };
+    let seen = steps(out.to.0);
+    for exit in &town.exits {
+        assert!(!town.indoors(exit.at), "{}", exit.id);
+        assert!(
+            seen.contains(&exit.at.map(|v| v.round() as i32)),
+            "{}",
+            exit.id
+        );
+    }
+    assert!(
+        seen.iter()
+            .all(|c| town.before_the_mountain(c.map(|v| v as f32)))
+    );
+    let holes: Vec<_> = way("into").collect();
+    assert_eq!(holes.len(), 2);
+    for hole in &holes {
+        let before = [0, 1].map(|i| (hole.at[i] - hole.way[i] * 1.5).round() as i32);
+        assert!(seen.contains(&before), "{before:?}");
+        assert!(town.indoors(hole.to.0));
+        assert!(town.solids.clear(hole.to.0, 0.35));
+    }
+    // From the front, as on the Atlas's picture: the larger one is on the left, which is the west here.
+    let wide = |t: &&Thing| t.stand == Stand::Sight(Sight::Hole);
+    let sizes: Vec<&Thing> = town.things.iter().filter(wide).collect();
+    assert!(sizes[0].w > sizes[1].w && sizes[0].x < sizes[1].x);
+    // Whoever is outside sees nothing of the town, and the Atlas's picture of it ends at the door.
+    assert!(town.hides(out.to.0, town.start.0, 32.0) && town.hides(town.start.0, out.to.0, 32.0));
+    let door = town.on_the_map(out.to.0);
+    assert!((door[0] - out.at[0]).hypot(door[1] - out.at[1]) < 30.0);
+    // And whoever comes to Sundeath still begins inside.
+    assert!(town.indoors(town.start.0));
 }

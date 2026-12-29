@@ -1682,6 +1682,20 @@ impl Own {
         }
     }
 
+    /// For something that moves this way.
+    pub fn facing(m: [f32; 2], way: [f32; 2]) -> Own {
+        Own {
+            m,
+            turn: (way[0], -way[1]),
+        }
+    }
+
+    /// The same as [`Own::at`], this high.
+    pub fn spot(&self, u: f32, y: f32, v: f32) -> [f32; 3] {
+        let p = self.at(u, v);
+        [p[0], y, p[1]]
+    }
+
     pub fn at(&self, u: f32, v: f32) -> [f32; 2] {
         let (s, c) = self.turn;
         [self.m[0] + u * c - v * s, self.m[1] + u * s + v * c]

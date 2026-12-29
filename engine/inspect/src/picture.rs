@@ -90,6 +90,8 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
     let mut moving = Mesh::of_people(&people, [x, z]);
     let stings = scene.town.stings(here, 160.0, seconds, env("HOUR", 12.0));
     moving.swarming(&stings, [x, z]);
+    let beasts = scene.town.animals(here, 160.0, seconds, env("HOUR", 12.0));
+    moving.beasts(&beasts, [x, z]);
     scene.rising(&mut moving, camera.eye, air.wind, seconds);
     moving.falling(&air, camera.eye, seconds);
     soft.paint(&scene, &moving, &camera, &light);

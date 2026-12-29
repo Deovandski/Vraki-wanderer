@@ -1,7 +1,7 @@
 //! What only a town or two have stands there, and can be walked to.
 
 use atlas::{Layout, Looks, Scenery, Sides, View, WorldMap};
-use town::{Country, Kind, Sight, Stand, Thing, Town, raise};
+use town::{Animal, Country, Kind, Sight, Stand, Thing, Town, raise};
 
 fn town(id: &str) -> Town {
     let folder = concat!(env!("CARGO_MANIFEST_DIR"), "/../../atlas");
@@ -42,6 +42,7 @@ fn every_town_has_its_own_sights() {
         ("wingarest", Sight::RedWinga, 1),
         ("gandew", Sight::Ballista, 1),
         ("fork-point", Sight::Tent, 3),
+        ("gandew", Sight::Barn, 2),
         ("sanbi", Sight::Geyser, 0),
     ] {
         let town = town(id);
@@ -81,5 +82,58 @@ fn a_towns_own_name_says_nothing_about_its_places() {
         let mark = town.spots.iter().find(|m| m.id == id).unwrap();
         let house = |t: &&Thing| t.source == mark.source && matches!(t.stand, Stand::Building(_));
         assert!(town.things.iter().any(|t| house(&t)), "{id} has no house");
+    }
+}
+
+#[test]
+fn woolies_graze_in_gandew_and_nowhere_else() {
+    let gandew = town("gandew");
+    let herd = |town: &Town, at| -> Vec<town::Beast> {
+        let all = town.animals(at, 160.0, 500.0, 12.0);
+        let wooly = |b: &town::Beast| matches!(b.animal, Animal::Wooly { .. });
+        all.into_iter().filter(wooly).collect()
+    };
+    let gate = gandew.spots.iter().find(|m| m.id == "gandew-central-herd");
+    let woolies = herd(&gandew, gate.unwrap().at);
+    assert!(woolies.len() >= 6, "{}", woolies.len());
+    for b in woolies {
+        assert_eq!(gandew.ground.at(b.at[0], b.at[1]), Kind::Grass, "{b:?}");
+        // No house stands in the pasture, and no barn on a Wooly.
+        assert!(gandew.solids.clear(b.at, 1.2), "{b:?}");
+    }
+    let sanbi = town("sanbi");
+    assert!(herd(&sanbi, sanbi.start.0).is_empty());
+}
+
+#[test]
+fn wagons_keep_to_the_streets_and_off_each_other() {
+    for id in ["sanbi", "forway", "wingarest"] {
+        let town = town(id);
+        let at = town.start.0;
+        let mut seen = 0;
+        for t in 0..40 {
+            let t = f64::from(t) * 7.0;
+            let wagons: Vec<_> = town
+                .animals(at, 400.0, t, 12.0)
+                .into_iter()
+                .filter(|b| b.animal == Animal::Egua)
+                .collect();
+            seen += wagons.len();
+            for b in &wagons {
+                let ground = town.ground.at(b.at[0], b.at[1]);
+                assert!(ground.walkable(), "{id}: {b:?} on {ground:?}");
+            }
+            // Whoever goes the same way on the same street keeps their distance.
+            for (n, a) in wagons.iter().enumerate() {
+                for b in &wagons[..n] {
+                    let far = (a.at[0] - b.at[0]).hypot(a.at[1] - b.at[1]);
+                    assert!(a.way != b.way || far > 7.0, "{id}: {a:?} {b:?}");
+                }
+            }
+        }
+        assert!(seen > 40, "{id}: {seen}");
+        // At night most of them are at home.
+        let night = town.animals(at, 400.0, 0.0, 2.0).len();
+        assert!(night * 2 < town.animals(at, 400.0, 0.0, 12.0).len(), "{id}");
     }
 }

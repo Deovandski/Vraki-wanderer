@@ -113,6 +113,7 @@ pub fn screen(w: &Wanderer) -> String {
         }),
         ("things", format!("{}", town.things.len())),
         ("people", format!("{} within 160 m", w.people().len())),
+        ("animals", format!("{} within 160 m", w.animals().len())),
     ];
     let mut out = String::new();
     let mut tell = |side: &str, lines: Vec<Line>| {

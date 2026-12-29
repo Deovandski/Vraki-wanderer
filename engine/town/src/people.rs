@@ -19,6 +19,8 @@ pub(crate) struct Path {
     /// How many metres of it there are for each of its people.
     pub apart: f32,
     pub family: Dice,
+    /// Do wagons use it?
+    pub carts: bool,
 }
 
 impl Path {
@@ -31,6 +33,7 @@ impl Path {
             long,
             apart: 16.0,
             family,
+            carts: false,
         }
     }
 
@@ -131,7 +134,7 @@ impl Town {
 }
 
 /// Does any of a line come this near?
-fn near(line: &[V2], p: V2, far: f32) -> bool {
+pub(crate) fn near(line: &[V2], p: V2, far: f32) -> bool {
     line.windows(2).any(|s| {
         [0, 1].iter().all(|i| {
             let (low, high) = (s[0][*i].min(s[1][*i]), s[0][*i].max(s[1][*i]));
@@ -141,7 +144,7 @@ fn near(line: &[V2], p: V2, far: f32) -> bool {
 }
 
 /// Where one is this far along a line, and which way it goes there.
-fn spot(line: &[V2], on: f32) -> Option<(V2, V2)> {
+pub(crate) fn spot(line: &[V2], on: f32) -> Option<(V2, V2)> {
     let mut done = 0.0;
     for s in line.windows(2) {
         let long = gap(s[0], s[1]);

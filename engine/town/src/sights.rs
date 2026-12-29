@@ -2,6 +2,7 @@
 
 use crate::{
     Kind, Stand,
+    animals::Herd,
     geometry::V2,
     raise::Raising,
     thing::{SourceId, Thing},
@@ -34,6 +35,12 @@ pub enum Sight {
     Tent,
     /// A fire between stones.
     Campfire,
+    /// Boards under a roof of straw.
+    Barn,
+    /// A piece of a fence.
+    Fence,
+    /// A row of Rakuja vines on wires, as long as it is deep.
+    Vines,
     /// Gandew's ballista. It aims at what lies in front of it.
     Ballista,
 }
@@ -52,6 +59,9 @@ impl Sight {
             Sight::RedWinga => "the Red Winga Statue",
             Sight::Tent => "a tent",
             Sight::Campfire => "a campfire",
+            Sight::Barn => "a barn",
+            Sight::Fence => "a fence",
+            Sight::Vines => "Rakuja vines",
             Sight::Ballista => "a ballista",
         }
     }
@@ -60,7 +70,13 @@ impl Sight {
     pub fn is_round(self) -> bool {
         !matches!(
             self,
-            Sight::Ledges | Sight::Blocks | Sight::Tent | Sight::Ballista
+            Sight::Ledges
+                | Sight::Blocks
+                | Sight::Tent
+                | Sight::Ballista
+                | Sight::Barn
+                | Sight::Fence
+                | Sight::Vines
         )
     }
 
@@ -71,6 +87,12 @@ impl Sight {
             Sight::Fireplace | Sight::Geyser | Sight::SkinPeeler | Sight::Campfire
         )
     }
+}
+
+/// A spot some way to the right of another, and behind it, for whoever looks along `turn`.
+fn beside(at: V2, turn: f32, u: f32, v: f32) -> V2 {
+    let (s, c) = turn.sin_cos();
+    [at[0] + u * c - v * s, at[1] + u * s + v * c]
 }
 
 impl Raising<'_> {
@@ -201,6 +223,89 @@ impl Raising<'_> {
             self.sight(Sight::Tent, m, [3.4, 4.4, 2.6], a + PI, source);
         }
         [at[0] + v[0] * 4.0, at[1] + v[1] * 4.0]
+    }
+
+    /// Gandew's, "where local crops, including Rakuja, are grown more intensively" (the World Lore, City.md): rows of
+    /// vines that run away from the street, and a barn behind them.
+    pub(crate) fn farm(&mut self, at: V2, source: SourceId) -> V2 {
+        let (at, r) = self.meadow(at, [24.0, 21.0, 18.0, 15.0]);
+        let turn = self.facing(at).0;
+        let spot = |u: f32, v: f32| beside(at, turn, u, v);
+        let size = r / 24.0;
+        let (wide, front, back) = (17.0 * size, -17.0 * size, 5.0 * size);
+        let field = [(-wide, front), (wide, front), (wide, back), (-wide, back)];
+        let field = field.map(|(u, v)| spot(u, v));
+        self.lay_area(source, &field, Kind::Field, &|k| !k.wet());
+        // The barn first: whoever arrives looks at it, along the lane between the rows.
+        let barn = [16.0 * size, 9.0 * size, 8.0 * size];
+        self.sight(Sight::Barn, spot(0.0, 13.5 * size), barn, turn, source);
+        let rows = ((wide - 1.5) / 3.7) as u8;
+        for k in 1..=rows {
+            for side in [-1.0, 1.0] {
+                // The row in the middle is left out, for whoever comes with a wagon.
+                let u = side * (f32::from(k) * 3.7 - 0.6);
+                let vines = [0.5, back - front - 2.0, 2.3];
+                let v = (front + back) / 2.0;
+                self.sight(Sight::Vines, spot(u, v), vines, turn, source);
+            }
+        }
+        spot(0.0, front - 2.0)
+    }
+
+    /// Gandew's, "where most Wooly lives" (the World Lore, City.md): a pasture with a fence, open towards the street, and
+    /// a barn behind it.
+    pub(crate) fn herd(&mut self, at: V2, source: SourceId) -> V2 {
+        let (at, r) = self.meadow(at, [30.0, 26.0, 22.0, 18.0]);
+        let size = r / 30.0;
+        let turn = self.facing(at).0;
+        let m = beside(at, turn, 0.0, -8.0 * size);
+        let far = 19.0 * size;
+        let pieces = (far * TAU / 5.4).round() as u8;
+        let part = TAU / f32::from(pieces);
+        let round = |k: f32, far: f32| {
+            let (s, c) = (turn + k * part).sin_cos();
+            [m[0] + s * far, m[1] - c * far]
+        };
+        let grass: Vec<V2> = (0..pieces)
+            .map(|k| round(f32::from(k), far + 1.5))
+            .collect();
+        self.lay_area(source, &grass, Kind::Grass, &|k| !k.wet());
+        // The barn first: whoever arrives looks at it, across the pasture.
+        let barn = beside(at, turn, 0.0, 18.0 * size);
+        let wide = [18.0 * size, 9.0 * size, 8.0 * size];
+        self.sight(Sight::Barn, barn, wide, turn, source);
+        for k in 1..pieces {
+            let k = f32::from(k);
+            let size = [2.0 * far * (part / 2.0).tan(), 0.25, 1.3];
+            self.sight(Sight::Fence, round(k, far), size, turn + k * part, source);
+        }
+        let r = far - 3.5;
+        self.herds.push(Herd {
+            at: m,
+            r,
+            // One for every 36 square metres.
+            count: (r * r * PI / 36.0) as u8,
+            family: self.dice("woolies"),
+        });
+        round(0.0, far + 2.0)
+    }
+
+    /// The nearest free round of the first of these sizes that fits, which no house may take from then on.
+    fn meadow(&mut self, at: V2, sizes: [f32; 4]) -> (V2, f32) {
+        let found = sizes
+            .into_iter()
+            .find_map(|r| self.room_for(at, r).map(|at| (at, r)));
+        let (at, r) = found.unwrap_or((at, sizes[3]));
+        self.kept.push((at, r + 1.0));
+        // Nor the way to it from the street.
+        if let Some((street, ..)) = self.nearest_street(at) {
+            let far = crate::geometry::gap(at, street);
+            for n in 0..(far / 4.0).ceil() as u8 {
+                let on = crate::geometry::along(at, street, f32::from(n) * 4.0 / far);
+                self.kept.push((on, 6.0));
+            }
+        }
+        (at, r)
     }
 
     /// "A colossal ballista mounted on the cliff edge launches Wozefaries and Sorefaries babies, and troublemakers [...]

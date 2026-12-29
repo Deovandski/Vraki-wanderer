@@ -219,9 +219,17 @@
   "en": "Landmark",
   "t": "प्रसिद्ध स्थल"
  },
+ "90c41721e9d2": {
+  "en": "Out to the terrace: %",
+  "t": "छत पर निकलें: %"
+ },
  "91533cbac45b": {
   "en": "Down from the top: %",
   "t": "ऊपर से उतरें: %"
+ },
+ "93d57f40c99a": {
+  "en": "In from the terrace: %",
+  "t": "छत से अंदर आएँ: %"
  },
  "9b2c1e90d08f": {
   "en": "Tribe hut",

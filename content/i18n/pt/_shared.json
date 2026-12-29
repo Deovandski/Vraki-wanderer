@@ -219,9 +219,17 @@
   "en": "Landmark",
   "t": "Marco"
  },
+ "90c41721e9d2": {
+  "en": "Out to the terrace: %",
+  "t": "Sair para o terraço: %"
+ },
  "91533cbac45b": {
   "en": "Down from the top: %",
   "t": "Descer do topo: %"
+ },
+ "93d57f40c99a": {
+  "en": "In from the terrace: %",
+  "t": "Entrar do terraço: %"
  },
  "9b2c1e90d08f": {
   "en": "Tribe hut",

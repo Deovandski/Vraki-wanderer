@@ -219,9 +219,17 @@
   "en": "Landmark",
   "t": "地标"
  },
+ "90c41721e9d2": {
+  "en": "Out to the terrace: %",
+  "t": "走到露台：%"
+ },
  "91533cbac45b": {
   "en": "Down from the top: %",
   "t": "从顶部下来：%"
+ },
+ "93d57f40c99a": {
+  "en": "In from the terrace: %",
+  "t": "从露台进来：%"
  },
  "9b2c1e90d08f": {
   "en": "Tribe hut",

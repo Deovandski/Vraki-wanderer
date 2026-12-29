@@ -6,6 +6,7 @@
 mod air;
 mod animals;
 mod boats;
+mod bruntos;
 mod camera;
 mod falls;
 mod light;

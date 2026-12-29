@@ -122,11 +122,13 @@ pub enum Sprite {
     BlueBloom,
     /// An old Soul Wood tree with one of the Trunk People in it, who light the streets of Freeish.
     SoulTree,
+    /// The palm with blue fruits that Endlessfog lives on.
+    Lonllow,
 }
 
 impl Sprite {
     /// Every sprite, in the order of its number.
-    pub const ALL: [Sprite; 17] = [
+    pub const ALL: [Sprite; 18] = [
         Sprite::RoundTree,
         Sprite::Pine,
         Sprite::Redtree,
@@ -144,6 +146,7 @@ impl Sprite {
         Sprite::GoldBloom,
         Sprite::BlueBloom,
         Sprite::SoulTree,
+        Sprite::Lonllow,
     ];
 }
 

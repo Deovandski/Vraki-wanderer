@@ -3,6 +3,7 @@
 //! The Atlas says what kind of land it is and how wild; which spot has a tree is this engine's own rule, and each spot
 //! throws its own dice.
 
+use crate::bruntos::{self, LONLLOW};
 use crate::geometry::{V2, gap};
 use crate::ground::Kind;
 use crate::raise::{BODY, Raising};
@@ -48,6 +49,7 @@ pub(crate) fn plant(r: &mut Raising<'_>) {
     };
     let wild = r.look.wild.unwrap_or(1.0);
     let red = r.look.trees.as_deref() == Some("redtree");
+    let lonllows = bruntos::home(&r.layout.id);
     let solids = Solids::new(&r.things);
     let near_town = (!village).then(|| r.ground.far(|k| matches!(k, Kind::Street | Kind::Floor)));
     let family = Dice::new(&format!("{}/trees", r.layout.id));
@@ -62,6 +64,8 @@ pub(crate) fn plant(r: &mut Raising<'_>) {
         .collect();
     kept.extend(r.things.iter().filter_map(|t| match t.stand {
         Stand::Sight(Sight::Tent | Sight::Campfire) => None,
+        // One sees all of this one, and its garden.
+        Stand::Sight(Sight::GreatBrunto) => Some(([t.x, t.z], 34.0)),
         Stand::Sight(_) => Some(([t.x, t.z], t.w * 0.7 + 11.0)),
         _ => None,
     }));
@@ -97,7 +101,12 @@ pub(crate) fn plant(r: &mut Raising<'_>) {
             if red && matches!(sprite, Sprite::RoundTree | Sprite::Pine) {
                 sprite = Sprite::Redtree;
             }
+            // "Endlessfog primarily" (the World Lore, Flora.md).
+            if lonllows && sprite == Sprite::RoundTree && dice.chance(0.6) {
+                sprite = Sprite::Lonllow;
+            }
             let high = match sprite {
+                Sprite::Lonllow => dice.between(LONLLOW[0], LONLLOW[1]),
                 Sprite::Bush => dice.between(0.9, 1.5),
                 Sprite::DeadTree | Sprite::DryTree => dice.between(4.0, 6.0),
                 _ => dice.between(5.5, 9.0),
@@ -106,7 +115,12 @@ pub(crate) fn plant(r: &mut Raising<'_>) {
                 stand: Stand::Sprite(sprite),
                 x,
                 z,
-                w: high * if sprite == Sprite::Bush { 1.3 } else { 0.9 },
+                w: high
+                    * match sprite {
+                        Sprite::Bush => 1.3,
+                        Sprite::Lonllow => 1.0,
+                        _ => 0.9,
+                    },
                 d: 0.0,
                 turn: 0.0,
                 high,

@@ -23,6 +23,11 @@ pub enum Animal {
         /// Is it one of those?
         male: bool,
     },
+    /// "Bruntos makes great companions!" Apes with a pale mane, a little smaller than people (Beasts.md).
+    Brunto {
+        /// Is it one of the males, which are bigger?
+        male: bool,
+    },
 }
 
 /// An animal at one moment.
@@ -40,9 +45,10 @@ pub struct Beast {
     pub step: Option<f32>,
 }
 
-/// Woolies in a pasture.
+/// Woolies in a pasture, or Bruntos in their garden.
 #[derive(Debug, Clone)]
 pub(crate) struct Herd {
+    pub animal: Animal,
     pub at: V2,
     /// How far from the middle they go.
     pub r: f32,
@@ -76,6 +82,7 @@ impl Town {
         if !self.indoors(at) {
             self.wingas(&mut found, from, far, seconds, awake);
         }
+        found.extend(self.bruntos(from, far, seconds, awake));
         for h in self.herds.iter().filter(|h| gap(h.at, from) < far + h.r) {
             // At night they lie down where they are; standing still has to do for that.
             found
@@ -205,8 +212,14 @@ fn graze(h: &Herd, n: u8, seconds: f64) -> Beast {
     let on = (gone / WALKS).min(1.0);
     let long = gap(a, b).max(1e-3);
     Beast {
-        animal: Animal::Wooly {
-            male: n.is_multiple_of(5),
+        animal: match h.animal {
+            Animal::Wooly { .. } => Animal::Wooly {
+                male: n.is_multiple_of(5),
+            },
+            Animal::Brunto { .. } => Animal::Brunto {
+                male: n.is_multiple_of(2),
+            },
+            other => other,
         },
         at: crate::geometry::along(a, b, on),
         high: 0.0,
@@ -222,6 +235,7 @@ mod tests {
     #[test]
     fn woolies_stay_in_their_pasture_and_out_of_each_other() {
         let herd = Herd {
+            animal: Animal::Wooly { male: true },
             at: [100.0, -50.0],
             r: 15.0,
             count: 14,

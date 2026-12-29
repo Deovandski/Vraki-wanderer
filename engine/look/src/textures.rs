@@ -410,6 +410,7 @@ pub fn textures() -> Vec<u8> {
     black(&mut on);
     crate::sights::paint(&mut on);
     crate::animals::paint(&mut on);
+    crate::bruntos::paint(&mut on);
     brick(&mut on);
     on(Layer::Fish, &|p| {
         p.each(|x, y| {
@@ -1098,6 +1099,7 @@ fn sprite(p: &mut Page<'_>, s: Sprite) {
             p.block(12, 1, 19, 8, 0x3a4466);
             p.block_of(13, 2, 18, 7, LAMPLIGHT, SHINES);
         }
+        Sprite::Lonllow => crate::bruntos::lonllow(p),
         Sprite::SoulTree => {
             p.each(|x, y| {
                 let (x, y) = (x & !1, y & !1);
@@ -1293,7 +1295,7 @@ mod tests {
                 "layer {n} is empty"
             );
         }
-        assert_eq!(Layer::Sprite(Sprite::SoulTree).index(), LAYERS - 1);
+        assert_eq!(Layer::Sprite(Sprite::Lonllow).index(), LAYERS - 1);
     }
 
     #[test]

@@ -1,7 +1,7 @@
 //! What only a town or two have stands there, and can be walked to.
 
 use atlas::{Layout, Looks, Scenery, Sides, View, WorldMap};
-use town::{Animal, Country, Kind, Sight, Stand, Thing, Town, raise};
+use town::{Animal, Country, Kind, Sight, Sprite, Stand, Thing, Town, raise};
 
 fn town(id: &str) -> Town {
     let folder = concat!(env!("CARGO_MANIFEST_DIR"), "/../../atlas");
@@ -43,6 +43,7 @@ fn every_town_has_its_own_sights() {
         ("blood", Sight::Crane, 4),
         ("old-fuhrair", cold, 2),
         ("wingarest", Sight::RedWinga, 1),
+        ("endlessfog", Sight::GreatBrunto, 1),
         ("gandew", Sight::Ballista, 1),
         ("fork-point", Sight::Tent, 3),
         ("gandew", Sight::Barn, 2),
@@ -324,4 +325,55 @@ fn the_water_falls_where_the_map_has_it() {
     }
     // The walk begins in the city, and not on the ledge of the inn.
     assert!(town.start.0[1] > falls[0].z);
+}
+
+/// "Mostly Bruntos with humans coordinating with them" (the World Lore, City.md), and nowhere else.
+#[test]
+fn bruntos_live_in_endlessfog_among_the_people() {
+    let brunto = |b: &town::Beast| matches!(b.animal, Animal::Brunto { .. });
+    let at_noon = |t: &Town, at| -> Vec<town::Beast> {
+        let all = t.animals(at, 160.0, 500.0, 12.0);
+        all.into_iter().filter(brunto).collect()
+    };
+    let town_ = town("endlessfog");
+    let at = town_.start.0;
+    let apes = at_noon(&town_, at);
+    let people = town_.people(at, 160.0, 500.0, 12.0);
+    assert!(
+        apes.len() > people.len(),
+        "{} Bruntos, {} people",
+        apes.len(),
+        people.len()
+    );
+    // Some walk beside a person, and none in a wall.
+    let far = |a: [f32; 2], b: [f32; 2]| (a[0] - b[0]).hypot(a[1] - b[1]);
+    let beside = |b: &&town::Beast| people.iter().any(|p| (far(p.at, b.at) - 0.95).abs() < 0.01);
+    assert!(apes.iter().filter(beside).count() > 3);
+    assert!(apes.iter().all(|b| town_.solids.clear(b.at, 0.3)));
+    // At their house there are some too, and at night fewer are out.
+    let house = town_
+        .spots
+        .iter()
+        .find(|s| s.id == "endlessfog-house-of-bruntos")
+        .unwrap();
+    assert!(at_noon(&town_, house.at).len() > 10);
+    let night = town_.animals(at, 160.0, 500.0, 2.0);
+    assert!(night.iter().filter(|b| brunto(b)).count() * 4 < apes.len());
+    let sanbi = town("sanbi");
+    assert!(at_noon(&sanbi, sanbi.start.0).is_empty());
+
+    // "20 meters tall", and a field for each guild that harvests Lonllows.
+    let statue = sights(&town_)
+        .into_iter()
+        .find(|s| s.0 == Sight::GreatBrunto)
+        .unwrap();
+    assert_eq!(statue.1.high, 20.0);
+    let lonllow = |t: &&Thing| t.stand == Stand::Sprite(Sprite::Lonllow);
+    for month in ["asa", "paulin", "moacir", "adrian"] {
+        let id = format!("endlessfog-{month}-lonllow-guild");
+        let hall = town_.spots.iter().find(|s| s.id == id).unwrap();
+        let own = town_.things.iter().filter(lonllow);
+        let own = own.filter(|t| t.source == hall.source).count();
+        assert!(own >= 9, "{month}: {own}");
+    }
 }

@@ -103,6 +103,16 @@ What a landmark stands up as goes by the Atlas's drawing of it, then its kind, t
 
 ![An Egua with its wagon, a Winga over Wingarest, the Rakuja vines of Gandew's Central Farm, and the Woolies of its Central Herd](pictures/animals.png)
 
+## Endlessfog and its Bruntos
+
+"Mostly Bruntos with humans coordinating with them" (City.md): `town/src/bruntos.rs` puts them there, and `look/src/bruntos.rs` builds one after the picture in the World Lore.
+
+- **In the streets** six of ten people have bonded with one, which walks beside them, and more are out on their own. They keep the same hours as the people (`Path::walker`).
+- **The House of Bruntos** stands in a garden, with those that have no person yet. Beside it stands the statue of the one that taught people to plant Lonllows, 20 metres high and of wood. That it holds a young Lonllow is this engine's idea.
+- **Lonllows**, the palms with blue fruits, grow in the open country, and in a field beside each guild that harvests them.
+
+![The statue beside the House of Bruntos, Bruntos and people in a street, a field of Lonllows, and the same street in the fog](pictures/endlessfog.png)
+
 ## Deltacross's crossings
 
 `town/src/crossings.rs` builds what the World Lore tells of Deltacross (City.md), and `look/src/boats.rs` what it looks like.

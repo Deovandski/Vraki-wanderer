@@ -51,6 +51,58 @@ impl Path {
     }
 }
 
+/// The dice that the people throw, and those of the Bruntos that go about alone.
+pub(crate) const PERSON: i64 = 0;
+pub(crate) const BRUNTO: i64 = 4;
+
+/// Whoever goes up and down a street, at one moment.
+pub(crate) struct Walker {
+    pub at: V2,
+    pub way: V2,
+    /// How far they are to one side of the middle of the street.
+    pub side: f32,
+    /// How far they have come, in metres.
+    pub gone: f32,
+    /// A throw of the dice, for how they look.
+    pub look: f32,
+}
+
+impl Path {
+    /// How many there are of those of whom one has this much of the street.
+    pub fn count(&self, apart: f32) -> i64 {
+        (self.long / apart) as i64
+    }
+
+    /// One of them, unless they are at home: `awake` is the part of them that is out.
+    pub fn walker(&self, n: i64, dice: i64, seconds: f64, awake: f32) -> Option<Walker> {
+        let mut dice = self.family.numbered([n, dice, 0]);
+        if !dice.chance(awake) {
+            return None;
+        }
+        let pace = dice.between(0.9, 1.5);
+        let side = dice.between(-0.8, 0.8) * self.half;
+        let look = dice.roll();
+        // Up the street and down again, from a place of their own.
+        let gone = f64::from(dice.roll() * 2.0 * self.long) + seconds * f64::from(pace);
+        let gone = (gone % f64::from(2.0 * self.long)) as f32;
+        let (on, back) = if gone < self.long {
+            (gone, 1.0)
+        } else {
+            (2.0 * self.long - gone, -1.0)
+        };
+        let (m, way) = spot(&self.line, on)?;
+        // Everybody keeps to one side, and changes it where they turn round.
+        let way = way.map(|v| v * back);
+        Some(Walker {
+            at: [m[0] - way[1] * side, m[1] + way[0] * side],
+            way,
+            side,
+            gone,
+            look,
+        })
+    }
+}
+
 /// Somebody in the street.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Person {
@@ -91,39 +143,16 @@ impl Town {
             if !near(&p.line, from, far) {
                 continue;
             }
-            for n in 0..(p.long / p.apart) as i64 {
-                let mut dice = p.family.numbered([n, 0, 0]);
-                if !dice.chance(awake) {
-                    continue;
-                }
-                let pace = dice.between(0.9, 1.5);
-                let side = dice.between(-0.8, 0.8) * p.half;
-                let look = (dice.roll() * f32::from(LOOKS)) as u8;
-                // Up the street and down again, from a place of their own.
-                let gone = f64::from(dice.roll() * 2.0 * p.long) + seconds * f64::from(pace);
-                let gone = (gone % f64::from(2.0 * p.long)) as f32;
-                let (on, back) = if gone < p.long {
-                    (gone, 1.0)
-                } else {
-                    (2.0 * p.long - gone, -1.0)
-                };
-                let Some((m, way)) = spot(&p.line, on) else {
-                    continue;
-                };
-                // Everybody keeps to one side, and changes it where they turn round.
-                let side = side * back;
-                let at = [m[0] - way[1] * side, m[1] + way[0] * side];
-                if gap(at, from) < far
-                    && self.ground.at(at[0], at[1]).walkable()
-                    && self.solids.clear(at, BODY)
+            for w in (0..p.count(p.apart)).filter_map(|n| p.walker(n, PERSON, seconds, awake)) {
+                if gap(w.at, from) < far
+                    && self.ground.at(w.at[0], w.at[1]).walkable()
+                    && self.solids.clear(w.at, BODY)
                 {
-                    let step = (gone / STRIDE) as i64 % 2 == 0;
-                    let way = way.map(|v| v * back);
                     found.push(Person {
-                        at,
-                        way,
-                        look,
-                        step,
+                        at: w.at,
+                        way: w.way,
+                        look: (w.look * f32::from(LOOKS)) as u8,
+                        step: (w.gone / STRIDE) as i64 % 2 == 0,
                         stays: false,
                     });
                 }

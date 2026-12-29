@@ -1052,6 +1052,9 @@ impl Raising<'_> {
                 }
                 _ => (self.stand_place(what, at, source, roof, &p.id), None),
             };
+            if p.id.ends_with("-lonllow-guild") {
+                self.lonllows(at, source);
+            }
             marks.push(Mark {
                 id: p.id.clone(),
                 name: name.map_or_else(|| p.kind.replace('-', " "), String::from),
@@ -1121,6 +1124,10 @@ impl Raising<'_> {
             Place::Quarry => self.quarry(at, source),
             Place::Mine => self.mine(at, source),
             Place::RedWinga => self.red_winga(at, source),
+            Place::HouseOfBruntos => {
+                let roof = roof.unwrap_or(self.roofs[0]);
+                self.house_of_bruntos(at, source, roof)
+            }
             Place::Camp => self.camp(at, source),
             Place::Line => self.spur(at, source),
             Place::DeltaBar => self.delta_bar(at, source),
@@ -1710,6 +1717,8 @@ enum Place {
     Camp,
     Farm,
     Herd,
+    /// `bruntos.rs`.
+    HouseOfBruntos,
     /// `crossings.rs`.
     DeltaBar,
     /// `line.rs`.
@@ -1746,6 +1755,7 @@ impl Place {
                 "market" => Place::Market,
                 "inn" | "hostel" | "hotel" => house(14.0, 10.0, 2),
                 "delta-bar" => Place::DeltaBar,
+                "house-of-bruntos" => Place::HouseOfBruntos,
                 "central-farm" => Place::Farm,
                 "central-herd" => Place::Herd,
                 "embassy" => Place::Embassy,
@@ -1816,6 +1826,8 @@ impl Place {
                     ("bell", "bell"),
                     ("ruin", "ruin"),
                     ("mill", "mill"),
+                    // Endlessfog's own.
+                    ("house-of-bruntos", "house-of-bruntos"),
                     // The two of Gandew.
                     ("central-farm", "central-farm"),
                     // Deltacross's own: `crossings.rs` builds the first, once it knows where the water is.

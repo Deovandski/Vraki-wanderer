@@ -323,6 +323,15 @@ impl Wanderer {
         debug::screen(self)
     }
 
+    /// What the sign says that one looks at: the walk page's key for it, or nothing.
+    pub fn sign(&self) -> String {
+        let Some(scene) = &self.scene else {
+            return String::new();
+        };
+        let read = look::read(&scene.town, &self.camera(), &self.textures);
+        read.map_or_else(String::new, |(_, words)| words.key())
+    }
+
     /// Where the walker is on the Atlas's picture of the town, in the picture's units, and which way it looks. Empty when
     /// there is no picture, or when the walker is before the mountain that hides the town: there the engine's own map
     /// has more to show.

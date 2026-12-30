@@ -68,4 +68,4 @@ Written with Claude (Anthropic) at Deovandski's direction. See [AI-DISCLOSURE.md
 
 ## License
 
-The code is [MIT](LICENSE) © 2026 Deovandski Skibinski Junior. The world of Vraki, its map and its pictures, the copy in `atlas/` included, are not: see the end of [LICENSE](LICENSE).
+The code is [MIT](LICENSE) © 2026 Deovandski Skibinski Junior. The world of Vraki, its map and its pictures, the copy in `atlas/` included, are not: see the end of [LICENSE](LICENSE). Nor is the Vraki typeface on the signs, © 2024 Deovandski Skibinski Junior: it has [a licence of its own](engine/look/font/LICENSE.md).

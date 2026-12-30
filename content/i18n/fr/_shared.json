@@ -87,6 +87,10 @@
   "en": "Text size",
   "t": "Taille du texte"
  },
+ "3f9d0f320cb9": {
+  "en": "Greenbread Farming Guild",
+  "t": "Guilde agricole Greenbread"
+ },
  "40c6cfeb3972": {
   "en": "Out of %",
   "t": "Sortir de : %"
@@ -263,6 +267,10 @@
   "en": "Both open GitHub with the place, the file and the spot filled in. Say what is wrong and paste the picture. Nothing is posted until you submit it there, with your own GitHub account.",
   "t": "Les deux ouvrent GitHub avec le lieu, le fichier et l’endroit déjà remplis. Dites ce qui ne va pas et collez l’image. Rien n’est publié tant que vous ne l’envoyez pas là-bas, avec votre propre compte GitHub."
  },
+ "a32b206dcfe6": {
+  "en": "The signs in the walk are written in the Vraki typeface, © 2024 Deovandski Skibinski Junior.",
+  "t": "Les enseignes de la promenade sont écrites avec la police Vraki, © 2024 Deovandski Skibinski Junior."
+ },
  "b08bb4792245": {
   "en": "A village without a name",
   "t": "Un village sans nom"
@@ -278,6 +286,10 @@
  "b3e49de14010": {
   "en": "Sting nest",
   "t": "Nid de Sting"
+ },
+ "b5214f1c696f": {
+  "en": "Gyut Farming Guild",
+  "t": "Guilde agricole Gyut"
  },
  "b5608ea73b86": {
   "en": "Stats for nerds",
@@ -314,6 +326,10 @@
  "c0e851221827": {
   "en": "The days follow the Atlas's roads and boats, a circle a day. Where no road is drawn, they are a guess in a straight line.",
   "t": "Les jours suivent les routes et les bateaux de l’Atlas, un cercle par jour. Là où aucune route n’est tracée, ils sont estimés en ligne droite."
+ },
+ "c4ec7b295f32": {
+  "en": "Carbeyland",
+  "t": "Carbeyland"
  },
  "c5862c2a4dd9": {
   "en": "What you see: streets, houses and trees in pixel art",
@@ -358,6 +374,10 @@
  "d36880a182c5": {
   "en": "Want a language added?",
   "t": "Vous voulez une autre langue ?"
+ },
+ "d41d4a075c8d": {
+  "en": "Two Hearts",
+  "t": "Deux Cœurs"
  },
  "d47ec5ed1b35": {
   "en": "Travel to another place",

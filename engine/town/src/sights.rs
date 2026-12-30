@@ -232,6 +232,11 @@ pub enum Sight {
     Hearts,
     /// The sign of a Carbeyland.
     FarmSign,
+    /// A name over a door.
+    Board {
+        /// Whose.
+        says: crate::signs::Words,
+    },
 }
 
 impl Sight {
@@ -329,6 +334,7 @@ impl Sight {
             Sight::Hides => "hides that dry",
             Sight::Hearts => "the banner of Two Hearts",
             Sight::FarmSign => "the sign of Carbeyland",
+            Sight::Board { .. } => "the sign over a door",
         }
     }
 
@@ -403,6 +409,7 @@ impl Sight {
                 | Sight::Hides
                 | Sight::Hearts
                 | Sight::FarmSign
+                | Sight::Board { .. }
         )
     }
 

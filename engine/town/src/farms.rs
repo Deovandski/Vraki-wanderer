@@ -8,6 +8,7 @@ use crate::geometry::V2;
 use crate::ground::Kind;
 use crate::raise::Raising;
 use crate::sights::{Crop, Sight, beside};
+use crate::signs::Words;
 use crate::thing::{Roof, SourceId};
 
 /// One of them.
@@ -93,6 +94,26 @@ impl Raising<'_> {
         // The house first: whoever arrives looks at it.
         let house = [wide * part, 9.0 * part];
         self.works_house(spot(0.0, 14.0), turn, house, floors, roof, source);
+
+        let name = match farm {
+            Farm::GyutGuild => Some(Words::GyutGuild),
+            Farm::GreenbreadGuild => Some(Words::GreenbreadGuild),
+            Farm::TwoHearts => Some(Words::TwoHearts),
+            _ => None,
+        };
+        if let Some(says) = name {
+            // Between the windows of the two floors.
+            let front = spot(0.0, 14.0 - 9.0 / 2.0);
+            let front = beside(front, turn, 0.0, -0.1);
+            let [wide, deep, _] = says.board();
+            self.sight(
+                Sight::Board { says },
+                front,
+                [wide, deep, 3.62],
+                turn,
+                source,
+            );
+        }
 
         let rows = |us: &[f32], vs: &[f32], crop: Crop| -> Vec<(Sight, V2, [f32; 3])> {
             let [w, high] = size(crop);

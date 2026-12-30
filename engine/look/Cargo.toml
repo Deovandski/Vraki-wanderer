@@ -9,6 +9,7 @@ publish = false
 [dependencies]
 atlas = { workspace = true }
 town = { workspace = true }
+ttf-parser = { workspace = true }
 
 [lints]
 workspace = true

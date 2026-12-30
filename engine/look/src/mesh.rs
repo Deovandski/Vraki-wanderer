@@ -1862,6 +1862,9 @@ mod tests {
             Stand::Sight(town::Sight::Hides),
             Stand::Sight(town::Sight::Hearts),
             Stand::Sight(town::Sight::FarmSign),
+            Stand::Sight(town::Sight::Board {
+                says: town::Words::TwoHearts,
+            }),
             Stand::Sight(town::Sight::Dummy),
             Stand::Sight(town::Sight::FostStone),
             Stand::Sprite(Sprite::Pine),

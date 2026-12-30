@@ -87,6 +87,10 @@
   "en": "Text size",
   "t": "文字大小"
  },
+ "3f9d0f320cb9": {
+  "en": "Greenbread Farming Guild",
+  "t": "格林布雷德农耕公会"
+ },
  "40c6cfeb3972": {
   "en": "Out of %",
   "t": "离开%"
@@ -263,6 +267,10 @@
   "en": "Both open GitHub with the place, the file and the spot filled in. Say what is wrong and paste the picture. Nothing is posted until you submit it there, with your own GitHub account.",
   "t": "两者都会打开 GitHub，并已填好地点、文件和位置。请说明哪里不对，并粘贴图片。在你用自己的 GitHub 账号在那里提交之前，什么都不会发布。"
  },
+ "a32b206dcfe6": {
+  "en": "The signs in the walk are written in the Vraki typeface, © 2024 Deovandski Skibinski Junior.",
+  "t": "漫步中的招牌使用 Vraki 字体书写，© 2024 Deovandski Skibinski Junior。"
+ },
  "b08bb4792245": {
   "en": "A village without a name",
   "t": "一座无名村庄"
@@ -278,6 +286,10 @@
  "b3e49de14010": {
   "en": "Sting nest",
   "t": "斯廷巢穴"
+ },
+ "b5214f1c696f": {
+  "en": "Gyut Farming Guild",
+  "t": "久特农耕公会"
  },
  "b5608ea73b86": {
   "en": "Stats for nerds",
@@ -314,6 +326,10 @@
  "c0e851221827": {
   "en": "The days follow the Atlas's roads and boats, a circle a day. Where no road is drawn, they are a guess in a straight line.",
   "t": "天数按 Atlas 的道路和船线计算，一圈为一天。没有画出道路的地方，按直线估算。"
+ },
+ "c4ec7b295f32": {
+  "en": "Carbeyland",
+  "t": "卡贝兰"
  },
  "c5862c2a4dd9": {
   "en": "What you see: streets, houses and trees in pixel art",
@@ -358,6 +374,10 @@
  "d36880a182c5": {
   "en": "Want a language added?",
   "t": "想添加一种语言？"
+ },
+ "d41d4a075c8d": {
+  "en": "Two Hearts",
+  "t": "双心"
  },
  "d47ec5ed1b35": {
   "en": "Travel to another place",

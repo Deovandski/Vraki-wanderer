@@ -50,6 +50,7 @@ mod rooms;
 mod roundies;
 mod schools;
 mod sights;
+mod signs;
 mod solid;
 mod stings;
 mod terraces;
@@ -78,6 +79,7 @@ pub use plan::Plan;
 pub use raise::{Country, Mark, Town, raise};
 pub use rooms::Room;
 pub use sights::{Crop, Sight};
+pub use signs::{Hangs, Words, says};
 pub use solid::{Solid, Solids, TREE_FOOT};
 pub use stings::Sting;
 pub use thing::{

@@ -87,6 +87,10 @@
   "en": "Text size",
   "t": "ขนาดตัวอักษร"
  },
+ "3f9d0f320cb9": {
+  "en": "Greenbread Farming Guild",
+  "t": "กิลด์เกษตรกรีนเบรด"
+ },
  "40c6cfeb3972": {
   "en": "Out of %",
   "t": "ออกจาก %"
@@ -263,6 +267,10 @@
   "en": "Both open GitHub with the place, the file and the spot filled in. Say what is wrong and paste the picture. Nothing is posted until you submit it there, with your own GitHub account.",
   "t": "ทั้งสองปุ่มจะเปิด GitHub โดยกรอกสถานที่ ไฟล์ และจุดไว้ให้แล้ว บอกว่ามีอะไรผิดแล้ววางภาพลงไป จะไม่มีอะไรถูกเผยแพร่จนกว่าคุณจะส่งที่นั่นด้วยบัญชี GitHub ของคุณเอง"
  },
+ "a32b206dcfe6": {
+  "en": "The signs in the walk are written in the Vraki typeface, © 2024 Deovandski Skibinski Junior.",
+  "t": "ป้ายในการเดินชมเขียนด้วยแบบอักษร Vraki © 2024 Deovandski Skibinski Junior"
+ },
  "b08bb4792245": {
   "en": "A village without a name",
   "t": "หมู่บ้านไร้ชื่อ"
@@ -278,6 +286,10 @@
  "b3e49de14010": {
   "en": "Sting nest",
   "t": "รังสติง"
+ },
+ "b5214f1c696f": {
+  "en": "Gyut Farming Guild",
+  "t": "กิลด์เกษตรกยุต"
  },
  "b5608ea73b86": {
   "en": "Stats for nerds",
@@ -314,6 +326,10 @@
  "c0e851221827": {
   "en": "The days follow the Atlas's roads and boats, a circle a day. Where no road is drawn, they are a guess in a straight line.",
   "t": "จำนวนวันนับตามถนนและเรือของ Atlas วงกลมหนึ่งวงคือหนึ่งวัน ที่ใดไม่มีถนนวาดไว้ เป็นการประมาณตามเส้นตรง"
+ },
+ "c4ec7b295f32": {
+  "en": "Carbeyland",
+  "t": "คาร์บีย์แลนด์"
  },
  "c5862c2a4dd9": {
   "en": "What you see: streets, houses and trees in pixel art",
@@ -358,6 +374,10 @@
  "d36880a182c5": {
   "en": "Want a language added?",
   "t": "อยากให้เพิ่มภาษาไหม?"
+ },
+ "d41d4a075c8d": {
+  "en": "Two Hearts",
+  "t": "สองหัวใจ"
  },
  "d47ec5ed1b35": {
   "en": "Travel to another place",

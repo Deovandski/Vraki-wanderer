@@ -29,13 +29,14 @@ mod seasons;
 mod sights;
 mod textures;
 mod trades;
+mod vraki;
 mod works;
 
 pub use air::Air;
 pub use camera::Camera;
 pub use light::{Light, MOON_SIZE, SUN_SIZE, chance};
 pub use mesh::{Mesh, Vertex};
-pub use pick::{Hit, pick};
+pub use pick::{Hit, pick, read};
 pub use scene::{SQUARE, Scene, Square};
 pub use seasons::Dress;
 pub use sights::Stuff;

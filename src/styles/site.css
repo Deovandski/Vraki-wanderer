@@ -191,7 +191,7 @@ html[lang^="zh"] body, html[lang="ja"] body, html[lang="ko"] body, html[lang="th
 .stage p { margin: 0; }
 .stage button { font: 600 calc(14px * var(--scale)) var(--sans); }
 /* Which parts show: the panel until the walk begins, everything else from then on. */
-.stage:not([data-state="walking"]) :is(.walk-keys-here, .walk-sign, .walk-minimap, .walk-cross, .walk-foot, .walk-watch, .walk-stick, .walk-debug) { display: none; }
+.stage:not([data-state="walking"]) :is(.walk-keys-here, .walk-sign, .walk-minimap, .walk-cross, .walk-says, .walk-foot, .walk-watch, .walk-stick, .walk-debug) { display: none; }
 .stage[data-state="walking"] .walk-panel { display: none; }
 .walk-panel { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 16px; padding: 20px; text-align: center; overflow: auto; background-color: var(--night); background-image: radial-gradient(circle at center, rgba(160, 230, 232, .22) 1.3px, transparent 1.6px); background-size: 26px 26px; }
 .walk-town { font-size: calc(clamp(28px, 5vw, 48px) * var(--scale)); font-weight: 800; line-height: 1.1; }
@@ -213,6 +213,9 @@ html[lang^="zh"] body, html[lang="ja"] body, html[lang="ko"] body, html[lang="th
 .walk-sign { position: absolute; top: 12px; inset-inline-start: 14px; max-width: calc(100% - 220px); font-size: calc(16px * var(--scale)); line-height: 1.35; text-shadow: 0 0 3px #000, 0 1px 2px #000, 0 0 8px #000; pointer-events: none; }
 .walk-minimap { position: absolute; top: 12px; inset-inline-end: 12px; padding: 0; border: 2px solid rgba(7, 9, 10, .8); border-radius: 8px; overflow: hidden; background: #07090a; cursor: pointer; line-height: 0; }
 .walk-minimap canvas { width: clamp(120px, 18vw, 200px); aspect-ratio: 17 / 12; image-rendering: pixelated; }
+/* What a sign says, under the middle of the picture. */
+.walk-says { position: absolute; left: 50%; top: 58%; transform: translateX(-50%); max-width: min(80%, 560px); margin: 0; padding: 5px 16px; border: 2px solid #733e39; border-radius: 6px; background: rgba(246, 236, 212, .94); color: #2b1a17; font-size: calc(17px * var(--scale)); font-weight: 700; line-height: 1.35; text-align: center; pointer-events: none; }
+.walk-says:empty { display: none; }
 .walk-cross { position: absolute; left: 50%; top: 0; width: 4px; height: 4px; margin: -2px; background: rgba(255, 255, 255, .75); mix-blend-mode: difference; pointer-events: none; }
 /* The keys and the buttons stand on each other, so a second row of buttons pushes the keys up. */
 .walk-foot { position: absolute; bottom: 12px; inset-inline-end: 12px; max-width: calc(100% - 150px); display: grid; justify-items: end; gap: 10px; pointer-events: none; }

@@ -174,15 +174,13 @@ pub enum Stuff {
     Hide,
     /// Two hearts on a banner.
     Hearts,
-    /// The first half of a village's name.
-    NameLeft,
-    /// The second half.
-    NameRight,
+    /// What one writes on.
+    Paper,
 }
 
 impl Stuff {
     /// How many there are.
-    pub const COUNT: usize = Stuff::NameRight as usize + 1;
+    pub const COUNT: usize = Stuff::Paper as usize + 1;
 }
 
 /// How far from the eye something still rises.
@@ -295,6 +293,7 @@ impl Mesh {
             Sight::Hides => self.hides(t),
             Sight::Hearts => self.hearts(t),
             Sight::FarmSign => self.farm_sign(t),
+            Sight::Board { says } => self.board(t, says),
         }
     }
 

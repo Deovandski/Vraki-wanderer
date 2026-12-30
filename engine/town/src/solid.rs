@@ -89,7 +89,8 @@ impl Solid {
                 | Sight::CakeSign
                 | Sight::ScalePlate
                 | Sight::Carbey
-                | Sight::FarmSign,
+                | Sight::FarmSign
+                | Sight::Board { .. },
             ) => None,
             // One walks up to its trunk.
             Stand::Sight(Sight::Plant { crop }) => round(match crop {

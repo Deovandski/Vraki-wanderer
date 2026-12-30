@@ -55,6 +55,17 @@ for (const id of ['cocona-island', 'cliffbay', 'sanbi', 'unnamed-16']) {
   console.log(`${id}: raised, painted, walked ${far.toFixed(1)} m, looked at ${file}, ${Math.round(performance.now() - started)} ms`);
 }
 
+// A sign is in the Vraki script, and whoever looks at it gets the page's words for it.
+{
+  const page = fs.readFileSync(path.join(PUBLIC, '../src/pages/walk.astro'), 'utf8');
+  w.open(world('drafts/layouts/freeish.json'), world('views/freeish.json'), undefined, () => performance.now());
+  const looking = (x: number, z: number, degrees: number): string => { w.stand(x, z, (degrees * Math.PI) / 180); return w.sign(); };
+  assert.equal(looking(-948, 602, 65), 'carbeyland');
+  assert.ok(page.includes(`data-k="sign-${w.sign()}"`), 'the page has words for the sign');
+  assert.equal(looking(-948, 602, 65 + 180), '', 'behind one\'s back there is nothing to read');
+  assert.equal(looking(722, -133, -1), 'greenbread-farming-guild');
+}
+
 assert.throws(() => w.open('{"format": 99}', undefined, undefined, () => 0), /format 99/, 'a file in a new format is refused in words');
 w.paint(); // and the engine goes on
 // The start screen says how much one press loads. GitHub Pages sends everything but pictures packed.

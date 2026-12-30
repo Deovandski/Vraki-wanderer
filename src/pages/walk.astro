@@ -44,6 +44,7 @@ const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
       <div data-walk="time-keeper" data-here={watch ? '' : undefined} data-place="inline" data-panel="above" data-glow></div>
       <span data-walk="time" translate="no"></span>
     </div>
+    <p class="walk-says" data-walk="says" role="status" translate="no"></p>
     <i class="walk-cross" data-walk="cross" aria-hidden="true"></i>
     <div class="walk-stick" data-walk="stick" aria-hidden="true"></div>
     <div class="walk-foot">
@@ -117,6 +118,9 @@ const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
     <span data-k="choose">Choose a place on the map or in the list.</span>
     <span data-k="unnamed">A village without a name</span>
     <span data-k="picture">What you see: streets, houses and trees in pixel art</span>
+    {/* What the signs say (engine/town/src/signs.rs). */}
+    <span data-k="sign-carbeyland">Carbeyland</span><span data-k="sign-gyut-farming-guild">Gyut Farming Guild</span>
+    <span data-k="sign-greenbread-farming-guild">Greenbread Farming Guild</span><span data-k="sign-two-hearts">Two Hearts</span>
     <span data-k="kind-road">Road</span><span data-k="kind-trail">Trail</span><span data-k="kind-lane">Lane</span><span data-k="kind-boat">Boat</span>
     <span data-k="kind-inn">Inn</span><span data-k="kind-market">Market</span><span data-k="kind-dock">Dock</span><span data-k="kind-pier">Pier</span>
     <span data-k="kind-workshop">Workshop</span><span data-k="kind-lender">Lender</span><span data-k="kind-trader">Trader</span>

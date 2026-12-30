@@ -3,6 +3,10 @@
   "en": "Swap the painter",
   "t": "絵描きを替える"
  },
+ "20bec35bcec3": {
+  "en": "Down <kbd class=\"with-keys\">X</kbd>",
+  "t": "下へ <kbd class=\"with-keys\">X</kbd>"
+ },
  "2553656e77c5": {
   "en": "Hold to run",
   "t": "押している間走る"
@@ -23,9 +27,17 @@
   "en": "Debug <kbd class=\"with-keys\">F3</kbd>",
   "t": "デバッグ <kbd class=\"with-keys\">F3</kbd>"
  },
+ "4edbb140d93d": {
+  "en": "Get on a Big Winga, or off it",
+  "t": "ビッグウィンガに乗る、降りる"
+ },
  "4f8c59db6981": {
   "en": "An hour later <kbd class=\"with-keys\">T</kbd>",
   "t": "一時間後 <kbd class=\"with-keys\">T</kbd>"
+ },
+ "50e7c5ba7a57": {
+  "en": "Up <kbd class=\"with-keys\">Space</kbd>",
+  "t": "上へ <kbd class=\"with-keys\">Space</kbd>"
  },
  "573dd2c2ed95": {
   "en": "Mouse",
@@ -34,6 +46,10 @@
  "6112da23d87f": {
   "en": "Walk through the towns of Vraki in first person, in your browser. Every street and house comes from the maps of Vraki Atlas.",
   "t": "ブラウザの中で、ヴラキの町を一人称視点で歩けます。通りも家も、すべて Vraki Atlas の地図から来ています。"
+ },
+ "62d577ec133d": {
+  "en": "Up, on the Big Winga",
+  "t": "上へ（ビッグウィンガ）"
  },
  "6b428445f731": {
   "en": "Map of the engine’s ground",
@@ -83,6 +99,10 @@
   "en": "A walk through a town of Vraki",
   "t": "ヴラキの町の散歩"
  },
+ "b1e723223f72": {
+  "en": "Down, on the Big Winga",
+  "t": "下へ（ビッグウィンガ）"
+ },
  "b9a0b9a60e28": {
   "en": "Look around: click the picture first",
   "t": "見回す：まず絵をクリック"
@@ -98,6 +118,10 @@
  "d15f886d60b1": {
   "en": "Full screen",
   "t": "全画面"
+ },
+ "d2baaa4d97e8": {
+  "en": "Big Winga <kbd class=\"with-keys\">B</kbd>",
+  "t": "ビッグウィンガ <kbd class=\"with-keys\">B</kbd>"
  },
  "dc1e6866f7be": {
   "en": "Hide these keys",

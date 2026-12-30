@@ -618,6 +618,21 @@ impl Town {
         self.room_at(p).is_some() || self.ground.at(p[0], p[1]).walkable()
     }
 
+    /// Is there open sky over this spot, up to the edge of the land?
+    pub fn open_sky(&self, p: V2) -> bool {
+        let g = &self.ground;
+        // Nobody sees beyond the edge from here, so one doesn't fly quite as far.
+        const EDGE: f32 = 6.0;
+        let within = |v: f32, from: f32, cells: usize| {
+            v > from + EDGE && v < from + cells as f32 * g.cell - EDGE
+        };
+        within(p[0], g.x0, g.w)
+            && within(p[1], g.z0, g.h)
+            && g.at(p[0], p[1]) != crate::Kind::Air
+            && !(self.cave && !self.before_the_mountain(p))
+            && !self.plan.indoors(p)
+    }
+
     /// Is there neither sky nor weather here?
     pub fn indoors(&self, p: V2) -> bool {
         let room = self.room_at(p).map(|n| &self.rooms[n]);

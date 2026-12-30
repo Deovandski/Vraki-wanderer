@@ -427,9 +427,17 @@
   "en": "Lane",
   "t": "Ngõ"
  },
+ "8cf8d35690a8": {
+  "en": "The Big Winga flies down to let you off",
+  "t": "Big Winga đang bay xuống để thả bạn"
+ },
  "8d4acb4f2fa1": {
   "en": "Is something wrong on the map, like where a house stands or what it is called? That goes to Vraki Atlas. Is it drawn wrong, or can't you walk where you should? That goes to the walk.",
   "t": "Có gì sai trên bản đồ, như chỗ đứng hay tên của một ngôi nhà? Điều đó gửi đến Vraki Atlas. Hình vẽ sai, hay bạn không đi được ở nơi đáng lẽ đi được? Điều đó gửi đến Vraki Wanderer."
+ },
+ "8d5294bec0f8": {
+  "en": "Ride a Big Winga <kbd class=\"with-keys\">B</kbd>",
+  "t": "Cưỡi Big Winga <kbd class=\"with-keys\">B</kbd>"
  },
  "8f26c6520d61": {
   "en": "Loading",
@@ -878,6 +886,10 @@
  "fdbe08f10a53": {
   "en": "The next season <kbd class=\"with-keys\">N</kbd>",
   "t": "Mùa tiếp theo <kbd class=\"with-keys\">N</kbd>"
+ },
+ "fe5731081095": {
+  "en": "A Big Winga needs the open sky",
+  "t": "Big Winga cần bầu trời thoáng đãng"
  },
  "fe62f05a4fe4": {
   "en": "Fishing store",

@@ -3,6 +3,10 @@
   "en": "Swap the painter",
   "t": "สลับจิตรกร"
  },
+ "20bec35bcec3": {
+  "en": "Down <kbd class=\"with-keys\">X</kbd>",
+  "t": "ลง <kbd class=\"with-keys\">X</kbd>"
+ },
  "2553656e77c5": {
   "en": "Hold to run",
   "t": "กดค้างเพื่อวิ่ง"
@@ -23,9 +27,17 @@
   "en": "Debug <kbd class=\"with-keys\">F3</kbd>",
   "t": "ดีบัก <kbd class=\"with-keys\">F3</kbd>"
  },
+ "4edbb140d93d": {
+  "en": "Get on a Big Winga, or off it",
+  "t": "ขึ้นหรือลงจากบิ๊กวิงกา"
+ },
  "4f8c59db6981": {
   "en": "An hour later <kbd class=\"with-keys\">T</kbd>",
   "t": "หนึ่งชั่วโมงต่อมา <kbd class=\"with-keys\">T</kbd>"
+ },
+ "50e7c5ba7a57": {
+  "en": "Up <kbd class=\"with-keys\">Space</kbd>",
+  "t": "ขึ้น <kbd class=\"with-keys\">Space</kbd>"
  },
  "573dd2c2ed95": {
   "en": "Mouse",
@@ -34,6 +46,10 @@
  "6112da23d87f": {
   "en": "Walk through the towns of Vraki in first person, in your browser. Every street and house comes from the maps of Vraki Atlas.",
   "t": "เดินชมเมืองต่าง ๆ ของวรากีในมุมมองบุคคลที่หนึ่ง ในเบราว์เซอร์ของคุณ ถนนทุกสายและบ้านทุกหลังมาจากแผนที่ของ Vraki Atlas"
+ },
+ "62d577ec133d": {
+  "en": "Up, on the Big Winga",
+  "t": "ขึ้น บนบิ๊กวิงกา"
  },
  "6b428445f731": {
   "en": "Map of the engine’s ground",
@@ -83,6 +99,10 @@
   "en": "A walk through a town of Vraki",
   "t": "การเดินชมเมืองแห่งหนึ่งของวรากี"
  },
+ "b1e723223f72": {
+  "en": "Down, on the Big Winga",
+  "t": "ลง บนบิ๊กวิงกา"
+ },
  "b9a0b9a60e28": {
   "en": "Look around: click the picture first",
   "t": "มองไปรอบ ๆ: คลิกที่ภาพก่อน"
@@ -98,6 +118,10 @@
  "d15f886d60b1": {
   "en": "Full screen",
   "t": "เต็มหน้าจอ"
+ },
+ "d2baaa4d97e8": {
+  "en": "Big Winga <kbd class=\"with-keys\">B</kbd>",
+  "t": "บิ๊กวิงกา <kbd class=\"with-keys\">B</kbd>"
  },
  "dc1e6866f7be": {
   "en": "Hide these keys",

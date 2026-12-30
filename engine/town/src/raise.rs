@@ -254,8 +254,19 @@ impl Town {
 
     /// The nearest place to `p` that one can stand on, looking outwards in rings: `p` itself, when that will do.
     fn dry_near(&self, p: V2) -> V2 {
+        self.near(p, |q| self.free(q))
+    }
+
+    /// The nearest place under the open sky where something that flies can set somebody down.
+    pub fn landing(&self, p: V2) -> V2 {
+        self.near(p, |q| {
+            self.open_sky(q) && self.room_at(q).is_none() && self.free(q)
+        })
+    }
+
+    fn near(&self, p: V2, good: impl Fn(V2) -> bool) -> V2 {
         const RINGS: u16 = 300;
-        if self.free(p) {
+        if good(p) {
             return p;
         }
         let near = (1..=RINGS).find_map(|ring| {
@@ -263,7 +274,7 @@ impl Town {
             (0..32u16)
                 .map(|n| f32::from(n) * std::f32::consts::TAU / 32.0)
                 .map(|a| [p[0] + a.sin() * far, p[1] - a.cos() * far])
-                .find(|q| self.free(*q))
+                .find(|q| good(*q))
         });
         near.unwrap_or(p)
     }
@@ -1863,7 +1874,8 @@ impl Raising<'_> {
         let streets = self.streets.iter().map(|s| {
             let family = self.dice(&format!("{}/people", s.id));
             Path {
-                carts: s.is_street(),
+                // No wagon fills the first thing that somebody sees whose walk begins on a street.
+                carts: s.is_street() && nearest_on(&s.line, start.0).is_none_or(|n| n.1 > 8.0),
                 ..Path::street(s.line.clone(), s.half, family)
             }
         });

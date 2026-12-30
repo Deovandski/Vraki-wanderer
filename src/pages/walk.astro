@@ -52,6 +52,9 @@ const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
     <div class="walk-buttons">
       <button type="button" data-walk="esc">Menu <kbd class="with-keys">Esc</kbd></button>
       <button type="button" data-walk="travel-button">Travel <kbd class="with-keys">F</kbd></button>
+      <button type="button" data-walk="up" hidden>Up <kbd class="with-keys">Space</kbd></button>
+      <button type="button" data-walk="down" hidden>Down <kbd class="with-keys">X</kbd></button>
+      <button type="button" data-walk="winga" aria-pressed="false">Big Winga <kbd class="with-keys">B</kbd></button>
       <button type="button" data-walk="run" aria-pressed="false">Run <kbd class="with-keys">Shift</kbd></button>
       <button type="button" data-walk="later">An hour later <kbd class="with-keys">T</kbd></button>
       <button type="button" data-walk="debug-button" aria-pressed="false">Debug <kbd class="with-keys">F3</kbd></button>
@@ -65,6 +68,7 @@ const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
         <button autofocus>Back to the walk <kbd class="with-keys">Esc</kbd></button>
         <button type="button" data-walk="menu-map">Map <kbd class="with-keys">M</kbd></button>
         <button type="button" data-walk="menu-travel">Travel <kbd class="with-keys">F</kbd></button>
+        <button type="button" data-walk="menu-winga" aria-pressed="false">Ride a Big Winga <kbd class="with-keys">B</kbd></button>
         <button type="button" data-walk="menu-season">The next season <kbd class="with-keys">N</kbd></button>
         <button type="button" data-walk="menu-report">Report what you see <kbd class="with-keys">R</kbd></button>
         <button type="button" data-walk="menu-debug" aria-pressed="true">Debug screen <kbd class="with-keys">F3</kbd></button>
@@ -113,6 +117,8 @@ const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
     <span data-k="failed">This place could not be opened. Try again, or go to another one.</span>
     <span data-k="copied">The picture is copied. Paste it into the issue.</span>
     <span data-k="saved">The picture is saved as a file. Drag it into the issue.</span>
+    <span data-k="winga-no-sky">A Big Winga needs the open sky</span>
+    <span data-k="winga-lands">The Big Winga flies down to let you off</span>
     <span data-k="day">Day %</span>
     <span data-k="here">You are here</span><span data-k="one-day">1 day</span><span data-k="days">% days</span>
     <span data-k="choose">Choose a place on the map or in the list.</span>

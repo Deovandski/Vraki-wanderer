@@ -135,6 +135,23 @@ fn a_walk_begins_at_the_fountain_in_front_of_the_castle() {
     begins_at_the_fountain(&read("drafts/layouts/sanbi.json"));
 }
 
+/// The walk's first picture is the castle behind the fountain, and not the cloth of a wagon.
+#[test]
+fn no_wagon_drives_over_where_a_walk_begins() {
+    let town = sanbi(&read("drafts/layouts/sanbi.json"), &country());
+    let mut seen = 0;
+    for second in 0..600 {
+        for b in town.animals(town.start.0, 160.0, f64::from(second), 12.0) {
+            if b.animal == town::Animal::Egua {
+                seen += 1;
+                let far = (b.at[0] - town.start.0[0]).hypot(b.at[1] - town.start.0[1]);
+                assert!(far > 6.0, "a wagon {far} m away after {second} s");
+            }
+        }
+    }
+    assert!(seen > 100, "there are wagons in the other streets");
+}
+
 /// Deovandski (2026-12-30): the fountain is "right in front of the sanbi castle main door". The Atlas moves it, and the
 /// walk follows.
 #[test]

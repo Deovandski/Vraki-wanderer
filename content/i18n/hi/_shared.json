@@ -427,9 +427,17 @@
   "en": "Lane",
   "t": "गली"
  },
+ "8cf8d35690a8": {
+  "en": "The Big Winga flies down to let you off",
+  "t": "बिग विंगा आपको उतारने के लिए नीचे उड़ रहा है"
+ },
  "8d4acb4f2fa1": {
   "en": "Is something wrong on the map, like where a house stands or what it is called? That goes to Vraki Atlas. Is it drawn wrong, or can't you walk where you should? That goes to the walk.",
   "t": "क्या नक़्शे में कुछ ग़लत है, जैसे कोई घर कहाँ है या उसका नाम क्या है? वह Vraki Atlas को जाता है। क्या कुछ ग़लत बना है, या आप वहाँ नहीं चल पाते जहाँ चल पाना चाहिए? वह सैर को जाता है।"
+ },
+ "8d5294bec0f8": {
+  "en": "Ride a Big Winga <kbd class=\"with-keys\">B</kbd>",
+  "t": "बिग विंगा की सवारी करें <kbd class=\"with-keys\">B</kbd>"
  },
  "8f26c6520d61": {
   "en": "Loading",
@@ -878,6 +886,10 @@
  "fdbe08f10a53": {
   "en": "The next season <kbd class=\"with-keys\">N</kbd>",
   "t": "अगली ऋतु <kbd class=\"with-keys\">N</kbd>"
+ },
+ "fe5731081095": {
+  "en": "A Big Winga needs the open sky",
+  "t": "बिग विंगा को खुला आसमान चाहिए"
  },
  "fe62f05a4fe4": {
   "en": "Fishing store",

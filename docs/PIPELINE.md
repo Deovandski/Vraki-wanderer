@@ -8,7 +8,7 @@ Deovandski, 2026-12-30: "anything factual is stored on the Atlas, not on other p
 
 | File | What is in it |
 |---|---|
-| [`atlas/rules.json`](atlas/rules.json) | 60 rules and sizes, each with whether the World Lore says so, the file it is in, and where the Atlas could keep it. At its end is what isn't about Vraki and stays here. |
+| [`atlas/rules.json`](atlas/rules.json) | 63 rules and sizes, each with whether the World Lore says so, the file it is in, and where the Atlas could keep it. At its end is what isn't about Vraki and stays here. |
 | [`atlas/kinds.json`](atlas/kinds.json) | 119 kinds of things. 20 look as they do in a picture, 35 go by the World Lore's words, and 64 are this engine's idea. 51 are one of a kind and need a model. For the other 68 it is enough to say that one stands there. |
 | [`atlas/placed.json`](atlas/placed.json) | What stands at 252 named places and in 18 rooms, with the Atlas's own ids, in metres. Made by `inspect facts`, never by hand. |
 

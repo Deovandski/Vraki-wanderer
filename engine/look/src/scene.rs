@@ -137,6 +137,14 @@ impl Scene {
         mesh
     }
 
+    /// The models that stand in the town, by the numbers of their things.
+    pub(crate) fn models(&self) -> impl Iterator<Item = (i32, Mesh)> {
+        self.models.iter().map(|n| {
+            let n = *n as i32;
+            (n, self.mesh((MODEL, n * 2)))
+        })
+    }
+
     /// The model that stands for a thing.
     fn shape(&self, t: &Thing) -> Option<&Shape> {
         match t.stand {

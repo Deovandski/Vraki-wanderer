@@ -7,12 +7,14 @@
 //! Time goes in steps of [`STEP`], however fast the screen is, so everybody walks the same way.
 
 mod clock;
+mod flight;
 mod gait;
 mod land;
 mod town;
 mod walker;
 
 pub use clock::Clock;
+pub use flight::{Flight, Sky, Wings};
 pub use gait::Gait;
 pub use land::Land;
 pub use walker::{Intent, Walker};

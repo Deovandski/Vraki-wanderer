@@ -222,6 +222,7 @@ dependencies = [
  "serde_json",
  "soft",
  "town",
+ "walk",
 ]
 
 [[package]]

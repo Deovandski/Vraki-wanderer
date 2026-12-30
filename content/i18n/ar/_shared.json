@@ -427,9 +427,17 @@
   "en": "Lane",
   "t": "زقاق"
  },
+ "8cf8d35690a8": {
+  "en": "The Big Winga flies down to let you off",
+  "t": "يهبط بيغ وينغا لينزلك"
+ },
  "8d4acb4f2fa1": {
   "en": "Is something wrong on the map, like where a house stands or what it is called? That goes to Vraki Atlas. Is it drawn wrong, or can't you walk where you should? That goes to the walk.",
   "t": "هل هناك خطأ في الخريطة، مثل موضع بيت أو اسمه؟ هذا يذهب إلى Vraki Atlas. هل رُسم شيء بشكل خاطئ، أو لا يمكنك المشي حيث ينبغي؟ هذا يذهب إلى الجولة."
+ },
+ "8d5294bec0f8": {
+  "en": "Ride a Big Winga <kbd class=\"with-keys\">B</kbd>",
+  "t": "اركب بيغ وينغا <kbd class=\"with-keys\">B</kbd>"
  },
  "8f26c6520d61": {
   "en": "Loading",
@@ -878,6 +886,10 @@
  "fdbe08f10a53": {
   "en": "The next season <kbd class=\"with-keys\">N</kbd>",
   "t": "الفصل التالي <kbd class=\"with-keys\">N</kbd>"
+ },
+ "fe5731081095": {
+  "en": "A Big Winga needs the open sky",
+  "t": "يحتاج بيغ وينغا إلى سماء مفتوحة"
  },
  "fe62f05a4fe4": {
   "en": "Fishing store",

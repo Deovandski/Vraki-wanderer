@@ -2,8 +2,9 @@
 // keys.ts.
 import { KEYS, type Held } from './keys';
 
-/** What the walker should do now: ahead and aside from -1 to 1, turning in radians a second. */
-export interface Intent { ahead: number; aside: number; turn: number; run: boolean }
+/** What the walker should do now: ahead and aside from -1 to 1, turning in radians a second, and up from -1 to 1 for
+ *  whoever flies. */
+export interface Intent { ahead: number; aside: number; turn: number; run: boolean; climb: number }
 
 interface Options {
   /** What a finger or the mouse is dragged over. */
@@ -28,6 +29,8 @@ export class Controls {
   private drag = { id: -1, x: 0, y: 0 };
   /** The Run button, for thumbs. */
   running = false;
+  /** Up and down, by the buttons that a finger holds: 1, -1 or 0. */
+  climbing = 0;
 
   constructor(o: Options) {
     this.o = o;
@@ -50,12 +53,14 @@ export class Controls {
       aside: on('right') - on('left') + this.thumb.aside,
       turn: (on('turnRight') - on('turnLeft')) * TURN,
       run: down.has('run') || this.running,
+      climb: Math.max(-1, Math.min(1, on('up') - on('down') + this.climbing)),
     };
   }
 
   /** Everything stops, as when a dialog opens. */
   letGo(): void {
     this.held.clear();
+    this.climbing = 0;
     this.drag.id = -1;
     this.lift();
   }
@@ -65,8 +70,10 @@ export class Controls {
     // A key goes to the walk only when no field, button or menu has it, and never with Ctrl, Alt or the Windows key.
     const target = e.target instanceof Element ? e.target : null;
     if (!what || (down && (!this.o.on() || e.ctrlKey || e.altKey || e.metaKey || target?.closest('input, select, textarea, dialog')))) return;
+    // Space presses the button that has the focus, as everywhere.
+    if (down && e.code === 'Space' && target?.closest('button, a')) return;
     if (down) this.held.add(e.code); else this.held.delete(e.code);
-    if (down && e.code.startsWith('Arrow')) e.preventDefault(); // the page would scroll
+    if (down && (e.code.startsWith('Arrow') || e.code === 'Space')) e.preventDefault(); // the page would scroll
   }
 
   private down(e: PointerEvent): void {

@@ -166,6 +166,9 @@ pub(crate) const TREES: u8 = 4;
 pub const LAYERS: usize =
     PLAIN + 64 + PEOPLE + STINGS + TREES as usize + Stuff::COUNT + Sprite::ALL.len();
 
+/// A corner has one byte for it.
+const _: () = assert!(LAYERS <= 256);
+
 impl Layer {
     /// Its place in [`textures`].
     pub const fn index(self) -> usize {
@@ -424,6 +427,7 @@ pub fn textures() -> Vec<u8> {
     crate::harbour::paint(&mut on);
     crate::trades::paint(&mut on);
     crate::farms::paint(&mut on);
+    crate::taverns::paint(&mut on);
     brick(&mut on);
     on(Layer::Fish, &|p| {
         p.each(|x, y| {

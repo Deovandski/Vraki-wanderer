@@ -803,3 +803,89 @@ fn one_can_walk_up_to_every_village_of_freeish() {
         assert!(town.enter(&spot.id).is_some(), "{id}");
     }
 }
+
+#[test]
+fn every_tavern_has_its_own_sign_and_a_free_way_to_its_door() {
+    let mut signs = vec![];
+    for (id, count) in [
+        ("forway", 3),
+        ("old-fuhrair", 1),
+        ("sanbi", 5),
+        ("tolerideme", 1),
+        ("waterfall", 1),
+        ("wingarest", 2),
+        ("gandew", 1),
+        ("tastyleaf", 1),
+    ] {
+        let town = town(id);
+        let before = signs.len();
+        for (sight, sign) in sights(&town) {
+            let Sight::TavernSign { n } = sight else {
+                continue;
+            };
+            signs.push(n);
+            let spot = town.spots.iter().find(|s| s.source == sign.source).unwrap();
+            let own = town.things.iter().filter(|t| t.source == sign.source);
+            let mut houses = own.filter(|t| matches!(t.stand, Stand::Building(_)));
+            let house = houses.next().expect(&spot.id);
+            let (from, _) = town.visit(&spot.id).unwrap();
+            for n in 0..=28u8 {
+                let on = f32::from(n) / 40.0;
+                let p = [
+                    from[0] + (house.x - from[0]) * on,
+                    from[1] + (house.z - from[1]) * on,
+                ];
+                assert!(town.solids.clear(p, 0.35), "{}: {p:?}", spot.id);
+            }
+            assert!(town.enter(&spot.id).is_some(), "{}", spot.id);
+        }
+        assert_eq!(signs.len() - before, count, "{id}");
+    }
+    signs.sort_unstable();
+    // The guild of the Half-Cruros has a house in two towns.
+    let mut all: Vec<u8> = (0..14).collect();
+    all.push(13);
+    assert_eq!(signs, all);
+}
+
+/// "The oldest place in the region. They only open for dinner."
+#[test]
+fn old_berts_bar_is_only_open_for_dinner() {
+    let town = town("wingarest");
+    let bar = town.spots.iter().find(|s| s.id.ends_with("old-berts-bar"));
+    let from = town.visit(&bar.unwrap().id).unwrap().0;
+    let guests = |hour: f32| {
+        let all = town.people(from, 24.0, 0.0, hour);
+        all.iter().filter(|p| p.stays).count()
+    };
+    assert_eq!(guests(12.0), 0);
+    assert_eq!(guests(19.0), 6);
+    assert_eq!(guests(2.0), 0);
+}
+
+/// "People basically keep the fire going out of tradition."
+#[test]
+fn one_walks_into_the_central_hut_and_somebody_is_by_its_fire_at_night() {
+    let town = town("ganyrami");
+    let hut = sights(&town)
+        .into_iter()
+        .find(|(s, _)| *s == Sight::CentralHut);
+    let hut = hut.unwrap().1;
+    let spot = town.spots.iter().find(|s| s.source == hut.source).unwrap();
+    let (from, _) = town.visit(&spot.id).unwrap();
+    let far = (from[0] - hut.x).hypot(from[1] - hut.z);
+    let by_the_fire = 1.0 - 4.0 / far;
+    for n in 0..=30u8 {
+        let on = f32::from(n) / 30.0 * by_the_fire;
+        let p = [
+            from[0] + (hut.x - from[0]) * on,
+            from[1] + (hut.z - from[1]) * on,
+        ];
+        assert!(town.solids.clear(p, 0.35), "{p:?}");
+        assert!(town.ground.at(p[0], p[1]).walkable(), "{p:?}");
+    }
+    for (hour, least) in [(3.0, 2), (12.0, 5)] {
+        let people = town.people([hut.x, hut.z], 10.0, 0.0, hour);
+        assert!(people.iter().filter(|p| p.stays).count() >= least);
+    }
+}

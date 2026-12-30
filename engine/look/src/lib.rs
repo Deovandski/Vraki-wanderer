@@ -27,6 +27,7 @@ mod scene;
 mod schools;
 mod seasons;
 mod sights;
+mod taverns;
 mod textures;
 mod trades;
 mod works;

@@ -52,6 +52,7 @@ mod schools;
 mod sights;
 mod solid;
 mod stings;
+mod taverns;
 mod terraces;
 mod thing;
 mod trades;

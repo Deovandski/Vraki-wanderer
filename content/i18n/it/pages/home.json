@@ -19,6 +19,10 @@
   "en": "The Skin Peeler Geyser",
   "t": "Il Geyser Scuoiatore"
  },
+ "133260d05e0b": {
+  "en": "The cooking school of Forway",
+  "t": "La scuola di cucina di Forway"
+ },
  "13c114aa530d": {
   "en": "A long house with cogs of wood on its front, and people at a table full of cakes that are shaped like fingers",
   "t": "Una casa lunga con ingranaggi di legno sulla facciata, e persone a un tavolo pieno di dolci a forma di dita"
@@ -103,6 +107,10 @@
   "en": "A wooden statue as high as a tower, of an ape with a young palm in its hand, and small brown Bruntos in the garden of a white house",
   "t": "Una statua di legno alta come una torre, di una scimmia con una giovane palma in mano, e piccoli Bruntos marroni nel giardino di una casa bianca"
  },
+ "5ceb68b1aa51": {
+  "en": "Small white houses with red roofs around a square, each with a big wooden vat and a table full of mugs of beer",
+  "t": "Casette bianche dai tetti rossi attorno a una piazza, ognuna con un grande tino di legno e un tavolo pieno di boccali di birra"
+ },
  "5e0473f0d205": {
   "en": "Two high spires of red stone that throw hot water into the air, in a pond with yellow steps",
   "t": "Due alte guglie di pietra rossa che lanciano acqua calda in aria, in uno stagno con gradini gialli"
@@ -118,6 +126,10 @@
  "621aeee3bb59": {
   "en": "The Finger Cake Factory of Waterfall",
   "t": "La Fabbrica di Finger Cake di Waterfall"
+ },
+ "657f5fbca20b": {
+  "en": "A long house behind a fence with the sign of a pot, pupils in front of a teacher, and pots that steam over fires",
+  "t": "Una casa lunga dietro uno steccato con l’insegna di una pentola, allievi davanti a un maestro e pentole che fumano sul fuoco"
  },
  "66735ce6be30": {
   "en": "See the maps in Vraki Atlas",
@@ -139,6 +151,10 @@
   "en": "Why it is built this way",
   "t": "Perché è costruito così"
  },
+ "79151b89b4ae": {
+  "en": "The Alcohol District of Tolerideme",
+  "t": "Il Quartiere dell’Alcol di Tolerideme"
+ },
  "79aebfefbb66": {
   "en": "How the engine works",
   "t": "Come funziona il motore"
@@ -158,6 +174,10 @@
  "860fa4fb3f40": {
   "en": "Tolerideme",
   "t": "Tolerideme"
+ },
+ "89fc3586b1d7": {
+  "en": "A half-built ship with bare ribs on a quay, beside a ship with two masts and a crane, and the sea behind them",
+  "t": "Una nave costruita a metà, con le costole scoperte, su una banchina, accanto a una nave a due alberi e a una gru, con il mare alle spalle"
  },
  "8aaa0f7ec97e": {
   "en": "The engine is written in Rust, from the ground up. It's here to be looked at too: the design, the decisions and the code are all in the open.",
@@ -234,6 +254,10 @@
  "d2054e58211e": {
   "en": "A wide street in a cavern, with lit windows on both sides and spikes of rock on the roof high above",
   "t": "Una strada larga in una caverna, con finestre illuminate su entrambi i lati e punte di roccia sul soffitto, molto in alto"
+ },
+ "d4179320856b": {
+  "en": "The dockyard of Sanbi",
+  "t": "Il Cantiere navale di Sanbi"
  },
  "d41b77319fdc": {
   "en": "A round hall inside the mountain of Gandew, with galleries and an elevator in the middle",

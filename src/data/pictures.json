@@ -21,6 +21,9 @@
     { "id": "saynas", "town": "sundeath", "spot": [342.6, 318.2, 300], "eye": 0.35, "title": "Saynas in Sundeath", "alt": "A small striped fox with enormous ears on a sandy street, in a cavern with lit windows" },
     { "id": "stadium", "town": "forway", "spot": [458, -301, 161], "seconds": 8, "title": "Lonida Stadium in Forway", "alt": "Rows of seats full of people around a stage, under flags in the colors of Forway's quarters" },
     { "id": "outballs", "town": "flatland", "spot": [47, -19, 88], "seconds": 8, "title": "The hot spring of OutBalls", "alt": "A gate with a banner that shows a tub between two balls. Behind it people sit in a steaming hot spring" },
-    { "id": "cake-factory", "town": "waterfall", "spot": [-160, -948, 45], "seconds": 8, "title": "The Finger Cake Factory of Waterfall", "alt": "A long house with cogs of wood on its front, and people at a table full of cakes that are shaped like fingers" }
+    { "id": "cake-factory", "town": "waterfall", "spot": [-160, -948, 45], "seconds": 8, "title": "The Finger Cake Factory of Waterfall", "alt": "A long house with cogs of wood on its front, and people at a table full of cakes that are shaped like fingers" },
+    { "id": "school", "town": "forway", "spot": [-1582, -397, 108], "seconds": 8, "title": "The cooking school of Forway", "alt": "A long house behind a fence with the sign of a pot, pupils in front of a teacher, and pots that steam over fires" },
+    { "id": "dockyard", "town": "sanbi", "spot": [444, -274, 17], "seconds": 8, "title": "The dockyard of Sanbi", "alt": "A half-built ship with bare ribs on a quay, beside a ship with two masts and a crane, and the sea behind them" },
+    { "id": "brewers", "town": "tolerideme", "spot": [99, -163, 167], "seconds": 8, "title": "The Alcohol District of Tolerideme", "alt": "Small white houses with red roofs around a square, each with a big wooden vat and a table full of mugs of beer" }
   ]
 }

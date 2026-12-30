@@ -22,6 +22,7 @@ mod pick;
 mod roundies;
 mod saynas;
 mod scene;
+mod schools;
 mod seasons;
 mod sights;
 mod textures;

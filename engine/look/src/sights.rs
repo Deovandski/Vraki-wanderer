@@ -128,11 +128,19 @@ pub enum Stuff {
     CakeSign,
     /// Eight trays of them.
     Trays,
+    /// `schools.rs`, from here on: the signs of the first four of Forway's schools.
+    Signs,
+    /// Those of the next four.
+    MoreSigns,
+    /// That of the last one.
+    LastSign,
+    /// Straw, bound with rope.
+    Straw,
 }
 
 impl Stuff {
     /// How many there are.
-    pub const COUNT: usize = Stuff::Trays as usize + 1;
+    pub const COUNT: usize = Stuff::Straw as usize + 1;
 }
 
 /// How far from the eye something still rises.
@@ -213,6 +221,12 @@ impl Mesh {
             Sight::ScalePlate => self.scale_plate(t),
             Sight::ScaleDial => self.scale_dial(t),
             Sight::Weight => self.weight(t),
+            Sight::SchoolSign { n } => self.school_sign(t, n),
+            Sight::Cauldron => self.cauldron(t),
+            Sight::Cloths { n } => self.cloths(t, n),
+            Sight::Anvil => self.anvil(t),
+            Sight::Dummy => self.dummy(t),
+            Sight::FostStone => self.fost_stone(t),
         }
     }
 
@@ -275,6 +289,11 @@ impl Mesh {
                 Sight::Cog { teeth } => self.turning_cog(t, teeth, seconds),
                 Sight::Smokestack => {
                     self.puffs(t, m, [t.high, 13.0], t.w * 0.45, wind, seconds);
+                }
+                Sight::Cauldron => {
+                    let high = 0.55 * (1.0 + 2.0 * shake(own_time(t) * 9.0));
+                    self.hang(m, 0.1, [0.8, high], Layer::Sight(Stuff::Flame));
+                    self.puffs(t, m, [t.high, 3.5], 0.35, wind, seconds);
                 }
                 Sight::Spray => self.puffs(t, m, [0.0, 15.0], 4.5, wind, seconds),
                 Sight::Cloud => self.low_cloud(t, seconds),

@@ -256,17 +256,7 @@ impl Raising<'_> {
         let sign = Sight::TavernSign { n: tavern.sign };
         self.sight(sign, spot(-3.0, -5.6), [2.0, 0.3, 4.3], turn, source);
         let says = NAMES[usize::from(tavern.sign)];
-        let [wide, deep, _] = says.board();
-        // Between the windows of two floors, or before the edge of a low roof, and never wider than the house.
-        let (most, top, out) = if tavern.floors > 1 {
-            (1.0, 3.62, 0.1)
-        } else {
-            (0.9, 3.4, 0.9)
-        };
-        let less = (size[0] * 0.96 / wide).min(most);
-        let front = beside(house, turn, 0.0, -size[1] / 2.0 - out);
-        let board = [wide * less, deep, top];
-        self.sight(Sight::Board { says }, front, board, turn, source);
+        self.name_over(says, house, turn, size, tavern.floors, source);
         for (stand, u, v, [w, d, high]) in tavern.yard.pieces() {
             let [x, z] = spot(u, v);
             // Smaller where there is less room, but not so small that nobody could use it.

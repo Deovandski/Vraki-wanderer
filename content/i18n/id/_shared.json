@@ -15,6 +15,10 @@
   "en": "Drunk Step Bar",
   "t": "Bar Langkah Mabuk"
  },
+ "0719b738063c": {
+  "en": "Ungady's factory",
+  "t": "Pabrik Ungady"
+ },
  "0858047f1a06": {
   "en": "Write to the Atlas",
   "t": "Tulis ke Atlas"
@@ -34,6 +38,10 @@
  "0bf69fd28269": {
   "en": "Down from the beds: %",
   "t": "Turun dari tempat tidur: %"
+ },
+ "0d5cc7a695a9": {
+  "en": "Combat School",
+  "t": "Sekolah Tempur"
  },
  "123efa6f7762": {
   "en": "To-go restaurant",
@@ -59,6 +67,10 @@
   "en": "Stairs up to %",
   "t": "Tangga naik ke %"
  },
+ "1d2679929aeb": {
+  "en": "Finger Cake Factory",
+  "t": "Pabrik Finger Cake"
+ },
  "1e50990fb8a1": {
   "en": "Link copied. Paste it anywhere.",
   "t": "Tautan disalin. Tempel di mana saja."
@@ -75,6 +87,10 @@
   "en": "Inside %",
   "t": "Di dalam %"
  },
+ "287412197565": {
+  "en": "Redtree Processing Center",
+  "t": "Pusat Pengolahan Redtree"
+ },
  "2d8a6f7c3446": {
   "en": "1 day",
   "t": "1 hari"
@@ -82,6 +98,14 @@
  "31b05e0c12ab": {
   "en": "Debug screen <kbd class=\"with-keys\">F3</kbd>",
   "t": "Layar debug <kbd class=\"with-keys\">F3</kbd>"
+ },
+ "34987d6f9d5f": {
+  "en": "Nari Extraction Coordination Office",
+  "t": "Kantor Koordinasi Ekstraksi Nari"
+ },
+ "350654170bea": {
+  "en": "Sanbi Fish Drier Factory",
+  "t": "Pabrik Ikan Kering Sanbi"
  },
  "3585d7553d86": {
   "en": "Restaurant",
@@ -127,6 +151,10 @@
   "en": "Embassy",
   "t": "Kedutaan"
  },
+ "5104d7dc9829": {
+  "en": "The Alcohol School",
+  "t": "Sekolah Alkohol"
+ },
  "5442e2b64fa0": {
   "en": "GitHub",
   "t": "GitHub"
@@ -147,6 +175,14 @@
   "en": "Menu",
   "t": "Menu"
  },
+ "57f920eb2f56": {
+  "en": "Adventurer School",
+  "t": "Sekolah Petualang"
+ },
+ "5882f3a4f137": {
+  "en": "Sanbi Fish Oil Extractor",
+  "t": "Pemerasan Minyak Ikan Sanbi"
+ },
  "5a0e1818803b": {
   "en": "Gateway",
   "t": "Gapura"
@@ -154,6 +190,10 @@
  "5ab6355c0191": {
   "en": "Out to %",
   "t": "Keluar ke %"
+ },
+ "5d4a9b1c306b": {
+  "en": "InBalls",
+  "t": "InBalls"
  },
  "612707a71e2e": {
   "en": "Food stall",
@@ -191,6 +231,10 @@
   "en": "The Biggest Catch",
   "t": "Tangkapan Terbesar"
  },
+ "769b621b9929": {
+  "en": "The 300kg Club",
+  "t": "Klub 300 kg"
+ },
  "7749fd698906": {
   "en": "List of keys <kbd class=\"with-keys\">H</kbd>",
   "t": "Daftar tombol <kbd class=\"with-keys\">H</kbd>"
@@ -214,6 +258,10 @@
  "804dc8bcd04a": {
   "en": "Write to the walk",
   "t": "Tulis ke Vraki Wanderer"
+ },
+ "80b72fa7e9a5": {
+  "en": "Blacksmithing School",
+  "t": "Sekolah Pandai Besi"
  },
  "815a95ad450d": {
   "en": "What you see, with a mark around the thing in the middle",
@@ -283,6 +331,14 @@
   "en": "In from the terrace: %",
   "t": "Masuk dari teras: %"
  },
+ "95d33a8ea114": {
+  "en": "Historian/Teaching School",
+  "t": "Sekolah Sejarawan dan Pengajaran"
+ },
+ "9af00c62c396": {
+  "en": "OutBalls",
+  "t": "OutBalls"
+ },
  "9b2c1e90d08f": {
   "en": "Tribe hut",
   "t": "Gubuk suku"
@@ -299,6 +355,10 @@
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
   "t": "Tidak ada tombol instal? Buka halaman ini di Chrome (⋮ → Buka di Chrome), lalu ⋮ → Instal aplikasi."
  },
+ "a1a357330356": {
+  "en": "Tailoring School",
+  "t": "Sekolah Menjahit"
+ },
  "a2c1a3d6bc23": {
   "en": "Both open GitHub with the place, the file and the spot filled in. Say what is wrong and paste the picture. Nothing is posted until you submit it there, with your own GitHub account.",
   "t": "Keduanya membuka GitHub dengan tempat, berkas, dan titiknya sudah terisi. Tuliskan apa yang salah dan tempelkan gambarnya. Tidak ada yang diterbitkan sampai Anda mengirimnya di sana, dengan akun GitHub Anda sendiri."
@@ -314,6 +374,14 @@
  "a46c1d42dd97": {
   "en": "Broken Knuckle",
   "t": "Buku Jari Patah"
+ },
+ "a581af4a4de9": {
+  "en": "Black Gold Trading",
+  "t": "Niaga Emas Hitam"
+ },
+ "aa650b563b5d": {
+  "en": "Soul Energy School",
+  "t": "Sekolah Energi Jiwa"
  },
  "b08bb4792245": {
   "en": "A village without a name",
@@ -335,6 +403,10 @@
   "en": "Sting nest",
   "t": "Sarang Sting"
  },
+ "b46124a1e764": {
+  "en": "Sanbi Dockyard",
+  "t": "Galangan Kapal Sanbi"
+ },
  "b5214f1c696f": {
   "en": "Gyut Farming Guild",
   "t": "Serikat Tani Gyut"
@@ -346,6 +418,10 @@
  "b7ac1c49db50": {
   "en": "Enlarge",
   "t": "Perbesar"
+ },
+ "b8469b5cdde8": {
+  "en": "Buna's Fishery",
+  "t": "Perikanan Buna"
  },
  "b900c1e34202": {
   "en": "You are here",
@@ -379,9 +455,17 @@
   "en": "The days follow the Atlas's roads and boats, a circle a day. Where no road is drawn, they are a guess in a straight line.",
   "t": "Jumlah hari mengikuti jalan dan perahu di Atlas, satu lingkaran per hari. Di tempat yang jalannya tidak digambar, itu perkiraan garis lurus."
  },
+ "c21c542abac7": {
+  "en": "Cooking School",
+  "t": "Sekolah Memasak"
+ },
  "c4ec7b295f32": {
   "en": "Carbeyland",
   "t": "Carbeyland"
+ },
+ "c528b0e13516": {
+  "en": "Construction School",
+  "t": "Sekolah Konstruksi"
  },
  "c5862c2a4dd9": {
   "en": "What you see: streets, houses and trees in pixel art",
@@ -467,6 +551,10 @@
   "en": "Walk",
   "t": "Jalan"
  },
+ "e2ef9ce45e3a": {
+  "en": "Accounting School",
+  "t": "Sekolah Akuntansi"
+ },
  "e3a579ba2c5e": {
   "en": "Lighthouse",
   "t": "Mercusuar"
@@ -514,5 +602,9 @@
  "fe6687820101": {
   "en": "Next photo",
   "t": "Foto berikutnya"
+ },
+ "ffe724e363a3": {
+  "en": "Animal Part Extraction Facility",
+  "t": "Fasilitas Ekstraksi Bagian Hewan"
  }
 }

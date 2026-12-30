@@ -82,11 +82,19 @@ pub enum Wall {
     Cream,
     Grey,
     Dark,
+    /// Pale stone with no beams, as the houses in the villages around Sanbi.
+    Stone,
 }
 
 impl Wall {
     /// Every wall, in the order of its number.
-    pub const ALL: [Wall; 4] = [Wall::White, Wall::Cream, Wall::Grey, Wall::Dark];
+    pub const ALL: [Wall; 5] = [
+        Wall::White,
+        Wall::Cream,
+        Wall::Grey,
+        Wall::Dark,
+        Wall::Stone,
+    ];
 
     /// The nearest of them to a colour of the Atlas, `rrggbb`.
     pub fn near(colour: &str) -> Wall {
@@ -114,6 +122,8 @@ pub enum Sprite {
     Flowers,
     Stall,
     Lamp,
+    /// A torch on a post.
+    Torch,
     /// The flowers as big as a person that the Sweet Stings feed on.
     PinkBloom,
     VioletBloom,
@@ -128,7 +138,7 @@ pub enum Sprite {
 
 impl Sprite {
     /// Every sprite, in the order of its number.
-    pub const ALL: [Sprite; 18] = [
+    pub const ALL: [Sprite; 19] = [
         Sprite::RoundTree,
         Sprite::Pine,
         Sprite::Redtree,
@@ -140,6 +150,7 @@ impl Sprite {
         Sprite::Flowers,
         Sprite::Stall,
         Sprite::Lamp,
+        Sprite::Torch,
         Sprite::PinkBloom,
         Sprite::VioletBloom,
         Sprite::WhiteBloom,
@@ -210,6 +221,8 @@ pub struct Building {
     pub floors: u8,
     /// On posts over the ground or the water.
     pub stilts: bool,
+    /// With a fost lamp on the wall beside its door.
+    pub lamp: bool,
 }
 
 /// What a thing is, for whoever draws it.

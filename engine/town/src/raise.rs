@@ -309,6 +309,28 @@ pub(crate) struct Street {
     pub source: SourceId,
 }
 
+/// The villages of the "Sanbi Region" (the World Lore, Villages.md). Their houses are of pale stone, with a blue roof and a
+/// blue door, as in Vol 2, picture 2_3 (Deovandski, 2026-12-30: "for looks of Sanbi villages houses").
+fn by_sanbi(id: &str) -> bool {
+    const REGION: [&str; 14] = [
+        "dead-fish",
+        "depoint",
+        "fastwater",
+        "fishing-tree",
+        "foggy-point",
+        "fostwater",
+        "green-sea",
+        "northpoint",
+        "otherside",
+        "rich-island",
+        "river-court",
+        "saltwater",
+        "sanbi-east",
+        "sandwich",
+    ];
+    REGION.contains(&id)
+}
+
 /// How far from the middle of Forway's palace its yard ends, in metres.
 const PALACE_YARD: f32 = 54.0;
 /// How far around its layout a town's ground is laid.
@@ -351,6 +373,9 @@ pub fn raise(layout: &Layout, view: Option<&View>, country: &Country) -> Result<
         .max(long / (MOST_CELLS - 1.0));
 
     let mut roofs: Vec<Roof> = look.roofs.iter().filter_map(|r| Roof::named(r)).collect();
+    if by_sanbi(&layout.id) {
+        roofs = vec![Roof::Blue, Roof::Navy, Roof::Deep];
+    }
     if roofs.is_empty() {
         roofs = vec![Roof::Blue, Roof::Brown, Roof::Slate];
     }
@@ -966,7 +991,15 @@ impl Raising<'_> {
             .min_by(|a, b| a.1.total_cmp(&b.1))
     }
 
+    /// Has a house of this town a fost lamp beside its door?
+    pub(crate) fn door_lamps(&self) -> bool {
+        !lamps::burns(&self.layout.id)
+    }
+
     pub(crate) fn wall(&self, dice: &mut Dice) -> Wall {
+        if by_sanbi(&self.layout.id) {
+            return Wall::Stone;
+        }
         if self.look.walls.is_empty() {
             return if dice.chance(0.7) {
                 Wall::White
@@ -1036,6 +1069,7 @@ impl Raising<'_> {
                     door: Self::side_facing(m, [w, d], turn, to),
                     floors,
                     stilts,
+                    lamp: self.door_lamps(),
                 })
             };
             let t = match b.kind.as_str() {
@@ -1467,6 +1501,7 @@ impl Raising<'_> {
                     door: 0,
                     floors: told,
                     stilts: false,
+                    lamp: self.door_lamps(),
                 });
                 push(self, stand, at, w, d, turn, f32::from(told) * 3.0);
                 let out = d / 2.0 + 1.5;

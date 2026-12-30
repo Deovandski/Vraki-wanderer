@@ -83,6 +83,7 @@ pub const fn wall(wall: Wall) -> Tones {
         Wall::Cream => [0xead4aa, 0xd9bf92, 0xf6e6c4],
         Wall::Grey => [0xc0cbdc, 0x8b9bb4, 0xd2dfeb],
         Wall::Dark => [0x3a4466, 0x262b44, 0x5a6988],
+        Wall::Stone => [0xd6d3d6, 0xb9b6bf, 0xe4e2e4],
     }
 }
 
@@ -94,8 +95,11 @@ pub const DARK: u32 = 0x3f2832;
 pub const WOOD: u32 = 0xb86f50;
 /// Every window of the Atlas has this one colour.
 pub const WINDOW: u32 = 0x41587a;
-/// A lit window or lamp.
-pub const LAMPLIGHT: u32 = 0xffcf3f;
+/// A lit window or lamp. Fost stones shine "in pure, bright" white (Vol 1, chapter II, part 4), and no house has another
+/// light: "oil lamps don't exist in Vraki" (the World Lore, Natural and Crafted Resources.md).
+pub const LAMPLIGHT: u32 = 0xf7fbff;
+/// A door knob.
+pub const BRASS: u32 = 0xffcf3f;
 
 /// Splits a colour into red, green and blue, from 0 to 1.
 pub fn rgb(c: u32) -> [f32; 3] {

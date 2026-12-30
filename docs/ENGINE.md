@@ -388,6 +388,12 @@ Nobody in the street is stored. Everybody has a name (their street and a number)
 
 Their coats, hair and skin are the colours of the Atlas's `creatures.ts`. How many there are, and the fost lamps along a city's streets (`town/src/lamps.rs`), are this engine's own rules, and the debug screen says so of a lamp. In Freeish and New Freeish the lights are old Soul Wood trees with one of the Trunk People in each, as the World Lore says of Freeish.
 
+![A village of Sanbi by day and by night, a street of Forway, and a room, all with fost stone lamps](pictures/lamps.png)
+
+Every house has a fost stone lamp beside its door, in villages too, and its light is white, in the windows and in the rooms (Deovandski, 2026-12-30). `Building.lamp` says whether one hangs there, and `Mesh::door_lamp` hangs it. Its shine on the wall is a texture of its own (`Layer::Halo`), whose dots are only there at night: they have the alpha `HALO`, which both painters know. Rooms get about one lamp for every six metres of floor (`Mesh::hanging_lamp`). `Light::indoors` is white, and `Light::cave` stays warm, for the fires in a cavern.
+
+In Gandew and Sundeath torches stand along the streets, because both are far from where fost stones are mined, and Gandew's public places rely on fire. Their homes have fost stones. The fourteen villages of Sanbi's region (Villages.md) are of plain pale stone with blue roofs, as in Vol 2 (`Wall::Stone`).
+
 ## When a picture looks wrong
 
 The whole map (**M**) has a dot for every place the Atlas names in a town. `Town::visit` picks where one stands to look at it: before its door, as far back as the way is free, up to where all of it is in sight. A place that stands in the water is looked at from the nearest dry ground.

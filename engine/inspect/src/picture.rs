@@ -82,7 +82,12 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
     let mut light = Light::of(&sky, &over, &air, day);
     scene.dark = light.night > 0.5;
     if scene.town.indoors(here) {
-        light = Light::indoors();
+        let room = scene.town.room_around(camera.eye).is_some();
+        light = if room {
+            Light::indoors()
+        } else {
+            Light::cave()
+        };
     }
     // Summer, as the Atlas's own pictures, unless SEASON names another one. SNOW says how white it is.
     let name = std::env::var("SEASON").unwrap_or("summer".into());

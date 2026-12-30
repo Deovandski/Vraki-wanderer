@@ -86,8 +86,16 @@ impl Light {
         }
     }
 
-    /// The light inside a mountain: lamps, and nothing of the sky. It is the same at every hour and in every weather.
+    /// The light in a room: that of its fost lamps, which is white.
     pub fn indoors() -> Light {
+        Light {
+            sun: [0.96, 0.98, 1.0],
+            ..Light::cave()
+        }
+    }
+
+    /// The light inside a mountain: torches, and nothing of the sky. It is the same at every hour and in every weather.
+    pub fn cave() -> Light {
         let dark = rgb(0x2a1f1c);
         Light {
             sky: dark,

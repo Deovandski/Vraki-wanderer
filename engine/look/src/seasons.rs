@@ -254,8 +254,12 @@ fn ground_dye(kind: Kind, desert: bool) -> Option<Dye> {
         },
         Kind::Green => plants,
         Kind::Field => crops,
-        Kind::Street | Kind::Lane | Kind::Planks | Kind::Floor | Kind::Verge if desert => dunes,
-        Kind::Street | Kind::Lane | Kind::Planks => |c| {
+        Kind::Street | Kind::Cobble | Kind::Lane | Kind::Planks | Kind::Floor | Kind::Verge
+            if desert =>
+        {
+            dunes
+        }
+        Kind::Street | Kind::Cobble | Kind::Lane | Kind::Planks => |c| {
             let to = [(c, 0.0), (c, 0.0), (0x8c8478, 0.1), (0xdfe6ee, 0.36)];
             towards(c, to)
         },

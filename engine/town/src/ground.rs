@@ -49,6 +49,8 @@ pub enum Kind {
     Muck,
     /// Hot water that one can sit in.
     Spring,
+    /// A street of cobblestones.
+    Cobble,
 }
 
 impl Kind {
@@ -61,7 +63,7 @@ impl Kind {
     ];
 
     /// Every kind, in the order of its number.
-    pub const ALL: [Kind; 34] = [
+    pub const ALL: [Kind; 35] = [
         Kind::Water,
         Kind::HotWater,
         Kind::Reeds,
@@ -96,6 +98,7 @@ impl Kind {
         Kind::Sewage,
         Kind::Muck,
         Kind::Spring,
+        Kind::Cobble,
     ];
 
     /// The kind an Atlas scenery letter stands for.
@@ -135,6 +138,11 @@ impl Kind {
     /// Can one stand on it?
     pub const fn walkable(self) -> bool {
         !self.wet() && !matches!(self, Kind::Cliff)
+    }
+
+    /// A street, whatever it is made of.
+    pub const fn street(self) -> bool {
+        matches!(self, Kind::Street | Kind::Cobble)
     }
 
     /// The country around a town, as against what the town laid.
@@ -179,6 +187,7 @@ impl Kind {
             Kind::Sewage => "sewage",
             Kind::Muck => "mud",
             Kind::Spring => "a hot spring",
+            Kind::Cobble => "cobblestones",
         }
     }
 }

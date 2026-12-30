@@ -55,7 +55,7 @@ Only what the walk would otherwise make up. The Atlas decides whether, where and
 
 | What is missing | Why the walk needs it |
 |---|---|
-| **What a road is made of,** and how wide it is | Vol 1 and Vol 2 show irregular flagstones in Sanbi. The walk paves every town with the same stones. 630 of 1,033 ways that one can walk on have no width |
+| **What a road is made of,** outside Sanbi | The Atlas says cobblestone for Sanbi's 28 roads since pull request 102, and how wide each is. Every other town keeps the sand and earth of this engine, and 612 of its 1,015 ways that one can walk on have no width |
 | **A kingdom's habits** | Deovandski said it of the Tolerideme Kingdom. A fact in `houses.json` is about one town, so its villages have none |
 | **Which place a thing belongs to** | A thing at an `at` in a town has no link to the house whose yard it is in. When the house moves, its barrels stay |
 | **Where Sanbi's metres are** | Things at an `at` are in the units of the layout. For Sanbi those are 2.6 m by its file and 26.9 m by its travel times ([issue 92](https://github.com/Deovandski/vraki-atlas/issues/92)) |
@@ -87,12 +87,16 @@ The inside of the castle comes later, as Deovandski asked.
 
 | | The World Lore and the novels | The walk until 2026-12-30 | The Atlas's model, which the walk has now |
 |---|---|---|---|
-| Where | Straight in front of the castle's only exit | 54 m east of the gate's middle, where the Atlas has it | At the same spot. When the Atlas moves it, the walk's start moves with it |
+| Where | Straight in front of the castle's only exit | 54 m east of the gate's middle, where the Atlas had it | Straight in front of the gate, 11 m from the wall, since the Atlas moved it (pull request 102). The walk's start moved with it |
 | The fish | Large and round, pale blue, with three whiskers | Thin and small, on top of a column | As in the pictures |
 | The water | Falls from its mouth into the basin | A column of it, with two bowls | As in the pictures |
 | How wide the basin is | No picture shows both ends | 9 m | 4.6 m, a guess |
 
-Deovandski takes the fountain's spot, the shared road and the kinds of roads to the Atlas himself.
+### The roads
+
+![The castle from the walk's start, from above with the road around it, and the road along its wall](pictures/roads.png)
+
+Deovandski, 2026-12-30: "there's road around the castle that then goes off in different directions. Bigger and smaller roads." The Atlas has them since pull request 102: a road of 6 m around the castle, a roundabout with the fountain, three roads of 6 m and three of 3 m that leave it, and all of Sanbi's roads of cobblestone. The walk lays each as wide as its `width` and of what its `surface` says. The square that this engine used to lay before the gate is gone, because the Atlas has none.
 
 ## Houses that stand as they do in each town
 
@@ -114,5 +118,5 @@ The size of a house is still this engine's, and so are the roads between the Atl
 1. The castle's size and the houses of Sanbi and Tolerideme: done on 2026-12-30.
 2. Colours on the corners of a triangle, in both painters, the Atlas's fountain, and Sanbi's orange roofs: done on 2026-12-30.
 3. How wide, deep and high a house is, and the castle's furniture, which the Atlas has since pull request 100.
-4. The shops: done on 2026-12-30. Roads, as soon as the Atlas has them.
+4. The shops, and Sanbi's roads: done on 2026-12-30. The roads of other towns follow by themselves as soon as the Atlas says what they are made of.
 5. The other 51 things that are one of a kind, by how wrong they are, and what stands at each place, a town at a time. As the Atlas takes one over, its code leaves this engine, and its line leaves the lists here.

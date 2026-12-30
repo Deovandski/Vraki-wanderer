@@ -23,7 +23,7 @@ mod world;
 
 pub use daylight::{Calendar, Heavens, Seen, Sky};
 pub use houses::{Habits, Houses, Where};
-pub use layout::{Exit, Frame, Layout, Origin, Part, Shape, Space, Spot};
+pub use layout::{Exit, Frame, Layout, Origin, Part, Shape, Space, Spot, Surface};
 pub use looks::{Look, Looks, Quarters};
 pub use models::{Body, Corner, Index, Light, Listed, Model, Placed, Things};
 pub use roads::{End, OffRoad, Path, Paths, Stage, TravelRules};

@@ -5,7 +5,7 @@ use atlas::{Houses, Index, Layout, Listed, Looks, Model, Scenery, Shops, Sides, 
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::Arc;
-use town::{Country, Shape, Stand, Thing, Town, raise};
+use town::{Country, Kind, Shape, Stand, Thing, Town, raise};
 
 fn read(file: &str) -> String {
     let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
@@ -164,6 +164,34 @@ fn a_walk_follows_the_fountain_when_the_atlas_moves_it() {
     );
 }
 
+/// Deovandski (2026-12-30): "there's road around the castle that then goes off in different directions. Bigger and smaller
+/// roads." The Atlas says how wide each is and what it is made of.
+#[test]
+fn a_road_goes_around_the_castle() {
+    let town = sanbi(&read("drafts/layouts/sanbi.json"), &country());
+    let castle = town.spots.iter().find(|s| s.id == "sanbi-sanbi-castle");
+    let at = castle.expect("Sanbi has a castle").at;
+    for n in 0..36 {
+        let (east, south) = (f64::from(n) * 10.0).to_radians().sin_cos();
+        // From the middle outwards: the last piece of the wall, a strip of grass, and then the road.
+        let road: Vec<f64> = (0..70)
+            .map(f64::from)
+            .filter(|m| {
+                let p = [at[0] + (east * m) as f32, at[1] + (south * m) as f32];
+                town.ground.at(p[0], p[1]) == Kind::Cobble
+            })
+            .collect();
+        assert!(road.len() >= 4, "{} degrees: {road:?}", n * 10);
+    }
+    // A road that says nothing about itself stays as it was.
+    let silent =
+        read("drafts/layouts/sanbi.json").replace("\"surface\": \"cobblestone\"", "\"x\": 0");
+    let silent = sanbi(&silent, &country());
+    let count = |t: &Town, kind| t.ground.kinds.iter().filter(|k| **k == kind).count();
+    assert_eq!(count(&silent, Kind::Cobble), 0);
+    assert!(count(&silent, Kind::Street) > count(&town, Kind::Street));
+}
+
 fn begins_at_the_fountain(layout: &str) -> Town {
     let town = sanbi(layout, &country());
     let castle = town.spots.iter().find(|s| s.id == "sanbi-sanbi-castle");
@@ -194,11 +222,13 @@ fn begins_at_the_fountain(layout: &str) -> Town {
         "the fountain is {} m away",
         dx.hypot(dz)
     );
-    assert!((dx.atan2(-dz) - yaw).abs() < 0.2, "one looks at it");
+    // South is half a turn both ways.
+    let off = |way: f32| (way - yaw).sin().abs() + 1.0 - (way - yaw).cos();
+    assert!(off(dx.atan2(-dz)) < 0.2, "one looks at it");
     let castle = town.things.iter().find(|t| t.stand == Stand::CastleHouse);
     let castle = castle.expect("the castle has its house");
     let behind = (castle.x - x).atan2(z - castle.z);
-    assert!((behind - yaw).abs() < 0.4, "the castle is behind it");
+    assert!(off(behind) < 0.4, "the castle is behind it");
 
     // The gate stands open: one walks straight through it, from the square to the castle's door.
     let gate = town.things.iter().find(|t| t.stand == Stand::Gatehouse);

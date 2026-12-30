@@ -695,7 +695,7 @@ fn one_walks_into_the_cake_factory_and_past_the_scale_into_the_300kg_club() {
         let own = town.things.iter().filter(|t| t.source == spot.source);
         for t in own {
             let kind = town.ground.at(t.x, t.z);
-            assert!(!kind.wet() && kind != Kind::Street, "{id}: {t:?}");
+            assert!(!kind.wet() && !kind.street(), "{id}: {t:?}");
         }
         // One can stand on the scale, and walk under the sign.
         let it = sights(&town).into_iter().find(|s| s.0 == sight).unwrap().1;
@@ -725,7 +725,7 @@ fn each_of_forways_nine_schools_has_a_sign_and_an_open_gate() {
         // Nothing of it stands in the water or in a street, and no tree in the way.
         for t in own {
             let kind = town.ground.at(t.x, t.z);
-            assert!(!kind.wet() && kind != Kind::Street, "{}: {t:?}", spot.id);
+            assert!(!kind.wet() && !kind.street(), "{}: {t:?}", spot.id);
         }
         let (from, _) = town.visit(&spot.id).unwrap();
         for n in 0..=40u8 {

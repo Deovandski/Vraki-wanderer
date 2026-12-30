@@ -71,6 +71,13 @@ fn every_town_has_its_own_sights() {
         ("forway", Sight::Arcade, 15),
         ("sundeath", Sight::Arcade, 0),
         ("sanbi", Sight::Geyser, 0),
+        ("sanbi", Sight::Stocks, 1),
+        ("sanbi", Sight::Ship, 1),
+        ("sanbi", Sight::Rowboat, 6),
+        ("sanbi", Sight::Greenhouse, 4),
+        ("sanbi", Sight::Vat, 3),
+        ("sanbi", Sight::Bombs, 4),
+        ("forway", Sight::Ship, 0),
     ] {
         let town = town(id);
         let found = sights(&town);

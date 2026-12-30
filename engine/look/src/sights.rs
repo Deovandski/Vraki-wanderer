@@ -136,11 +136,21 @@ pub enum Stuff {
     LastSign,
     /// Straw, bound with rope.
     Straw,
+    /// `harbour.rs`, from here on: panes in a white frame.
+    Glass,
+    /// Fish on a line.
+    DryFish,
+    /// A basket.
+    Basket,
+    /// The skin of a nari bomb, deep blue.
+    NariBombs,
+    /// Ice.
+    Ice,
 }
 
 impl Stuff {
     /// How many there are.
-    pub const COUNT: usize = Stuff::Straw as usize + 1;
+    pub const COUNT: usize = Stuff::Ice as usize + 1;
 }
 
 /// How far from the eye something still rises.
@@ -227,6 +237,17 @@ impl Mesh {
             Sight::Anvil => self.anvil(t),
             Sight::Dummy => self.dummy(t),
             Sight::FostStone => self.fost_stone(t),
+            Sight::Stocks => self.stocks(t),
+            Sight::Ship => self.ship(t),
+            Sight::Rowboat => self.rowboat(t),
+            Sight::Mooring => self.mooring(t),
+            Sight::Timber => self.timber(t),
+            Sight::Greenhouse => self.greenhouse(t),
+            Sight::Baskets => self.baskets(t),
+            Sight::Vat => self.vat(t),
+            Sight::Ice => self.ice(t),
+            Sight::Barrels => self.barrels(t),
+            Sight::Bombs => self.nari_bombs(t),
         }
     }
 

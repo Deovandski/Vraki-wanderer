@@ -3,7 +3,7 @@
 
 use atlas::{
     Creatures, Houses, Index, Layout, Listed, Looks, Model, Rows, Scenery, Shops, Sides, Things,
-    WorldMap,
+    Word, WorldMap,
 };
 use std::collections::HashMap;
 use std::path::PathBuf;
@@ -30,12 +30,19 @@ fn country() -> Country {
         rows: Rows::read("rows", &read("models/made/street-lamps.json")).unwrap(),
         folk: atlas::Folk::read("folk", &read("models/made/folk.json")).unwrap(),
         creatures: Creatures::read("creatures", &read("models/creatures.json")).unwrap(),
-        things: HashMap::from([(
-            "sanbi".into(),
-            Things::read("places", &read("models/places/sanbi.json")).unwrap(),
-        )]),
+        things: ["sanbi", "sanbi-castle-1", "sanbi-castle-2"]
+            .map(things)
+            .into(),
         models: models(),
     }
+}
+
+/// What the Atlas says stands in a view.
+fn things(view: &str) -> (String, Things) {
+    let words: Vec<Word> = serde_json::from_str(&read("models/kinds.json")).unwrap();
+    let mut all = Things::read(view, &read(&format!("models/places/{view}.json"))).unwrap();
+    all.learn(&words);
+    (view.into(), all)
 }
 
 /// The Atlas's models, as the walk reads them.
@@ -477,4 +484,53 @@ fn a_spot_in_the_atlas_s_numbers_is_the_same_spot() {
     assert_eq!(town.pin(there.map(f64::from)).unwrap().room, floor.room);
     // Nobody can stand in a view of another place.
     assert_eq!(town.unpin(&pin("tolerideme-castle", None, [0.0; 2])), None);
+}
+
+/// Everything that the Atlas has in the castle's rooms stands there, nothing else does, and one can walk around it.
+#[test]
+fn the_castle_has_the_furniture_of_the_atlas() {
+    let (country, sides) = (country(), country().sides);
+    let town = sanbi(&read("drafts/layouts/sanbi.json"), &country);
+    for (view, count) in [("sanbi-castle-1", 44), ("sanbi-castle-2", 63)] {
+        let id = format!("sanbi-sanbi-castle/{view}");
+        let room = town.rooms.iter().find(|r| r.id == id).unwrap();
+        let pieces: Vec<&Thing> = room
+            .things
+            .iter()
+            .filter(|t| matches!(t.stand, Stand::Piece(_)))
+            .collect();
+        assert_eq!(pieces.len(), count, "{view}");
+        assert!(
+            !room
+                .things
+                .iter()
+                .any(|t| matches!(t.stand, Stand::Furniture(_)))
+        );
+        let file = format!("models/places/{view}.json");
+        assert!(
+            pieces
+                .iter()
+                .all(|t| town.file(t.source) == file && town.source(t.source).origin.line > 5)
+        );
+        // From where one comes in, in steps of a quarter of a metre, to every room of the floor.
+        let (from, _) = town.enter(&id).unwrap();
+        let spot = |[i, j]: [i32; 2]| [from[0] + i as f32 * 0.25, from[1] + j as f32 * 0.25];
+        let free = |p: V2| town.room_at(p) == town.room_at(from) && town.push_out(p, 0.3).is_none();
+        let mut seen = std::collections::HashSet::from([[0, 0]]);
+        let mut next = vec![[0, 0]];
+        while let Some([i, j]) = next.pop() {
+            for to in [[i + 1, j], [i - 1, j], [i, j + 1], [i, j - 1]] {
+                if free(spot(to)) && seen.insert(to) {
+                    next.push(to);
+                }
+            }
+        }
+        let reached: std::collections::HashSet<_> = seen
+            .iter()
+            .filter_map(|n| town.pin(spot(*n).map(f64::from))?.room)
+            .collect();
+        for c in sides.rooms.iter().filter(|c| c.view == view) {
+            assert!(reached.contains(&c.id), "one can walk to {}, {view}", c.id);
+        }
+    }
 }

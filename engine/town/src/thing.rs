@@ -1,6 +1,8 @@
 //! What stands in a town.
 
+use crate::Piece;
 use atlas::{Origin, Part};
+use std::borrow::Cow;
 
 /// The number of a [`Source`] in its town's list.
 pub type SourceId = u32;
@@ -335,6 +337,8 @@ pub enum Stand {
     },
     /// Something in a room.
     Furniture(Furniture),
+    /// Something that the Atlas has put in a room.
+    Piece(Piece),
     /// A piece of a wall inside of a great building. Its front looks into the room.
     Panel(Finish, Bay),
     /// The floor and the ceiling of one storey of it.
@@ -343,6 +347,8 @@ pub enum Stand {
         finish: Finish,
         /// Is the storey round, like a tower? Then its outer wall is part of this.
         round: bool,
+        /// Do this engine's own lamps hang in it? The Atlas has its own for a floor that it has told.
+        lamps: bool,
     },
     /// Stairs, with their foot in front.
     Flight {
@@ -440,5 +446,5 @@ pub struct Source {
     /// What this engine added by itself: `None` when it only stood the item up.
     pub rule: Option<&'static str>,
     /// The file it is in, when that isn't the town's layout or the world's scenery.
-    pub file: Option<&'static str>,
+    pub file: Option<Cow<'static, str>>,
 }

@@ -178,6 +178,7 @@ fn looked_at(town: &Town, hit: Hit) -> Vec<Line> {
                 Stand::Flight { .. } => "stairs".into(),
                 Stand::Furniture(Furniture::Quests) => "quest boards".into(),
                 Stand::Furniture(f) => format!("a {f:?}").to_lowercase(),
+                Stand::Piece(p) => format!("a {:?}", p.kind).to_lowercase(),
                 Stand::Stairs { up: true } => "stairs up".into(),
                 Stand::Stairs { up: false } => "stairs down".into(),
                 Stand::GreatTree => "a great tree".into(),

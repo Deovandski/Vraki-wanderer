@@ -23,6 +23,7 @@ mod monuments;
 mod mountain;
 pub mod palette;
 mod pick;
+mod pieces;
 mod rider;
 mod roofs;
 mod roundies;

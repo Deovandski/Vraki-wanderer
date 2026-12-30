@@ -57,7 +57,7 @@ impl Raising<'_> {
                 label: format!("{} at the market", shop.name),
                 origin: Origin { line: 0, ..origin },
                 rule: Some("one stall for each trade that has no shop in this town"),
-                file: Some("shops/shops.json"),
+                file: Some("shops/shops.json".into()),
             });
             let stall = Thing {
                 stand: Stand::Stall(self.front(&shop.id, front)),

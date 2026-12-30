@@ -256,9 +256,14 @@ impl Mesh {
             Stand::LiftShaft => self.lift_shaft(t),
             Stand::Room { finish, door } => self.room(t, finish, door),
             Stand::Panel(finish, bay) => self.panel(t, finish, bay),
-            Stand::Slab { finish, round } => self.slab(t, finish, round),
+            Stand::Slab {
+                finish,
+                round,
+                lamps,
+            } => self.slab(t, finish, round, lamps),
             Stand::Flight { up, finish } => self.flight(t, up, finish),
             Stand::Furniture(f) => self.furniture(t, f),
+            Stand::Piece(p) => self.piece(t, p),
             Stand::Ferry => self.ferry(t),
             Stand::Lift => self.way_in(t, Layer::LiftDoor),
             Stand::Stairs { up: true } => self.way_in(t, Layer::StairsUp),
@@ -1100,7 +1105,7 @@ impl Mesh {
     }
 
     /// The floor and the ceiling of a storey, and the outer wall of a round one.
-    fn slab(&mut self, t: &Thing, finish: Finish, round: bool) {
+    fn slab(&mut self, t: &Thing, finish: Finish, round: bool, lamps: bool) {
         const SIDES: usize = 16;
         let ground = match finish {
             Finish::White => Layer::Tiles,
@@ -1147,6 +1152,9 @@ impl Mesh {
                 let u = (k as f32 + 0.5) / beams as f32 * t.w - w;
                 let up = [t.high - 0.25, t.high];
                 self.oblong(&own, [u, 0.0], [0.1, d], up, Layer::Beam, 1.0);
+            }
+            if !lamps {
+                return;
             }
             // One lamp for about every six metres of the floor.
             let [across, down] = [t.w, t.d].map(|v| (v / 6.5).round().max(1.0));
@@ -1207,7 +1215,7 @@ impl Mesh {
         }
     }
 
-    fn furniture(&mut self, t: &Thing, what: Furniture) {
+    pub(crate) fn furniture(&mut self, t: &Thing, what: Furniture) {
         let own = Own::of(t);
         let half = [t.w / 2.0, t.d / 2.0];
         let (w, d) = (half[0], half[1]);
@@ -1905,6 +1913,7 @@ mod tests {
             Stand::Slab {
                 finish: Finish::Brick,
                 round: true,
+                lamps: true,
             },
             Stand::Flight {
                 up: true,

@@ -23,6 +23,7 @@ fn kind(stand: Stand) -> (String, Option<String>) {
     let whole = match stand {
         Stand::Sight(s) => format!("{s:?}"),
         Stand::Furniture(f) => format!("{f:?}"),
+        Stand::Piece(p) => format!("{:?}", p.kind),
         other => format!("{other:?}"),
     };
     let end = whole.find([' ', '(']).unwrap_or(whole.len());

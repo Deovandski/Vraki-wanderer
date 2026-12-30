@@ -302,8 +302,8 @@ impl Town {
 
     /// The file a source is in.
     pub fn file(&self, id: SourceId) -> String {
-        if let Some(file) = self.source(id).file {
-            return file.into();
+        if let Some(file) = &self.source(id).file {
+            return file.to_string();
         }
         match self.source(id).part {
             Some(_) => format!("drafts/layouts/{}.json", self.id),
@@ -537,7 +537,7 @@ impl Raising<'_> {
                 source: side.map(|s| s.source.clone()).unwrap_or_default(),
             },
             rule: Some("how large it is, and how far apart things stand"),
-            file: Some("drafts/sides.json"),
+            file: Some("drafts/sides.json".into()),
         })
     }
 

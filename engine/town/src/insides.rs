@@ -13,6 +13,7 @@ use crate::castle::{DOORS, Scale};
 use crate::chart::{self, Chart};
 use crate::dice::Dice;
 use crate::folk::Build;
+use crate::furniture;
 use crate::geometry::{V2, inside};
 use crate::passage::Passage;
 use crate::people::{LOOKS, Person};
@@ -152,6 +153,15 @@ impl Storey {
         });
     }
 
+    /// Takes this engine's own lamps away.
+    fn no_lamps(&mut self) {
+        for t in &mut self.things {
+            if let Stand::Slab { lamps, .. } = &mut t.stand {
+                *lamps = false;
+            }
+        }
+    }
+
     pub fn keep_free(&mut self, m: V2, half: V2) {
         self.taken.push((m, half));
     }
@@ -271,7 +281,11 @@ impl Storey {
         let finish = self.finish;
         let round = self.round;
         self.stand(
-            Stand::Slab { finish, round },
+            Stand::Slab {
+                finish,
+                round,
+                lamps: true,
+            },
             [0.0; 2],
             [w, d, high],
             To::Front,
@@ -694,7 +708,7 @@ fn raise(
                 source: words.clone(),
             },
             rule: Some("what stands in it, and how deep in the room"),
-            file: Some("drafts/sides.json"),
+            file: Some("drafts/sides.json".into()),
         });
         // The ground floor lies in its building, the others beside the town.
         let away = if n == 0 {
@@ -735,7 +749,16 @@ fn raise(
                 let rooms = sides.rooms.iter().filter(|c| c.view == s.id);
                 let rooms = rooms.map(|c| (c.id.clone(), c.area.clone())).collect();
                 storey.chart = chart::of_plan(&s.id, &base, rooms);
-                plan(&mut storey, sides, s, up, down);
+                let country = r.country;
+                let things = country.things.get(&s.id);
+                let told = things.map_or(&[][..], |t| &t.told);
+                plan(&mut storey, sides, s, up, down, told);
+                for p in furniture::on(things, &s.id) {
+                    let chart = storey.chart.as_ref();
+                    if let Some(t) = chart.and_then(|c| furniture::piece(r, p, c, &name)) {
+                        storey.things.push(t);
+                    }
+                }
             }
         }
         if let Some(roof) = roof {
@@ -1071,7 +1094,7 @@ fn long_table(s: &mut Storey, m: V2, long: f32, to: To) {
 }
 
 /// A floor from above: its rooms with their outlines, and where one opens into the next.
-fn plan(s: &mut Storey, sides: &atlas::Sides, side: &Side, up: bool, down: bool) {
+fn plan(s: &mut Storey, sides: &atlas::Sides, side: &Side, up: bool, down: bool, told: &[String]) {
     let rooms: Vec<&Chamber> = sides.rooms.iter().filter(|c| c.view == side.id).collect();
     let corners = || rooms.iter().flat_map(|c| c.area.iter().copied());
     let low = corners().fold([f32::MAX; 2], |a, p| [a[0].min(p[0]), a[1].min(p[1])]);
@@ -1113,6 +1136,10 @@ fn plan(s: &mut Storey, sides: &atlas::Sides, side: &Side, up: bool, down: bool)
             }
         }
     }
+    // The lamps of a floor hang where the Atlas has them, once it has told every room.
+    if rooms.iter().all(|c| told.contains(&c.id)) {
+        s.no_lamps();
+    }
     for c in &rooms {
         let area: Vec<V2> = c.area.iter().map(|p| place(*p)).collect();
         let min = area
@@ -1122,9 +1149,14 @@ fn plan(s: &mut Storey, sides: &atlas::Sides, side: &Side, up: bool, down: bool)
             .iter()
             .fold([f32::MIN; 2], |a, p| [a[0].max(p[0]), a[1].max(p[1])]);
         let m = [(min[0] + max[0]) / 2.0, (min[1] + max[1]) / 2.0];
-        furnish(s, &c.kind, [min[0], min[1], max[0], max[1]], &|p| {
-            inside(&area, p)
-        });
+        // What the Atlas has told stands where it says. A room that it hasn't gets furniture by its kind.
+        if !told.contains(&c.id) {
+            furnish(s, &c.kind, [min[0], min[1], max[0], max[1]], &|p| {
+                inside(&area, p)
+            });
+        } else if c.kind == "hall" {
+            visitors(s, [min[0], min[1], max[0], max[1]]);
+        }
         s.mark(&c.name, m);
     }
 }
@@ -1132,8 +1164,8 @@ fn plan(s: &mut Storey, sides: &atlas::Sides, side: &Side, up: bool, down: bool)
 /// The walls between the rooms: every edge of an outline that isn't an outer wall, once, with its doorways left open.
 fn partitions(s: &mut Storey, rooms: &[&Chamber], place: &dyn Fn(V2) -> V2, ways: &[V2]) {
     let (w, d) = (s.base.w / 2.0, s.base.d / 2.0);
-    // Whether it goes to the back, where it lies across that, and from where to where.
-    let mut walls: Vec<(bool, f32, f32, f32)> = vec![];
+    // Whether it goes to the back, its two sides across that, and from where to where.
+    let mut walls: Vec<(bool, V2, f32, f32)> = vec![];
     for c in rooms {
         for (k, p) in c.area.iter().enumerate() {
             let q = c.area[(k + 1) % c.area.len()];
@@ -1148,18 +1180,24 @@ fn partitions(s: &mut Storey, rooms: &[&Chamber], place: &dyn Fn(V2) -> V2, ways
             }
             let (from, to) = if deep { (p[1], q[1]) } else { (p[0], q[0]) };
             let (from, to) = (from.min(to), from.max(to));
-            // The room on the other side draws the same wall, a little farther over.
-            let same = |o: &&mut (bool, f32, f32, f32)| {
-                o.0 == deep && (o.1 - across).abs() < 1.8 && o.2 <= to + 0.5 && o.3 >= from - 0.5
+            // The room on the other side draws the wall's other side, and what is between them is how thick it is.
+            let same = |o: &&mut (bool, V2, f32, f32)| {
+                o.0 == deep
+                    && (o.1[0] - across).abs().max((o.1[1] - across).abs()) < 1.8
+                    && o.2 <= to + 0.5
+                    && o.3 >= from - 0.5
             };
             if let Some(o) = walls.iter_mut().find(same) {
+                o.1 = [o.1[0].min(across), o.1[1].max(across)];
                 (o.2, o.3) = (o.2.min(from), o.3.max(to));
             } else {
-                walls.push((deep, across, from, to));
+                walls.push((deep, [across; 2], from, to));
             }
         }
     }
-    for (deep, across, from, to) in walls {
+    for (deep, [near, far], from, to) in walls {
+        let across = (near + far) / 2.0;
+        let thick = (far - near).max(THIN);
         let gaps = ways
             .iter()
             .map(|m| if deep { (m[0], m[1]) } else { (m[1], m[0]) })
@@ -1168,15 +1206,15 @@ fn partitions(s: &mut Storey, rooms: &[&Chamber], place: &dyn Fn(V2) -> V2, ways
         let mut gaps: Vec<f32> = gaps.collect();
         gaps.sort_by(f32::total_cmp);
         let ends = [from - THIN / 2.0, to + THIN / 2.0];
-        wall(s, deep, across, ends, &gaps, OPENING);
+        wall(s, deep, [across, thick], ends, &gaps, OPENING);
     }
 }
 
-/// One wall between two rooms, to the back or across that, with doorways this wide on either side of their middles.
+/// One wall between two rooms, to the back or across that: where it lies and how thick it is, with doorways this wide on either side of their middles.
 pub(crate) fn wall(
     s: &mut Storey,
     deep: bool,
-    across: f32,
+    [across, thick]: V2,
     [from, end]: [f32; 2],
     gaps: &[f32],
     opening: f32,
@@ -1200,15 +1238,15 @@ pub(crate) fn wall(
         if stop - at > 0.05 {
             let m = place((at + stop) / 2.0);
             let panel = Stand::Panel(finish, Bay::Plain);
-            s.stand(panel, m, [stop - at, THIN, high], way);
-            s.keep_free(m, way.reach(stop - at, THIN));
+            s.stand(panel, m, [stop - at, thick, high], way);
+            s.keep_free(m, way.reach(stop - at, thick));
         }
         at = next;
     }
     // Over a doorway the wall goes on.
     for g in gaps {
         let lintel = Stand::Panel(finish, Bay::Lintel);
-        s.stand(lintel, place(*g), [2.0 * opening, THIN, high], way);
+        s.stand(lintel, place(*g), [2.0 * opening, thick, high], way);
     }
 }
 
@@ -1351,9 +1389,14 @@ fn furnish(s: &mut Storey, kind: &str, [u0, v0, u1, v1]: [f32; 4], holds: &dyn F
                 [(w * 0.3).min(9.0), d * 0.4, 0.02],
                 To::Front,
             );
-            for (u, to) in [(u0 + 1.2, To::Right), (u1 - 1.2, To::Left)] {
-                s.person([u, v0 + if d < 20.0 { 1.4 } else { 2.0 }], to);
-            }
+            visitors(s, [u0, v0, u1, v1]);
         }
+    }
+}
+
+/// Two people in a hall, one at each side.
+fn visitors(s: &mut Storey, [u0, v0, u1, v1]: [f32; 4]) {
+    for (u, to) in [(u0 + 1.2, To::Right), (u1 - 1.2, To::Left)] {
+        s.person([u, v0 + if v1 - v0 < 20.0 { 1.4 } else { 2.0 }], to);
     }
 }

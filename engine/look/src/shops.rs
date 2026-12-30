@@ -141,7 +141,7 @@ impl Mesh {
     }
 
     /// Gives everything that is built in here one colour.
-    fn painted(&mut self, colour: Colour, build: impl FnOnce(&mut Mesh)) {
+    pub(crate) fn painted(&mut self, colour: Colour, build: impl FnOnce(&mut Mesh)) {
         let from = self.corners.len();
         build(self);
         for v in &mut self.corners[from..] {

@@ -3,7 +3,7 @@
   "pictures": [
     { "id": "sanbi", "town": "sanbi", "title": "Sanbi", "alt": "Sanbi Castle behind its wall and Sanbi's Fountain, with people in the square" },
     { "id": "sanbi-night", "town": "sanbi", "hour": 22, "title": "Sanbi at night", "alt": "The same square at night, green in the light of the moon, with white light in the windows of the castle" },
-    { "id": "castle", "town": "sanbi", "spot": [317.5, 236, 100], "title": "Inside Sanbi Castle", "alt": "The drinking parlor of Sanbi Castle: a fire, tables, a bar and a red carpet" },
+    { "id": "castle", "town": "sanbi", "spot": [317.5, 236, 100], "title": "Inside Sanbi Castle", "alt": "The drinking parlor of Sanbi Castle: a red bar with two stools, a fire, a game table and a blue couch" },
     { "id": "guards", "town": "sanbi", "spot": [307, 208.5, 180], "title": "Sanbi's guards", "alt": "Two guards in blue, with helmets and bows, at the gate of Sanbi Castle" },
     { "id": "wozefaries", "town": "flatland", "spot": [200, 352, 90], "seconds": 20, "title": "Wozefaries in Flatland", "alt": "Two Wozefaries with yellow and violet hair on a street of Flatland, between white houses with straw-colored roofs" },
     { "id": "darfaries", "town": "gandew", "spot": [97, 1076, 175], "title": "A Darfaries in Gandew", "alt": "A tall Darfaries in a red robe behind the counter of an inn in Gandew" },

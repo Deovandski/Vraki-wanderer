@@ -75,7 +75,7 @@ pub(crate) fn pathways(r: &mut Raising<'_>) {
                 source: w.source.clone(),
             },
             rule: None,
-            file: Some("drafts/sides.json"),
+            file: Some("drafts/sides.json".into()),
         });
         let line = w.points.iter().map(|p| r.plan.ground(*p)).collect();
         r.streets.push(Street {

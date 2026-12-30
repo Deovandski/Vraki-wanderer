@@ -388,12 +388,9 @@ fn lamps_stand_where_the_atlas_has_them() {
         .iter()
         .filter(|t| matches!(t.stand, Stand::Model(n) if town.models[usize::from(n)].row))
         .collect();
-    // 32 of them are in the sea, where a street crosses a bay without a bridge.
-    assert!(
-        told > 1000 && lamps.len() + 40 > told,
-        "{} of {told}",
-        lamps.len()
-    );
+    assert!(told > 500, "{told}");
+    // Three are right at the shore, which wanders a little here, and stand in its water.
+    assert_eq!(told - lamps.len(), 3);
     assert!(lamps.iter().all(|l| !town.ground.at(l.x, l.z).wet()));
     let own = |t: &&Thing| matches!(t.stand, Stand::Sprite(town::Sprite::Lamp));
     assert!(!town.things.iter().any(|t| own(&t)), "and no others");

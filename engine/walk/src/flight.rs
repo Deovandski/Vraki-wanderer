@@ -167,7 +167,7 @@ impl Walker {
             let way = [to[0] - self.at[0], to[1] - self.at[1]];
             let far = way[0].hypot(way[1]);
             // It slows down as it comes near.
-            let speed = wings.speed.min(far * 3.0);
+            let speed = wings.fast.min(far * 1.5).max(wings.walk.min(far * 3.0));
             climb = if far > 0.5 { 0.0 } else { -1.0 };
             way.map(|v| if far > 1e-6 { v / far * speed } else { 0.0 })
         } else {
@@ -213,6 +213,12 @@ impl Walker {
             2.0
         } else {
             1.0
+        };
+        // Down from high up it hurries by itself, so that nobody waits for the ground.
+        let hurry = if f.landing.is_some() && climb < 0.0 {
+            ((f.height - low) / 8.0).clamp(1.0, 4.0)
+        } else {
+            hurry
         };
         f.rise = ease(f.rise, climb * wings.climb * hurry, wings.start * 0.6);
         let low = sky.top(self.at, wings.body).min(wings.most);

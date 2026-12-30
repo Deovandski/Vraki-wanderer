@@ -26,6 +26,7 @@ mod crossings;
 mod dice;
 mod end_lake;
 mod falls;
+mod farms;
 mod geometry;
 mod ground;
 mod guards;
@@ -76,7 +77,7 @@ pub use people::{LOOKS, Person};
 pub use plan::Plan;
 pub use raise::{Country, Mark, Town, raise};
 pub use rooms::Room;
-pub use sights::Sight;
+pub use sights::{Crop, Sight};
 pub use solid::{Solid, Solids, TREE_FOOT};
 pub use stings::Sting;
 pub use thing::{

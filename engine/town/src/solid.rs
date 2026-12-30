@@ -1,8 +1,8 @@
 //! What one bumps into.
 
-use crate::Sight;
 use crate::geometry::V2;
 use crate::thing::{Bay, Furniture, Sprite, Stand, Thing};
+use crate::{Crop, Sight};
 use std::collections::HashMap;
 
 /// How much wider the Tastyleaf Tree is at its foot than higher up its trunk.
@@ -87,8 +87,15 @@ impl Solid {
                 | Sight::BathGate { .. }
                 | Sight::Cog { .. }
                 | Sight::CakeSign
-                | Sight::ScalePlate,
+                | Sight::ScalePlate
+                | Sight::Carbey
+                | Sight::FarmSign,
             ) => None,
+            // One walks up to its trunk.
+            Stand::Sight(Sight::Plant { crop }) => round(match crop {
+                Crop::Gyut | Crop::Siguash => 0.7,
+                Crop::Greenbread => 1.3,
+            }),
             Stand::Sight(s) if s.is_round() => round(t.w / 2.0),
             Stand::Sight(_) => oblong(t.w, t.d),
             Stand::Lighthouse

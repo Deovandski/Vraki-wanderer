@@ -366,6 +366,13 @@ function failed(why: unknown): void {
   $<HTMLButtonElement>('start').disabled = false;
 }
 
+/** An update of the website takes the old engine away, and a page that was open before it would ask for that one for ever.
+ *  So a walk that can't begin looks whether there is a newer page, and opens that. */
+async function renew(): Promise<void> {
+  const page = await fetch(location.pathname, { cache: 'no-store' });
+  if (page.ok && !(await page.text()).includes(stage.dataset.engine!)) location.reload();
+}
+
 const button = $<HTMLButtonElement>('start');
 button.addEventListener('click', async () => {
   button.disabled = true;
@@ -378,6 +385,8 @@ button.addEventListener('click', async () => {
     await walk.go(id, undefined, spot);
   } catch (why) {
     failed(why);
+    // Without a connection there is nothing newer to open.
+    renew().catch(() => {});
   }
 });
 void world.then(({ places }) => {

@@ -5,8 +5,6 @@
 //! inspect picture <atlas> <town> <file.png> [x z yaw]    paint a town, from its start or from a spot in it
 //! inspect picture <atlas> <town> <file.png> <door>       from a road, by the place it leads to, or from a building's door;
 //!                                                        with `/inside` after the building's id, from inside it
-//!                                                        with SHAPE=<shape.json>, that shape stands at its place instead
-//!                                                        (docs/PIPELINE.md)
 //! inspect copy <clone> <atlas>                           bring this repository's copy of the Atlas up to date
 //! inspect facts <atlas> <file.json>                      what this engine adds to the Atlas at its named places
 //! inspect pack <atlas> <folder>                          the files the website needs, with a list of the places
@@ -23,7 +21,6 @@ mod files;
 mod findings;
 mod pack;
 mod picture;
-mod shape;
 
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();

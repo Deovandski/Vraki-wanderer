@@ -1,9 +1,8 @@
 //! Pictures of a town, painted without a graphics card.
 
 use crate::files::Files;
-use crate::shape::Shape;
 use atlas::{Season, Sort, Turn, Wind};
-use look::{Air, Camera, Dress, LAYERS, LINES, Light, Mesh, Scene};
+use look::{Air, Camera, Dress, LINES, Light, Mesh, Scene};
 use soft::Soft;
 use std::fs::File;
 use std::io::BufWriter;
@@ -25,7 +24,7 @@ pub enum From<'a> {
 /// Paints one town into a file.
 pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), String> {
     let files = Files::open(folder)?;
-    let mut town = files.raise(id)?;
+    let town = files.raise(id)?;
     let ([x, z], yaw) = match from {
         From::Start => town.start,
         From::Door(door) => town
@@ -58,19 +57,6 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
     }
     let [x, _, z] = camera.eye;
     let plan = town.plan;
-    // SHAPE names a file with the shape of one thing, which then stands where the Atlas has that place.
-    let shaped = match std::env::var("SHAPE") {
-        Ok(file) => {
-            let shape = Shape::read(Path::new(&file))?;
-            let spot = town
-                .things
-                .iter()
-                .position(|t| town.source(t.source).item == shape.place);
-            let spot = spot.ok_or(format!("{id} has no {}", shape.place))?;
-            Some((shape, town.things.remove(spot)))
-        }
-        Err(_) => None,
-    };
     let mut scene = Scene::new(town);
     let mut soft = Soft::new(WIDTH);
     // The night of a full moon, unless DAYS says how many days later.
@@ -104,13 +90,7 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
     let season = season.ok_or(format!("there is no season called {name}"))?;
     let snow = f64::from(env("SNOW", 0.0));
     let dress = Dress::of(Turn::whole(season), snow, &files.look(id));
-    let mut textures = dress.textures();
-    // Its colours take the place of the last few textures.
-    const LENT: u8 = (LAYERS - 8) as u8;
-    if let Some((shape, _)) = &shaped {
-        shape.colour(&mut textures, LENT)?;
-    }
-    soft.wear(&dress, &textures);
+    soft.wear(&dress, &dress.textures());
     let seconds = f64::from(env("SECONDS", 0.0));
     let mut people = scene.town.people(here, 160.0, seconds, env("HOUR", 12.0));
     let mut beasts = scene.town.animals(here, 160.0, seconds, env("HOUR", 12.0));
@@ -133,9 +113,6 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
     }
     scene.rising(&mut moving, &camera, air.wind, seconds);
     moving.falling(&air, camera.eye, seconds);
-    if let Some((shape, at)) = &shaped {
-        shape.stand(&mut moving, at, LENT)?;
-    }
     soft.paint(&scene, &moving, &camera, &light);
     let started = Instant::now();
     soft.paint(&scene, &moving, &camera, &light);

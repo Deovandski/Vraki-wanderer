@@ -175,6 +175,10 @@
   "en": "Greenbread Farming Guild",
   "t": "กิลด์เกษตรกรีนเบรด"
  },
+ "3fd64fbc480e": {
+  "en": "The spots are copied. Paste them into the issue.",
+  "t": "คัดลอกจุดแล้ว วางลงใน issue ได้เลย"
+ },
  "40c6cfeb3972": {
   "en": "Out of %",
   "t": "ออกจาก %"
@@ -218,6 +222,10 @@
  "5104d7dc9829": {
   "en": "The Alcohol School",
   "t": "โรงเรียนแอลกอฮอล์"
+ },
+ "533213f2e382": {
+  "en": "The spots are saved as a file.",
+  "t": "บันทึกจุดเป็นไฟล์แล้ว"
  },
  "5442e2b64fa0": {
   "en": "GitHub",
@@ -339,6 +347,10 @@
   "en": "The 300kg Club",
   "t": "ชมรม 300 กก."
  },
+ "770e48ee578f": {
+  "en": "Not set yet",
+  "t": "ยังไม่ได้กำหนด"
+ },
  "7749fd698906": {
   "en": "List of keys <kbd class=\"with-keys\">H</kbd>",
   "t": "รายการปุ่ม <kbd class=\"with-keys\">H</kbd>"
@@ -350,6 +362,10 @@
  "7af0df43a10f": {
   "en": "Fallen Leaf Hostel",
   "t": "โฮสเทลใบไม้ร่วง"
+ },
+ "7be5b22e7a30": {
+  "en": "Kept here",
+  "t": "เก็บไว้ที่นี่"
  },
  "7d688f632cc2": {
   "en": "Miirin's Cookery",
@@ -407,6 +423,10 @@
   "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT license</a>.",
   "t": "สร้างโดย <a href=\"https://github.com/Deovandski\">Deovandski</a> © 2026 Deovandski Skibinski Junior โค้ดอยู่ภายใต้<a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">สัญญาอนุญาต MIT</a>"
  },
+ "8afe72f08c3d": {
+  "en": "The novels’ pictures",
+  "t": "ภาพในนิยาย"
+ },
  "8b6300d965ca": {
   "en": "The Corkscrew &amp; Shovel",
   "t": "เหล็กไขจุกกับพลั่ว"
@@ -422,6 +442,10 @@
  "8c0ab1ecc5c7": {
   "en": "The Dead Wozen",
   "t": "โวเซนผู้ล่วงลับ"
+ },
+ "8c8ad8f01f87": {
+  "en": "Your spots stay in this browser until you hand them over. A picture is a few MB, and comes from GitHub when you press \"Show the picture\".",
+  "t": "จุดของคุณอยู่ในเบราว์เซอร์นี้จนกว่าคุณจะส่งต่อ ภาพหนึ่งมีขนาดไม่กี่ MB และมาจาก GitHub เมื่อคุณกด \"แสดงภาพ\""
  },
  "8ccf7349a24f": {
   "en": "Lane",
@@ -474,6 +498,10 @@
  "96db3649f958": {
   "en": "Two-Handed Bowl Inn",
   "t": "โรงเตี๊ยมชามสองมือ"
+ },
+ "97c8e68b446f": {
+  "en": "The Atlas doesn't know yet where this is. Travel to the place you think it is.",
+  "t": "Atlas ยังไม่รู้ว่าที่นี่อยู่ที่ไหน เดินทางไปยังที่ที่คุณคิดว่าใช่"
  },
  "9af00c62c396": {
   "en": "OutBalls",
@@ -543,6 +571,10 @@
   "en": "Black Mead Inn",
   "t": "โรงเตี๊ยมเหล้าน้ำผึ้งดำ"
  },
+ "a80a7bb1e4db": {
+  "en": "Get off the Big Winga first",
+  "t": "ลงจากบิ๊กวิงกาก่อน"
+ },
  "a8aea5bab4b3": {
   "en": "Longing for Sun Hotel",
   "t": "โรงแรมโหยหาตะวัน"
@@ -611,6 +643,10 @@
   "en": "Pathway Hostel",
   "t": "โฮสเทลทางเดิน"
  },
+ "b6fd57b43c2c": {
+  "en": "Where would one stand to see what a picture shows? Pick one, walk to the spot, look the same way and keep it. The list says what happens in volumes 1 to 3.",
+  "t": "ต้องยืนตรงไหนจึงจะเห็นอย่างในภาพ เลือกมาหนึ่งภาพ เดินไปยังจุดนั้น มองไปทางเดียวกัน แล้วเก็บไว้ รายการนี้บอกเหตุการณ์ในเล่ม 1 ถึง 3"
+ },
  "b7ac1c49db50": {
   "en": "Enlarge",
   "t": "ขยาย"
@@ -631,13 +667,25 @@
   "en": "The world, with a dot for every place. The list below has them all.",
   "t": "โลก พร้อมจุดสำหรับทุกสถานที่ รายการด้านล่างมีครบทุกแห่ง"
  },
+ "b9e2dd27765b": {
+  "en": "It could not be fetched. Is there a connection?",
+  "t": "ดึงข้อมูลไม่ได้ มีการเชื่อมต่ออยู่หรือไม่"
+ },
  "bad034722d1e": {
   "en": "Butcher",
   "t": "ร้านขายเนื้อ"
  },
+ "bbc2672cb6a0": {
+  "en": "Copy the spots for the Atlas",
+  "t": "คัดลอกจุดสำหรับ Atlas"
+ },
  "bbfa773e5a63": {
   "en": "Close",
   "t": "ปิด"
+ },
+ "bc3162a57c85": {
+  "en": "The Atlas has no plan of this room, so the spot can't be kept",
+  "t": "Atlas ไม่มีแผนผังของห้องนี้ จึงเก็บจุดไม่ได้"
  },
  "bc48045d19ea": {
   "en": "Sleepy Jona",
@@ -703,9 +751,17 @@
   "en": "Settings",
   "t": "การตั้งค่า"
  },
+ "c8286ba3a325": {
+  "en": "The spot is forgotten",
+  "t": "ลืมจุดนี้แล้ว"
+ },
  "c96d416e3534": {
   "en": "Find a place <input type=\"search\" data-walk=\"find\" autocomplete=\"off\" spellcheck=\"false\">",
   "t": "ค้นหาสถานที่ <input type=\"search\" data-walk=\"find\" autocomplete=\"off\" spellcheck=\"false\">"
+ },
+ "c9ccd267c391": {
+  "en": "Volume %",
+  "t": "เล่ม %"
  },
  "ca9b7e7e1f0d": {
   "en": "Findings",
@@ -726,6 +782,14 @@
  "d0a2b71b903d": {
   "en": "The map of the town, with an arrow where you stand and a dot for every place. The list below has them all.",
   "t": "แผนที่ของเมือง มีลูกศรตรงที่คุณยืนอยู่ และจุดสำหรับทุกสถานที่ รายการด้านล่างมีครบทุกแห่ง"
+ },
+ "d0ce16bb51ee": {
+  "en": "The spot is kept in this browser",
+  "t": "เก็บจุดไว้ในเบราว์เซอร์นี้แล้ว"
+ },
+ "d1728703dc9e": {
+  "en": "The novels’ pictures <kbd class=\"with-keys\">V</kbd>",
+  "t": "ภาพในนิยาย <kbd class=\"with-keys\">V</kbd>"
  },
  "d29f9d420fd0": {
   "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
@@ -859,6 +923,10 @@
   "en": "Wrong Feet Hostel",
   "t": "โฮสเทลเท้าผิดข้าง"
  },
+ "f69572fee87a": {
+  "en": "On the Atlas",
+  "t": "อยู่บน Atlas"
+ },
  "f6ed6f9e7dd0": {
   "en": "Boat to the other side",
   "t": "เรือไปอีกฝั่ง"
@@ -870,6 +938,10 @@
  "f99d8be996c9": {
   "en": "Pier",
   "t": "สะพานท่าเรือ"
+ },
+ "fb0449e88a8c": {
+  "en": "Spots kept here: %",
+  "t": "จุดที่เก็บไว้ที่นี่: %"
  },
  "fc4a695f02a8": {
   "en": "App",

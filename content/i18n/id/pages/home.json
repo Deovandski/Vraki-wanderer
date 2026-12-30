@@ -55,10 +55,6 @@
   "en": "Inside Gandew's mountain",
   "t": "Di dalam gunung Gandew"
  },
- "24f360f55133": {
-  "en": "Your Language and Text size choices, and whether you turned off the walk's debug screen or its list of keys, are saved in this browser only, so the site remembers them next time. They never leave your device.",
-  "t": "Pilihan Bahasa dan Ukuran teks, serta apakah Anda mematikan layar debug atau daftar tombolnya, hanya disimpan di peramban ini, supaya situs mengingatnya lain kali. Semua itu tidak pernah meninggalkan perangkat Anda."
- },
  "299b04f71055": {
   "en": "Walk through Sanbi",
   "t": "Berjalan-jalan di Sanbi"
@@ -78,6 +74,10 @@
  "37f3cfb19e9d": {
   "en": "<strong>Two painters, one picture.</strong> One uses the graphics card through WebGL 2. The other is plain Rust, for a computer without one, and it paints every picture on this page.",
   "t": "<strong>Dua pelukis, satu gambar.</strong> Yang satu memakai kartu grafis lewat WebGL 2. Yang lain murni Rust, untuk komputer tanpa kartu grafis, dan melukis semua gambar di halaman ini."
+ },
+ "3a3d82e41755": {
+  "en": "Your Language and Text size choices, whether you turned off the walk's debug screen or its list of keys, and the spots you keep for the novels' pictures are saved in this browser only, so the site remembers them next time. None of it leaves your device, unless you send the spots to GitHub yourself.",
+  "t": "Pilihan Bahasa dan Ukuran teks, apakah Anda mematikan layar debug atau daftar tombolnya, dan titik yang Anda simpan untuk gambar-gambar novel hanya disimpan di peramban ini, supaya situs mengingatnya lain kali. Semua itu tidak meninggalkan perangkat Anda, kecuali Anda sendiri mengirim titik-titik itu ke GitHub."
  },
  "3dfd8a5e3026": {
   "en": "The lower city of Waterfall",

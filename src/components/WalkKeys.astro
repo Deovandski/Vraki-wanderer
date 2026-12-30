@@ -5,7 +5,7 @@
 import { LINES } from '../scripts/walk/keys';
 interface Props { debug?: boolean }
 const { debug = false } = Astro.props;
-const lines = LINES.filter((l) => debug || !l.debug);
+const lines = LINES.filter((l) => !l.bar && (debug || !l.debug));
 ---
 <li class="with-thumbs"><kbd>Left thumb</kbd> <span>Walk</span></li>
 <li class="with-thumbs"><kbd>Right thumb</kbd> <span>Look around</span></li>

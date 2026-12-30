@@ -157,6 +157,7 @@ pub(crate) fn open(r: &mut Raising<'_>, spots: &mut Vec<Mark>) -> Vec<Room> {
             people: vec![],
             marks: vec![],
             away,
+            chart: None,
             up: Some(up),
             round: true,
             // One walks around the lamp.

@@ -1,6 +1,8 @@
 // What this browser remembers for the visitor, as one object in its local storage, and nowhere else. The key is
 // STORAGE_KEY in src/lib/site.ts, put on <html data-store> by Base.astro (its inline script reads the same attribute).
 // A new choice goes in this object, and in PRIVACY.md and the home page's Privacy section.
+import type { Spots } from './walk/waypoints';
+
 export interface Saved {
   lang?: string;
   size?: number;
@@ -8,6 +10,8 @@ export interface Saved {
   debug?: boolean;
   /** The walk's list of keys: shown unless somebody hid it. */
   keys?: boolean;
+  /** The spots somebody kept for the novels' pictures, until the Atlas has them. */
+  spots?: Spots;
 }
 
 const KEY = document.documentElement.dataset.store ?? '';

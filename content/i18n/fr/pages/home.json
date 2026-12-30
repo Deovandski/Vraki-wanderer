@@ -55,10 +55,6 @@
   "en": "Inside Gandew's mountain",
   "t": "Dans la montagne de Gandew"
  },
- "24f360f55133": {
-  "en": "Your Language and Text size choices, and whether you turned off the walk's debug screen or its list of keys, are saved in this browser only, so the site remembers them next time. They never leave your device.",
-  "t": "Vos choix de langue et de taille du texte, et le fait d’avoir masqué l’écran de débogage ou la liste des touches de la balade, sont enregistrés dans ce navigateur uniquement, pour que le site s’en souvienne la prochaine fois. Ils ne quittent jamais votre appareil."
- },
  "299b04f71055": {
   "en": "Walk through Sanbi",
   "t": "Se promener dans Sanbi"
@@ -78,6 +74,10 @@
  "37f3cfb19e9d": {
   "en": "<strong>Two painters, one picture.</strong> One uses the graphics card through WebGL 2. The other is plain Rust, for a computer without one, and it paints every picture on this page.",
   "t": "<strong>Deux peintres, une seule image.</strong> L’un utilise la carte graphique avec WebGL 2. L’autre est en pur Rust, pour un ordinateur qui n’en a pas, et il a peint toutes les images de cette page."
+ },
+ "3a3d82e41755": {
+  "en": "Your Language and Text size choices, whether you turned off the walk's debug screen or its list of keys, and the spots you keep for the novels' pictures are saved in this browser only, so the site remembers them next time. None of it leaves your device, unless you send the spots to GitHub yourself.",
+  "t": "Vos choix de langue et de taille du texte, le fait d’avoir masqué l’écran de débogage ou la liste des touches de la balade, et les endroits que vous gardez pour les images des romans sont enregistrés dans ce navigateur uniquement, pour que le site s’en souvienne la prochaine fois. Rien de tout cela ne quitte votre appareil, sauf si vous envoyez vous-même les endroits à GitHub."
  },
  "3dfd8a5e3026": {
   "en": "The lower city of Waterfall",

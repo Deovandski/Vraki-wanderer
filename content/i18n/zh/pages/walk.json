@@ -83,9 +83,17 @@
   "en": "Left thumb",
   "t": "左手拇指"
  },
+ "9bb0f838a399": {
+  "en": "Keep this spot <kbd class=\"with-keys\">K</kbd>",
+  "t": "保留这个位置 <kbd class=\"with-keys\">K</kbd>"
+ },
  "9c30fbb02a8a": {
   "en": "Something looks wrong? Look straight at it and press R, or choose \"Report what you see\" in the menu. That fills in <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">a GitHub issue</a> for you. The page's address always holds the spot where you stand.",
   "t": "有什么不对劲？正对着它看，然后按 R，或在菜单里选择“报告你看到的”。这会替你填好<a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">一个 GitHub issue</a>。页面地址始终记录着你所站的位置。"
+ },
+ "9c8d218ac776": {
+  "en": "The picture from the novel, over the walk",
+  "t": "叠在漫步画面上的小说插图"
  },
  "9f7aa9843987": {
   "en": "An hour later",
@@ -119,6 +127,10 @@
   "en": "Full screen",
   "t": "全屏"
  },
+ "d1ac6429fde5": {
+  "en": "Forget the spot",
+  "t": "忘记这个位置"
+ },
  "d2baaa4d97e8": {
   "en": "Big Winga <kbd class=\"with-keys\">B</kbd>",
   "t": "大温加 <kbd class=\"with-keys\">B</kbd>"
@@ -127,9 +139,21 @@
   "en": "Hide these keys",
   "t": "隐藏这些按键"
  },
+ "df322f63d950": {
+  "en": "How much of the picture one sees",
+  "t": "插图显示的程度"
+ },
  "e877d7df4a84": {
   "en": "The next season",
   "t": "下一个季节"
+ },
+ "e9b450d14bc2": {
+  "en": "Done",
+  "t": "完成"
+ },
+ "f00039ad223e": {
+  "en": "Show the picture <kbd class=\"with-keys\">O</kbd>",
+  "t": "显示插图 <kbd class=\"with-keys\">O</kbd>"
  },
  "f70d3276c6e6": {
   "en": "Menu, and free the mouse",

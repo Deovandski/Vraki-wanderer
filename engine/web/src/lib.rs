@@ -13,6 +13,7 @@ use look::{
     Air, Bodies, Body, Camera, Dress, LINES, Light, Mesh, Myself, Ridden, Roofs, Scene, Watching,
     textures,
 };
+use serde_json::json;
 use soft::Soft;
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -688,6 +689,87 @@ impl Wanderer {
             self.walker = Walker::new([x, z], yaw);
             self.ride = None;
         }
+    }
+
+    /// The picture as somebody sees it now, in the Atlas's own numbers, as its `world/waypoints.json` has them. Without a
+    /// spot, `why` says what is in the way: `flies`, or `no-plan` for a floor that the Atlas has no plan of.
+    pub fn shot(&self) -> String {
+        let Some(scene) = &self.scene else {
+            return String::new();
+        };
+        if self.ride.is_some() || self.flies() {
+            return json!({ "why": "flies" }).to_string();
+        }
+        let Some(pin) = scene.town.pin(self.walker.at) else {
+            return json!({ "why": "no-plan" }).to_string();
+        };
+        let round = |v: f64, to: f64| (v * to).round() / to;
+        // A thousandth of a layout's unit is a few centimetres.
+        let at = pin.at.map(|v| round(v, 1000.0));
+        let half = f64::from(Camera::HALF);
+        json!({
+            "place": scene.town.id,
+            "view": pin.view,
+            "room": pin.room,
+            "at": at,
+            "eye": round(self.walker.gait.eyes.into(), 100.0),
+            "bearing": round(self.walker.yaw.to_degrees().rem_euclid(360.0), 10.0) % 360.0,
+            "pitch": round((self.walker.pitch * half).atan().to_degrees(), 10.0),
+            "fov": round(2.0 * half.atan().to_degrees(), 10.0),
+        })
+        .to_string()
+    }
+
+    /// Stands the walker at a spot in the Atlas's own numbers, looking that way: degrees clockwise from north, and up.
+    pub fn stand_at(
+        &mut self,
+        view: &str,
+        room: &str,
+        x: f64,
+        y: f64,
+        bearing: f64,
+        up: f64,
+    ) -> bool {
+        let Some(scene) = &self.scene else {
+            return false;
+        };
+        let pin = pin(view, room, [x, y]);
+        let Some(at) = scene.town.unpin(&pin).filter(|p| scene.town.holds(*p)) else {
+            return false;
+        };
+        self.put(at, bearing.to_radians());
+        self.tilt(up);
+        true
+    }
+
+    /// Goes in to a room of a view of the Atlas, by its door or its stairs.
+    pub fn enter_view(&mut self, view: &str, room: &str) -> bool {
+        let scene = self.scene.as_ref();
+        let Some((at, yaw)) = scene.and_then(|s| s.town.enter_view(&pin(view, room, [0.0; 2])))
+        else {
+            return false;
+        };
+        self.put(at, yaw.into());
+        true
+    }
+
+    /// Looks so many degrees up.
+    pub fn tilt(&mut self, up: f64) {
+        let to = up.to_radians().tan() / f64::from(Camera::HALF);
+        self.walker.look(0.0, to - self.walker.pitch);
+    }
+
+    fn put(&mut self, at: town::V2, yaw: f64) {
+        self.walker = Walker::new(at.map(f64::from), yaw);
+        self.ride = None;
+    }
+}
+
+fn pin(view: &str, room: &str, at: [f64; 2]) -> town::Pin {
+    town::Pin {
+        view: view.into(),
+        room: (!room.is_empty()).then(|| room.into()),
+        at,
     }
 }
 

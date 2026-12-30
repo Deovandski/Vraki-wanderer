@@ -6,6 +6,7 @@ import { DebugScreen } from './debug';
 import { KEYS, type Pressed } from './keys';
 import { Library, type Place, type Wanderer, type World } from './engine';
 import { Minimap } from './minimap';
+import { Pictures } from './pictures';
 import { Report } from './report';
 import { TimeKeeper } from './time-keeper';
 import { Travel } from './travel';
@@ -57,6 +58,7 @@ class Walk {
   private debug!: DebugScreen;
   private travel!: Travel;
   private report!: Report;
+  private pictures!: Pictures;
   private keeper?: TimeKeeper;
   private controls: Controls;
   private place?: Place;
@@ -109,6 +111,15 @@ class Walk {
       dialog: $<HTMLDialogElement>('report'), picture: $<HTMLCanvasElement>('report-picture'), what: $('report-what'), told: $('report-told'),
       copy: $<HTMLButtonElement>('report-copy'), atlas: $<HTMLAnchorElement>('report-atlas'), walk: $<HTMLAnchorElement>('report-walk'),
     }, this.world.atlas, stage.dataset.repo!);
+    this.pictures = new Pictures({
+      dialog: $<HTMLDialogElement>('pictures'), list: $('pictures-list'), copy: $<HTMLButtonElement>('pictures-copy'), send: $<HTMLAnchorElement>('pictures-send'),
+      told: $('pictures-told'), count: $('pictures-count'), bar: $('bar'), what: $('bar-what'), over: $<HTMLImageElement>('over'),
+      show: $<HTMLButtonElement>('bar-over'), much: $<HTMLInputElement>('bar-much'),
+    }, this.wanderer, this.world.atlas, library.waypoints, {
+      go: (place, spot) => this.go(place, undefined, spot),
+      here: () => this.place?.id,
+      tell: (what) => this.say(t(what)),
+    });
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
     this.wanderer.steady(calm.matches);
     calm.addEventListener('change', () => this.wanderer.steady(calm.matches));
@@ -172,7 +183,7 @@ class Walk {
     const { width, height } = stage.getBoundingClientRect();
     const shape = Math.max(NARROWEST, Math.min(2.6, width / Math.max(1, height)));
     const high = Math.min(height, width / shape);
-    view.style.height = `${high}px`;
+    view.style.height = $('over').style.height = `${high}px`;
     $('cross').style.top = `${high / 2}px`;
     return Math.round(LINES * shape);
   }
@@ -292,7 +303,12 @@ class Walk {
     const says = this.wanderer.winga();
     this.showWinga(this.wanderer.flies());
     if (says === 'rides') return;
-    this.notice = { words: t(says === 'lands' ? 'winga-lands' : 'winga-no-sky'), until: performance.now() + 3500 };
+    this.say(t(says === 'lands' ? 'winga-lands' : 'winga-no-sky'));
+  }
+
+  /** Says something for a moment. */
+  private say(words: string): void {
+    this.notice = { words, until: performance.now() + 3500 };
     this.signs();
   }
 
@@ -368,6 +384,17 @@ class Walk {
       this.wanderer.show_season('');
       this.wanderer.next_season();
     };
+    const pictures = (): void => {
+      this.controls.letGo();
+      if (document.pointerLockElement) document.exitPointerLock();
+      void this.pictures.open();
+    };
+    from('menu-pictures', pictures);
+    press('bar-keep', () => this.pictures.keep());
+    press('bar-over', () => this.pictures.over());
+    press('bar-forget', () => this.pictures.forget());
+    press('bar-done', () => this.pictures.done());
+    $('bar-much').addEventListener('change', () => stage.focus({ preventScroll: true }));
     from('menu-winga', () => this.winga());
     from('menu-season', season);
     from('menu-report', report);
@@ -400,6 +427,7 @@ class Walk {
     const list = (): void => { this.showKeys(!!$('keys').hidden); save({ keys: !$('keys').hidden }); };
     const does: Record<Pressed, () => void> = {
       winga: () => this.winga(), menu: pause, map, travel, report, debug, full, keys: list, later: () => this.wanderer.pass(1), season,
+      pictures, keep: () => this.pictures.keep(), over: () => this.pictures.over(),
       ground: compare, painter: () => this.swap(!this.webgl), compare: () => this.compare(),
     };
     addEventListener('keydown', (e) => {
@@ -416,7 +444,7 @@ class Walk {
       does[key.does as Pressed]();
     });
     addEventListener('hashchange', () => { const a = address(); if (a.id !== this.place?.id || a.spot) void this.go(a.id, undefined, a.spot).catch(failed); });
-    for (const d of [dialog, menu, $<HTMLDialogElement>('travel'), $<HTMLDialogElement>('report')]) d.addEventListener('close', () => stage.focus({ preventScroll: true }));
+    for (const d of [dialog, menu, $<HTMLDialogElement>('travel'), $<HTMLDialogElement>('report'), $<HTMLDialogElement>('pictures')]) d.addEventListener('close', () => stage.focus({ preventScroll: true }));
   }
 }
 

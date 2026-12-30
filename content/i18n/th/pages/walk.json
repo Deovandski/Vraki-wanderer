@@ -83,9 +83,17 @@
   "en": "Left thumb",
   "t": "นิ้วโป้งซ้าย"
  },
+ "9bb0f838a399": {
+  "en": "Keep this spot <kbd class=\"with-keys\">K</kbd>",
+  "t": "เก็บจุดนี้ <kbd class=\"with-keys\">K</kbd>"
+ },
  "9c30fbb02a8a": {
   "en": "Something looks wrong? Look straight at it and press R, or choose \"Report what you see\" in the menu. That fills in <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">a GitHub issue</a> for you. The page's address always holds the spot where you stand.",
   "t": "มีอะไรดูผิดไปหรือเปล่า มองตรงไปที่สิ่งนั้นแล้วกด R หรือเลือก \"รายงานสิ่งที่คุณเห็น\" ในเมนู ระบบจะกรอก <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">issue บน GitHub</a> ให้คุณ ที่อยู่ของหน้านี้เก็บจุดที่คุณยืนอยู่ไว้เสมอ"
+ },
+ "9c8d218ac776": {
+  "en": "The picture from the novel, over the walk",
+  "t": "ภาพจากนิยาย ซ้อนทับการเดินชม"
  },
  "9f7aa9843987": {
   "en": "An hour later",
@@ -119,6 +127,10 @@
   "en": "Full screen",
   "t": "เต็มหน้าจอ"
  },
+ "d1ac6429fde5": {
+  "en": "Forget the spot",
+  "t": "ลืมจุดนี้"
+ },
  "d2baaa4d97e8": {
   "en": "Big Winga <kbd class=\"with-keys\">B</kbd>",
   "t": "บิ๊กวิงกา <kbd class=\"with-keys\">B</kbd>"
@@ -127,9 +139,21 @@
   "en": "Hide these keys",
   "t": "ซ่อนปุ่มเหล่านี้"
  },
+ "df322f63d950": {
+  "en": "How much of the picture one sees",
+  "t": "ความชัดของภาพที่เห็น"
+ },
  "e877d7df4a84": {
   "en": "The next season",
   "t": "ฤดูถัดไป"
+ },
+ "e9b450d14bc2": {
+  "en": "Done",
+  "t": "เสร็จแล้ว"
+ },
+ "f00039ad223e": {
+  "en": "Show the picture <kbd class=\"with-keys\">O</kbd>",
+  "t": "แสดงภาพ <kbd class=\"with-keys\">O</kbd>"
  },
  "f70d3276c6e6": {
   "en": "Menu, and free the mouse",

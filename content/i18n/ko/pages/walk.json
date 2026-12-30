@@ -83,9 +83,17 @@
   "en": "Left thumb",
   "t": "왼쪽 엄지"
  },
+ "9bb0f838a399": {
+  "en": "Keep this spot <kbd class=\"with-keys\">K</kbd>",
+  "t": "이 지점 남기기 <kbd class=\"with-keys\">K</kbd>"
+ },
  "9c30fbb02a8a": {
   "en": "Something looks wrong? Look straight at it and press R, or choose \"Report what you see\" in the menu. That fills in <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">a GitHub issue</a> for you. The page's address always holds the spot where you stand.",
   "t": "잘못되어 보이는 것이 있나요? 똑바로 바라보고 R을 누르거나, 메뉴에서 \"보이는 것 신고하기\"를 고르세요. 그러면 <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">GitHub 이슈</a>가 채워집니다. 페이지 주소에는 언제나 지금 서 있는 자리가 들어 있습니다."
+ },
+ "9c8d218ac776": {
+  "en": "The picture from the novel, over the walk",
+  "t": "산책 위에 겹친 소설 그림"
  },
  "9f7aa9843987": {
   "en": "An hour later",
@@ -119,6 +127,10 @@
   "en": "Full screen",
   "t": "전체 화면"
  },
+ "d1ac6429fde5": {
+  "en": "Forget the spot",
+  "t": "지점 지우기"
+ },
  "d2baaa4d97e8": {
   "en": "Big Winga <kbd class=\"with-keys\">B</kbd>",
   "t": "빅 윙가 <kbd class=\"with-keys\">B</kbd>"
@@ -127,9 +139,21 @@
   "en": "Hide these keys",
   "t": "키 목록 숨기기"
  },
+ "df322f63d950": {
+  "en": "How much of the picture one sees",
+  "t": "그림이 보이는 정도"
+ },
  "e877d7df4a84": {
   "en": "The next season",
   "t": "다음 계절"
+ },
+ "e9b450d14bc2": {
+  "en": "Done",
+  "t": "완료"
+ },
+ "f00039ad223e": {
+  "en": "Show the picture <kbd class=\"with-keys\">O</kbd>",
+  "t": "그림 보기 <kbd class=\"with-keys\">O</kbd>"
  },
  "f70d3276c6e6": {
   "en": "Menu, and free the mouse",

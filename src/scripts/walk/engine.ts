@@ -1,6 +1,8 @@
 // The engine and the Atlas's files, fetched when somebody asks to walk. What the engine can do is in
 // engine/web/src/lib.rs; this file only says the same in TypeScript.
 
+import type { Waypoint } from './waypoints';
+
 export interface Wanderer {
   bring(listed: string, model: Uint8Array, light: Uint8Array | undefined): void;
   meet(id: string, light: Uint8Array): void;
@@ -31,6 +33,10 @@ export interface Wanderer {
   pass(hours: number): void;
   at(): Float64Array;
   stand(x: number, z: number, yaw: number): void;
+  shot(): string;
+  stand_at(view: string, room: string, x: number, y: number, bearing: number, up: number): boolean;
+  enter_view(view: string, room: string): boolean;
+  tilt(up: number): void;
 }
 interface Module {
   default(options: { module_or_path: string }): Promise<unknown>;
@@ -85,6 +91,9 @@ export class Library {
   private text = async (file: string): Promise<string> => (await this.get(file)).text();
 
   world = async (): Promise<World> => (await this.get('places.json')).json() as Promise<World>;
+
+  /** Where the novels' pictures were taken, as the Atlas has them. */
+  waypoints = async (): Promise<Waypoint[]> => ((await (await this.get('world/waypoints.json')).json()) as { waypoints: Waypoint[] }).waypoints;
 
   days = async (): Promise<Days> => (await this.get('days.json')).json() as Promise<Days>;
 

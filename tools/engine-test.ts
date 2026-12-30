@@ -7,6 +7,7 @@ import { gunzipSync, gzipSync } from 'node:zlib';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import type { Days, Wanderer, World } from '../src/scripts/walk/engine.ts';
 import { seen, toAtlas, toWalk } from '../src/scripts/walk/issue.ts';
+import { lines, pictureOf, toAtlasList, words as told, type Shot, type Spots, type Waypoint } from '../src/scripts/walk/waypoints.ts';
 
 const PUBLIC = path.join(path.dirname(path.dirname(fileURLToPath(import.meta.url))), 'public');
 const world = (file: string): string => fs.readFileSync(path.join(PUBLIC, 'world', file), 'utf8');
@@ -181,6 +182,41 @@ assert.ok(Math.abs(w.at()[0] - hall[0]) > 1000, `the stairs go up, from ${hall.j
 assert.ok(Math.hypot(w.on_picture()[0] - onMap[0], w.on_picture()[1] - onMap[1]) < 30, 'the map shows the embassy');
 w.paint();
 console.log('sanbi: climbed the stairs of the embassy');
+// Where a picture of the novels was taken: near it, then the spot in the Atlas's own numbers, and back from those alone.
+{
+  const all = (JSON.parse(world('world/waypoints.json')) as { waypoints: Waypoint[] }).waypoints;
+  assert.ok(all.every((p) => p.volume <= 3 && index.places.some((o) => o.id === p.place && o.ready) === (p.place !== null)), 'every picture with a place is of one that one can walk in');
+  w.open(world('drafts/layouts/sanbi.json'), world('views/sanbi.json'), undefined, () => 0);
+  const spots: Spots = {};
+  let far = 0;
+  for (const p of all.filter((o) => o.place === 'sanbi')) {
+    const there = p.view && w.enter_view(p.view, p.room ?? '');
+    if (p.room) assert.ok(there, `one can go to ${p.view}, ${p.room}`);
+    if (!there && p.near) assert.ok(w.visit(p.near), `one can go near ${p.id}`);
+    w.go(0.3, 0.6, 0, 0.7, false);
+    w.tilt(12);
+    const shot = JSON.parse(w.shot()) as Shot;
+    assert.ok(shot.place === 'sanbi' && shot.at.every(Number.isFinite) && shot.bearing >= 0 && shot.bearing < 360 && shot.pitch === 12 && shot.fov > 40, w.shot());
+    const [x, z, yaw] = w.at();
+    spots[p.id] = { ...shot, stand: [x, z, yaw] };
+    w.visit('sanbi-sanbi-fountain');
+    assert.ok(w.stand_at(shot.view, shot.room ?? '', ...shot.at, shot.bearing, shot.pitch), `one can stand at ${w.shot()}`);
+    // Of a building that is cut open the Atlas has no depth.
+    if (shot.view !== 'embassy') far = Math.max(far, Math.hypot(w.at()[0] - x, w.at()[1] - z));
+    assert.equal((JSON.parse(w.shot()) as Shot).pitch, 12);
+  }
+  assert.ok(far < 0.05, `the spot is the same one: ${far} m`);
+  const list = JSON.parse(lines(all, spots)) as Record<string, unknown>[];
+  assert.equal(list.length, Object.keys(spots).length);
+  assert.deepEqual(Object.keys(list[0]), ['id', 'place', 'view', 'room', 'at', 'eye', 'bearing', 'pitch', 'fov']);
+  const few = new URL(toAtlasList(all, { [all[0].id]: spots[all[0].id] }, index.atlas));
+  assert.match(few.searchParams.get('issue')!, /"id":"vol-1-0-1"/);
+  assert.ok(toAtlasList(all, spots, index.atlas).length < 7000, 'GitHub takes no address that is much longer');
+  assert.match(pictureOf(all[0]), /^https:\/\/raw\.githubusercontent\.com\/[^ #?]+\/Vol1\/0_1\.png$/);
+  assert.match(told(all[0]), /^Prologue, /);
+  assert.equal(w.stand_at('tolerideme-castle', '', 0, 0, 0, 0), false);
+  console.log(`the novels' pictures: ${list.length} of ${all.length} are of Sanbi, and each spot is found again within ${(far * 100).toFixed(1)} cm`);
+}
 // On the back of a Big Winga over the castle, and down again.
 w.open(world('drafts/layouts/sanbi.json'), world('views/sanbi.json'), undefined, () => 0);
 const ground = w.at();

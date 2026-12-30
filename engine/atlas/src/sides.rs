@@ -64,6 +64,9 @@ pub struct Door {
 pub struct Floor {
     /// The view it is in.
     pub view: String,
+    /// Its id.
+    #[serde(default)]
+    pub id: String,
     /// Its number: 1 is at the ground.
     pub n: i32,
     /// Its name.

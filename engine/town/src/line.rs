@@ -240,6 +240,7 @@ pub(crate) fn open(r: &mut Raising<'_>, taken: usize) -> Option<Room> {
         people: vec![],
         marks: vec![],
         away,
+        chart: None,
         up: Some(SPUR[2]),
         round: true,
         solids: Solids::new(&[]),

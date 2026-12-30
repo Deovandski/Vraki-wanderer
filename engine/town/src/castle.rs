@@ -6,6 +6,7 @@
 //! side, and paths between them. The numbers below are the plan's own, in its units. How many metres a unit is, and how high
 //! a floor, the Atlas says with its `measures`: the house is 40 metres long (Deovandski, 2026-12-30).
 
+use crate::chart::Chart;
 use crate::geometry::{V2, gap};
 use crate::ground::Kind;
 use crate::raise::Raising;
@@ -252,4 +253,19 @@ pub(crate) fn build(r: &mut Raising<'_>, at: V2, source: SourceId) -> Front {
         }
     }
     Front { gate: front, begin }
+}
+
+/// How the plan lies in the town, by its house.
+pub(crate) fn chart(things: &[Thing], sides: &atlas::Sides) -> Option<Chart> {
+    let house = things.iter().find(|t| t.stand == Stand::CastleHouse)?;
+    let unit = Scale::of(sides).unit;
+    let at = [0, 1].map(|i| [house.x, house.z][i] + (MIDDLE[i] - HOUSE[i]) * unit);
+    Some(Chart {
+        view: GROUNDS.to_string(),
+        middle: [MIDDLE, at],
+        turn: 0.0,
+        unit: [Some(unit); 2],
+        half: WALLS,
+        rooms: vec![],
+    })
 }

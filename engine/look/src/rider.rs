@@ -5,27 +5,15 @@
 
 use crate::mesh::paint_of;
 use crate::{Camera, Layer, Mesh, Vertex};
+use atlas::{Hinge, Model};
 use std::f32::consts::TAU;
+use town::Steed;
 
 const SKIN: u32 = 0xf0c8a8;
 const ROBE: u32 = 0xf5c518;
 const PATTERN: u32 = 0x2f5fbf;
 const HEM: u32 = 0xffffff;
 const BOOTS: u32 = 0xd99a08;
-
-/// The feathers of a Big Winga, after its picture in the World Lore.
-const BLUE: u32 = 0x2c50cc;
-const SKY_BLUE: u32 = 0x3a7ad8;
-const DEEP_BLUE: u32 = 0x24389a;
-const RED: u32 = 0xc84a35;
-const YELLOW: u32 = 0xf2e08a;
-const CREST: u32 = 0xe8604c;
-const BEAK: u32 = 0x3c3a40;
-const BLACK: u32 = 0x18161c;
-const FACE: u32 = 0xf4f4f4;
-const LEGS: u32 = 0xc08a50;
-const STRAP: u32 = 0x7a4a2c;
-const SEAT: u32 = 0x34383e;
 
 /// Somebody, as they see themselves.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -38,7 +26,7 @@ pub struct Myself {
     pub ridden: Option<Ridden>,
 }
 
-/// A Big Winga under its rider.
+/// How the creature under its rider moves.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Ridden {
     /// Which way it points: 0 is north, clockwise, in radians.
@@ -149,41 +137,6 @@ impl Builder<'_> {
         self.piece(q, colour);
     }
 
-    /// Something round, by its rings from the back to the front: how far ahead, how high, half its width, half its
-    /// height, and its colour as far as the next one.
-    fn round(&mut self, rings: &[([f32; 4], u32)]) {
-        const SIDES: usize = 10;
-        let spot = |[f, u, w, h]: [f32; 4], k: usize| {
-            let (s, c) = (k as f32 / SIDES as f32 * TAU).sin_cos();
-            [s * w, u + c * h, f]
-        };
-        // Every ring has rows of feathers that end in points.
-        const ROWS: usize = 3;
-        for pair in rings.windows(2) {
-            let ((a, colour), (b, _)) = (pair[0], pair[1]);
-            let part = |n: usize, k: usize| {
-                // Where two rings meet, no row may leave a gap.
-                let point = if k % 2 == 1 && n > 0 && n < ROWS {
-                    0.45
-                } else {
-                    0.0
-                };
-                let t = (n as f32 + point) / ROWS as f32;
-                [0, 1, 2, 3].map(|i| a[i] + (b[i] - a[i]) * t)
-            };
-            let dark = |v: u32| v - v / 8;
-            let other =
-                dark(colour >> 16) << 16 | dark(colour >> 8 & 255) << 8 | dark(colour & 255);
-            for n in 0..ROWS {
-                for k in 0..SIDES {
-                    let q = [(n, k), (n, k + 1), (n + 1, k + 1), (n + 1, k)];
-                    let row = if n % 2 == 0 { colour } else { other };
-                    self.piece(q.map(|(n, k)| spot(part(n, k), k)), row);
-                }
-            }
-        }
-    }
-
     /// An arm in the yellow sleeve, with its hand.
     fn arm(&mut self, elbow: Spot, hand: Spot, thick: f32) {
         let wrist = mix(elbow, hand, 0.82);
@@ -264,234 +217,178 @@ impl Builder<'_> {
         }
     }
 
-    /// The rider's lap, legs and hands on the reins, seen from their own eyes.
-    fn rider(&mut self) {
-        let hold = [0.17, -0.335, 0.9];
+    /// The rider's lap, legs and arms, seen from their own eyes. The reins are in their hands.
+    fn rider(&mut self, hold: Spot) {
         for side in [-1.0, 1.0] {
             let at = |[r, u, f]: Spot| [side * r, u, f];
-            let (hip, knee, foot) = ([0.2, -0.78, 0.1], [0.5, -0.82, 0.78], [0.74, -1.32, 0.98]);
-            self.limb(at(hip), at(knee), [[0.34, 0.26], [0.3, 0.24]], ROBE);
-            self.limb(at(knee), at(foot), [[0.3, 0.26], [0.32, 0.28]], ROBE);
+            let [hip, knee, foot] = [[0.13, -0.7, 0.05], [0.33, -0.66, 0.5], [0.42, -0.84, 0.9]];
+            self.limb(at(hip), at(knee), [[0.24, 0.2], [0.2, 0.18]], ROBE);
+            self.limb(at(knee), at(foot), [[0.2, 0.18], [0.22, 0.2]], ROBE);
             let hem = mix(knee, foot, 0.86);
-            self.limb(at(hem), at(foot), [[0.35, 0.31]; 2], HEM);
+            self.limb(at(hem), at(foot), [[0.25, 0.23]; 2], HEM);
+            let [r, u, f] = foot;
             self.limb(
-                at([0.74, -1.4, 0.94]),
-                at([0.76, -1.42, 1.3]),
-                [[0.17, 0.15], [0.15, 0.1]],
+                at([r, u - 0.06, f - 0.04]),
+                at([r + 0.02, u - 0.08, f + 0.2]),
+                [[0.13, 0.12], [0.11, 0.08]],
                 BOOTS,
             );
-            self.arm(at([0.42, -0.62, 0.36]), at(hold), 0.105);
-            // The rein, from the hand to the beak.
-            self.limb(
-                at([0.15, -0.35, 0.94]),
-                at([0.36, -0.78, 2.35]),
-                [[0.035; 2]; 2],
-                STRAP,
-            );
+            self.arm(at([0.27, -0.62, 0.08]), at(hold), 0.085);
         }
-        self.limb(
-            [-0.19, -0.345, 0.92],
-            [0.19, -0.345, 0.92],
-            [[0.035; 2]; 2],
-            STRAP,
-        );
-        // The seat has a back, as the guard's in the picture.
-        self.limb(
-            [0.0, -1.0, -0.3],
-            [0.0, -0.42, -0.5],
-            [[0.62, 0.09]; 2],
-            SEAT,
-        );
     }
 
-    /// The Big Winga: everything but its wings.
-    fn bird(&mut self, w: &Ridden) {
-        self.round(&[
-            ([-2.0, -1.2, 0.02, 0.02], DEEP_BLUE),
-            ([-1.5, -1.22, 0.34, 0.24], BLUE),
-            ([-0.7, -1.32, 0.56, 0.44], BLUE),
-            ([0.3, -1.38, 0.66, 0.5], SKY_BLUE),
-            ([0.95, -1.28, 0.56, 0.5], BLUE),
-            ([1.45, -1.02, 0.4, 0.42], BLUE),
-            ([1.75, -0.86, 0.35, 0.38], SKY_BLUE),
-            ([2.1, -0.76, 0.37, 0.37], SKY_BLUE),
-            ([2.4, -0.78, 0.33, 0.34], SKY_BLUE),
-            ([2.62, -0.84, 0.2, 0.24], SKY_BLUE),
-            ([2.66, -0.86, 0.02, 0.02], SKY_BLUE),
-        ]);
-        // The beak goes down at its end.
-        self.limb(
-            [0.0, -0.8, 2.5],
-            [0.0, -0.9, 2.86],
-            [[0.3, 0.36], [0.2, 0.28]],
-            BEAK,
-        );
-        self.limb(
-            [0.0, -0.9, 2.86],
-            [0.0, -1.2, 2.98],
-            [[0.2, 0.26], [0.05, 0.05]],
-            BEAK,
-        );
-        for side in [-1.0, 1.0] {
-            // The white face with its black marks, and the eye.
-            let face = |r: f32, u: f32, f: f32| [side * r, u, f];
-            self.piece(
-                [
-                    face(0.385, -0.62, 1.98),
-                    face(0.365, -0.6, 2.38),
-                    face(0.36, -0.98, 2.42),
-                    face(0.39, -0.98, 2.04),
-                ],
-                FACE,
-            );
-            self.limb(
-                face(0.36, -0.7, 2.16),
-                face(0.4, -0.7, 2.16),
-                [[0.1; 2]; 2],
-                BLACK,
-            );
-            self.limb(
-                face(0.385, -0.86, 2.08),
-                face(0.375, -0.84, 2.36),
-                [[0.03; 2]; 2],
-                BLACK,
-            );
-            // Its legs: under it on the ground, and behind it in the air.
-            let down = 1.0 - w.spread;
-            let claw = mix([side * 0.3, -1.72, -1.2], [side * 0.3, -2.26, 0.35], down);
-            let hip = [side * 0.3, -1.7, -0.1];
-            self.limb(hip, claw, [[0.24; 2], [0.1; 2]], YELLOW);
-            for toe in [-0.12, 0.0, 0.12] {
-                let tip = [
-                    claw[0] + toe,
-                    claw[1] - 0.02 - 0.1 * w.spread,
-                    claw[2] + if w.spread < 0.5 { 0.3 } else { -0.25 },
-                ];
-                self.limb(claw, tip, [[0.07; 2], [0.04; 2]], LEGS);
+    /// A model of the Atlas around the eyes of its rider, who are at `seat` in it. `bend` moves its spots, by the part
+    /// that they are in.
+    fn model(&mut self, model: &Model, seat: Spot, bend: &dyn Fn(&str, Spot) -> Spot) {
+        let ends = model.parts.iter().skip(1).map(|(_, n)| *n);
+        let ends = ends.chain([model.corners.len()]);
+        for ((id, from), to) in model.parts.iter().zip(ends) {
+            if id.starts_with(BEHIND) {
+                continue;
+            }
+            for t in model.corners[*from..to].as_chunks::<3>().0 {
+                let q = t.map(|c| bend(id, c.at));
+                // A wing turns, and its light with it.
+                let way = unit(cross(less(q[1], q[0]), less(q[2], q[0])));
+                let shade = 0.78 + 0.2 * way[1];
+                for (c, [x, y, z]) in t.iter().zip(q) {
+                    self.mesh.corners.push(Vertex {
+                        // glTF has the front of a model at +z and its left side at +x.
+                        at: self.frame.at([-(x - seat[0]), y - seat[1], z - seat[2]]),
+                        uv: [c.at[0] + c.at[1], c.at[2]].map(|v| v / 3.0),
+                        side: 0.0,
+                        layer: Layer::Grain.index() as u8,
+                        shade,
+                        paint: paint_of(c.colour),
+                    });
+                }
             }
         }
-        // The crest lies back in the wind.
-        let up = 0.16 * (1.0 - w.spread);
-        let crest: [(f32, f32, f32); 4] = [
-            (2.3, -0.44, 0.05),
-            (2.02, -0.32 + up, 0.11),
-            (1.7, -0.27 + 2.0 * up, 0.1),
-            (1.4, -0.3 + 3.0 * up, 0.01),
-        ];
-        for pair in crest.windows(2) {
-            let ((f, u, w), (g, v, x)) = (pair[0], pair[1]);
-            self.piece([[-w, u, f], [w, u, f], [x, v, g], [-x, v, g]], CREST);
-            self.piece(
-                [[0.0, u, f], [0.0, u - w, f], [0.0, v - x, g], [0.0, v, g]],
-                RED,
-            );
-        }
-        // The long feathers of the tail.
-        let open = 0.5 + 0.5 * w.spread;
-        for n in -3i32..=3 {
-            let a = n as f32 * 0.11 * open;
-            let long = 2.9 - 0.18 * n.unsigned_abs() as f32;
-            let tip = |r: f32| {
-                [
-                    a.sin() * long + r,
-                    -1.24 - 0.12 * long,
-                    -1.4 - a.cos() * long,
-                ]
-            };
-            let root = n as f32 * 0.09;
-            let colour = if n % 2 == 0 { YELLOW } else { SKY_BLUE };
-            let back = [[root - 0.08, -1.2, -1.4], [root + 0.08, -1.2, -1.4]];
-            self.piece([back[0], back[1], tip(0.13), tip(-0.13)], colour);
-        }
     }
 
-    /// One wing: feathers in rows, each with its own colours, on an arm that bends as it beats.
-    fn wing(&mut self, w: &Ridden, side: f32) {
-        /// How long it is, and in how many feathers.
-        const LONG: f32 = 3.4;
-        const FEATHERS: usize = 11;
-        // The rows from the front to the back: how far that one begins, and its colour. As in the picture, blue ends in
-        // yellow and red, again and again.
-        const ROWS: [(f32, u32); 9] = [
-            (0.0, SKY_BLUE),
-            (0.17, RED),
-            (0.25, BLUE),
-            (0.42, YELLOW),
-            (0.5, RED),
-            (0.6, BLUE),
-            (0.78, YELLOW),
-            (0.87, RED),
-            (1.0, RED),
-        ];
-        let part = |n: usize| n as f32 / (2 * FEATHERS) as f32;
-        // The arm: a wave that runs out to the tip.
-        let mut arm = [[0.5, -1.08, 0.0]; 2 * FEATHERS + 1];
+    /// The creature that one rides, with its seat, and oneself on it. It lies level on the ground too: one sits behind
+    /// its neck, and while it stands up straight one sees nothing else.
+    fn steed(&mut self, steed: &Steed, w: &Ridden, eyes: f32) {
+        let (model, gear) = (steed.model.light(), steed.gear.light());
+        // The eyes are over the seat.
+        let back = ends(gear, "cushion").map_or(0.0, |[low, high]| (low[2] + high[2]) / 2.0);
+        let seat = [0.0, eyes, back];
+        self.model(gear, seat, &|_, at| at);
+        let beats: Vec<_> = steed.wings().iter().map(|h| Beat::of(h, w)).collect();
+        let crest = ends(model, CREST);
+        self.model(model, seat, &|id, at| {
+            if let (Some(crest), true) = (crest, id.starts_with(CREST)) {
+                return laid_back(at, crest);
+            }
+            let mut wings = beats.iter().filter(|b| id.starts_with(b.parts));
+            wings.next().map_or(at, |b| b.bend(at))
+        });
+        let hold = ends(gear, "rein-hands").map_or([0.1, -0.35, 0.42], |[_, high]| {
+            [high[0], high[1] - eyes, high[2] - back]
+        });
+        self.rider(hold);
+    }
+}
+
+/// The back of the seat is a hand's breadth behind the eyes and as high as they are. Whoever looks around would see it
+/// and nothing else, so it isn't painted.
+const BEHIND: &str = "back";
+
+/// How the ids of the parts of a crest begin.
+const CREST: &str = "head-crest";
+
+/// The wind lays a crest back, or its rider would see nothing but that. It turns around its foot, at the front.
+fn laid_back(at: Spot, [low, high]: [Spot; 2]) -> Spot {
+    const BACK: f32 = 0.95;
+    let foot = [0.0, low[1] + 0.06, high[2]];
+    let (s, c) = BACK.sin_cos();
+    let [x, up, ahead] = less(at, foot);
+    [
+        x,
+        foot[1] + up * c + ahead * s,
+        foot[2] + ahead * c - up * s,
+    ]
+}
+
+/// The lowest and the highest corner of some parts of a model.
+fn ends(model: &Model, id: &str) -> Option<[Spot; 2]> {
+    model.part(id).fold(None, |ends, c| {
+        let [low, high] = ends.unwrap_or([c.at; 2]);
+        Some([
+            [0, 1, 2].map(|k| low[k].min(c.at[k])),
+            [0, 1, 2].map(|k| high[k].max(c.at[k])),
+        ])
+    })
+}
+
+/// How a wing is bent at one moment of its beat: a wave that runs out to its tip.
+struct Beat<'a> {
+    parts: &'a str,
+    at: Spot,
+    /// The spots along its arm, from where it turns outwards: how far out and how high, and the angle there.
+    arm: [[f32; 3]; Beat::STEPS + 1],
+    /// How far it is spread.
+    spread: f32,
+}
+
+impl Beat<'_> {
+    const STEPS: usize = 16;
+    /// Longer than any wing.
+    const LONG: f32 = 4.0;
+
+    fn of<'a>(hinge: &'a Hinge, w: &Ridden) -> Beat<'a> {
+        let angle =
+            |s: f32| 0.14 + (0.3 + 0.5 * w.effort) * (w.beat * TAU - 1.25 * s).sin() - 0.12 * s;
+        let mut arm = [[0.0, 0.0, angle(0.0)]; Beat::STEPS + 1];
+        let step = Beat::LONG / Beat::STEPS as f32;
         for n in 1..arm.len() {
-            let s = part(n);
-            let angle = 0.14 + (0.3 + 0.5 * w.effort) * (w.beat * TAU - 1.25 * s).sin() - 0.12 * s;
-            let step = LONG / (2 * FEATHERS) as f32;
-            arm[n] = [
-                arm[n - 1][0] + angle.cos() * step,
-                arm[n - 1][1] + angle.sin() * step,
-                0.0,
-            ];
+            let [out, up, _] = arm[n - 1];
+            let a = angle(n as f32 * step / 3.4);
+            arm[n] = [out + a.cos() * step, up + a.sin() * step, a];
         }
-        let spot = |n: usize, v: f32| -> Spot {
-            let s = part(n);
-            // The front edge goes ahead to the wrist and back to the tip.
-            let front =
-                1.7 + 0.75 * (s * 2.6).min(1.0) - 1.5 * ((s - 0.45).max(0.0) / 0.55).powf(1.4);
-            // Every other corner lies between two feathers.
-            let tip = if n % 2 == 1 { 0.18 + 0.3 * s } else { 0.0 };
-            let deep = 2.05 - 0.5 * s + tip;
-            let open = [side * arm[n][0], arm[n][1] - 0.1 * v * v, front - deep * v];
-            // Folded, it lies along the side of the body.
-            let shut = [
-                side * (0.64 - 0.1 * s),
-                -1.0 - 0.75 * v * (1.0 - 0.5 * s),
-                1.0 - 2.9 * s - 0.5 * v,
-            ];
-            mix(shut, open, w.spread)
-        };
-        for n in 0..2 * FEATHERS {
-            for pair in ROWS.windows(2) {
-                let ((from, colour), (to, _)) = (pair[0], pair[1]);
-                // The rows end in points too.
-                let edge = |v: f32, n: usize| {
-                    if v > 0.0 && v < 1.0 && n % 2 == 1 {
-                        v + 0.045
-                    } else {
-                        v
-                    }
-                };
-                self.piece(
-                    [
-                        spot(n, edge(from, n)),
-                        spot(n + 1, edge(from, n + 1)),
-                        spot(n + 1, edge(to, n + 1)),
-                        spot(n, edge(to, n)),
-                    ],
-                    colour,
-                );
-            }
+        Beat {
+            parts: &hinge.parts,
+            at: hinge.at,
+            arm,
+            spread: w.spread,
         }
+    }
+
+    fn bend(&self, spot: Spot) -> Spot {
+        let side = self.at[0].signum();
+        let [x, up, ahead] = less(spot, self.at);
+        let far = (x * side).max(0.0) / Beat::LONG * Beat::STEPS as f32;
+        let n = (far as usize).min(Beat::STEPS - 1);
+        let [out, rise, angle] = mix(self.arm[n], self.arm[n + 1], far - n as f32);
+        let (s, c) = angle.sin_cos();
+        let (out, rise) = (out + (x * side).min(0.0) - s * up, rise + c * up);
+        let open = [side * out, rise, ahead];
+        // Folded, it lies along the side of the body, with its front edge up.
+        let down = 1.0 - ahead;
+        let shut = [
+            side * (0.3 - 0.06 * out - 0.04 * down),
+            0.1 - 0.34 * down,
+            0.6 - 0.8 * out - 0.25 * down,
+        ];
+        let [x, y, z] = mix(shut, open, self.spread);
+        [self.at[0] + x, self.at[1] + y, self.at[2] + z]
     }
 }
 
 impl Mesh {
     /// Adds what one sees of oneself through this camera.
-    pub fn myself(&mut self, me: &Myself, camera: &Camera) {
+    ///
+    /// `steed` is what one rides, if one does and it is there.
+    pub fn myself(&mut self, me: &Myself, steed: Option<&Steed>, camera: &Camera) {
         let mut build = |yaw: f32, lean: f32, size: f32, what: &dyn Fn(&mut Builder<'_>)| {
             let frame = Frame::new(camera.eye, yaw, lean, size);
             what(&mut Builder { mesh: self, frame });
         };
         if let Some(w) = &me.ridden {
-            build(w.heading, 0.0, 1.0, &|b| {
-                b.bird(w);
-                b.wing(w, -1.0);
-                b.wing(w, 1.0);
-                b.rider();
-            });
+            if let Some(steed) = steed {
+                let eyes = steed.creature.is("eyes").unwrap_or(0.0) as f32;
+                build(w.heading, 0.0, 1.0, &|b| b.steed(steed, w, eyes));
+            }
             return;
         }
         // Small and close to the eyes, which looks the same as large and farther away, but reaches into no wall.
@@ -506,6 +403,8 @@ impl Mesh {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::sync::Arc;
+    use town::{BIG_WINGA, Shape};
 
     const HERE: Camera = Camera {
         eye: [10.0, 1.7, 20.0],
@@ -515,6 +414,31 @@ mod tests {
         far: 100.0,
     };
 
+    fn bird() -> Steed {
+        let read = |file: &str| {
+            std::fs::read(format!(
+                "{}/../../atlas/models/{file}",
+                env!("CARGO_MANIFEST_DIR")
+            ))
+            .unwrap()
+        };
+        let text = String::from_utf8(read("creatures.json")).unwrap();
+        let creatures = atlas::Creatures::read("creatures", &text).unwrap();
+        let shape = |id: &str| {
+            Arc::new(Shape {
+                id: id.into(),
+                model: Model::read(id, &read(&format!("made/{id}.light.glb"))).unwrap(),
+                light: None,
+                solid: None,
+            })
+        };
+        Steed {
+            creature: creatures.of(BIG_WINGA).unwrap().clone(),
+            model: shape("big-winga-flying"),
+            gear: shape("big-winga-seat-flying"),
+        }
+    }
+
     fn mesh(ridden: Option<Ridden>, camera: &Camera) -> Mesh {
         let mut mesh = Mesh::default();
         let me = Myself {
@@ -522,7 +446,7 @@ mod tests {
             pace: 1.0,
             ridden,
         };
-        mesh.myself(&me, camera);
+        mesh.myself(&me, Some(&bird()), camera);
         mesh
     }
 
@@ -564,8 +488,8 @@ mod tests {
     }
 
     #[test]
-    fn a_big_winga_is_as_large_as_the_lore_says() {
-        // On its feet, with its rider's eyes 2.3 m high.
+    fn a_big_winga_is_as_large_as_the_atlas_says() {
+        // On the ground, with its rider's eyes 2.3 m high.
         let camera = Camera {
             eye: [0.0, 2.3, 0.0],
             yaw: 0.0,
@@ -579,7 +503,7 @@ mod tests {
         };
         let low = |m: &Mesh| m.corners.iter().map(|v| v.at[1]).fold(9.0, f32::min);
         let stands = mesh(Some(ridden), &camera);
-        assert!((-0.05..0.1).contains(&low(&stands)), "{}", low(&stands));
+        assert!((0.0..0.5).contains(&low(&stands)), "{}", low(&stands));
         // In the air its wings are wider than two houses' doors, and they move.
         let wide = |beat: f32| {
             let flies = Ridden {

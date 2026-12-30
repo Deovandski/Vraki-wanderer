@@ -23,8 +23,8 @@ use crate::{
     stings, terraces,
 };
 use atlas::{
-    Front, Houses, Layout, Look, Looks, Origin, Part, Refused, Rows, Scenery, Shops, Sides,
-    Surface, Things, View,
+    Creatures, Front, Houses, Layout, Look, Looks, Origin, Part, Refused, Rows, Scenery, Shops,
+    Sides, Surface, Things, View,
 };
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -48,6 +48,8 @@ pub struct Country {
     pub things: HashMap<String, Things>,
     /// What stands in rows along the roads.
     pub rows: Rows,
+    /// The creatures that have a model.
+    pub creatures: Creatures,
     /// The models that are loaded, by their ids.
     pub models: HashMap<String, Arc<Shape>>,
 }

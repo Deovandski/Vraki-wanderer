@@ -1,14 +1,14 @@
 //! The Atlas's files on this computer: a clone of the Atlas, or this repository's copy, which has the same folders.
 
 use atlas::{
-    Calendar, Ground, Houses, Index, Layout, Listed, Look, Looks, Model, Paths, Rows, Scenery,
-    Seasons, Shops, Sides, Sky, Things, TravelRules, View, Weathers, WorldMap, Zones,
+    Calendar, Creatures, Ground, Houses, Index, Layout, Listed, Look, Looks, Model, Paths, Rows,
+    Scenery, Seasons, Shops, Sides, Sky, Things, TravelRules, View, Weathers, WorldMap, Zones,
 };
 use std::collections::HashMap;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
-use town::{Country, Shape, Town};
+use town::{BIG_WINGA, Country, Shape, Steed, Town};
 
 pub struct Files {
     folder: PathBuf,
@@ -42,6 +42,12 @@ impl Files {
         } else {
             Rows::default()
         };
+        let creatures = "models/creatures.json";
+        let creatures = if folder.join(creatures).exists() {
+            Creatures::read(creatures, &read(creatures)?).map_err(words)?
+        } else {
+            Creatures::default()
+        };
         let things = things(folder)?;
         let index = index(folder)?;
         let mut models = HashMap::new();
@@ -59,6 +65,7 @@ impl Files {
                 shops,
                 things,
                 rows,
+                creatures,
                 models,
             },
             folder: folder.into(),
@@ -94,6 +101,16 @@ impl Files {
     /// What stands in rows along the roads.
     pub fn rows(&self) -> &Rows {
         &self.country.rows
+    }
+
+    pub fn creatures(&self) -> &Creatures {
+        &self.country.creatures
+    }
+
+    /// What one rides through the air.
+    pub fn steed(&self) -> Result<Steed, String> {
+        Steed::of(&self.country, BIG_WINGA)
+            .ok_or(format!("the Atlas has no model of a {BIG_WINGA}"))
     }
 
     pub fn index(&self) -> &Index {

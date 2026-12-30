@@ -1,6 +1,6 @@
 //! The great buildings of the capitals stand where one sees them, and one can walk up to their doors.
 
-use atlas::{Houses, Layout, Looks, Rows, Scenery, Shops, Sides, View, WorldMap};
+use atlas::{Creatures, Houses, Layout, Looks, Rows, Scenery, Shops, Sides, View, WorldMap};
 use std::collections::HashMap;
 use town::{Country, Kind, Roof, Sight, Sprite, Stand, Thing, Town, raise};
 
@@ -20,6 +20,7 @@ fn town(id: &str) -> Town {
         houses: Houses::read("houses", &read("models/houses.json")).unwrap(),
         shops: Shops::read("shops", &read("shops/shops.json")).unwrap(),
         rows: Rows::read("rows", &read("models/made/street-lamps.json")).unwrap(),
+        creatures: Creatures::read("creatures", &read("models/creatures.json")).unwrap(),
         things: HashMap::new(),
         models: HashMap::new(),
     };

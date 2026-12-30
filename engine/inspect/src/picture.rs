@@ -58,9 +58,11 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
     // ME shows one's own hands and feet, that many steps into the walk. WINGA is how high one is on a Big Winga, BEAT how
     // far its wings are in their beat, and HEADING how many degrees it points away from where one looks.
     let me = std::env::var("ME").ok().and_then(|v| v.parse().ok());
+    let steed = files.steed()?;
     let ridden = std::env::var("WINGA").ok().and_then(|v| v.parse().ok());
     if let Some(high) = ridden {
-        camera.eye[1] = high + walk::Wings::BIG_WINGA.seat as f32;
+        let wings = walk::Wings::of(&steed).ok_or("the Atlas doesn't say how it flies")?;
+        camera.eye[1] = high + wings.seat as f32;
         camera.far = look::far(camera.eye[1], 420.0);
     }
     let me = (me.is_some() || ridden.is_some()).then(|| Myself {
@@ -137,7 +139,7 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
     scene.rising(&mut moving, &camera, air.wind, seconds);
     moving.falling(&air, camera.eye, seconds);
     if let Some(me) = &me {
-        moving.myself(me, &camera);
+        moving.myself(me, Some(&steed), &camera);
     }
     soft.paint(&scene, &moving, &camera, &light);
     let started = Instant::now();

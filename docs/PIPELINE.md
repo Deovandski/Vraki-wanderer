@@ -2,7 +2,7 @@
 
 By Claude, 2026-12-30, for Deovandski and for whoever works on Vraki Atlas.
 
-Deovandski, 2026-12-30: "anything factual is stored on the Atlas, not on other places". The HusbandOutWorld project makes the Atlas's changes, and this repository only reads. **So the Atlas's format is the one that counts.** It is in its [`models/README.md`](https://github.com/Deovandski/vraki-atlas/blob/main/models/README.md), which comes with [vraki-atlas pull request 98](https://github.com/Deovandski/vraki-atlas/pull/98). That one is still open and can change, so the walk reads none of it yet. This page says what is only in this engine now, how the walk will read the Atlas's files, what that costs, and what they don't say yet.
+Deovandski, 2026-12-30: "anything factual is stored on the Atlas, not on other places". The HusbandOutWorld project makes the Atlas's changes, and this repository only reads. **So the Atlas's format is the one that counts.** It is in its [`models/README.md`](https://github.com/Deovandski/vraki-atlas/blob/main/models/README.md), which came with [vraki-atlas pull request 98](https://github.com/Deovandski/vraki-atlas/pull/98) on 2026-12-30. The walk reads none of it yet. This page says what is only in this engine now, how the walk will read the Atlas's files, what that costs, and what they don't say yet.
 
 ## What is only in this engine now
 
@@ -101,7 +101,7 @@ Deovandski takes the fountain's spot, the shared road and the kinds of roads to 
 
 Deovandski, 2026-12-30: "the houses seem to be just randomly spread, but that's not how it needs to look." He is right:
 
-| | What `houses.json` will say | The walk now |
+| | What `houses.json` says | The walk now |
 |---|---|---|
 | Sanbi, floors | Three near the castle, one or two far from it | One, and two for 17 of 100 houses. The same 200 m from the castle and 800 m |
 | Sanbi, order | Loose, and wall to wall near the castle | 0.6 m apart. Within 200 m of the castle, 25 of 100 neighbours stand more than 10 degrees askew, because each road turns its own rows |
@@ -112,8 +112,7 @@ The walk didn't pass over any data here: the Atlas stores only a city's major ro
 
 ## In which order
 
-1. Pull request 98 is merged in the Atlas.
-2. The castle's size and the houses of Sanbi and Tolerideme: only numbers and words, no new way to draw. One pull request here for each.
-3. Colours on the corners of a triangle, in both painters. Then the fountain as the Atlas has it.
-4. Roads and shops, as soon as the Atlas has them.
-5. The other 51 things that are one of a kind, by how wrong they are, and what stands at each place, a town at a time. As the Atlas takes one over, its code leaves this engine, and its line leaves the lists here.
+1. The castle's size and the houses of Sanbi and Tolerideme: only numbers and words, no new way to draw. One pull request here for each.
+2. Colours on the corners of a triangle, in both painters. Then the fountain as the Atlas has it.
+3. Roads and shops, as soon as the Atlas has them.
+4. The other 51 things that are one of a kind, by how wrong they are, and what stands at each place, a town at a time. As the Atlas takes one over, its code leaves this engine, and its line leaves the lists here.

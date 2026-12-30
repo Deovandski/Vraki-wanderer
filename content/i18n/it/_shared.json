@@ -175,6 +175,10 @@
   "en": "Greenbread Farming Guild",
   "t": "Gilda agricola Greenbread"
  },
+ "3fd64fbc480e": {
+  "en": "The spots are copied. Paste them into the issue.",
+  "t": "I punti sono copiati. Incollali nella issue."
+ },
  "40c6cfeb3972": {
   "en": "Out of %",
   "t": "Esci da: %"
@@ -218,6 +222,10 @@
  "5104d7dc9829": {
   "en": "The Alcohol School",
   "t": "La Scuola dell'Alcol"
+ },
+ "533213f2e382": {
+  "en": "The spots are saved as a file.",
+  "t": "I punti sono salvati in un file."
  },
  "5442e2b64fa0": {
   "en": "GitHub",
@@ -339,6 +347,10 @@
   "en": "The 300kg Club",
   "t": "Il Club dei 300 kg"
  },
+ "770e48ee578f": {
+  "en": "Not set yet",
+  "t": "Non ancora fissato"
+ },
  "7749fd698906": {
   "en": "List of keys <kbd class=\"with-keys\">H</kbd>",
   "t": "Elenco dei tasti <kbd class=\"with-keys\">H</kbd>"
@@ -350,6 +362,10 @@
  "7af0df43a10f": {
   "en": "Fallen Leaf Hostel",
   "t": "Ostello Foglia Caduta"
+ },
+ "7be5b22e7a30": {
+  "en": "Kept here",
+  "t": "Tenuto qui"
  },
  "7d688f632cc2": {
   "en": "Miirin's Cookery",
@@ -407,6 +423,10 @@
   "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT license</a>.",
   "t": "Realizzato da <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Codice sotto <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">licenza MIT</a>."
  },
+ "8afe72f08c3d": {
+  "en": "The novels’ pictures",
+  "t": "Le immagini dei romanzi"
+ },
  "8b6300d965ca": {
   "en": "The Corkscrew &amp; Shovel",
   "t": "Il Cavatappi e la Pala"
@@ -422,6 +442,10 @@
  "8c0ab1ecc5c7": {
   "en": "The Dead Wozen",
   "t": "Il Wozen Morto"
+ },
+ "8c8ad8f01f87": {
+  "en": "Your spots stay in this browser until you hand them over. A picture is a few MB, and comes from GitHub when you press \"Show the picture\".",
+  "t": "I tuoi punti restano in questo browser finché non li consegni. Un'immagine pesa qualche MB e arriva da GitHub quando premi \"Mostra l'immagine\"."
  },
  "8ccf7349a24f": {
   "en": "Lane",
@@ -474,6 +498,10 @@
  "96db3649f958": {
   "en": "Two-Handed Bowl Inn",
   "t": "Locanda Ciotola a Due Mani"
+ },
+ "97c8e68b446f": {
+  "en": "The Atlas doesn't know yet where this is. Travel to the place you think it is.",
+  "t": "L'Atlas non sa ancora dove sia. Viaggia fino al luogo in cui pensi che sia."
  },
  "9af00c62c396": {
   "en": "OutBalls",
@@ -543,6 +571,10 @@
   "en": "Black Mead Inn",
   "t": "Locanda Idromele Nero"
  },
+ "a80a7bb1e4db": {
+  "en": "Get off the Big Winga first",
+  "t": "Prima scendi dal Big Winga"
+ },
  "a8aea5bab4b3": {
   "en": "Longing for Sun Hotel",
   "t": "Hotel Voglia di Sole"
@@ -611,6 +643,10 @@
   "en": "Pathway Hostel",
   "t": "Ostello del Sentiero"
  },
+ "b6fd57b43c2c": {
+  "en": "Where would one stand to see what a picture shows? Pick one, walk to the spot, look the same way and keep it. The list says what happens in volumes 1 to 3.",
+  "t": "Dove bisognerebbe stare per vedere ciò che mostra un'immagine? Scegline una, vai fino al punto, guarda nella stessa direzione e tienilo. L'elenco racconta cosa succede nei volumi da 1 a 3."
+ },
  "b7ac1c49db50": {
   "en": "Enlarge",
   "t": "Ingrandisci"
@@ -631,13 +667,25 @@
   "en": "The world, with a dot for every place. The list below has them all.",
   "t": "Il mondo, con un punto per ogni luogo. L'elenco qui sotto li ha tutti."
  },
+ "b9e2dd27765b": {
+  "en": "It could not be fetched. Is there a connection?",
+  "t": "Non si è potuto caricare. C'è connessione?"
+ },
  "bad034722d1e": {
   "en": "Butcher",
   "t": "Macelleria"
  },
+ "bbc2672cb6a0": {
+  "en": "Copy the spots for the Atlas",
+  "t": "Copia i punti per l'Atlas"
+ },
  "bbfa773e5a63": {
   "en": "Close",
   "t": "Chiudi"
+ },
+ "bc3162a57c85": {
+  "en": "The Atlas has no plan of this room, so the spot can't be kept",
+  "t": "L'Atlas non ha la pianta di questa stanza, quindi il punto non si può tenere"
  },
  "bc48045d19ea": {
   "en": "Sleepy Jona",
@@ -703,9 +751,17 @@
   "en": "Settings",
   "t": "Impostazioni"
  },
+ "c8286ba3a325": {
+  "en": "The spot is forgotten",
+  "t": "Il punto è dimenticato"
+ },
  "c96d416e3534": {
   "en": "Find a place <input type=\"search\" data-walk=\"find\" autocomplete=\"off\" spellcheck=\"false\">",
   "t": "Trova un luogo <input type=\"search\" data-walk=\"find\" autocomplete=\"off\" spellcheck=\"false\">"
+ },
+ "c9ccd267c391": {
+  "en": "Volume %",
+  "t": "Volume %"
  },
  "ca9b7e7e1f0d": {
   "en": "Findings",
@@ -726,6 +782,14 @@
  "d0a2b71b903d": {
   "en": "The map of the town, with an arrow where you stand and a dot for every place. The list below has them all.",
   "t": "La mappa della città, con una freccia dove ti trovi e un punto per ogni luogo. L'elenco qui sotto li ha tutti."
+ },
+ "d0ce16bb51ee": {
+  "en": "The spot is kept in this browser",
+  "t": "Il punto è tenuto in questo browser"
+ },
+ "d1728703dc9e": {
+  "en": "The novels’ pictures <kbd class=\"with-keys\">V</kbd>",
+  "t": "Le immagini dei romanzi <kbd class=\"with-keys\">V</kbd>"
  },
  "d29f9d420fd0": {
   "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
@@ -859,6 +923,10 @@
   "en": "Wrong Feet Hostel",
   "t": "Ostello Piedi Sbagliati"
  },
+ "f69572fee87a": {
+  "en": "On the Atlas",
+  "t": "Nell'Atlas"
+ },
  "f6ed6f9e7dd0": {
   "en": "Boat to the other side",
   "t": "Barca per l'altra riva"
@@ -870,6 +938,10 @@
  "f99d8be996c9": {
   "en": "Pier",
   "t": "Pontile"
+ },
+ "fb0449e88a8c": {
+  "en": "Spots kept here: %",
+  "t": "Punti tenuti qui: %"
  },
  "fc4a695f02a8": {
   "en": "App",

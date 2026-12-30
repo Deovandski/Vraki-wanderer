@@ -2,6 +2,7 @@
 
 use crate::animals::Herd;
 use crate::arena::{Guest, STADIUM, TRIAL_CENTER};
+use crate::chart::Chart;
 use crate::crossings::Route;
 use crate::dice::Drift;
 use crate::falls;
@@ -114,6 +115,8 @@ pub struct Town {
     pub led: Vec<SourceId>,
     /// What is behind the doors of the named houses.
     pub rooms: Vec<Room>,
+    /// How the Atlas's plan of a castle's grounds lies in it.
+    pub grounds: Option<Chart>,
     /// Where a visitor starts, and which way they look (0 is north, clockwise, in radians).
     pub start: (V2, f32),
     sources: Vec<Source>,
@@ -1973,6 +1976,7 @@ impl Raising<'_> {
                 }
             })
             .collect();
+        let grounds = crate::castle::chart(&self.things, self.sides);
         Town {
             id: layout.id.clone(),
             name: layout.name.clone(),
@@ -1988,6 +1992,7 @@ impl Raising<'_> {
             passages: self.passages,
             led: self.led,
             rooms,
+            grounds,
             start,
             sources: self.sources,
             laid: self.laid,

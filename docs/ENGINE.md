@@ -441,6 +441,14 @@ Deovandski, 2026-12-30: "big winga" mode "puts the viewer on top of a big winga 
 
 To paint it without a browser: `WINGA=18 BEAT=0.25 HEADING=-20 PITCH=-0.2 inspect picture atlas sanbi out.png 309 135 180`, and `ME=0.25` for the hands and feet on foot. `WINGA` is how high it is, and `BEAT` how far its wings are in their beat.
 
+## Where the novels' pictures were taken
+
+The Atlas has a list of the 88 pictures of volumes 1 to 3, `world/waypoints.json`, and Deovandski sets for each where somebody would stand to see it. V, or "The novels' pictures" in the menu, opens that list in the walk. Picking one goes to its spot, or into its room or near its landmark while it has none. K keeps the spot one stands at, with the way one looks. O lays the picture itself over the walk, half seen through, to find the spot by: it comes from the HusbandOutWorld repository, and only then.
+
+The kept spots stay in the browser. "Copy the spots for the Atlas" gives them as JSON, one line for each picture, with the fields that the Atlas's list has: `place`, `view`, `room`, `at`, `eye`, `bearing`, `pitch` and `fov`. The walk never writes to the Atlas, and its `basis` isn't in there: whether a spot counts is Deovandski's to say.
+
+`town/src/chart.rs` turns a spot of the town into the Atlas's own numbers and back (`Town::pin`, `Town::unpin`). In the streets those are the layout's units, inside Sanbi Castle's walls and in its rooms the units of those plans. An embassy is cut open there, so the Atlas has the floor and how far to the right one stands, and no depth. A floor without a plan, like the upper ones of an inn, has no numbers, and the walk says so. The camera slides its picture instead of tilting it, so `pitch` is the angle of the middle of the picture.
+
 ## When a picture looks wrong
 
 The whole map (**M**) has a dot for every place the Atlas names in a town. `Town::visit` picks where one stands to look at it: before its door, as far back as the way is free, up to where all of it is in sight. A place that stands in the water is looked at from the nearest dry ground.

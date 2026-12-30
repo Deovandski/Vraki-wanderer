@@ -175,6 +175,10 @@
   "en": "Greenbread Farming Guild",
   "t": "ग्रीनब्रेड खेती गिल्ड"
  },
+ "3fd64fbc480e": {
+  "en": "The spots are copied. Paste them into the issue.",
+  "t": "जगहें कॉपी हो गईं। उन्हें इश्यू में चिपकाएँ।"
+ },
  "40c6cfeb3972": {
   "en": "Out of %",
   "t": "% से बाहर"
@@ -218,6 +222,10 @@
  "5104d7dc9829": {
   "en": "The Alcohol School",
   "t": "शराब पाठशाला"
+ },
+ "533213f2e382": {
+  "en": "The spots are saved as a file.",
+  "t": "जगहें फ़ाइल में सहेजी गईं।"
  },
  "5442e2b64fa0": {
   "en": "GitHub",
@@ -339,6 +347,10 @@
   "en": "The 300kg Club",
   "t": "300 किलो क्लब"
  },
+ "770e48ee578f": {
+  "en": "Not set yet",
+  "t": "अभी तय नहीं"
+ },
  "7749fd698906": {
   "en": "List of keys <kbd class=\"with-keys\">H</kbd>",
   "t": "बटनों की सूची <kbd class=\"with-keys\">H</kbd>"
@@ -350,6 +362,10 @@
  "7af0df43a10f": {
   "en": "Fallen Leaf Hostel",
   "t": "गिरा पत्ता हॉस्टल"
+ },
+ "7be5b22e7a30": {
+  "en": "Kept here",
+  "t": "यहाँ रखी है"
  },
  "7d688f632cc2": {
   "en": "Miirin's Cookery",
@@ -407,6 +423,10 @@
   "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT license</a>.",
   "t": "<a href=\"https://github.com/Deovandski\">Deovandski</a> द्वारा बनाया गया। © 2026 Deovandski Skibinski Junior। कोड <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT लाइसेंस</a> के तहत।"
  },
+ "8afe72f08c3d": {
+  "en": "The novels’ pictures",
+  "t": "उपन्यासों की तस्वीरें"
+ },
  "8b6300d965ca": {
   "en": "The Corkscrew &amp; Shovel",
   "t": "कॉर्कपेंच और फावड़ा"
@@ -422,6 +442,10 @@
  "8c0ab1ecc5c7": {
   "en": "The Dead Wozen",
   "t": "मरा हुआ वोज़ेन"
+ },
+ "8c8ad8f01f87": {
+  "en": "Your spots stay in this browser until you hand them over. A picture is a few MB, and comes from GitHub when you press \"Show the picture\".",
+  "t": "आपकी जगहें इसी ब्राउज़र में रहती हैं, जब तक आप उन्हें सौंप न दें। एक तस्वीर कुछ MB की है, और \"तस्वीर दिखाएँ\" दबाने पर GitHub से आती है।"
  },
  "8ccf7349a24f": {
   "en": "Lane",
@@ -474,6 +498,10 @@
  "96db3649f958": {
   "en": "Two-Handed Bowl Inn",
   "t": "दो-हत्थी कटोरी सराय"
+ },
+ "97c8e68b446f": {
+  "en": "The Atlas doesn't know yet where this is. Travel to the place you think it is.",
+  "t": "Atlas को अभी नहीं पता कि यह कहाँ है। जहाँ आपको लगता है, वहाँ की यात्रा करें।"
  },
  "9af00c62c396": {
   "en": "OutBalls",
@@ -543,6 +571,10 @@
   "en": "Black Mead Inn",
   "t": "काली मधु-मदिरा सराय"
  },
+ "a80a7bb1e4db": {
+  "en": "Get off the Big Winga first",
+  "t": "पहले बिग विंगा से उतरें"
+ },
  "a8aea5bab4b3": {
   "en": "Longing for Sun Hotel",
   "t": "धूप की तड़प होटल"
@@ -611,6 +643,10 @@
   "en": "Pathway Hostel",
   "t": "पगडंडी हॉस्टल"
  },
+ "b6fd57b43c2c": {
+  "en": "Where would one stand to see what a picture shows? Pick one, walk to the spot, look the same way and keep it. The list says what happens in volumes 1 to 3.",
+  "t": "तस्वीर में जो दिखता है, उसे देखने के लिए कहाँ खड़ा होना होगा? एक चुनें, उस जगह तक चलें, उसी ओर देखें और जगह रख लें। सूची बताती है कि खंड 1 से 3 में क्या होता है।"
+ },
  "b7ac1c49db50": {
   "en": "Enlarge",
   "t": "बड़ा करें"
@@ -631,13 +667,25 @@
   "en": "The world, with a dot for every place. The list below has them all.",
   "t": "दुनिया, जिसमें हर जगह के लिए एक बिंदु है। नीचे की सूची में सब हैं।"
  },
+ "b9e2dd27765b": {
+  "en": "It could not be fetched. Is there a connection?",
+  "t": "इसे लाया नहीं जा सका। क्या कनेक्शन है?"
+ },
  "bad034722d1e": {
   "en": "Butcher",
   "t": "कसाई"
  },
+ "bbc2672cb6a0": {
+  "en": "Copy the spots for the Atlas",
+  "t": "Atlas के लिए जगहें कॉपी करें"
+ },
  "bbfa773e5a63": {
   "en": "Close",
   "t": "बंद करें"
+ },
+ "bc3162a57c85": {
+  "en": "The Atlas has no plan of this room, so the spot can't be kept",
+  "t": "Atlas के पास इस कमरे का नक़्शा नहीं है, इसलिए जगह रखी नहीं जा सकती"
  },
  "bc48045d19ea": {
   "en": "Sleepy Jona",
@@ -703,9 +751,17 @@
   "en": "Settings",
   "t": "सेटिंग्स"
  },
+ "c8286ba3a325": {
+  "en": "The spot is forgotten",
+  "t": "जगह भुला दी गई"
+ },
  "c96d416e3534": {
   "en": "Find a place <input type=\"search\" data-walk=\"find\" autocomplete=\"off\" spellcheck=\"false\">",
   "t": "जगह खोजें <input type=\"search\" data-walk=\"find\" autocomplete=\"off\" spellcheck=\"false\">"
+ },
+ "c9ccd267c391": {
+  "en": "Volume %",
+  "t": "खंड %"
  },
  "ca9b7e7e1f0d": {
   "en": "Findings",
@@ -726,6 +782,14 @@
  "d0a2b71b903d": {
   "en": "The map of the town, with an arrow where you stand and a dot for every place. The list below has them all.",
   "t": "शहर का नक़्शा, जिसमें तीर वहाँ है जहाँ आप खड़े हैं, और हर जगह के लिए एक बिंदु। नीचे की सूची में सब हैं।"
+ },
+ "d0ce16bb51ee": {
+  "en": "The spot is kept in this browser",
+  "t": "जगह इस ब्राउज़र में रख ली गई"
+ },
+ "d1728703dc9e": {
+  "en": "The novels’ pictures <kbd class=\"with-keys\">V</kbd>",
+  "t": "उपन्यासों की तस्वीरें <kbd class=\"with-keys\">V</kbd>"
  },
  "d29f9d420fd0": {
   "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
@@ -859,6 +923,10 @@
   "en": "Wrong Feet Hostel",
   "t": "उल्टे पैर हॉस्टल"
  },
+ "f69572fee87a": {
+  "en": "On the Atlas",
+  "t": "Atlas पर है"
+ },
  "f6ed6f9e7dd0": {
   "en": "Boat to the other side",
   "t": "दूसरे किनारे के लिए नाव"
@@ -870,6 +938,10 @@
  "f99d8be996c9": {
   "en": "Pier",
   "t": "जेटी"
+ },
+ "fb0449e88a8c": {
+  "en": "Spots kept here: %",
+  "t": "यहाँ रखी जगहें: %"
  },
  "fc4a695f02a8": {
   "en": "App",

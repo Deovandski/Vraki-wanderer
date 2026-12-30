@@ -57,6 +57,7 @@ pub fn pack(atlas: &Path, to: &Path) -> Result<(), String> {
     }
     carry(atlas, to, "drafts/scenery.json")?;
     carry(atlas, to, "drafts/pixel.json")?;
+    carry(atlas, to, "world/waypoints.json")?;
     let ready: Vec<&String> = places
         .iter()
         .filter(|(_, p)| p["ready"] == true)

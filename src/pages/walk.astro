@@ -18,6 +18,7 @@ const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
   <h1 class="visually-hidden">Walk through Vraki</h1>
   <div class="stage" data-walk="stage" data-state="waiting" data-engine={engine.name} data-atlas={atlas.commit} data-repo={REPO_URL} tabindex="0" role="application" aria-label="A walk through a town of Vraki">
     <div class="walk-view" data-walk="view"></div>
+    <img class="walk-over" data-walk="over" alt="The picture from the novel, over the walk" hidden>
 
     <div class="walk-panel">
       <p class="walk-town" data-walk="first" translate="no">Sanbi</p>
@@ -43,6 +44,14 @@ const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
     <div class="walk-watch">
       <div data-walk="time-keeper" data-here={watch ? '' : undefined} data-place="inline" data-panel="above" data-glow></div>
       <span data-walk="time" translate="no"></span>
+    </div>
+    <div class="walk-bar" data-walk="bar" hidden>
+      <p data-walk="bar-what" lang="en" dir="ltr" translate="no"></p>
+      <button type="button" data-walk="bar-keep">Keep this spot <kbd class="with-keys">K</kbd></button>
+      <button type="button" data-walk="bar-over" aria-pressed="false">Show the picture <kbd class="with-keys">O</kbd></button>
+      <input type="range" data-walk="bar-much" min="10" max="100" value="50" aria-label="How much of the picture one sees" hidden>
+      <button type="button" data-walk="bar-forget">Forget the spot</button>
+      <button type="button" data-walk="bar-done">Done</button>
     </div>
     <p class="walk-says" data-walk="says" role="status" translate="no"></p>
     <i class="walk-cross" data-walk="cross" aria-hidden="true"></i>
@@ -70,6 +79,7 @@ const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
         <button type="button" data-walk="menu-travel">Travel <kbd class="with-keys">F</kbd></button>
         <button type="button" data-walk="menu-winga" aria-pressed="false">Ride a Big Winga <kbd class="with-keys">B</kbd></button>
         <button type="button" data-walk="menu-season">The next season <kbd class="with-keys">N</kbd></button>
+        <button type="button" data-walk="menu-pictures">The novels’ pictures <kbd class="with-keys">V</kbd></button>
         <button type="button" data-walk="menu-report">Report what you see <kbd class="with-keys">R</kbd></button>
         <button type="button" data-walk="menu-debug" aria-pressed="true">Debug screen <kbd class="with-keys">F3</kbd></button>
         <button type="button" data-walk="menu-keys" aria-pressed="true">List of keys <kbd class="with-keys">H</kbd></button>
@@ -98,6 +108,17 @@ const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
       <p class="walk-note">Both open GitHub with the place, the file and the spot filled in. Say what is wrong and paste the picture. Nothing is posted until you submit it there, with your own GitHub account.</p>
     </dialog>
 
+    <dialog class="walk-map walk-pictures" data-walk="pictures" aria-labelledby="walk-pictures-title">
+      <form method="dialog"><h2 id="walk-pictures-title">The novels’ pictures</h2><button aria-label="Close" autofocus>✕</button></form>
+      <p>Where would one stand to see what a picture shows? Pick one, walk to the spot, look the same way and keep it. The list says what happens in volumes 1 to 3.</p>
+      <div data-walk="pictures-list"></div>
+      <p class="walk-row"><b data-walk="pictures-count" role="status"></b>
+        <button class="btn small" type="button" data-walk="pictures-copy" disabled>Copy the spots for the Atlas</button>
+        <a class="btn small ghost" data-walk="pictures-send" target="_blank" rel="noopener" hidden>Write to the Atlas</a></p>
+      <p class="walk-note" data-walk="pictures-told" role="status"></p>
+      <p class="walk-note">Your spots stay in this browser until you hand them over. A picture is a few MB, and comes from GitHub when you press "Show the picture".</p>
+    </dialog>
+
     <dialog class="walk-map walk-travel" data-walk="travel" aria-labelledby="walk-travel-title">
       <form method="dialog"><h2 id="walk-travel-title">Travel</h2><button aria-label="Close">✕</button></form>
       <canvas data-walk="world-map" width="1000" height="500" role="img" aria-label="The world, with a dot for every place. The list below has them all."></canvas>
@@ -119,6 +140,15 @@ const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
     <span data-k="saved">The picture is saved as a file. Drag it into the issue.</span>
     <span data-k="winga-no-sky">A Big Winga needs the open sky</span>
     <span data-k="winga-lands">The Big Winga flies down to let you off</span>
+    <span data-k="volume">Volume %</span>
+    <span data-k="spot-none">Not set yet</span><span data-k="spot-kept">Kept here</span><span data-k="spot-atlas">On the Atlas</span>
+    <span data-k="spots-kept">Spots kept here: %</span>
+    <span data-k="spot-is-kept">The spot is kept in this browser</span><span data-k="spot-forgotten">The spot is forgotten</span>
+    <span data-k="spot-flies">Get off the Big Winga first</span>
+    <span data-k="spot-no-plan">The Atlas has no plan of this room, so the spot can't be kept</span>
+    <span data-k="spot-nowhere">The Atlas doesn't know yet where this is. Travel to the place you think it is.</span>
+    <span data-k="spots-copied">The spots are copied. Paste them into the issue.</span><span data-k="spots-saved">The spots are saved as a file.</span>
+    <span data-k="not-fetched">It could not be fetched. Is there a connection?</span>
     <span data-k="day">Day %</span>
     <span data-k="here">You are here</span><span data-k="one-day">1 day</span><span data-k="days">% days</span>
     <span data-k="choose">Choose a place on the map or in the list.</span>

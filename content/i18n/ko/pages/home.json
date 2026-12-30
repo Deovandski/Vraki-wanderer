@@ -47,10 +47,6 @@
   "en": "Inside Gandew's mountain",
   "t": "간듀의 산속"
  },
- "24f360f55133": {
-  "en": "Your Language and Text size choices, and whether you turned off the walk's debug screen or its list of keys, are saved in this browser only, so the site remembers them next time. They never leave your device.",
-  "t": "언어와 글자 크기 설정, 그리고 산책의 디버그 화면이나 키 목록을 껐는지는 다음에도 기억할 수 있도록 이 브라우저에만 저장됩니다. 기기 밖으로 절대 나가지 않습니다."
- },
  "299b04f71055": {
   "en": "Walk through Sanbi",
   "t": "산비 걷기"
@@ -66,6 +62,10 @@
  "37f3cfb19e9d": {
   "en": "<strong>Two painters, one picture.</strong> One uses the graphics card through WebGL 2. The other is plain Rust, for a computer without one, and it paints every picture on this page.",
   "t": "<strong>두 화가, 하나의 그림.</strong> 하나는 WebGL 2로 그래픽 카드를 씁니다. 다른 하나는 그래픽 카드가 없는 컴퓨터를 위한 순수 Rust이며, 이 페이지의 모든 그림을 그렸습니다."
+ },
+ "3a3d82e41755": {
+  "en": "Your Language and Text size choices, whether you turned off the walk's debug screen or its list of keys, and the spots you keep for the novels' pictures are saved in this browser only, so the site remembers them next time. None of it leaves your device, unless you send the spots to GitHub yourself.",
+  "t": "언어와 글자 크기 설정, 산책의 디버그 화면이나 키 목록을 껐는지, 그리고 소설 그림을 위해 남겨 둔 지점은 다음에도 기억할 수 있도록 이 브라우저에만 저장됩니다. 직접 지점을 GitHub에 보내지 않는 한 기기 밖으로 나가지 않습니다."
  },
  "3dfd8a5e3026": {
   "en": "The lower city of Waterfall",

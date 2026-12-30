@@ -47,10 +47,6 @@
   "en": "Inside Gandew's mountain",
   "t": "داخل جبل غانديو"
  },
- "24f360f55133": {
-  "en": "Your Language and Text size choices, and whether you turned off the walk's debug screen or its list of keys, are saved in this browser only, so the site remembers them next time. They never leave your device.",
-  "t": "اختيارك للغة وحجم النص، وما إذا كنت قد أخفيت شاشة التنقيح أو قائمة المفاتيح في الجولة، تُحفظ في هذا المتصفح فقط، ليتذكّرها الموقع في المرة القادمة. وهي لا تغادر جهازك أبدًا."
- },
  "299b04f71055": {
   "en": "Walk through Sanbi",
   "t": "تجوّل في سانبي"
@@ -66,6 +62,10 @@
  "37f3cfb19e9d": {
   "en": "<strong>Two painters, one picture.</strong> One uses the graphics card through WebGL 2. The other is plain Rust, for a computer without one, and it paints every picture on this page.",
   "t": "<strong>رسّامان وصورة واحدة.</strong> الأول يستخدم بطاقة الرسوميات عبر WebGL 2. والثاني Rust خالص، لحاسوب بلا بطاقة، وهو من رسم كل صورة في هذه الصفحة."
+ },
+ "3a3d82e41755": {
+  "en": "Your Language and Text size choices, whether you turned off the walk's debug screen or its list of keys, and the spots you keep for the novels' pictures are saved in this browser only, so the site remembers them next time. None of it leaves your device, unless you send the spots to GitHub yourself.",
+  "t": "اختيارك للغة وحجم النص، وما إذا كنت قد أخفيت شاشة التنقيح أو قائمة المفاتيح في الجولة، والمواضع التي تحتفظ بها لصور الروايات، تُحفظ في هذا المتصفح فقط، ليتذكّرها الموقع في المرة القادمة. ولا يغادر شيء منها جهازك، إلا إذا أرسلت المواضع بنفسك إلى GitHub."
  },
  "3dfd8a5e3026": {
   "en": "The lower city of Waterfall",

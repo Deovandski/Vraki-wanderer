@@ -10,6 +10,7 @@
 //! stays shut.
 
 use crate::castle::{DOORS, Scale};
+use crate::chart::{self, Chart};
 use crate::dice::Dice;
 use crate::geometry::{V2, inside};
 use crate::passage::Passage;
@@ -95,6 +96,7 @@ pub(crate) struct Storey {
     people: Vec<Person>,
     up: Vec<Flight>,
     pub down: Vec<Flight>,
+    chart: Option<Chart>,
     pub dice: Dice,
 }
 
@@ -113,6 +115,7 @@ impl Storey {
             people: vec![],
             up: vec![],
             down: vec![],
+            chart: None,
             dice,
         }
     }
@@ -360,6 +363,7 @@ impl Storey {
             people: self.people,
             marks: self.marks,
             away: self.away,
+            chart: self.chart,
             up: None,
             round: self.round,
             house: Thing {
@@ -478,6 +482,7 @@ impl Roof {
             marks: vec![],
             away,
             up: Some(self.up),
+            chart: None,
             round,
             solids: Solids::new(&[beside(self.core)]),
             house: beside(self.wide),
@@ -720,8 +725,16 @@ fn raise(
         let found = storey.shell(&doors);
         let (up, down) = (!last || roof.is_some(), n > 0);
         match level {
-            Level::Cut(f, wide) => cut(&mut storey, sides, f, *wide, up, down),
-            Level::Plan(s) => plan(&mut storey, sides, s, up, down),
+            Level::Cut(f, wide) => {
+                storey.chart = Some(chart::of_cut(&base, f, *wide));
+                cut(&mut storey, sides, f, *wide, up, down);
+            }
+            Level::Plan(s) => {
+                let rooms = sides.rooms.iter().filter(|c| c.view == s.id);
+                let rooms = rooms.map(|c| (c.id.clone(), c.area.clone())).collect();
+                storey.chart = chart::of_plan(&s.id, &base, rooms);
+                plan(&mut storey, sides, s, up, down);
+            }
         }
         if let Some(roof) = roof {
             // Beside the town, on the other side than the floors.

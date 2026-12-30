@@ -175,6 +175,10 @@
   "en": "Greenbread Farming Guild",
   "t": "Phường nông Greenbread"
  },
+ "3fd64fbc480e": {
+  "en": "The spots are copied. Paste them into the issue.",
+  "t": "Đã sao chép các vị trí. Hãy dán chúng vào issue."
+ },
  "40c6cfeb3972": {
   "en": "Out of %",
   "t": "Ra khỏi %"
@@ -218,6 +222,10 @@
  "5104d7dc9829": {
   "en": "The Alcohol School",
   "t": "Trường Rượu"
+ },
+ "533213f2e382": {
+  "en": "The spots are saved as a file.",
+  "t": "Các vị trí đã được lưu thành tệp."
  },
  "5442e2b64fa0": {
   "en": "GitHub",
@@ -339,6 +347,10 @@
   "en": "The 300kg Club",
   "t": "Câu lạc bộ 300 kg"
  },
+ "770e48ee578f": {
+  "en": "Not set yet",
+  "t": "Chưa đặt"
+ },
  "7749fd698906": {
   "en": "List of keys <kbd class=\"with-keys\">H</kbd>",
   "t": "Danh sách phím <kbd class=\"with-keys\">H</kbd>"
@@ -350,6 +362,10 @@
  "7af0df43a10f": {
   "en": "Fallen Leaf Hostel",
   "t": "Nhà trọ Lá Rụng"
+ },
+ "7be5b22e7a30": {
+  "en": "Kept here",
+  "t": "Đã giữ ở đây"
  },
  "7d688f632cc2": {
   "en": "Miirin's Cookery",
@@ -407,6 +423,10 @@
   "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT license</a>.",
   "t": "Thực hiện bởi <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Mã nguồn theo <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">giấy phép MIT</a>."
  },
+ "8afe72f08c3d": {
+  "en": "The novels’ pictures",
+  "t": "Tranh trong tiểu thuyết"
+ },
  "8b6300d965ca": {
   "en": "The Corkscrew &amp; Shovel",
   "t": "Đồ Khui Rượu &amp; Xẻng"
@@ -422,6 +442,10 @@
  "8c0ab1ecc5c7": {
   "en": "The Dead Wozen",
   "t": "Wozen Chết"
+ },
+ "8c8ad8f01f87": {
+  "en": "Your spots stay in this browser until you hand them over. A picture is a few MB, and comes from GitHub when you press \"Show the picture\".",
+  "t": "Các vị trí của bạn ở lại trong trình duyệt này cho đến khi bạn gửi đi. Mỗi bức tranh nặng vài MB và được tải từ GitHub khi bạn nhấn \"Hiện bức tranh\"."
  },
  "8ccf7349a24f": {
   "en": "Lane",
@@ -474,6 +498,10 @@
  "96db3649f958": {
   "en": "Two-Handed Bowl Inn",
   "t": "Quán trọ Bát Hai Tay"
+ },
+ "97c8e68b446f": {
+  "en": "The Atlas doesn't know yet where this is. Travel to the place you think it is.",
+  "t": "Atlas chưa biết đây là đâu. Hãy đi tới nơi bạn nghĩ là đúng."
  },
  "9af00c62c396": {
   "en": "OutBalls",
@@ -543,6 +571,10 @@
   "en": "Black Mead Inn",
   "t": "Quán trọ Rượu Mật Đen"
  },
+ "a80a7bb1e4db": {
+  "en": "Get off the Big Winga first",
+  "t": "Hãy xuống khỏi Big Winga trước"
+ },
  "a8aea5bab4b3": {
   "en": "Longing for Sun Hotel",
   "t": "Khách sạn Nhớ Nắng"
@@ -611,6 +643,10 @@
   "en": "Pathway Hostel",
   "t": "Nhà trọ Lối Mòn"
  },
+ "b6fd57b43c2c": {
+  "en": "Where would one stand to see what a picture shows? Pick one, walk to the spot, look the same way and keep it. The list says what happens in volumes 1 to 3.",
+  "t": "Phải đứng ở đâu để thấy cảnh trong một bức tranh? Hãy chọn một bức, đi tới vị trí đó, nhìn cùng hướng rồi giữ lại. Danh sách này tiết lộ những gì xảy ra trong tập 1 đến 3."
+ },
  "b7ac1c49db50": {
   "en": "Enlarge",
   "t": "Phóng to"
@@ -631,13 +667,25 @@
   "en": "The world, with a dot for every place. The list below has them all.",
   "t": "Thế giới, với một chấm cho mỗi nơi. Danh sách bên dưới có đủ tất cả."
  },
+ "b9e2dd27765b": {
+  "en": "It could not be fetched. Is there a connection?",
+  "t": "Không tải được. Có kết nối mạng không?"
+ },
  "bad034722d1e": {
   "en": "Butcher",
   "t": "Hàng thịt"
  },
+ "bbc2672cb6a0": {
+  "en": "Copy the spots for the Atlas",
+  "t": "Sao chép các vị trí cho Atlas"
+ },
  "bbfa773e5a63": {
   "en": "Close",
   "t": "Đóng"
+ },
+ "bc3162a57c85": {
+  "en": "The Atlas has no plan of this room, so the spot can't be kept",
+  "t": "Atlas không có sơ đồ của căn phòng này nên không thể giữ vị trí"
  },
  "bc48045d19ea": {
   "en": "Sleepy Jona",
@@ -703,9 +751,17 @@
   "en": "Settings",
   "t": "Cài đặt"
  },
+ "c8286ba3a325": {
+  "en": "The spot is forgotten",
+  "t": "Đã quên vị trí này"
+ },
  "c96d416e3534": {
   "en": "Find a place <input type=\"search\" data-walk=\"find\" autocomplete=\"off\" spellcheck=\"false\">",
   "t": "Tìm một nơi <input type=\"search\" data-walk=\"find\" autocomplete=\"off\" spellcheck=\"false\">"
+ },
+ "c9ccd267c391": {
+  "en": "Volume %",
+  "t": "Tập %"
  },
  "ca9b7e7e1f0d": {
   "en": "Findings",
@@ -726,6 +782,14 @@
  "d0a2b71b903d": {
   "en": "The map of the town, with an arrow where you stand and a dot for every place. The list below has them all.",
   "t": "Bản đồ thành phố, với mũi tên ở chỗ bạn đứng và một chấm cho mỗi nơi. Danh sách bên dưới có đủ tất cả."
+ },
+ "d0ce16bb51ee": {
+  "en": "The spot is kept in this browser",
+  "t": "Vị trí đã được giữ trong trình duyệt này"
+ },
+ "d1728703dc9e": {
+  "en": "The novels’ pictures <kbd class=\"with-keys\">V</kbd>",
+  "t": "Tranh trong tiểu thuyết <kbd class=\"with-keys\">V</kbd>"
  },
  "d29f9d420fd0": {
   "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
@@ -859,6 +923,10 @@
   "en": "Wrong Feet Hostel",
   "t": "Nhà trọ Lộn Chân"
  },
+ "f69572fee87a": {
+  "en": "On the Atlas",
+  "t": "Có trong Atlas"
+ },
  "f6ed6f9e7dd0": {
   "en": "Boat to the other side",
   "t": "Thuyền sang bờ bên kia"
@@ -870,6 +938,10 @@
  "f99d8be996c9": {
   "en": "Pier",
   "t": "Cầu tàu"
+ },
+ "fb0449e88a8c": {
+  "en": "Spots kept here: %",
+  "t": "Số vị trí giữ ở đây: %"
  },
  "fc4a695f02a8": {
   "en": "App",

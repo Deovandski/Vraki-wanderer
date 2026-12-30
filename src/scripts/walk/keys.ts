@@ -3,7 +3,7 @@
 // it is translated with everything else.
 
 export type Held = 'ahead' | 'back' | 'left' | 'right' | 'turnLeft' | 'turnRight' | 'run' | 'up' | 'down';
-export type Pressed = 'winga' | 'menu' | 'map' | 'travel' | 'later' | 'season' | 'report' | 'full' | 'debug' | 'keys' | 'ground' | 'painter' | 'compare';
+export type Pressed = 'winga' | 'menu' | 'map' | 'travel' | 'later' | 'season' | 'report' | 'pictures' | 'keep' | 'over' | 'full' | 'debug' | 'keys' | 'ground' | 'painter' | 'compare';
 
 export interface Line {
   /** The keys, as they are written on a keyboard, by the code a browser has for them. */
@@ -11,6 +11,8 @@ export interface Line {
   says: string;
   /** Works, and shows, only while the debug screen is on. */
   debug?: boolean;
+  /** Works, and is written, on the bar for a picture of the novels. */
+  bar?: boolean;
 }
 
 export const LINES: Line[] = [
@@ -27,6 +29,7 @@ export const LINES: Line[] = [
   { keys: [['T', 'KeyT', 'later']], says: 'An hour later' },
   { keys: [['N', 'KeyN', 'season']], says: 'The next season' },
   { keys: [['R', 'KeyR', 'report']], says: 'Report what you see' },
+  { keys: [['V', 'KeyV', 'pictures']], says: 'The novels’ pictures' },
   { keys: [['Enter', 'Enter', 'full']], says: 'Full screen' },
   { keys: [['F3', 'F3', 'debug']], says: 'Debug screen' },
   { keys: [['H', 'KeyH', 'keys']], says: 'Hide these keys' },
@@ -34,6 +37,8 @@ export const LINES: Line[] = [
   { keys: [['G', 'KeyG', 'ground']], says: 'Map of the engine’s ground', debug: true },
   { keys: [['P', 'KeyP', 'painter']], says: 'Swap the painter', debug: true },
   { keys: [['C', 'KeyC', 'compare']], says: 'Compare the painters', debug: true },
+  { keys: [['K', 'KeyK', 'keep']], says: 'Keep this spot', bar: true },
+  { keys: [['O', 'KeyO', 'over']], says: 'Show the picture', bar: true },
 ];
 
 /** Second keys for the same thing, for hands that look for them there. */

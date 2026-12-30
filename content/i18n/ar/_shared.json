@@ -175,6 +175,10 @@
   "en": "Greenbread Farming Guild",
   "t": "نقابة زراعة الغرينبريد"
  },
+ "3fd64fbc480e": {
+  "en": "The spots are copied. Paste them into the issue.",
+  "t": "نُسخت المواضع. الصقها في البلاغ."
+ },
  "40c6cfeb3972": {
   "en": "Out of %",
   "t": "الخروج من %"
@@ -218,6 +222,10 @@
  "5104d7dc9829": {
   "en": "The Alcohol School",
   "t": "مدرسة الكحول"
+ },
+ "533213f2e382": {
+  "en": "The spots are saved as a file.",
+  "t": "حُفظت المواضع في ملف."
  },
  "5442e2b64fa0": {
   "en": "GitHub",
@@ -339,6 +347,10 @@
   "en": "The 300kg Club",
   "t": "نادي الـ300 كغ"
  },
+ "770e48ee578f": {
+  "en": "Not set yet",
+  "t": "لم يُحدَّد بعد"
+ },
  "7749fd698906": {
   "en": "List of keys <kbd class=\"with-keys\">H</kbd>",
   "t": "قائمة المفاتيح <kbd class=\"with-keys\">H</kbd>"
@@ -350,6 +362,10 @@
  "7af0df43a10f": {
   "en": "Fallen Leaf Hostel",
   "t": "نُزل الورقة الساقطة"
+ },
+ "7be5b22e7a30": {
+  "en": "Kept here",
+  "t": "محفوظ هنا"
  },
  "7d688f632cc2": {
   "en": "Miirin's Cookery",
@@ -407,6 +423,10 @@
   "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT license</a>.",
   "t": "من صنع <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. الشيفرة بموجب <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">ترخيص MIT</a>."
  },
+ "8afe72f08c3d": {
+  "en": "The novels’ pictures",
+  "t": "صور الروايات"
+ },
  "8b6300d965ca": {
   "en": "The Corkscrew &amp; Shovel",
   "t": "المفتاح والمجرفة"
@@ -422,6 +442,10 @@
  "8c0ab1ecc5c7": {
   "en": "The Dead Wozen",
   "t": "الووزن الميت"
+ },
+ "8c8ad8f01f87": {
+  "en": "Your spots stay in this browser until you hand them over. A picture is a few MB, and comes from GitHub when you press \"Show the picture\".",
+  "t": "تبقى مواضعك في هذا المتصفح إلى أن تسلّمها. حجم الصورة بضعة ميغابايت، وتأتي من GitHub عندما تضغط «أظهر الصورة»."
  },
  "8ccf7349a24f": {
   "en": "Lane",
@@ -474,6 +498,10 @@
  "96db3649f958": {
   "en": "Two-Handed Bowl Inn",
   "t": "نُزل الوعاء ذي اليدين"
+ },
+ "97c8e68b446f": {
+  "en": "The Atlas doesn't know yet where this is. Travel to the place you think it is.",
+  "t": "لا يعرف الأطلس بعد أين يقع هذا. سافر إلى المكان الذي تظنه."
  },
  "9af00c62c396": {
   "en": "OutBalls",
@@ -543,6 +571,10 @@
   "en": "Black Mead Inn",
   "t": "نُزل شراب العسل الأسود"
  },
+ "a80a7bb1e4db": {
+  "en": "Get off the Big Winga first",
+  "t": "انزل عن بيغ وينغا أولًا"
+ },
  "a8aea5bab4b3": {
   "en": "Longing for Sun Hotel",
   "t": "فندق الحنين إلى الشمس"
@@ -611,6 +643,10 @@
   "en": "Pathway Hostel",
   "t": "نُزل الممر"
  },
+ "b6fd57b43c2c": {
+  "en": "Where would one stand to see what a picture shows? Pick one, walk to the spot, look the same way and keep it. The list says what happens in volumes 1 to 3.",
+  "t": "أين يقف المرء ليرى ما تُظهره الصورة؟ اختر صورة، وامشِ إلى الموضع، وانظر في الاتجاه نفسه، ثم احتفظ به. تكشف القائمة ما يحدث في المجلدات من 1 إلى 3."
+ },
  "b7ac1c49db50": {
   "en": "Enlarge",
   "t": "تكبير"
@@ -631,13 +667,25 @@
   "en": "The world, with a dot for every place. The list below has them all.",
   "t": "العالم، مع نقطة لكل مكان. القائمة أدناه تضمّها كلها."
  },
+ "b9e2dd27765b": {
+  "en": "It could not be fetched. Is there a connection?",
+  "t": "تعذّر الجلب. هل يوجد اتصال؟"
+ },
  "bad034722d1e": {
   "en": "Butcher",
   "t": "الجزّار"
  },
+ "bbc2672cb6a0": {
+  "en": "Copy the spots for the Atlas",
+  "t": "انسخ المواضع للأطلس"
+ },
  "bbfa773e5a63": {
   "en": "Close",
   "t": "إغلاق"
+ },
+ "bc3162a57c85": {
+  "en": "The Atlas has no plan of this room, so the spot can't be kept",
+  "t": "ليس لدى الأطلس مخطط لهذه الغرفة، لذا لا يمكن حفظ الموضع"
  },
  "bc48045d19ea": {
   "en": "Sleepy Jona",
@@ -703,9 +751,17 @@
   "en": "Settings",
   "t": "الإعدادات"
  },
+ "c8286ba3a325": {
+  "en": "The spot is forgotten",
+  "t": "نُسي الموضع"
+ },
  "c96d416e3534": {
   "en": "Find a place <input type=\"search\" data-walk=\"find\" autocomplete=\"off\" spellcheck=\"false\">",
   "t": "ابحث عن مكان <input type=\"search\" data-walk=\"find\" autocomplete=\"off\" spellcheck=\"false\">"
+ },
+ "c9ccd267c391": {
+  "en": "Volume %",
+  "t": "المجلد %"
  },
  "ca9b7e7e1f0d": {
   "en": "Findings",
@@ -726,6 +782,14 @@
  "d0a2b71b903d": {
   "en": "The map of the town, with an arrow where you stand and a dot for every place. The list below has them all.",
   "t": "خريطة المدينة، مع سهم حيث تقف ونقطة لكل مكان. القائمة أدناه تضمّها كلها."
+ },
+ "d0ce16bb51ee": {
+  "en": "The spot is kept in this browser",
+  "t": "حُفظ الموضع في هذا المتصفح"
+ },
+ "d1728703dc9e": {
+  "en": "The novels’ pictures <kbd class=\"with-keys\">V</kbd>",
+  "t": "صور الروايات <kbd class=\"with-keys\">V</kbd>"
  },
  "d29f9d420fd0": {
   "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
@@ -859,6 +923,10 @@
   "en": "Wrong Feet Hostel",
   "t": "نُزل الأقدام الخاطئة"
  },
+ "f69572fee87a": {
+  "en": "On the Atlas",
+  "t": "في الأطلس"
+ },
  "f6ed6f9e7dd0": {
   "en": "Boat to the other side",
   "t": "قارب إلى الضفة الأخرى"
@@ -870,6 +938,10 @@
  "f99d8be996c9": {
   "en": "Pier",
   "t": "رصيف"
+ },
+ "fb0449e88a8c": {
+  "en": "Spots kept here: %",
+  "t": "المواضع المحفوظة هنا: %"
  },
  "fc4a695f02a8": {
   "en": "App",

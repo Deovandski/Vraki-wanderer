@@ -47,10 +47,6 @@
   "en": "Inside Gandew's mountain",
   "t": "ภายในภูเขาแกนดิว"
  },
- "24f360f55133": {
-  "en": "Your Language and Text size choices, and whether you turned off the walk's debug screen or its list of keys, are saved in this browser only, so the site remembers them next time. They never leave your device.",
-  "t": "ภาษาและขนาดตัวอักษรที่คุณเลือก รวมถึงการที่คุณปิดหน้าจอดีบักหรือรายการปุ่มของการเดินชมไว้หรือไม่ จะบันทึกไว้ในเบราว์เซอร์นี้เท่านั้น เพื่อให้เว็บไซต์จำได้ในครั้งถัดไป ข้อมูลเหล่านี้ไม่ออกจากอุปกรณ์ของคุณเลย"
- },
  "299b04f71055": {
   "en": "Walk through Sanbi",
   "t": "เดินชมซันบี"
@@ -66,6 +62,10 @@
  "37f3cfb19e9d": {
   "en": "<strong>Two painters, one picture.</strong> One uses the graphics card through WebGL 2. The other is plain Rust, for a computer without one, and it paints every picture on this page.",
   "t": "<strong>จิตรกรสองคน ภาพเดียวกัน</strong> คนหนึ่งใช้การ์ดจอผ่าน WebGL 2 อีกคนเป็น Rust ล้วน สำหรับคอมพิวเตอร์ที่ไม่มีการ์ดจอ และเป็นผู้วาดทุกภาพในหน้านี้"
+ },
+ "3a3d82e41755": {
+  "en": "Your Language and Text size choices, whether you turned off the walk's debug screen or its list of keys, and the spots you keep for the novels' pictures are saved in this browser only, so the site remembers them next time. None of it leaves your device, unless you send the spots to GitHub yourself.",
+  "t": "ภาษาและขนาดตัวอักษรที่คุณเลือก การที่คุณปิดหน้าจอดีบักหรือรายการปุ่มของการเดินชมไว้หรือไม่ และจุดที่คุณเก็บไว้สำหรับภาพในนิยาย จะบันทึกไว้ในเบราว์เซอร์นี้เท่านั้น เพื่อให้เว็บไซต์จำได้ในครั้งถัดไป ข้อมูลเหล่านี้ไม่ออกจากอุปกรณ์ของคุณ เว้นแต่คุณจะส่งจุดเหล่านั้นไปยัง GitHub เอง"
  },
  "3dfd8a5e3026": {
   "en": "The lower city of Waterfall",

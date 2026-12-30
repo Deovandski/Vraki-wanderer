@@ -83,9 +83,17 @@
   "en": "Left thumb",
   "t": "左の親指"
  },
+ "9bb0f838a399": {
+  "en": "Keep this spot <kbd class=\"with-keys\">K</kbd>",
+  "t": "この地点を残す <kbd class=\"with-keys\">K</kbd>"
+ },
  "9c30fbb02a8a": {
   "en": "Something looks wrong? Look straight at it and press R, or choose \"Report what you see\" in the menu. That fills in <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">a GitHub issue</a> for you. The page's address always holds the spot where you stand.",
   "t": "おかしなところがありましたか？ まっすぐそれを見て R を押すか、メニューで「見えているものを報告する」を選んでください。<a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">GitHub の issue</a>が自動で記入されます。ページのアドレスには、いつも今立っている場所が入っています。"
+ },
+ "9c8d218ac776": {
+  "en": "The picture from the novel, over the walk",
+  "t": "散歩の上に重ねた小説の絵"
  },
  "9f7aa9843987": {
   "en": "An hour later",
@@ -119,6 +127,10 @@
   "en": "Full screen",
   "t": "全画面"
  },
+ "d1ac6429fde5": {
+  "en": "Forget the spot",
+  "t": "地点を消す"
+ },
  "d2baaa4d97e8": {
   "en": "Big Winga <kbd class=\"with-keys\">B</kbd>",
   "t": "ビッグウィンガ <kbd class=\"with-keys\">B</kbd>"
@@ -127,9 +139,21 @@
   "en": "Hide these keys",
   "t": "キー一覧を隠す"
  },
+ "df322f63d950": {
+  "en": "How much of the picture one sees",
+  "t": "絵の見える濃さ"
+ },
  "e877d7df4a84": {
   "en": "The next season",
   "t": "次の季節"
+ },
+ "e9b450d14bc2": {
+  "en": "Done",
+  "t": "完了"
+ },
+ "f00039ad223e": {
+  "en": "Show the picture <kbd class=\"with-keys\">O</kbd>",
+  "t": "絵を表示 <kbd class=\"with-keys\">O</kbd>"
  },
  "f70d3276c6e6": {
   "en": "Menu, and free the mouse",

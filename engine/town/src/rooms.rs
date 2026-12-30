@@ -7,6 +7,7 @@
 //! What is in a room goes by the name and the kind of the place: an inn has a hearth and tables, a hostel beds, a
 //! workshop a bench. Inns and hostels have stairs up to their guests (`guests.rs`). The Atlas and the World Lore don't say, so all of it is this engine's own rule.
 
+use crate::chart::Chart;
 use crate::dice::Dice;
 use crate::geometry::V2;
 use crate::guests::{Below, STAIRS, upstairs};
@@ -44,6 +45,8 @@ pub struct Room {
     pub marks: Vec<(String, V2)>,
     /// How far from where it really is it lies: the floors over the ground have their place beside the town.
     pub away: V2,
+    /// How the Atlas's plan of it lies in it.
+    pub chart: Option<Chart>,
     /// How high over the street it is, when one looks out from it over the town (`lookouts.rs`).
     pub up: Option<f32>,
     /// Is it round, like a tower?
@@ -403,6 +406,7 @@ pub(crate) fn open(r: &mut Raising<'_>, spots: &[Mark]) -> Vec<Room> {
             people: vec![keeper],
             marks: vec![],
             away: [0.0; 2],
+            chart: None,
             up: None,
             round: false,
             house,

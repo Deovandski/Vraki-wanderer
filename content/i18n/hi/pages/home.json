@@ -47,10 +47,6 @@
   "en": "Inside Gandew's mountain",
   "t": "गैंड्यू पर्वत के अंदर"
  },
- "24f360f55133": {
-  "en": "Your Language and Text size choices, and whether you turned off the walk's debug screen or its list of keys, are saved in this browser only, so the site remembers them next time. They never leave your device.",
-  "t": "आपकी भाषा और टेक्स्ट के आकार की पसंद, और यह कि आपने डीबग स्क्रीन या बटनों की सूची बंद की है या नहीं, सिर्फ़ इसी ब्राउज़र में सहेजे जाते हैं, ताकि साइट अगली बार याद रखे। ये आपके डिवाइस से कभी बाहर नहीं जाते।"
- },
  "299b04f71055": {
   "en": "Walk through Sanbi",
   "t": "सनबी में घूमें"
@@ -66,6 +62,10 @@
  "37f3cfb19e9d": {
   "en": "<strong>Two painters, one picture.</strong> One uses the graphics card through WebGL 2. The other is plain Rust, for a computer without one, and it paints every picture on this page.",
   "t": "<strong>दो चित्रकार, एक तस्वीर।</strong> एक WebGL 2 से ग्राफ़िक्स कार्ड इस्तेमाल करता है। दूसरा शुद्ध Rust है, बिना कार्ड वाले कंप्यूटर के लिए, और इस पेज की हर तस्वीर वही बनाता है।"
+ },
+ "3a3d82e41755": {
+  "en": "Your Language and Text size choices, whether you turned off the walk's debug screen or its list of keys, and the spots you keep for the novels' pictures are saved in this browser only, so the site remembers them next time. None of it leaves your device, unless you send the spots to GitHub yourself.",
+  "t": "आपकी भाषा और टेक्स्ट के आकार की पसंद, यह कि आपने डीबग स्क्रीन या बटनों की सूची बंद की है या नहीं, और उपन्यासों की तस्वीरों के लिए आपकी रखी जगहें सिर्फ़ इसी ब्राउज़र में सहेजी जाती हैं, ताकि साइट अगली बार याद रखे। इनमें से कुछ भी आपके डिवाइस से बाहर नहीं जाता, जब तक आप ख़ुद जगहें GitHub को न भेजें।"
  },
  "3dfd8a5e3026": {
   "en": "The lower city of Waterfall",

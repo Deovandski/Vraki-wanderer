@@ -83,9 +83,17 @@
   "en": "Left thumb",
   "t": "Ngón cái trái"
  },
+ "9bb0f838a399": {
+  "en": "Keep this spot <kbd class=\"with-keys\">K</kbd>",
+  "t": "Giữ vị trí này <kbd class=\"with-keys\">K</kbd>"
+ },
  "9c30fbb02a8a": {
   "en": "Something looks wrong? Look straight at it and press R, or choose \"Report what you see\" in the menu. That fills in <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">a GitHub issue</a> for you. The page's address always holds the spot where you stand.",
   "t": "Có gì trông không đúng? Hãy nhìn thẳng vào nó rồi nhấn R, hoặc chọn \"Báo lại điều bạn thấy\" trong menu. Việc đó điền sẵn <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">một issue trên GitHub</a> cho bạn. Địa chỉ của trang luôn giữ chỗ bạn đang đứng."
+ },
+ "9c8d218ac776": {
+  "en": "The picture from the novel, over the walk",
+  "t": "Bức tranh trong tiểu thuyết, phủ lên chuyến đi"
  },
  "9f7aa9843987": {
   "en": "An hour later",
@@ -119,6 +127,10 @@
   "en": "Full screen",
   "t": "Toàn màn hình"
  },
+ "d1ac6429fde5": {
+  "en": "Forget the spot",
+  "t": "Quên vị trí này"
+ },
  "d2baaa4d97e8": {
   "en": "Big Winga <kbd class=\"with-keys\">B</kbd>",
   "t": "Big Winga <kbd class=\"with-keys\">B</kbd>"
@@ -127,9 +139,21 @@
   "en": "Hide these keys",
   "t": "Ẩn các phím này"
  },
+ "df322f63d950": {
+  "en": "How much of the picture one sees",
+  "t": "Bức tranh hiện rõ đến mức nào"
+ },
  "e877d7df4a84": {
   "en": "The next season",
   "t": "Mùa tiếp theo"
+ },
+ "e9b450d14bc2": {
+  "en": "Done",
+  "t": "Xong"
+ },
+ "f00039ad223e": {
+  "en": "Show the picture <kbd class=\"with-keys\">O</kbd>",
+  "t": "Hiện bức tranh <kbd class=\"with-keys\">O</kbd>"
  },
  "f70d3276c6e6": {
   "en": "Menu, and free the mouse",

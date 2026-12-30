@@ -83,9 +83,17 @@
   "en": "Left thumb",
   "t": "Pouce gauche"
  },
+ "9bb0f838a399": {
+  "en": "Keep this spot <kbd class=\"with-keys\">K</kbd>",
+  "t": "Garder cet endroit <kbd class=\"with-keys\">K</kbd>"
+ },
  "9c30fbb02a8a": {
   "en": "Something looks wrong? Look straight at it and press R, or choose \"Report what you see\" in the menu. That fills in <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">a GitHub issue</a> for you. The page's address always holds the spot where you stand.",
   "t": "Quelque chose cloche ? Regardez-le bien en face et appuyez sur R, ou choisissez « Signaler ce que vous voyez » dans le menu. Cela remplit <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">un ticket GitHub</a> pour vous. L’adresse de la page contient toujours l’endroit où vous êtes."
+ },
+ "9c8d218ac776": {
+  "en": "The picture from the novel, over the walk",
+  "t": "L’image du roman, par-dessus la balade"
  },
  "9f7aa9843987": {
   "en": "An hour later",
@@ -119,6 +127,10 @@
   "en": "Full screen",
   "t": "Plein écran"
  },
+ "d1ac6429fde5": {
+  "en": "Forget the spot",
+  "t": "Oublier l’endroit"
+ },
  "d2baaa4d97e8": {
   "en": "Big Winga <kbd class=\"with-keys\">B</kbd>",
   "t": "Big Winga <kbd class=\"with-keys\">B</kbd>"
@@ -127,9 +139,21 @@
   "en": "Hide these keys",
   "t": "Masquer ces touches"
  },
+ "df322f63d950": {
+  "en": "How much of the picture one sees",
+  "t": "À quel point on voit l’image"
+ },
  "e877d7df4a84": {
   "en": "The next season",
   "t": "La saison suivante"
+ },
+ "e9b450d14bc2": {
+  "en": "Done",
+  "t": "Terminé"
+ },
+ "f00039ad223e": {
+  "en": "Show the picture <kbd class=\"with-keys\">O</kbd>",
+  "t": "Afficher l’image <kbd class=\"with-keys\">O</kbd>"
  },
  "f70d3276c6e6": {
   "en": "Menu, and free the mouse",

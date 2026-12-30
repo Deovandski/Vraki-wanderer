@@ -42,6 +42,7 @@ const WANTED: [(&str, Which); 13] = [
             "travel.json",
             "calendar.json",
             "zones.json",
+            "waypoints.json",
         ]),
     ),
 ];

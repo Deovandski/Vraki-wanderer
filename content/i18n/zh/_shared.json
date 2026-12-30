@@ -175,6 +175,10 @@
   "en": "Greenbread Farming Guild",
   "t": "格林布雷德农耕公会"
  },
+ "3fd64fbc480e": {
+  "en": "The spots are copied. Paste them into the issue.",
+  "t": "位置已复制。请把它们粘贴到 issue 里。"
+ },
  "40c6cfeb3972": {
   "en": "Out of %",
   "t": "离开%"
@@ -218,6 +222,10 @@
  "5104d7dc9829": {
   "en": "The Alcohol School",
   "t": "酒学校"
+ },
+ "533213f2e382": {
+  "en": "The spots are saved as a file.",
+  "t": "位置已保存为文件。"
  },
  "5442e2b64fa0": {
   "en": "GitHub",
@@ -339,6 +347,10 @@
   "en": "The 300kg Club",
   "t": "300 公斤俱乐部"
  },
+ "770e48ee578f": {
+  "en": "Not set yet",
+  "t": "尚未设定"
+ },
  "7749fd698906": {
   "en": "List of keys <kbd class=\"with-keys\">H</kbd>",
   "t": "按键列表 <kbd class=\"with-keys\">H</kbd>"
@@ -350,6 +362,10 @@
  "7af0df43a10f": {
   "en": "Fallen Leaf Hostel",
   "t": "落叶旅舍"
+ },
+ "7be5b22e7a30": {
+  "en": "Kept here",
+  "t": "已保留在这里"
  },
  "7d688f632cc2": {
   "en": "Miirin's Cookery",
@@ -407,6 +423,10 @@
   "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT license</a>.",
   "t": "由 <a href=\"https://github.com/Deovandski\">Deovandski</a> 制作。© 2026 Deovandski Skibinski Junior。代码采用 <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT 许可</a>。"
  },
+ "8afe72f08c3d": {
+  "en": "The novels’ pictures",
+  "t": "小说插图"
+ },
  "8b6300d965ca": {
   "en": "The Corkscrew &amp; Shovel",
   "t": "开瓶器与铲子"
@@ -422,6 +442,10 @@
  "8c0ab1ecc5c7": {
   "en": "The Dead Wozen",
   "t": "死沃增"
+ },
+ "8c8ad8f01f87": {
+  "en": "Your spots stay in this browser until you hand them over. A picture is a few MB, and comes from GitHub when you press \"Show the picture\".",
+  "t": "你的位置会留在这个浏览器里，直到你把它们交出去。一张插图有几 MB，按下“显示插图”时从 GitHub 载入。"
  },
  "8ccf7349a24f": {
   "en": "Lane",
@@ -474,6 +498,10 @@
  "96db3649f958": {
   "en": "Two-Handed Bowl Inn",
   "t": "双耳碗旅馆"
+ },
+ "97c8e68b446f": {
+  "en": "The Atlas doesn't know yet where this is. Travel to the place you think it is.",
+  "t": "Atlas 还不知道这是哪里。请前往你认为的地方。"
  },
  "9af00c62c396": {
   "en": "OutBalls",
@@ -543,6 +571,10 @@
   "en": "Black Mead Inn",
   "t": "黑蜜酒旅馆"
  },
+ "a80a7bb1e4db": {
+  "en": "Get off the Big Winga first",
+  "t": "请先从大温加上下来"
+ },
  "a8aea5bab4b3": {
   "en": "Longing for Sun Hotel",
   "t": "盼阳酒店"
@@ -611,6 +643,10 @@
   "en": "Pathway Hostel",
   "t": "小径旅舍"
  },
+ "b6fd57b43c2c": {
+  "en": "Where would one stand to see what a picture shows? Pick one, walk to the spot, look the same way and keep it. The list says what happens in volumes 1 to 3.",
+  "t": "要站在哪里，才能看到插图里的景象？选一张，走到那个位置，朝同样的方向看，然后保留下来。列表会透露第1至3卷的情节。"
+ },
  "b7ac1c49db50": {
   "en": "Enlarge",
   "t": "放大"
@@ -631,13 +667,25 @@
   "en": "The world, with a dot for every place. The list below has them all.",
   "t": "世界地图，每个地方有一个圆点。下面的列表包含所有地方。"
  },
+ "b9e2dd27765b": {
+  "en": "It could not be fetched. Is there a connection?",
+  "t": "无法载入。有网络连接吗？"
+ },
  "bad034722d1e": {
   "en": "Butcher",
   "t": "肉铺"
  },
+ "bbc2672cb6a0": {
+  "en": "Copy the spots for the Atlas",
+  "t": "为 Atlas 复制这些位置"
+ },
  "bbfa773e5a63": {
   "en": "Close",
   "t": "关闭"
+ },
+ "bc3162a57c85": {
+  "en": "The Atlas has no plan of this room, so the spot can't be kept",
+  "t": "Atlas 没有这个房间的平面图，所以无法保留这个位置"
  },
  "bc48045d19ea": {
   "en": "Sleepy Jona",
@@ -703,9 +751,17 @@
   "en": "Settings",
   "t": "设置"
  },
+ "c8286ba3a325": {
+  "en": "The spot is forgotten",
+  "t": "位置已忘记"
+ },
  "c96d416e3534": {
   "en": "Find a place <input type=\"search\" data-walk=\"find\" autocomplete=\"off\" spellcheck=\"false\">",
   "t": "查找地点 <input type=\"search\" data-walk=\"find\" autocomplete=\"off\" spellcheck=\"false\">"
+ },
+ "c9ccd267c391": {
+  "en": "Volume %",
+  "t": "第%卷"
  },
  "ca9b7e7e1f0d": {
   "en": "Findings",
@@ -726,6 +782,14 @@
  "d0a2b71b903d": {
   "en": "The map of the town, with an arrow where you stand and a dot for every place. The list below has them all.",
   "t": "城镇地图，箭头是你所在的位置，每个地点有一个圆点。下面的列表包含所有地点。"
+ },
+ "d0ce16bb51ee": {
+  "en": "The spot is kept in this browser",
+  "t": "位置已保留在这个浏览器里"
+ },
+ "d1728703dc9e": {
+  "en": "The novels’ pictures <kbd class=\"with-keys\">V</kbd>",
+  "t": "小说插图 <kbd class=\"with-keys\">V</kbd>"
  },
  "d29f9d420fd0": {
   "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
@@ -859,6 +923,10 @@
   "en": "Wrong Feet Hostel",
   "t": "错脚旅舍"
  },
+ "f69572fee87a": {
+  "en": "On the Atlas",
+  "t": "已在 Atlas 上"
+ },
  "f6ed6f9e7dd0": {
   "en": "Boat to the other side",
   "t": "乘船到对岸"
@@ -870,6 +938,10 @@
  "f99d8be996c9": {
   "en": "Pier",
   "t": "栈桥"
+ },
+ "fb0449e88a8c": {
+  "en": "Spots kept here: %",
+  "t": "保留在这里的位置：%"
  },
  "fc4a695f02a8": {
   "en": "App",

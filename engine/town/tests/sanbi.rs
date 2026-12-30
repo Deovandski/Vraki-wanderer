@@ -8,7 +8,7 @@ use atlas::{
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::Arc;
-use town::{Country, Kind, Shape, Stand, Thing, Town, raise};
+use town::{Country, Kind, Pin, Shape, Stand, Thing, Town, V2, raise};
 
 fn read(file: &str) -> String {
     let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
@@ -430,4 +430,50 @@ fn lamps_stand_where_the_atlas_has_them() {
         }
     }
     assert!(seen[0] > 500 && seen[1] > 20, "{seen:?}");
+}
+
+/// Every spot of Sanbi that somebody could take a picture from has the Atlas's own numbers, and they lead back to it.
+#[test]
+fn a_spot_in_the_atlas_s_numbers_is_the_same_spot() {
+    let town = sanbi(&read("drafts/layouts/sanbi.json"), &country());
+    let far = |a: V2, b: V2| (a[0] - b[0]).hypot(a[1] - b[1]);
+    let same = |p: V2| {
+        let pin = town.pin(p.map(f64::from)).unwrap();
+        assert!(far(town.unpin(&pin).unwrap(), p) < 0.05, "{pin:?}");
+        pin
+    };
+    assert_eq!(same(town.start.0).view, "sanbi");
+    // Inside the castle's walls it is the plan of the grounds, whose house has its middle at 320, 138.
+    let grounds = town.grounds.as_ref().unwrap();
+    let pin = |view: &str, room: Option<&str>, at| Pin {
+        view: view.into(),
+        room: room.map(String::from),
+        at,
+    };
+    let lawn = town
+        .unpin(&pin(&grounds.view, None, [120.0, 200.0]))
+        .unwrap();
+    assert!(town.holds(lawn));
+    assert_eq!(same(lawn).view, "sanbi-castle-grounds");
+    // In its rooms it is the plan of the floor, and the room has its name.
+    for (view, room, at) in [
+        ("sanbi-castle-2", "monarchy-office", [510.0, 250.0]),
+        ("sanbi-castle-2", "king-maids-office", [510.0, 142.0]),
+        ("sanbi-castle-1", "kitchen", [500.0, 142.0]),
+    ] {
+        let there = town.unpin(&pin(view, Some(room), at)).unwrap();
+        let back = same(there);
+        assert_eq!(
+            (back.view.as_str(), back.room.as_deref()),
+            (view, Some(room))
+        );
+        assert!((back.at[0] - at[0]).abs() + (back.at[1] - at[1]).abs() < 0.2);
+        assert!(town.enter_view(&back).is_some());
+    }
+    // An embassy is cut open: the Atlas has which floor, and how far to the right.
+    let floor = pin("embassy", Some("floor-3"), [300.0, 276.0]);
+    let there = town.unpin(&floor).unwrap();
+    assert_eq!(town.pin(there.map(f64::from)).unwrap().room, floor.room);
+    // Nobody can stand in a view of another place.
+    assert_eq!(town.unpin(&pin("tolerideme-castle", None, [0.0; 2])), None);
 }

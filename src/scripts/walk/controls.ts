@@ -77,7 +77,7 @@ export class Controls {
   }
 
   private down(e: PointerEvent): void {
-    if (!this.o.on() || (e.target as Element).closest('button, a, dialog')) return;
+    if (!this.o.on() || (e.target as Element).closest('button, a, input, dialog')) return;
     const box = this.o.stage.getBoundingClientRect();
     if (e.pointerType === 'mouse') {
       if (e.button !== 0) return;

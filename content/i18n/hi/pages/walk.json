@@ -83,9 +83,17 @@
   "en": "Left thumb",
   "t": "बायाँ अँगूठा"
  },
+ "9bb0f838a399": {
+  "en": "Keep this spot <kbd class=\"with-keys\">K</kbd>",
+  "t": "यह जगह रखें <kbd class=\"with-keys\">K</kbd>"
+ },
  "9c30fbb02a8a": {
   "en": "Something looks wrong? Look straight at it and press R, or choose \"Report what you see\" in the menu. That fills in <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">a GitHub issue</a> for you. The page's address always holds the spot where you stand.",
   "t": "कुछ ग़लत दिख रहा है? सीधे उसकी ओर देखें और R दबाएँ, या मेनू में \"जो दिख रहा है उसकी सूचना दें\" चुनें। इससे आपके लिए <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">GitHub इश्यू</a> भर जाता है। पेज के पते में हमेशा वह जगह होती है जहाँ आप खड़े हैं।"
+ },
+ "9c8d218ac776": {
+  "en": "The picture from the novel, over the walk",
+  "t": "उपन्यास की तस्वीर, सैर के ऊपर"
  },
  "9f7aa9843987": {
   "en": "An hour later",
@@ -119,6 +127,10 @@
   "en": "Full screen",
   "t": "पूरी स्क्रीन"
  },
+ "d1ac6429fde5": {
+  "en": "Forget the spot",
+  "t": "जगह भूल जाएँ"
+ },
  "d2baaa4d97e8": {
   "en": "Big Winga <kbd class=\"with-keys\">B</kbd>",
   "t": "बिग विंगा <kbd class=\"with-keys\">B</kbd>"
@@ -127,9 +139,21 @@
   "en": "Hide these keys",
   "t": "ये बटन छिपाएँ"
  },
+ "df322f63d950": {
+  "en": "How much of the picture one sees",
+  "t": "तस्वीर कितनी दिखे"
+ },
  "e877d7df4a84": {
   "en": "The next season",
   "t": "अगली ऋतु"
+ },
+ "e9b450d14bc2": {
+  "en": "Done",
+  "t": "हो गया"
+ },
+ "f00039ad223e": {
+  "en": "Show the picture <kbd class=\"with-keys\">O</kbd>",
+  "t": "तस्वीर दिखाएँ <kbd class=\"with-keys\">O</kbd>"
  },
  "f70d3276c6e6": {
   "en": "Menu, and free the mouse",

@@ -175,6 +175,10 @@
   "en": "Greenbread Farming Guild",
   "t": "Persatuan Tani Greenbread"
  },
+ "3fd64fbc480e": {
+  "en": "The spots are copied. Paste them into the issue.",
+  "t": "Titik sudah disalin. Tampalkan ke dalam issue."
+ },
  "40c6cfeb3972": {
   "en": "Out of %",
   "t": "Keluar dari %"
@@ -218,6 +222,10 @@
  "5104d7dc9829": {
   "en": "The Alcohol School",
   "t": "Sekolah Alkohol"
+ },
+ "533213f2e382": {
+  "en": "The spots are saved as a file.",
+  "t": "Titik disimpan sebagai fail."
  },
  "5442e2b64fa0": {
   "en": "GitHub",
@@ -339,6 +347,10 @@
   "en": "The 300kg Club",
   "t": "Kelab 300 kg"
  },
+ "770e48ee578f": {
+  "en": "Not set yet",
+  "t": "Belum ditetapkan"
+ },
  "7749fd698906": {
   "en": "List of keys <kbd class=\"with-keys\">H</kbd>",
   "t": "Senarai kekunci <kbd class=\"with-keys\">H</kbd>"
@@ -350,6 +362,10 @@
  "7af0df43a10f": {
   "en": "Fallen Leaf Hostel",
   "t": "Asrama Daun Gugur"
+ },
+ "7be5b22e7a30": {
+  "en": "Kept here",
+  "t": "Disimpan di sini"
  },
  "7d688f632cc2": {
   "en": "Miirin's Cookery",
@@ -407,6 +423,10 @@
   "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT license</a>.",
   "t": "Dibuat oleh <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Kod di bawah <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">lesen MIT</a>."
  },
+ "8afe72f08c3d": {
+  "en": "The novels’ pictures",
+  "t": "Gambar-gambar novel"
+ },
  "8b6300d965ca": {
   "en": "The Corkscrew &amp; Shovel",
   "t": "Pembuka Botol &amp; Sekop"
@@ -422,6 +442,10 @@
  "8c0ab1ecc5c7": {
   "en": "The Dead Wozen",
   "t": "Wozen Mati"
+ },
+ "8c8ad8f01f87": {
+  "en": "Your spots stay in this browser until you hand them over. A picture is a few MB, and comes from GitHub when you press \"Show the picture\".",
+  "t": "Titik anda kekal dalam pelayar ini sehingga anda menyerahkannya. Satu gambar bersaiz beberapa MB, dan diambil dari GitHub apabila anda menekan \"Tunjukkan gambar\"."
  },
  "8ccf7349a24f": {
   "en": "Lane",
@@ -474,6 +498,10 @@
  "96db3649f958": {
   "en": "Two-Handed Bowl Inn",
   "t": "Rumah Tumpangan Mangkuk Dua Tangan"
+ },
+ "97c8e68b446f": {
+  "en": "The Atlas doesn't know yet where this is. Travel to the place you think it is.",
+  "t": "Atlas belum tahu di mana tempat ini. Pergilah ke tempat yang anda fikir betul."
  },
  "9af00c62c396": {
   "en": "OutBalls",
@@ -543,6 +571,10 @@
   "en": "Black Mead Inn",
   "t": "Rumah Tumpangan Mead Hitam"
  },
+ "a80a7bb1e4db": {
+  "en": "Get off the Big Winga first",
+  "t": "Turun dari Big Winga dahulu"
+ },
  "a8aea5bab4b3": {
   "en": "Longing for Sun Hotel",
   "t": "Hotel Rindu Matahari"
@@ -611,6 +643,10 @@
   "en": "Pathway Hostel",
   "t": "Asrama Denai"
  },
+ "b6fd57b43c2c": {
+  "en": "Where would one stand to see what a picture shows? Pick one, walk to the spot, look the same way and keep it. The list says what happens in volumes 1 to 3.",
+  "t": "Di manakah seseorang perlu berdiri untuk melihat apa yang ditunjukkan sesebuah gambar? Pilih satu, jalan ke titik itu, pandang ke arah yang sama dan simpannya. Senarai ini menceritakan apa yang berlaku dalam jilid 1 hingga 3."
+ },
  "b7ac1c49db50": {
   "en": "Enlarge",
   "t": "Besarkan"
@@ -631,13 +667,25 @@
   "en": "The world, with a dot for every place. The list below has them all.",
   "t": "Dunia ini, dengan titik bagi setiap tempat. Senarai di bawah memuatkan semuanya."
  },
+ "b9e2dd27765b": {
+  "en": "It could not be fetched. Is there a connection?",
+  "t": "Tidak dapat diambil. Adakah sambungan tersedia?"
+ },
  "bad034722d1e": {
   "en": "Butcher",
   "t": "Penjual daging"
  },
+ "bbc2672cb6a0": {
+  "en": "Copy the spots for the Atlas",
+  "t": "Salin titik untuk Atlas"
+ },
  "bbfa773e5a63": {
   "en": "Close",
   "t": "Tutup"
+ },
+ "bc3162a57c85": {
+  "en": "The Atlas has no plan of this room, so the spot can't be kept",
+  "t": "Atlas tiada pelan bilik ini, jadi titiknya tidak boleh disimpan"
  },
  "bc48045d19ea": {
   "en": "Sleepy Jona",
@@ -703,9 +751,17 @@
   "en": "Settings",
   "t": "Tetapan"
  },
+ "c8286ba3a325": {
+  "en": "The spot is forgotten",
+  "t": "Titik ini dilupakan"
+ },
  "c96d416e3534": {
   "en": "Find a place <input type=\"search\" data-walk=\"find\" autocomplete=\"off\" spellcheck=\"false\">",
   "t": "Cari tempat <input type=\"search\" data-walk=\"find\" autocomplete=\"off\" spellcheck=\"false\">"
+ },
+ "c9ccd267c391": {
+  "en": "Volume %",
+  "t": "Jilid %"
  },
  "ca9b7e7e1f0d": {
   "en": "Findings",
@@ -726,6 +782,14 @@
  "d0a2b71b903d": {
   "en": "The map of the town, with an arrow where you stand and a dot for every place. The list below has them all.",
   "t": "Peta bandar, dengan anak panah di tempat anda berdiri dan titik bagi setiap tempat. Senarai di bawah memuatkan semuanya."
+ },
+ "d0ce16bb51ee": {
+  "en": "The spot is kept in this browser",
+  "t": "Titik ini disimpan dalam pelayar ini"
+ },
+ "d1728703dc9e": {
+  "en": "The novels’ pictures <kbd class=\"with-keys\">V</kbd>",
+  "t": "Gambar-gambar novel <kbd class=\"with-keys\">V</kbd>"
  },
  "d29f9d420fd0": {
   "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
@@ -859,6 +923,10 @@
   "en": "Wrong Feet Hostel",
   "t": "Asrama Kaki Salah"
  },
+ "f69572fee87a": {
+  "en": "On the Atlas",
+  "t": "Dalam Atlas"
+ },
  "f6ed6f9e7dd0": {
   "en": "Boat to the other side",
   "t": "Bot ke seberang"
@@ -870,6 +938,10 @@
  "f99d8be996c9": {
   "en": "Pier",
   "t": "Jeti"
+ },
+ "fb0449e88a8c": {
+  "en": "Spots kept here: %",
+  "t": "Titik yang disimpan di sini: %"
  },
  "fc4a695f02a8": {
   "en": "App",

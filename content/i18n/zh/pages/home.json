@@ -19,6 +19,10 @@
   "en": "The Skin Peeler Geyser",
   "t": "剥皮间歇泉"
  },
+ "133260d05e0b": {
+  "en": "The cooking school of Forway",
+  "t": "福威的烹饪学校"
+ },
  "13c114aa530d": {
   "en": "A long house with cogs of wood on its front, and people at a table full of cakes that are shaped like fingers",
   "t": "一座长长的房子，正面装着木齿轮，人们围在一张摆满手指形蛋糕的桌子旁"
@@ -103,6 +107,10 @@
   "en": "A wooden statue as high as a tower, of an ape with a young palm in its hand, and small brown Bruntos in the garden of a white house",
   "t": "一座像塔一样高的木雕像，是一只手拿小棕榈树的猿，白色房子的花园里有矮小的棕色布伦托斯"
  },
+ "5ceb68b1aa51": {
+  "en": "Small white houses with red roofs around a square, each with a big wooden vat and a table full of mugs of beer",
+  "t": "广场四周是红屋顶的白色小房子，每座房前都有一个大木桶和一张摆满啤酒杯的桌子"
+ },
  "5e0473f0d205": {
   "en": "Two high spires of red stone that throw hot water into the air, in a pond with yellow steps",
   "t": "两座高高的红色石尖把热水喷向空中，立在有黄色台阶的水池里"
@@ -118,6 +126,10 @@
  "621aeee3bb59": {
   "en": "The Finger Cake Factory of Waterfall",
   "t": "沃特福尔的手指蛋糕工厂"
+ },
+ "657f5fbca20b": {
+  "en": "A long house behind a fence with the sign of a pot, pupils in front of a teacher, and pots that steam over fires",
+  "t": "栅栏后面的一座长房子，挂着画有锅的招牌，学生站在老师面前，几口锅在火上冒着热气"
  },
  "66735ce6be30": {
   "en": "See the maps in Vraki Atlas",
@@ -139,6 +151,10 @@
   "en": "Why it is built this way",
   "t": "为什么这样构建"
  },
+ "79151b89b4ae": {
+  "en": "The Alcohol District of Tolerideme",
+  "t": "托勒里德梅的酒区"
+ },
  "79aebfefbb66": {
   "en": "How the engine works",
   "t": "引擎如何运作"
@@ -158,6 +174,10 @@
  "860fa4fb3f40": {
   "en": "Tolerideme",
   "t": "托勒里德梅"
+ },
+ "89fc3586b1d7": {
+  "en": "A half-built ship with bare ribs on a quay, beside a ship with two masts and a crane, and the sea behind them",
+  "t": "码头上一艘造了一半、肋骨外露的船，旁边是一艘双桅船和一台起重机，后面是大海"
  },
  "8aaa0f7ec97e": {
   "en": "The engine is written in Rust, from the ground up. It's here to be looked at too: the design, the decisions and the code are all in the open.",
@@ -234,6 +254,10 @@
  "d2054e58211e": {
   "en": "A wide street in a cavern, with lit windows on both sides and spikes of rock on the roof high above",
   "t": "洞窟中的一条宽阔街道，两侧窗户透着灯光，高高的洞顶上垂着石锥"
+ },
+ "d4179320856b": {
+  "en": "The dockyard of Sanbi",
+  "t": "桑比船坞"
  },
  "d41b77319fdc": {
   "en": "A round hall inside the mountain of Gandew, with galleries and an elevator in the middle",

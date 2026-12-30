@@ -19,6 +19,10 @@
   "en": "The Skin Peeler Geyser",
   "t": "Mạch nước phun Lột Da"
  },
+ "133260d05e0b": {
+  "en": "The cooking school of Forway",
+  "t": "Trường nấu ăn của Forway"
+ },
  "13c114aa530d": {
   "en": "A long house with cogs of wood on its front, and people at a table full of cakes that are shaped like fingers",
   "t": "Một ngôi nhà dài có những bánh răng bằng gỗ ở mặt trước, và mọi người bên chiếc bàn đầy bánh hình ngón tay"
@@ -103,6 +107,10 @@
   "en": "A wooden statue as high as a tower, of an ape with a young palm in its hand, and small brown Bruntos in the garden of a white house",
   "t": "Một bức tượng gỗ cao như ngọn tháp, hình một con vượn cầm cây cọ non trong tay, và những Bruntos nhỏ màu nâu trong vườn của một ngôi nhà trắng"
  },
+ "5ceb68b1aa51": {
+  "en": "Small white houses with red roofs around a square, each with a big wooden vat and a table full of mugs of beer",
+  "t": "Những ngôi nhà trắng nhỏ mái đỏ quanh một quảng trường, trước mỗi nhà có một thùng gỗ lớn và một chiếc bàn đầy cốc bia"
+ },
  "5e0473f0d205": {
   "en": "Two high spires of red stone that throw hot water into the air, in a pond with yellow steps",
   "t": "Hai ngọn tháp cao bằng đá đỏ phun nước nóng lên không trung, giữa một hồ nước có những bậc màu vàng"
@@ -118,6 +126,10 @@
  "621aeee3bb59": {
   "en": "The Finger Cake Factory of Waterfall",
   "t": "Xưởng Finger Cake của Waterfall"
+ },
+ "657f5fbca20b": {
+  "en": "A long house behind a fence with the sign of a pot, pupils in front of a teacher, and pots that steam over fires",
+  "t": "Một ngôi nhà dài sau hàng rào có tấm biển vẽ chiếc nồi, học trò đứng trước thầy giáo, và những chiếc nồi bốc hơi trên lửa"
  },
  "66735ce6be30": {
   "en": "See the maps in Vraki Atlas",
@@ -139,6 +151,10 @@
   "en": "Why it is built this way",
   "t": "Vì sao nó được xây dựng như vậy"
  },
+ "79151b89b4ae": {
+  "en": "The Alcohol District of Tolerideme",
+  "t": "Khu Rượu của Tolerideme"
+ },
  "79aebfefbb66": {
   "en": "How the engine works",
   "t": "Engine hoạt động như thế nào"
@@ -158,6 +174,10 @@
  "860fa4fb3f40": {
   "en": "Tolerideme",
   "t": "Tolerideme"
+ },
+ "89fc3586b1d7": {
+  "en": "A half-built ship with bare ribs on a quay, beside a ship with two masts and a crane, and the sea behind them",
+  "t": "Một con tàu đóng dở để lộ khung sườn trên bến, bên cạnh một con tàu hai cột buồm và một cần cẩu, phía sau là biển"
  },
  "8aaa0f7ec97e": {
   "en": "The engine is written in Rust, from the ground up. It's here to be looked at too: the design, the decisions and the code are all in the open.",
@@ -234,6 +254,10 @@
  "d2054e58211e": {
   "en": "A wide street in a cavern, with lit windows on both sides and spikes of rock on the roof high above",
   "t": "Một con phố rộng trong hang động, cửa sổ sáng đèn ở hai bên và những mũi đá nhọn trên trần cao phía trên"
+ },
+ "d4179320856b": {
+  "en": "The dockyard of Sanbi",
+  "t": "Xưởng đóng tàu Sanbi"
  },
  "d41b77319fdc": {
   "en": "A round hall inside the mountain of Gandew, with galleries and an elevator in the middle",

@@ -19,6 +19,10 @@
   "en": "The Skin Peeler Geyser",
   "t": "살갗 벗기는 간헐천"
  },
+ "133260d05e0b": {
+  "en": "The cooking school of Forway",
+  "t": "포웨이의 요리 학교"
+ },
  "13c114aa530d": {
   "en": "A long house with cogs of wood on its front, and people at a table full of cakes that are shaped like fingers",
   "t": "정면에 나무 톱니바퀴가 달린 긴 건물. 손가락 모양 케이크가 가득한 탁자 곁에 사람들이 있다"
@@ -103,6 +107,10 @@
   "en": "A wooden statue as high as a tower, of an ape with a young palm in its hand, and small brown Bruntos in the garden of a white house",
   "t": "어린 야자나무를 손에 든 유인원의 탑만큼 높은 나무 조각상과, 하얀 집 정원에 있는 작은 갈색 브룬토스"
  },
+ "5ceb68b1aa51": {
+  "en": "Small white houses with red roofs around a square, each with a big wooden vat and a table full of mugs of beer",
+  "t": "광장을 둘러싼 빨간 지붕의 작은 하얀 집들. 집마다 커다란 나무 통과 맥주잔이 가득한 탁자가 있다"
+ },
  "5e0473f0d205": {
   "en": "Two high spires of red stone that throw hot water into the air, in a pond with yellow steps",
   "t": "노란 단이 있는 못 한가운데에서 뜨거운 물을 하늘로 뿜는 높은 붉은 돌탑 두 개"
@@ -118,6 +126,10 @@
  "621aeee3bb59": {
   "en": "The Finger Cake Factory of Waterfall",
   "t": "워터폴의 핑거 케이크 공장"
+ },
+ "657f5fbca20b": {
+  "en": "A long house behind a fence with the sign of a pot, pupils in front of a teacher, and pots that steam over fires",
+  "t": "울타리 뒤의 긴 건물. 냄비가 그려진 간판이 있고, 선생님 앞에 학생들이 서 있으며, 불 위의 냄비에서 김이 오른다"
  },
  "66735ce6be30": {
   "en": "See the maps in Vraki Atlas",
@@ -139,6 +151,10 @@
   "en": "Why it is built this way",
   "t": "이렇게 만든 이유"
  },
+ "79151b89b4ae": {
+  "en": "The Alcohol District of Tolerideme",
+  "t": "톨레리데메의 술 구역"
+ },
  "79aebfefbb66": {
   "en": "How the engine works",
   "t": "엔진이 작동하는 방식"
@@ -158,6 +174,10 @@
  "860fa4fb3f40": {
   "en": "Tolerideme",
   "t": "톨레리데메"
+ },
+ "89fc3586b1d7": {
+  "en": "A half-built ship with bare ribs on a quay, beside a ship with two masts and a crane, and the sea behind them",
+  "t": "부두 위에 뼈대가 드러난 짓다 만 배. 그 옆에 돛대가 둘인 배와 기중기가 있고, 뒤로는 바다가 보인다"
  },
  "8aaa0f7ec97e": {
   "en": "The engine is written in Rust, from the ground up. It's here to be looked at too: the design, the decisions and the code are all in the open.",
@@ -234,6 +254,10 @@
  "d2054e58211e": {
   "en": "A wide street in a cavern, with lit windows on both sides and spikes of rock on the roof high above",
   "t": "동굴 안의 넓은 거리. 양쪽 창문에 불이 켜져 있고, 높은 천장에는 뾰족한 바위들이 매달려 있다"
+ },
+ "d4179320856b": {
+  "en": "The dockyard of Sanbi",
+  "t": "산비 조선소"
  },
  "d41b77319fdc": {
   "en": "A round hall inside the mountain of Gandew, with galleries and an elevator in the middle",

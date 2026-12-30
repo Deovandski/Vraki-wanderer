@@ -19,6 +19,10 @@
   "en": "The Skin Peeler Geyser",
   "t": "น้ำพุร้อนลอกหนัง"
  },
+ "133260d05e0b": {
+  "en": "The cooking school of Forway",
+  "t": "โรงเรียนทำอาหารของฟอร์เวย์"
+ },
  "13c114aa530d": {
   "en": "A long house with cogs of wood on its front, and people at a table full of cakes that are shaped like fingers",
   "t": "อาคารยาวที่มีเฟืองไม้อยู่ด้านหน้า และผู้คนยืนอยู่ที่โต๊ะซึ่งเต็มไปด้วยเค้กรูปนิ้วมือ"
@@ -103,6 +107,10 @@
   "en": "A wooden statue as high as a tower, of an ape with a young palm in its hand, and small brown Bruntos in the garden of a white house",
   "t": "รูปปั้นไม้สูงเท่าหอคอย เป็นวานรถือต้นปาล์มอ่อนในมือ และบรุนโตสตัวเล็กสีน้ำตาลในสวนของบ้านสีขาว"
  },
+ "5ceb68b1aa51": {
+  "en": "Small white houses with red roofs around a square, each with a big wooden vat and a table full of mugs of beer",
+  "t": "บ้านสีขาวหลังเล็กหลังคาแดงล้อมรอบลาน แต่ละหลังมีถังไม้ใบใหญ่และโต๊ะที่เต็มไปด้วยแก้วเบียร์"
+ },
  "5e0473f0d205": {
   "en": "Two high spires of red stone that throw hot water into the air, in a pond with yellow steps",
   "t": "ยอดหินสีแดงสูงสองยอดพ่นน้ำร้อนขึ้นฟ้า อยู่กลางบ่อน้ำที่มีขั้นบันไดสีเหลือง"
@@ -118,6 +126,10 @@
  "621aeee3bb59": {
   "en": "The Finger Cake Factory of Waterfall",
   "t": "โรงงานฟิงเกอร์เค้กของวอเตอร์ฟอลล์"
+ },
+ "657f5fbca20b": {
+  "en": "A long house behind a fence with the sign of a pot, pupils in front of a teacher, and pots that steam over fires",
+  "t": "อาคารยาวหลังรั้วที่มีป้ายรูปหม้อ นักเรียนยืนอยู่หน้าครู และหม้อบนกองไฟที่มีไอน้ำลอยขึ้น"
  },
  "66735ce6be30": {
   "en": "See the maps in Vraki Atlas",
@@ -139,6 +151,10 @@
   "en": "Why it is built this way",
   "t": "ทำไมจึงสร้างแบบนี้"
  },
+ "79151b89b4ae": {
+  "en": "The Alcohol District of Tolerideme",
+  "t": "เขตแอลกอฮอล์ของโทเลอริดีม"
+ },
  "79aebfefbb66": {
   "en": "How the engine works",
   "t": "เอนจินทำงานอย่างไร"
@@ -158,6 +174,10 @@
  "860fa4fb3f40": {
   "en": "Tolerideme",
   "t": "โทเลอริดีม"
+ },
+ "89fc3586b1d7": {
+  "en": "A half-built ship with bare ribs on a quay, beside a ship with two masts and a crane, and the sea behind them",
+  "t": "เรือที่ต่อไปได้ครึ่งลำเห็นโครงกงเรืออยู่บนท่า ข้าง ๆ มีเรือสองเสากระโดงและปั้นจั่น ด้านหลังเป็นทะเล"
  },
  "8aaa0f7ec97e": {
   "en": "The engine is written in Rust, from the ground up. It's here to be looked at too: the design, the decisions and the code are all in the open.",
@@ -234,6 +254,10 @@
  "d2054e58211e": {
   "en": "A wide street in a cavern, with lit windows on both sides and spikes of rock on the roof high above",
   "t": "ถนนกว้างในถ้ำ มีหน้าต่างเปิดไฟอยู่ทั้งสองข้าง และแท่งหินแหลมห้อยจากเพดานสูงเหนือศีรษะ"
+ },
+ "d4179320856b": {
+  "en": "The dockyard of Sanbi",
+  "t": "อู่เรือซันบี"
  },
  "d41b77319fdc": {
   "en": "A round hall inside the mountain of Gandew, with galleries and an elevator in the middle",

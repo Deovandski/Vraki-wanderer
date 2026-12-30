@@ -19,6 +19,10 @@
   "en": "The Skin Peeler Geyser",
   "t": "الينبوع السالخ"
  },
+ "133260d05e0b": {
+  "en": "The cooking school of Forway",
+  "t": "مدرسة الطبخ في فورواي"
+ },
  "13c114aa530d": {
   "en": "A long house with cogs of wood on its front, and people at a table full of cakes that are shaped like fingers",
   "t": "مبنى طويل على واجهته تروس خشبية، وأناس عند طاولة مليئة بكعك على شكل أصابع"
@@ -103,6 +107,10 @@
   "en": "A wooden statue as high as a tower, of an ape with a young palm in its hand, and small brown Bruntos in the garden of a white house",
   "t": "تمثال خشبي بارتفاع برج لقرد في يده نخلة صغيرة، وبرونتوس بنيون صغار في حديقة بيت أبيض"
  },
+ "5ceb68b1aa51": {
+  "en": "Small white houses with red roofs around a square, each with a big wooden vat and a table full of mugs of beer",
+  "t": "بيوت بيضاء صغيرة بأسقف حمراء حول ساحة، أمام كل منها خابية خشبية كبيرة وطاولة مليئة بأكواب البيرة"
+ },
  "5e0473f0d205": {
   "en": "Two high spires of red stone that throw hot water into the air, in a pond with yellow steps",
   "t": "برجان عاليان من الحجر الأحمر يقذفان الماء الساخن في الهواء، وسط بركة ذات درجات صفراء"
@@ -118,6 +126,10 @@
  "621aeee3bb59": {
   "en": "The Finger Cake Factory of Waterfall",
   "t": "مصنع كعكة الأصابع في ووترفول"
+ },
+ "657f5fbca20b": {
+  "en": "A long house behind a fence with the sign of a pot, pupils in front of a teacher, and pots that steam over fires",
+  "t": "مبنى طويل خلف سياج عليه لافتة بصورة قدر، وتلاميذ أمام معلّم، وقدور يتصاعد منها البخار فوق النار"
  },
  "66735ce6be30": {
   "en": "See the maps in Vraki Atlas",
@@ -139,6 +151,10 @@
   "en": "Why it is built this way",
   "t": "لماذا بُني هكذا"
  },
+ "79151b89b4ae": {
+  "en": "The Alcohol District of Tolerideme",
+  "t": "حي الكحول في توليريديمي"
+ },
  "79aebfefbb66": {
   "en": "How the engine works",
   "t": "كيف يعمل المحرّك"
@@ -158,6 +174,10 @@
  "860fa4fb3f40": {
   "en": "Tolerideme",
   "t": "توليريديمي"
+ },
+ "89fc3586b1d7": {
+  "en": "A half-built ship with bare ribs on a quay, beside a ship with two masts and a crane, and the sea behind them",
+  "t": "سفينة نصف مبنية تظهر أضلاعها على رصيف، بجانب سفينة بصاريتين ورافعة، والبحر خلفها"
  },
  "8aaa0f7ec97e": {
   "en": "The engine is written in Rust, from the ground up. It's here to be looked at too: the design, the decisions and the code are all in the open.",
@@ -234,6 +254,10 @@
  "d2054e58211e": {
   "en": "A wide street in a cavern, with lit windows on both sides and spikes of rock on the roof high above",
   "t": "شارع واسع داخل كهف، نوافذه مضاءة على الجانبين، وتتدلى أشواك من الصخر من السقف العالي"
+ },
+ "d4179320856b": {
+  "en": "The dockyard of Sanbi",
+  "t": "حوض سفن سانبي"
  },
  "d41b77319fdc": {
   "en": "A round hall inside the mountain of Gandew, with galleries and an elevator in the middle",

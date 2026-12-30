@@ -19,6 +19,10 @@
   "en": "The Skin Peeler Geyser",
   "t": "Geiser Pengelupas Kulit"
  },
+ "133260d05e0b": {
+  "en": "The cooking school of Forway",
+  "t": "Sekolah memasak di Forway"
+ },
  "13c114aa530d": {
   "en": "A long house with cogs of wood on its front, and people at a table full of cakes that are shaped like fingers",
   "t": "Sebuah rumah panjang dengan roda gigi kayu di bagian depannya, dan orang-orang di meja yang penuh kue berbentuk jari"
@@ -103,6 +107,10 @@
   "en": "A wooden statue as high as a tower, of an ape with a young palm in its hand, and small brown Bruntos in the garden of a white house",
   "t": "Patung kayu setinggi menara, seekor kera dengan pohon palem muda di tangannya, dan Bruntos kecil berwarna cokelat di taman sebuah rumah putih"
  },
+ "5ceb68b1aa51": {
+  "en": "Small white houses with red roofs around a square, each with a big wooden vat and a table full of mugs of beer",
+  "t": "Rumah-rumah putih kecil beratap merah mengelilingi sebuah alun-alun, masing-masing dengan tong kayu besar dan meja penuh gelas bir"
+ },
  "5e0473f0d205": {
   "en": "Two high spires of red stone that throw hot water into the air, in a pond with yellow steps",
   "t": "Dua menara tinggi dari batu merah yang menyemburkan air panas ke udara, di kolam dengan undakan kuning"
@@ -118,6 +126,10 @@
  "621aeee3bb59": {
   "en": "The Finger Cake Factory of Waterfall",
   "t": "Pabrik Finger Cake di Waterfall"
+ },
+ "657f5fbca20b": {
+  "en": "A long house behind a fence with the sign of a pot, pupils in front of a teacher, and pots that steam over fires",
+  "t": "Sebuah rumah panjang di balik pagar dengan papan bergambar panci, murid-murid di depan seorang guru, dan panci-panci yang beruap di atas api"
  },
  "66735ce6be30": {
   "en": "See the maps in Vraki Atlas",
@@ -139,6 +151,10 @@
   "en": "Why it is built this way",
   "t": "Mengapa dibuat seperti ini"
  },
+ "79151b89b4ae": {
+  "en": "The Alcohol District of Tolerideme",
+  "t": "Distrik Alkohol di Tolerideme"
+ },
  "79aebfefbb66": {
   "en": "How the engine works",
   "t": "Cara kerja mesinnya"
@@ -158,6 +174,10 @@
  "860fa4fb3f40": {
   "en": "Tolerideme",
   "t": "Tolerideme"
+ },
+ "89fc3586b1d7": {
+  "en": "A half-built ship with bare ribs on a quay, beside a ship with two masts and a crane, and the sea behind them",
+  "t": "Sebuah kapal setengah jadi dengan rangka yang terlihat di atas dermaga, di samping kapal bertiang dua dan sebuah derek, dengan laut di belakangnya"
  },
  "8aaa0f7ec97e": {
   "en": "The engine is written in Rust, from the ground up. It's here to be looked at too: the design, the decisions and the code are all in the open.",
@@ -234,6 +254,10 @@
  "d2054e58211e": {
   "en": "A wide street in a cavern, with lit windows on both sides and spikes of rock on the roof high above",
   "t": "Jalan lebar di dalam gua, dengan jendela yang menyala di kedua sisi dan runcing batu di langit-langit tinggi di atas"
+ },
+ "d4179320856b": {
+  "en": "The dockyard of Sanbi",
+  "t": "Galangan Kapal Sanbi"
  },
  "d41b77319fdc": {
   "en": "A round hall inside the mountain of Gandew, with galleries and an elevator in the middle",

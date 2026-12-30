@@ -19,6 +19,10 @@
   "en": "The Skin Peeler Geyser",
   "t": "खाल-छील गर्म सोता"
  },
+ "133260d05e0b": {
+  "en": "The cooking school of Forway",
+  "t": "फ़ॉरवे की पाक पाठशाला"
+ },
  "13c114aa530d": {
   "en": "A long house with cogs of wood on its front, and people at a table full of cakes that are shaped like fingers",
   "t": "एक लंबा मकान, जिसके सामने लकड़ी के दाँतेदार पहिये लगे हैं, और उँगलियों के आकार के केक से भरी मेज़ के पास लोग"
@@ -103,6 +107,10 @@
   "en": "A wooden statue as high as a tower, of an ape with a young palm in its hand, and small brown Bruntos in the garden of a white house",
   "t": "मीनार जितनी ऊँची लकड़ी की मूर्ति, जिसमें एक वानर के हाथ में ताड़ का छोटा पेड़ है, और सफ़ेद घर के बगीचे में छोटे भूरे ब्रुंटोस"
  },
+ "5ceb68b1aa51": {
+  "en": "Small white houses with red roofs around a square, each with a big wooden vat and a table full of mugs of beer",
+  "t": "एक चौक के चारों ओर लाल छतों वाले छोटे सफ़ेद मकान, हर एक के सामने लकड़ी का बड़ा पीपा और बीयर के मगों से भरी मेज़"
+ },
  "5e0473f0d205": {
   "en": "Two high spires of red stone that throw hot water into the air, in a pond with yellow steps",
   "t": "लाल पत्थर के दो ऊँचे शिखर, जो पीली सीढ़ियों वाले तालाब में से गर्म पानी हवा में फेंकते हैं"
@@ -118,6 +126,10 @@
  "621aeee3bb59": {
   "en": "The Finger Cake Factory of Waterfall",
   "t": "वॉटरफ़ॉल का फ़िंगर केक कारख़ाना"
+ },
+ "657f5fbca20b": {
+  "en": "A long house behind a fence with the sign of a pot, pupils in front of a teacher, and pots that steam over fires",
+  "t": "बाड़ के पीछे एक लंबा मकान, जिस पर हाँडी का निशान लगा है, शिक्षक के सामने खड़े छात्र, और आग पर भाप छोड़ती हाँडियाँ"
  },
  "66735ce6be30": {
   "en": "See the maps in Vraki Atlas",
@@ -139,6 +151,10 @@
   "en": "Why it is built this way",
   "t": "इसे ऐसे क्यों बनाया गया"
  },
+ "79151b89b4ae": {
+  "en": "The Alcohol District of Tolerideme",
+  "t": "टॉलरिडीम का शराब मोहल्ला"
+ },
  "79aebfefbb66": {
   "en": "How the engine works",
   "t": "इंजन कैसे काम करता है"
@@ -158,6 +174,10 @@
  "860fa4fb3f40": {
   "en": "Tolerideme",
   "t": "टॉलरिडीम"
+ },
+ "89fc3586b1d7": {
+  "en": "A half-built ship with bare ribs on a quay, beside a ship with two masts and a crane, and the sea behind them",
+  "t": "घाट पर एक आधा बना जहाज़, जिसकी पसलियाँ दिखती हैं, उसके पास दो मस्तूलों वाला जहाज़ और एक क्रेन, और पीछे समुद्र"
  },
  "8aaa0f7ec97e": {
   "en": "The engine is written in Rust, from the ground up. It's here to be looked at too: the design, the decisions and the code are all in the open.",
@@ -234,6 +254,10 @@
  "d2054e58211e": {
   "en": "A wide street in a cavern, with lit windows on both sides and spikes of rock on the roof high above",
   "t": "गुफ़ा के अंदर एक चौड़ी सड़क, दोनों ओर रोशन खिड़कियाँ, और बहुत ऊपर छत से लटकते चट्टान के काँटे"
+ },
+ "d4179320856b": {
+  "en": "The dockyard of Sanbi",
+  "t": "सनबी गोदी"
  },
  "d41b77319fdc": {
   "en": "A round hall inside the mountain of Gandew, with galleries and an elevator in the middle",

@@ -232,6 +232,21 @@ pub enum Sight {
     Hearts,
     /// The sign of a Carbeyland.
     FarmSign,
+    /// `taverns.rs`: the sign of a tavern.
+    TavernSign {
+        /// Whose.
+        n: u8,
+    },
+    /// The tub of the Black Bathtub.
+    BlackTub,
+    /// A small round table with cups and a cake.
+    TeaTable,
+    /// A great fish on a frame.
+    GreatFish,
+    /// A rock that fell.
+    Boulder,
+    /// Ganyrami's Central Hut: a roof on posts, open all around.
+    CentralHut,
     /// A name over a door.
     Board {
         /// Whose.
@@ -334,6 +349,12 @@ impl Sight {
             Sight::Hides => "hides that dry",
             Sight::Hearts => "the banner of Two Hearts",
             Sight::FarmSign => "the sign of Carbeyland",
+            Sight::TavernSign { .. } => "the sign of a tavern",
+            Sight::BlackTub => "a black bathtub",
+            Sight::TeaTable => "a table with tea and cake",
+            Sight::GreatFish => "the biggest catch",
+            Sight::Boulder => "a rock that fell",
+            Sight::CentralHut => "the Central Hut",
             Sight::Board { .. } => "the sign over a door",
         }
     }
@@ -409,6 +430,9 @@ impl Sight {
                 | Sight::Hides
                 | Sight::Hearts
                 | Sight::FarmSign
+                | Sight::TavernSign { .. }
+                | Sight::BlackTub
+                | Sight::GreatFish
                 | Sight::Board { .. }
         )
     }

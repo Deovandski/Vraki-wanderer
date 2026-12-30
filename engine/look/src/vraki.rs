@@ -239,7 +239,8 @@ mod tests {
     #[test]
     fn every_word_on_a_sign_is_one_line() {
         for words in town::Words::ALL {
-            for word in words.text().split(' ') {
+            let words = words.text().split(|c: char| !c.is_alphabetic());
+            for word in words.filter(|w| !w.is_empty()) {
                 let columns = write(word);
                 assert!(columns.len() > word.len() * 9, "{word}");
                 assert!(columns.iter().all(|c| c.contains(&true)), "{word}");

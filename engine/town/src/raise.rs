@@ -109,6 +109,8 @@ pub struct Town {
     pub(crate) bathers: Vec<Person>,
     /// Who stands somewhere by day, instead of walking.
     pub(crate) visitors: Vec<Person>,
+    /// Who is at a tavern.
+    pub(crate) regulars: Vec<crate::taverns::Regular>,
     /// The guards who stand somewhere at every hour.
     pub(crate) posts: Vec<Person>,
     /// Who comes to an arena.
@@ -282,6 +284,7 @@ pub(crate) struct Raising<'a> {
     pub(crate) routes: Vec<Route>,
     pub(crate) bathers: Vec<Person>,
     pub(crate) visitors: Vec<Person>,
+    pub(crate) regulars: Vec<crate::taverns::Regular>,
     pub(crate) posts: Vec<Person>,
     pub(crate) crowd: Vec<Guest>,
     /// Are they there in every season, and not only in summer?
@@ -367,6 +370,7 @@ pub fn raise(layout: &Layout, view: Option<&View>, country: &Country) -> Result<
         routes: Vec::new(),
         bathers: Vec::new(),
         visitors: Vec::new(),
+        regulars: Vec::new(),
         posts: Vec::new(),
         crowd: Vec::new(),
         bathes_all_year: false,
@@ -1092,6 +1096,7 @@ impl Raising<'_> {
             let what = match name.unwrap_or_default() {
                 // The Atlas has no id for it, only its name.
                 "Triangle Central" => Place::TriangleHall,
+                "Central Hut" => Place::CentralHut,
                 _ => Place::of(drawn, &p.kind, own.unwrap_or(&p.id)),
             };
             let (at, begin) = match what {
@@ -1118,6 +1123,15 @@ impl Raising<'_> {
                     let roof = roof.unwrap_or(self.roofs[0]);
                     let (from, house) = self.freeish(farm, at, source, roof);
                     (from, Some((from, house)))
+                }
+                Place::Tavern(tavern) => {
+                    let roof = roof.unwrap_or(self.roofs[0]);
+                    let (from, house) = self.tavern(tavern, at, source, roof);
+                    (from, Some((from, house)))
+                }
+                Place::CentralHut => {
+                    let seen = self.central_hut(at, source);
+                    (seen.0, Some(seen))
                 }
                 Place::Dockyard => {
                     let roof = roof.unwrap_or(self.roofs[0]);
@@ -1262,6 +1276,11 @@ impl Raising<'_> {
                 let roof = roof.unwrap_or(self.roofs[0]);
                 self.freeish(farm, at, source, roof).0
             }
+            Place::Tavern(tavern) => {
+                let roof = roof.unwrap_or(self.roofs[0]);
+                self.tavern(tavern, at, source, roof).0
+            }
+            Place::CentralHut => self.central_hut(at, source).0,
             Place::Trade(trade) => {
                 let roof = roof.unwrap_or(self.roofs[0]);
                 self.trade(trade, at, source, roof)
@@ -1790,6 +1809,7 @@ impl Raising<'_> {
             routes: self.routes,
             bathers: self.bathers,
             visitors: self.visitors,
+            regulars: self.regulars,
             posts: self.posts,
             crowd: self.crowd,
             bathes_all_year: self.bathes_all_year,
@@ -1888,6 +1908,10 @@ enum Place {
     CakeFactory,
     /// A village or a guild of `farms.rs`.
     Freeish(crate::farms::Farm),
+    /// A house of `taverns.rs`.
+    Tavern(crate::taverns::Tavern),
+    /// Ganyrami's.
+    CentralHut,
     /// A house of `trades.rs`.
     Trade(crate::trades::Trade),
     /// Sanbi's dockyard.
@@ -1923,6 +1947,9 @@ impl Place {
         // The Atlas draws these as halls, factories and markets, and the World Lore says what they are.
         if let Some(trade) = crate::trades::of(id) {
             return Place::Trade(trade);
+        }
+        if let Some(tavern) = crate::taverns::of(id) {
+            return Place::Tavern(tavern);
         }
         if let Some(farm) = crate::farms::of(id) {
             return Place::Freeish(farm);

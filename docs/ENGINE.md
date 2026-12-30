@@ -263,6 +263,18 @@ The Atlas gives them their spots and the colours of their roofs. What the World 
 
 ![Carbeyland, Big Gyut, Sweet Siguash, Endland, the Greenbread Farming Guild, Farplace, the Gyut Farming Guild and Two Hearts](pictures/farms.png)
 
+## Taverns, and Ganyrami's Central Hut
+
+`town/src/taverns.rs` gives fifteen taverns, bars, places to sleep and guilds their name in the Vraki script over the door, a sign with a picture of it, and guests in front. Four signs share one texture, like those of Forway's schools.
+
+What stands in a yard follows the World Lore where it has a word on the place (City.md and Kingdoms.md): the Black Bathtub has its tub and two at the door who look at everybody, because "only certain ranks get in". At Randy's Payupfront one pays at a counter in front. Sleepy Jona shows its beds, and the Half-Cruros their boat.
+
+A `Regular` has hours of its own. Most taverns are open from 11 until 2 at night, which is this engine's pick. Old Bert's Bar has guests from 17 to 23, because "they only open for dinner".
+
+**The Central Hut**, "one of the biggest Lishies huts ever seen", is a roof of straw on a ring of posts. "The fire used to be a massive beacon", so it is open all around, and one walks in. Two are by the fire at every hour.
+
+![Signs of the taverns, and the Central Hut](pictures/taverns.png)
+
 ## The arenas
 
 `town/src/arena.rs` builds two of them, with people in the seats by day (`Town::crowd`): how many come goes with the hour, as in the streets.

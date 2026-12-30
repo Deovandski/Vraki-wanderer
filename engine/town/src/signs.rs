@@ -17,15 +17,58 @@ pub enum Words {
     GreenbreadGuild,
     /// And of the adventurers there.
     TwoHearts,
+    // The taverns and whatever else has a sign in `taverns.rs`.
+    /// In Forway.
+    BrokenKnuckle,
+    /// There too.
+    BlackBathtub,
+    /// And outside of its gates.
+    WoodPeoplePicker,
+    /// In Old Fuhrair.
+    FallingRock,
+    /// In Sanbi.
+    DeadWozen,
+    /// There too.
+    Miirin,
+    /// North of the castle there.
+    ShavedBagarisa,
+    /// A block from the fountain there.
+    BiggestCatch,
+    /// In Tolerideme.
+    CorkscrewAndShovel,
+    /// In Waterfall.
+    DrunkStep,
+    /// In Wingarest.
+    OldBert,
+    /// There too.
+    SleepyJona,
+    /// In Gandew.
+    Payupfront,
+    /// In Sanbi and in Tastyleaf.
+    HalfCruros,
 }
 
 impl Words {
     /// All of them.
-    pub const ALL: [Words; 4] = [
+    pub const ALL: [Words; 18] = [
         Words::Carbeyland,
         Words::GyutGuild,
         Words::GreenbreadGuild,
         Words::TwoHearts,
+        Words::BrokenKnuckle,
+        Words::BlackBathtub,
+        Words::WoodPeoplePicker,
+        Words::FallingRock,
+        Words::DeadWozen,
+        Words::Miirin,
+        Words::ShavedBagarisa,
+        Words::BiggestCatch,
+        Words::CorkscrewAndShovel,
+        Words::DrunkStep,
+        Words::OldBert,
+        Words::SleepyJona,
+        Words::Payupfront,
+        Words::HalfCruros,
     ];
 
     /// What is written there.
@@ -35,6 +78,20 @@ impl Words {
             Words::GyutGuild => "Gyut Farming Guild",
             Words::GreenbreadGuild => "Greenbread Farming Guild",
             Words::TwoHearts => "Two Hearts",
+            Words::BrokenKnuckle => "Broken Knuckle",
+            Words::BlackBathtub => "The Black Bathtub",
+            Words::WoodPeoplePicker => "The Wood People Picker",
+            Words::FallingRock => "Falling Rock Tavern",
+            Words::DeadWozen => "The Dead Wozen",
+            Words::Miirin => "Miirin's Cookery",
+            Words::ShavedBagarisa => "Shaved Bagarisa",
+            Words::BiggestCatch => "The Biggest Catch",
+            Words::CorkscrewAndShovel => "The Corkscrew & Shovel",
+            Words::DrunkStep => "Drunk Step Bar",
+            Words::OldBert => "Old Bert's Bar",
+            Words::SleepyJona => "Sleepy Jona",
+            Words::Payupfront => "Randy's Payupfront",
+            Words::HalfCruros => "Half-Cruros",
         }
     }
 
@@ -65,7 +122,16 @@ pub type Hangs = [f32; 2];
 pub fn says(t: &Thing) -> Option<(Words, Hangs)> {
     match t.stand {
         Stand::Sight(Sight::FarmSign) => Some((Words::Carbeyland, [t.high * 0.6, t.high * 0.98])),
-        Stand::Sight(Sight::Board { says }) => Some((says, [t.high - says.board()[2], t.high])),
+        Stand::Sight(Sight::Board { says }) => {
+            // Where there is less room for it, all of it is smaller.
+            let [wide, _, high] = says.board();
+            Some((says, [t.high - high * t.w / wide, t.high]))
+        }
+        // The picture on a board of its own, which is as high as it is wide.
+        Stand::Sight(Sight::TavernSign { n }) => {
+            let words = crate::taverns::NAMES.get(usize::from(n))?;
+            Some((*words, [t.high - 0.2 - t.w, t.high - 0.2]))
+        }
         _ => None,
     }
 }
@@ -83,7 +149,7 @@ mod tests {
             let span = format!(
                 r#"<span data-k="sign-{}">{}</span>"#,
                 words.key(),
-                words.text()
+                words.text().replace('&', "&amp;")
             );
             assert!(page.contains(&span), "the page has no {span}");
         }

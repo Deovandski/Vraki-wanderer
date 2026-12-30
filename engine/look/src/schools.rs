@@ -30,6 +30,16 @@ const CLOTHS: [[Layer; 3]; 3] = [
 impl Mesh {
     /// A board between two posts. Its emblem is a quarter of a layer.
     pub(crate) fn school_sign(&mut self, t: &Thing, n: u8) {
+        let layer = Layer::Sight(match n {
+            0..=3 => Stuff::Signs,
+            4..=7 => Stuff::MoreSigns,
+            _ => Stuff::LastSign,
+        });
+        self.sign_of(t, layer, n % 4);
+    }
+
+    /// A board on two posts, with one of the four pictures of a texture.
+    pub(crate) fn sign_of(&mut self, t: &Thing, layer: Layer, n: u8) {
         let own = Own::of(t);
         let half = t.w / 2.0;
         for side in [-1.0, 1.0] {
@@ -38,12 +48,7 @@ impl Mesh {
         }
         let up = [(t.high - 0.2 - t.w).max(0.0), t.high - 0.2];
         self.oblong(&own, [0.0; 2], [half, 0.06], up, Layer::Beam, 2.0);
-        let layer = Layer::Sight(match n {
-            0..=3 => Stuff::Signs,
-            4..=7 => Stuff::MoreSigns,
-            _ => Stuff::LastSign,
-        });
-        let (u, v) = (f32::from(n % 2) * 0.5, f32::from(n % 4 / 2) * 0.5);
+        let (u, v) = (f32::from(n % 2) * 0.5, f32::from(n / 2) * 0.5);
         // The same on both sides, and never the wrong way round.
         for side in [-1.0, 1.0] {
             let at = |u: f32, y: f32| own.spot(-side * u * half, y, side * 0.08);

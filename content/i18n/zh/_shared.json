@@ -11,6 +11,10 @@
   "en": "% days",
   "t": "% 天"
  },
+ "069a4f426ead": {
+  "en": "Drunk Step Bar",
+  "t": "醉步酒吧"
+ },
  "0858047f1a06": {
   "en": "Write to the Atlas",
   "t": "写给 Atlas"
@@ -47,6 +51,10 @@
   "en": "You’re using the installed app.",
   "t": "你正在使用已安装的应用。"
  },
+ "1b825bd15838": {
+  "en": "The Black Bathtub",
+  "t": "黑浴缸"
+ },
  "1babef5db0c3": {
   "en": "Stairs up to %",
   "t": "上楼：%"
@@ -58,6 +66,10 @@
  "22fb76e46f64": {
   "en": "Travel",
   "t": "旅行"
+ },
+ "24178ff6e591": {
+  "en": "Shaved Bagarisa",
+  "t": "剃毛巴加里萨"
  },
  "27a20898595d": {
   "en": "Inside %",
@@ -175,6 +187,10 @@
   "en": "Map <kbd class=\"with-keys\">M</kbd>",
   "t": "地图 <kbd class=\"with-keys\">M</kbd>"
  },
+ "7270d1c0a255": {
+  "en": "The Biggest Catch",
+  "t": "最大的渔获"
+ },
  "7749fd698906": {
   "en": "List of keys <kbd class=\"with-keys\">H</kbd>",
   "t": "按键列表 <kbd class=\"with-keys\">H</kbd>"
@@ -183,9 +199,17 @@
   "en": "Copy the picture",
   "t": "复制图片"
  },
+ "7d688f632cc2": {
+  "en": "Miirin's Cookery",
+  "t": "米琳的小厨"
+ },
  "7e05853b70ac": {
   "en": "Boat to %",
   "t": "乘船前往%"
+ },
+ "7e3bbeee9821": {
+  "en": "The Wood People Picker",
+  "t": "伍德·皮普尔采集者"
  },
  "804dc8bcd04a": {
   "en": "Write to the walk",
@@ -203,6 +227,10 @@
   "en": "Travel <kbd class=\"with-keys\">F</kbd>",
   "t": "旅行 <kbd class=\"with-keys\">F</kbd>"
  },
+ "8894907bfc25": {
+  "en": "Falling Rock Tavern",
+  "t": "落石酒馆"
+ },
  "89b86ab0e66f": {
   "en": "Language",
   "t": "语言"
@@ -210,6 +238,14 @@
  "8a63626c54e8": {
   "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT license</a>.",
   "t": "由 <a href=\"https://github.com/Deovandski\">Deovandski</a> 制作。© 2026 Deovandski Skibinski Junior。代码采用 <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT 许可</a>。"
+ },
+ "8b6300d965ca": {
+  "en": "The Corkscrew &amp; Shovel",
+  "t": "开瓶器与铲子"
+ },
+ "8c0ab1ecc5c7": {
+  "en": "The Dead Wozen",
+  "t": "死沃增"
  },
  "8ccf7349a24f": {
   "en": "Lane",
@@ -271,6 +307,14 @@
   "en": "The signs in the walk are written in the Vraki typeface, © 2024 Deovandski Skibinski Junior.",
   "t": "漫步中的招牌使用 Vraki 字体书写，© 2024 Deovandski Skibinski Junior。"
  },
+ "a3ae0cc20090": {
+  "en": "Half-Cruros",
+  "t": "半克鲁罗"
+ },
+ "a46c1d42dd97": {
+  "en": "Broken Knuckle",
+  "t": "断指节"
+ },
  "b08bb4792245": {
   "en": "A village without a name",
   "t": "一座无名村庄"
@@ -282,6 +326,10 @@
  "b0e11c035f6d": {
   "en": "Inn",
   "t": "旅店"
+ },
+ "b362225987df": {
+  "en": "Old Bert's Bar",
+  "t": "老伯特酒吧"
  },
  "b3e49de14010": {
   "en": "Sting nest",
@@ -310,6 +358,10 @@
  "bbfa773e5a63": {
   "en": "Close",
   "t": "关闭"
+ },
+ "bc48045d19ea": {
+  "en": "Sleepy Jona",
+  "t": "瞌睡乔娜"
  },
  "bd1cf21678f6": {
   "en": "Installed! Open it from your home screen or app list.",
@@ -402,6 +454,10 @@
  "de5e04489960": {
   "en": "Trader",
   "t": "商人"
+ },
+ "df9433d2bdd5": {
+  "en": "Randy's Payupfront",
+  "t": "兰迪的先付店"
  },
  "e0b827d09c29": {
   "en": "Watchtower",

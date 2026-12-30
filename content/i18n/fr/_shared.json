@@ -11,6 +11,10 @@
   "en": "% days",
   "t": "% jours"
  },
+ "069a4f426ead": {
+  "en": "Drunk Step Bar",
+  "t": "Bar du Pas Titubant"
+ },
  "0858047f1a06": {
   "en": "Write to the Atlas",
   "t": "Écrire à l’Atlas"
@@ -47,6 +51,10 @@
   "en": "You’re using the installed app.",
   "t": "Tu utilises l’application installée."
  },
+ "1b825bd15838": {
+  "en": "The Black Bathtub",
+  "t": "La Baignoire Noire"
+ },
  "1babef5db0c3": {
   "en": "Stairs up to %",
   "t": "Escalier qui monte : %"
@@ -58,6 +66,10 @@
  "22fb76e46f64": {
   "en": "Travel",
   "t": "Voyager"
+ },
+ "24178ff6e591": {
+  "en": "Shaved Bagarisa",
+  "t": "Le Bagarisa Rasé"
  },
  "27a20898595d": {
   "en": "Inside %",
@@ -175,6 +187,10 @@
   "en": "Map <kbd class=\"with-keys\">M</kbd>",
   "t": "Carte <kbd class=\"with-keys\">M</kbd>"
  },
+ "7270d1c0a255": {
+  "en": "The Biggest Catch",
+  "t": "La Plus Grosse Prise"
+ },
  "7749fd698906": {
   "en": "List of keys <kbd class=\"with-keys\">H</kbd>",
   "t": "Liste des touches <kbd class=\"with-keys\">H</kbd>"
@@ -183,9 +199,17 @@
   "en": "Copy the picture",
   "t": "Copier l’image"
  },
+ "7d688f632cc2": {
+  "en": "Miirin's Cookery",
+  "t": "La cuisine de Miirin"
+ },
  "7e05853b70ac": {
   "en": "Boat to %",
   "t": "Bateau pour %"
+ },
+ "7e3bbeee9821": {
+  "en": "The Wood People Picker",
+  "t": "Le Cueilleur Wood People"
  },
  "804dc8bcd04a": {
   "en": "Write to the walk",
@@ -203,6 +227,10 @@
   "en": "Travel <kbd class=\"with-keys\">F</kbd>",
   "t": "Voyager <kbd class=\"with-keys\">F</kbd>"
  },
+ "8894907bfc25": {
+  "en": "Falling Rock Tavern",
+  "t": "Taverne de la Roche qui Tombe"
+ },
  "89b86ab0e66f": {
   "en": "Language",
   "t": "Langue"
@@ -210,6 +238,14 @@
  "8a63626c54e8": {
   "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT license</a>.",
   "t": "Réalisé par <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code sous <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">licence MIT</a>."
+ },
+ "8b6300d965ca": {
+  "en": "The Corkscrew &amp; Shovel",
+  "t": "Le Tire-bouchon et la Pelle"
+ },
+ "8c0ab1ecc5c7": {
+  "en": "The Dead Wozen",
+  "t": "Le Wozen Mort"
  },
  "8ccf7349a24f": {
   "en": "Lane",
@@ -271,6 +307,14 @@
   "en": "The signs in the walk are written in the Vraki typeface, © 2024 Deovandski Skibinski Junior.",
   "t": "Les enseignes de la promenade sont écrites avec la police Vraki, © 2024 Deovandski Skibinski Junior."
  },
+ "a3ae0cc20090": {
+  "en": "Half-Cruros",
+  "t": "Half-Cruros"
+ },
+ "a46c1d42dd97": {
+  "en": "Broken Knuckle",
+  "t": "Phalange Brisée"
+ },
  "b08bb4792245": {
   "en": "A village without a name",
   "t": "Un village sans nom"
@@ -282,6 +326,10 @@
  "b0e11c035f6d": {
   "en": "Inn",
   "t": "Auberge"
+ },
+ "b362225987df": {
+  "en": "Old Bert's Bar",
+  "t": "Bar du Vieux Bert"
  },
  "b3e49de14010": {
   "en": "Sting nest",
@@ -310,6 +358,10 @@
  "bbfa773e5a63": {
   "en": "Close",
   "t": "Fermer"
+ },
+ "bc48045d19ea": {
+  "en": "Sleepy Jona",
+  "t": "Jona l'Endormie"
  },
  "bd1cf21678f6": {
   "en": "Installed! Open it from your home screen or app list.",
@@ -402,6 +454,10 @@
  "de5e04489960": {
   "en": "Trader",
   "t": "Marchand"
+ },
+ "df9433d2bdd5": {
+  "en": "Randy's Payupfront",
+  "t": "Le Payez d'avance de Randy"
  },
  "e0b827d09c29": {
   "en": "Watchtower",

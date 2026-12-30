@@ -174,6 +174,16 @@ pub enum Stuff {
     Hide,
     /// Two hearts on a banner.
     Hearts,
+    /// `taverns.rs`: four signs.
+    Taverns,
+    /// Four more.
+    MoreTaverns,
+    /// And four others.
+    OtherTaverns,
+    /// The last ones.
+    LastTaverns,
+    /// The biggest catch.
+    GreatFish,
     /// What one writes on.
     Paper,
 }
@@ -293,6 +303,12 @@ impl Mesh {
             Sight::Hides => self.hides(t),
             Sight::Hearts => self.hearts(t),
             Sight::FarmSign => self.farm_sign(t),
+            Sight::TavernSign { n } => self.tavern_sign(t, n),
+            Sight::BlackTub => self.black_tub(t),
+            Sight::TeaTable => self.tea_table(t),
+            Sight::GreatFish => self.great_fish(t),
+            Sight::Boulder => self.boulder(t),
+            Sight::CentralHut => self.central_hut(t),
             Sight::Board { says } => self.board(t, says),
         }
     }
@@ -323,9 +339,12 @@ impl Mesh {
                     self.puffs(t, m, [t.high, t.high * 1.5], t.w * 0.22, wind, seconds);
                 }
                 Sight::Campfire => {
-                    let high = 1.2 * (1.0 + 2.0 * shake(own_time(t) * 9.0));
-                    self.hang(m, 0.15, [1.0, high], Layer::Sight(Stuff::Flame));
-                    self.puffs(t, m, [1.2, 5.0], 0.5, wind, seconds);
+                    // The one in the Central Hut is far larger than what a camp cooks on.
+                    let large = (t.w / 1.6).max(1.0);
+                    let high = 1.2 * large * (1.0 + 2.0 * shake(own_time(t) * 9.0));
+                    self.hang(m, 0.15, [large, high], Layer::Sight(Stuff::Flame));
+                    let smoke = [1.2 * large, 5.0 * large];
+                    self.puffs(t, m, smoke, 0.5 * large.sqrt(), wind, seconds);
                 }
                 Sight::Geyser => {
                     let up = eruption(t, seconds);

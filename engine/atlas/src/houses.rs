@@ -11,7 +11,11 @@ use serde_json::Value;
 #[derive(Debug, Clone, Serialize, Deserialize)]
 struct Fact {
     id: String,
-    place: String,
+    /// The town it is about, or else the kingdom.
+    #[serde(default)]
+    place: Option<String>,
+    #[serde(default)]
+    kingdom: Option<String>,
     about: String,
     is: Value,
     #[serde(rename = "where", default)]
@@ -20,11 +24,20 @@ struct Fact {
     of: Option<String>,
 }
 
+/// Towns and villages that build as one.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+struct Kingdom {
+    id: String,
+    places: Vec<String>,
+}
+
 /// All of them.
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct Houses {
     #[serde(default)]
     format: u32,
+    #[serde(default)]
+    kingdoms: Vec<Kingdom>,
     facts: Vec<Fact>,
 }
 
@@ -59,6 +72,9 @@ enum Said {
 
 impl Fact {
     fn said(&self) -> Option<(Where, Said)> {
+        if self.place.is_none() && self.kingdom.is_none() {
+            return None;
+        }
         let place = match (self.side.as_deref(), &self.of) {
             (None, None) => Where::All,
             (Some("near"), Some(of)) => Where::Near(of.clone()),
@@ -89,10 +105,22 @@ impl Houses {
         read_format(file, text, 1)
     }
 
-    /// The habits of a town. Nothing is told about most of them.
+    /// The habits of a town. Nothing is told about most of them. What is told about the town itself comes before what is
+    /// told about its kingdom.
     pub fn of(&self, town: &str) -> Habits {
+        let kingdoms: Vec<&str> = self
+            .kingdoms
+            .iter()
+            .filter(|k| k.places.iter().any(|p| p == town))
+            .map(|k| k.id.as_str())
+            .collect();
+        let own = |f: &&Fact| f.place.as_deref() == Some(town);
+        let shared = |f: &&Fact| f.kingdom.as_deref().is_some_and(|k| kingdoms.contains(&k));
+        let told = |f: &&Fact| self.facts.iter().any(|o| own(&o) && o.about == f.about);
+        let facts = self.facts.iter().filter(own);
+        let facts = facts.chain(self.facts.iter().filter(shared).filter(|f| !told(f)));
         let mut habits = Habits::default();
-        for fact in self.facts.iter().filter(|f| f.place == town) {
+        for fact in facts {
             match fact.said() {
                 Some((_, Said::Order(strict))) => habits.strict = Some(strict),
                 Some((place, Said::Glued)) => habits.glued.push(place),
@@ -145,5 +173,23 @@ mod tests {
         assert_eq!(all.of("sanbi").glued, [Where::All]);
         let new = text.replace("\"format\": 1", "\"format\": 2");
         assert!(Houses::read("houses.json", &new).is_err());
+    }
+    #[test]
+    fn a_town_comes_before_its_kingdom() {
+        let text = r#"{"format": 1,
+            "kingdoms": [{"id": "k", "places": ["city", "village"]}],
+            "facts": [
+                {"id": "a", "kingdom": "k", "about": "order", "is": "strict"},
+                {"id": "b", "kingdom": "k", "about": "storeys", "is": [5, 5]},
+                {"id": "c", "place": "village", "about": "storeys", "is": [1, 1]},
+                {"id": "d", "region": "r", "about": "gap", "is": "none"}
+            ]}"#;
+        let all = Houses::read("houses.json", text).unwrap();
+        let storeys = |town: &str| all.of(town).storeys;
+        assert_eq!(storeys("city"), [(Where::All, [5, 5])]);
+        assert_eq!(storeys("village"), [(Where::All, [1, 1])]);
+        assert_eq!(all.of("village").strict, Some(true));
+        assert_eq!(all.of("sanbi"), Habits::default());
+        assert_eq!(all.unknown(), ["d"], "a region is a new word");
     }
 }

@@ -1075,7 +1075,10 @@ impl Raising<'_> {
                 (9.0, 8.0, 0.0)
             };
             if !self.village() {
-                (w, d) = (w.clamp(8.0, 14.0), d.clamp(7.0, 10.0));
+                let [least, most] = self.habits.wide.unwrap_or([8.0, 14.0]);
+                w = w.clamp(least, most);
+                let [least, most] = self.habits.deep.unwrap_or([7.0, 10.0]);
+                d = d.clamp(least, most);
             }
             let thing = |stand, w, d, high| Thing {
                 stand,
@@ -1112,7 +1115,15 @@ impl Raising<'_> {
                     stings::NEST[1],
                 ),
                 "stilt-house" => thing(house(1, true, &mut dice), w, d, 3.0),
-                _ => thing(house(1, false, &mut dice), w, d, 3.0),
+                _ => {
+                    // Sanbi's villages have one floor, and the second is the room under the roof.
+                    let gable = self.habits.walls.contains(&Wall::Village);
+                    let mut own = self.dice(&b.id).numbered([1, 0, 0]);
+                    let told = self.habits.storeys(m, &mut own).filter(|_| !gable);
+                    let floors = told.unwrap_or(1);
+                    let high = self.habits.high(floors, &mut own);
+                    thing(house(floors, false, &mut dice), w, d, high)
+                }
             };
             self.things.push(t);
         }
@@ -1552,7 +1563,8 @@ impl Raising<'_> {
                     stilts: false,
                     lamp: self.door_lamps(),
                 });
-                push(self, stand, at, w, d, turn, f32::from(told) * 3.0);
+                let high = self.habits.high(told, &mut own);
+                push(self, stand, at, w, d, turn, high);
                 let out = d / 2.0 + 1.5;
                 [at[0] + v[0] * out, at[1] + v[1] * out]
             }

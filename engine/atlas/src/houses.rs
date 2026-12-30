@@ -1,4 +1,4 @@
-//! `models/houses.json`: how a town builds the houses that nobody has named, and how tall they are.
+//! `models/houses.json`: how a town builds the houses that nobody has named, and how large they are.
 //!
 //! The Atlas asks its readers to leave out what they don't know, because new words may come at any time. So a fact about
 //! something else, or with a word that isn't here, is left out, and [`Houses::unknown`] says which. A new `format` is refused.
@@ -56,7 +56,7 @@ pub enum Where {
 }
 
 /// How the houses of one town stand.
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Default, PartialEq)]
 pub struct Habits {
     /// In line and all alike, or a bit out of line. Nothing when it isn't told.
     pub strict: Option<bool>,
@@ -64,6 +64,12 @@ pub struct Habits {
     pub glued: Vec<Where>,
     /// The least and the most storeys, with the ground floor counted, and where.
     pub storeys: Vec<(Where, [u8; 2])>,
+    /// The least and the most metres of a house along its street. Nothing when it isn't told, as with the next two.
+    pub wide: Option<[f32; 2]>,
+    /// From its front to its back.
+    pub deep: Option<[f32; 2]>,
+    /// From one floor up to the next.
+    pub storey: Option<[f32; 2]>,
     /// The colours of its walls, one for each house, as `0xrrggbb`. Empty when it isn't told, as with all of these.
     pub walls: Vec<u32>,
     /// Of its roofs.
@@ -86,11 +92,32 @@ enum Painted {
     StreetLight,
 }
 
+/// What has a size.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Measure {
+    Wide,
+    Deep,
+    Storey,
+}
+
+impl Measure {
+    /// By its word, and the least and the most metres that make sense for a house.
+    fn named(word: &str) -> Option<(Measure, [f32; 2])> {
+        Some(match word {
+            "wide" => (Measure::Wide, [2.5, 30.0]),
+            "deep" => (Measure::Deep, [2.5, 30.0]),
+            "storey" => (Measure::Storey, [2.0, 6.0]),
+            _ => return None,
+        })
+    }
+}
+
 /// What a fact says, as far as this engine knows its words.
 enum Said {
     Order(bool),
     Glued,
     Storeys([u8; 2]),
+    Metres(Measure, [f32; 2]),
     Colours(Painted, Vec<u32>),
 }
 
@@ -147,6 +174,14 @@ impl Fact {
                 }
                 Said::Storeys([low, high])
             }
+            (word, None) if place == Where::All && Measure::named(word).is_some() => {
+                let (of, [least, most]) = Measure::named(word)?;
+                let [low, high]: [f32; 2] = serde_json::from_value(self.is.clone()).ok()?;
+                if low < least || high < low || high > most {
+                    return None;
+                }
+                Said::Metres(of, [low, high])
+            }
             (word, None) if place == Where::All => {
                 Said::Colours(Painted::named(word)?, colours(&self.is)?)
             }
@@ -194,6 +229,14 @@ impl Houses {
                 Some((_, Said::Order(strict))) => habits.strict = Some(strict),
                 Some((place, Said::Glued)) => habits.glued.push(place),
                 Some((place, Said::Storeys(range))) => habits.storeys.push((place, range)),
+                Some((_, Said::Metres(of, range))) => {
+                    let to = match of {
+                        Measure::Wide => &mut habits.wide,
+                        Measure::Deep => &mut habits.deep,
+                        Measure::Storey => &mut habits.storey,
+                    };
+                    *to = Some(range);
+                }
                 Some((_, Said::Colours(of, list))) => {
                     let to = match of {
                         Painted::Walls => &mut habits.walls,
@@ -236,6 +279,12 @@ mod tests {
         let tolerideme = all.of("tolerideme");
         assert_eq!(tolerideme.strict, Some(true));
         assert_eq!(tolerideme.storeys, [(Where::All, [5, 5])]);
+        assert_eq!(sanbi.wide, Some([5.0, 10.0]));
+        assert_eq!(
+            [tolerideme.wide, tolerideme.deep, tolerideme.storey],
+            [[7.0; 2], [9.0; 2], [3.0; 2]].map(Some)
+        );
+        assert_eq!(all.of("tobame").wide, Some([5.0, 6.0]), "smaller houses");
         // Most towns only have what is true everywhere: white light.
         let triangle = all.of("triangle");
         assert_eq!([&triangle.light, &triangle.street_light], [&[0xf4fbff]; 2]);
@@ -273,10 +322,11 @@ mod tests {
             {"id": "b", "place": "sanbi", "about": "order", "is": "round"},
             {"id": "c", "place": "sanbi", "about": "storeys", "is": [0, 90]},
             {"id": "d", "place": "sanbi", "about": "gap", "is": "none"},
-            {"id": "e", "place": "sanbi", "about": "roofs", "is": ["e07b39", "blue"]}
+            {"id": "e", "place": "sanbi", "about": "roofs", "is": ["e07b39", "blue"]},
+            {"id": "f", "place": "sanbi", "about": "wide", "is": [0.5, 700]}
         ]}"#;
         let all = Houses::read("houses.json", text).unwrap();
-        assert_eq!(all.unknown(), ["a", "b", "c", "e"]);
+        assert_eq!(all.unknown(), ["a", "b", "c", "e", "f"]);
         assert_eq!(all.of("sanbi").glued, [Where::All]);
         let new = text.replace("\"format\": 1", "\"format\": 2");
         assert!(Houses::read("houses.json", &new).is_err());

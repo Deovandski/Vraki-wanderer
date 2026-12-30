@@ -63,11 +63,11 @@ What stands in rows is told by the road (`models/made/street-lamps.json`, `atlas
 
 ## How a city's houses stand
 
-The Atlas has only a city's major roads, and which rules its houses follow (`models/houses.json`, read by `atlas::Houses`). `town/src/city.rs` fills the blocks between the roads by them, and `town/src/style.rs` says what is true at a spot: in line and all alike, or a bit out of line; wall to wall, or with a gap; and how many floors.
+The Atlas has only a city's major roads, and which rules its houses follow (`models/houses.json`, read by `atlas::Houses`). `town/src/city.rs` fills the blocks between the roads by them, and `town/src/style.rs` says what is true at a spot: in line and all alike, or a bit out of line; wall to wall, or with a gap; how wide and deep; and how many floors, each how high.
 
-- **Sanbi** has houses of three floors, wall to wall, near its castle. Farther out they go down to one or two, with gaps between them. None stands quite in line.
-- **Tolerideme** has rows of houses of five floors that touch each other to the millimetre, six to a block, with the same roof and the same white wall.
-- **Every other city** has one rule until the Atlas has a line about it: 0.6 metres between two houses, and one floor or two.
+- **Sanbi** has houses 5 to 10 metres wide. Near its castle they have three floors and stand wall to wall. Farther out they go down to one or two, with gaps between them. None stands quite in line.
+- **Tolerideme** has rows of houses of five floors that touch each other to the millimetre, each 7 metres wide, eight to a block, with the same roof and the same white wall.
+- **Every other city** has one rule until the Atlas has a line about it: 0.6 metres between two houses, 7.5 to 11.5 metres for each, and one floor or two.
 
 ![Before on the left, now on the right: Sanbi around its castle, Tolerideme from above, and the start of a walk in Tolerideme](pictures/houses.png)
 

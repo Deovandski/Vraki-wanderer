@@ -57,7 +57,7 @@ Only what the walk would otherwise make up. The Atlas decides whether, where and
 | What is missing | Why the walk needs it |
 |---|---|
 | **What a road is made of,** outside Sanbi | The Atlas says cobblestone for Sanbi's 28 roads since pull request 102, and how wide each is. Every other town keeps the sand and earth of this engine, and 612 of its 1,015 ways that one can walk on have no width |
-| **Street lamps of the other cities** | Sanbi has 2,449 since pull request 104. The rest have this engine's own: one every 26 m, or a torch |
+| **Street lamps of the other cities** | Sanbi has 2,449 since pull request 104, and 32 of them are in the sea on `main-street-1`. The rest have this engine's own: one every 26 m, or a torch |
 | **Which place a thing belongs to** | A thing at an `at` in a town has no link to the house whose yard it is in. When the house moves, its barrels stay |
 | **Where Sanbi's metres are** | Things at an `at` are in the units of the layout. For Sanbi those are 2.6 m by its file and 26.9 m by its travel times ([issue 92](https://github.com/Deovandski/vraki-atlas/issues/92)) |
 | **How high the castle's wall and gate are** | About 3.7 m by the gate, measured in Vol 2, picture 2_2. The walk takes one floor for the wall, 4 m, and one and a half for the gate |

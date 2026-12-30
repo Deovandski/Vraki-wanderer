@@ -55,7 +55,8 @@ fn told(r: &mut Raising<'_>) -> bool {
             .at
             .iter()
             .map(|[x, y, faces]| (r.plan.ground([*x, *y]), *faces as f32));
-        let at: Vec<_> = at.collect();
+        // 32 of the Atlas's spots are in the sea, where a main street of Sanbi crosses a bay and has no bridge.
+        let at: Vec<_> = at.filter(|(p, _)| !r.ground.at(p[0], p[1]).wet()).collect();
         models::line_up(r, "lamp", shape, at.into_iter(), source);
         let [low, high] = shape.model.bounds();
         let middle = [low[0], low[2], high[0], high[2]].map(f32::abs);

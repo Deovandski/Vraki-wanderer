@@ -57,9 +57,9 @@ What the Atlas has a model of comes before anything that this engine would build
 
 A model has too many colours for the 256 textures of this engine. So each corner has a colour of its own (`Vertex::paint`, 16 bits), over the one light grey `Layer::Grain`, and both painters multiply the two. From 60 metres on, `Scene` shows the light model. `inspect pack` writes into `places.json` which models a town needs. The page fetches them with the town, and gives them to the engine with `Wanderer::bring`.
 
-What stands in rows is told by the road (`models/made/street-lamps.json`, `atlas::Rows`): the 2,449 street lamps of Sanbi. A light one has 696 triangles, and hundreds of them are in sight, so `Scene` has four ways to show one. Within 6 metres it is the whole model, and up to 15 the light one. Farther off it is a few blocks, and from 110 metres on even fewer, all those of a square in one mesh. `look/src/blocks.rs` makes the blocks from the model itself: it cuts it into slices, and gives each the width and the colour that the model has at that height. So a new model needs nothing by hand. What glows in the Atlas's file (`emissiveFactor`) shines at night, with light around it.
+What stands in rows is told by the road (`models/made/street-lamps.json`, `atlas::Rows`): the street lamps of Sanbi, 2,449 of them. The walk leaves out 32 that are in the sea, where a main street crosses a bay without a bridge. A light one has 696 triangles, and hundreds of them are in sight, so `Scene` has a few ways to show one. Within 6 metres it is the whole model, and closer than 3.5 without the light around it. Up to 15 metres it is the light one. Farther off it is a few blocks, and from 110 metres on even fewer, all those of a square in one mesh. `look/src/blocks.rs` makes the blocks from the model itself: it cuts it into slices, and gives each the width and the colour that the model has at that height. So a new model needs nothing by hand. What glows in the Atlas's file (`emissiveFactor`) shines at night, with light around it.
 
-![Sanbi's street lamps by day and by night, from the street and from a Big Winga](pictures/street-lamps.png)
+![Sanbi's street lamps by day and by night, the city from a Big Winga, and a village of Sanbi](pictures/street-lamps.png)
 
 ## How a city's houses stand
 

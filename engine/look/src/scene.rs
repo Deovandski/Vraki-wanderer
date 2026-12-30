@@ -15,11 +15,12 @@ pub type Square = (i32, i32);
 /// night. No square lies there.
 const ROOM: i32 = i32::MIN;
 
-/// The first half of the address of a model of the Atlas, and the second is the number of its thing: three times, and one
-/// more for the light model or two for its blocks. No square lies there either.
+/// The first half of the address of a model of the Atlas, and the second is the number of its thing: four times, and one
+/// more for the light model, two for its blocks, or three for the whole model without the light around it. No square lies there either.
 const MODEL: i32 = i32::MIN + 1;
 const LIGHT: i32 = 1;
 const BLOCKS: i32 = 2;
+const CLOSE: i32 = 3;
 
 /// The first half of the address of whatever stands in rows in one square, all of it in blocks, and the second is its place
 /// in the list of them: twice, and one more for as few blocks as can be.
@@ -27,6 +28,8 @@ const ROWS: i32 = i32::MIN + 2;
 
 /// From this far on one sees the light model of something in a row, and from here on its blocks, in metres.
 const ROW_LIGHT_FROM: f32 = 6.0;
+/// Closer than this the light around a lamp is only large squares before one's eyes.
+const HALO_FROM: f32 = 3.5;
 const ROW_BLOCKS_FROM: f32 = 15.0;
 /// From here on a row has as few blocks as can be.
 const ROW_FEW_FROM: f32 = 110.0;
@@ -133,7 +136,7 @@ impl Scene {
                 && camera.sees(t.x, t.z, reach);
             if sees {
                 let light = away > LIGHT_FROM && self.shape(t).is_some_and(|s| s.light.is_some());
-                let square = (MODEL, *n as i32 * 3 + i32::from(light) * LIGHT);
+                let square = (MODEL, *n as i32 * 4 + i32::from(light) * LIGHT);
                 seen.push(((away / SQUARE).powi(2) as i32, square));
             }
         }
@@ -170,10 +173,11 @@ impl Scene {
                 let how = match away(n) {
                     v if v > ROW_BLOCKS_FROM => BLOCKS,
                     v if v > ROW_LIGHT_FROM => LIGHT,
-                    _ => 0,
+                    v if v > HALO_FROM => 0,
+                    _ => CLOSE,
                 };
                 if camera.sees(t.x, t.z, t.w) {
-                    seen.push((far, (MODEL, *n as i32 * 3 + how)));
+                    seen.push((far, (MODEL, *n as i32 * 4 + how)));
                 }
             }
         }
@@ -195,8 +199,8 @@ impl Scene {
             return mesh;
         }
         if square.0 == MODEL {
-            let t = &self.town.things[square.1 as usize / 3];
-            match (square.1 % 3, self.shape(t)) {
+            let t = &self.town.things[square.1 as usize / 4];
+            match (square.1 % 4, self.shape(t)) {
                 (BLOCKS, _) => self.in_blocks(&mut mesh, t, false),
                 (how, Some(shape)) => {
                     mesh.model(
@@ -207,7 +211,9 @@ impl Scene {
                             &shape.model
                         },
                     );
-                    mesh.shine(t, shape.light(), true);
+                    if how != CLOSE {
+                        mesh.shine(t, shape.light(), true);
+                    }
                 }
                 (_, None) => {}
             }
@@ -233,7 +239,7 @@ impl Scene {
     pub(crate) fn models(&self) -> impl Iterator<Item = (i32, Mesh)> {
         self.models.iter().map(|n| {
             let n = *n as i32;
-            (n, self.mesh((MODEL, n * 3)))
+            (n, self.mesh((MODEL, n * 4)))
         })
     }
 

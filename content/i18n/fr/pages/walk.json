@@ -71,6 +71,10 @@
   "en": "Walk through Vraki",
   "t": "Promenez-vous dans Vraki"
  },
+ "7b458ccb01d2": {
+  "en": "Sends about 980 KB when you press it.",
+  "t": "Envoie environ 980 Ko quand vous appuyez dessus."
+ },
  "801c31f12382": {
   "en": "Menu <kbd class=\"with-keys\">Esc</kbd>",
   "t": "Menu <kbd class=\"with-keys\">Esc</kbd>"
@@ -106,10 +110,6 @@
  "b9a0b9a60e28": {
   "en": "Look around: click the picture first",
   "t": "Regarder autour de soi : cliquez d’abord sur l’image"
- },
- "c048e7e8e3a2": {
-  "en": "Sends about 900 KB when you press it.",
-  "t": "Envoie environ 900 Ko quand vous appuyez dessus."
  },
  "c56cbfe68e15": {
   "en": "Right thumb",

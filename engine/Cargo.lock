@@ -219,6 +219,7 @@ dependencies = [
  "look",
  "png",
  "roads",
+ "serde",
  "serde_json",
  "soft",
  "town",

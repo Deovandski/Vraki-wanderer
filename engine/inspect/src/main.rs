@@ -5,7 +5,10 @@
 //! inspect picture <atlas> <town> <file.png> [x z yaw]    paint a town, from its start or from a spot in it
 //! inspect picture <atlas> <town> <file.png> <door>       from a road, by the place it leads to, or from a building's door;
 //!                                                        with `/inside` after the building's id, from inside it
+//!                                                        with SHAPE=<shape.json>, that shape stands at its place instead
+//!                                                        (docs/PIPELINE.md)
 //! inspect copy <clone> <atlas>                           bring this repository's copy of the Atlas up to date
+//! inspect facts <atlas> <file.json>                      what this engine adds to the Atlas at its named places
 //! inspect pack <atlas> <folder>                          the files the website needs, with a list of the places
 //! ```
 
@@ -15,10 +18,12 @@ use std::process::ExitCode;
 
 mod check;
 mod copy;
+mod facts;
 mod files;
 mod findings;
 mod pack;
 mod picture;
+mod shape;
 
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
@@ -26,6 +31,7 @@ fn main() -> ExitCode {
     let done = match words[..] {
         ["check", folder] => Files::open(Path::new(folder)).and_then(|f| check::tell(&f)),
         ["copy", from, to] => copy::copy(Path::new(from), Path::new(to)),
+        ["facts", folder, out] => facts::tell(Path::new(folder), Path::new(out)),
         ["pack", from, to] => pack::pack(Path::new(from), Path::new(to)),
         ["picture", folder, id, file] => {
             picture::paint(Path::new(folder), id, file, picture::From::Start)
@@ -36,7 +42,9 @@ fn main() -> ExitCode {
         ["picture", folder, id, file, x, z, yaw] => numbers([x, z, yaw]).and_then(|spot| {
             picture::paint(Path::new(folder), id, file, picture::From::Spot(spot))
         }),
-        _ => Err("usage: inspect check|picture|copy|pack …, see engine/inspect/src/main.rs".into()),
+        _ => Err(
+            "usage: inspect check|picture|copy|facts|pack …, see engine/inspect/src/main.rs".into(),
+        ),
     };
     match done {
         Ok(()) => ExitCode::SUCCESS,

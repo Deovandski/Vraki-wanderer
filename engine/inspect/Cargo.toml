@@ -12,6 +12,7 @@ look = { workspace = true }
 roads = { workspace = true }
 soft = { workspace = true }
 town = { workspace = true }
+serde = { workspace = true }
 serde_json = { workspace = true }
 png = "0.18"
 

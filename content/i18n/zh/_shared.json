@@ -15,6 +15,10 @@
   "en": "Drunk Step Bar",
   "t": "醉步酒吧"
  },
+ "06b9cb52a76c": {
+  "en": "Same Hour Inn",
+  "t": "同一时辰旅馆"
+ },
  "0719b738063c": {
   "en": "Ungady's factory",
   "t": "昂加迪的工厂"
@@ -22,6 +26,14 @@
  "0858047f1a06": {
   "en": "Write to the Atlas",
   "t": "写给 Atlas"
+ },
+ "086343ad10fa": {
+  "en": "Sticky Floor Hostel",
+  "t": "黏地板旅舍"
+ },
+ "08b090322567": {
+  "en": "Third Corner Hostel",
+  "t": "第三角旅舍"
  },
  "09972524c11e": {
   "en": "Previous photo",
@@ -75,6 +87,10 @@
   "en": "Link copied. Paste it anywhere.",
   "t": "链接已复制，可以粘贴到任何地方。"
  },
+ "1f52d275675f": {
+  "en": "Glowing Harbor Inn",
+  "t": "辉港旅馆"
+ },
  "22fb76e46f64": {
   "en": "Travel",
   "t": "旅行"
@@ -94,6 +110,10 @@
  "2d8a6f7c3446": {
   "en": "1 day",
   "t": "1 天"
+ },
+ "2f53ca180632": {
+  "en": "Spent Sapphire Hotel",
+  "t": "花光的萨菲尔酒店"
  },
  "31b05e0c12ab": {
   "en": "Debug screen <kbd class=\"with-keys\">F3</kbd>",
@@ -119,6 +139,14 @@
   "en": "Into the mountain: inside %",
   "t": "进山：%内部"
  },
+ "39382aa78ffb": {
+  "en": "All In Inn",
+  "t": "全押旅馆"
+ },
+ "3bfc0e010d63": {
+  "en": "Long Bridge Rest",
+  "t": "长桥客栈"
+ },
  "3cc6e124a8e4": {
   "en": "Text size",
   "t": "文字大小"
@@ -130,6 +158,14 @@
  "40c6cfeb3972": {
   "en": "Out of %",
   "t": "离开%"
+ },
+ "451876f70268": {
+  "en": "The Stamped Form Inn",
+  "t": "盖章表格旅馆"
+ },
+ "482e1f7ecb30": {
+  "en": "Both Tusks Hotel",
+  "t": "双獠牙酒店"
  },
  "486acbf65a77": {
   "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/Vraki-wanderer/#privacy\">Privacy</a>.",
@@ -159,9 +195,17 @@
   "en": "GitHub",
   "t": "GitHub"
  },
+ "557e6ccb02a1": {
+  "en": "On Time Inn",
+  "t": "准时旅馆"
+ },
  "55b75f0e4e35": {
   "en": "Scientist",
   "t": "科学家"
+ },
+ "55cf4bea49e2": {
+  "en": "Glowing Tree Hotel",
+  "t": "辉树酒店"
  },
  "569bbd757e1b": {
   "en": "Market",
@@ -195,9 +239,17 @@
   "en": "InBalls",
   "t": "因鲍尔斯"
  },
+ "5ff4f48f1f1d": {
+  "en": "Burnt Barn Too Inn",
+  "t": "又一个烧毁谷仓旅馆"
+ },
  "612707a71e2e": {
   "en": "Food stall",
   "t": "小吃摊"
+ },
+ "61562736f311": {
+  "en": "Fogged Window Hotel",
+  "t": "雾窗酒店"
  },
  "6160d65f747f": {
   "en": "Camp",
@@ -215,6 +267,18 @@
   "en": "Report what you see <kbd class=\"with-keys\">R</kbd>",
   "t": "报告你看到的 <kbd class=\"with-keys\">R</kbd>"
  },
+ "663e6eb17adc": {
+  "en": "Warm Ash Hostel",
+  "t": "暖灰旅舍"
+ },
+ "6734128fe076": {
+  "en": "Mud Hole Hostel",
+  "t": "泥坑旅舍"
+ },
+ "6b1a64839b70": {
+  "en": "Halfway Inn",
+  "t": "半途旅馆"
+ },
  "6fe15b203e41": {
   "en": "Swap the Atlas's picture and the engine's ground",
   "t": "在 Atlas 的图与引擎的地面之间切换"
@@ -231,6 +295,10 @@
   "en": "The Biggest Catch",
   "t": "最大的渔获"
  },
+ "74a1104c5c84": {
+  "en": "Hive View Hotel",
+  "t": "蜂巢景酒店"
+ },
  "769b621b9929": {
   "en": "The 300kg Club",
   "t": "300 公斤俱乐部"
@@ -242,6 +310,10 @@
  "79cbf6e1eaf6": {
   "en": "Copy the picture",
   "t": "复制图片"
+ },
+ "7af0df43a10f": {
+  "en": "Fallen Leaf Hostel",
+  "t": "落叶旅舍"
  },
  "7d688f632cc2": {
   "en": "Miirin's Cookery",
@@ -263,9 +335,17 @@
   "en": "Blacksmithing School",
   "t": "锻造学校"
  },
+ "810e014f00c5": {
+  "en": "Great Hunter Hotel",
+  "t": "大猎人酒店"
+ },
  "815a95ad450d": {
   "en": "What you see, with a mark around the thing in the middle",
   "t": "你看到的画面，中间的物体加了标记"
+ },
+ "8353be3510a0": {
+  "en": "Fixed Price Hostel",
+  "t": "定价旅舍"
  },
  "850f3d8d0c38": {
   "en": "Lender",
@@ -290,6 +370,14 @@
  "8b6300d965ca": {
   "en": "The Corkscrew &amp; Shovel",
   "t": "开瓶器与铲子"
+ },
+ "8bf4a50d15d7": {
+  "en": "Geyser Side Hostel",
+  "t": "间歇泉边旅舍"
+ },
+ "8bfcb75b221a": {
+  "en": "FoodShare Inn",
+  "t": "分食旅馆"
  },
  "8c0ab1ecc5c7": {
   "en": "The Dead Wozen",
@@ -335,6 +423,10 @@
   "en": "Historian/Teaching School",
   "t": "历史学者与教学学校"
  },
+ "96db3649f958": {
+  "en": "Two-Handed Bowl Inn",
+  "t": "双耳碗旅馆"
+ },
  "9af00c62c396": {
   "en": "OutBalls",
   "t": "奥特鲍尔斯"
@@ -355,6 +447,10 @@
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
   "t": "没有安装按钮？用 Chrome 打开此页面（⋮ → 在 Chrome 中打开），然后 ⋮ → 安装应用。"
  },
+ "9f33048aae04": {
+  "en": "Boiling Ramen Inn",
+  "t": "沸腾拉面旅馆"
+ },
  "a1a357330356": {
   "en": "Tailoring School",
   "t": "裁缝学校"
@@ -362,6 +458,10 @@
  "a2c1a3d6bc23": {
   "en": "Both open GitHub with the place, the file and the spot filled in. Say what is wrong and paste the picture. Nothing is posted until you submit it there, with your own GitHub account.",
   "t": "两者都会打开 GitHub，并已填好地点、文件和位置。请说明哪里不对，并粘贴图片。在你用自己的 GitHub 账号在那里提交之前，什么都不会发布。"
+ },
+ "a2f8cb4fe695": {
+  "en": "Cocona Inn",
+  "t": "科科纳旅馆"
  },
  "a32b206dcfe6": {
   "en": "The signs in the walk are written in the Vraki typeface, © 2024 Deovandski Skibinski Junior.",
@@ -375,17 +475,53 @@
   "en": "Broken Knuckle",
   "t": "断指节"
  },
+ "a57ebe6a8968": {
+  "en": "Drenched in Perfume Hotel",
+  "t": "浸满香水酒店"
+ },
  "a581af4a4de9": {
   "en": "Black Gold Trading",
   "t": "黑金贸易"
+ },
+ "a5bef1a6951d": {
+  "en": "Above the Clouds Hotel",
+  "t": "云上酒店"
+ },
+ "a70e9cf55bf4": {
+  "en": "Black Mead Inn",
+  "t": "黑蜜酒旅馆"
+ },
+ "a8aea5bab4b3": {
+  "en": "Longing for Sun Hotel",
+  "t": "盼阳酒店"
  },
  "aa650b563b5d": {
   "en": "Soul Energy School",
   "t": "灵魂能量学校"
  },
+ "aab82d0170f8": {
+  "en": "Fish Gut Hostel",
+  "t": "鱼肠旅舍"
+ },
+ "ac3df5f617dc": {
+  "en": "Broken Beak Hotel",
+  "t": "断喙旅馆"
+ },
+ "ad84bba3aa06": {
+  "en": "No Badge Hostel",
+  "t": "无身份牌旅舍"
+ },
+ "aeec0cd4350a": {
+  "en": "Green Circle Hotel",
+  "t": "绿圈酒店"
+ },
  "b08bb4792245": {
   "en": "A village without a name",
   "t": "一座无名村庄"
+ },
+ "b0a07411caca": {
+  "en": "Lazy Morning Hotel",
+  "t": "懒晨酒店"
  },
  "b0cbdba7340d": {
   "en": "Door: %",
@@ -415,6 +551,10 @@
   "en": "Stats for nerds",
   "t": "详细统计信息"
  },
+ "b5f51dad70cb": {
+  "en": "Pathway Hostel",
+  "t": "小径旅舍"
+ },
  "b7ac1c49db50": {
   "en": "Enlarge",
   "t": "放大"
@@ -422,6 +562,10 @@
  "b8469b5cdde8": {
   "en": "Buna's Fishery",
   "t": "布娜渔场"
+ },
+ "b8c84be02b51": {
+  "en": "Damp Blanket Hostel",
+  "t": "湿毯旅舍"
  },
  "b900c1e34202": {
   "en": "You are here",
@@ -455,6 +599,10 @@
   "en": "The days follow the Atlas's roads and boats, a circle a day. Where no road is drawn, they are a guess in a straight line.",
   "t": "天数按 Atlas 的道路和船线计算，一圈为一天。没有画出道路的地方，按直线估算。"
  },
+ "c20c6f8e3374": {
+  "en": "The Sunken Egua Hotel",
+  "t": "沉没埃瓜酒店"
+ },
  "c21c542abac7": {
   "en": "Cooking School",
   "t": "烹饪学校"
@@ -463,6 +611,10 @@
   "en": "Carbeyland",
   "t": "卡贝兰"
  },
+ "c5266fec659a": {
+  "en": "The Floating Egua Hotel",
+  "t": "漂浮埃瓜酒店"
+ },
  "c528b0e13516": {
   "en": "Construction School",
   "t": "建筑学校"
@@ -470,6 +622,14 @@
  "c5862c2a4dd9": {
   "en": "What you see: streets, houses and trees in pixel art",
   "t": "你所看到的：像素画风的街道、房屋和树木"
+ },
+ "c5b04c40e595": {
+  "en": "Red Corner Hotel",
+  "t": "红角酒店"
+ },
+ "c5e4c6b18f90": {
+  "en": "Castle Mood Hostel",
+  "t": "城堡心情旅舍"
  },
  "c6e31145c428": {
   "en": "Ruin",
@@ -527,6 +687,10 @@
   "en": "The picture is saved as a file. Drag it into the issue.",
   "t": "图片已保存为文件。请把它拖进 issue 里。"
  },
+ "da1d658f2dc6": {
+  "en": "Storm-Proof Hotel",
+  "t": "防风暴酒店"
+ },
  "da56f94abdfd": {
   "en": "Back to the walk <kbd class=\"with-keys\">Esc</kbd>",
   "t": "返回漫步 <kbd class=\"with-keys\">Esc</kbd>"
@@ -539,9 +703,17 @@
   "en": "Trader",
   "t": "商人"
  },
+ "df86a2b1428b": {
+  "en": "Never Robbed Hotel",
+  "t": "从未被抢酒店"
+ },
  "df9433d2bdd5": {
   "en": "Randy's Payupfront",
   "t": "兰迪的先付店"
+ },
+ "e0003f334285": {
+  "en": "Sandal Rack Hostel",
+  "t": "凉鞋架旅舍"
  },
  "e0b827d09c29": {
   "en": "Watchtower",
@@ -551,9 +723,17 @@
   "en": "Walk",
   "t": "漫步"
  },
+ "e2305d0674eb": {
+  "en": "Fost Eye Inn",
+  "t": "福斯特之眼旅馆"
+ },
  "e2ef9ce45e3a": {
   "en": "Accounting School",
   "t": "会计学校"
+ },
+ "e355c3aade18": {
+  "en": "WhiteLeaf Hotel/Tavern",
+  "t": "白叶酒店/酒馆"
  },
  "e3a579ba2c5e": {
   "en": "Lighthouse",
@@ -579,9 +759,33 @@
   "en": "Pick a place to go straight to it.",
   "t": "选一个地点，直接前往。"
  },
+ "ea231d86c4ad": {
+  "en": "Two Pearl Hostel",
+  "t": "双珠旅舍"
+ },
+ "ea4e4cf36215": {
+  "en": "Lime White Hotel",
+  "t": "石灰白酒店"
+ },
+ "ea6b2d8777a7": {
+  "en": "Good Mood Inn",
+  "t": "好心情旅馆"
+ },
  "ef58de4ff02e": {
   "en": "Boat",
   "t": "船"
+ },
+ "f002b52b1837": {
+  "en": "Half Face Hotel",
+  "t": "半脸酒店"
+ },
+ "f3f42c9ea4f3": {
+  "en": "Empty Glass Hotel",
+  "t": "空杯酒店"
+ },
+ "f60a2938841d": {
+  "en": "Wrong Feet Hostel",
+  "t": "错脚旅舍"
  },
  "f6ed6f9e7dd0": {
   "en": "Boat to the other side",
@@ -595,6 +799,14 @@
   "en": "App",
   "t": "应用"
  },
+ "fc711f972129": {
+  "en": "Lonllow Breadcake Inn",
+  "t": "朗洛面包糕旅馆"
+ },
+ "fcb3c40c6c92": {
+  "en": "Bone Meal Inn",
+  "t": "骨粉旅馆"
+ },
  "fdbe08f10a53": {
   "en": "The next season <kbd class=\"with-keys\">N</kbd>",
   "t": "下一个季节 <kbd class=\"with-keys\">N</kbd>"
@@ -602,6 +814,10 @@
  "fe6687820101": {
   "en": "Next photo",
   "t": "下一张照片"
+ },
+ "fed493153278": {
+  "en": "New Name Inn",
+  "t": "新名旅馆"
  },
  "ffe724e363a3": {
   "en": "Animal Part Extraction Facility",

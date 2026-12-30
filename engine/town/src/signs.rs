@@ -93,11 +93,16 @@ pub enum Words {
     FishOil,
     /// And there, as the Atlas writes it.
     BombFactory,
+    /// An inn, a hostel or a hotel, by its number in the list of `inns.rs`.
+    Inn {
+        /// Which one.
+        n: u8,
+    },
 }
 
 impl Words {
-    /// All of them.
-    pub const ALL: [Words; 41] = [
+    /// All of them but the inns.
+    const NAMED: [Words; 41] = [
         Words::Carbeyland,
         Words::GyutGuild,
         Words::GreenbreadGuild,
@@ -140,6 +145,14 @@ impl Words {
         Words::FishOil,
         Words::BombFactory,
     ];
+
+    /// All of them.
+    pub fn all() -> impl Iterator<Item = Words> {
+        let inns = (0..crate::inns::NAMES.len()).filter_map(|n| u8::try_from(n).ok());
+        Words::NAMED
+            .into_iter()
+            .chain(inns.map(|n| Words::Inn { n }))
+    }
 
     /// What is written there.
     pub fn text(self) -> &'static str {
@@ -185,6 +198,7 @@ impl Words {
             Words::FishDrier => "Sanbi Fish Drier Factory",
             Words::FishOil => "Sanbi Fish Oil Extractor",
             Words::BombFactory => "Ungady's factory",
+            Words::Inn { n } => crate::inns::NAMES.get(usize::from(n)).unwrap_or(&""),
         }
     }
 
@@ -238,7 +252,7 @@ mod tests {
     fn the_walk_page_has_every_word_that_is_on_a_sign() {
         let page = concat!(env!("CARGO_MANIFEST_DIR"), "/../../src/pages/walk.astro");
         let page = std::fs::read_to_string(page).unwrap();
-        for words in Words::ALL {
+        for words in Words::all() {
             let span = format!(
                 r#"<span data-k="sign-{}">{}</span>"#,
                 words.key(),

@@ -238,7 +238,7 @@ mod tests {
     /// The pen never lifts, so there is ink in every column of a word, and no letter is only the line.
     #[test]
     fn every_word_on_a_sign_is_one_line() {
-        for words in town::Words::ALL {
+        for words in town::Words::all() {
             let words = words.text().split(|c: char| !c.is_alphabetic());
             for word in words.filter(|w| !w.is_empty()) {
                 let columns = write(word);

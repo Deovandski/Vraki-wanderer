@@ -15,6 +15,10 @@
   "en": "Drunk Step Bar",
   "t": "Bar Passo Bêbado"
  },
+ "06b9cb52a76c": {
+  "en": "Same Hour Inn",
+  "t": "Pousada Mesma Hora"
+ },
  "0719b738063c": {
   "en": "Ungady's factory",
   "t": "A fábrica de Ungady"
@@ -22,6 +26,14 @@
  "0858047f1a06": {
   "en": "Write to the Atlas",
   "t": "Escrever para o Atlas"
+ },
+ "086343ad10fa": {
+  "en": "Sticky Floor Hostel",
+  "t": "Albergue Chão Grudento"
+ },
+ "08b090322567": {
+  "en": "Third Corner Hostel",
+  "t": "Albergue Terceira Esquina"
  },
  "09972524c11e": {
   "en": "Previous photo",
@@ -75,6 +87,10 @@
   "en": "Link copied. Paste it anywhere.",
   "t": "Link copiado. Cole onde quiser."
  },
+ "1f52d275675f": {
+  "en": "Glowing Harbor Inn",
+  "t": "Pousada Porto Brilhante"
+ },
  "22fb76e46f64": {
   "en": "Travel",
   "t": "Viajar"
@@ -94,6 +110,10 @@
  "2d8a6f7c3446": {
   "en": "1 day",
   "t": "1 dia"
+ },
+ "2f53ca180632": {
+  "en": "Spent Sapphire Hotel",
+  "t": "Hotel Sapphire Gasto"
  },
  "31b05e0c12ab": {
   "en": "Debug screen <kbd class=\"with-keys\">F3</kbd>",
@@ -119,6 +139,14 @@
   "en": "Into the mountain: inside %",
   "t": "Para a montanha: dentro de %"
  },
+ "39382aa78ffb": {
+  "en": "All In Inn",
+  "t": "Pousada Tudo ou Nada"
+ },
+ "3bfc0e010d63": {
+  "en": "Long Bridge Rest",
+  "t": "Parada da Ponte Longa"
+ },
  "3cc6e124a8e4": {
   "en": "Text size",
   "t": "Tamanho do texto"
@@ -130,6 +158,14 @@
  "40c6cfeb3972": {
   "en": "Out of %",
   "t": "Sair de %"
+ },
+ "451876f70268": {
+  "en": "The Stamped Form Inn",
+  "t": "Pousada do Formulário Carimbado"
+ },
+ "482e1f7ecb30": {
+  "en": "Both Tusks Hotel",
+  "t": "Hotel Duas Presas"
  },
  "486acbf65a77": {
   "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/Vraki-wanderer/#privacy\">Privacy</a>.",
@@ -159,9 +195,17 @@
   "en": "GitHub",
   "t": "GitHub"
  },
+ "557e6ccb02a1": {
+  "en": "On Time Inn",
+  "t": "Pousada Pontual"
+ },
  "55b75f0e4e35": {
   "en": "Scientist",
   "t": "Cientista"
+ },
+ "55cf4bea49e2": {
+  "en": "Glowing Tree Hotel",
+  "t": "Hotel Árvore Brilhante"
  },
  "569bbd757e1b": {
   "en": "Market",
@@ -195,9 +239,17 @@
   "en": "InBalls",
   "t": "InBalls"
  },
+ "5ff4f48f1f1d": {
+  "en": "Burnt Barn Too Inn",
+  "t": "Pousada Celeiro Queimado Dois"
+ },
  "612707a71e2e": {
   "en": "Food stall",
   "t": "Barraca de comida"
+ },
+ "61562736f311": {
+  "en": "Fogged Window Hotel",
+  "t": "Hotel Janela Embaçada"
  },
  "6160d65f747f": {
   "en": "Camp",
@@ -215,6 +267,18 @@
   "en": "Report what you see <kbd class=\"with-keys\">R</kbd>",
   "t": "Relatar o que você vê <kbd class=\"with-keys\">R</kbd>"
  },
+ "663e6eb17adc": {
+  "en": "Warm Ash Hostel",
+  "t": "Albergue Cinza Morna"
+ },
+ "6734128fe076": {
+  "en": "Mud Hole Hostel",
+  "t": "Albergue Poça de Lama"
+ },
+ "6b1a64839b70": {
+  "en": "Halfway Inn",
+  "t": "Pousada do Meio do Caminho"
+ },
  "6fe15b203e41": {
   "en": "Swap the Atlas's picture and the engine's ground",
   "t": "Trocar entre a imagem do Atlas e o chão do motor"
@@ -231,6 +295,10 @@
   "en": "The Biggest Catch",
   "t": "A Maior Pesca"
  },
+ "74a1104c5c84": {
+  "en": "Hive View Hotel",
+  "t": "Hotel Vista da Colmeia"
+ },
  "769b621b9929": {
   "en": "The 300kg Club",
   "t": "O Clube dos 300 kg"
@@ -242,6 +310,10 @@
  "79cbf6e1eaf6": {
   "en": "Copy the picture",
   "t": "Copiar a imagem"
+ },
+ "7af0df43a10f": {
+  "en": "Fallen Leaf Hostel",
+  "t": "Albergue Folha Caída"
  },
  "7d688f632cc2": {
   "en": "Miirin's Cookery",
@@ -263,9 +335,17 @@
   "en": "Blacksmithing School",
   "t": "Escola de Ferraria"
  },
+ "810e014f00c5": {
+  "en": "Great Hunter Hotel",
+  "t": "Hotel Grande Caçador"
+ },
  "815a95ad450d": {
   "en": "What you see, with a mark around the thing in the middle",
   "t": "O que você vê, com uma marca em volta do que está no meio"
+ },
+ "8353be3510a0": {
+  "en": "Fixed Price Hostel",
+  "t": "Albergue Preço Fixo"
  },
  "850f3d8d0c38": {
   "en": "Lender",
@@ -290,6 +370,14 @@
  "8b6300d965ca": {
   "en": "The Corkscrew &amp; Shovel",
   "t": "O Saca-Rolhas e a Pá"
+ },
+ "8bf4a50d15d7": {
+  "en": "Geyser Side Hostel",
+  "t": "Albergue ao Lado do Gêiser"
+ },
+ "8bfcb75b221a": {
+  "en": "FoodShare Inn",
+  "t": "Pousada Comida Dividida"
  },
  "8c0ab1ecc5c7": {
   "en": "The Dead Wozen",
@@ -335,6 +423,10 @@
   "en": "Historian/Teaching School",
   "t": "Escola de Historiadores e Ensino"
  },
+ "96db3649f958": {
+  "en": "Two-Handed Bowl Inn",
+  "t": "Pousada Tigela de Duas Mãos"
+ },
  "9af00c62c396": {
   "en": "OutBalls",
   "t": "OutBalls"
@@ -355,6 +447,10 @@
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
   "t": "Sem botão de instalar? Abra esta página no Chrome (⋮ → Abrir no Chrome), depois ⋮ → Instalar app."
  },
+ "9f33048aae04": {
+  "en": "Boiling Ramen Inn",
+  "t": "Pousada Lámen Fervendo"
+ },
  "a1a357330356": {
   "en": "Tailoring School",
   "t": "Escola de Alfaiataria"
@@ -362,6 +458,10 @@
  "a2c1a3d6bc23": {
   "en": "Both open GitHub with the place, the file and the spot filled in. Say what is wrong and paste the picture. Nothing is posted until you submit it there, with your own GitHub account.",
   "t": "Os dois abrem o GitHub com o lugar, o arquivo e o ponto já preenchidos. Diga o que está errado e cole a imagem. Nada é publicado até você enviar por lá, com a sua própria conta do GitHub."
+ },
+ "a2f8cb4fe695": {
+  "en": "Cocona Inn",
+  "t": "Pousada Cocona"
  },
  "a32b206dcfe6": {
   "en": "The signs in the walk are written in the Vraki typeface, © 2024 Deovandski Skibinski Junior.",
@@ -375,17 +475,53 @@
   "en": "Broken Knuckle",
   "t": "Junta Quebrada"
  },
+ "a57ebe6a8968": {
+  "en": "Drenched in Perfume Hotel",
+  "t": "Hotel Encharcado de Perfume"
+ },
  "a581af4a4de9": {
   "en": "Black Gold Trading",
   "t": "Comércio Ouro Negro"
+ },
+ "a5bef1a6951d": {
+  "en": "Above the Clouds Hotel",
+  "t": "Hotel Acima das Nuvens"
+ },
+ "a70e9cf55bf4": {
+  "en": "Black Mead Inn",
+  "t": "Pousada Hidromel Negro"
+ },
+ "a8aea5bab4b3": {
+  "en": "Longing for Sun Hotel",
+  "t": "Hotel Saudade do Sol"
  },
  "aa650b563b5d": {
   "en": "Soul Energy School",
   "t": "Escola de Energia da Alma"
  },
+ "aab82d0170f8": {
+  "en": "Fish Gut Hostel",
+  "t": "Albergue Tripas de Peixe"
+ },
+ "ac3df5f617dc": {
+  "en": "Broken Beak Hotel",
+  "t": "Hotel Bico Quebrado"
+ },
+ "ad84bba3aa06": {
+  "en": "No Badge Hostel",
+  "t": "Albergue Sem Distintivo"
+ },
+ "aeec0cd4350a": {
+  "en": "Green Circle Hotel",
+  "t": "Hotel Círculo Verde"
+ },
  "b08bb4792245": {
   "en": "A village without a name",
   "t": "Uma vila sem nome"
+ },
+ "b0a07411caca": {
+  "en": "Lazy Morning Hotel",
+  "t": "Hotel Manhã Preguiçosa"
  },
  "b0cbdba7340d": {
   "en": "Door: %",
@@ -415,6 +551,10 @@
   "en": "Stats for nerds",
   "t": "Estatísticas para nerds"
  },
+ "b5f51dad70cb": {
+  "en": "Pathway Hostel",
+  "t": "Albergue da Trilha"
+ },
  "b7ac1c49db50": {
   "en": "Enlarge",
   "t": "Ampliar"
@@ -422,6 +562,10 @@
  "b8469b5cdde8": {
   "en": "Buna's Fishery",
   "t": "A pescaria de Buna"
+ },
+ "b8c84be02b51": {
+  "en": "Damp Blanket Hostel",
+  "t": "Albergue Cobertor Úmido"
  },
  "b900c1e34202": {
   "en": "You are here",
@@ -455,6 +599,10 @@
   "en": "The days follow the Atlas's roads and boats, a circle a day. Where no road is drawn, they are a guess in a straight line.",
   "t": "Os dias seguem as estradas e os barcos do Atlas, um círculo por dia. Onde não há estrada desenhada, são uma estimativa em linha reta."
  },
+ "c20c6f8e3374": {
+  "en": "The Sunken Egua Hotel",
+  "t": "Hotel Egua Afundada"
+ },
  "c21c542abac7": {
   "en": "Cooking School",
   "t": "Escola de Culinária"
@@ -463,6 +611,10 @@
   "en": "Carbeyland",
   "t": "Carbeyland"
  },
+ "c5266fec659a": {
+  "en": "The Floating Egua Hotel",
+  "t": "Hotel Egua Flutuante"
+ },
  "c528b0e13516": {
   "en": "Construction School",
   "t": "Escola de Construção"
@@ -470,6 +622,14 @@
  "c5862c2a4dd9": {
   "en": "What you see: streets, houses and trees in pixel art",
   "t": "O que você vê: ruas, casas e árvores em pixel art"
+ },
+ "c5b04c40e595": {
+  "en": "Red Corner Hotel",
+  "t": "Hotel Esquina Vermelha"
+ },
+ "c5e4c6b18f90": {
+  "en": "Castle Mood Hostel",
+  "t": "Albergue Humor do Castelo"
  },
  "c6e31145c428": {
   "en": "Ruin",
@@ -527,6 +687,10 @@
   "en": "The picture is saved as a file. Drag it into the issue.",
   "t": "A imagem foi salva como arquivo. Arraste-a para a issue."
  },
+ "da1d658f2dc6": {
+  "en": "Storm-Proof Hotel",
+  "t": "Hotel à Prova de Tempestade"
+ },
  "da56f94abdfd": {
   "en": "Back to the walk <kbd class=\"with-keys\">Esc</kbd>",
   "t": "Voltar ao passeio <kbd class=\"with-keys\">Esc</kbd>"
@@ -539,9 +703,17 @@
   "en": "Trader",
   "t": "Comerciante"
  },
+ "df86a2b1428b": {
+  "en": "Never Robbed Hotel",
+  "t": "Hotel Nunca Roubado"
+ },
  "df9433d2bdd5": {
   "en": "Randy's Payupfront",
   "t": "Pague Adiantado do Randy"
+ },
+ "e0003f334285": {
+  "en": "Sandal Rack Hostel",
+  "t": "Albergue Porta-Sandálias"
  },
  "e0b827d09c29": {
   "en": "Watchtower",
@@ -551,9 +723,17 @@
   "en": "Walk",
   "t": "Passear"
  },
+ "e2305d0674eb": {
+  "en": "Fost Eye Inn",
+  "t": "Pousada Olho de Fost"
+ },
  "e2ef9ce45e3a": {
   "en": "Accounting School",
   "t": "Escola de Contabilidade"
+ },
+ "e355c3aade18": {
+  "en": "WhiteLeaf Hotel/Tavern",
+  "t": "Hotel/Taverna Folha Branca"
  },
  "e3a579ba2c5e": {
   "en": "Lighthouse",
@@ -579,9 +759,33 @@
   "en": "Pick a place to go straight to it.",
   "t": "Escolha um lugar para ir direto até ele."
  },
+ "ea231d86c4ad": {
+  "en": "Two Pearl Hostel",
+  "t": "Albergue Dois Pearl"
+ },
+ "ea4e4cf36215": {
+  "en": "Lime White Hotel",
+  "t": "Hotel Branco Cal"
+ },
+ "ea6b2d8777a7": {
+  "en": "Good Mood Inn",
+  "t": "Pousada Bom Humor"
+ },
  "ef58de4ff02e": {
   "en": "Boat",
   "t": "Barco"
+ },
+ "f002b52b1837": {
+  "en": "Half Face Hotel",
+  "t": "Hotel Meia Cara"
+ },
+ "f3f42c9ea4f3": {
+  "en": "Empty Glass Hotel",
+  "t": "Hotel Copo Vazio"
+ },
+ "f60a2938841d": {
+  "en": "Wrong Feet Hostel",
+  "t": "Albergue Pés Trocados"
  },
  "f6ed6f9e7dd0": {
   "en": "Boat to the other side",
@@ -595,6 +799,14 @@
   "en": "App",
   "t": "App"
  },
+ "fc711f972129": {
+  "en": "Lonllow Breadcake Inn",
+  "t": "Pousada Bolo de Lonllow"
+ },
+ "fcb3c40c6c92": {
+  "en": "Bone Meal Inn",
+  "t": "Pousada Farinha de Osso"
+ },
  "fdbe08f10a53": {
   "en": "The next season <kbd class=\"with-keys\">N</kbd>",
   "t": "A próxima estação <kbd class=\"with-keys\">N</kbd>"
@@ -602,6 +814,10 @@
  "fe6687820101": {
   "en": "Next photo",
   "t": "Próxima foto"
+ },
+ "fed493153278": {
+  "en": "New Name Inn",
+  "t": "Pousada Nome Novo"
  },
  "ffe724e363a3": {
   "en": "Animal Part Extraction Facility",

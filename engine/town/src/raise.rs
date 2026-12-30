@@ -1171,6 +1171,9 @@ impl Raising<'_> {
                 }
                 _ => (self.stand_place(what, at, source, roof, &p.id), None),
             };
+            if let Some(says) = name.and_then(crate::inns::named) {
+                self.name_inn(says, source);
+            }
             if p.id.ends_with("-fost-eye-inn") {
                 self.mud_protectors(source);
             }

@@ -15,6 +15,10 @@
   "en": "Drunk Step Bar",
   "t": "नशे वाली सीढ़ी बार"
  },
+ "06b9cb52a76c": {
+  "en": "Same Hour Inn",
+  "t": "उसी घंटे की सराय"
+ },
  "0719b738063c": {
   "en": "Ungady's factory",
   "t": "उनगैडी का कारख़ाना"
@@ -22,6 +26,14 @@
  "0858047f1a06": {
   "en": "Write to the Atlas",
   "t": "Atlas को लिखें"
+ },
+ "086343ad10fa": {
+  "en": "Sticky Floor Hostel",
+  "t": "चिपचिपा फ़र्श हॉस्टल"
+ },
+ "08b090322567": {
+  "en": "Third Corner Hostel",
+  "t": "तीसरा कोना हॉस्टल"
  },
  "09972524c11e": {
   "en": "Previous photo",
@@ -75,6 +87,10 @@
   "en": "Link copied. Paste it anywhere.",
   "t": "लिंक कॉपी हो गया। कहीं भी पेस्ट करें।"
  },
+ "1f52d275675f": {
+  "en": "Glowing Harbor Inn",
+  "t": "चमकता बंदरगाह सराय"
+ },
  "22fb76e46f64": {
   "en": "Travel",
   "t": "सफ़र"
@@ -94,6 +110,10 @@
  "2d8a6f7c3446": {
   "en": "1 day",
   "t": "1 दिन"
+ },
+ "2f53ca180632": {
+  "en": "Spent Sapphire Hotel",
+  "t": "ख़र्च हुआ सफ़ायर होटल"
  },
  "31b05e0c12ab": {
   "en": "Debug screen <kbd class=\"with-keys\">F3</kbd>",
@@ -119,6 +139,14 @@
   "en": "Into the mountain: inside %",
   "t": "पर्वत के भीतर: % के अंदर"
  },
+ "39382aa78ffb": {
+  "en": "All In Inn",
+  "t": "सब दाँव पर सराय"
+ },
+ "3bfc0e010d63": {
+  "en": "Long Bridge Rest",
+  "t": "लंबा पुल विश्राम"
+ },
  "3cc6e124a8e4": {
   "en": "Text size",
   "t": "टेक्स्ट का आकार"
@@ -130,6 +158,14 @@
  "40c6cfeb3972": {
   "en": "Out of %",
   "t": "% से बाहर"
+ },
+ "451876f70268": {
+  "en": "The Stamped Form Inn",
+  "t": "मुहर लगे फ़ॉर्म की सराय"
+ },
+ "482e1f7ecb30": {
+  "en": "Both Tusks Hotel",
+  "t": "दोनों दाँत होटल"
  },
  "486acbf65a77": {
   "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/Vraki-wanderer/#privacy\">Privacy</a>.",
@@ -159,9 +195,17 @@
   "en": "GitHub",
   "t": "GitHub"
  },
+ "557e6ccb02a1": {
+  "en": "On Time Inn",
+  "t": "समय पर सराय"
+ },
  "55b75f0e4e35": {
   "en": "Scientist",
   "t": "वैज्ञानिक"
+ },
+ "55cf4bea49e2": {
+  "en": "Glowing Tree Hotel",
+  "t": "चमकता पेड़ होटल"
  },
  "569bbd757e1b": {
   "en": "Market",
@@ -195,9 +239,17 @@
   "en": "InBalls",
   "t": "इनबॉल्स"
  },
+ "5ff4f48f1f1d": {
+  "en": "Burnt Barn Too Inn",
+  "t": "जला खलिहान भी सराय"
+ },
  "612707a71e2e": {
   "en": "Food stall",
   "t": "खाने का ठेला"
+ },
+ "61562736f311": {
+  "en": "Fogged Window Hotel",
+  "t": "धुँधली खिड़की होटल"
  },
  "6160d65f747f": {
   "en": "Camp",
@@ -215,6 +267,18 @@
   "en": "Report what you see <kbd class=\"with-keys\">R</kbd>",
   "t": "जो दिख रहा है उसकी सूचना दें <kbd class=\"with-keys\">R</kbd>"
  },
+ "663e6eb17adc": {
+  "en": "Warm Ash Hostel",
+  "t": "गर्म राख हॉस्टल"
+ },
+ "6734128fe076": {
+  "en": "Mud Hole Hostel",
+  "t": "कीचड़ गड्ढा हॉस्टल"
+ },
+ "6b1a64839b70": {
+  "en": "Halfway Inn",
+  "t": "आधे रास्ते की सराय"
+ },
  "6fe15b203e41": {
   "en": "Swap the Atlas's picture and the engine's ground",
   "t": "Atlas की तस्वीर और इंजन की ज़मीन के बीच बदलें"
@@ -231,6 +295,10 @@
   "en": "The Biggest Catch",
   "t": "सबसे बड़ी पकड़"
  },
+ "74a1104c5c84": {
+  "en": "Hive View Hotel",
+  "t": "छत्ता दर्शन होटल"
+ },
  "769b621b9929": {
   "en": "The 300kg Club",
   "t": "300 किलो क्लब"
@@ -242,6 +310,10 @@
  "79cbf6e1eaf6": {
   "en": "Copy the picture",
   "t": "तस्वीर कॉपी करें"
+ },
+ "7af0df43a10f": {
+  "en": "Fallen Leaf Hostel",
+  "t": "गिरा पत्ता हॉस्टल"
  },
  "7d688f632cc2": {
   "en": "Miirin's Cookery",
@@ -263,9 +335,17 @@
   "en": "Blacksmithing School",
   "t": "लोहार पाठशाला"
  },
+ "810e014f00c5": {
+  "en": "Great Hunter Hotel",
+  "t": "महान शिकारी होटल"
+ },
  "815a95ad450d": {
   "en": "What you see, with a mark around the thing in the middle",
   "t": "जो आपको दिख रहा है, बीच की चीज़ के चारों ओर निशान के साथ"
+ },
+ "8353be3510a0": {
+  "en": "Fixed Price Hostel",
+  "t": "तय दाम हॉस्टल"
  },
  "850f3d8d0c38": {
   "en": "Lender",
@@ -290,6 +370,14 @@
  "8b6300d965ca": {
   "en": "The Corkscrew &amp; Shovel",
   "t": "कॉर्कपेंच और फावड़ा"
+ },
+ "8bf4a50d15d7": {
+  "en": "Geyser Side Hostel",
+  "t": "गर्म सोते के किनारे हॉस्टल"
+ },
+ "8bfcb75b221a": {
+  "en": "FoodShare Inn",
+  "t": "खाना-बाँट सराय"
  },
  "8c0ab1ecc5c7": {
   "en": "The Dead Wozen",
@@ -335,6 +423,10 @@
   "en": "Historian/Teaching School",
   "t": "इतिहासकार और शिक्षण पाठशाला"
  },
+ "96db3649f958": {
+  "en": "Two-Handed Bowl Inn",
+  "t": "दो-हत्थी कटोरी सराय"
+ },
  "9af00c62c396": {
   "en": "OutBalls",
   "t": "आउटबॉल्स"
@@ -355,6 +447,10 @@
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
   "t": "इंस्टॉल बटन नहीं दिख रहा? यह पेज Chrome में खोलें (⋮ → Chrome में खोलें), फिर ⋮ → ऐप इंस्टॉल करें।"
  },
+ "9f33048aae04": {
+  "en": "Boiling Ramen Inn",
+  "t": "उबलता रामेन सराय"
+ },
  "a1a357330356": {
   "en": "Tailoring School",
   "t": "दर्ज़ी पाठशाला"
@@ -362,6 +458,10 @@
  "a2c1a3d6bc23": {
   "en": "Both open GitHub with the place, the file and the spot filled in. Say what is wrong and paste the picture. Nothing is posted until you submit it there, with your own GitHub account.",
   "t": "दोनों GitHub खोलते हैं, जिसमें जगह, फ़ाइल और आपके खड़े होने का बिंदु पहले से भरा होता है। बताएँ कि क्या ग़लत है और तस्वीर चिपकाएँ। जब तक आप वहाँ अपने GitHub खाते से उसे जमा नहीं करते, कुछ भी प्रकाशित नहीं होता।"
+ },
+ "a2f8cb4fe695": {
+  "en": "Cocona Inn",
+  "t": "कोकोना सराय"
  },
  "a32b206dcfe6": {
   "en": "The signs in the walk are written in the Vraki typeface, © 2024 Deovandski Skibinski Junior.",
@@ -375,17 +475,53 @@
   "en": "Broken Knuckle",
   "t": "टूटी गाँठ"
  },
+ "a57ebe6a8968": {
+  "en": "Drenched in Perfume Hotel",
+  "t": "इत्र में सराबोर होटल"
+ },
  "a581af4a4de9": {
   "en": "Black Gold Trading",
   "t": "काला सोना व्यापार"
+ },
+ "a5bef1a6951d": {
+  "en": "Above the Clouds Hotel",
+  "t": "बादलों के ऊपर होटल"
+ },
+ "a70e9cf55bf4": {
+  "en": "Black Mead Inn",
+  "t": "काली मधु-मदिरा सराय"
+ },
+ "a8aea5bab4b3": {
+  "en": "Longing for Sun Hotel",
+  "t": "धूप की तड़प होटल"
  },
  "aa650b563b5d": {
   "en": "Soul Energy School",
   "t": "आत्मा-ऊर्जा पाठशाला"
  },
+ "aab82d0170f8": {
+  "en": "Fish Gut Hostel",
+  "t": "मछली-अँतड़ी हॉस्टल"
+ },
+ "ac3df5f617dc": {
+  "en": "Broken Beak Hotel",
+  "t": "टूटी चोंच होटल"
+ },
+ "ad84bba3aa06": {
+  "en": "No Badge Hostel",
+  "t": "बिना बैज हॉस्टल"
+ },
+ "aeec0cd4350a": {
+  "en": "Green Circle Hotel",
+  "t": "हरा घेरा होटल"
+ },
  "b08bb4792245": {
   "en": "A village without a name",
   "t": "एक बेनाम गाँव"
+ },
+ "b0a07411caca": {
+  "en": "Lazy Morning Hotel",
+  "t": "आलसी सुबह होटल"
  },
  "b0cbdba7340d": {
   "en": "Door: %",
@@ -415,6 +551,10 @@
   "en": "Stats for nerds",
   "t": "तकनीकी आँकड़े"
  },
+ "b5f51dad70cb": {
+  "en": "Pathway Hostel",
+  "t": "पगडंडी हॉस्टल"
+ },
  "b7ac1c49db50": {
   "en": "Enlarge",
   "t": "बड़ा करें"
@@ -422,6 +562,10 @@
  "b8469b5cdde8": {
   "en": "Buna's Fishery",
   "t": "बूना का मछली-घर"
+ },
+ "b8c84be02b51": {
+  "en": "Damp Blanket Hostel",
+  "t": "गीला कंबल हॉस्टल"
  },
  "b900c1e34202": {
   "en": "You are here",
@@ -455,6 +599,10 @@
   "en": "The days follow the Atlas's roads and boats, a circle a day. Where no road is drawn, they are a guess in a straight line.",
   "t": "दिन Atlas की सड़कों और नावों के हिसाब से हैं, एक घेरा एक दिन। जहाँ कोई सड़क नहीं बनी, वहाँ सीधी रेखा का अनुमान है।"
  },
+ "c20c6f8e3374": {
+  "en": "The Sunken Egua Hotel",
+  "t": "डूबा एगुआ होटल"
+ },
  "c21c542abac7": {
   "en": "Cooking School",
   "t": "पाककला पाठशाला"
@@ -463,6 +611,10 @@
   "en": "Carbeyland",
   "t": "कार्बीलैंड"
  },
+ "c5266fec659a": {
+  "en": "The Floating Egua Hotel",
+  "t": "तैरता एगुआ होटल"
+ },
  "c528b0e13516": {
   "en": "Construction School",
   "t": "निर्माण पाठशाला"
@@ -470,6 +622,14 @@
  "c5862c2a4dd9": {
   "en": "What you see: streets, houses and trees in pixel art",
   "t": "आप जो देख रहे हैं: पिक्सेल आर्ट में सड़कें, घर और पेड़"
+ },
+ "c5b04c40e595": {
+  "en": "Red Corner Hotel",
+  "t": "लाल कोना होटल"
+ },
+ "c5e4c6b18f90": {
+  "en": "Castle Mood Hostel",
+  "t": "क़िले का मिज़ाज हॉस्टल"
  },
  "c6e31145c428": {
   "en": "Ruin",
@@ -527,6 +687,10 @@
   "en": "The picture is saved as a file. Drag it into the issue.",
   "t": "तस्वीर फ़ाइल के रूप में सहेजी गई। उसे खींचकर इश्यू में डालें।"
  },
+ "da1d658f2dc6": {
+  "en": "Storm-Proof Hotel",
+  "t": "तूफ़ान-रोधी होटल"
+ },
  "da56f94abdfd": {
   "en": "Back to the walk <kbd class=\"with-keys\">Esc</kbd>",
   "t": "सैर पर लौटें <kbd class=\"with-keys\">Esc</kbd>"
@@ -539,9 +703,17 @@
   "en": "Trader",
   "t": "व्यापारी"
  },
+ "df86a2b1428b": {
+  "en": "Never Robbed Hotel",
+  "t": "कभी न लुटा होटल"
+ },
  "df9433d2bdd5": {
   "en": "Randy's Payupfront",
   "t": "रैंडी का पहले पैसे दो"
+ },
+ "e0003f334285": {
+  "en": "Sandal Rack Hostel",
+  "t": "चप्पल स्टैंड हॉस्टल"
  },
  "e0b827d09c29": {
   "en": "Watchtower",
@@ -551,9 +723,17 @@
   "en": "Walk",
   "t": "चलें"
  },
+ "e2305d0674eb": {
+  "en": "Fost Eye Inn",
+  "t": "फ़ॉस्ट आँख सराय"
+ },
  "e2ef9ce45e3a": {
   "en": "Accounting School",
   "t": "लेखा पाठशाला"
+ },
+ "e355c3aade18": {
+  "en": "WhiteLeaf Hotel/Tavern",
+  "t": "सफ़ेदपत्ती होटल/सराय"
  },
  "e3a579ba2c5e": {
   "en": "Lighthouse",
@@ -579,9 +759,33 @@
   "en": "Pick a place to go straight to it.",
   "t": "सीधे वहाँ जाने के लिए कोई जगह चुनें।"
  },
+ "ea231d86c4ad": {
+  "en": "Two Pearl Hostel",
+  "t": "दो मोती हॉस्टल"
+ },
+ "ea4e4cf36215": {
+  "en": "Lime White Hotel",
+  "t": "चूना-सफ़ेद होटल"
+ },
+ "ea6b2d8777a7": {
+  "en": "Good Mood Inn",
+  "t": "अच्छा मूड सराय"
+ },
  "ef58de4ff02e": {
   "en": "Boat",
   "t": "नाव"
+ },
+ "f002b52b1837": {
+  "en": "Half Face Hotel",
+  "t": "आधा चेहरा होटल"
+ },
+ "f3f42c9ea4f3": {
+  "en": "Empty Glass Hotel",
+  "t": "ख़ाली गिलास होटल"
+ },
+ "f60a2938841d": {
+  "en": "Wrong Feet Hostel",
+  "t": "उल्टे पैर हॉस्टल"
  },
  "f6ed6f9e7dd0": {
   "en": "Boat to the other side",
@@ -595,6 +799,14 @@
   "en": "App",
   "t": "ऐप"
  },
+ "fc711f972129": {
+  "en": "Lonllow Breadcake Inn",
+  "t": "लॉनलो ब्रेडकेक सराय"
+ },
+ "fcb3c40c6c92": {
+  "en": "Bone Meal Inn",
+  "t": "हड्डी-चूरा सराय"
+ },
  "fdbe08f10a53": {
   "en": "The next season <kbd class=\"with-keys\">N</kbd>",
   "t": "अगली ऋतु <kbd class=\"with-keys\">N</kbd>"
@@ -602,6 +814,10 @@
  "fe6687820101": {
   "en": "Next photo",
   "t": "अगली फ़ोटो"
+ },
+ "fed493153278": {
+  "en": "New Name Inn",
+  "t": "नया नाम सराय"
  },
  "ffe724e363a3": {
   "en": "Animal Part Extraction Facility",

@@ -2,7 +2,7 @@
 
 use atlas::{Creatures, Houses, Layout, Looks, Rows, Scenery, Shops, Sides, View, WorldMap};
 use std::collections::HashMap;
-use town::{Animal, Country, Crop, GUARD, Kind, Sight, Sprite, Stand, Thing, Town, Words, raise};
+use town::{Animal, Country, Crop, Kind, Sight, Sprite, Stand, Thing, Town, Words, raise};
 
 fn town(id: &str) -> Town {
     let folder = concat!(env!("CARGO_MANIFEST_DIR"), "/../../atlas");
@@ -17,6 +17,7 @@ fn town(id: &str) -> Town {
         houses: Houses::read("houses", &read("models/houses.json")).unwrap(),
         shops: Shops::read("shops", &read("shops/shops.json")).unwrap(),
         rows: Rows::read("rows", &read("models/made/street-lamps.json")).unwrap(),
+        folk: atlas::Folk::read("folk", &read("models/made/folk.json")).unwrap(),
         creatures: Creatures::read("creatures", &read("models/creatures.json")).unwrap(),
         things: HashMap::new(),
         models: HashMap::new(),
@@ -581,7 +582,7 @@ fn guards_are_by_forways_sewer_at_every_hour_and_walk_the_streets_in_groups() {
     assert!(town.ground.at(at[0], at[1]).walkable());
     let guards = |p: [f32; 2], far, seconds, hour| -> Vec<_> {
         let people = town.people(p, far, seconds, hour);
-        people.into_iter().filter(|p| p.look == GUARD).collect()
+        people.into_iter().filter(on_guard).collect()
     };
     let pipe = sights(&town).into_iter().find(|s| s.0 == Sight::Outfall);
     let pipe = pipe.unwrap().1;
@@ -595,8 +596,9 @@ fn guards_are_by_forways_sewer_at_every_hour_and_walk_the_streets_in_groups() {
         assert_eq!(kind, Kind::Sewage, "{far} metres from the pipe");
     }
     let (from, _) = town.start;
-    let far = 700.0;
-    let found = guards(from, far, 100.0, 12.0);
+    let far = 2000.0;
+    let mut found = guards(from, far, 100.0, 12.0);
+    found.retain(|p| !p.stays);
     assert!(found.len() > 12, "{}", found.len());
     let alone = found.iter().filter(|p| {
         let near = |o: &&town::Person| (o.at[0] - p.at[0]).hypot(o.at[1] - p.at[1]) < 4.0;
@@ -604,15 +606,114 @@ fn guards_are_by_forways_sewer_at_every_hour_and_walk_the_streets_in_groups() {
     });
     // A wall or a tree can be in somebody's way, and the edge of the view can cut a group.
     assert!(alone.count() * 10 <= found.len());
-    println!("{found:?}");
+}
+
+fn on_guard(p: &town::Person) -> bool {
+    p.build.guise.is_some_and(|g| g.guard)
+}
+
+/// How many of everybody have each model. Humans have none.
+fn models(town: &Town, all: &[town::Person]) -> HashMap<String, usize> {
+    let mut found = HashMap::new();
+    for p in all {
+        let model = p
+            .build
+            .guise
+            .map(|g| town.bodies[usize::from(g.body)].clone());
+        *found.entry(model.unwrap_or("human".into())).or_default() += 1;
+    }
+    found
 }
 
 #[test]
-fn only_forway_has_guards_and_a_sewer() {
-    let town = town("sanbi");
-    let people = town.people(town.start.0, 500.0, 0.0, 12.0);
-    assert!(people.iter().all(|p| p.look != GUARD));
-    assert!(town.ground.kinds.iter().all(|k| *k != Kind::Sewage));
+fn every_kingdom_has_its_own_guards_and_only_forway_a_sewer() {
+    for (id, own) in [
+        ("sanbi", "guard-sanbi"),
+        ("tolerideme", "guard-tolerideme"),
+        ("gandew", "guard-gandew"),
+        ("freeish", "guard-freeish"),
+    ] {
+        let town = town(id);
+        let mut all = town.people(town.start.0, 9000.0, 0.0, 3.0);
+        all.retain(on_guard);
+        let models = models(&town, &all);
+        assert!(models[own] > 10, "{id}: {models:?}");
+        // Forway's are at its embassy, and nowhere else.
+        assert!(
+            (1..=5).contains(&models["guard-forway"]),
+            "{id}: {models:?}"
+        );
+        for p in all.iter().filter(|p| p.stays) {
+            assert!(town.solids.clear(p.at, 0.3), "{id}: {:?}", p.at);
+        }
+        assert!(town.ground.kinds.iter().all(|k| *k != Kind::Sewage));
+    }
+    // Two of them are at the gate of Sanbi Castle.
+    let sanbi = town("sanbi");
+    let gate = sanbi.spots.iter().find(|s| s.id == "sanbi-sanbi-castle");
+    let mut there = sanbi.people(gate.unwrap().at, 14.0, 0.0, 12.0);
+    there.retain(|p| on_guard(p) && p.stays);
+    assert_eq!(there.len(), 2);
+}
+
+#[test]
+fn a_kingdoms_patrol_comes_by_now_and_then() {
+    let mut village = town("sanbi-east");
+    let mut days = 0;
+    for day in 0..400 {
+        village.today = day;
+        let mut there = village.people(village.start.0, 900.0, 0.0, 12.0);
+        there.retain(on_guard);
+        if !there.is_empty() {
+            days += 1;
+            assert!(
+                (3..=5).contains(&there.len()),
+                "{} on day {day}",
+                there.len()
+            );
+            assert_eq!(models(&village, &there).len(), 1);
+            assert!(models(&village, &there).contains_key("guard-sanbi"));
+        }
+    }
+    // The Atlas has one patrol in ten road circles.
+    assert!((20..=60).contains(&days), "on {days} days of 400");
+}
+
+#[test]
+fn the_races_live_where_the_atlas_says_and_are_as_tall() {
+    let who = |id: &str| {
+        let town = town(id);
+        let mut all = town.people(town.start.0, 9000.0, 60.0, 12.0);
+        all.retain(|p| !on_guard(p));
+        (models(&town, &all), all)
+    };
+    let part = |of: &HashMap<String, usize>, begin: &str| {
+        let all: usize = of.values().sum();
+        let these = of.iter().filter(|(k, _)| k.starts_with(begin));
+        these.map(|(_, n)| n).sum::<usize>() as f32 / all as f32
+    };
+    let (flatland, people) = who("flatland");
+    assert!(
+        (0.66..0.86).contains(&part(&flatland, "wozefaries")),
+        "{flatland:?}"
+    );
+    assert!(
+        (0.05..0.15).contains(&part(&flatland, "sorefaries")),
+        "{flatland:?}"
+    );
+    // Whoever is no taller than a metre flies, and nobody else does.
+    assert!(
+        people
+            .iter()
+            .all(|p| (p.build.high < 1.0) == (p.build.lift > 0.0))
+    );
+    let (gandew, people) = who("gandew");
+    assert_eq!(part(&gandew, "darfaries"), 1.0, "{gandew:?}");
+    assert!(people.iter().all(|p| (2.2..=3.4).contains(&p.build.high)));
+    let (cruro, _) = who("cruro");
+    assert_eq!(part(&cruro, "cruros"), 1.0, "{cruro:?}");
+    // The same person is there at the next visit, in the same clothes.
+    assert_eq!(who("flatland").1[..50], who("flatland").1[..50]);
 }
 
 #[test]

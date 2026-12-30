@@ -4,6 +4,7 @@
 //! The World Lore has no word on how large they are or how they look. The Atlas draws both round and made of pale stone.
 //! The arches, the flags and the stage of the stadium are this engine's own, and so is how many people come.
 
+use crate::folk::Build;
 use crate::geometry::{V2, gap};
 use crate::ground::Kind;
 use crate::people::{LOOKS, Person, out};
@@ -104,6 +105,7 @@ impl Raising<'_> {
                                 look,
                                 step: false,
                                 stays: true,
+                                build: Build::default(),
                             },
                             up: what.high * f32::from(row + 1) / f32::from(ROWS),
                             sits: true,
@@ -158,6 +160,7 @@ impl Raising<'_> {
                     look: n as u8 * 2 % LOOKS,
                     step: n == 1,
                     stays: true,
+                    build: Build::default(),
                 },
                 up: SIZE[2],
                 sits: false,
@@ -177,6 +180,10 @@ impl Town {
         }
         let near = |g: &&Guest| gap(g.person.at, from) < far;
         let last = self.crowd.iter().rev().take(there);
-        last.filter(near).copied().collect()
+        let known = |g: &Guest| Guest {
+            person: self.known(g.person),
+            ..*g
+        };
+        last.filter(near).map(known).collect()
     }
 }

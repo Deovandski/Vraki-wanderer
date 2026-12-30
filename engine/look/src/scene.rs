@@ -1,8 +1,9 @@
 //! A town cut into squares, so that only what is near the eye is ever drawn.
 
 use crate::blocks::{self, FEW_SLICES, SLICES};
-use crate::{Camera, Mesh};
+use crate::{Bodies, Body, Camera, Mesh};
 use std::collections::BTreeMap;
+use std::sync::Arc;
 use town::{Shape, Stand, Thing, Town};
 
 /// How wide a square is, in metres.
@@ -49,6 +50,8 @@ pub struct Scene {
     pub town: Town,
     /// Is it night outside? One sees that through the windows of a room.
     pub dark: bool,
+    /// What is loaded of the town's [`Town::bodies`], in the same order.
+    pub bodies: Vec<Option<Arc<Body>>>,
     squares: BTreeMap<Square, Vec<u32>>,
     /// The things that the Atlas has a model of. Each is on its own, for it is painted in one way or another.
     models: Vec<u32>,
@@ -62,6 +65,12 @@ pub struct Scene {
 }
 
 impl Scene {
+    /// Takes the bodies of its people out of all that are loaded.
+    pub fn meet(&mut self, known: &Bodies) {
+        let all = self.town.bodies.iter();
+        self.bodies = all.map(|id| known.get(id).cloned()).collect();
+    }
+
     /// Sorts a town's things into squares.
     pub fn new(town: Town) -> Scene {
         let mut squares: BTreeMap<Square, Vec<u32>> = BTreeMap::new();
@@ -89,6 +98,7 @@ impl Scene {
             rising: town.things.iter().filter(moves).copied().collect(),
             town,
             dark: false,
+            bodies: vec![],
             squares,
             models,
             rows: rows.into_iter().collect(),

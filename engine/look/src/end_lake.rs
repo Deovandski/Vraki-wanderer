@@ -2,9 +2,8 @@
 //! runs out. And how Forway's guards look, who stand before it in the first one.
 
 use crate::mesh::{Mesh, Own};
-use crate::palette::DARK;
 use crate::sights::Stuff;
-use crate::textures::{Draw, Layer, Page};
+use crate::textures::{Draw, Layer};
 use std::f32::consts::{FRAC_PI_2, TAU};
 use town::Thing;
 
@@ -179,58 +178,6 @@ impl Mesh {
         self.beam(own.spot(0.0, 0.0, 0.2), tip, 0.06, Layer::Beam);
         self.beam(tip, own.spot(0.0, 0.02, -4.6), 0.02, Layer::Cloth);
     }
-}
-
-/// One of Forway's guards: shiny armour, a face of metal, an orange cape and a crossbow.
-pub(crate) fn guard(p: &mut Page<'_>, step: bool, back: bool) {
-    const STEEL: u32 = 0xc0cbdc;
-    const SHINE: u32 = 0xffffff;
-    const EDGE: u32 = 0x6f7a92;
-    const CAPE: u32 = 0xf07a22;
-    const FOLD: u32 = 0xc2571a;
-    const STOCK: u32 = 0x733e39;
-    let (left, right) = if step { (31, 28) } else { (28, 31) };
-    for (x, down) in [(12, left), (17, right)] {
-        p.block(x, 20, x + 2, down, STEEL);
-        p.block(x + 2, 20, x + 2, down, EDGE);
-        p.block(x, 25, x + 2, 25, EDGE);
-    }
-    p.block(11, 9, 20, 20, STEEL);
-    p.block(9, 10, 10, 19, STEEL);
-    p.block(21, 10, 22, 19, STEEL);
-    p.block(13, 1, 18, 8, STEEL);
-    p.block(13, 0, 18, 0, EDGE);
-    if back {
-        p.block(10, 8, 21, 26, CAPE);
-        for x in [12, 15, 19] {
-            p.block(x, 10, x, 26, FOLD);
-        }
-        p.block(11, 8, 20, 9, FOLD);
-        return;
-    }
-    // The face: two slits, and the grille under them.
-    p.block(14, 4, 14, 4, DARK);
-    p.block(17, 4, 17, 4, DARK);
-    p.block(15, 1, 15, 8, SHINE);
-    p.block(13, 6, 18, 6, EDGE);
-    // The breast plate and the belt.
-    p.block(12, 11, 13, 14, SHINE);
-    p.block(15, 11, 15, 17, EDGE);
-    p.block(11, 18, 20, 18, 0x3a3230);
-    p.block(9, 14, 10, 14, EDGE);
-    p.block(21, 14, 22, 14, EDGE);
-    // The cape goes around the neck and hangs over one shoulder.
-    p.block(11, 8, 21, 10, CAPE);
-    p.block(12, 10, 20, 10, FOLD);
-    p.block(20, 10, 23, 25, CAPE);
-    p.block(21, 12, 21, 25, FOLD);
-    // The crossbow, held upright.
-    p.block(8, 5, 8, 21, STOCK);
-    p.block(5, 6, 11, 6, STOCK);
-    p.block(4, 7, 5, 8, STOCK);
-    p.block(11, 7, 12, 8, STOCK);
-    p.block(5, 9, 11, 9, 0xe8e0cf);
-    p.block(8, 17, 9, 18, STEEL);
 }
 
 pub(crate) fn paint(on: &mut Draw<'_>) {

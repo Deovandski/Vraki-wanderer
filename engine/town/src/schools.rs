@@ -3,6 +3,7 @@
 //! What they teach is the World Lore's (Education.md). It has no word on how they look: the yards, the signs and what
 //! stands in the yards are this engine's own.
 
+use crate::folk::Build;
 use crate::ground::Kind;
 use crate::people::{LOOKS, Person};
 use crate::raise::Raising;
@@ -223,6 +224,7 @@ impl Raising<'_> {
                 look: ((first + k as f32 / 6.0) % 1.0 * f32::from(LOOKS)) as u8,
                 step: false,
                 stays: true,
+                build: Build::default(),
             });
         }
         on(0.0, 1.4)

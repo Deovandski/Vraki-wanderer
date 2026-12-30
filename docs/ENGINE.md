@@ -214,9 +214,9 @@ They are built after the World Lore's picture: 4.6 metres long, and with their h
 
 End Lake is "a man-made lake where sewage from Forway is dumped" (City.md), so it is brown and has mud around it: the Atlas says so in `drafts/pixel.json`, and `Raising::foul` does it. The World Lore has two pictures of the pipe that the sewage comes out of. `town/src/end_lake.rs` stands it in a wall on the bank, by the Atlas's spot for the lake, with a ditch from there to the water. "Some fishers try it anyway", so three of them stand at the shore by day.
 
-In one of those pictures two guards stand before the pipe. They do here, at every hour (`Town::guards`). "They always travel in groups" and are "somewhat slow" (City.md), so in Forway's wide streets they walk in fours, slower than everybody else, in the middle of the street. How many groups there are is this engine's: one for every 260 metres of such a street.
+In one of those pictures two guards stand before the pipe. They do here, at every hour (`Town::guards`). "They always travel in groups" and are "somewhat slow" (City.md), so in the streets they walk in groups, slower than everybody else, in the middle of the street. Every other place has its guards too, by what the Atlas says: see [Races and guards](#races-and-guards).
 
-![Forway's sewer by day and at night, and guards in a street](pictures/guards.png)
+![Forway's sewer by day and at night, and guards at the palace](pictures/guards.png)
 
 ## OutBalls and InBalls
 
@@ -417,6 +417,20 @@ N goes to the middle of the next season. To look at one season whatever the day 
 Nobody in the street is stored. Everybody has a name (their street and a number), and `Town::people` works out from it and from the seconds gone by where they are, so the same second always finds the same people in the same places. Only those within 160 metres are worked out. Few are out at night. The painters get them as one more mesh, made anew for every picture (`Mesh::of_people`), and everything else stays in its squares.
 
 Their coats, hair and skin are the colours of the Atlas's `creatures.ts`. How many there are, and the fost lamps along the streets of every city but Sanbi (`town/src/lamps.rs`), are this engine's own rules, and the debug screen says so of a lamp. In Freeish and New Freeish the lights are old Soul Wood trees with one of the Trunk People in each, as the World Lore says of Freeish.
+
+### Races and guards
+
+![Sanbi's guards at the castle's gate, a pack of Tolerideme's, Freeish's guards, Forway's at the palace, Wozefaries in Flatland, and a Darfaries behind the counter of an inn](pictures/races-and-guards.png)
+
+Who lives where is the Atlas's, in `models/made/folk.json`: how many of a hundred are of each race, how tall a woman and a man of it are, which colours of skin, hair, eyes and clothes they have, and its 13 models of them. `town/src/folk.rs` gives everybody their race and their looks by their name, as all else about them, so nobody changes between two visits. Humans have no model there. They keep this engine's flat figure, at the height that the Atlas says.
+
+**Guards.** The Atlas says which kinds a place has, how many of them live there, how many go together, and at which gates, doors and roads some of them stand. "Cities uses Forway guards", and "within the region of a kingdom, you can see sometimes guards of the kingdom outside the main kingdom city as well" (Deovandski, 2026-12-30). So a kingdom's patrol comes by in its other towns now and then: `Town::rounds` works out from the day, in steps of three hours, whether one is there. `town/src/guards.rs` holds what is this engine's: a third of a place's guards are on duty at once, those who stand nowhere walk its wide streets, and a group goes two abreast.
+
+**The models.** `look/src/bodies.rs` makes them walk. The Atlas says where a model bends (hips, knees, shoulders, elbows, a tail) and which of its paints is whose. The feet decide how high the whole body is, so nobody sinks into the street. Sorefaries fly, about a metre up. A light model has about 900 triangles, and a market can have a hundred people in sight, so one is whole within 13 metres only. Up to 45 metres it is a few boxes for each limb, and beyond that a few boxes for the whole of it, all made from the model itself.
+
+Only the models that a place needs are fetched, after the town itself. Until they are there, everybody is a human.
+
+### Lamps
 
 ![A village of Sanbi by day and by night, a street of Forway, and a room, all with fost stone lamps](pictures/lamps.png)
 

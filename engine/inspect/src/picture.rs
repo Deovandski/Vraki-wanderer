@@ -2,7 +2,7 @@
 
 use crate::files::Files;
 use atlas::{Season, Sort, Turn, Wind};
-use look::{Air, Camera, Dress, LINES, Light, Mesh, Myself, Ridden, Scene};
+use look::{Air, Camera, Dress, LINES, Light, Mesh, Myself, Ridden, Scene, Watching};
 use soft::Soft;
 use std::fs::File;
 use std::io::BufWriter;
@@ -78,6 +78,8 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
     let [x, _, z] = camera.eye;
     let plan = town.plan;
     let mut scene = Scene::new(town);
+    scene.town.today = env("DAY", 0.0) as i64;
+    scene.meet(&files.bodies());
     let mut soft = Soft::new(WIDTH);
     // The night of a full moon, unless DAYS says how many days later.
     let sky = files.sky()?;
@@ -123,15 +125,19 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
         people.extend(scene.town.with_roundies(here, 160.0, env("HOUR", 12.0)));
         beasts.extend(scene.town.roundies(here, 160.0, seconds));
     }
-    let mut moving = Mesh::of_people(&people, [x, z]);
+    let see = Watching {
+        camera: &camera,
+        bodies: &scene.bodies,
+    };
+    let mut moving = Mesh::of_people(&people, &see);
     let stings = scene.town.stings(here, 160.0, seconds, env("HOUR", 12.0));
     moving.swarming(&stings, [x, z]);
     moving.beasts(&beasts, [x, z]);
     moving.boats(&scene.town.boats(here, 400.0, seconds), [x, z]);
     let summer = season == Season::Summer;
     let bathers = scene.town.bathers(here, 160.0, env("HOUR", 12.0), summer);
-    moving.bathing(&bathers, [x, z]);
-    moving.watching(&scene.town.crowd(here, 160.0, env("HOUR", 12.0)), [x, z]);
+    moving.bathing(&bathers, &see);
+    moving.watching(&scene.town.crowd(here, 160.0, env("HOUR", 12.0)), &see);
     if let Some(line) = scene.town.line() {
         let riders = scene.town.riders(seconds, env("HOUR", 12.0));
         moving.zip_line(line, &riders, camera.eye, camera.far);

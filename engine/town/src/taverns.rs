@@ -4,6 +4,7 @@
 //! What each of them is, is the World Lore's (City.md and Kingdoms.md). It has no word on how they look: the signs and
 //! what stands before the doors are this engine's own.
 
+use crate::folk::Build;
 use crate::geometry::V2;
 use crate::ground::Kind;
 use crate::people::{LOOKS, Person};
@@ -289,6 +290,7 @@ impl Raising<'_> {
                     look: (look * f32::from(LOOKS)) as u8,
                     step: false,
                     stays: true,
+                    build: Build::default(),
                 },
                 hours: tavern.hours.map(f32::from),
             });
@@ -326,6 +328,7 @@ impl Raising<'_> {
                 look: ((first + n as f32 / 5.0) % 1.0 * f32::from(LOOKS)) as u8,
                 step: false,
                 stays: true,
+                build: Build::default(),
             };
             let hours = if n < 2 { [0.0, 24.0] } else { [9.0, 23.0] };
             self.regulars.push(Regular { who, hours });
@@ -346,6 +349,7 @@ mod tests {
             look: 0,
             step: false,
             stays: true,
+            build: Build::default(),
         };
         let late = Regular {
             who,

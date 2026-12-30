@@ -1,9 +1,11 @@
 //! The Atlas's files on this computer: a clone of the Atlas, or this repository's copy, which has the same folders.
 
 use atlas::{
-    Calendar, Creatures, Ground, Houses, Index, Layout, Listed, Look, Looks, Model, Paths, Rows,
-    Scenery, Seasons, Shops, Sides, Sky, Things, TravelRules, View, Weathers, WorldMap, Zones,
+    Calendar, Creatures, Folk, Ground, Houses, Index, Layout, Listed, Look, Looks, Model, Paths,
+    Rows, Scenery, Seasons, Shops, Sides, Sky, Things, TravelRules, View, Weathers, WorldMap,
+    Zones,
 };
+use look::{Bodies, Body};
 use std::collections::HashMap;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -48,6 +50,12 @@ impl Files {
         } else {
             Creatures::default()
         };
+        let folk = format!("{MADE}/folk.json");
+        let folk = if folder.join(&folk).exists() {
+            Folk::read(&folk, &read(&folk)?).map_err(words)?
+        } else {
+            Folk::default()
+        };
         let things = things(folder)?;
         let index = index(folder)?;
         let mut models = HashMap::new();
@@ -66,6 +74,7 @@ impl Files {
                 things,
                 rows,
                 creatures,
+                folk,
                 models,
             },
             folder: folder.into(),
@@ -105,6 +114,22 @@ impl Files {
 
     pub fn creatures(&self) -> &Creatures {
         &self.country.creatures
+    }
+
+    /// Who lives where, and what they look like.
+    pub fn folk(&self) -> &Folk {
+        &self.country.folk
+    }
+
+    /// Everybody's model, ready to walk.
+    pub fn bodies(&self) -> Bodies {
+        let all = self.country.folk.bodies.iter();
+        all.filter_map(|figure| {
+            let shape = self.country.models.get(&figure.model)?;
+            let body = Body::of(shape.light(), figure);
+            Some((figure.model.clone(), Arc::new(body)))
+        })
+        .collect()
     }
 
     /// What one rides through the air.

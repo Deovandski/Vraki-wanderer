@@ -1,5 +1,6 @@
 //! How Lonida Stadium and Sundeath's Trial Center are built, and the people in their seats.
 
+use crate::Watching;
 use crate::mesh::{Mesh, Own};
 use crate::sights::Stuff;
 use crate::textures::{Draw, Layer};
@@ -101,22 +102,26 @@ impl Mesh {
     }
 
     /// Whoever sits in the rows, or stands on the stage.
-    pub fn watching(&mut self, guests: &[Guest], eye: [f32; 2]) {
-        const HIGH: f32 = 1.75;
+    pub fn watching(&mut self, guests: &[Guest], see: &Watching<'_>) {
         const NEAR: f32 = 1.2;
         /// How much of somebody who sits is above their seat.
         const OUT: f32 = 0.68;
         for g in guests {
             let p = g.person;
-            let to = [p.at[0] - eye[0], p.at[1] - eye[1]];
+            let part = if g.sits { OUT } else { 1.0 };
+            let high = p.build.high;
+            if self.somebody(&p, g.up - (1.0 - part) * high, see) {
+                continue;
+            }
+            let eye = see.camera.eye;
+            let to = [p.at[0] - eye[0], p.at[1] - eye[2]];
             if to[0].hypot(to[1]) < NEAR {
                 continue;
             }
             let back = to[0] * p.way[0] + to[1] * p.way[1] > 0.0;
-            let part = if g.sits { OUT } else { 1.0 };
             let first = self.corners.len();
             let layer = Layer::Person(p.look, p.step, back);
-            self.hang(p.at, g.up, [HIGH, HIGH * part], layer);
+            self.hang(p.at, g.up, [high, high * part], layer);
             for c in &mut self.corners[first..] {
                 c.uv[1] *= part;
             }

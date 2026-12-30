@@ -3,6 +3,7 @@
 
 export interface Wanderer {
   bring(listed: string, model: Uint8Array, light: Uint8Array | undefined): void;
+  meet(id: string, light: Uint8Array): void;
   open(layout: string, view: string | undefined, door: string | undefined, now: () => number): void;
   repaint(canvas: HTMLCanvasElement, webgl: boolean): void;
   resize(width: number): void;
@@ -39,7 +40,7 @@ interface Module {
 /** A place of the Atlas: public/world/places.json, written by engine/inspect/src/pack.rs. */
 export interface Place {
   id: string; ready: boolean; name?: string | null; kind?: string; at?: [number, number];
-  picture?: boolean; models?: Model[]; leads?: string[]; why?: string;
+  picture?: boolean; models?: Model[]; folk?: Model[]; leads?: string[]; why?: string;
 }
 /** One of the Atlas's 3D models, as models/made/index.json has it. The engine reads the rest of it. */
 export interface Model { id: string; file: string; light?: { file: string } }
@@ -121,6 +122,14 @@ export class Library {
   ride = async (world: World): Promise<Shape[]> => Promise.all(world.ride.map(async (m): Promise<Shape> => [
     JSON.stringify(m), await this.bytes(`models/made/${(m.light ?? m).file}`), undefined,
   ]));
+
+  /** The people of a place that weren't fetched before, by their light models: nobody waits for them. */
+  folk = async (place: Place): Promise<[id: string, light: Uint8Array][]> => {
+    const missing = (place.folk ?? []).filter((m) => !this.has.has(m.id));
+    const bodies = await Promise.all(missing.map(async (m): Promise<[string, Uint8Array]> => [m.id, await this.bytes(`models/made/${(m.light ?? m).file}`)]));
+    missing.forEach((m) => this.has.add(m.id));
+    return bodies;
+  };
 
   async town(place: Place): Promise<TownFiles> {
     const [layout, view, picture, models] = await Promise.all([

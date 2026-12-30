@@ -55,7 +55,7 @@ fn told(r: &mut Raising<'_>) -> bool {
             .at
             .iter()
             .map(|[x, y, faces]| (r.plan.ground([*x, *y]), *faces as f32));
-        // 32 of the Atlas's spots are in the sea, where a main street of Sanbi crosses a bay and has no bridge.
+        // One in the sea would have nothing to stand on. The Atlas had 32 of those once.
         let at: Vec<_> = at.filter(|(p, _)| !r.ground.at(p[0], p[1]).wet()).collect();
         models::line_up(r, "lamp", shape, at.into_iter(), source);
         let [low, high] = shape.model.bounds();

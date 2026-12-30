@@ -1,6 +1,6 @@
 //! A model of the Atlas in a few blocks, for whoever sees it from across the street.
 //!
-//! Sanbi has a lamp every 5 metres. The light model of one has about 700 triangles, and a hundred of them are in sight at
+//! Sanbi has a lamp every 15 metres. The light model of one has about 700 triangles, and dozens of them are in sight at
 //! once. From 15 metres away a lamp is some 20 lines of the picture high, so there it is enough that it has the right
 //! width and colour at every height. That can be read off any model, and nobody has to draw it.
 

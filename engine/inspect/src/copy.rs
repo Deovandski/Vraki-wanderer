@@ -11,8 +11,11 @@ use std::path::Path;
 use std::process::Command;
 
 /// What is copied: a folder of the Atlas, and which files in it.
-const WANTED: [(&str, Which); 9] = [
+const WANTED: [(&str, Which); 12] = [
     ("models", Which::Named(&["houses.json"])),
+    ("models/made", Which::Ending(".glb")),
+    ("models/made", Which::Named(&["index.json"])),
+    ("models/places", Which::Ending(".json")),
     ("drafts/layouts", Which::Ending(".json")),
     (
         "drafts",

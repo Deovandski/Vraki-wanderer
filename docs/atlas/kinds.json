@@ -49,7 +49,6 @@
     "Flag": {"what": "A flag in a colour of Forway's quarters", "basis": "proposed", "source": "The colours are City.md's", "atlas": "place"},
     "Flight": {"what": "Stairs. That there are some is the Atlas's, that they are straight is a pick", "basis": "drawn", "source": "drafts/sides.json", "atlas": "place"},
     "FostStone": {"what": "A Fost stone on a pedestal", "basis": "proposed", "source": "The names of the places with one", "atlas": "place"},
-    "Fountain": {"what": "Sanbi's Fountain. This engine's is wrong: a thin fish on a column of water. The picture has a large round fish that fills the basin (PIPELINE.md)", "basis": "drawn", "source": "Kingdoms.md › Sanbi's Fountain, with two pictures", "atlas": "model"},
     "GateTower": {"what": "One of the two small towers beside Sanbi Castle's gate", "basis": "drawn", "source": "Kingdoms.md › Sanbi's Castle", "atlas": "model"},
     "Gatehouse": {"what": "Sanbi Castle's gate: an arch with red doors", "basis": "drawn", "source": "Kingdoms.md › Sanbi's Castle", "atlas": "model"},
     "Geyser": {"what": "A low mound that throws up hot water", "basis": "stated", "source": "City.md › Flatland", "atlas": "place"},

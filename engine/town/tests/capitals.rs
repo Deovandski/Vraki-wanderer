@@ -1,6 +1,7 @@
 //! The great buildings of the capitals stand where one sees them, and one can walk up to their doors.
 
 use atlas::{Houses, Layout, Looks, Scenery, Sides, View, WorldMap};
+use std::collections::HashMap;
 use town::{Country, Kind, Roof, Sight, Sprite, Stand, Thing, Town, raise};
 
 fn read(file: &str) -> String {
@@ -17,6 +18,8 @@ fn town(id: &str) -> Town {
             .names(),
         sides: Sides::read("sides", &read("drafts/sides.json")).unwrap(),
         houses: Houses::read("houses", &read("models/houses.json")).unwrap(),
+        things: HashMap::new(),
+        models: HashMap::new(),
     };
     let layout = Layout::read(id, &read(&format!("drafts/layouts/{id}.json"))).unwrap();
     let view = View::read(id, &read(&format!("views/{id}.json"))).unwrap();

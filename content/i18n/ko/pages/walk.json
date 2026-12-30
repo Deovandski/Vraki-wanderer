@@ -75,10 +75,6 @@
   "en": "Debug screen",
   "t": "디버그 화면"
  },
- "a1e89f5782af": {
-  "en": "Sends about 750 KB when you press it.",
-  "t": "누르면 약 750 KB를 전송합니다."
- },
  "ab478f3efc84": {
   "en": "Map",
   "t": "지도"
@@ -90,6 +86,10 @@
  "b9a0b9a60e28": {
   "en": "Look around: click the picture first",
   "t": "둘러보기: 먼저 그림을 클릭하세요"
+ },
+ "c048e7e8e3a2": {
+  "en": "Sends about 900 KB when you press it.",
+  "t": "누르면 약 900 KB를 전송합니다."
  },
  "c56cbfe68e15": {
   "en": "Right thumb",

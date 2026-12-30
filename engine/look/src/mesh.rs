@@ -21,6 +21,28 @@ pub struct Vertex {
     pub layer: u8,
     /// How much light its side of the thing gets, from 0 to 1.
     pub shade: f32,
+    /// A colour over that of its texture, five bits of red, six of green and five of blue: [`colour_of`]. 0 for none.
+    pub paint: u16,
+}
+
+/// A colour in the 16 bits of [`Vertex::paint`]. Black becomes the darkest blue, because 0 means none.
+fn paint_of([r, g, b]: [u8; 3]) -> u16 {
+    let part = |v: u8, most: u32| (u32::from(v) * most + 127) / 255;
+    (part(r, 31) << 11 | part(g, 63) << 5 | part(b, 31)).max(1) as u16
+}
+
+/// What a [`Vertex::paint`] does to the colours under it. `things.vert` does the same: change both.
+pub fn colour_of(paint: u16) -> [f32; 3] {
+    if paint == 0 {
+        return [1.0; 3];
+    }
+    let part = |shift: u16, most: u16| f32::from(paint >> shift & most) / f32::from(most);
+    [part(11, 31), part(5, 63), part(0, 31)]
+}
+
+/// How much a corner of a model looks to the south, once the model is turned.
+fn way_south(way: [f32; 3], s: f32, c: f32) -> f32 {
+    -way[0] * s - way[2] * c
 }
 
 /// Triangles, three corners each.
@@ -54,6 +76,38 @@ impl Mesh {
         self.corners.len() / 3
     }
 
+    /// A model of the Atlas where its thing stands. Its colours are its own, with a grain of as many dots to the metre
+    /// as a wall has.
+    pub(crate) fn model(&mut self, t: &Thing, model: &atlas::Model) {
+        const TIMES: f32 = 1.0 / 3.0;
+        let (s, c) = t.turn.sin_cos();
+        for corners in model.corners.as_chunks::<3>().0 {
+            // The way that the whole triangle looks says from which side its grain is painted on.
+            let sum = [0, 1, 2].map(|k| corners.iter().map(|c| c.way[k]).sum::<f32>().abs());
+            for v in corners {
+                let [x, y, z] = v.at;
+                let uv = if sum[1] >= sum[0].max(sum[2]) {
+                    [x, z]
+                } else if sum[0] > sum[2] {
+                    [z, y]
+                } else {
+                    [x, y]
+                };
+                let [east, south] = town::turned(t, [x, z]);
+                // As the walls have it: most light from above and from the south.
+                let shade = 0.78 + 0.16 * v.way[1] + 0.06 * way_south(v.way, s, c);
+                self.corners.push(Vertex {
+                    at: [east, y, south],
+                    uv: uv.map(|v| v * TIMES),
+                    side: 0.0,
+                    layer: Layer::Grain.index() as u8,
+                    shade: shade.clamp(0.5, 1.0),
+                    paint: paint_of(v.colour),
+                });
+            }
+        }
+    }
+
     pub(crate) fn quad(&mut self, q: [([f32; 3], [f32; 2]); 4], layer: Layer, shade: f32) {
         let layer = layer.index() as u8;
         for k in [0, 1, 2, 0, 2, 3] {
@@ -64,6 +118,7 @@ impl Mesh {
                 side: 0.0,
                 layer,
                 shade,
+                paint: 0,
             });
         }
     }
@@ -176,6 +231,8 @@ impl Mesh {
             Stand::CastleTower => self.castle_tower(t),
             Stand::Chimney => self.chimney(t),
             Stand::Fountain => self.fountain(t),
+            // `Scene::mesh` has the models.
+            Stand::Model(_) => {}
             Stand::Sight(s) => self.sight(t, s),
             Stand::Sprite(s) => self.sprite(t, s),
         }
@@ -351,6 +408,7 @@ impl Mesh {
                     side: 0.0,
                     layer,
                     shade: 0.84,
+                    paint: 0,
                 });
             }
         }
@@ -632,40 +690,14 @@ impl Mesh {
         );
     }
 
+    /// A plain basin of water, for a fountain that the Atlas has no model of.
     fn fountain(&mut self, t: &Thing) {
         const SIDES: usize = 12;
         let (m, r) = ([t.x, t.z], t.w / 2.0);
-        self.ring(m, [r, r], [0.0, 0.9], Layer::Stone, 0.3, SIDES);
-        self.ring(m, [r, r * 0.88], [0.9, 0.9], Layer::Stone, 0.1, SIDES);
-        self.ring(m, [r * 0.88, 0.05], [0.7, 0.7], Layer::Basin, 2.0, SIDES);
-        self.ring(m, [0.8, 0.7], [0.0, t.high - 1.2], Layer::Stone, 1.5, 8);
-        // Water falls from a bowl halfway up, and from the top.
-        for (wide, y) in [(0.52, t.high * 0.5), (0.3, t.high - 1.2)] {
-            self.ring(
-                m,
-                [r * wide, r * wide * 0.9],
-                [0.7, y],
-                Layer::Basin,
-                1.5,
-                SIDES,
-            );
-            self.ring(
-                m,
-                [r * wide * 0.9, 0.05],
-                [y, y + 0.25],
-                Layer::Basin,
-                0.5,
-                SIDES,
-            );
-        }
-        let cap = [t.high - 1.2, t.high - 0.9];
-        self.ring(m, [0.7, 0.7], cap, Layer::Roof(Roof::Blue), 0.3, 8);
-        // "Has a figure of the biggest Sanbi fish caught to date in its center" (the World Lore, Kingdoms.md).
-        for (x, z) in [(1.5, 0.0), (0.0, 1.5)] {
-            let (a, b) = ([m[0] - x, m[1] - z], [m[0] + x, m[1] + z]);
-            let up = [t.high - 1.0, t.high + 2.0];
-            self.wall(a, b, up, Layer::Fish, [1.0, 1.0], 1.0);
-        }
+        self.ring(m, [r, r], [0.0, t.high], Layer::Stone, 0.3, SIDES);
+        self.ring(m, [r, r * 0.88], [t.high; 2], Layer::Stone, 0.1, SIDES);
+        let water = [t.high - 0.2; 2];
+        self.ring(m, [r * 0.88, 0.05], water, Layer::Basin, 2.0, SIDES);
     }
 
     /// Four walls and a flat top, with its texture repeated about every `bay` metres.
@@ -1708,6 +1740,7 @@ impl Mesh {
                 side,
                 layer,
                 shade: 1.0,
+                paint: 0,
             });
         }
     }

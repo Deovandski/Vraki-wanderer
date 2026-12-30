@@ -9,7 +9,6 @@
 use crate::geometry::{V2, gap};
 use crate::ground::Kind;
 use crate::raise::{BODY, Raising, Town};
-use crate::solid::Solids;
 use crate::thing::{Source, Sprite, Stand, Thing};
 use crate::{Dice, people};
 use atlas::Origin;
@@ -80,7 +79,7 @@ pub(crate) fn grow(r: &mut Raising<'_>) {
         file: Some("drafts/pixel.json"),
     });
     let family = r.dice("flowers");
-    let solids = Solids::new(&r.things);
+    let solids = r.solids();
     let mut flowers: Vec<Thing> = vec![];
     for (n, nest) in nests.iter().enumerate() {
         let at = [nest.x, nest.z];

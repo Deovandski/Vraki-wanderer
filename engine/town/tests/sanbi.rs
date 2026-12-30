@@ -1,10 +1,11 @@
 //! Sanbi, raised from the Atlas's own file: where every walk begins, and what changes when one of its streets moves
 //! (docs/decisions/04-names-not-dice.md).
 
-use atlas::{Houses, Layout, Looks, Scenery, Sides, WorldMap};
+use atlas::{Houses, Index, Layout, Listed, Looks, Model, Scenery, Sides, Things, WorldMap};
 use std::collections::HashMap;
 use std::path::PathBuf;
-use town::{Country, Stand, Thing, Town, raise};
+use std::sync::Arc;
+use town::{Country, Shape, Stand, Thing, Town, raise};
 
 fn read(file: &str) -> String {
     let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
@@ -22,7 +23,29 @@ fn country() -> Country {
             .names(),
         sides: Sides::read("sides", &read("drafts/sides.json")).unwrap(),
         houses: Houses::read("houses", &read("models/houses.json")).unwrap(),
+        things: HashMap::from([(
+            "sanbi".into(),
+            Things::read("places", &read("models/places/sanbi.json")).unwrap(),
+        )]),
+        models: models(),
     }
+}
+
+/// The Atlas's models, as the walk reads them.
+fn models() -> HashMap<String, Arc<Shape>> {
+    let index = Index::read("index", &read("models/made/index.json")).unwrap();
+    let model = |file: &str| {
+        let made = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../atlas/models/made");
+        Model::read(file, &std::fs::read(made.join(file)).expect(file)).unwrap()
+    };
+    let shape = |m: Listed| Shape {
+        model: model(&m.file),
+        light: m.light.map(|l| model(&l.file)),
+        id: m.id,
+        solid: m.solid,
+    };
+    let shapes = index.models.into_iter().map(shape);
+    shapes.map(|s| (s.id.clone(), Arc::new(s))).collect()
 }
 
 fn sanbi(layout: &str, country: &Country) -> Town {
@@ -123,8 +146,15 @@ fn begins_at_the_fountain(layout: &str) -> Town {
     let fountain = town
         .things
         .iter()
-        .find(|t| t.stand == Stand::Fountain)
-        .expect("Sanbi has a fountain");
+        .find(|t| matches!(t.stand, Stand::Model(_)))
+        .expect("Sanbi has the Atlas's fountain");
+    assert_eq!(town.models[0].shape.id, "sanbi-fountain");
+    assert_eq!(town.source(fountain.source).item, "sanbi-sanbi-fountain");
+    assert!(
+        !town.solids.clear([fountain.x, fountain.z + 2.0], 0.3),
+        "it is in the way"
+    );
+    assert!(town.solids.clear([fountain.x, fountain.z + 3.0], 0.3));
     let (dx, dz) = (fountain.x - x, fountain.z - z);
     assert!(
         (12.0..30.0).contains(&dx.hypot(dz)),

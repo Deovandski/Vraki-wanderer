@@ -2,7 +2,7 @@
 
 use crate::{Camera, Mesh};
 use std::collections::BTreeMap;
-use town::{Stand, Thing, Town};
+use town::{Shape, Stand, Thing, Town};
 
 /// How wide a square is, in metres.
 pub const SQUARE: f32 = 64.0;
@@ -14,6 +14,13 @@ pub type Square = (i32, i32);
 /// night. No square lies there.
 const ROOM: i32 = i32::MIN;
 
+/// The first half of the address of a model of the Atlas, and the second is the number of its thing: twice, and one more
+/// for the light model. No square lies there either.
+const MODEL: i32 = i32::MIN + 1;
+
+/// From this far on, in metres, one sees the light model of a thing that has one.
+const LIGHT_FROM: f32 = 60.0;
+
 /// A town, ready to be painted.
 #[derive(Debug, Clone)]
 pub struct Scene {
@@ -22,6 +29,8 @@ pub struct Scene {
     /// Is it night outside? One sees that through the windows of a room.
     pub dark: bool,
     squares: BTreeMap<Square, Vec<u32>>,
+    /// The things that the Atlas has a model of. Each is on its own, for it is painted in one way or another.
+    models: Vec<u32>,
     /// The things that something rises from.
     rising: Vec<Thing>,
 }
@@ -30,7 +39,12 @@ impl Scene {
     /// Sorts a town's things into squares.
     pub fn new(town: Town) -> Scene {
         let mut squares: BTreeMap<Square, Vec<u32>> = BTreeMap::new();
+        let mut models = vec![];
         for (n, t) in town.things.iter().enumerate() {
+            if matches!(t.stand, Stand::Model(_)) {
+                models.push(n as u32);
+                continue;
+            }
             let at = ((t.x / SQUARE).floor() as i32, (t.z / SQUARE).floor() as i32);
             squares.entry(at).or_default().push(n as u32);
         }
@@ -40,6 +54,7 @@ impl Scene {
             town,
             dark: false,
             squares,
+            models,
         }
     }
 
@@ -72,6 +87,21 @@ impl Scene {
             })
             .map(|s| ((s.0 - cx).pow(2) + (s.1 - cz).pow(2), s))
             .collect();
+        for n in &self.models {
+            let t = &self.town.things[*n as usize];
+            let here = [camera.eye[0], camera.eye[2]];
+            let away = (t.x - here[0]).hypot(t.z - here[1]);
+            let reach = t.w.hypot(t.d) / 2.0;
+            let sees = away < camera.far + reach
+                && self.town.plan.in_reach(here, [t.x, t.z])
+                && !self.town.hides(here, [t.x, t.z], reach)
+                && camera.sees(t.x, t.z, reach);
+            if sees {
+                let light = away > LIGHT_FROM && self.shape(t).is_some_and(|s| s.light.is_some());
+                let square = (MODEL, *n as i32 * 2 + i32::from(light));
+                seen.push(((away / SQUARE).powi(2) as i32, square));
+            }
+        }
         seen.sort_unstable();
         seen.into_iter().map(|s| s.1).collect()
     }
@@ -89,10 +119,26 @@ impl Scene {
             }
             return mesh;
         }
+        if square.0 == MODEL {
+            let t = &self.town.things[square.1 as usize / 2];
+            if let Some(shape) = self.shape(t) {
+                let light = shape.light.as_ref().filter(|_| square.1 % 2 == 1);
+                mesh.model(t, light.unwrap_or(&shape.model));
+            }
+            return mesh;
+        }
         for n in self.squares.get(&square).into_iter().flatten() {
             mesh.stand(&self.town.things[*n as usize]);
         }
         mesh
+    }
+
+    /// The model that stands for a thing.
+    fn shape(&self, t: &Thing) -> Option<&Shape> {
+        match t.stand {
+            Stand::Model(n) => Some(&self.town.models[usize::from(n)].shape),
+            _ => None,
+        }
     }
 
     /// Adds the smoke, the steam and the flames of the town at one moment, for an eye at one spot and in

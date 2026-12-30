@@ -75,10 +75,6 @@
   "en": "Debug screen",
   "t": "Màn hình gỡ lỗi"
  },
- "a1e89f5782af": {
-  "en": "Sends about 750 KB when you press it.",
-  "t": "Gửi khoảng 750 KB khi bạn nhấn."
- },
  "ab478f3efc84": {
   "en": "Map",
   "t": "Bản đồ"
@@ -90,6 +86,10 @@
  "b9a0b9a60e28": {
   "en": "Look around: click the picture first",
   "t": "Nhìn quanh: nhấp vào hình trước"
+ },
+ "c048e7e8e3a2": {
+  "en": "Sends about 900 KB when you press it.",
+  "t": "Gửi khoảng 900 KB khi bạn nhấn."
  },
  "c56cbfe68e15": {
   "en": "Right thumb",

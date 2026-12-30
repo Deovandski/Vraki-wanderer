@@ -3,8 +3,10 @@
 // in engine/ or atlas/. It needs Rust (https://rustup.rs): engine/rust-toolchain.toml names the version, and rustup
 // fetches that by itself.
 import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { gzipSync } from 'node:zlib';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const ENGINE = path.join(ROOT, 'engine');
@@ -21,3 +23,10 @@ function cargo(...args: string[]): void {
 cargo('build', '--locked', '-p', 'web', '--profile', 'web', '--target', 'wasm32-unknown-unknown');
 cargo('run', '--locked', '--release', '-q', '-p', 'bind', '--', 'target/wasm32-unknown-unknown/web/web.wasm', '../public/engine');
 cargo('run', '--locked', '--release', '-q', '-p', 'inspect', '--', 'pack', '../atlas', '../public/world');
+
+// GitHub Pages packs text and the engine on their way, but not a model. So a model goes there packed, and the page unpacks it.
+const made = path.join(ROOT, 'public/world/models/made');
+for (const file of fs.existsSync(made) ? fs.readdirSync(made) : []) {
+  fs.writeFileSync(path.join(made, `${file}.gz`), gzipSync(fs.readFileSync(path.join(made, file)), { level: 9 }));
+  fs.rmSync(path.join(made, file));
+}

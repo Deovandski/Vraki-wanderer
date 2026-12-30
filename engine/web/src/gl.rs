@@ -316,6 +316,7 @@ impl Piece {
             (1, 2, Gl::FLOAT, 12),
             (2, 1, Gl::FLOAT, 20),
             (3, 2, Gl::UNSIGNED_BYTE, 24),
+            (4, 1, Gl::UNSIGNED_SHORT, 26),
         ] {
             gl.enable_vertex_attrib_array(n);
             gl.vertex_attrib_pointer_with_i32(n, size, kind, false, CORNER, at);
@@ -336,7 +337,8 @@ impl Piece {
             for f in v.at.iter().chain(&v.uv).chain([&v.side]) {
                 bytes.extend(f.to_le_bytes());
             }
-            bytes.extend([v.layer, (v.shade * 255.0) as u8, 0, 0]);
+            bytes.extend([v.layer, (v.shade * 255.0) as u8]);
+            bytes.extend(v.paint.to_le_bytes());
         }
         gl.bind_buffer(Gl::ARRAY_BUFFER, Some(&self.corners));
         gl.buffer_data_with_u8_array(Gl::ARRAY_BUFFER, &bytes, how);

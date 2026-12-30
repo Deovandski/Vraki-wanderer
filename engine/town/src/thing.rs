@@ -30,11 +30,12 @@ pub enum Roof {
     White,
     Pink,
     Violet,
+    Orange,
 }
 
 impl Roof {
     /// Every roof, in the order of its number.
-    pub const ALL: [Roof; 20] = [
+    pub const ALL: [Roof; 21] = [
         Roof::Blue,
         Roof::Navy,
         Roof::Deep,
@@ -55,10 +56,11 @@ impl Roof {
         Roof::White,
         Roof::Pink,
         Roof::Violet,
+        Roof::Orange,
     ];
-    const NAMES: [&'static str; 20] = [
+    const NAMES: [&'static str; 21] = [
         "blue", "navy", "deep", "teal", "red", "brick", "brown", "bark", "green", "moss", "lime",
-        "straw", "hay", "clay", "sand", "slate", "ice", "white", "pink", "violet",
+        "straw", "hay", "clay", "sand", "slate", "ice", "white", "pink", "violet", "orange",
     ];
 
     /// The roof the Atlas calls this.
@@ -228,6 +230,8 @@ pub struct Building {
 /// What a thing is, for whoever draws it.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum Stand {
+    /// A model of the Atlas, by its number in [`crate::Town::models`].
+    Model(u16),
     /// A house, an inn, a hall.
     Building(Building),
     /// The black tower with a lamp that every lighthouse of Vraki is.

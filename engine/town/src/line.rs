@@ -157,7 +157,7 @@ pub(crate) fn open(r: &mut Raising<'_>, taken: usize) -> Option<Room> {
     /// How far the porch stands out of the rock, and how far before it one goes in.
     const OUT: f32 = 0.6;
     const LINE: f32 = 0.7;
-    let solids = Solids::new(&r.things);
+    let solids = r.solids();
     let free = |way: V2| {
         (1..7u8).all(|n| {
             let p = at(way, foot + f32::from(n));

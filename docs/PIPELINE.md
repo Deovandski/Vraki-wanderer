@@ -2,15 +2,15 @@
 
 By Claude, 2026-12-30, for Deovandski and for whoever works on Vraki Atlas.
 
-Deovandski, 2026-12-30: "anything factual is stored on the Atlas, not on other places". The HusbandOutWorld project makes the Atlas's changes, and this repository only reads. **So the Atlas's format is the one that counts.** It is in its [`models/README.md`](https://github.com/Deovandski/vraki-atlas/blob/main/models/README.md), which came with [vraki-atlas pull request 98](https://github.com/Deovandski/vraki-atlas/pull/98) on 2026-12-30. The walk reads the lengths in `drafts/sides.json` and `models/houses.json` so far. This page says what is only in this engine now, how the walk reads the Atlas's files or will read them, what that costs, and what they don't say yet.
+Deovandski, 2026-12-30: "anything factual is stored on the Atlas, not on other places". The HusbandOutWorld project makes the Atlas's changes, and this repository only reads. **So the Atlas's format is the one that counts.** It is in its [`models/README.md`](https://github.com/Deovandski/vraki-atlas/blob/main/models/README.md), which came with [vraki-atlas pull request 98](https://github.com/Deovandski/vraki-atlas/pull/98) on 2026-12-30. The walk reads the lengths in `drafts/sides.json`, `models/houses.json` and the Atlas's models so far. This page says what is only in this engine now, how the walk reads the Atlas's files or will read them, what that costs, and what they don't say yet.
 
 ## What is only in this engine now
 
 | File | What is in it |
 |---|---|
 | [`atlas/rules.json`](atlas/rules.json) | 59 rules and sizes, each with whether the World Lore says so, the file it is in, and where the Atlas could keep it. At its end is what isn't about Vraki and stays here. |
-| [`atlas/kinds.json`](atlas/kinds.json) | 120 kinds of things. 21 look as they do in a picture, 35 go by the World Lore's words, and 64 are this engine's idea. 52 are one of a kind and need a model. For the other 68 it is enough to say that one stands there. |
-| [`atlas/placed.json`](atlas/placed.json) | What stands at 251 named places and in 18 rooms, with the Atlas's own ids, in metres. Made by `inspect facts`, never by hand. |
+| [`atlas/kinds.json`](atlas/kinds.json) | 119 kinds of things. 20 look as they do in a picture, 35 go by the World Lore's words, and 64 are this engine's idea. 51 are one of a kind and need a model. For the other 68 it is enough to say that one stands there. |
+| [`atlas/placed.json`](atlas/placed.json) | What stands at 250 named places and in 18 rooms, with the Atlas's own ids, in metres. Made by `inspect facts`, never by hand. |
 
 `at` in `placed.json` is metres to the right and to the back of the first thing of that place, for somebody who looks at its front. `turn` is degrees clockwise from the first thing's own direction.
 
@@ -24,8 +24,9 @@ As everything of the Atlas: the daily copy takes it, reads it, and never runs it
 |---|---|---|---|
 | `drafts/sides.json`, `measures` | 2026-12-30 | Works out the metres of a unit from a length and its two ends, and the height of a floor from `storey_of` | The 0.2 m a unit that made Sanbi Castle 68 m long |
 | `models/houses.json` | 2026-12-30 | Fills a city's blocks by it: `strict` puts a block's houses in one line, all alike, `loose` leaves them a little out of line, `none` stands them wall to wall, and `storeys` gives their floors | One rule for every city, for those that are in it |
-| `models/places/<town>.json` | not yet | Stands a thing at its `point`, in place of this engine's own. In a room that is `told`, nothing of this engine's own is left | A line of `placed.json` for each |
-| `models/made/<model>.glb` | not yet | Reads its triangles and colours, and turns it by `faces` | A drawing in `engine/look/` for each |
+| `models/places/<town>.json` | 2026-12-30, for things with a `point` and a `model` | Stands a thing at its `point`, in place of this engine's own. In a room that is `told`, nothing of this engine's own is left | A line of `placed.json` for each |
+| `models/made/<model>.glb` | 2026-12-30, for files made from a shape | Reads its triangles and colours, and turns it by `faces`. From 60 m on it shows the light model |
+| `models/made/index.json`, `solid` | 2026-12-30 | Stops the walker at those bodies, and at the whole box of a model without them | A drawing in `engine/look/` for each |
 | `models/kinds.json` | not yet | A kind without a model gets this engine's own drawing, in the Atlas's `size` | Nothing |
 
 - **What the walk doesn't know, it leaves out,** as the Atlas asks for these files, and the daily copy's pull request says what was left out. A new `format` stops the copy.
@@ -34,18 +35,18 @@ As everything of the Atlas: the daily copy takes it, reads it, and never runs it
 
 ## What a `.glb` costs here
 
-Tried with the Atlas's fountain in this engine's own painter, on the command line. The try isn't in this repository. On the left the fountain as the walk has it, on the right the Atlas's model:
+Tried first with the Atlas's fountain. On the left the fountain as the walk had it, on the right the Atlas's model:
 
 ![Sanbi's Fountain twice: a thin fish on a column of water, and the Atlas's model, a round fish with three whiskers in a basin of blue stone](pictures/models.png)
 
 | | The fountain | What it means |
 |---|---|---|
-| To load | 133 KB, 44 KB as it is sent | One press on "Walk" loads about 750 KB now. A town would load only its own models, when somebody goes there |
+| To load | 133 KB, 44 KB as it is sent | One press on "Walk" loads about 900 KB, 54 KB of it for the fountain and its light model. A town loads only its own models, when somebody goes there |
 | Triangles | 5,080 | All that one saw from that spot before was 26,808. The Atlas allows 20,000 for a model, so two of the largest would be more than all that is in sight in Sanbi |
-| Colours | 7 paints | Every colour of this engine is a small texture, and 249 of 256 are taken. So a model needs its colours on its corners, in both painters. That is the largest piece of work |
+| Colours | 7 paints | Every colour of this engine is a small texture, and 249 of 256 are taken. So a model needs its colours on its corners, in both painters. `Vertex::paint` in `engine/look/` is that |
 | The reader | About 60 lines for a file made from a shape, without its checks | No new package. Files made by hand need more: transforms, and other sizes of numbers |
 
-**What would help the walk most is fewer triangles.** Its picture is 200 lines high, and the whiskers and the joints of the basin are thinner than one of its dots from a few steps away. A second, simpler file for each model, or a lower limit for what stands in a street, would do. `shapes/` could give that too: the walk can build a model from its parts with fewer sides. That needs no new file, only a reader for five forms.
+**Fewer triangles helped most,** and the Atlas has light models since pull request 100: the fountain's has 750. The walk's picture is 200 lines high, and the whiskers and the joints of the basin are thinner than one of its dots from a few steps away.
 
 ## What the Atlas's files don't say yet
 
@@ -54,7 +55,6 @@ Only what the walk would otherwise make up. The Atlas decides whether, where and
 | What is missing | Why the walk needs it |
 |---|---|
 | **What a road is made of,** and how wide it is | Vol 1 and Vol 2 show irregular flagstones in Sanbi. The walk paves every town with the same stones. 630 of 1,033 ways that one can walk on have no width |
-| **Sanbi's roofs** | "Orange or blue" (Kingdoms.md). `drafts/pixel.json` has only blue |
 | **A list of the kinds of shops** | `models/kinds.json` has things such as a bed, and nothing lists the kinds of places. A shop of a new kind, such as `blacksmith`, becomes a plain house of two floors here |
 | **What one bumps into** | The walk would take a model's whole box. That is wrong for an arch, a gate, a tree or a stall, which one walks under |
 | **How large a house is** | `houses.json` has its floors, and not how wide, deep or high they are |
@@ -87,9 +87,9 @@ The inside of the castle comes later, as Deovandski asked.
 
 ### The fountain
 
-| | The World Lore and the novels | The walk | The Atlas's model |
+| | The World Lore and the novels | The walk until 2026-12-30 | The Atlas's model, which the walk has now |
 |---|---|---|---|
-| Where | Straight in front of the castle's only exit | 54 m east of the gate's middle, where the Atlas has it | At the same spot, until that moves |
+| Where | Straight in front of the castle's only exit | 54 m east of the gate's middle, where the Atlas has it | At the same spot. When the Atlas moves it, the walk's start moves with it |
 | The fish | Large and round, pale blue, with three whiskers | Thin and small, on top of a column | As in the pictures |
 | The water | Falls from its mouth into the basin | A column of it, with two bowls | As in the pictures |
 | How wide the basin is | No picture shows both ends | 9 m | 4.6 m, a guess |
@@ -114,6 +114,7 @@ The size of a house is still this engine's, and so are the roads between the Atl
 ## In which order
 
 1. The castle's size and the houses of Sanbi and Tolerideme: done on 2026-12-30.
-2. Colours on the corners of a triangle, in both painters. Then the fountain as the Atlas has it.
-3. Roads and shops, as soon as the Atlas has them.
-4. The other 51 things that are one of a kind, by how wrong they are, and what stands at each place, a town at a time. As the Atlas takes one over, its code leaves this engine, and its line leaves the lists here.
+2. Colours on the corners of a triangle, in both painters, the Atlas's fountain, and Sanbi's orange roofs: done on 2026-12-30.
+3. How wide, deep and high a house is, and the castle's furniture, which the Atlas has since pull request 100.
+4. Roads and shops, as soon as the Atlas has them.
+5. The other 51 things that are one of a kind, by how wrong they are, and what stands at each place, a town at a time. As the Atlas takes one over, its code leaves this engine, and its line leaves the lists here.

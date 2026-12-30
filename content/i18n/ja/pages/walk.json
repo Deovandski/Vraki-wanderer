@@ -75,10 +75,6 @@
   "en": "Debug screen",
   "t": "デバッグ画面"
  },
- "a1e89f5782af": {
-  "en": "Sends about 750 KB when you press it.",
-  "t": "押すと約 750 KB を受信します。"
- },
  "ab478f3efc84": {
   "en": "Map",
   "t": "地図"
@@ -90,6 +86,10 @@
  "b9a0b9a60e28": {
   "en": "Look around: click the picture first",
   "t": "見回す：まず絵をクリック"
+ },
+ "c048e7e8e3a2": {
+  "en": "Sends about 900 KB when you press it.",
+  "t": "押すと約 900 KB を受信します。"
  },
  "c56cbfe68e15": {
   "en": "Right thumb",

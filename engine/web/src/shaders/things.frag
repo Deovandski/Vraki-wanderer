@@ -6,6 +6,7 @@ precision highp sampler2DArray;
 in vec3 texel;
 in float shade;
 in float deep;
+in vec3 dye;
 uniform vec4 view;
 uniform vec3 haze, sun, lamplight;
 uniform vec2 lamps;  // whether windows are lit, and whether what shines in the rain is
@@ -17,6 +18,7 @@ void main() {
   if (paint.a < 0.5) discard;
   bool halo = paint.a < 0.6;
   if (halo && lamps.x == 0.0) discard;
+  paint.rgb *= dye;
   vec3 lit = paint.rgb * sun * shade;
   float faded = min(1.0, (deep / view.w) * (deep / view.w));
   // How it is painted: `textures` in the look crate.

@@ -73,6 +73,7 @@ pub const fn roof(roof: Roof) -> Tones {
         Roof::White => [0xffffff, 0x8b9bb4, 0xffffff],
         Roof::Pink => [0xf6757a, 0xb55088, 0xffb6b9],
         Roof::Violet => [0x8d5fc4, 0x4d2f7a, 0xc49bf0],
+        Roof::Orange => [0xe07b39, 0x8f4a2b, 0xf7a65e],
     }
 }
 

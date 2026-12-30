@@ -492,7 +492,7 @@ pub(crate) fn open(r: &mut Raising<'_>, spots: &[Mark]) -> Vec<Room> {
     if !spots.iter().any(behind) {
         return out;
     }
-    let solids = Solids::new(&r.things);
+    let solids = r.solids();
     for spot in spots {
         let Some(side) = r.sides.behind(&r.layout.id, &spot.id) else {
             continue;

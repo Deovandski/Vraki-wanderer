@@ -14,7 +14,6 @@
 
 use crate::geometry::{gap, nearest_on, walk};
 use crate::raise::{BODY, Mark, Raising};
-use crate::solid::Solids;
 use crate::thing::{Sprite, Stand, Thing};
 
 /// How far it is from one lamp to the next, which stands on the other side.
@@ -41,7 +40,7 @@ pub(crate) fn light(r: &mut Raising<'_>, spots: &[Mark]) {
     } else {
         (Sprite::Lamp, HIGH, 0.3)
     };
-    let solids = Solids::new(&r.things);
+    let solids = r.solids();
     let mut lamps: Vec<Thing> = vec![];
     let streets = r.streets.clone();
     for s in streets.iter().filter(|s| s.is_street()) {

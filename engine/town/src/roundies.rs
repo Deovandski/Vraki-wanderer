@@ -7,6 +7,7 @@
 
 use crate::animals::{Animal, Beast, part};
 use crate::dice::Dice;
+use crate::folk::Build;
 use crate::geometry::{V2, gap};
 use crate::ground::{Ground, Kind};
 use crate::people::{self, LOOKS, Person};
@@ -181,6 +182,7 @@ fn settle(
                 look: (dice.roll() * f32::from(LOOKS)) as u8,
                 step: false,
                 stays: true,
+                build: Build::default(),
             });
         }
     }
@@ -277,7 +279,8 @@ impl Town {
         self.beaches_near(at, far)
             .flat_map(|b| {
                 let there = (b.guests.len() as f32 * awake).round() as usize;
-                b.guests[..there].to_vec()
+                let guests = b.guests[..there].iter();
+                guests.map(|p| self.known(*p)).collect::<Vec<_>>()
             })
             .collect()
     }

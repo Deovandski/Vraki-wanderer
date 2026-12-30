@@ -8,6 +8,7 @@
 //! workshop a bench. Inns and hostels have stairs up to their guests (`guests.rs`). The Atlas and the World Lore don't say, so all of it is this engine's own rule.
 
 use crate::dice::Dice;
+use crate::folk::Build;
 use crate::geometry::V2;
 use crate::guests::{Below, STAIRS, upstairs};
 use crate::insides::Flight;
@@ -466,6 +467,7 @@ fn furnish(
         look: (dice.roll() * f32::from(LOOKS)) as u8,
         step: false,
         stays: true,
+        build: Build::default(),
     };
     t.keep_free([b, back - 0.9], [long / 2.0 + 0.9, 0.45]);
     let hearth = [2.0, 0.7, HIGH];

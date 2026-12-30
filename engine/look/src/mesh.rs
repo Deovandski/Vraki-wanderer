@@ -1,7 +1,7 @@
 //! Things as triangles.
 
-use crate::Layer;
 use crate::chance;
+use crate::{Layer, Watching};
 use std::f32::consts::TAU;
 use town::{
     Bay, Building, CAVE_RISE, Finish, Furniture, GALLERY, LAMP, LIGHTHOUSE_SIDES, Person, Roof,
@@ -183,20 +183,24 @@ impl Mesh {
     }
 
     /// Everybody in the street, seen from one spot. They move, so they are made anew for every picture.
-    pub fn of_people(people: &[Person], eye: [f32; 2]) -> Mesh {
-        const HIGH: f32 = 1.75;
+    pub fn of_people(people: &[Person], see: &Watching<'_>) -> Mesh {
+        let eye = [see.camera.eye[0], see.camera.eye[2]];
         /// Nearer than this, somebody's coat would fill the picture.
         const NEAR: f32 = 2.4;
         /// An innkeeper stands still, and one talks to them.
         const NEAR_KEEPER: f32 = 0.7;
         let mut mesh = Mesh::default();
         for p in people {
+            if mesh.somebody(p, 0.0, see) {
+                continue;
+            }
             let to = [p.at[0] - eye[0], p.at[1] - eye[1]];
             if to[0].hypot(to[1]) < if p.stays { NEAR_KEEPER } else { NEAR } {
                 continue;
             }
             let back = to[0] * p.way[0] + to[1] * p.way[1] > 0.0;
-            mesh.picture(p.at, HIGH, HIGH, Layer::Person(p.look, p.step, back));
+            let high = p.build.high;
+            mesh.picture(p.at, high, high, Layer::Person(p.look, p.step, back));
         }
         mesh
     }

@@ -3,9 +3,9 @@
 //! The World Lore shows the pipe that it comes out of, in a wall, with two of Forway's guards before it. Where on the bank
 //! that stands, and how large it is, is this engine's: the Atlas has a spot for the lake and none for the pipe.
 
+use crate::folk::Build;
 use crate::geometry::{V2, gap};
 use crate::ground::Kind;
-use crate::guards::GUARD;
 use crate::people::{LOOKS, Person};
 use crate::raise::Raising;
 use crate::sights::{Sight, beside};
@@ -87,9 +87,10 @@ impl Raising<'_> {
             self.posts.push(Person {
                 at: spot(u, v),
                 way,
-                look: GUARD,
+                look: 0,
                 step: false,
                 stays: true,
+                build: Build::default(),
             });
         }
         // "Some fishers try it anyway."
@@ -108,6 +109,7 @@ impl Raising<'_> {
                 look: (dice.roll() * f32::from(LOOKS)) as u8,
                 step: false,
                 stays: true,
+                build: Build::default(),
             });
             self.sight(Sight::Rod, spot(u + 0.7, v), [0.4, 0.4, 2.8], turn, source);
         }

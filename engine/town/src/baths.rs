@@ -4,6 +4,7 @@
 //! The Atlas has one spot for both, so they stand side by side. Their size, their screens and what is on their banners is
 //! this engine's own. That the children of the Hot Skin guild renamed the banner is the World Lore's.
 
+use crate::folk::Build;
 use crate::geometry::V2;
 use crate::ground::Kind;
 use crate::people::{LOOKS, Person};
@@ -150,6 +151,7 @@ impl Raising<'_> {
                     look: (dice.roll() * f32::from(LOOKS)) as u8,
                     step: false,
                     stays: true,
+                    build: Build::default(),
                 });
             }
         }

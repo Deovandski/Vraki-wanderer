@@ -152,6 +152,8 @@ pub struct Corner {
     pub colour: [u8; 3],
     /// Does it give light, as the glass of a lamp?
     pub glows: bool,
+    /// Which of the model's paints it has.
+    pub paint: u8,
 }
 
 /// The triangles of a model, three corners each.
@@ -161,6 +163,8 @@ pub struct Model {
     pub corners: Vec<Corner>,
     /// The ids of its parts, and the corner that each begins with.
     pub parts: Vec<(String, usize)>,
+    /// The ids of its paints.
+    pub paints: Vec<String>,
 }
 
 /// More than this in one model is a mistake: the Atlas allows 20,000.
@@ -253,6 +257,7 @@ impl<'a> Glb<'a> {
             let ways = self.vectors(&part["attributes"]["NORMAL"])?;
             let colour = self.colour(&part["material"]);
             let glows = self.glows(&part["material"]);
+            let paint = part["material"].as_u64().unwrap_or(0).min(255) as u8;
             for n in self.numbers(&part["indices"])? {
                 let (Some(at), Some(way)) = (at.get(n), ways.get(n)) else {
                     return refuse(format!("{}: corner {n} isn't there", self.file));
@@ -262,6 +267,7 @@ impl<'a> Glb<'a> {
                     way: *way,
                     colour,
                     glows,
+                    paint,
                 });
             }
         }
@@ -269,7 +275,12 @@ impl<'a> Glb<'a> {
             let count = corners.len() / 3;
             return refuse(format!("{}: {count} triangles", self.file));
         }
-        Ok(Model { corners, parts })
+        let names = list(&self.json["materials"]).map(|m| m["name"].as_str().unwrap_or(""));
+        Ok(Model {
+            corners,
+            parts,
+            paints: names.map(String::from).collect(),
+        })
     }
 
     /// The bytes of a list of numbers, with the size of each group of them that lie together.

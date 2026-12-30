@@ -1,6 +1,6 @@
 //! How Deltacross's big boats are built, the halls they leave from, and the bar in the water.
 
-use crate::{Layer, Mesh, mesh::Own, sights::Stuff};
+use crate::{Layer, Mesh, Watching, mesh::Own, sights::Stuff};
 use town::{BOAT, Boat, Person, Roof, Thing};
 
 /// How high the deck is, in metres.
@@ -182,20 +182,24 @@ impl Mesh {
     }
 
     /// People who stand in the water: one sees them from the hips up.
-    pub fn bathing(&mut self, people: &[Person], eye: [f32; 2]) {
-        const HIGH: f32 = 1.75;
+    pub fn bathing(&mut self, people: &[Person], see: &Watching<'_>) {
         const NEAR: f32 = 0.9;
         /// How much of them is above the water.
         const OUT: f32 = 0.64;
         for p in people {
-            let to = [p.at[0] - eye[0], p.at[1] - eye[1]];
+            let high = p.build.high;
+            if self.somebody(p, -(1.0 - OUT) * high, see) {
+                continue;
+            }
+            let eye = see.camera.eye;
+            let to = [p.at[0] - eye[0], p.at[1] - eye[2]];
             if to[0].hypot(to[1]) < NEAR {
                 continue;
             }
             let back = to[0] * p.way[0] + to[1] * p.way[1] > 0.0;
             let first = self.corners.len();
             let layer = Layer::Person(p.look, false, back);
-            self.hang(p.at, 0.0, [HIGH, HIGH * OUT], layer);
+            self.hang(p.at, 0.0, [high, high * OUT], layer);
             for c in &mut self.corners[first..] {
                 c.uv[1] *= OUT;
             }

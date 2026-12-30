@@ -35,6 +35,10 @@
   "en": "Walk through the towns of Vraki",
   "t": "เดินชมเมืองต่าง ๆ ของวรากี"
  },
+ "1f721ed570a9": {
+  "en": "A Darfaries in Gandew",
+  "t": "ชาวดาร์แฟรีส์ในแกนดิว"
+ },
  "200d475f6871": {
   "en": "A waterfall that comes down a cliff higher than one can see, behind red roofs and a tree with pink leaves",
   "t": "น้ำตกที่ไหลลงมาจากหน้าผาสูงจนมองไม่เห็นยอด อยู่หลังหลังคาสีแดงและต้นไม้ใบสีชมพู"
@@ -42,6 +46,10 @@
  "2015d5e41ea5": {
   "en": "Lonida Stadium in Forway",
   "t": "สนามกีฬาโลนิดาในฟอร์เวย์"
+ },
+ "20f107fe4ba5": {
+  "en": "A tall Darfaries in a red robe behind the counter of an inn in Gandew",
+  "t": "ชาวดาร์แฟรีส์ร่างสูงในชุดคลุมสีแดงหลังเคาน์เตอร์ของโรงแรมเล็ก ๆ ในแกนดิว"
  },
  "2452ac676c7b": {
   "en": "Inside Gandew's mountain",
@@ -54,6 +62,10 @@
  "299b04f71055": {
   "en": "Walk through Sanbi",
   "t": "เดินชมซันบี"
+ },
+ "2c3083f4e11e": {
+  "en": "Sanbi's guards",
+  "t": "ทหารยามของซันบี"
  },
  "34757c4b6f38": {
   "en": "What you can see",
@@ -99,6 +111,10 @@
   "en": "<strong>It keeps Vraki's time.</strong> The date, the weather, the moon and the season are the ones that Vraki Atlas shows for today. Press N in the walk for the next season.",
   "t": "<strong>เดินตามเวลาของวรากี</strong> วันที่ อากาศ ดวงจันทร์ และฤดูกาล ตรงกับที่ Vraki Atlas แสดงสำหรับวันนี้ กด N ระหว่างเดินเพื่อไปยังฤดูถัดไป"
  },
+ "4db7664f85bb": {
+  "en": "Two guards in blue, with helmets and bows, at the gate of Sanbi Castle",
+  "t": "ทหารยามชุดสีน้ำเงินสองคน สวมหมวกเกราะและสะพายธนู ที่ประตูปราสาทซันบี"
+ },
  "4df02cc740c3": {
   "en": "To open without a connection, the site saves copies of the pages you visit, with their styles and scripts, in your browser's storage. Images are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.",
   "t": "เพื่อให้เปิดได้แม้ไม่มีอินเทอร์เน็ต เว็บไซต์จะเก็บสำเนาของหน้าที่คุณเข้าชม พร้อมสไตล์และสคริปต์ ไว้ในพื้นที่จัดเก็บของเบราว์เซอร์ จะไม่เก็บรูปภาพ สำเนาอยู่ในอุปกรณ์ของคุณและไม่ถูกส่งไปที่ไหน การล้างข้อมูลของเว็บไซต์จะลบสำเนาเหล่านี้"
@@ -130,6 +146,10 @@
  "621aeee3bb59": {
   "en": "The Finger Cake Factory of Waterfall",
   "t": "โรงงานฟิงเกอร์เค้กของวอเตอร์ฟอลล์"
+ },
+ "646b18e33898": {
+  "en": "Wozefaries in Flatland",
+  "t": "ชาวโวซแฟรีส์ในแฟลตแลนด์"
  },
  "657f5fbca20b": {
   "en": "A long house behind a fence with the sign of a pot, pupils in front of a teacher, and pots that steam over fires",
@@ -198,6 +218,10 @@
  "9ba3ae53f81e": {
   "en": "Fall in Freeish",
   "t": "ฤดูใบไม้ร่วงในฟรีอิช"
+ },
+ "9d0d1028d043": {
+  "en": "Two Wozefaries with yellow and violet hair on a street of Flatland, between white houses with straw-colored roofs",
+  "t": "ชาวโวซแฟรีส์สองคนผมสีเหลืองและสีม่วงบนถนนในแฟลตแลนด์ ระหว่างบ้านสีขาวหลังคาสีฟาง"
  },
  "9fa57b8c77d2": {
   "en": "A gate with a banner that shows a tub between two balls. Behind it people sit in a steaming hot spring",

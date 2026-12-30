@@ -5,11 +5,14 @@ mod debug;
 mod gl;
 
 use atlas::{
-    Calendar, Climate, Creatures, Ground, Houses, Layout, Listed, Looks, Model, Rows, Scenery,
-    Season, Seasons, Shops, Sides, Sky, Sort, Things, Turn, View, Weather, Weathers, Wind,
+    Calendar, Climate, Creatures, Folk, Ground, Houses, Layout, Listed, Looks, Model, Rows,
+    Scenery, Season, Seasons, Shops, Sides, Sky, Sort, Things, Turn, View, Weather, Weathers, Wind,
 };
 use gl::GlPainter;
-use look::{Air, Camera, Dress, LINES, Light, Mesh, Myself, Ridden, Roofs, Scene, textures};
+use look::{
+    Air, Bodies, Body, Camera, Dress, LINES, Light, Mesh, Myself, Ridden, Roofs, Scene, Watching,
+    textures,
+};
 use soft::Soft;
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -31,6 +34,8 @@ pub struct Wanderer {
     country: Country,
     heavens: Heavens,
     scene: Option<Scene>,
+    /// The people whose models were brought.
+    bodies: Bodies,
     view: Option<View>,
     walker: Walker,
     /// Seconds since the walker let go of the frame at the top of a zip line, while they are on it.
@@ -89,6 +94,8 @@ struct Heavens {
     /// What stands in rows along the roads (`models/made/street-lamps.json`).
     rows: Rows,
     creatures: Creatures,
+    /// Who lives where (`models/made/folk.json`).
+    folk: Folk,
     metres_per_pixel: f64,
     weathers: Weathers,
     ground: Ground,
@@ -142,10 +149,12 @@ impl Wanderer {
                 things: std::mem::take(&mut heavens.things),
                 rows: std::mem::take(&mut heavens.rows),
                 creatures: std::mem::take(&mut heavens.creatures),
+                folk: std::mem::take(&mut heavens.folk),
                 models: HashMap::new(),
             },
             heavens,
             scene: None,
+            bodies: Bodies::new(),
             view: None,
             walker: Walker::new([0.0, 0.0], 0.0),
             ride: None,
@@ -186,6 +195,20 @@ impl Wanderer {
         Ok(())
     }
 
+    /// Takes the light model of one of the people, whenever it comes: until then they are this engine's own humans.
+    pub fn meet(&mut self, id: &str, light: &[u8]) -> Result<(), JsValue> {
+        let Some(figure) = self.country.folk.body(id) else {
+            return Ok(());
+        };
+        let model = Model::read(id, light).map_err(words)?;
+        let body = Arc::new(Body::of(&model, figure));
+        self.bodies.insert(id.into(), body);
+        if let Some(scene) = &mut self.scene {
+            scene.meet(&self.bodies);
+        }
+        Ok(())
+    }
+
     /// Raises a town and stands the walker in it: where `door` leads (`town::Town::arrive`), or at its start.
     /// `now` tells the time in milliseconds.
     pub fn open(
@@ -219,7 +242,8 @@ impl Wanderer {
             )),
             None => None,
         };
-        let scene = Scene::new(town);
+        let mut scene = Scene::new(town);
+        scene.meet(&self.bodies);
         match &mut self.painter {
             Painter::Gl(gl) => gl.open(&scene)?,
             Painter::Soft(soft, _) => soft.forget(),
@@ -403,7 +427,11 @@ impl Wanderer {
         let me = self.myself();
         let steed = me.ridden.and_then(|_| self.steed());
         let from = self.sees_from();
-        let mut moving = Mesh::of_people(&self.people(), from);
+        let today = self.date().floor() as i64;
+        if let Some(scene) = &mut self.scene {
+            scene.town.today = today;
+        }
+        let people = self.people();
         let stings = self.stings();
         let beasts = self.animals();
         let summer = self.in_season() == Season::Summer;
@@ -411,6 +439,11 @@ impl Wanderer {
             return Ok(());
         };
         scene.dark = dark;
+        let see = Watching {
+            camera: &camera,
+            bodies: &scene.bodies,
+        };
+        let mut moving = Mesh::of_people(&people, &see);
         moving.swarming(&stings, from);
         moving.beasts(&beasts, from);
         let at = self.walker.at.map(|v| v as f32);
@@ -418,9 +451,9 @@ impl Wanderer {
         let bathers = scene
             .town
             .bathers(at, PEOPLE_FAR, self.clock.hour as f32, summer);
-        moving.bathing(&bathers, from);
+        moving.bathing(&bathers, &see);
         let crowd = scene.town.crowd(at, PEOPLE_FAR, self.clock.hour as f32);
-        moving.watching(&crowd, from);
+        moving.watching(&crowd, &see);
         if let Some(line) = scene.town.line() {
             let riders = scene.town.riders(self.lived, self.clock.hour as f32);
             moving.zip_line(line, &riders, camera.eye, camera.far);

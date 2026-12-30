@@ -63,7 +63,8 @@ Only what the walk would otherwise make up. The Atlas decides whether, where and
 | **Where Sanbi's metres are** | Things at an `at` are in the units of the layout. For Sanbi those are 2.6 m by its file and 26.9 m by its travel times ([issue 92](https://github.com/Deovandski/vraki-atlas/issues/92)) |
 | **How high the castle's wall and gate are** | About 3.7 m by the gate, measured in Vol 2, picture 2_2. The walk takes one floor for the wall, 4 m, and one and a half for the gate |
 | **What moves** | Water that falls, a cog that turns. The walk can go by the material `water`, and has no word for the rest |
-| **Who is there, and when** | Opening hours, guards, animals, and how busy a street is: `rules.json` has them all |
+| **Who is there, and when** | Opening hours, animals, and how busy a street is: `rules.json` has them all. Races and guards are there since pull request 110 |
+| **A body for humans** | Every other race has a model. Humans are still this engine's flat figure, and they stand out beside the others |
 
 ## Two places in Sanbi that show the gap
 

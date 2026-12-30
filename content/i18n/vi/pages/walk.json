@@ -39,6 +39,10 @@
   "en": "Up <kbd class=\"with-keys\">Space</kbd>",
   "t": "Lên <kbd class=\"with-keys\">Space</kbd>"
  },
+ "550788d74f70": {
+  "en": "Sends about 1150 KB when you press it.",
+  "t": "Gửi khoảng 1150 KB khi bạn nhấn."
+ },
  "573dd2c2ed95": {
   "en": "Mouse",
   "t": "Chuột"
@@ -70,10 +74,6 @@
  "747bcc37b96a": {
   "en": "Walk through Vraki",
   "t": "Dạo bước qua Vraki"
- },
- "7b458ccb01d2": {
-  "en": "Sends about 980 KB when you press it.",
-  "t": "Gửi khoảng 980 KB khi bạn nhấn."
  },
  "801c31f12382": {
   "en": "Menu <kbd class=\"with-keys\">Esc</kbd>",

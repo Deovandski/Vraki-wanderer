@@ -17,7 +17,8 @@ use crate::thing::{Furniture, Roof, SourceId, Stand, Thing};
 pub(crate) struct Regular {
     /// Who, and where.
     pub(crate) who: Person,
-    hours: [f32; 2],
+    /// From when until when.
+    pub(crate) hours: [f32; 2],
 }
 
 impl Regular {

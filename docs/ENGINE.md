@@ -309,6 +309,10 @@ The Atlas lists the kinds of shops and what each looks like (`shops/shops.json`)
 
 Whoever looks at the board reads what kind of shop it is, in the page's language. The page's word for it is `kind-<id>`, the same as on the map. A kind that the page has no word for yet shows its id.
 
+Where a town has no room for a shop, the Atlas has it sell at the market (`at_market`): 32 trades in Waterfall, Gandew, Deltacross and Tolerideme. `Raising::market` gives each a stall (`Stand::Stall`) in the same two colours and with the same picture. The stalls stand in a ring that looks inwards, with a seller behind each from 7 to 19, and one comes in from the south. The markets of the other towns keep the five plain stalls.
+
+![The markets of Waterfall, Gandew, Deltacross and Tolerideme](pictures/markets.png)
+
 ## Names over the doors
 
 Forway's nine schools, both bathhouses, and the factories and trades of eight towns have their names in the Vraki script over the door, 23 of them, as the Atlas writes them. Whoever looks at one reads it on the screen in the walk's language, as for every sign.

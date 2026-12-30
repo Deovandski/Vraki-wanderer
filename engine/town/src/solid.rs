@@ -47,6 +47,7 @@ impl Solid {
             Stand::Model(_) => None,
             // One walks under the awning.
             Stand::Shop(_) => None,
+            Stand::Stall(_) => oblong(t.w, t.d),
             Stand::Atrium | Stand::Room { .. } => None,
             Stand::CaveRoof | Stand::CaveSpike => None,
             // Its front is narrower than its back.

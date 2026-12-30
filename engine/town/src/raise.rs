@@ -310,7 +310,7 @@ pub(crate) struct Raising<'a> {
     /// What one bumps into in them.
     pub(crate) bodies: Vec<Solid>,
     pub roofs: Vec<Roof>,
-    sources: Vec<Source>,
+    pub(crate) sources: Vec<Source>,
     laid: Vec<Laid>,
     /// Every street, dock and lane: its id, its line and half its width.
     pub streets: Vec<Street>,
@@ -1200,6 +1200,7 @@ impl Raising<'_> {
                     (door, Some((from, seen)))
                 }
                 Place::EndLake => (at, self.end_lake(at, source)),
+                Place::Market if let Some(seen) = self.market(at, source) => (seen.0, Some(seen)),
                 Place::Trade(crate::trades::Trade::AlcoholDistrict) => {
                     let seen = self.breweries(at, source, roof.unwrap_or(self.roofs[0]));
                     (seen.0, Some(seen))
@@ -1864,6 +1865,16 @@ impl Raising<'_> {
         // People gather where there is something to see or to buy.
         let squares = spots.iter().filter_map(|m| {
             let family = self.dice(&format!("{}/people", m.id));
+            if m.kind == "market"
+                && self
+                    .things
+                    .iter()
+                    .any(|t| matches!(t.stand, Stand::Stall(_)))
+            {
+                // Along the stalls, on the inside of their ring.
+                let (from, middle) = m.begin?;
+                return Some(Path::around(middle, gap(from, middle) - 2.0, family));
+            }
             let what = self.things.iter().find(|t| t.source == m.source)?;
             match what.stand {
                 Stand::Fountain => Some(Path::around([what.x, what.z], 13.0, family)),

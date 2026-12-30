@@ -270,7 +270,7 @@ impl Mesh {
             Stand::Fountain => self.fountain(t),
             // `Scene::mesh` has the models.
             // They are more than a thing knows: `Scene` has them.
-            Stand::Model(_) | Stand::Shop(_) => {}
+            Stand::Model(_) | Stand::Shop(_) | Stand::Stall(_) => {}
             Stand::Sight(s) => self.sight(t, s),
             Stand::Sprite(s) => self.sprite(t, s),
         }

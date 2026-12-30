@@ -4,7 +4,7 @@
 //! can say them in the language it is read in: a test holds the two together.
 
 use crate::Town;
-use crate::shops::FOOT;
+use crate::shops::{CLOTH, FOOT};
 use crate::sights::Sight;
 use crate::thing::{Stand, Thing};
 
@@ -252,6 +252,10 @@ impl Town {
         if let Stand::Shop(n) = t.stand {
             let (id, _) = self.fronts.get(usize::from(n))?;
             return Some((format!("kind-{id}"), [FOOT, t.high]));
+        }
+        if let Stand::Stall(n) = t.stand {
+            let (id, _) = self.fronts.get(usize::from(n))?;
+            return Some((format!("kind-{id}"), [CLOTH[0], t.high]));
         }
         says(t).map(|(words, hangs)| (format!("sign-{}", words.key()), hangs))
     }

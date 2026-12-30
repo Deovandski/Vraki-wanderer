@@ -264,6 +264,8 @@ pub struct Building {
 pub enum Stand {
     /// A model of the Atlas, by its number in [`crate::Town::models`].
     Model(u16),
+    /// A stall at a market, with the awning and the sign of a kind of shop: its number in [`crate::Town::fronts`].
+    Stall(u16),
     /// The awning and the board of a shop, by the number of its front in [`crate::Town::fronts`]. It hangs on a house.
     Shop(u16),
     /// A house, an inn, a hall.

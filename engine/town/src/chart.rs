@@ -152,9 +152,41 @@ impl Town {
         Some(self.room_with(pin)?.chart.as_ref()?.spot(pin.at))
     }
 
-    /// Where one stands who has just come in to a room of a view, and which way one looks.
+    /// Where one stands to see a room of a view, and which way one looks: in a corner of it when the Atlas has its outline,
+    /// or else where one comes in to its floor.
     pub fn enter_view(&self, pin: &Pin) -> Option<(V2, f32)> {
-        let id = &self.room_with(pin)?.id;
-        self.enter(id)
+        let room = self.room_with(pin)?;
+        let chart = room.chart.as_ref()?;
+        let area = chart.rooms.iter().find(|r| Some(&r.0) == pin.room.as_ref());
+        area.and_then(|(_, area)| self.corner(chart, area))
+            .or_else(|| self.enter(&room.id))
+    }
+
+    /// The spot in an outline of a plan that is farthest from its middle and from where one sees it, and the way to look at that.
+    fn corner(&self, chart: &Chart, area: &[V2]) -> Option<(V2, f32)> {
+        const STEPS: u8 = 16;
+        let ends = |i: usize| {
+            let all = area.iter().map(|p| p[i]);
+            all.fold([f32::MAX, f32::MIN], |a, v| [a[0].min(v), a[1].max(v)])
+        };
+        let (u, v) = (ends(0), ends(1));
+        let on = |[a, b]: V2, n: u8| a + (b - a) * (f32::from(n) + 0.5) / f32::from(STEPS);
+        let spot = |p: V2| chart.spot(p.map(f64::from));
+        let middle = spot([u, v].map(|e| (e[0] + e[1]) / 2.0));
+        let far = |p: &V2| (p[0] - middle[0]).hypot(p[1] - middle[1]);
+        let best = (0..STEPS)
+            .flat_map(|i| (0..STEPS).map(move |j| (i, j)))
+            .map(|(i, j)| [on(u, i), on(v, j)])
+            .filter(|p| inside(area, *p))
+            .map(spot)
+            // With nothing right before one's eyes.
+            .filter(|p| {
+                let way = [0, 1].map(|i| (middle[i] - p[i]) / far(p).max(0.1));
+                let ahead = |n: u8| [0, 1].map(|i| p[i] + way[i] * f32::from(n) * 0.5);
+                let clear = (1..6).all(|n| self.push_out(ahead(n), 0.1).is_none());
+                self.push_out(*p, 0.35).is_none() && clear
+            })
+            .max_by(|a, b| far(a).total_cmp(&far(b)))?;
+        Some((best, (middle[0] - best[0]).atan2(best[1] - middle[1])))
     }
 }

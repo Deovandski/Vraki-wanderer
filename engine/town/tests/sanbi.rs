@@ -531,6 +531,15 @@ fn the_castle_has_the_furniture_of_the_atlas() {
             .collect();
         for c in sides.rooms.iter().filter(|c| c.view == view) {
             assert!(reached.contains(&c.id), "one can walk to {}, {view}", c.id);
+            // Whoever asks for the room stands in it.
+            let pin = Pin {
+                view: view.into(),
+                room: Some(c.id.clone()),
+                at: [0.0; 2],
+            };
+            let (at, _) = town.enter_view(&pin).unwrap();
+            let there = town.pin(at.map(f64::from)).and_then(|p| p.room);
+            assert_eq!(there.as_ref(), Some(&c.id));
         }
     }
 }

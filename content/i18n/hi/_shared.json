@@ -11,6 +11,10 @@
   "en": "% days",
   "t": "% दिन"
  },
+ "069a4f426ead": {
+  "en": "Drunk Step Bar",
+  "t": "नशे वाली सीढ़ी बार"
+ },
  "0858047f1a06": {
   "en": "Write to the Atlas",
   "t": "Atlas को लिखें"
@@ -47,6 +51,10 @@
   "en": "You’re using the installed app.",
   "t": "आप इंस्टॉल किया हुआ ऐप इस्तेमाल कर रहे हैं।"
  },
+ "1b825bd15838": {
+  "en": "The Black Bathtub",
+  "t": "काला टब"
+ },
  "1babef5db0c3": {
   "en": "Stairs up to %",
   "t": "ऊपर की सीढ़ियाँ: %"
@@ -58,6 +66,10 @@
  "22fb76e46f64": {
   "en": "Travel",
   "t": "सफ़र"
+ },
+ "24178ff6e591": {
+  "en": "Shaved Bagarisa",
+  "t": "मुँडा बागरीसा"
  },
  "27a20898595d": {
   "en": "Inside %",
@@ -86,6 +98,10 @@
  "3cc6e124a8e4": {
   "en": "Text size",
   "t": "टेक्स्ट का आकार"
+ },
+ "3f9d0f320cb9": {
+  "en": "Greenbread Farming Guild",
+  "t": "ग्रीनब्रेड खेती गिल्ड"
  },
  "40c6cfeb3972": {
   "en": "Out of %",
@@ -171,6 +187,10 @@
   "en": "Map <kbd class=\"with-keys\">M</kbd>",
   "t": "नक़्शा <kbd class=\"with-keys\">M</kbd>"
  },
+ "7270d1c0a255": {
+  "en": "The Biggest Catch",
+  "t": "सबसे बड़ी पकड़"
+ },
  "7749fd698906": {
   "en": "List of keys <kbd class=\"with-keys\">H</kbd>",
   "t": "बटनों की सूची <kbd class=\"with-keys\">H</kbd>"
@@ -179,9 +199,17 @@
   "en": "Copy the picture",
   "t": "तस्वीर कॉपी करें"
  },
+ "7d688f632cc2": {
+  "en": "Miirin's Cookery",
+  "t": "मीरिन की रसोई"
+ },
  "7e05853b70ac": {
   "en": "Boat to %",
   "t": "% के लिए नाव"
+ },
+ "7e3bbeee9821": {
+  "en": "The Wood People Picker",
+  "t": "वुड पीपल चुनने वाला"
  },
  "804dc8bcd04a": {
   "en": "Write to the walk",
@@ -199,6 +227,10 @@
   "en": "Travel <kbd class=\"with-keys\">F</kbd>",
   "t": "सफ़र <kbd class=\"with-keys\">F</kbd>"
  },
+ "8894907bfc25": {
+  "en": "Falling Rock Tavern",
+  "t": "गिरती चट्टान सराय"
+ },
  "89b86ab0e66f": {
   "en": "Language",
   "t": "भाषा"
@@ -206,6 +238,14 @@
  "8a63626c54e8": {
   "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT license</a>.",
   "t": "<a href=\"https://github.com/Deovandski\">Deovandski</a> द्वारा बनाया गया। © 2026 Deovandski Skibinski Junior। कोड <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT लाइसेंस</a> के तहत।"
+ },
+ "8b6300d965ca": {
+  "en": "The Corkscrew &amp; Shovel",
+  "t": "कॉर्कपेंच और फावड़ा"
+ },
+ "8c0ab1ecc5c7": {
+  "en": "The Dead Wozen",
+  "t": "मरा हुआ वोज़ेन"
  },
  "8ccf7349a24f": {
   "en": "Lane",
@@ -263,6 +303,18 @@
   "en": "Both open GitHub with the place, the file and the spot filled in. Say what is wrong and paste the picture. Nothing is posted until you submit it there, with your own GitHub account.",
   "t": "दोनों GitHub खोलते हैं, जिसमें जगह, फ़ाइल और आपके खड़े होने का बिंदु पहले से भरा होता है। बताएँ कि क्या ग़लत है और तस्वीर चिपकाएँ। जब तक आप वहाँ अपने GitHub खाते से उसे जमा नहीं करते, कुछ भी प्रकाशित नहीं होता।"
  },
+ "a32b206dcfe6": {
+  "en": "The signs in the walk are written in the Vraki typeface, © 2024 Deovandski Skibinski Junior.",
+  "t": "सैर के साइनबोर्ड Vraki टाइपफ़ेस में लिखे हैं, © 2024 Deovandski Skibinski Junior।"
+ },
+ "a3ae0cc20090": {
+  "en": "Half-Cruros",
+  "t": "हाफ़-क्रूरो"
+ },
+ "a46c1d42dd97": {
+  "en": "Broken Knuckle",
+  "t": "टूटी गाँठ"
+ },
  "b08bb4792245": {
   "en": "A village without a name",
   "t": "एक बेनाम गाँव"
@@ -275,9 +327,17 @@
   "en": "Inn",
   "t": "सराय"
  },
+ "b362225987df": {
+  "en": "Old Bert's Bar",
+  "t": "बूढ़े बर्ट का बार"
+ },
  "b3e49de14010": {
   "en": "Sting nest",
   "t": "स्टिंग का घोंसला"
+ },
+ "b5214f1c696f": {
+  "en": "Gyut Farming Guild",
+  "t": "ग्युट खेती गिल्ड"
  },
  "b5608ea73b86": {
   "en": "Stats for nerds",
@@ -299,6 +359,10 @@
   "en": "Close",
   "t": "बंद करें"
  },
+ "bc48045d19ea": {
+  "en": "Sleepy Jona",
+  "t": "ऊँघती जोना"
+ },
  "bd1cf21678f6": {
   "en": "Installed! Open it from your home screen or app list.",
   "t": "इंस्टॉल हो गया! इसे होम स्क्रीन या ऐप सूची से खोलें।"
@@ -314,6 +378,10 @@
  "c0e851221827": {
   "en": "The days follow the Atlas's roads and boats, a circle a day. Where no road is drawn, they are a guess in a straight line.",
   "t": "दिन Atlas की सड़कों और नावों के हिसाब से हैं, एक घेरा एक दिन। जहाँ कोई सड़क नहीं बनी, वहाँ सीधी रेखा का अनुमान है।"
+ },
+ "c4ec7b295f32": {
+  "en": "Carbeyland",
+  "t": "कार्बीलैंड"
  },
  "c5862c2a4dd9": {
   "en": "What you see: streets, houses and trees in pixel art",
@@ -359,6 +427,10 @@
   "en": "Want a language added?",
   "t": "कोई भाषा जुड़वाना चाहते हैं?"
  },
+ "d41d4a075c8d": {
+  "en": "Two Hearts",
+  "t": "दो दिल"
+ },
  "d47ec5ed1b35": {
   "en": "Travel to another place",
   "t": "दूसरी जगह का सफ़र करें"
@@ -382,6 +454,10 @@
  "de5e04489960": {
   "en": "Trader",
   "t": "व्यापारी"
+ },
+ "df9433d2bdd5": {
+  "en": "Randy's Payupfront",
+  "t": "रैंडी का पहले पैसे दो"
  },
  "e0b827d09c29": {
   "en": "Watchtower",

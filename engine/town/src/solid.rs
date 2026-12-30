@@ -90,7 +90,8 @@ impl Solid {
                 | Sight::ScalePlate
                 | Sight::Carbey
                 | Sight::FarmSign
-                | Sight::CentralHut,
+                | Sight::CentralHut
+                | Sight::Board { .. },
             ) => None,
             // One walks up to its trunk.
             Stand::Sight(Sight::Plant { crop }) => round(match crop {

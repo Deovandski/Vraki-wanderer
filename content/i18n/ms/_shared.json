@@ -11,6 +11,10 @@
   "en": "% days",
   "t": "% hari"
  },
+ "069a4f426ead": {
+  "en": "Drunk Step Bar",
+  "t": "Bar Langkah Mabuk"
+ },
  "0858047f1a06": {
   "en": "Write to the Atlas",
   "t": "Tulis kepada Atlas"
@@ -47,6 +51,10 @@
   "en": "You’re using the installed app.",
   "t": "Anda sedang menggunakan apl yang dipasang."
  },
+ "1b825bd15838": {
+  "en": "The Black Bathtub",
+  "t": "Tab Mandi Hitam"
+ },
  "1babef5db0c3": {
   "en": "Stairs up to %",
   "t": "Tangga naik ke %"
@@ -58,6 +66,10 @@
  "22fb76e46f64": {
   "en": "Travel",
   "t": "Mengembara"
+ },
+ "24178ff6e591": {
+  "en": "Shaved Bagarisa",
+  "t": "Bagarisa Botak"
  },
  "27a20898595d": {
   "en": "Inside %",
@@ -86,6 +98,10 @@
  "3cc6e124a8e4": {
   "en": "Text size",
   "t": "Saiz teks"
+ },
+ "3f9d0f320cb9": {
+  "en": "Greenbread Farming Guild",
+  "t": "Persatuan Tani Greenbread"
  },
  "40c6cfeb3972": {
   "en": "Out of %",
@@ -171,6 +187,10 @@
   "en": "Map <kbd class=\"with-keys\">M</kbd>",
   "t": "Peta <kbd class=\"with-keys\">M</kbd>"
  },
+ "7270d1c0a255": {
+  "en": "The Biggest Catch",
+  "t": "Tangkapan Terbesar"
+ },
  "7749fd698906": {
   "en": "List of keys <kbd class=\"with-keys\">H</kbd>",
   "t": "Senarai kekunci <kbd class=\"with-keys\">H</kbd>"
@@ -179,9 +199,17 @@
   "en": "Copy the picture",
   "t": "Salin gambar"
  },
+ "7d688f632cc2": {
+  "en": "Miirin's Cookery",
+  "t": "Dapur Miirin"
+ },
  "7e05853b70ac": {
   "en": "Boat to %",
   "t": "Bot ke %"
+ },
+ "7e3bbeee9821": {
+  "en": "The Wood People Picker",
+  "t": "Wood People Picker"
  },
  "804dc8bcd04a": {
   "en": "Write to the walk",
@@ -199,6 +227,10 @@
   "en": "Travel <kbd class=\"with-keys\">F</kbd>",
   "t": "Mengembara <kbd class=\"with-keys\">F</kbd>"
  },
+ "8894907bfc25": {
+  "en": "Falling Rock Tavern",
+  "t": "Kedai Batu Jatuh"
+ },
  "89b86ab0e66f": {
   "en": "Language",
   "t": "Bahasa"
@@ -206,6 +238,14 @@
  "8a63626c54e8": {
   "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT license</a>.",
   "t": "Dibuat oleh <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Kod di bawah <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">lesen MIT</a>."
+ },
+ "8b6300d965ca": {
+  "en": "The Corkscrew &amp; Shovel",
+  "t": "Pembuka Botol &amp; Sekop"
+ },
+ "8c0ab1ecc5c7": {
+  "en": "The Dead Wozen",
+  "t": "Wozen Mati"
  },
  "8ccf7349a24f": {
   "en": "Lane",
@@ -263,6 +303,18 @@
   "en": "Both open GitHub with the place, the file and the spot filled in. Say what is wrong and paste the picture. Nothing is posted until you submit it there, with your own GitHub account.",
   "t": "Kedua-duanya membuka GitHub dengan tempat, fail dan titik yang sudah diisi. Nyatakan apa yang salah dan tampalkan gambar itu. Tiada apa-apa diterbitkan sehingga anda menghantarnya di sana, dengan akaun GitHub anda sendiri."
  },
+ "a32b206dcfe6": {
+  "en": "The signs in the walk are written in the Vraki typeface, © 2024 Deovandski Skibinski Junior.",
+  "t": "Papan tanda dalam jalan-jalan ini ditulis dengan muka taip Vraki, © 2024 Deovandski Skibinski Junior."
+ },
+ "a3ae0cc20090": {
+  "en": "Half-Cruros",
+  "t": "Half-Cruros"
+ },
+ "a46c1d42dd97": {
+  "en": "Broken Knuckle",
+  "t": "Buku Lima Patah"
+ },
  "b08bb4792245": {
   "en": "A village without a name",
   "t": "Kampung tanpa nama"
@@ -275,9 +327,17 @@
   "en": "Inn",
   "t": "Rumah tumpangan"
  },
+ "b362225987df": {
+  "en": "Old Bert's Bar",
+  "t": "Bar Bert Tua"
+ },
  "b3e49de14010": {
   "en": "Sting nest",
   "t": "Sarang Sting"
+ },
+ "b5214f1c696f": {
+  "en": "Gyut Farming Guild",
+  "t": "Persatuan Tani Gyut"
  },
  "b5608ea73b86": {
   "en": "Stats for nerds",
@@ -299,6 +359,10 @@
   "en": "Close",
   "t": "Tutup"
  },
+ "bc48045d19ea": {
+  "en": "Sleepy Jona",
+  "t": "Jona Mengantuk"
+ },
  "bd1cf21678f6": {
   "en": "Installed! Open it from your home screen or app list.",
   "t": "Sudah dipasang! Buka dari skrin utama atau senarai apl."
@@ -314,6 +378,10 @@
  "c0e851221827": {
   "en": "The days follow the Atlas's roads and boats, a circle a day. Where no road is drawn, they are a guess in a straight line.",
   "t": "Bilangan hari mengikut jalan dan bot dalam Atlas, satu bulatan sehari. Jika tiada jalan dilukis, ia anggaran dalam garis lurus."
+ },
+ "c4ec7b295f32": {
+  "en": "Carbeyland",
+  "t": "Carbeyland"
  },
  "c5862c2a4dd9": {
   "en": "What you see: streets, houses and trees in pixel art",
@@ -359,6 +427,10 @@
   "en": "Want a language added?",
   "t": "Mahu bahasa lain ditambah?"
  },
+ "d41d4a075c8d": {
+  "en": "Two Hearts",
+  "t": "Dua Hati"
+ },
  "d47ec5ed1b35": {
   "en": "Travel to another place",
   "t": "Mengembara ke tempat lain"
@@ -382,6 +454,10 @@
  "de5e04489960": {
   "en": "Trader",
   "t": "Saudagar"
+ },
+ "df9433d2bdd5": {
+  "en": "Randy's Payupfront",
+  "t": "Bayar Dahulu Randy"
  },
  "e0b827d09c29": {
   "en": "Watchtower",

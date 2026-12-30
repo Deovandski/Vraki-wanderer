@@ -11,6 +11,10 @@
   "en": "% days",
   "t": "%日"
  },
+ "069a4f426ead": {
+  "en": "Drunk Step Bar",
+  "t": "千鳥足酒場"
+ },
  "0858047f1a06": {
   "en": "Write to the Atlas",
   "t": "Atlas に書く"
@@ -47,6 +51,10 @@
   "en": "You’re using the installed app.",
   "t": "インストール済みのアプリで見ています。"
  },
+ "1b825bd15838": {
+  "en": "The Black Bathtub",
+  "t": "黒い浴槽"
+ },
  "1babef5db0c3": {
   "en": "Stairs up to %",
   "t": "%への上り階段"
@@ -58,6 +66,10 @@
  "22fb76e46f64": {
   "en": "Travel",
   "t": "旅をする"
+ },
+ "24178ff6e591": {
+  "en": "Shaved Bagarisa",
+  "t": "剃られたバガリサ"
  },
  "27a20898595d": {
   "en": "Inside %",
@@ -86,6 +98,10 @@
  "3cc6e124a8e4": {
   "en": "Text size",
   "t": "文字サイズ"
+ },
+ "3f9d0f320cb9": {
+  "en": "Greenbread Farming Guild",
+  "t": "グリーンブレッド農業ギルド"
  },
  "40c6cfeb3972": {
   "en": "Out of %",
@@ -171,6 +187,10 @@
   "en": "Map <kbd class=\"with-keys\">M</kbd>",
   "t": "地図 <kbd class=\"with-keys\">M</kbd>"
  },
+ "7270d1c0a255": {
+  "en": "The Biggest Catch",
+  "t": "一番の大物"
+ },
  "7749fd698906": {
   "en": "List of keys <kbd class=\"with-keys\">H</kbd>",
   "t": "キー一覧 <kbd class=\"with-keys\">H</kbd>"
@@ -179,9 +199,17 @@
   "en": "Copy the picture",
   "t": "画像をコピー"
  },
+ "7d688f632cc2": {
+  "en": "Miirin's Cookery",
+  "t": "ミーリンの料理店"
+ },
  "7e05853b70ac": {
   "en": "Boat to %",
   "t": "%行きの船"
+ },
+ "7e3bbeee9821": {
+  "en": "The Wood People Picker",
+  "t": "ウッドピープル摘み"
  },
  "804dc8bcd04a": {
   "en": "Write to the walk",
@@ -199,6 +227,10 @@
   "en": "Travel <kbd class=\"with-keys\">F</kbd>",
   "t": "旅をする <kbd class=\"with-keys\">F</kbd>"
  },
+ "8894907bfc25": {
+  "en": "Falling Rock Tavern",
+  "t": "落石酒場"
+ },
  "89b86ab0e66f": {
   "en": "Language",
   "t": "言語"
@@ -206,6 +238,14 @@
  "8a63626c54e8": {
   "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT license</a>.",
   "t": "制作：<a href=\"https://github.com/Deovandski\">Deovandski</a>。© 2026 Deovandski Skibinski Junior。コードは <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT ライセンス</a>です。"
+ },
+ "8b6300d965ca": {
+  "en": "The Corkscrew &amp; Shovel",
+  "t": "コルク抜きとシャベル"
+ },
+ "8c0ab1ecc5c7": {
+  "en": "The Dead Wozen",
+  "t": "死んだウォゼン"
  },
  "8ccf7349a24f": {
   "en": "Lane",
@@ -263,6 +303,18 @@
   "en": "Both open GitHub with the place, the file and the spot filled in. Say what is wrong and paste the picture. Nothing is posted until you submit it there, with your own GitHub account.",
   "t": "どちらも、場所、ファイル、立っている位置が記入された状態で GitHub を開きます。何がおかしいかを書いて、画像を貼り付けてください。そこでご自分の GitHub アカウントから送信するまで、何も投稿されません。"
  },
+ "a32b206dcfe6": {
+  "en": "The signs in the walk are written in the Vraki typeface, © 2024 Deovandski Skibinski Junior.",
+  "t": "散策に出てくる看板は Vraki 書体で書かれています。© 2024 Deovandski Skibinski Junior"
+ },
+ "a3ae0cc20090": {
+  "en": "Half-Cruros",
+  "t": "ハーフ・クルロ"
+ },
+ "a46c1d42dd97": {
+  "en": "Broken Knuckle",
+  "t": "折れた拳"
+ },
  "b08bb4792245": {
   "en": "A village without a name",
   "t": "名前のない村"
@@ -275,9 +327,17 @@
   "en": "Inn",
   "t": "宿屋"
  },
+ "b362225987df": {
+  "en": "Old Bert's Bar",
+  "t": "バート爺さんの酒場"
+ },
  "b3e49de14010": {
   "en": "Sting nest",
   "t": "スティングの巣"
+ },
+ "b5214f1c696f": {
+  "en": "Gyut Farming Guild",
+  "t": "ギュット農業ギルド"
  },
  "b5608ea73b86": {
   "en": "Stats for nerds",
@@ -299,6 +359,10 @@
   "en": "Close",
   "t": "閉じる"
  },
+ "bc48045d19ea": {
+  "en": "Sleepy Jona",
+  "t": "眠たげなジョナ"
+ },
  "bd1cf21678f6": {
   "en": "Installed! Open it from your home screen or app list.",
   "t": "インストールしました！ ホーム画面かアプリ一覧から開いてください。"
@@ -314,6 +378,10 @@
  "c0e851221827": {
   "en": "The days follow the Atlas's roads and boats, a circle a day. Where no road is drawn, they are a guess in a straight line.",
   "t": "日数は Atlas の道と船に沿って数え、丸一つが一日です。道が描かれていないところは、直線での見積もりです。"
+ },
+ "c4ec7b295f32": {
+  "en": "Carbeyland",
+  "t": "カーベイランド"
  },
  "c5862c2a4dd9": {
   "en": "What you see: streets, houses and trees in pixel art",
@@ -359,6 +427,10 @@
   "en": "Want a language added?",
   "t": "追加してほしい言語はありますか？"
  },
+ "d41d4a075c8d": {
+  "en": "Two Hearts",
+  "t": "二つの心臓"
+ },
  "d47ec5ed1b35": {
   "en": "Travel to another place",
   "t": "別の場所へ旅をする"
@@ -382,6 +454,10 @@
  "de5e04489960": {
   "en": "Trader",
   "t": "商人"
+ },
+ "df9433d2bdd5": {
+  "en": "Randy's Payupfront",
+  "t": "ランディの前払い屋"
  },
  "e0b827d09c29": {
   "en": "Watchtower",

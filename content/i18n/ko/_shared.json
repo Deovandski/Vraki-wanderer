@@ -11,6 +11,10 @@
   "en": "% days",
   "t": "%일"
  },
+ "069a4f426ead": {
+  "en": "Drunk Step Bar",
+  "t": "취한 계단 바"
+ },
  "0858047f1a06": {
   "en": "Write to the Atlas",
   "t": "Atlas에 쓰기"
@@ -47,6 +51,10 @@
   "en": "You’re using the installed app.",
   "t": "설치된 앱으로 보고 있어요."
  },
+ "1b825bd15838": {
+  "en": "The Black Bathtub",
+  "t": "검은 욕조"
+ },
  "1babef5db0c3": {
   "en": "Stairs up to %",
   "t": "올라가는 계단: %"
@@ -58,6 +66,10 @@
  "22fb76e46f64": {
   "en": "Travel",
   "t": "여행"
+ },
+ "24178ff6e591": {
+  "en": "Shaved Bagarisa",
+  "t": "털 깎은 바가리사"
  },
  "27a20898595d": {
   "en": "Inside %",
@@ -86,6 +98,10 @@
  "3cc6e124a8e4": {
   "en": "Text size",
   "t": "글자 크기"
+ },
+ "3f9d0f320cb9": {
+  "en": "Greenbread Farming Guild",
+  "t": "그린브레드 농업 길드"
  },
  "40c6cfeb3972": {
   "en": "Out of %",
@@ -171,6 +187,10 @@
   "en": "Map <kbd class=\"with-keys\">M</kbd>",
   "t": "지도 <kbd class=\"with-keys\">M</kbd>"
  },
+ "7270d1c0a255": {
+  "en": "The Biggest Catch",
+  "t": "가장 큰 수확"
+ },
  "7749fd698906": {
   "en": "List of keys <kbd class=\"with-keys\">H</kbd>",
   "t": "키 목록 <kbd class=\"with-keys\">H</kbd>"
@@ -179,9 +199,17 @@
   "en": "Copy the picture",
   "t": "그림 복사"
  },
+ "7d688f632cc2": {
+  "en": "Miirin's Cookery",
+  "t": "미린의 요리집"
+ },
  "7e05853b70ac": {
   "en": "Boat to %",
   "t": "배편: %"
+ },
+ "7e3bbeee9821": {
+  "en": "The Wood People Picker",
+  "t": "우드 피플 채집꾼"
  },
  "804dc8bcd04a": {
   "en": "Write to the walk",
@@ -199,6 +227,10 @@
   "en": "Travel <kbd class=\"with-keys\">F</kbd>",
   "t": "여행 <kbd class=\"with-keys\">F</kbd>"
  },
+ "8894907bfc25": {
+  "en": "Falling Rock Tavern",
+  "t": "떨어지는 바위 주점"
+ },
  "89b86ab0e66f": {
   "en": "Language",
   "t": "언어"
@@ -206,6 +238,14 @@
  "8a63626c54e8": {
   "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT license</a>.",
   "t": "<a href=\"https://github.com/Deovandski\">Deovandski</a> 제작. © 2026 Deovandski Skibinski Junior. 코드는 <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT 라이선스</a>를 따릅니다."
+ },
+ "8b6300d965ca": {
+  "en": "The Corkscrew &amp; Shovel",
+  "t": "코르크 따개와 삽"
+ },
+ "8c0ab1ecc5c7": {
+  "en": "The Dead Wozen",
+  "t": "죽은 워젠"
  },
  "8ccf7349a24f": {
   "en": "Lane",
@@ -263,6 +303,18 @@
   "en": "Both open GitHub with the place, the file and the spot filled in. Say what is wrong and paste the picture. Nothing is posted until you submit it there, with your own GitHub account.",
   "t": "둘 다 장소, 파일, 서 있는 자리를 채운 채로 GitHub를 엽니다. 무엇이 잘못되었는지 쓰고 그림을 붙여 넣으세요. 그곳에서 본인의 GitHub 계정으로 제출하기 전에는 아무것도 게시되지 않습니다."
  },
+ "a32b206dcfe6": {
+  "en": "The signs in the walk are written in the Vraki typeface, © 2024 Deovandski Skibinski Junior.",
+  "t": "산책에 나오는 간판은 Vraki 서체로 쓰여 있습니다. © 2024 Deovandski Skibinski Junior"
+ },
+ "a3ae0cc20090": {
+  "en": "Half-Cruros",
+  "t": "하프 크루로"
+ },
+ "a46c1d42dd97": {
+  "en": "Broken Knuckle",
+  "t": "부러진 주먹"
+ },
  "b08bb4792245": {
   "en": "A village without a name",
   "t": "이름 없는 마을"
@@ -275,9 +327,17 @@
   "en": "Inn",
   "t": "여관"
  },
+ "b362225987df": {
+  "en": "Old Bert's Bar",
+  "t": "버트 영감의 바"
+ },
  "b3e49de14010": {
   "en": "Sting nest",
   "t": "스팅 둥지"
+ },
+ "b5214f1c696f": {
+  "en": "Gyut Farming Guild",
+  "t": "귯 농업 길드"
  },
  "b5608ea73b86": {
   "en": "Stats for nerds",
@@ -299,6 +359,10 @@
   "en": "Close",
   "t": "닫기"
  },
+ "bc48045d19ea": {
+  "en": "Sleepy Jona",
+  "t": "졸린 조나"
+ },
  "bd1cf21678f6": {
   "en": "Installed! Open it from your home screen or app list.",
   "t": "설치됐어요! 홈 화면이나 앱 목록에서 열어 주세요."
@@ -314,6 +378,10 @@
  "c0e851221827": {
   "en": "The days follow the Atlas's roads and boats, a circle a day. Where no road is drawn, they are a guess in a straight line.",
   "t": "날수는 Atlas의 길과 배를 따라 세며, 동그라미 하나가 하루입니다. 길이 그려져 있지 않은 곳은 직선거리로 어림한 값입니다."
+ },
+ "c4ec7b295f32": {
+  "en": "Carbeyland",
+  "t": "카베이랜드"
  },
  "c5862c2a4dd9": {
   "en": "What you see: streets, houses and trees in pixel art",
@@ -359,6 +427,10 @@
   "en": "Want a language added?",
   "t": "추가하고 싶은 언어가 있나요?"
  },
+ "d41d4a075c8d": {
+  "en": "Two Hearts",
+  "t": "두 심장"
+ },
  "d47ec5ed1b35": {
   "en": "Travel to another place",
   "t": "다른 곳으로 여행하기"
@@ -382,6 +454,10 @@
  "de5e04489960": {
   "en": "Trader",
   "t": "상인"
+ },
+ "df9433d2bdd5": {
+  "en": "Randy's Payupfront",
+  "t": "랜디의 선불집"
  },
  "e0b827d09c29": {
   "en": "Watchtower",

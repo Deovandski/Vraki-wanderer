@@ -174,10 +174,6 @@ pub enum Stuff {
     Hide,
     /// Two hearts on a banner.
     Hearts,
-    /// The first half of a village's name.
-    NameLeft,
-    /// The second half.
-    NameRight,
     /// `taverns.rs`: four signs.
     Taverns,
     /// Four more.
@@ -188,11 +184,13 @@ pub enum Stuff {
     LastTaverns,
     /// The biggest catch.
     GreatFish,
+    /// What one writes on.
+    Paper,
 }
 
 impl Stuff {
     /// How many there are.
-    pub const COUNT: usize = Stuff::GreatFish as usize + 1;
+    pub const COUNT: usize = Stuff::Paper as usize + 1;
 }
 
 /// How far from the eye something still rises.
@@ -311,6 +309,7 @@ impl Mesh {
             Sight::GreatFish => self.great_fish(t),
             Sight::Boulder => self.boulder(t),
             Sight::CentralHut => self.central_hut(t),
+            Sight::Board { says } => self.board(t, says),
         }
     }
 

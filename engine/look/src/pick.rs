@@ -1,7 +1,7 @@
 //! What is in the middle of the view? The debug screen asks.
 
 use crate::{Camera, Layer, TEXELS};
-use town::{Bay, Furniture, Stand, Thing, Town, V2};
+use town::{Bay, Furniture, Stand, Thing, Town, V2, Words};
 
 /// What a ray met first.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -46,6 +46,57 @@ pub fn pick(town: &Town, camera: &Camera, [x, y]: [f32; 2], textures: &[u8]) -> 
         }
         _ => None,
     }
+}
+
+/// The sign that somebody reads who looks this way: near enough, not hidden, and about in the middle of the picture. A
+/// board hangs over one's head, so it may be farther up than to the side.
+pub fn read<'a>(town: &'a Town, camera: &Camera, textures: &[u8]) -> Option<(&'a Thing, Words)> {
+    /// From how far away one can still tell that something is written there, in metres.
+    const FAR: f32 = 45.0;
+    const NEAR_THE_MIDDLE: [f32; 2] = [0.4, 0.85];
+    if town.room_around(camera.eye).is_some() {
+        return None;
+    }
+    let (ahead, right) = camera.ways();
+    let on_picture = |p: [f32; 3]| -> Option<([f32; 2], f32)> {
+        let d = [p[0] - camera.eye[0], p[2] - camera.eye[2]];
+        let deep = d[0] * ahead[0] + d[1] * ahead[1];
+        let side = d[0] * right[0] + d[1] * right[1];
+        let wide = Camera::HALF * camera.shape;
+        let up = (p[1] - camera.eye[1]) / deep / Camera::HALF - camera.pitch;
+        (deep > 0.5).then_some(([side / deep / wide, up], deep))
+    };
+    let mut best: Option<(f32, &Thing, Words)> = None;
+    for t in &town.things {
+        let d = [t.x - camera.eye[0], t.z - camera.eye[2]];
+        if d[0].hypot(d[1]) > FAR {
+            continue;
+        }
+        let Some((words, [low, high])) = town::says(t) else {
+            continue;
+        };
+        let (s, c) = t.turn.sin_cos();
+        for part in [-0.4, -0.2, 0.0, 0.2, 0.4] {
+            let u = part * t.w;
+            let p = [t.x + u * c, (low + high) / 2.0, t.z + u * s];
+            let Some(([x, y], deep)) = on_picture(p) else {
+                continue;
+            };
+            let off = (x / NEAR_THE_MIDDLE[0]).hypot(y / NEAR_THE_MIDDLE[1]);
+            if off > 1.0 || best.is_some_and(|b| b.0 <= off) {
+                continue;
+            }
+            // Whatever belongs to the sign's own place doesn't hide it: a house is right behind its board.
+            let hidden = match pick(town, camera, [x, y], textures) {
+                Some(Hit::Thing(h, far)) => h.source != t.source && far < deep - 0.5,
+                Some(Hit::Ground(..)) | None => false,
+            };
+            if !hidden {
+                best = Some((off, t, words));
+            }
+        }
+    }
+    best.map(|(_, t, words)| (t, words))
 }
 
 struct Ray {

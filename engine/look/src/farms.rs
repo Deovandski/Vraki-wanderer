@@ -4,7 +4,7 @@
 use crate::mesh::{Mesh, Own};
 use crate::sights::Stuff;
 use crate::textures::{Draw, Layer, Page};
-use town::{Crop, Thing};
+use town::{Crop, Thing, Words};
 
 const CARBEY: Layer = Layer::Sight(Stuff::Carbey);
 const FRUIT: Layer = Layer::Sight(Stuff::GyutSkin);
@@ -146,7 +146,28 @@ impl Mesh {
         self.wall(a, b, up, HEARTS, [1.0, 1.0], 1.0);
     }
 
-    /// The name of a village that two villages have, in large letters.
+    /// A name over a door.
+    pub(crate) fn board(&mut self, t: &Thing, says: Words) {
+        let own = Own::of(t);
+        let Some((_, up)) = town::says(t) else {
+            return;
+        };
+        let half = [t.w / 2.0, t.d / 2.0];
+        self.oblong(&own, [0.0; 2], half, up, Layer::Beam, 1.0);
+        let front = -t.d / 2.0 - 0.02;
+        let (a, b) = (own.at(half[0] - 0.08, front), own.at(0.08 - half[0], front));
+        let paper = [up[0] + 0.08, up[1] - 0.08];
+        self.wall(a, b, paper, Layer::Sight(Stuff::Paper), [1.0, 1.0], 1.0);
+        self.written(
+            &own,
+            says.text(),
+            [t.w - 0.4, t.d / 2.0 + 0.04],
+            paper,
+            -1.0,
+        );
+    }
+
+    /// The same for the name of a village that two villages have.
     pub(crate) fn farm_sign(&mut self, t: &Thing) {
         let own = Own::of(t);
         let w = t.w / 2.0;
@@ -156,13 +177,12 @@ impl Mesh {
         }
         let up = [t.high * 0.6, t.high * 0.98];
         self.oblong(&own, [0.0; 2], [w, 0.06], up, Layer::Boards, 1.0);
-        for (stuff, from, to) in [
-            (Stuff::NameLeft, w - 0.06, 0.0),
-            (Stuff::NameRight, 0.0, -w + 0.06),
-        ] {
-            let (a, b) = (own.at(from, -0.09), own.at(to, -0.09));
-            let up = [up[0] + 0.06, up[1] - 0.06];
-            self.wall(a, b, up, Layer::Sight(stuff), [1.0, 1.0], 1.0);
+        let up = [up[0] + 0.1, up[1] - 0.1];
+        for side in [-1.0, 1.0] {
+            let at = |u: f32| own.at(side * u * (w - 0.1), side * 0.07);
+            let paper = Layer::Sight(Stuff::Paper);
+            self.wall(at(-1.0), at(1.0), up, paper, [1.0, 1.0], 1.0);
+            self.written(&own, "Carbeyland", [t.w - 0.5, 0.08], up, side);
         }
     }
 }
@@ -184,33 +204,6 @@ fn leaves(p: &mut Page<'_>, [mx, my]: [f32; 2], [w, h]: [f32; 2], [base, dark, l
             _ => base,
         })
     });
-}
-
-/// Five letters of five by seven texels each, `from` a texel on.
-fn five_letters(p: &mut Page<'_>, word: &str, from: i32) {
-    p.block(0, 0, 31, 31, 0xf6ecd4);
-    for (n, letter) in (0..).zip(word.chars()) {
-        let rows: [u8; 7] = match letter {
-            'A' => [0x0e, 0x11, 0x11, 0x1f, 0x11, 0x11, 0x11],
-            'B' => [0x1e, 0x11, 0x11, 0x1e, 0x11, 0x11, 0x1e],
-            'C' => [0x0e, 0x11, 0x10, 0x10, 0x10, 0x11, 0x0e],
-            'D' => [0x1e, 0x11, 0x11, 0x11, 0x11, 0x11, 0x1e],
-            'E' => [0x1f, 0x10, 0x10, 0x1e, 0x10, 0x10, 0x1f],
-            'L' => [0x10, 0x10, 0x10, 0x10, 0x10, 0x10, 0x1f],
-            'N' => [0x11, 0x19, 0x15, 0x15, 0x13, 0x11, 0x11],
-            'R' => [0x1e, 0x11, 0x11, 0x1e, 0x14, 0x12, 0x11],
-            _ => [0x11, 0x11, 0x0a, 0x04, 0x04, 0x04, 0x04],
-        };
-        for (y, row) in (0..).zip(rows) {
-            for x in 0..5 {
-                if row >> (4 - x) & 1 == 1 {
-                    // Three texels high for one of the letter's: the board is wider than it is high.
-                    let (x, y) = (from + n * 6 + x, 5 + y * 3);
-                    p.block(x, y, x, y + 2, 0x733e39);
-                }
-            }
-        }
-    }
 }
 
 pub(crate) fn paint(on: &mut Draw<'_>) {
@@ -335,6 +328,9 @@ pub(crate) fn paint(on: &mut Draw<'_>) {
             })
         });
     });
+    on(Layer::Sight(Stuff::Paper), &|p| {
+        p.block(0, 0, 31, 31, 0xf6ecd4)
+    });
     on(HEARTS, &|p| {
         p.block(0, 0, 31, 31, 0x3a4466);
         p.block(1, 0, 1, 31, 0xfeae34);
@@ -350,11 +346,5 @@ pub(crate) fn paint(on: &mut Draw<'_>) {
                 })
             });
         }
-    });
-    on(Layer::Sight(Stuff::NameLeft), &|p| {
-        five_letters(p, "CARBE", 2)
-    });
-    on(Layer::Sight(Stuff::NameRight), &|p| {
-        five_letters(p, "YLAND", 1)
     });
 }

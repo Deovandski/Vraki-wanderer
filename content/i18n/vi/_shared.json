@@ -11,6 +11,10 @@
   "en": "% days",
   "t": "% ngày"
  },
+ "069a4f426ead": {
+  "en": "Drunk Step Bar",
+  "t": "Quán bar Bước Say"
+ },
  "0858047f1a06": {
   "en": "Write to the Atlas",
   "t": "Viết cho Atlas"
@@ -47,6 +51,10 @@
   "en": "You’re using the installed app.",
   "t": "Bạn đang dùng ứng dụng đã cài."
  },
+ "1b825bd15838": {
+  "en": "The Black Bathtub",
+  "t": "Bồn Tắm Đen"
+ },
  "1babef5db0c3": {
   "en": "Stairs up to %",
   "t": "Cầu thang lên %"
@@ -58,6 +66,10 @@
  "22fb76e46f64": {
   "en": "Travel",
   "t": "Đi xa"
+ },
+ "24178ff6e591": {
+  "en": "Shaved Bagarisa",
+  "t": "Bagarisa Cạo Lông"
  },
  "27a20898595d": {
   "en": "Inside %",
@@ -86,6 +98,10 @@
  "3cc6e124a8e4": {
   "en": "Text size",
   "t": "Cỡ chữ"
+ },
+ "3f9d0f320cb9": {
+  "en": "Greenbread Farming Guild",
+  "t": "Phường nông Greenbread"
  },
  "40c6cfeb3972": {
   "en": "Out of %",
@@ -171,6 +187,10 @@
   "en": "Map <kbd class=\"with-keys\">M</kbd>",
   "t": "Bản đồ <kbd class=\"with-keys\">M</kbd>"
  },
+ "7270d1c0a255": {
+  "en": "The Biggest Catch",
+  "t": "Mẻ Cá Lớn Nhất"
+ },
  "7749fd698906": {
   "en": "List of keys <kbd class=\"with-keys\">H</kbd>",
   "t": "Danh sách phím <kbd class=\"with-keys\">H</kbd>"
@@ -179,9 +199,17 @@
   "en": "Copy the picture",
   "t": "Sao chép hình"
  },
+ "7d688f632cc2": {
+  "en": "Miirin's Cookery",
+  "t": "Bếp của Miirin"
+ },
  "7e05853b70ac": {
   "en": "Boat to %",
   "t": "Thuyền đến %"
+ },
+ "7e3bbeee9821": {
+  "en": "The Wood People Picker",
+  "t": "Wood People Picker"
  },
  "804dc8bcd04a": {
   "en": "Write to the walk",
@@ -199,6 +227,10 @@
   "en": "Travel <kbd class=\"with-keys\">F</kbd>",
   "t": "Đi xa <kbd class=\"with-keys\">F</kbd>"
  },
+ "8894907bfc25": {
+  "en": "Falling Rock Tavern",
+  "t": "Quán rượu Đá Rơi"
+ },
  "89b86ab0e66f": {
   "en": "Language",
   "t": "Ngôn ngữ"
@@ -206,6 +238,14 @@
  "8a63626c54e8": {
   "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT license</a>.",
   "t": "Thực hiện bởi <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Mã nguồn theo <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">giấy phép MIT</a>."
+ },
+ "8b6300d965ca": {
+  "en": "The Corkscrew &amp; Shovel",
+  "t": "Đồ Khui Rượu &amp; Xẻng"
+ },
+ "8c0ab1ecc5c7": {
+  "en": "The Dead Wozen",
+  "t": "Wozen Chết"
  },
  "8ccf7349a24f": {
   "en": "Lane",
@@ -263,6 +303,18 @@
   "en": "Both open GitHub with the place, the file and the spot filled in. Say what is wrong and paste the picture. Nothing is posted until you submit it there, with your own GitHub account.",
   "t": "Cả hai đều mở GitHub với nơi, tệp và vị trí đã điền sẵn. Hãy nói điều gì sai và dán hình vào. Không có gì được đăng cho đến khi bạn gửi ở đó, bằng tài khoản GitHub của chính bạn."
  },
+ "a32b206dcfe6": {
+  "en": "The signs in the walk are written in the Vraki typeface, © 2024 Deovandski Skibinski Junior.",
+  "t": "Các tấm biển trong chuyến dạo bộ được viết bằng kiểu chữ Vraki, © 2024 Deovandski Skibinski Junior."
+ },
+ "a3ae0cc20090": {
+  "en": "Half-Cruros",
+  "t": "Half-Cruros"
+ },
+ "a46c1d42dd97": {
+  "en": "Broken Knuckle",
+  "t": "Đốt Tay Gãy"
+ },
  "b08bb4792245": {
   "en": "A village without a name",
   "t": "Một ngôi làng không tên"
@@ -275,9 +327,17 @@
   "en": "Inn",
   "t": "Quán trọ"
  },
+ "b362225987df": {
+  "en": "Old Bert's Bar",
+  "t": "Quán bar Lão Bert"
+ },
  "b3e49de14010": {
   "en": "Sting nest",
   "t": "Tổ Sting"
+ },
+ "b5214f1c696f": {
+  "en": "Gyut Farming Guild",
+  "t": "Phường nông Gyut"
  },
  "b5608ea73b86": {
   "en": "Stats for nerds",
@@ -299,6 +359,10 @@
   "en": "Close",
   "t": "Đóng"
  },
+ "bc48045d19ea": {
+  "en": "Sleepy Jona",
+  "t": "Jona Buồn Ngủ"
+ },
  "bd1cf21678f6": {
   "en": "Installed! Open it from your home screen or app list.",
   "t": "Đã cài xong! Mở nó từ màn hình chính hoặc danh sách ứng dụng."
@@ -314,6 +378,10 @@
  "c0e851221827": {
   "en": "The days follow the Atlas's roads and boats, a circle a day. Where no road is drawn, they are a guess in a straight line.",
   "t": "Số ngày tính theo đường và thuyền của Atlas, mỗi ngày một vòng tròn. Nơi không có đường được vẽ, đó là ước lượng theo đường thẳng."
+ },
+ "c4ec7b295f32": {
+  "en": "Carbeyland",
+  "t": "Carbeyland"
  },
  "c5862c2a4dd9": {
   "en": "What you see: streets, houses and trees in pixel art",
@@ -359,6 +427,10 @@
   "en": "Want a language added?",
   "t": "Muốn thêm một ngôn ngữ?"
  },
+ "d41d4a075c8d": {
+  "en": "Two Hearts",
+  "t": "Hai Trái Tim"
+ },
  "d47ec5ed1b35": {
   "en": "Travel to another place",
   "t": "Đi đến nơi khác"
@@ -382,6 +454,10 @@
  "de5e04489960": {
   "en": "Trader",
   "t": "Thương nhân"
+ },
+ "df9433d2bdd5": {
+  "en": "Randy's Payupfront",
+  "t": "Trả Trước của Randy"
  },
  "e0b827d09c29": {
   "en": "Watchtower",

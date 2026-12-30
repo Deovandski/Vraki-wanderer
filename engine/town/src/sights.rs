@@ -247,6 +247,11 @@ pub enum Sight {
     Boulder,
     /// Ganyrami's Central Hut: a roof on posts, open all around.
     CentralHut,
+    /// A name over a door.
+    Board {
+        /// Whose.
+        says: crate::signs::Words,
+    },
 }
 
 impl Sight {
@@ -350,6 +355,7 @@ impl Sight {
             Sight::GreatFish => "the biggest catch",
             Sight::Boulder => "a rock that fell",
             Sight::CentralHut => "the Central Hut",
+            Sight::Board { .. } => "the sign over a door",
         }
     }
 
@@ -427,6 +433,7 @@ impl Sight {
                 | Sight::TavernSign { .. }
                 | Sight::BlackTub
                 | Sight::GreatFish
+                | Sight::Board { .. }
         )
     }
 

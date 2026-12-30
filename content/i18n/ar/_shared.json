@@ -11,6 +11,10 @@
   "en": "% days",
   "t": "عدد الأيام: %"
  },
+ "069a4f426ead": {
+  "en": "Drunk Step Bar",
+  "t": "حانة الدرجة السكرانة"
+ },
  "0858047f1a06": {
   "en": "Write to the Atlas",
   "t": "الكتابة إلى الأطلس"
@@ -47,6 +51,10 @@
   "en": "You’re using the installed app.",
   "t": "أنت تستخدم التطبيق المثبَّت."
  },
+ "1b825bd15838": {
+  "en": "The Black Bathtub",
+  "t": "حوض الاستحمام الأسود"
+ },
  "1babef5db0c3": {
   "en": "Stairs up to %",
   "t": "درج صاعد إلى %"
@@ -58,6 +66,10 @@
  "22fb76e46f64": {
   "en": "Travel",
   "t": "السفر"
+ },
+ "24178ff6e591": {
+  "en": "Shaved Bagarisa",
+  "t": "الباغاريسا المحلوق"
  },
  "27a20898595d": {
   "en": "Inside %",
@@ -86,6 +98,10 @@
  "3cc6e124a8e4": {
   "en": "Text size",
   "t": "حجم النص"
+ },
+ "3f9d0f320cb9": {
+  "en": "Greenbread Farming Guild",
+  "t": "نقابة زراعة الغرينبريد"
  },
  "40c6cfeb3972": {
   "en": "Out of %",
@@ -171,6 +187,10 @@
   "en": "Map <kbd class=\"with-keys\">M</kbd>",
   "t": "الخريطة <kbd class=\"with-keys\">M</kbd>"
  },
+ "7270d1c0a255": {
+  "en": "The Biggest Catch",
+  "t": "الصيدة الأكبر"
+ },
  "7749fd698906": {
   "en": "List of keys <kbd class=\"with-keys\">H</kbd>",
   "t": "قائمة المفاتيح <kbd class=\"with-keys\">H</kbd>"
@@ -179,9 +199,17 @@
   "en": "Copy the picture",
   "t": "نسخ الصورة"
  },
+ "7d688f632cc2": {
+  "en": "Miirin's Cookery",
+  "t": "مطبخ ميرين"
+ },
  "7e05853b70ac": {
   "en": "Boat to %",
   "t": "قارب إلى %"
+ },
+ "7e3bbeee9821": {
+  "en": "The Wood People Picker",
+  "t": "جامع شعب الخشب"
  },
  "804dc8bcd04a": {
   "en": "Write to the walk",
@@ -199,6 +227,10 @@
   "en": "Travel <kbd class=\"with-keys\">F</kbd>",
   "t": "السفر <kbd class=\"with-keys\">F</kbd>"
  },
+ "8894907bfc25": {
+  "en": "Falling Rock Tavern",
+  "t": "حانة الصخرة الساقطة"
+ },
  "89b86ab0e66f": {
   "en": "Language",
   "t": "اللغة"
@@ -206,6 +238,14 @@
  "8a63626c54e8": {
   "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT license</a>.",
   "t": "من صنع <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. الشيفرة بموجب <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">ترخيص MIT</a>."
+ },
+ "8b6300d965ca": {
+  "en": "The Corkscrew &amp; Shovel",
+  "t": "المفتاح والمجرفة"
+ },
+ "8c0ab1ecc5c7": {
+  "en": "The Dead Wozen",
+  "t": "الووزن الميت"
  },
  "8ccf7349a24f": {
   "en": "Lane",
@@ -263,6 +303,18 @@
   "en": "Both open GitHub with the place, the file and the spot filled in. Say what is wrong and paste the picture. Nothing is posted until you submit it there, with your own GitHub account.",
   "t": "كلاهما يفتح GitHub مع ملء المكان والملف والموضع. اذكر ما الخطأ والصق الصورة. لا يُنشر شيء حتى ترسله هناك بحسابك أنت على GitHub."
  },
+ "a32b206dcfe6": {
+  "en": "The signs in the walk are written in the Vraki typeface, © 2024 Deovandski Skibinski Junior.",
+  "t": "لافتات الجولة مكتوبة بخط Vraki، © 2024 Deovandski Skibinski Junior."
+ },
+ "a3ae0cc20090": {
+  "en": "Half-Cruros",
+  "t": "هاف كرورو"
+ },
+ "a46c1d42dd97": {
+  "en": "Broken Knuckle",
+  "t": "المفصل المكسور"
+ },
  "b08bb4792245": {
   "en": "A village without a name",
   "t": "قرية بلا اسم"
@@ -275,9 +327,17 @@
   "en": "Inn",
   "t": "نُزُل"
  },
+ "b362225987df": {
+  "en": "Old Bert's Bar",
+  "t": "حانة بيرت العجوز"
+ },
  "b3e49de14010": {
   "en": "Sting nest",
   "t": "عش ستينغ"
+ },
+ "b5214f1c696f": {
+  "en": "Gyut Farming Guild",
+  "t": "نقابة زراعة الغيوت"
  },
  "b5608ea73b86": {
   "en": "Stats for nerds",
@@ -299,6 +359,10 @@
   "en": "Close",
   "t": "إغلاق"
  },
+ "bc48045d19ea": {
+  "en": "Sleepy Jona",
+  "t": "جونا الناعس"
+ },
  "bd1cf21678f6": {
   "en": "Installed! Open it from your home screen or app list.",
   "t": "تم التثبيت! افتحه من الشاشة الرئيسية أو قائمة التطبيقات."
@@ -314,6 +378,10 @@
  "c0e851221827": {
   "en": "The days follow the Atlas's roads and boats, a circle a day. Where no road is drawn, they are a guess in a straight line.",
   "t": "تُحسب الأيام على طرق الأطلس وقواربه، دائرة لكل يوم. وحيث لا طريق مرسوم، فهي تقدير بخط مستقيم."
+ },
+ "c4ec7b295f32": {
+  "en": "Carbeyland",
+  "t": "كاربيلاند"
  },
  "c5862c2a4dd9": {
   "en": "What you see: streets, houses and trees in pixel art",
@@ -359,6 +427,10 @@
   "en": "Want a language added?",
   "t": "هل تريد إضافة لغة؟"
  },
+ "d41d4a075c8d": {
+  "en": "Two Hearts",
+  "t": "القلبان"
+ },
  "d47ec5ed1b35": {
   "en": "Travel to another place",
   "t": "السفر إلى مكان آخر"
@@ -382,6 +454,10 @@
  "de5e04489960": {
   "en": "Trader",
   "t": "تاجر"
+ },
+ "df9433d2bdd5": {
+  "en": "Randy's Payupfront",
+  "t": "ادفع مقدمًا عند راندي"
  },
  "e0b827d09c29": {
   "en": "Watchtower",

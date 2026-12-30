@@ -1868,6 +1868,9 @@ mod tests {
             Stand::Sight(town::Sight::GreatFish),
             Stand::Sight(town::Sight::Boulder),
             Stand::Sight(town::Sight::CentralHut),
+            Stand::Sight(town::Sight::Board {
+                says: town::Words::TwoHearts,
+            }),
             Stand::Sight(town::Sight::Dummy),
             Stand::Sight(town::Sight::FostStone),
             Stand::Sprite(Sprite::Pine),

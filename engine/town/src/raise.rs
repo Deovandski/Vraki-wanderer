@@ -1874,7 +1874,8 @@ impl Raising<'_> {
         let streets = self.streets.iter().map(|s| {
             let family = self.dice(&format!("{}/people", s.id));
             Path {
-                carts: s.is_street(),
+                // No wagon fills the first thing that somebody sees whose walk begins on a street.
+                carts: s.is_street() && nearest_on(&s.line, start.0).is_none_or(|n| n.1 > 8.0),
                 ..Path::street(s.line.clone(), s.half, family)
             }
         });

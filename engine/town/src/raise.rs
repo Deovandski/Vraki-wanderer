@@ -1188,6 +1188,9 @@ impl Raising<'_> {
                 }
                 (what, _) => what,
             };
+            if let (Place::House { size, .. }, Some("posts")) = (&what, p.over_water.as_deref()) {
+                self.deck(at, size[0].hypot(size[1]) / 2.0, source);
+            }
             let placed = self.country.things.get(&layout.id);
             let placed = placed.and_then(|t| t.at(&p.id)).and_then(|t| {
                 let shape = self.country.models.get(t.model.as_ref()?)?;
@@ -1291,6 +1294,24 @@ impl Raising<'_> {
             });
         }
         marks
+    }
+
+    /// A deck on posts for a house that the Atlas has over the water, with a jetty to the nearest land.
+    fn deck(&mut self, at: V2, house: f32, source: SourceId) {
+        const ROUND: f32 = 2.5;
+        if !self.ground.at(at[0], at[1]).wet() {
+            return;
+        }
+        let far = house + ROUND;
+        let land = self.dry_around(at, far);
+        let deck = [1.0, 3.0, 5.0, 7.0, 9.0, 11.0, 13.0, 15.0].map(|n: f32| {
+            let (s, c) = (n / 16.0 * std::f32::consts::TAU).sin_cos();
+            [at[0] + c * far * 1.09, at[1] + s * far * 1.09]
+        });
+        self.lay_area(source, &deck, Kind::Planks, &|k| k.wet());
+        if let Some(land) = land {
+            self.lay_line(source, &[at, land], 1.4, Kind::Planks, &|k| k.wet());
+        }
     }
 
     fn stand_place(
@@ -1648,7 +1669,21 @@ impl Raising<'_> {
             lot: None,
         });
         let front = |out: f32| own(0.0, -SIZE[1] / 2.0 - out);
-        (front(3.0), front(LANDING + PIER - 3.0), at)
+        // On land one sees it whole from as far as the land goes.
+        let far = LANDING + PIER - 3.0;
+        let dry = |out: &f32| {
+            let p = front(*out);
+            let near = [[0.0, 0.0], [3.0, 0.0], [-3.0, 0.0], [0.0, 3.0], [0.0, -3.0]];
+            let mut near = near.iter().map(|q| [p[0] + q[0], p[1] + q[1]]);
+            near.all(|p| self.ground.at(p[0], p[1]).walkable())
+        };
+        let steps = (0..45).map(|n| far - 2.0 * n as f32);
+        let from = if wet {
+            None
+        } else {
+            steps.into_iter().find(dry)
+        };
+        (front(3.0), front(from.unwrap_or(far)), at)
     }
 
     /// Forway's palace, the Black Tower, on its yard: "white pavement, four quarters, the moat, and four bridges" (the
@@ -1817,6 +1852,12 @@ impl Raising<'_> {
         {
             return start;
         }
+        // Where no street leads anywhere, a landmark is what there is to see.
+        if from.is_none()
+            && let Some(start) = spots.iter().find_map(|s| self.off_the_road(s, solids))
+        {
+            return start;
+        }
         let from = from.unwrap_or_else(|| standing_room(&self.ground, solids, sight));
         let v = [sight[0] - from[0], sight[1] - from[1]];
         let yaw = if v[0].hypot(v[1]) > 1.0 {
@@ -1825,6 +1866,20 @@ impl Raising<'_> {
             0.0
         };
         (from, yaw)
+    }
+
+    /// A few steps from the door of a landmark, with a look at all of it.
+    fn off_the_road(&self, spot: &Mark, solids: &Solids) -> Option<(V2, f32)> {
+        const BACK: f32 = 13.0;
+        if !["landmark", "tribe-hut"].contains(&spot.kind.as_str()) {
+            return None;
+        }
+        let house = self.things.iter().find(|t| t.source == spot.source)?;
+        let [x, z] = [spot.at[0] - house.x, spot.at[1] - house.z];
+        let long = x.hypot(z).max(0.1);
+        let from = [spot.at[0] + x / long * BACK, spot.at[1] + z / long * BACK];
+        let from = standing_room(&self.ground, solids, from);
+        Some((from, (house.x - from[0]).atan2(from[1] - house.z)))
     }
 
     fn finish(mut self, mut spots: Vec<Mark>, country: SourceId) -> Town {

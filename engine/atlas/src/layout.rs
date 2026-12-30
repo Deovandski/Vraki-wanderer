@@ -152,6 +152,9 @@ pub struct Spot {
     pub landmark: Option<String>,
     /// Where it stands.
     pub at: Point,
+    /// What it stands on where that is over the water: `posts`, or `roots` for a tree.
+    #[serde(default)]
+    pub over_water: Option<String>,
     #[serde(default)]
     basis: String,
     #[serde(default)]

@@ -95,12 +95,12 @@ fn a_walk_in_freeish_begins_in_sight_of_treetops_tree() {
 }
 
 #[test]
-fn governor_state_has_a_quay_to_stand_on() {
+fn governor_state_stands_on_its_island() {
     let town = town("freeish");
     let castle = find(&town, Stand::Castle(Roof::Green));
     let (at, _) = town.visit("freeish-governor-state").unwrap();
     let far = (at[0] - castle.x).hypot(at[1] - castle.z);
-    assert!((80.0..140.0).contains(&far), "one sees it whole: {far}");
+    assert!((55.0..140.0).contains(&far), "one sees it whole: {far}");
     // From there one can walk to its door with dry feet.
     let door = castle.d / 2.0 + 2.0;
     for step in 0..100 {

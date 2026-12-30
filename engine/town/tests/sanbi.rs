@@ -180,8 +180,9 @@ fn a_walk_follows_the_fountain_when_the_atlas_moves_it() {
     let town = begins_at_the_fountain(&moved);
     let castle = town.things.iter().find(|t| t.stand == Stand::CastleHouse);
     let castle = castle.expect("the castle has its house");
+    // A step or two aside, where a lamp or the corner of a house would be in the way.
     assert!(
-        (town.start.0[0] - castle.x).abs() < 1.0,
+        (town.start.0[0] - castle.x).abs() < 2.5,
         "straight before the door"
     );
 }
@@ -341,12 +342,18 @@ fn houses_stand_as_the_atlas_says() {
     assert_eq!(steps[0], 3.0);
     assert!(steps.windows(2).all(|s| s[0] > s[1]), "{steps:?}");
     assert!((1.3..1.7).contains(&steps[3]), "{steps:?}");
+    // "Widths of 5 to 10 metres in Sanbi and 7 in Tolerideme, with 3 metres per storey."
+    for (_, h, floors) in &all {
+        assert!((5.0..=10.0).contains(&h.w) && (4.5..=9.0).contains(&h.d));
+        assert_eq!(h.high, f32::from(*floors) * 3.0);
+    }
 
     let layout = Layout::read("tolerideme", &read("drafts/layouts/tolerideme.json")).unwrap();
     let town = raise(&layout, None, &country).expect("Tolerideme raises");
     let all = lots(&town);
     assert!(all.len() > 1000, "{} houses", all.len());
     let first = &all[0].1;
+    assert_eq!([first.w, first.d], [7.0, 9.0]);
     for (_, h, floors) in &all {
         assert_eq!(*floors, 5);
         assert!((h.w - first.w).abs() < 0.001 && (h.d - first.d).abs() < 0.001);

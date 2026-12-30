@@ -14,6 +14,18 @@ use atlas::{Houses, Layout, Where};
 const NEAR: f32 = 150.0;
 const FAR: f32 = 520.0;
 
+/// How high a floor is where the Atlas doesn't say.
+pub(crate) const STOREY: f32 = 3.0;
+
+/// Some number between two.
+pub(crate) fn some([low, high]: V2, dice: &mut Dice) -> f32 {
+    if high > low {
+        dice.between(low, high)
+    } else {
+        low
+    }
+}
+
 /// Where a fact is true.
 #[derive(Debug, Clone, Copy)]
 enum Place {
@@ -44,6 +56,10 @@ pub(crate) struct Style {
     /// What the walls look like, one for each house. Empty where the Atlas doesn't tell, and so are the roofs.
     pub walls: Vec<Wall>,
     pub roofs: Vec<Roof>,
+    /// The least and the most metres of a house: along its street, and from its front to its back.
+    pub wide: Option<V2>,
+    pub deep: Option<V2>,
+    storey: Option<V2>,
     /// Is it fire that lights the streets?
     pub fire: bool,
 }
@@ -69,6 +85,9 @@ impl Style {
         };
         Style {
             strict: habits.strict,
+            wide: habits.wide,
+            deep: habits.deep,
+            storey: habits.storey,
             walls: habits.walls.iter().map(wall).collect(),
             roofs: habits.roofs.iter().map(|c| Roof::nearest(*c)).collect(),
             fire: habits.street_light.first().is_some_and(|c| {
@@ -83,6 +102,12 @@ impl Style {
                 .filter_map(|(w, range)| Some((place(w)?, *range)))
                 .collect(),
         }
+    }
+
+    /// How high a house with so many floors is, up to its roof.
+    pub fn high(&self, floors: u8, dice: &mut Dice) -> f32 {
+        let storey = self.storey.map_or(STOREY, |s| some(s, dice));
+        f32::from(floors) * storey
     }
 
     /// The part of the houses around a spot that stand wall to wall.

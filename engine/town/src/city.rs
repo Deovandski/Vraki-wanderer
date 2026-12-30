@@ -15,6 +15,7 @@ use crate::geometry::{V2, along, gap, length};
 use crate::ground::Kind;
 use crate::quarters::Quarters;
 use crate::raise::{Raising, Street};
+use crate::style::some;
 use crate::thing::{Building, Lot, SourceId, Stand, Thing, Wall};
 
 /// How far along a street a block goes, and the lane that ends it.
@@ -23,9 +24,11 @@ const LANE: f32 = 4.0;
 /// How deep a row of lots is, and how many rows go back from a street.
 const ROW: f32 = 10.5;
 const ROWS: u8 = 8;
-/// How many houses fill a row of a block where all are alike, and how deep those are.
-const ALIKE: f32 = 6.0;
-const ALIKE_DEEP: f32 = 9.0;
+/// How large a house is where the Atlas doesn't say: the least and the most, along its street and from front to back.
+const WIDE: V2 = [7.5, 11.5];
+const DEEP: V2 = [8.0, 9.6];
+/// The same where all are alike.
+const ALIKE: V2 = [(BLOCK - LANE) / 6.0, 9.0];
 /// The most lots a row of one block can have; a lot's number counts through all the blocks before it.
 const MOST_IN_BLOCK: u16 = 12;
 
@@ -100,6 +103,17 @@ pub(crate) fn fill(r: &mut Raising<'_>) {
     }
 }
 
+/// How far along a street a block of this town goes. Where all houses are alike, as many of them as come nearest to a usual
+/// block fill it to the millimetre.
+fn block_of(r: &Raising<'_>) -> f32 {
+    match r.habits.wide {
+        Some([wide, _]) if r.habits.strict == Some(true) => {
+            ((BLOCK - LANE) / wide).round().max(1.0) * wide + LANE
+        }
+        _ => BLOCK,
+    }
+}
+
 /// How far the middle of a row is from the middle of the street. Two rows stand back to back, then comes a lane.
 fn row_offset(street: &Street, row: u8) -> f32 {
     street.half + 3.0 + ROW / 2.0 + f32::from(row) * ROW + f32::from(row / 2) * LANE
@@ -117,28 +131,39 @@ fn fill_row(
     let family = Dice::new(&format!("{}/{}/lots", r.layout.id, street.id));
     let long = length(&street.line);
     let off = row_offset(street, row) * if left { -1.0 } else { 1.0 };
-    for block in 0..(long / BLOCK).ceil() as u16 {
-        let mut at = f32::from(block) * BLOCK + LANE / 2.0;
-        let end = (at + BLOCK - LANE).min(long);
+    let whole = block_of(r);
+    for block in 0..(long / whole).ceil() as u16 {
+        let mut at = f32::from(block) * whole + LANE / 2.0;
+        let end = (at + whole - LANE).min(long);
         // The ground of the house before, which the next one may touch where they stand wall to wall.
         let mut before: Vec<usize> = vec![];
         for n in 0..MOST_IN_BLOCK {
             let number = block * MOST_IN_BLOCK + n;
             let mut dice = family.numbered([i64::from(left), i64::from(row), i64::from(number)]);
-            let (mut w, mut d) = (dice.between(7.5, 11.5), dice.between(8.0, 9.6));
             let strict = r.habits.strict == Some(true);
+            // What the Atlas tells has dice of its own, so that a town without it stays as it is.
+            let mut own = family.numbered([i64::from(left) + 2, i64::from(row), i64::from(number)]);
+            let (mut w, mut d) = (some(WIDE, &mut dice), some(DEEP, &mut dice));
             if strict {
-                (w, d) = ((BLOCK - LANE) / ALIKE, ALIKE_DEEP);
+                [w, d] = ALIKE;
             }
-            // Six that are alike fill a block to the millimetre, but for the last bit of a number.
+            if r.habits.wide.is_some() || r.habits.deep.is_some() {
+                let mut size = own.numbered([1, 0, 0]);
+                w = r.habits.wide.map_or(w, |told| some(told, &mut size));
+                // The rows are only so far apart.
+                d = r
+                    .habits
+                    .deep
+                    .map_or(d, |told| some(told, &mut size))
+                    .min(ROW - 0.6);
+            }
+            // Those that are alike fill a block to the millimetre, but for the last bit of a number.
             let slack = if strict { 0.01 } else { 0.0 };
             if at + w > end + slack {
                 break;
             }
             let (on, way) = spot_on(&street.line, at + w / 2.0);
             let garden = !dice.chance(0.94 * full);
-            // What the Atlas tells has dice of its own, so that a town without it stays as it is.
-            let mut own = family.numbered([i64::from(left) + 2, i64::from(row), i64::from(number)]);
             let mut m = [on[0] - way[1] * off, on[1] + way[0] * off];
             let glued = own.chance(r.habits.glued(m));
             at += w + if glued { 0.0 } else { 0.6 };
@@ -202,7 +227,7 @@ fn fill_row(
                 w,
                 d,
                 turn,
-                high: f32::from(floors) * 3.0,
+                high: r.habits.high(floors, &mut own),
                 source,
                 lot: Some(Lot { left, row, number }),
             });
@@ -217,8 +242,9 @@ fn lay_lanes(r: &mut Raising<'_>, taken: &Taken, street: &Street, left: bool) {
     let deepest = row_offset(street, ROWS - 1);
     let lane = |k: Kind| matches!(k, Kind::Floor).then_some(Kind::Lane);
     let mut spots = vec![];
-    for block in 0..=(long / BLOCK).ceil() as u16 {
-        let (on, way) = spot_on(&street.line, (f32::from(block) * BLOCK).min(long));
+    let whole = block_of(r);
+    for block in 0..=(long / whole).ceil() as u16 {
+        let (on, way) = spot_on(&street.line, (f32::from(block) * whole).min(long));
         let mut far = street.half;
         while far < deepest {
             spots.push([on[0] - way[1] * far * side, on[1] + way[0] * far * side]);

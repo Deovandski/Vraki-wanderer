@@ -23,7 +23,7 @@ As everything of the Atlas: the daily copy takes it, reads it, and never runs it
 | The Atlas's file | Since | What the walk does with it | What goes from this engine |
 |---|---|---|---|
 | `drafts/sides.json`, `measures` | 2026-12-30 | Works out the metres of a unit from a length and its two ends, and the height of a floor from `storey_of` | The 0.2 m a unit that made Sanbi Castle 68 m long |
-| `models/houses.json` | 2026-12-30 | Fills a city's blocks by it: `strict` puts a block's houses in one line, all alike, `loose` leaves them a little out of line, `none` stands them wall to wall, and `storeys` gives their floors. `walls`, `roofs` and `doors` give the nearest of this engine's own, before the colours of `pixel.json`. A `street-light` that is redder than blue is fire, so torches stand there. A town's own line comes first, then its kingdom's, then what is true everywhere | One rule for every city, for those that are in it. The list of Sanbi's villages, and the two towns with torches |
+| `models/houses.json` | 2026-12-30 | Fills a city's blocks by it: `strict` puts a block's houses in one line, all alike, `loose` leaves them a little out of line, `none` stands them wall to wall, `storeys` gives their floors, and `wide`, `deep` and `storey` their size. `walls`, `roofs` and `doors` give the nearest of this engine's own, before the colours of `pixel.json`. A `street-light` that is redder than blue is fire, so torches stand there. A town's own line comes first, then its kingdom's, then what is true everywhere | One rule for every city, for those that are in it. The list of Sanbi's villages, and the two towns with torches |
 | `models/made/street-lamps.json` | 2026-12-30 | Stands the model at every spot, and keeps walkers and wagons beside the row. A town that isn't in it keeps this engine's own lamps | The lamps along Sanbi's streets |
 | `models/places/<town>.json` | 2026-12-30, for things with a `point` and a `model` | Stands a thing at its `point`, in place of this engine's own. In a room that is `told`, nothing of this engine's own is left | A line of `placed.json` for each |
 | `models/made/<model>.glb` | 2026-12-30, for files made from a shape | Reads its triangles and colours, and turns it by `faces`. From 60 m on it shows the light model |
@@ -109,16 +109,19 @@ Deovandski, 2026-12-30: "the houses seem to be just randomly spread, but that's 
 | Sanbi, floors | Three near the castle, one or two far from it | One, and two for 17 of 100 houses, near and far | Three within 150 m, then 2.6, 1.8 and 1.5 on average from the castle out |
 | Sanbi, order | Loose, and wall to wall near the castle | 0.6 m apart everywhere | Wall to wall near the castle, each a step in or out of the line |
 | Tolerideme, floors | Five | One, and two for 17 of 100 | Five |
-| Tolerideme, order | Strict, and wall to wall | As in every town, with widths from 7.5 to 11.5 m | Rows without a gap, every house 9.67 by 9 m, with the same roof and walls |
+| Tolerideme, order | Strict, and wall to wall | As in every town, with widths from 7.5 to 11.5 m | Rows without a gap, every house 7 by 9 m, with the same roof and walls |
+| Size | Sanbi 5 to 10 m wide and 4.5 to 9 deep, Tolerideme 7 by 9, 3 m for a floor | 7.5 to 11.5 m wide and 8 to 9.6 deep in every city | As the file says. Sanbi has a fifth more houses, and Tolerideme a third more |
 
 ![Before on the left, now on the right: Sanbi around its castle, Tolerideme from above, and the start of a walk in Tolerideme](pictures/houses.png)
 
-The size of a house is still this engine's, and so are the roads between the Atlas's major ones, and in Tolerideme the one roof and the one wall that all houses have. An inn or another named house without floors of its own gets those of its neighbours. Other towns stay as they were until the Atlas has a line about them: `models/houses.json` is all that has to change.
+![Houses in this engine's sizes on the left, and in the Atlas's on the right: Sanbi and Tolerideme from above](pictures/house-sizes.png)
+
+A house that a layout draws keeps its size from there. In Tolerideme's villages those are about 10 by 7 m, and `houses.json` says 5 to 6 by 4.5 to 6. The roads between the Atlas's major ones are still this engine's, and so are the one roof and the one wall that all houses of Tolerideme have. An inn or another named house without floors of its own gets those of its neighbours. Other towns stay as they were until the Atlas has a line about them: `models/houses.json` is all that has to change.
 
 ## In which order
 
 1. The castle's size and the houses of Sanbi and Tolerideme: done on 2026-12-30.
 2. Colours on the corners of a triangle, in both painters, the Atlas's fountain, and Sanbi's orange roofs: done on 2026-12-30.
-3. How wide, deep and high a house is, and the castle's furniture, which the Atlas has since pull request 100.
+3. How wide, deep and high a house is: done on 2026-12-30. The castle's furniture, which the Atlas has since pull request 100, is next.
 4. The shops, and Sanbi's roads: done on 2026-12-30. The roads of other towns follow by themselves as soon as the Atlas says what they are made of.
 5. The other 51 things that are one of a kind, by how wrong they are, and what stands at each place, a town at a time. As the Atlas takes one over, its code leaves this engine, and its line leaves the lists here.

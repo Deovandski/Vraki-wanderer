@@ -111,6 +111,12 @@ Inside Forway's outer ring the ground between the houses has the colour of its q
 
 ![The quarters of Forway, and Sweetlake's nests](pictures/quarters-and-stings.png)
 
+## A place with one house, and a house over the water
+
+Aldemeri, Cruro, Endlessboil, Fuhrair and Hifuna are a landmark or two in open country, with no street. There a walk begins 13 metres before the first landmark, looking at it (`Raising::off_the_road`). A house that the Atlas has on posts over the water (`over_water` in a layout) gets a deck around it and a jetty to the nearest land, so one can walk to its door (`Raising::deck`).
+
+![Six places, a house on its deck in Tastyleaf, and Freeish's Governor State on its island](pictures/new-places.png)
+
 ## Geysers, fireplaces and other sights
 
 Some landmarks are in one town or two only: Flatland's geysers, Blood City's fireplaces and quarries, the mines, the Red Winga Statue, a camp, the ballista on Gandew's Goodbye Cliff. `town/src/sights.rs` says how each is laid out, with the words of the World Lore that it goes by, and `look/src/sights.rs` how it is built and what rises from it. Smoke, steam, water and flames are flat pictures that go by the time alone, like the rain, so nothing is kept from one frame to the next. The wind of the day bends them. Sizes are this engine's, unless the World Lore has one.

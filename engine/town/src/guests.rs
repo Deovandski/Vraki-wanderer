@@ -232,7 +232,10 @@ fn beds(s: &mut Storey, cols: i32) {
                 s.person([u - 0.9, side * (d - 1.6)], To::Front);
             }
         }
-        if k % 2 == 0 {
+        if k % 2 == 0 && d < 5.2 {
+            // The house isn't deep enough for two, and for a way past them.
+            s.put(Furniture::Bed, [u, 0.0], BED, To::Front);
+        } else if k % 2 == 0 {
             // Two beds, head to head.
             s.put(Furniture::Bed, [u, -1.02], BED, To::Left);
             s.put(Furniture::Bed, [u, 1.02], BED, To::Right);

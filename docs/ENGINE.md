@@ -242,6 +242,27 @@ The Atlas gives them their spots and the colours of their roofs. The rest is thi
 
 ![The seven, in this order](pictures/trades.png)
 
+## Freeish's villages and guilds
+
+`town/src/farms.rs` gives eleven places of Freeish their fields, after what the World Lore says of each (Kingdoms.md). The plants have the size and the look of its drawings (Flora.md).
+
+- **The two Carbeylands** have the same sign and the same fields of Carbey, because "neither side will bend the knee". A test holds them to it.
+- **Big Gyut** shows the "oversized Gyut" it is named after, and **Sweet Siguash** grows Siguash "in mass".
+- **Peaceful Life** grows Carbey and Gyut. **Endland**, "close to the water", grows Siguash and dries fish.
+- **Farplace** and **Lishies Eater** belong to the group that relies "on hunting more than farming": hides in frames, and a fire.
+- **The Gyut Farming Guild** has crates of fruit. **The Greenbread Farming Guild** has two trees of 15 metres, with fruits as large as a person.
+- **Two Hearts**, a guild of adventurers, has two hearts on its banners, and dummies to train with.
+
+The three guilds have their names over their doors.
+
+The signs are in **the Vraki script**. `look/src/vraki.rs` reads the letters out of Deovandski's own font, `look/font/`, and paints them in texels. Nothing there draws a letter by hand, and the font has a licence of its own. `town/src/signs.rs` has all the words that are on a sign. The walk page has the same words, so that whoever looks at a sign reads it on screen in the language of the page: `look::read` finds the sign, and a test holds the two lists together.
+
+A bush is a flat picture that turns to whoever looks, like every tree here. A field of Carbey is a wall of ears for each row, and one can walk through it.
+
+The Atlas gives them their spots and the colours of their roofs. What the World Lore doesn't say, like the number of bushes, is this engine's own.
+
+![Carbeyland, Big Gyut, Sweet Siguash, Endland, the Greenbread Farming Guild, Farplace, the Gyut Farming Guild and Two Hearts](pictures/farms.png)
+
 ## The arenas
 
 `town/src/arena.rs` builds two of them, with people in the seats by day (`Town::crowd`): how many come goes with the hour, as in the streets.

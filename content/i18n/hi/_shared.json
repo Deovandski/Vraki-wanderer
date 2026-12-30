@@ -87,6 +87,10 @@
   "en": "Text size",
   "t": "टेक्स्ट का आकार"
  },
+ "3f9d0f320cb9": {
+  "en": "Greenbread Farming Guild",
+  "t": "ग्रीनब्रेड खेती गिल्ड"
+ },
  "40c6cfeb3972": {
   "en": "Out of %",
   "t": "% से बाहर"
@@ -263,6 +267,10 @@
   "en": "Both open GitHub with the place, the file and the spot filled in. Say what is wrong and paste the picture. Nothing is posted until you submit it there, with your own GitHub account.",
   "t": "दोनों GitHub खोलते हैं, जिसमें जगह, फ़ाइल और आपके खड़े होने का बिंदु पहले से भरा होता है। बताएँ कि क्या ग़लत है और तस्वीर चिपकाएँ। जब तक आप वहाँ अपने GitHub खाते से उसे जमा नहीं करते, कुछ भी प्रकाशित नहीं होता।"
  },
+ "a32b206dcfe6": {
+  "en": "The signs in the walk are written in the Vraki typeface, © 2024 Deovandski Skibinski Junior.",
+  "t": "सैर के साइनबोर्ड Vraki टाइपफ़ेस में लिखे हैं, © 2024 Deovandski Skibinski Junior।"
+ },
  "b08bb4792245": {
   "en": "A village without a name",
   "t": "एक बेनाम गाँव"
@@ -278,6 +286,10 @@
  "b3e49de14010": {
   "en": "Sting nest",
   "t": "स्टिंग का घोंसला"
+ },
+ "b5214f1c696f": {
+  "en": "Gyut Farming Guild",
+  "t": "ग्युट खेती गिल्ड"
  },
  "b5608ea73b86": {
   "en": "Stats for nerds",
@@ -314,6 +326,10 @@
  "c0e851221827": {
   "en": "The days follow the Atlas's roads and boats, a circle a day. Where no road is drawn, they are a guess in a straight line.",
   "t": "दिन Atlas की सड़कों और नावों के हिसाब से हैं, एक घेरा एक दिन। जहाँ कोई सड़क नहीं बनी, वहाँ सीधी रेखा का अनुमान है।"
+ },
+ "c4ec7b295f32": {
+  "en": "Carbeyland",
+  "t": "कार्बीलैंड"
  },
  "c5862c2a4dd9": {
   "en": "What you see: streets, houses and trees in pixel art",
@@ -358,6 +374,10 @@
  "d36880a182c5": {
   "en": "Want a language added?",
   "t": "कोई भाषा जुड़वाना चाहते हैं?"
+ },
+ "d41d4a075c8d": {
+  "en": "Two Hearts",
+  "t": "दो दिल"
  },
  "d47ec5ed1b35": {
   "en": "Travel to another place",

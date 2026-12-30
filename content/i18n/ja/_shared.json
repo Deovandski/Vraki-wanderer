@@ -87,6 +87,10 @@
   "en": "Text size",
   "t": "文字サイズ"
  },
+ "3f9d0f320cb9": {
+  "en": "Greenbread Farming Guild",
+  "t": "グリーンブレッド農業ギルド"
+ },
  "40c6cfeb3972": {
   "en": "Out of %",
   "t": "%から出る"
@@ -263,6 +267,10 @@
   "en": "Both open GitHub with the place, the file and the spot filled in. Say what is wrong and paste the picture. Nothing is posted until you submit it there, with your own GitHub account.",
   "t": "どちらも、場所、ファイル、立っている位置が記入された状態で GitHub を開きます。何がおかしいかを書いて、画像を貼り付けてください。そこでご自分の GitHub アカウントから送信するまで、何も投稿されません。"
  },
+ "a32b206dcfe6": {
+  "en": "The signs in the walk are written in the Vraki typeface, © 2024 Deovandski Skibinski Junior.",
+  "t": "散策に出てくる看板は Vraki 書体で書かれています。© 2024 Deovandski Skibinski Junior"
+ },
  "b08bb4792245": {
   "en": "A village without a name",
   "t": "名前のない村"
@@ -278,6 +286,10 @@
  "b3e49de14010": {
   "en": "Sting nest",
   "t": "スティングの巣"
+ },
+ "b5214f1c696f": {
+  "en": "Gyut Farming Guild",
+  "t": "ギュット農業ギルド"
  },
  "b5608ea73b86": {
   "en": "Stats for nerds",
@@ -314,6 +326,10 @@
  "c0e851221827": {
   "en": "The days follow the Atlas's roads and boats, a circle a day. Where no road is drawn, they are a guess in a straight line.",
   "t": "日数は Atlas の道と船に沿って数え、丸一つが一日です。道が描かれていないところは、直線での見積もりです。"
+ },
+ "c4ec7b295f32": {
+  "en": "Carbeyland",
+  "t": "カーベイランド"
  },
  "c5862c2a4dd9": {
   "en": "What you see: streets, houses and trees in pixel art",
@@ -358,6 +374,10 @@
  "d36880a182c5": {
   "en": "Want a language added?",
   "t": "追加してほしい言語はありますか？"
+ },
+ "d41d4a075c8d": {
+  "en": "Two Hearts",
+  "t": "二つの心臓"
  },
  "d47ec5ed1b35": {
   "en": "Travel to another place",

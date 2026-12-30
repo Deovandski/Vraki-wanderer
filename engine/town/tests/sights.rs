@@ -1,7 +1,7 @@
 //! What only a town or two have stands there, and can be walked to.
 
 use atlas::{Layout, Looks, Scenery, Sides, View, WorldMap};
-use town::{Animal, Country, GUARD, Kind, Sight, Sprite, Stand, Thing, Town, raise};
+use town::{Animal, Country, Crop, GUARD, Kind, Sight, Sprite, Stand, Thing, Town, raise};
 
 fn town(id: &str) -> Town {
     let folder = concat!(env!("CARGO_MANIFEST_DIR"), "/../../atlas");
@@ -85,6 +85,28 @@ fn every_town_has_its_own_sights() {
         ("ganyrami", Sight::FishRack, 3),
         ("blood", Sight::Notices, 2),
         ("blood", Sight::Ice, 3),
+        ("freeish", Sight::Plant { crop: Crop::Gyut }, 57),
+        (
+            "freeish",
+            Sight::Plant {
+                crop: Crop::Siguash,
+            },
+            45,
+        ),
+        (
+            "freeish",
+            Sight::Plant {
+                crop: Crop::Greenbread,
+            },
+            2,
+        ),
+        ("freeish", Sight::Greenbread, 3),
+        ("freeish", Sight::Crate { crop: Crop::Gyut }, 4),
+        ("freeish", Sight::Carbey, 5),
+        ("freeish", Sight::FarmSign, 2),
+        ("freeish", Sight::GreatGyut, 1),
+        ("freeish", Sight::Hides, 6),
+        ("freeish", Sight::Hearts, 2),
     ] {
         let town = town(id);
         let found = sights(&town);
@@ -719,6 +741,65 @@ fn triangles_three_guilds_have_mansions() {
         assert_eq!(houses[0].floors, 3);
         assert!(!roofs.contains(&houses[0].roof));
         roofs.push(houses[0].roof);
+        assert!(town.enter(&spot.id).is_some(), "{id}");
+    }
+}
+
+/// "They fight over which one is really called Carbeyland, and neither side will bend the knee."
+#[test]
+fn both_carbeylands_have_the_same_sign_and_the_same_fields() {
+    let town = town("freeish");
+    let of = |id: &str| -> Vec<(Sight, [f32; 3])> {
+        let spot = town.spots.iter().find(|s| s.id == id).unwrap();
+        let own = town.things.iter().filter(|t| t.source == spot.source);
+        own.filter_map(|t| match t.stand {
+            Stand::Sight(sight) => Some((sight, [t.w, t.d, t.high])),
+            _ => None,
+        })
+        .collect()
+    };
+    let one = of("freeish-carbeyland");
+    assert!(one.iter().any(|(s, _)| *s == Sight::FarmSign));
+    assert_eq!(one, of("freeish-carbeyland-2"));
+}
+
+#[test]
+fn one_can_walk_up_to_every_village_of_freeish() {
+    let town = town("freeish");
+    let ids = [
+        "carbeyland",
+        "carbeyland-2",
+        "big-gyut",
+        "sweet-siguash",
+        "peaceful-life",
+        "endland",
+        "gyut-farming-guild",
+        "greenbread-farming-guild",
+        "farplace",
+        "lishies-eater",
+        "two-hearts-guild",
+    ];
+    for id in ids {
+        let spot = format!("freeish-{id}");
+        let spot = town.spots.iter().find(|s| s.id == spot).expect(id);
+        let own = town.things.iter().filter(|t| t.source == spot.source);
+        let house = own
+            .clone()
+            .find(|t| matches!(t.stand, Stand::Building(_)))
+            .expect(id);
+        let (from, _) = town.visit(&spot.id).unwrap();
+        // From where one arrives nearly to the door.
+        for n in 0..=30u8 {
+            let on = f32::from(n) / 40.0;
+            let p = [
+                from[0] + (house.x - from[0]) * on,
+                from[1] + (house.z - from[1]) * on,
+            ];
+            assert!(town.solids.clear(p, 0.35), "{id}: {p:?}");
+        }
+        for t in own {
+            assert!(!town.ground.at(t.x, t.z).wet(), "{id}: {t:?}");
+        }
         assert!(town.enter(&spot.id).is_some(), "{id}");
     }
 }

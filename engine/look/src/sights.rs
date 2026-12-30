@@ -158,11 +158,29 @@ pub enum Stuff {
     Mug,
     /// Sheets of paper on a board.
     Notices,
+    /// `farms.rs`, from here on: a bush of Gyut.
+    GyutBush,
+    /// One of Siguash.
+    SiguashBush,
+    /// A tree with Greenbreads.
+    GreenbreadTree,
+    /// Carbey.
+    Carbey,
+    /// The skin of a Gyut.
+    GyutSkin,
+    /// That of a Greenbread.
+    Rind,
+    /// A hide.
+    Hide,
+    /// Two hearts on a banner.
+    Hearts,
+    /// What one writes on.
+    Paper,
 }
 
 impl Stuff {
     /// How many there are.
-    pub const COUNT: usize = Stuff::Notices as usize + 1;
+    pub const COUNT: usize = Stuff::Paper as usize + 1;
 }
 
 /// How far from the eye something still rises.
@@ -267,6 +285,15 @@ impl Mesh {
             Sight::Jars => self.jars(t),
             Sight::FishRack => self.fish_rack(t),
             Sight::Notices => self.notices(t),
+            Sight::Plant { crop } => self.plant(t, crop),
+            Sight::Carbey => self.carbey(t),
+            Sight::GreatGyut => self.great_gyut(t),
+            Sight::Greenbread => self.greenbread(t),
+            Sight::Crate { crop } => self.crate_of(t, crop),
+            Sight::Hides => self.hides(t),
+            Sight::Hearts => self.hearts(t),
+            Sight::FarmSign => self.farm_sign(t),
+            Sight::Board { says } => self.board(t, says),
         }
     }
 

@@ -87,6 +87,10 @@
   "en": "Text size",
   "t": "Ukuran teks"
  },
+ "3f9d0f320cb9": {
+  "en": "Greenbread Farming Guild",
+  "t": "Serikat Tani Greenbread"
+ },
  "40c6cfeb3972": {
   "en": "Out of %",
   "t": "Keluar dari %"
@@ -263,6 +267,10 @@
   "en": "Both open GitHub with the place, the file and the spot filled in. Say what is wrong and paste the picture. Nothing is posted until you submit it there, with your own GitHub account.",
   "t": "Keduanya membuka GitHub dengan tempat, berkas, dan titiknya sudah terisi. Tuliskan apa yang salah dan tempelkan gambarnya. Tidak ada yang diterbitkan sampai Anda mengirimnya di sana, dengan akun GitHub Anda sendiri."
  },
+ "a32b206dcfe6": {
+  "en": "The signs in the walk are written in the Vraki typeface, © 2024 Deovandski Skibinski Junior.",
+  "t": "Papan nama dalam jalan-jalan ini ditulis dengan huruf Vraki, © 2024 Deovandski Skibinski Junior."
+ },
  "b08bb4792245": {
   "en": "A village without a name",
   "t": "Desa tanpa nama"
@@ -278,6 +286,10 @@
  "b3e49de14010": {
   "en": "Sting nest",
   "t": "Sarang Sting"
+ },
+ "b5214f1c696f": {
+  "en": "Gyut Farming Guild",
+  "t": "Serikat Tani Gyut"
  },
  "b5608ea73b86": {
   "en": "Stats for nerds",
@@ -314,6 +326,10 @@
  "c0e851221827": {
   "en": "The days follow the Atlas's roads and boats, a circle a day. Where no road is drawn, they are a guess in a straight line.",
   "t": "Jumlah hari mengikuti jalan dan perahu di Atlas, satu lingkaran per hari. Di tempat yang jalannya tidak digambar, itu perkiraan garis lurus."
+ },
+ "c4ec7b295f32": {
+  "en": "Carbeyland",
+  "t": "Carbeyland"
  },
  "c5862c2a4dd9": {
   "en": "What you see: streets, houses and trees in pixel art",
@@ -358,6 +374,10 @@
  "d36880a182c5": {
   "en": "Want a language added?",
   "t": "Ingin bahasa lain ditambahkan?"
+ },
+ "d41d4a075c8d": {
+  "en": "Two Hearts",
+  "t": "Dua Hati"
  },
  "d47ec5ed1b35": {
   "en": "Travel to another place",

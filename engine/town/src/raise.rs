@@ -1114,6 +1114,11 @@ impl Raising<'_> {
                     let seen = self.breweries(at, source, roof.unwrap_or(self.roofs[0]));
                     (seen.0, Some(seen))
                 }
+                Place::Freeish(farm) => {
+                    let roof = roof.unwrap_or(self.roofs[0]);
+                    let (from, house) = self.freeish(farm, at, source, roof);
+                    (from, Some((from, house)))
+                }
                 Place::Dockyard => {
                     let roof = roof.unwrap_or(self.roofs[0]);
                     let seen = self.dockyard(at, source, roof);
@@ -1252,6 +1257,10 @@ impl Raising<'_> {
             Place::CakeFactory => {
                 let roof = roof.unwrap_or(self.roofs[0]);
                 self.cake_factory(at, source, roof)
+            }
+            Place::Freeish(farm) => {
+                let roof = roof.unwrap_or(self.roofs[0]);
+                self.freeish(farm, at, source, roof).0
             }
             Place::Trade(trade) => {
                 let roof = roof.unwrap_or(self.roofs[0]);
@@ -1877,6 +1886,8 @@ enum Place {
     Mansion,
     /// `works.rs`.
     CakeFactory,
+    /// A village or a guild of `farms.rs`.
+    Freeish(crate::farms::Farm),
     /// A house of `trades.rs`.
     Trade(crate::trades::Trade),
     /// Sanbi's dockyard.
@@ -1912,6 +1923,9 @@ impl Place {
         // The Atlas draws these as halls, factories and markets, and the World Lore says what they are.
         if let Some(trade) = crate::trades::of(id) {
             return Place::Trade(trade);
+        }
+        if let Some(farm) = crate::farms::of(id) {
+            return Place::Freeish(farm);
         }
         let named = |word: &str| -> Option<Place> {
             Some(match word {

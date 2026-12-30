@@ -1847,6 +1847,24 @@ mod tests {
             Stand::Sight(town::Sight::Jars),
             Stand::Sight(town::Sight::FishRack),
             Stand::Sight(town::Sight::Notices),
+            Stand::Sight(town::Sight::Plant {
+                crop: town::Crop::Gyut,
+            }),
+            Stand::Sight(town::Sight::Plant {
+                crop: town::Crop::Greenbread,
+            }),
+            Stand::Sight(town::Sight::Carbey),
+            Stand::Sight(town::Sight::GreatGyut),
+            Stand::Sight(town::Sight::Greenbread),
+            Stand::Sight(town::Sight::Crate {
+                crop: town::Crop::Gyut,
+            }),
+            Stand::Sight(town::Sight::Hides),
+            Stand::Sight(town::Sight::Hearts),
+            Stand::Sight(town::Sight::FarmSign),
+            Stand::Sight(town::Sight::Board {
+                says: town::Words::TwoHearts,
+            }),
             Stand::Sight(town::Sight::Dummy),
             Stand::Sight(town::Sight::FostStone),
             Stand::Sprite(Sprite::Pine),

@@ -242,6 +242,10 @@ class Walk {
     this.wayOut = ends.find((p) => p.ready)?.id;
     if ($('leave').hidden === !!this.wayOut) $('leave').hidden = !this.wayOut;
     if ($('near').textContent !== words) $('near').textContent = words;
+    // What is written on a sign is in the Vraki script. Here it is in the page's language.
+    const key = this.wanderer.sign();
+    const says = key && t(`sign-${key}`);
+    if ($('says').textContent !== says) $('says').textContent = says;
     const spot = this.spot();
     // Browsers allow only so many changes of the address, so it follows once one stands still.
     if (location.hash !== spot && !Object.values(this.controls.intent).some(Boolean)) history.replaceState(null, '', spot);
@@ -366,6 +370,13 @@ function failed(why: unknown): void {
   $<HTMLButtonElement>('start').disabled = false;
 }
 
+/** An update of the website takes the old engine away, and a page that was open before it would ask for that one for ever.
+ *  So a walk that can't begin looks whether there is a newer page, and opens that. */
+async function renew(): Promise<void> {
+  const page = await fetch(location.pathname, { cache: 'no-store' });
+  if (page.ok && !(await page.text()).includes(stage.dataset.engine!)) location.reload();
+}
+
 const button = $<HTMLButtonElement>('start');
 button.addEventListener('click', async () => {
   button.disabled = true;
@@ -378,6 +389,8 @@ button.addEventListener('click', async () => {
     await walk.go(id, undefined, spot);
   } catch (why) {
     failed(why);
+    // Without a connection there is nothing newer to open.
+    renew().catch(() => {});
   }
 });
 void world.then(({ places }) => {

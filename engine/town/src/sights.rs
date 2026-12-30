@@ -9,6 +9,17 @@ use crate::{
 };
 use std::f32::consts::{PI, TAU};
 
+/// What a farm of Freeish grows on bushes and trees.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum Crop {
+    /// Red berries, two and two.
+    Gyut,
+    /// Red berries along the branches.
+    Siguash,
+    /// Fruits as large as a person, high in a tree.
+    Greenbread,
+}
+
 /// A piece of a sight.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Sight {
@@ -199,6 +210,33 @@ pub enum Sight {
     FishRack,
     /// A board with notices.
     Notices,
+    /// `farms.rs`: a bush or a tree of a farm.
+    Plant {
+        /// Of what.
+        crop: Crop,
+    },
+    /// A field of Carbey.
+    Carbey,
+    /// The Gyut that Big Gyut is named after.
+    GreatGyut,
+    /// A Greenbread on the ground.
+    Greenbread,
+    /// A crate of fruit.
+    Crate {
+        /// Of what.
+        crop: Crop,
+    },
+    /// Hides that dry in frames.
+    Hides,
+    /// The banner of the guild Two Hearts.
+    Hearts,
+    /// The sign of a Carbeyland.
+    FarmSign,
+    /// A name over a door.
+    Board {
+        /// Whose.
+        says: crate::signs::Words,
+    },
 }
 
 impl Sight {
@@ -280,6 +318,23 @@ impl Sight {
             Sight::Jars => "jars of black honey",
             Sight::FishRack => "fish on a rack",
             Sight::Notices => "a board with notices",
+            Sight::Plant { crop } => match crop {
+                Crop::Gyut => "a Gyut bush",
+                Crop::Siguash => "a Siguash bush",
+                Crop::Greenbread => "a Greenbread tree",
+            },
+            Sight::Carbey => "Carbey",
+            Sight::GreatGyut => "an oversized Gyut",
+            Sight::Greenbread => "a Greenbread",
+            Sight::Crate { crop } => match crop {
+                Crop::Gyut => "a crate of Gyut",
+                Crop::Siguash => "a crate of Siguash",
+                Crop::Greenbread => "a crate of Greenbread",
+            },
+            Sight::Hides => "hides that dry",
+            Sight::Hearts => "the banner of Two Hearts",
+            Sight::FarmSign => "the sign of Carbeyland",
+            Sight::Board { .. } => "the sign over a door",
         }
     }
 
@@ -348,6 +403,13 @@ impl Sight {
                 | Sight::Jars
                 | Sight::FishRack
                 | Sight::Notices
+                | Sight::Carbey
+                | Sight::GreatGyut
+                | Sight::Crate { .. }
+                | Sight::Hides
+                | Sight::Hearts
+                | Sight::FarmSign
+                | Sight::Board { .. }
         )
     }
 

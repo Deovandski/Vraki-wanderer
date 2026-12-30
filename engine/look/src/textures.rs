@@ -423,6 +423,7 @@ pub fn textures() -> Vec<u8> {
     crate::schools::paint(&mut on);
     crate::harbour::paint(&mut on);
     crate::trades::paint(&mut on);
+    crate::farms::paint(&mut on);
     brick(&mut on);
     on(Layer::Fish, &|p| {
         p.each(|x, y| {

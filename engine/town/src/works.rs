@@ -19,7 +19,15 @@ fn cog_wide(teeth: u8) -> f32 {
 }
 
 impl Raising<'_> {
-    fn works_house(&mut self, at: V2, turn: f32, size: V2, floors: u8, roof: Roof, from: SourceId) {
+    pub(crate) fn works_house(
+        &mut self,
+        at: V2,
+        turn: f32,
+        size: V2,
+        floors: u8,
+        roof: Roof,
+        from: SourceId,
+    ) {
         let mut dice = self.dice("works");
         let wall = self.wall(&mut dice);
         self.things.push(Thing {
@@ -42,7 +50,7 @@ impl Raising<'_> {
     }
 
     /// Somebody who stands there by day.
-    fn stands_by(&mut self, at: V2, to: V2, look: f32) {
+    pub(crate) fn stands_by(&mut self, at: V2, to: V2, look: f32) {
         let way = [to[0] - at[0], to[1] - at[1]];
         let far = way[0].hypot(way[1]).max(1e-3);
         self.visitors.push(Person {

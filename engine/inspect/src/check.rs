@@ -85,7 +85,7 @@ fn words(id: &str, r: &Raised) -> String {
         Err(why) => return format!("not ready  {why}\n"),
     };
     let mut words = format!(
-        "{} {id}: {} things on {} x {} cells of {:.2} m, raised in {} ms\n",
+        "{} {id}: {} things on {} x {} cells of {:.2} m, begins at {:.0}, {:.0}, raised in {} ms\n",
         if r.ready() {
             "ready     "
         } else {
@@ -95,6 +95,8 @@ fn words(id: &str, r: &Raised) -> String {
         town.ground.w,
         town.ground.h,
         town.ground.cell,
+        town.start.0[0],
+        town.start.0[1],
         r.took,
     );
     for f in &r.found {

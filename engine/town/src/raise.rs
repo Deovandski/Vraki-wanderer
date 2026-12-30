@@ -1110,6 +1110,15 @@ impl Raising<'_> {
                     (door, Some((from, seen)))
                 }
                 Place::EndLake => (at, self.end_lake(at, source)),
+                Place::Dockyard => {
+                    let roof = roof.unwrap_or(self.roofs[0]);
+                    let seen = self.dockyard(at, source, roof);
+                    (seen.map_or(at, |s| s.0), seen)
+                }
+                Place::OldWharf => {
+                    let seen = self.old_wharf(at, source);
+                    (seen.map_or(at, |s| s.0), seen)
+                }
                 Place::Baths => {
                     let roof = roof.unwrap_or(self.roofs[0]);
                     let (gate, from, seen) = self.baths(at, source, roof);
@@ -1179,7 +1188,13 @@ impl Raising<'_> {
             });
         };
         match what {
-            Place::Nothing | Place::EndLake | Place::Arena | Place::Stadium | Place::Baths => at,
+            Place::Nothing
+            | Place::Dockyard
+            | Place::OldWharf
+            | Place::EndLake
+            | Place::Arena
+            | Place::Stadium
+            | Place::Baths => at,
             Place::SanbiCastle => at,
             Place::Market => {
                 const STALLS: [V2; 5] = [
@@ -1233,6 +1248,18 @@ impl Raising<'_> {
             Place::CakeFactory => {
                 let roof = roof.unwrap_or(self.roofs[0]);
                 self.cake_factory(at, source, roof)
+            }
+            Place::FishDrier => {
+                let roof = roof.unwrap_or(self.roofs[0]);
+                self.fish_drier(at, source, roof)
+            }
+            Place::FishOil => {
+                let roof = roof.unwrap_or(self.roofs[0]);
+                self.fish_oil(at, source, roof)
+            }
+            Place::BombFactory => {
+                let roof = roof.unwrap_or(self.roofs[0]);
+                self.bomb_factory(at, source, roof)
             }
             Place::HeavyClub => {
                 let roof = roof.unwrap_or(self.roofs[0]);
@@ -1594,20 +1621,24 @@ impl Raising<'_> {
         if let Some(view) = falls::view(self, solids) {
             return view;
         }
-        let elsewhere = |kind: &str| {
-            boats::KINDS.contains(&kind) || ["lighthouse", "main-door"].contains(&kind)
-        };
-        // Nor does a town begin at an ordinary house, in its arena or at its sewer, only because one looks at that from a spot of its own.
-        let house = |s: &Mark| {
-            let what = self.things.iter().find(|t| t.source == s.source);
-            what.is_some_and(|t| {
-                matches!(
+        // Many places have a spot of their own to look at them from. A town only begins at one that it is known for.
+        let known = |s: &&Mark| {
+            self.things.iter().any(|t| {
+                let great = matches!(
                     t.stand,
-                    Stand::Building(_) | Stand::Seats | Stand::Sight(crate::Sight::Outfall)
-                )
-            })
+                    Stand::CastleHouse
+                        | Stand::Castle(_)
+                        | Stand::GrandHall
+                        | Stand::Palace
+                        | Stand::BrickCastle
+                        | Stand::TastyleafTree
+                        | Stand::GreatTree
+                        | Stand::Sight(crate::Sight::HallRoof)
+                );
+                great && t.source == s.source
+            }) || s.kind == "level"
         };
-        let sights = spots.iter().filter(|s| !elsewhere(&s.kind) && !house(s));
+        let sights = spots.iter().filter(known);
         if let Some((from, sight)) = sights.into_iter().find_map(|s| s.begin) {
             return (from, (sight[0] - from[0]).atan2(from[1] - sight[1]));
         }
@@ -1838,6 +1869,16 @@ enum Place {
     Mansion,
     /// `works.rs`.
     CakeFactory,
+    /// Sanbi's dockyard.
+    Dockyard,
+    /// Its Old Wharf.
+    OldWharf,
+    /// Its factory that dries fish.
+    FishDrier,
+    /// The one that extracts their oil.
+    FishOil,
+    /// Ungandy's, that makes nari bombs.
+    BombFactory,
     HeavyClub,
     /// `crossings.rs`.
     DeltaBar,
@@ -1863,6 +1904,8 @@ impl Place {
                 "tree" if drawn == Some("tree") => Place::GreatTree,
                 // The Atlas draws nothing there but the lake.
                 "none" if id == "end-lake" => Place::EndLake,
+                "none" | "dock" if id == "sanbi-dockyard" => Place::Dockyard,
+                "none" | "dock" if id == "old-wharf" => Place::OldWharf,
                 "none" | "dock" | "pier" | "sewage" | "tree" => Place::Nothing,
                 "camp" | "tent" => Place::Camp,
                 "ruin" => Place::Ruin,
@@ -1904,6 +1947,9 @@ impl Place {
                 }
                 "home" | "house" | "trader" | "food-stall" | "stall" | "tribe-hut" | "hut"
                 | "farm" => house(9.0, 8.0, 1),
+                "factory" if id == "sanbi-fish-drier-factory" => Place::FishDrier,
+                "factory" | "extractor" if id == "sanbi-fish-oil-extractor" => Place::FishOil,
+                "factory" if id == "ungandys-factory" => Place::BombFactory,
                 "factory" | "extractor" => house(26.0, 14.0, 1),
                 "stadium" if id == "lonida-stadium" => Place::Stadium,
                 "stadium" => Place::Arena,
@@ -1971,6 +2017,9 @@ impl Place {
                     ("crossing-bd", "none"),
                     ("delta-bar", "delta-bar"),
                     ("central-herd", "central-herd"),
+                    // Two of Sanbi's. All other docks are water and planks alone.
+                    ("sanbi-dockyard", "dock"),
+                    ("old-wharf", "dock"),
                 ]
                 .into_iter()
                 .find(|(word, _)| id.contains(word))

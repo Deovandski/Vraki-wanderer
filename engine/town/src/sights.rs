@@ -163,6 +163,28 @@ pub enum Sight {
     Dummy,
     /// A Fost stone on a pedestal.
     FostStone,
+    /// `harbour.rs`: a ship that is being built.
+    Stocks,
+    /// One that lies at the quay.
+    Ship,
+    /// A boat with oars.
+    Rowboat,
+    /// A post at the edge of a wharf, for a boat's rope.
+    Mooring,
+    /// A heap of trunks.
+    Timber,
+    /// A house of glass, full of fish.
+    Greenhouse,
+    /// Baskets of fish.
+    Baskets,
+    /// A vat of fish oil.
+    Vat,
+    /// A block of ice.
+    Ice,
+    /// Barrels of fish oil.
+    Barrels,
+    /// A crate of deep blue nari bombs.
+    Bombs,
 }
 
 impl Sight {
@@ -226,6 +248,17 @@ impl Sight {
             Sight::Anvil => "an anvil",
             Sight::Dummy => "a dummy of straw",
             Sight::FostStone => "a Fost stone",
+            Sight::Stocks => "a ship that is being built",
+            Sight::Ship => "a ship",
+            Sight::Rowboat => "a rowboat",
+            Sight::Mooring => "a mooring post",
+            Sight::Timber => "timber for ships",
+            Sight::Greenhouse => "a greenhouse for drying fish",
+            Sight::Baskets => "baskets of fish",
+            Sight::Vat => "a vat of fish oil",
+            Sight::Ice => "Elemental Ice",
+            Sight::Barrels => "barrels of fish oil",
+            Sight::Bombs => "deep blue nari bombs",
         }
     }
 
@@ -280,6 +313,14 @@ impl Sight {
                 | Sight::SchoolSign { .. }
                 | Sight::Cloths { .. }
                 | Sight::Anvil
+                | Sight::Stocks
+                | Sight::Ship
+                | Sight::Rowboat
+                | Sight::Timber
+                | Sight::Greenhouse
+                | Sight::Baskets
+                | Sight::Barrels
+                | Sight::Bombs
         )
     }
 

@@ -31,6 +31,7 @@ mod ground;
 mod guards;
 mod guests;
 mod halls;
+mod harbour;
 mod insides;
 mod lamps;
 mod line;

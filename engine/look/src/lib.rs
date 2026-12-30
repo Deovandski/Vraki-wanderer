@@ -12,6 +12,7 @@ mod bruntos;
 mod camera;
 mod end_lake;
 mod falls;
+mod harbour;
 mod light;
 mod line;
 mod mesh;

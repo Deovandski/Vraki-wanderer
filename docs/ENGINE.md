@@ -212,6 +212,20 @@ No tree stands between a named house and the spot from where one looks at it (`t
 
 ![Four of the schools, a yard from inside, and a mansion](pictures/schools.png)
 
+## Sanbi's harbour
+
+The World Lore says what Sanbi lives from (Kingdoms.md), and `town/src/harbour.rs` builds it where the Atlas marks it:
+
+- **The dockyard**, "where ships get built & repaired": one ship on the stocks, with its ribs still showing, and one at the quay under a crane.
+- **The Old Wharf**, "now used chiefly by smaller boats to be taken ashore": an old pier with rowboats on both sides of the waterline. The Atlas marks it in the water, so it begins at the nearest shore.
+- **The Fish Drier Factory**, with its "glass greenhouses used to dry fish in the sun".
+- **The Fish Oil Extractor Factory**, with vats, barrels, and a scientist beside a block of Elemental Ice.
+- **Ungandy's factory**, with crates of its "Deep blue non-explosive nari bombs".
+
+`Raising::shore_near` finds the spot for the first two: the nearest shore with open water on one side and land on the other. How everything looks, and how many of it there are, is this engine's own.
+
+![The dockyard, the Old Wharf, the three factories, and Sanbi from the water](pictures/harbour.png)
+
 ## The arenas
 
 `town/src/arena.rs` builds two of them, with people in the seats by day (`Town::crowd`): how many come goes with the hour, as in the streets.

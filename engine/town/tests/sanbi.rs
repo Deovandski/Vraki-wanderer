@@ -85,6 +85,7 @@ fn a_walk_begins_at_the_fountain_in_front_of_the_castle() {
     let ([x, z], yaw) = town
         .arrive("sanbi-sanbi-castle")
         .expect("Sanbi has a castle");
+    assert_eq!(town.start, ([x, z], yaw), "the town begins there too");
     let fountain = town
         .things
         .iter()

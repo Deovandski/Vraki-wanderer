@@ -1,5 +1,6 @@
 //! A town cut into squares, so that only what is near the eye is ever drawn.
 
+use crate::blocks::{self, FEW_SLICES, SLICES};
 use crate::{Camera, Mesh};
 use std::collections::BTreeMap;
 use town::{Shape, Stand, Thing, Town};
@@ -14,12 +15,32 @@ pub type Square = (i32, i32);
 /// night. No square lies there.
 const ROOM: i32 = i32::MIN;
 
-/// The first half of the address of a model of the Atlas, and the second is the number of its thing: twice, and one more
-/// for the light model. No square lies there either.
+/// The first half of the address of a model of the Atlas, and the second is the number of its thing: four times, and one
+/// more for the light model, two for its blocks, or three for the whole model without the light around it. No square lies there either.
 const MODEL: i32 = i32::MIN + 1;
+const LIGHT: i32 = 1;
+const BLOCKS: i32 = 2;
+const CLOSE: i32 = 3;
+
+/// The first half of the address of whatever stands in rows in one square, all of it in blocks, and the second is its place
+/// in the list of them: twice, and one more for as few blocks as can be.
+const ROWS: i32 = i32::MIN + 2;
+
+/// From this far on one sees the light model of something in a row, and from here on its blocks, in metres.
+const ROW_LIGHT_FROM: f32 = 6.0;
+/// Closer than this the light around a lamp is only large squares before one's eyes.
+const HALO_FROM: f32 = 3.5;
+const ROW_BLOCKS_FROM: f32 = 15.0;
+/// From here on a row has as few blocks as can be.
+const ROW_FEW_FROM: f32 = 110.0;
 
 /// From this far on, in metres, one sees the light model of a thing that has one.
 const LIGHT_FROM: f32 = 60.0;
+
+fn square_of(t: &Thing) -> Square {
+    let cell = |v: f32| (v / SQUARE).floor() as i32;
+    (cell(t.x), cell(t.z))
+}
 
 /// A town, ready to be painted.
 #[derive(Debug, Clone)]
@@ -31,6 +52,11 @@ pub struct Scene {
     squares: BTreeMap<Square, Vec<u32>>,
     /// The things that the Atlas has a model of. Each is on its own, for it is painted in one way or another.
     models: Vec<u32>,
+    /// What stands in rows, like the lamps of Sanbi, sorted into squares. There are thousands of them, so those far away are
+    /// painted square by square.
+    rows: Vec<(Square, Vec<u32>)>,
+    /// What stands in rows in a few blocks, by the number of its model.
+    blocks: BTreeMap<u16, [atlas::Model; 2]>,
     /// The things that something rises from.
     rising: Vec<Thing>,
 }
@@ -40,12 +66,22 @@ impl Scene {
     pub fn new(town: Town) -> Scene {
         let mut squares: BTreeMap<Square, Vec<u32>> = BTreeMap::new();
         let mut models = vec![];
+        let mut rows: BTreeMap<Square, Vec<u32>> = BTreeMap::new();
+        let mut few_blocks = BTreeMap::new();
         for (n, t) in town.things.iter().enumerate() {
-            if matches!(t.stand, Stand::Model(_)) {
-                models.push(n as u32);
+            if let Stand::Model(m) = t.stand {
+                let model = &town.models[usize::from(m)];
+                if model.row {
+                    let few =
+                        || [SLICES, FEW_SLICES].map(|n| blocks::blocks(model.shape.light(), n));
+                    few_blocks.entry(m).or_insert_with(few);
+                    rows.entry(square_of(t)).or_default().push(n as u32);
+                } else {
+                    models.push(n as u32);
+                }
                 continue;
             }
-            let at = ((t.x / SQUARE).floor() as i32, (t.z / SQUARE).floor() as i32);
+            let at = square_of(t);
             squares.entry(at).or_default().push(n as u32);
         }
         let moves = |t: &&Thing| matches!(t.stand, Stand::Sight(s) if s.moves());
@@ -55,6 +91,8 @@ impl Scene {
             dark: false,
             squares,
             models,
+            rows: rows.into_iter().collect(),
+            blocks: few_blocks,
         }
     }
 
@@ -98,8 +136,49 @@ impl Scene {
                 && camera.sees(t.x, t.z, reach);
             if sees {
                 let light = away > LIGHT_FROM && self.shape(t).is_some_and(|s| s.light.is_some());
-                let square = (MODEL, *n as i32 * 2 + i32::from(light));
+                let square = (MODEL, *n as i32 * 4 + i32::from(light) * LIGHT);
                 seen.push(((away / SQUARE).powi(2) as i32, square));
+            }
+        }
+        for (k, ((i, j), things)) in self.rows.iter().enumerate() {
+            let mid = [*i, *j].map(|n| (n as f32 + 0.5) * SQUARE);
+            let here = [camera.eye[0], camera.eye[2]];
+            let t = &self.town.things[things[0] as usize];
+            const REACH: f32 = SQUARE * 0.71 + 2.0;
+            let sees = (mid[0] - here[0]).hypot(mid[1] - here[1]) < camera.far + REACH
+                && self.town.plan.in_reach(here, [t.x, t.z])
+                && !self.town.hides(here, mid, SQUARE / 2.0)
+                && camera.sees(mid[0], mid[1], REACH);
+            if !sees {
+                continue;
+            }
+            let few = (mid[0] - here[0])
+                .hypot(mid[1] - here[1])
+                .hypot(camera.eye[1])
+                > ROW_FEW_FROM;
+            // Something in a row next to whoever looks is painted on its own, and then so is all the rest of its square.
+            let far = (i - cx).pow(2) + (j - cz).pow(2);
+            let up = camera.eye[1];
+            let away = |n: &u32| {
+                let t = &self.town.things[*n as usize];
+                let flat = (t.x - here[0]).hypot(t.z - here[1]);
+                flat.hypot((up - t.high).max(0.0))
+            };
+            if things.iter().all(|n| away(n) > ROW_BLOCKS_FROM) {
+                seen.push((far, (ROWS, k as i32 * 2 + i32::from(few))));
+                continue;
+            }
+            for n in things {
+                let t = &self.town.things[*n as usize];
+                let how = match away(n) {
+                    v if v > ROW_BLOCKS_FROM => BLOCKS,
+                    v if v > ROW_LIGHT_FROM => LIGHT,
+                    v if v > HALO_FROM => 0,
+                    _ => CLOSE,
+                };
+                if camera.sees(t.x, t.z, t.w) {
+                    seen.push((far, (MODEL, *n as i32 * 4 + how)));
+                }
             }
         }
         seen.sort_unstable();
@@ -120,10 +199,29 @@ impl Scene {
             return mesh;
         }
         if square.0 == MODEL {
-            let t = &self.town.things[square.1 as usize / 2];
-            if let Some(shape) = self.shape(t) {
-                let light = shape.light.as_ref().filter(|_| square.1 % 2 == 1);
-                mesh.model(t, light.unwrap_or(&shape.model));
+            let t = &self.town.things[square.1 as usize / 4];
+            match (square.1 % 4, self.shape(t)) {
+                (BLOCKS, _) => self.in_blocks(&mut mesh, t, false),
+                (how, Some(shape)) => {
+                    mesh.model(
+                        t,
+                        if how == LIGHT {
+                            shape.light()
+                        } else {
+                            &shape.model
+                        },
+                    );
+                    if how != CLOSE {
+                        mesh.shine(t, shape.light(), true);
+                    }
+                }
+                (_, None) => {}
+            }
+            return mesh;
+        }
+        if square.0 == ROWS {
+            for n in &self.rows[square.1 as usize / 2].1 {
+                self.in_blocks(&mut mesh, &self.town.things[*n as usize], square.1 % 2 == 1);
             }
             return mesh;
         }
@@ -141,8 +239,30 @@ impl Scene {
     pub(crate) fn models(&self) -> impl Iterator<Item = (i32, Mesh)> {
         self.models.iter().map(|n| {
             let n = *n as i32;
-            (n, self.mesh((MODEL, n * 2)))
+            (n, self.mesh((MODEL, n * 4)))
         })
+    }
+
+    /// What stands in rows in one square.
+    pub(crate) fn row(&self, square: Square) -> Option<Mesh> {
+        let k = self.rows.binary_search_by_key(&square, |r| r.0).ok()?;
+        Some(self.mesh((ROWS, k as i32 * 2)))
+    }
+
+    /// Is this next to nothing to make ready? Then it never waits for its turn, or a lamp would be gone for a moment
+    /// whenever one comes near its row.
+    pub fn small(square: Square) -> bool {
+        square.0 == MODEL
+    }
+
+    fn in_blocks(&self, mesh: &mut Mesh, t: &Thing, few: bool) {
+        if let Stand::Model(n) = t.stand
+            && let Some(blocks) = self.blocks.get(&n)
+        {
+            let model = &blocks[usize::from(few)];
+            mesh.model(t, model);
+            mesh.shine(t, model, false);
+        }
     }
 
     /// The model that stands for a thing.

@@ -15,7 +15,10 @@ const WANTED: [(&str, Which); 13] = [
     ("models", Which::Named(&["houses.json"])),
     ("shops", Which::Named(&["shops.json"])),
     ("models/made", Which::Ending(".glb")),
-    ("models/made", Which::Named(&["index.json"])),
+    (
+        "models/made",
+        Which::Named(&["index.json", "street-lamps.json"]),
+    ),
     ("models/places", Which::Ending(".json")),
     ("drafts/layouts", Which::Ending(".json")),
     (

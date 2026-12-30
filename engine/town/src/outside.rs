@@ -243,6 +243,7 @@ pub(crate) fn lay(r: &mut Raising<'_>, spots: &mut Vec<Mark>, gate: V2, door: V2
         r.lay_line(source, &line, ROAD, Kind::Street, &|k| !k.wet());
         r.streets.push(Street {
             surface: None,
+            middle: 0.0,
             id,
             kind: "main-street".into(),
             line,

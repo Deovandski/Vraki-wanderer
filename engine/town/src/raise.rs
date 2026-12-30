@@ -23,8 +23,8 @@ use crate::{
     stings, terraces,
 };
 use atlas::{
-    Front, Houses, Layout, Look, Looks, Origin, Part, Refused, Scenery, Shops, Sides, Surface,
-    Things, View,
+    Front, Houses, Layout, Look, Looks, Origin, Part, Refused, Rows, Scenery, Shops, Sides,
+    Surface, Things, View,
 };
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -46,6 +46,8 @@ pub struct Country {
     pub shops: Shops,
     /// What the Atlas stands where, by the id of the town or the floor.
     pub things: HashMap<String, Things>,
+    /// What stands in rows along the roads.
+    pub rows: Rows,
     /// The models that are loaded, by their ids.
     pub models: HashMap<String, Arc<Shape>>,
 }
@@ -302,7 +304,7 @@ pub(crate) struct Raising<'a> {
     pub plan: Plan,
     pub ground: Ground,
     pub things: Vec<Thing>,
-    country: &'a Country,
+    pub(crate) country: &'a Country,
     pub(crate) models: Vec<Standing>,
     pub(crate) fronts: Vec<(String, Front)>,
     /// What one bumps into in them.
@@ -338,29 +340,9 @@ pub(crate) struct Street {
     pub line: Vec<V2>,
     pub half: f32,
     pub surface: Option<Surface>,
+    /// How far to either side of its middle something stands there all the way, like the lamps of Sanbi. Mostly 0.
+    pub middle: f32,
     pub source: SourceId,
-}
-
-/// The villages of the "Sanbi Region" (the World Lore, Villages.md). Their houses are of pale stone, with a blue roof and a
-/// blue door, as in Vol 2, picture 2_3 (Deovandski, 2026-12-30: "for looks of Sanbi villages houses").
-fn by_sanbi(id: &str) -> bool {
-    const REGION: [&str; 14] = [
-        "dead-fish",
-        "depoint",
-        "fastwater",
-        "fishing-tree",
-        "foggy-point",
-        "fostwater",
-        "green-sea",
-        "northpoint",
-        "otherside",
-        "rich-island",
-        "river-court",
-        "saltwater",
-        "sanbi-east",
-        "sandwich",
-    ];
-    REGION.contains(&id)
 }
 
 /// How far from the middle of Forway's palace its yard ends, in metres.
@@ -405,13 +387,14 @@ pub fn raise(layout: &Layout, view: Option<&View>, country: &Country) -> Result<
         .max(long / (MOST_CELLS - 1.0));
 
     let mut roofs: Vec<Roof> = look.roofs.iter().filter_map(|r| Roof::named(r)).collect();
-    if by_sanbi(&layout.id) {
-        roofs = vec![Roof::Blue, Roof::Navy, Roof::Deep];
-    }
     if roofs.is_empty() {
         roofs = vec![Roof::Blue, Roof::Brown, Roof::Slate];
     }
     let habits = Style::of(&country.houses, layout, &plan);
+    // How a town builds comes before how its picture on the map is painted.
+    if !habits.roofs.is_empty() {
+        roofs = habits.roofs.clone();
+    }
     let mut r = Raising {
         layout,
         look,
@@ -471,7 +454,7 @@ pub fn raise(layout: &Layout, view: Option<&View>, country: &Country) -> Result<
     if !village {
         city::fill(&mut r);
         quarters::pave(&mut r);
-        lamps::light(&mut r, &spots);
+        lamps::light(&mut r, &mut spots);
     }
     stings::grow(&mut r);
     if r.look.cave {
@@ -944,6 +927,7 @@ impl Raising<'_> {
                 line,
                 half: w.width.map_or(usual, |v| (v as f32 / 2.0).max(1.2)),
                 surface: w.surface,
+                middle: 0.0,
                 source,
             });
         }
@@ -1034,12 +1018,12 @@ impl Raising<'_> {
 
     /// Has a house of this town a fost lamp beside its door?
     pub(crate) fn door_lamps(&self) -> bool {
-        !lamps::burns(&self.layout.id)
+        !self.habits.fire
     }
 
     pub(crate) fn wall(&self, dice: &mut Dice) -> Wall {
-        if by_sanbi(&self.layout.id) {
-            return Wall::Stone;
+        if !self.habits.walls.is_empty() {
+            return *dice.pick(&self.habits.walls);
         }
         if self.look.walls.is_empty() {
             return if dice.chance(0.7) {
@@ -1552,10 +1536,7 @@ impl Raising<'_> {
                 let mut own = self
                     .dice("floors")
                     .numbered([at[0] as i64, at[1] as i64, 0]);
-                // Not in a village: its houses are smaller than those of its city (Deovandski, 2026-12-30, of Tolerideme's),
-                // and the Atlas doesn't tell yet how small.
-                let told = self.habits.storeys(at, &mut own);
-                let told = told.filter(|_| !self.village()).unwrap_or(floors);
+                let told = self.habits.storeys(at, &mut own).unwrap_or(floors);
                 let stand = Stand::Building(Building {
                     roof: roof.unwrap_or(*dice.pick(&self.roofs)),
                     wall: if floors > 4 {
@@ -1876,6 +1857,7 @@ impl Raising<'_> {
             Path {
                 // No wagon fills the first thing that somebody sees whose walk begins on a street.
                 carts: s.is_street() && nearest_on(&s.line, start.0).is_none_or(|n| n.1 > 8.0),
+                middle: s.middle,
                 ..Path::street(s.line.clone(), s.half, family)
             }
         });

@@ -5,8 +5,8 @@ mod debug;
 mod gl;
 
 use atlas::{
-    Calendar, Climate, Ground, Houses, Layout, Listed, Looks, Model, Scenery, Season, Seasons,
-    Shops, Sides, Sky, Sort, Things, Turn, View, Weather, Weathers, Wind,
+    Calendar, Climate, Ground, Houses, Layout, Listed, Looks, Model, Rows, Scenery, Season,
+    Seasons, Shops, Sides, Sky, Sort, Things, Turn, View, Weather, Weathers, Wind,
 };
 use gl::GlPainter;
 use look::{Air, Camera, Dress, LINES, Light, Mesh, Myself, Ridden, Roofs, Scene, textures};
@@ -86,6 +86,8 @@ struct Heavens {
     shops: Shops,
     /// What stands where, by the id of each view (`models/places/` of the Atlas).
     things: HashMap<String, Things>,
+    /// What stands in rows along the roads (`models/made/street-lamps.json`).
+    rows: Rows,
     metres_per_pixel: f64,
     weathers: Weathers,
     ground: Ground,
@@ -137,6 +139,7 @@ impl Wanderer {
                 houses: std::mem::take(&mut heavens.houses),
                 shops: std::mem::take(&mut heavens.shops),
                 things: std::mem::take(&mut heavens.things),
+                rows: std::mem::take(&mut heavens.rows),
                 models: HashMap::new(),
             },
             heavens,

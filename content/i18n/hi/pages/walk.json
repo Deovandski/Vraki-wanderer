@@ -71,6 +71,10 @@
   "en": "Walk through Vraki",
   "t": "व्राकी में घूमें"
  },
+ "7b458ccb01d2": {
+  "en": "Sends about 980 KB when you press it.",
+  "t": "दबाने पर लगभग 980 KB भेजता है।"
+ },
  "801c31f12382": {
   "en": "Menu <kbd class=\"with-keys\">Esc</kbd>",
   "t": "मेनू <kbd class=\"with-keys\">Esc</kbd>"
@@ -106,10 +110,6 @@
  "b9a0b9a60e28": {
   "en": "Look around: click the picture first",
   "t": "चारों ओर देखें: पहले तस्वीर पर क्लिक करें"
- },
- "c048e7e8e3a2": {
-  "en": "Sends about 900 KB when you press it.",
-  "t": "दबाने पर लगभग 900 KB भेजता है।"
  },
  "c56cbfe68e15": {
   "en": "Right thumb",

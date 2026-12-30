@@ -19,6 +19,8 @@ pub(crate) struct Path {
     /// How many metres of it there are for each of its people.
     pub apart: f32,
     pub family: Dice,
+    /// How far to either side of its middle nobody walks, because something stands there.
+    pub middle: f32,
     /// Do wagons use it?
     pub carts: bool,
 }
@@ -33,6 +35,7 @@ impl Path {
             long,
             apart: 16.0,
             family,
+            middle: 0.0,
             carts: false,
         }
     }
@@ -68,6 +71,18 @@ pub(crate) struct Walker {
 }
 
 impl Path {
+    /// How far to one side of the middle somebody goes who would go there if nothing stood in the way.
+    fn beside(&self, side: f32) -> f32 {
+        if self.middle == 0.0 {
+            return side;
+        }
+        let least = self.middle + BODY + 0.1;
+        // Spread over what is left, so that they don't all walk right beside it.
+        let part = (side / self.half).abs() / 0.8;
+        let most = (0.85 * self.half).max(least);
+        (least + (most - least) * part).copysign(side)
+    }
+
     /// How many there are of those of whom one has this much of the street.
     pub fn count(&self, apart: f32) -> i64 {
         (self.long / apart) as i64
@@ -80,7 +95,7 @@ impl Path {
             return None;
         }
         let pace = dice.between(0.9, 1.5);
-        let side = dice.between(-0.8, 0.8) * self.half;
+        let side = self.beside(dice.between(-0.8, 0.8) * self.half);
         let look = dice.roll();
         // Up the street and down again, from a place of their own.
         let gone = f64::from(dice.roll() * 2.0 * self.long) + seconds * f64::from(pace);

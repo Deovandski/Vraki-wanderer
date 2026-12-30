@@ -22,6 +22,9 @@ struct Fact {
     side: Option<String>,
     #[serde(default)]
     of: Option<String>,
+    /// Everything else in the line, to notice what this engine doesn't know.
+    #[serde(flatten)]
+    rest: serde_json::Map<String, Value>,
 }
 
 /// Towns and villages that build as one.
@@ -61,6 +64,26 @@ pub struct Habits {
     pub glued: Vec<Where>,
     /// The least and the most storeys, with the ground floor counted, and where.
     pub storeys: Vec<(Where, [u8; 2])>,
+    /// The colours of its walls, one for each house, as `0xrrggbb`. Empty when it isn't told, as with all of these.
+    pub walls: Vec<u32>,
+    /// Of its roofs.
+    pub roofs: Vec<u32>,
+    /// Of its doors.
+    pub doors: Vec<u32>,
+    /// Of the light in a house.
+    pub light: Vec<u32>,
+    /// Of the light in its streets.
+    pub street_light: Vec<u32>,
+}
+
+/// What has a colour in a town.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Painted {
+    Walls,
+    Roofs,
+    Doors,
+    Light,
+    StreetLight,
 }
 
 /// What a fact says, as far as this engine knows its words.
@@ -68,11 +91,42 @@ enum Said {
     Order(bool),
     Glued,
     Storeys([u8; 2]),
+    Colours(Painted, Vec<u32>),
+}
+
+impl Painted {
+    fn named(word: &str) -> Option<Painted> {
+        Some(match word {
+            "walls" => Painted::Walls,
+            "roofs" => Painted::Roofs,
+            "doors" => Painted::Doors,
+            "light" => Painted::Light,
+            "street-light" => Painted::StreetLight,
+            _ => return None,
+        })
+    }
+}
+
+/// A list of `rrggbb`.
+fn colours(v: &Value) -> Option<Vec<u32>> {
+    let words: Vec<&str> = v
+        .as_array()?
+        .iter()
+        .map(Value::as_str)
+        .collect::<Option<_>>()?;
+    let read = |w: &&str| (w.len() == 6).then(|| u32::from_str_radix(w, 16).ok())?;
+    let all: Vec<u32> = words.iter().map(read).collect::<Option<_>>()?;
+    (!all.is_empty()).then_some(all)
 }
 
 impl Fact {
     fn said(&self) -> Option<(Where, Said)> {
-        if self.place.is_none() && self.kingdom.is_none() {
+        // A word that isn't here yet could say where it is true, so nobody may take it for true everywhere.
+        if self
+            .rest
+            .keys()
+            .any(|k| !["say", "basis", "source"].contains(&k.as_str()))
+        {
             return None;
         }
         let place = match (self.side.as_deref(), &self.of) {
@@ -93,6 +147,9 @@ impl Fact {
                 }
                 Said::Storeys([low, high])
             }
+            (word, None) if place == Where::All => {
+                Said::Colours(Painted::named(word)?, colours(&self.is)?)
+            }
             _ => return None,
         };
         Some((place, said))
@@ -105,8 +162,8 @@ impl Houses {
         read_format(file, text, 1)
     }
 
-    /// The habits of a town. Nothing is told about most of them. What is told about the town itself comes before what is
-    /// told about its kingdom.
+    /// The habits of a town. What is told about the town itself comes before what is told about its kingdom, and that before
+    /// what is true everywhere.
     pub fn of(&self, town: &str) -> Habits {
         let kingdoms: Vec<&str> = self
             .kingdoms
@@ -116,15 +173,37 @@ impl Houses {
             .collect();
         let own = |f: &&Fact| f.place.as_deref() == Some(town);
         let shared = |f: &&Fact| f.kingdom.as_deref().is_some_and(|k| kingdoms.contains(&k));
-        let told = |f: &&Fact| self.facts.iter().any(|o| own(&o) && o.about == f.about);
-        let facts = self.facts.iter().filter(own);
-        let facts = facts.chain(self.facts.iter().filter(shared).filter(|f| !told(f)));
+        let everywhere = |f: &&Fact| f.place.is_none() && f.kingdom.is_none();
+        let rank = |f: &Fact| {
+            let ranks = [own(&f), shared(&f), everywhere(&f)];
+            ranks.iter().position(|r| *r)
+        };
+        let first = |f: &&Fact| {
+            rank(f).is_some_and(|r| {
+                let same = self
+                    .facts
+                    .iter()
+                    .filter(|o| o.about == f.about && o.said().is_some());
+                same.filter_map(rank).all(|o| o >= r)
+            })
+        };
+        let facts = self.facts.iter().filter(first);
         let mut habits = Habits::default();
         for fact in facts {
             match fact.said() {
                 Some((_, Said::Order(strict))) => habits.strict = Some(strict),
                 Some((place, Said::Glued)) => habits.glued.push(place),
                 Some((place, Said::Storeys(range))) => habits.storeys.push((place, range)),
+                Some((_, Said::Colours(of, list))) => {
+                    let to = match of {
+                        Painted::Walls => &mut habits.walls,
+                        Painted::Roofs => &mut habits.roofs,
+                        Painted::Doors => &mut habits.doors,
+                        Painted::Light => &mut habits.light,
+                        Painted::StreetLight => &mut habits.street_light,
+                    };
+                    to.extend(list);
+                }
                 None => {}
             }
         }
@@ -157,7 +236,34 @@ mod tests {
         let tolerideme = all.of("tolerideme");
         assert_eq!(tolerideme.strict, Some(true));
         assert_eq!(tolerideme.storeys, [(Where::All, [5, 5])]);
-        assert_eq!(all.of("triangle"), Habits::default());
+        // Most towns only have what is true everywhere: white light.
+        let triangle = all.of("triangle");
+        assert_eq!([&triangle.light, &triangle.street_light], [&[0xf4fbff]; 2]);
+        assert_eq!(
+            (
+                triangle.strict,
+                triangle.storeys.len(),
+                triangle.walls.len()
+            ),
+            (None, 0, 0)
+        );
+        assert_eq!(all.of("gandew").street_light, [0xf2a65e], "fire");
+        assert_eq!(all.of("gandew").light, [0xf4fbff], "but not in a house");
+        // A village has what is said of Sanbi's villages, and of the whole kingdom.
+        let village = all.of("fostwater");
+        assert_eq!(
+            (&village.walls[..], &village.roofs[..]),
+            (&[0xe8e8e8][..], &[0x3a77b8][..])
+        );
+        assert_eq!(
+            (village.storeys, village.strict),
+            (vec![(Where::All, [1, 2])], None)
+        );
+        assert_eq!(
+            all.of("tobame").storeys,
+            [(Where::All, [1, 2])],
+            "not the five of the city"
+        );
     }
 
     #[test]
@@ -166,10 +272,11 @@ mod tests {
             {"id": "a", "place": "sanbi", "about": "smell", "is": "fish"},
             {"id": "b", "place": "sanbi", "about": "order", "is": "round"},
             {"id": "c", "place": "sanbi", "about": "storeys", "is": [0, 90]},
-            {"id": "d", "place": "sanbi", "about": "gap", "is": "none"}
+            {"id": "d", "place": "sanbi", "about": "gap", "is": "none"},
+            {"id": "e", "place": "sanbi", "about": "roofs", "is": ["e07b39", "blue"]}
         ]}"#;
         let all = Houses::read("houses.json", text).unwrap();
-        assert_eq!(all.unknown(), ["a", "b", "c"]);
+        assert_eq!(all.unknown(), ["a", "b", "c", "e"]);
         assert_eq!(all.of("sanbi").glued, [Where::All]);
         let new = text.replace("\"format\": 1", "\"format\": 2");
         assert!(Houses::read("houses.json", &new).is_err());

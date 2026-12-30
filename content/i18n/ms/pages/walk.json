@@ -71,6 +71,10 @@
   "en": "Walk through Vraki",
   "t": "Berjalan di Vraki"
  },
+ "7b458ccb01d2": {
+  "en": "Sends about 980 KB when you press it.",
+  "t": "Menghantar kira-kira 980 KB apabila ditekan."
+ },
  "801c31f12382": {
   "en": "Menu <kbd class=\"with-keys\">Esc</kbd>",
   "t": "Menu <kbd class=\"with-keys\">Esc</kbd>"
@@ -106,10 +110,6 @@
  "b9a0b9a60e28": {
   "en": "Look around: click the picture first",
   "t": "Pandang sekeliling: klik gambar dahulu"
- },
- "c048e7e8e3a2": {
-  "en": "Sends about 900 KB when you press it.",
-  "t": "Menghantar kira-kira 900 KB apabila ditekan."
  },
  "c56cbfe68e15": {
   "en": "Right thumb",

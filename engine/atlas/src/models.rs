@@ -50,6 +50,40 @@ impl Things {
     }
 }
 
+/// `made/street-lamps.json`: things that stand in long rows, told by the road.
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct Rows {
+    #[serde(default)]
+    format: u32,
+    /// The roads of every town that have a row.
+    roads: Vec<Row>,
+}
+
+/// What stands along one road.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Row {
+    /// The town.
+    place: String,
+    /// The road's id in the layout.
+    pub way: String,
+    /// What each of them looks like.
+    pub model: String,
+    /// Where each stands, in the units of the layout, and where its front looks, as in [`Placed::faces`].
+    pub at: Vec<[f64; 3]>,
+}
+
+impl Rows {
+    /// Reads the file.
+    pub fn read(file: &str, text: &str) -> Result<Rows, Refused> {
+        read_format(file, text, 1)
+    }
+
+    /// The rows of one town. Nothing is told about a town that has none.
+    pub fn of<'a>(&'a self, town: &'a str) -> impl Iterator<Item = &'a Row> {
+        self.roads.iter().filter(move |r| r.place == town)
+    }
+}
+
 /// `made/index.json`: every model.
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct Index {
@@ -116,6 +150,8 @@ pub struct Corner {
     pub way: [f32; 3],
     /// Its colour as the eye sees it.
     pub colour: [u8; 3],
+    /// Does it give light, as the glass of a lamp?
+    pub glows: bool,
 }
 
 /// The triangles of a model, three corners each.
@@ -202,6 +238,7 @@ impl<'a> Glb<'a> {
             let at = self.vectors(&part["attributes"]["POSITION"])?;
             let ways = self.vectors(&part["attributes"]["NORMAL"])?;
             let colour = self.colour(&part["material"]);
+            let glows = self.glows(&part["material"]);
             for n in self.numbers(&part["indices"])? {
                 let (Some(at), Some(way)) = (at.get(n), ways.get(n)) else {
                     return refuse(format!("{}: corner {n} isn't there", self.file));
@@ -210,6 +247,7 @@ impl<'a> Glb<'a> {
                     at: *at,
                     way: *way,
                     colour,
+                    glows,
                 });
             }
         }
@@ -271,10 +309,18 @@ impl<'a> Glb<'a> {
         Ok(groups.into_iter().map(whole).collect())
     }
 
+    fn material(&self, n: &Value) -> &Value {
+        &self.json["materials"][n.as_u64().unwrap_or(u64::MAX) as usize]
+    }
+
+    fn glows(&self, n: &Value) -> bool {
+        let light = &self.material(n)["emissiveFactor"];
+        list(light).any(|v| v.as_f64().is_some_and(|v| v > 0.0))
+    }
+
     /// A material's colour. glTF has it as light, and everything in this engine as the eye sees it.
     fn colour(&self, n: &Value) -> [u8; 3] {
-        let material = &self.json["materials"][n.as_u64().unwrap_or(u64::MAX) as usize];
-        let light = &material["pbrMetallicRoughness"]["baseColorFactor"];
+        let light = &self.material(n)["pbrMetallicRoughness"]["baseColorFactor"];
         [0, 1, 2].map(|k| {
             let v = light[k].as_f64().unwrap_or(1.0).clamp(0.0, 1.0);
             let seen = if v <= 0.003_130_8 {

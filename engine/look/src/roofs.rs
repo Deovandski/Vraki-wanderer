@@ -30,6 +30,8 @@ impl Roofs {
             for i in cx - AROUND..=cx + AROUND {
                 if self.done.insert((i, j)) {
                     self.add(&scene.mesh((i, j)).corners);
+                    let row = scene.row((i, j)).unwrap_or_default();
+                    self.add(&row.corners);
                 }
             }
         }
@@ -42,7 +44,10 @@ impl Roofs {
     }
 
     fn add(&mut self, corners: &[crate::Vertex]) {
-        for t in corners.as_chunks::<3>().0 {
+        // One flies through light.
+        let halo = [crate::Layer::Halo, crate::Layer::HaloQuarter].map(|l| l.index() as u8);
+        let solid = |t: &&[crate::Vertex; 3]| !halo.contains(&t[0].layer);
+        for t in corners.as_chunks::<3>().0.iter().filter(solid) {
             let p = t.map(|v| v.at);
             let side = |a: [f32; 3], b: [f32; 3]| (a[0] - b[0]).hypot(a[2] - b[2]);
             let long = side(p[0], p[1]).max(side(p[1], p[2])).max(side(p[2], p[0]));

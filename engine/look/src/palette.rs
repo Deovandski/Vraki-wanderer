@@ -86,7 +86,7 @@ pub const fn wall(wall: Wall) -> Tones {
         Wall::Cream => [0xead4aa, 0xd9bf92, 0xf6e6c4],
         Wall::Grey => [0xc0cbdc, 0x8b9bb4, 0xd2dfeb],
         Wall::Dark => [0x3a4466, 0x262b44, 0x5a6988],
-        Wall::Stone => [0xd6d3d6, 0xb9b6bf, 0xe4e2e4],
+        Wall::Village => [0xe8e8e8, 0xc4c1c9, 0xf3f2f3],
     }
 }
 
@@ -100,11 +100,36 @@ pub const WOOD: u32 = 0xb86f50;
 pub const WINDOW: u32 = 0x41587a;
 /// A lit window or lamp. Fost stones shine "in pure, bright" white (Vol 1, chapter II, part 4), and no house has another
 /// light: "oil lamps don't exist in Vraki" (the World Lore, Natural and Crafted Resources.md).
-pub const LAMPLIGHT: u32 = 0xf7fbff;
+pub const LAMPLIGHT: u32 = 0xf4fbff;
 /// A door knob.
 pub const BRASS: u32 = 0xffcf3f;
 
 /// Splits a colour into red, green and blue, from 0 to 1.
 pub fn rgb(c: u32) -> [f32; 3] {
     [16, 8, 0].map(|s| (c >> s & 255) as f32 / 255.0)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_roof_has_the_colour_that_the_town_knows_it_by() {
+        for (r, c) in Roof::ALL.into_iter().zip(Roof::COLOURS) {
+            assert_eq!(roof(r)[0], c, "{}", r.name());
+        }
+    }
+
+    #[test]
+    fn lamps_shine_as_the_atlas_says() {
+        let file = concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../atlas/models/houses.json"
+        );
+        let text = std::fs::read_to_string(file).unwrap();
+        let houses = atlas::Houses::read("houses.json", &text).unwrap();
+        assert_eq!(houses.of("sanbi").light, [LAMPLIGHT]);
+        // And the walls of a village are as pale as it says.
+        assert_eq!(houses.of("fostwater").walls, [wall(Wall::Village)[0]]);
+    }
 }

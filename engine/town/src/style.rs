@@ -7,6 +7,7 @@
 use crate::dice::Dice;
 use crate::geometry::{V2, gap};
 use crate::plan::Plan;
+use crate::thing::{Roof, Wall};
 use atlas::{Houses, Layout, Where};
 
 /// How far from its spot a fact about "near" begins to fade, and where it is over, in metres.
@@ -40,6 +41,11 @@ pub(crate) struct Style {
     pub strict: Option<bool>,
     glued: Vec<Place>,
     storeys: Vec<(Place, [u8; 2])>,
+    /// What the walls look like, one for each house. Empty where the Atlas doesn't tell, and so are the roofs.
+    pub walls: Vec<Wall>,
+    pub roofs: Vec<Roof>,
+    /// Is it fire that lights the streets?
+    pub fire: bool,
 }
 
 impl Style {
@@ -56,8 +62,20 @@ impl Style {
                 Where::Far(id) => Place::Far(spot(id)?),
             })
         };
+        // A house with a door of a colour is one of Sanbi's villages: nothing else on the Atlas has any yet.
+        let wall = |c: &u32| match habits.doors.is_empty() {
+            true => Wall::nearest(*c),
+            false => Wall::Village,
+        };
         Style {
             strict: habits.strict,
+            walls: habits.walls.iter().map(wall).collect(),
+            roofs: habits.roofs.iter().map(|c| Roof::nearest(*c)).collect(),
+            fire: habits.street_light.first().is_some_and(|c| {
+                // Fire is far more red than blue, and the light of a fost stone is white.
+                let [red, blue] = [c >> 16 & 255, c & 255];
+                red > blue + 60
+            }),
             glued: habits.glued.iter().filter_map(place).collect(),
             storeys: habits
                 .storeys
@@ -98,6 +116,7 @@ mod tests {
             strict: Some(false),
             glued: vec![Place::Near(castle)],
             storeys: vec![(Place::Near(castle), [3, 3]), (Place::Far(castle), [1, 2])],
+            ..Style::default()
         };
         let mean = |x: f32| {
             let floors = (0..400).map(|n| {

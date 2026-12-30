@@ -1,6 +1,6 @@
 //! What only a town or two have stands there, and can be walked to.
 
-use atlas::{Houses, Layout, Looks, Scenery, Shops, Sides, View, WorldMap};
+use atlas::{Houses, Layout, Looks, Rows, Scenery, Shops, Sides, View, WorldMap};
 use std::collections::HashMap;
 use town::{Animal, Country, Crop, GUARD, Kind, Sight, Sprite, Stand, Thing, Town, Words, raise};
 
@@ -16,6 +16,7 @@ fn town(id: &str) -> Town {
         sides: Sides::read("sides", &read("drafts/sides.json")).unwrap(),
         houses: Houses::read("houses", &read("models/houses.json")).unwrap(),
         shops: Shops::read("shops", &read("shops/shops.json")).unwrap(),
+        rows: Rows::read("rows", &read("models/made/street-lamps.json")).unwrap(),
         things: HashMap::new(),
         models: HashMap::new(),
     };

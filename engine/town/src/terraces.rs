@@ -225,6 +225,7 @@ pub(crate) fn cut(r: &mut Raising<'_>, t: &Terraces) -> Vec<Mark> {
             let street = r.item(Part::Ways, &w.id, &w.kind, w.name.as_deref(), &w.origin);
             r.streets.push(Street {
                 surface: None,
+                middle: 0.0,
                 id: w.id.clone(),
                 kind: w.kind.clone(),
                 line: circle(ring.street()),

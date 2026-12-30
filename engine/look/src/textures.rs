@@ -30,6 +30,10 @@ pub enum Layer {
     FostLamp,
     /// The light of such a lamp on the wall behind it. Only there while lamps are lit.
     Halo,
+    /// What gives light in a model of the Atlas, in the model's own colour.
+    Glow,
+    /// A quarter of the light around such a thing, from its middle to the right and down.
+    HaloQuarter,
     /// Posts and planks.
     Boards,
     /// A fountain's water.
@@ -170,7 +174,7 @@ pub(crate) const TREES: u8 = 4;
 
 /// How many textures there are.
 pub const LAYERS: usize =
-    PLAIN + 67 + PEOPLE + STINGS + TREES as usize + Stuff::COUNT + Sprite::ALL.len();
+    PLAIN + 69 + PEOPLE + STINGS + TREES as usize + Stuff::COUNT + Sprite::ALL.len();
 
 /// A corner has one byte for it.
 const _: () = assert!(LAYERS <= 256);
@@ -247,14 +251,16 @@ impl Layer {
             Layer::FostLamp => PLAIN + 64,
             Layer::Halo => PLAIN + 65,
             Layer::Grain => PLAIN + 66,
+            Layer::Glow => PLAIN + 67,
+            Layer::HaloQuarter => PLAIN + 68,
             Layer::Person(look, step, back) => {
-                PLAIN + 67 + 4 * (look % (GUARD + 1)) as usize + 2 * back as usize + step as usize
+                PLAIN + 69 + 4 * (look % (GUARD + 1)) as usize + 2 * back as usize + step as usize
             }
-            Layer::Sting(left, up) => PLAIN + 67 + PEOPLE + 2 * left as usize + up as usize,
-            Layer::Tree(n) => PLAIN + 67 + PEOPLE + STINGS + (n % TREES) as usize,
-            Layer::Sight(s) => PLAIN + 67 + PEOPLE + STINGS + TREES as usize + s as usize,
+            Layer::Sting(left, up) => PLAIN + 69 + PEOPLE + 2 * left as usize + up as usize,
+            Layer::Tree(n) => PLAIN + 69 + PEOPLE + STINGS + (n % TREES) as usize,
+            Layer::Sight(s) => PLAIN + 69 + PEOPLE + STINGS + TREES as usize + s as usize,
             Layer::Sprite(s) => {
-                PLAIN + 67 + PEOPLE + STINGS + TREES as usize + Stuff::COUNT + s as usize
+                PLAIN + 69 + PEOPLE + STINGS + TREES as usize + Stuff::COUNT + s as usize
             }
         }
     }
@@ -270,6 +276,17 @@ pub const GLOWS: u8 = 215;
 pub const HALO: u8 = 140;
 /// How a texture says that a texel shines in the rain.
 pub const RAINLIT: u8 = 230;
+
+/// Light around something, with fewer dots the farther out: 0 is its middle, and 1 where it ends.
+fn halo(p: &mut Page<'_>, far: impl Fn(f32, f32) -> f32) {
+    for (x, y) in (0..32).flat_map(|y| (0..32).map(move |x| (x, y))) {
+        let far = far(x as f32, y as f32);
+        if (chance(x, y + 90) & 255) as f32 / 255.0 < 1.2 - 1.2 * far {
+            let c = [0xe6ece6, 0xbccabf, 0x93aa99, 0x6f8c78][(far * 4.0).min(3.0) as usize];
+            p.block_of(x, y, x, y, c, HALO);
+        }
+    }
+}
 
 pub(crate) struct Page<'a>(&'a mut [u8]);
 
@@ -315,7 +332,7 @@ pub fn textures() -> Vec<u8> {
         draw(&mut Page(&mut all[at..at + page]));
     };
     stone_house(&mut on);
-    for w in Wall::ALL.into_iter().filter(|w| *w != Wall::Stone) {
+    for w in Wall::ALL.into_iter().filter(|w| *w != Wall::Village) {
         on(Layer::Window(w), &|p| {
             plaster(p, wall(w));
             frame(p);
@@ -364,6 +381,8 @@ pub fn textures() -> Vec<u8> {
             })
         });
     });
+    // White, so that a paint makes it any colour. By day it is as plain as the rest, and at night it shines.
+    on(Layer::Glow, &|p| p.block_of(0, 0, 31, 31, 0xffffff, GLOWS));
     on(Layer::DarkStone, &|p| {
         stones(p, 0x262b44, 0x181425, 0x3a4466)
     });
@@ -387,15 +406,9 @@ pub fn textures() -> Vec<u8> {
         }
     });
     on(Layer::Halo, &|p| {
-        for (x, y) in (0..32).flat_map(|y| (0..32).map(move |x| (x, y))) {
-            let far = (x as f32 - 15.5).hypot(y as f32 - 15.5) / 16.0;
-            // Fewer dots the farther out.
-            if (chance(x, y + 90) & 255) as f32 / 255.0 < 1.2 - 1.2 * far {
-                let c = [0xe6ece6, 0xbccabf, 0x93aa99, 0x6f8c78][(far * 4.0).min(3.0) as usize];
-                p.block_of(x, y, x, y, c, HALO);
-            }
-        }
+        halo(p, |x, y| (x - 15.5).hypot(y - 15.5) / 16.0);
     });
+    on(Layer::HaloQuarter, &|p| halo(p, |x, y| x.hypot(y) / 32.0));
     on(Layer::Boards, &|p| {
         p.each(|x, _| Some(if x % 8 == 7 { TIMBER } else { WOOD }));
     });
@@ -1023,7 +1036,7 @@ fn stone_house(on: &mut Draw<'_>) {
     const FRAME: u32 = 0x5e2f28;
     const PANE: u32 = 0x5f93bd;
     let wall_of = |p: &mut Page<'_>| {
-        let [base, spot, light] = wall(Wall::Stone);
+        let [base, spot, light] = wall(Wall::Village);
         p.block(0, 0, 31, 31, base);
         for (x, y, long, c) in [
             (2, 3, 5, spot),
@@ -1037,14 +1050,14 @@ fn stone_house(on: &mut Draw<'_>) {
             p.block(x, y, x + long, y + 1, c);
         }
     };
-    on(Layer::Window(Wall::Stone), &|p| {
+    on(Layer::Window(Wall::Village), &|p| {
         wall_of(p);
         p.block(8, 9, 23, 22, FRAME);
         p.block_of(9, 10, 22, 21, PANE, SHINES);
         p.block(15, 9, 16, 22, FRAME);
         p.block(8, 15, 23, 16, FRAME);
     });
-    on(Layer::Door(Wall::Stone), &|p| {
+    on(Layer::Door(Wall::Village), &|p| {
         wall_of(p);
         p.block(6, 4, 25, 7, 0x9d9aa3);
         p.block(7, 5, 24, 6, 0xc9c6cb);
@@ -1054,7 +1067,7 @@ fn stone_house(on: &mut Draw<'_>) {
         }
         p.block(10, 19, 10, 22, 0x2b3a55);
     });
-    on(Layer::Gable(Wall::Stone), &|p| {
+    on(Layer::Gable(Wall::Village), &|p| {
         wall_of(p);
         // The gable is a triangle: its texture is as wide as the house at the bottom, and a point at the top.
         // A dot of it is more than twice as wide as it is high.

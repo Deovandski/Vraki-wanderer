@@ -57,6 +57,10 @@ What the Atlas has a model of comes before anything that this engine would build
 
 A model has too many colours for the 256 textures of this engine. So each corner has a colour of its own (`Vertex::paint`, 16 bits), over the one light grey `Layer::Grain`, and both painters multiply the two. From 60 metres on, `Scene` shows the light model. `inspect pack` writes into `places.json` which models a town needs. The page fetches them with the town, and gives them to the engine with `Wanderer::bring`.
 
+What stands in rows is told by the road (`models/made/street-lamps.json`, `atlas::Rows`): the street lamps of Sanbi, 2,449 of them. The walk leaves out 32 that are in the sea, where a main street crosses a bay without a bridge. A light one has 696 triangles, and hundreds of them are in sight, so `Scene` has a few ways to show one. Within 6 metres it is the whole model, and closer than 3.5 without the light around it. Up to 15 metres it is the light one. Farther off it is a few blocks, and from 110 metres on even fewer, all those of a square in one mesh. `look/src/blocks.rs` makes the blocks from the model itself: it cuts it into slices, and gives each the width and the colour that the model has at that height. So a new model needs nothing by hand. What glows in the Atlas's file (`emissiveFactor`) shines at night, with light around it.
+
+![Sanbi's street lamps by day and by night, the city from a Big Winga, and a village of Sanbi](pictures/street-lamps.png)
+
 ## How a city's houses stand
 
 The Atlas has only a city's major roads, and which rules its houses follow (`models/houses.json`, read by `atlas::Houses`). `town/src/city.rs` fills the blocks between the roads by them, and `town/src/style.rs` says what is true at a spot: in line and all alike, or a bit out of line; wall to wall, or with a gap; and how many floors.
@@ -402,13 +406,13 @@ N goes to the middle of the next season. To look at one season whatever the day 
 
 Nobody in the street is stored. Everybody has a name (their street and a number), and `Town::people` works out from it and from the seconds gone by where they are, so the same second always finds the same people in the same places. Only those within 160 metres are worked out. Few are out at night. The painters get them as one more mesh, made anew for every picture (`Mesh::of_people`), and everything else stays in its squares.
 
-Their coats, hair and skin are the colours of the Atlas's `creatures.ts`. How many there are, and the fost lamps along a city's streets (`town/src/lamps.rs`), are this engine's own rules, and the debug screen says so of a lamp. In Freeish and New Freeish the lights are old Soul Wood trees with one of the Trunk People in each, as the World Lore says of Freeish.
+Their coats, hair and skin are the colours of the Atlas's `creatures.ts`. How many there are, and the fost lamps along the streets of every city but Sanbi (`town/src/lamps.rs`), are this engine's own rules, and the debug screen says so of a lamp. In Freeish and New Freeish the lights are old Soul Wood trees with one of the Trunk People in each, as the World Lore says of Freeish.
 
 ![A village of Sanbi by day and by night, a street of Forway, and a room, all with fost stone lamps](pictures/lamps.png)
 
 Every house has a fost stone lamp beside its door, in villages too, and its light is white, in the windows and in the rooms (Deovandski, 2026-12-30). `Building.lamp` says whether one hangs there, and `Mesh::door_lamp` hangs it. Its shine on the wall is a texture of its own (`Layer::Halo`), whose dots are only there at night: they have the alpha `HALO`, which both painters know. Rooms get about one lamp for every six metres of floor (`Mesh::hanging_lamp`). `Light::indoors` is white, and `Light::cave` stays warm, for the fires in a cavern.
 
-In Gandew and Sundeath torches stand along the streets, because both are far from where fost stones are mined, and Gandew's public places rely on fire. Their homes have fost stones. The fourteen villages of Sanbi's region (Villages.md) are of plain pale stone with blue roofs, as in Vol 2 (`Wall::Stone`).
+Where the Atlas says that fire lights the streets, in Gandew and Sundeath, torches stand along them. Their homes have fost stones. The fourteen villages of Sanbi's region have the white plaster, the blue roofs and the blue doors that the Atlas gives them, as in Vol 2 (`Wall::Village`).
 
 ## A Big Winga, and one's own hands
 

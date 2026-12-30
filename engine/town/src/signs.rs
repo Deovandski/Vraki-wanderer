@@ -46,11 +46,58 @@ pub enum Words {
     Payupfront,
     /// In Sanbi and in Tastyleaf.
     HalfCruros,
+    // Schools, factories and other trades.
+    /// The first of Forway's nine schools.
+    CookingSchool,
+    /// The second.
+    TailoringSchool,
+    /// The third.
+    ConstructionSchool,
+    /// The fourth.
+    AccountingSchool,
+    /// The fifth.
+    HistorianSchool,
+    /// The sixth.
+    BlacksmithingSchool,
+    /// The seventh.
+    CombatSchool,
+    /// The eighth.
+    AdventurerSchool,
+    /// The ninth.
+    SoulEnergySchool,
+    /// In Waterfall.
+    CakeFactory,
+    /// In Tolerideme.
+    HeavyClub,
+    /// Over the gate of a bathhouse in Flatland.
+    OutBalls,
+    /// Over that of the other one.
+    InBalls,
+    /// In Tolerideme.
+    AlcoholSchool,
+    /// There too.
+    Redtree,
+    /// In Sweetlake.
+    BlackGold,
+    /// In Ganyrami.
+    Fishery,
+    /// In Blood City.
+    NariOffice,
+    /// There too.
+    ColdStore,
+    /// In Sanbi.
+    Dockyard,
+    /// There too.
+    FishDrier,
+    /// And there.
+    FishOil,
+    /// And there, as the Atlas writes it.
+    BombFactory,
 }
 
 impl Words {
     /// All of them.
-    pub const ALL: [Words; 18] = [
+    pub const ALL: [Words; 41] = [
         Words::Carbeyland,
         Words::GyutGuild,
         Words::GreenbreadGuild,
@@ -69,6 +116,29 @@ impl Words {
         Words::SleepyJona,
         Words::Payupfront,
         Words::HalfCruros,
+        Words::CookingSchool,
+        Words::TailoringSchool,
+        Words::ConstructionSchool,
+        Words::AccountingSchool,
+        Words::HistorianSchool,
+        Words::BlacksmithingSchool,
+        Words::CombatSchool,
+        Words::AdventurerSchool,
+        Words::SoulEnergySchool,
+        Words::CakeFactory,
+        Words::HeavyClub,
+        Words::OutBalls,
+        Words::InBalls,
+        Words::AlcoholSchool,
+        Words::Redtree,
+        Words::BlackGold,
+        Words::Fishery,
+        Words::NariOffice,
+        Words::ColdStore,
+        Words::Dockyard,
+        Words::FishDrier,
+        Words::FishOil,
+        Words::BombFactory,
     ];
 
     /// What is written there.
@@ -92,6 +162,29 @@ impl Words {
             Words::SleepyJona => "Sleepy Jona",
             Words::Payupfront => "Randy's Payupfront",
             Words::HalfCruros => "Half-Cruros",
+            Words::CookingSchool => "Cooking School",
+            Words::TailoringSchool => "Tailoring School",
+            Words::ConstructionSchool => "Construction School",
+            Words::AccountingSchool => "Accounting School",
+            Words::HistorianSchool => "Historian/Teaching School",
+            Words::BlacksmithingSchool => "Blacksmithing School",
+            Words::CombatSchool => "Combat School",
+            Words::AdventurerSchool => "Adventurer School",
+            Words::SoulEnergySchool => "Soul Energy School",
+            Words::CakeFactory => "Finger Cake Factory",
+            Words::HeavyClub => "The 300kg Club",
+            Words::OutBalls => "OutBalls",
+            Words::InBalls => "InBalls",
+            Words::AlcoholSchool => "The Alcohol School",
+            Words::Redtree => "Redtree Processing Center",
+            Words::BlackGold => "Black Gold Trading",
+            Words::Fishery => "Buna's Fishery",
+            Words::NariOffice => "Nari Extraction Coordination Office",
+            Words::ColdStore => "Animal Part Extraction Facility",
+            Words::Dockyard => "Sanbi Dockyard",
+            Words::FishDrier => "Sanbi Fish Drier Factory",
+            Words::FishOil => "Sanbi Fish Oil Extractor",
+            Words::BombFactory => "Ungady's factory",
         }
     }
 

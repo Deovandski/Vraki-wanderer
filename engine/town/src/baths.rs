@@ -9,6 +9,7 @@ use crate::ground::Kind;
 use crate::people::{LOOKS, Person};
 use crate::raise::Raising;
 use crate::sights::{Sight, beside};
+use crate::signs::Words;
 use crate::thing::{Building, Roof, SourceId, Sprite, Stand, Thing};
 use std::f32::consts::{FRAC_PI_2, TAU};
 
@@ -106,6 +107,16 @@ impl Raising<'_> {
             let gate = [GATE * size + 0.4, 0.5, 5.4];
             let sign = Sight::BathGate { inner: c.inner };
             self.sight(sign, spot(c.u, FRONT), gate, turn, source);
+            // Its name stands on the roof of the gate.
+            let says = if c.inner {
+                Words::InBalls
+            } else {
+                Words::OutBalls
+            };
+            let [wide, deep, high] = says.board();
+            let less = (gate[0] / wide).min(1.0);
+            let board = [wide * less, deep, gate[2] + high * less];
+            self.sight(Sight::Board { says }, spot(c.u, FRONT), board, turn, source);
             for (side, v) in [(-1.0, 8.0), (1.0, 8.0), (-1.0, FRONT + 2.4)] {
                 let m = spot(c.u + side * (c.half - 2.4), v);
                 let high = dice.between(4.5, 6.0);

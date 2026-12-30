@@ -769,6 +769,8 @@ impl Raising<'_> {
             Stand::Building(_) | Stand::Lighthouse => self.ground.at(t.x, t.z) == Kind::Cliff,
             // The bathhouses lay their own ground, and a way to it.
             Stand::Sight(s) if s.in_baths() => false,
+            // A name over a door has no ground of its own.
+            Stand::Sight(crate::sights::Sight::Board { .. }) => false,
             // A geyser has its own pond under it, so what counts is the ground around that.
             Stand::Sight(_) => (0..16u8).any(|n| {
                 let (s, c) = (f32::from(n) / 16.0 * std::f32::consts::TAU).sin_cos();

@@ -15,6 +15,10 @@
   "en": "Drunk Step Bar",
   "t": "حانة الدرجة السكرانة"
  },
+ "0719b738063c": {
+  "en": "Ungady's factory",
+  "t": "مصنع أونغادي"
+ },
  "0858047f1a06": {
   "en": "Write to the Atlas",
   "t": "الكتابة إلى الأطلس"
@@ -34,6 +38,10 @@
  "0bf69fd28269": {
   "en": "Down from the beds: %",
   "t": "النزول من الأسرّة: %"
+ },
+ "0d5cc7a695a9": {
+  "en": "Combat School",
+  "t": "مدرسة القتال"
  },
  "123efa6f7762": {
   "en": "To-go restaurant",
@@ -59,6 +67,10 @@
   "en": "Stairs up to %",
   "t": "درج صاعد إلى %"
  },
+ "1d2679929aeb": {
+  "en": "Finger Cake Factory",
+  "t": "مصنع كعكة الأصابع"
+ },
  "1e50990fb8a1": {
   "en": "Link copied. Paste it anywhere.",
   "t": "تم نسخ الرابط. الصقه في أي مكان."
@@ -75,6 +87,10 @@
   "en": "Inside %",
   "t": "داخل %"
  },
+ "287412197565": {
+  "en": "Redtree Processing Center",
+  "t": "مركز معالجة ريدتري"
+ },
  "2d8a6f7c3446": {
   "en": "1 day",
   "t": "يوم واحد"
@@ -82,6 +98,14 @@
  "31b05e0c12ab": {
   "en": "Debug screen <kbd class=\"with-keys\">F3</kbd>",
   "t": "شاشة التنقيح <kbd class=\"with-keys\">F3</kbd>"
+ },
+ "34987d6f9d5f": {
+  "en": "Nari Extraction Coordination Office",
+  "t": "مكتب تنسيق استخراج الناري"
+ },
+ "350654170bea": {
+  "en": "Sanbi Fish Drier Factory",
+  "t": "مصنع تجفيف السمك في سانبي"
  },
  "3585d7553d86": {
   "en": "Restaurant",
@@ -127,6 +151,10 @@
   "en": "Embassy",
   "t": "سفارة"
  },
+ "5104d7dc9829": {
+  "en": "The Alcohol School",
+  "t": "مدرسة الكحول"
+ },
  "5442e2b64fa0": {
   "en": "GitHub",
   "t": "GitHub"
@@ -147,6 +175,14 @@
   "en": "Menu",
   "t": "القائمة"
  },
+ "57f920eb2f56": {
+  "en": "Adventurer School",
+  "t": "مدرسة المغامرين"
+ },
+ "5882f3a4f137": {
+  "en": "Sanbi Fish Oil Extractor",
+  "t": "معصرة زيت السمك في سانبي"
+ },
  "5a0e1818803b": {
   "en": "Gateway",
   "t": "مدخل"
@@ -154,6 +190,10 @@
  "5ab6355c0191": {
   "en": "Out to %",
   "t": "الخروج إلى %"
+ },
+ "5d4a9b1c306b": {
+  "en": "InBalls",
+  "t": "إن بولز"
  },
  "612707a71e2e": {
   "en": "Food stall",
@@ -191,6 +231,10 @@
   "en": "The Biggest Catch",
   "t": "الصيدة الأكبر"
  },
+ "769b621b9929": {
+  "en": "The 300kg Club",
+  "t": "نادي الـ300 كغ"
+ },
  "7749fd698906": {
   "en": "List of keys <kbd class=\"with-keys\">H</kbd>",
   "t": "قائمة المفاتيح <kbd class=\"with-keys\">H</kbd>"
@@ -214,6 +258,10 @@
  "804dc8bcd04a": {
   "en": "Write to the walk",
   "t": "الكتابة إلى الجولة"
+ },
+ "80b72fa7e9a5": {
+  "en": "Blacksmithing School",
+  "t": "مدرسة الحدادة"
  },
  "815a95ad450d": {
   "en": "What you see, with a mark around the thing in the middle",
@@ -283,6 +331,14 @@
   "en": "In from the terrace: %",
   "t": "الدخول من الشرفة: %"
  },
+ "95d33a8ea114": {
+  "en": "Historian/Teaching School",
+  "t": "مدرسة المؤرخين والتعليم"
+ },
+ "9af00c62c396": {
+  "en": "OutBalls",
+  "t": "آوت بولز"
+ },
  "9b2c1e90d08f": {
   "en": "Tribe hut",
   "t": "كوخ القبيلة"
@@ -299,6 +355,10 @@
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
   "t": "لا يوجد زر تثبيت؟ افتح هذه الصفحة في Chrome (⋮ ← فتح في Chrome)، ثم ⋮ ← تثبيت التطبيق."
  },
+ "a1a357330356": {
+  "en": "Tailoring School",
+  "t": "مدرسة الخياطة"
+ },
  "a2c1a3d6bc23": {
   "en": "Both open GitHub with the place, the file and the spot filled in. Say what is wrong and paste the picture. Nothing is posted until you submit it there, with your own GitHub account.",
   "t": "كلاهما يفتح GitHub مع ملء المكان والملف والموضع. اذكر ما الخطأ والصق الصورة. لا يُنشر شيء حتى ترسله هناك بحسابك أنت على GitHub."
@@ -314,6 +374,14 @@
  "a46c1d42dd97": {
   "en": "Broken Knuckle",
   "t": "المفصل المكسور"
+ },
+ "a581af4a4de9": {
+  "en": "Black Gold Trading",
+  "t": "تجارة الذهب الأسود"
+ },
+ "aa650b563b5d": {
+  "en": "Soul Energy School",
+  "t": "مدرسة طاقة الروح"
  },
  "b08bb4792245": {
   "en": "A village without a name",
@@ -335,6 +403,10 @@
   "en": "Sting nest",
   "t": "عش ستينغ"
  },
+ "b46124a1e764": {
+  "en": "Sanbi Dockyard",
+  "t": "حوض سفن سانبي"
+ },
  "b5214f1c696f": {
   "en": "Gyut Farming Guild",
   "t": "نقابة زراعة الغيوت"
@@ -346,6 +418,10 @@
  "b7ac1c49db50": {
   "en": "Enlarge",
   "t": "تكبير"
+ },
+ "b8469b5cdde8": {
+  "en": "Buna's Fishery",
+  "t": "مصيد بونا"
  },
  "b900c1e34202": {
   "en": "You are here",
@@ -379,9 +455,17 @@
   "en": "The days follow the Atlas's roads and boats, a circle a day. Where no road is drawn, they are a guess in a straight line.",
   "t": "تُحسب الأيام على طرق الأطلس وقواربه، دائرة لكل يوم. وحيث لا طريق مرسوم، فهي تقدير بخط مستقيم."
  },
+ "c21c542abac7": {
+  "en": "Cooking School",
+  "t": "مدرسة الطبخ"
+ },
  "c4ec7b295f32": {
   "en": "Carbeyland",
   "t": "كاربيلاند"
+ },
+ "c528b0e13516": {
+  "en": "Construction School",
+  "t": "مدرسة البناء"
  },
  "c5862c2a4dd9": {
   "en": "What you see: streets, houses and trees in pixel art",
@@ -467,6 +551,10 @@
   "en": "Walk",
   "t": "تجوّل"
  },
+ "e2ef9ce45e3a": {
+  "en": "Accounting School",
+  "t": "مدرسة المحاسبة"
+ },
  "e3a579ba2c5e": {
   "en": "Lighthouse",
   "t": "منارة"
@@ -514,5 +602,9 @@
  "fe6687820101": {
   "en": "Next photo",
   "t": "الصورة التالية"
+ },
+ "ffe724e363a3": {
+  "en": "Animal Part Extraction Facility",
+  "t": "منشأة استخراج أجزاء الحيوانات"
  }
 }

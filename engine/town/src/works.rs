@@ -8,6 +8,7 @@ use crate::ground::Kind;
 use crate::people::{LOOKS, Person};
 use crate::raise::Raising;
 use crate::sights::{Sight, beside};
+use crate::signs::Words;
 use crate::thing::{Building, Roof, SourceId, Stand, Thing};
 
 /// How far a cog reaches from its middle for every tooth it has, so that any two of them fit.
@@ -49,6 +50,29 @@ impl Raising<'_> {
         });
     }
 
+    /// The name of a house over its door: between the windows of two floors, or before the edge of a low roof, and never
+    /// wider than the house.
+    pub(crate) fn name_over(
+        &mut self,
+        says: Words,
+        house: V2,
+        turn: f32,
+        size: V2,
+        floors: u8,
+        source: SourceId,
+    ) {
+        let [wide, deep, _] = says.board();
+        let (most, top, out) = if floors > 1 {
+            (1.0, 3.62, 0.1)
+        } else {
+            (0.9, 3.4, 0.9)
+        };
+        let less = (size[0] * 0.96 / wide).min(most);
+        let front = beside(house, turn, 0.0, -size[1] / 2.0 - out);
+        let board = [wide * less, deep, top];
+        self.sight(Sight::Board { says }, front, board, turn, source);
+    }
+
     /// Somebody who stands there by day.
     pub(crate) fn stands_by(&mut self, at: V2, to: V2, look: f32) {
         let way = [to[0] - at[0], to[1] - at[1]];
@@ -76,6 +100,7 @@ impl Raising<'_> {
         // The house first: whoever arrives looks at it.
         let house = spot(0.0, 4.0);
         self.works_house(house, turn, [wide, deep], 3, roof, source);
+        self.name_over(Words::CakeFactory, house, turn, [wide, deep], 3, source);
         // From here on in metres before its front, whatever its size.
         let front = |u: f32, out: f32| beside(house, turn, u, -deep / 2.0 - out);
         self.sight(
@@ -135,6 +160,14 @@ impl Raising<'_> {
         self.lay_area(source, &yard, Kind::Paving, &|k| !k.wet());
         let house = beside(at, turn, 0.0, 2.5 * size);
         self.works_house(house, turn, [WIDE * size, deep], 2, roof, source);
+        self.name_over(
+            Words::HeavyClub,
+            house,
+            turn,
+            [WIDE * size, deep],
+            2,
+            source,
+        );
         let front = |u: f32, out: f32| beside(house, turn, u, -deep / 2.0 - out);
         for side in [-1.0, 1.0] {
             let m = front(side * 3.6, 1.6);

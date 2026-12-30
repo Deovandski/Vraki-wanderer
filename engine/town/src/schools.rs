@@ -7,6 +7,7 @@ use crate::ground::Kind;
 use crate::people::{LOOKS, Person};
 use crate::raise::Raising;
 use crate::sights::{Sight, beside};
+use crate::signs::Words;
 use crate::thing::{Building, Furniture, Roof, SourceId, Sprite, Stand, Thing};
 use std::f32::consts::{FRAC_PI_2, PI};
 
@@ -24,6 +25,19 @@ const SCHOOLS: [&str; 9] = [
     "combat-school",
     "adventurer-school",
     "soul-energy-school",
+];
+
+/// What is over their doors, in the same order.
+const NAMES: [Words; 9] = [
+    Words::CookingSchool,
+    Words::TailoringSchool,
+    Words::ConstructionSchool,
+    Words::AccountingSchool,
+    Words::HistorianSchool,
+    Words::BlacksmithingSchool,
+    Words::CombatSchool,
+    Words::AdventurerSchool,
+    Words::SoulEnergySchool,
 ];
 
 /// Which of them an id of the Atlas is, from 0.
@@ -149,6 +163,14 @@ impl Raising<'_> {
             source,
             lot: None,
         });
+        self.name_over(
+            NAMES[usize::from(n)],
+            house,
+            turn,
+            [LONG * size, THICK * size],
+            2,
+            source,
+        );
         // A fence around the yard, open in the middle of its front.
         let wide = HALF - GATE;
         for (u, out, long, lean) in [

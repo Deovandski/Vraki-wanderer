@@ -7,6 +7,7 @@ use crate::geometry::V2;
 use crate::ground::Kind;
 use crate::raise::Raising;
 use crate::sights::{Sight, beside};
+use crate::signs::Words;
 use crate::thing::{Roof, SourceId};
 use std::f32::consts::{FRAC_PI_2, PI};
 
@@ -58,104 +59,111 @@ const RACK: [f32; 3] = [6.4, 0.5, 2.6];
 
 impl Raising<'_> {
     pub(crate) fn trade(&mut self, trade: Trade, at: V2, source: SourceId, roof: Roof) -> V2 {
-        // The house, how far around it is free, where its door is, and what stands before it.
-        let (house, room, door, yard, people): (_, _, f32, &[Piece], &[Visitor]) = match trade {
-            Trade::AlcoholDistrict => return self.breweries(at, source, roof).0,
-            Trade::AlcoholSchool => (
-                ([22.0, 10.0, 7.0], 2),
-                [19.0, 17.0, 15.0, 13.0],
-                0.6,
-                &[
-                    (Sight::Still, -10.0, -3.0, STILL, 0.0),
-                    (Sight::Still, -6.8, -3.4, STILL, 0.0),
-                    (Sight::Tasting, 6.0, -5.2, TABLE, 0.0),
-                    (Sight::Barrels, 11.0, -1.4, BARRELS, 0.0),
-                ],
-                // One teaches, and three taste.
-                &[
-                    ([6.0, -3.6], [6.0, -9.0]),
-                    ([4.4, -7.4], [4.8, -4.0]),
-                    ([6.2, -7.6], [6.0, -4.0]),
-                    ([7.9, -7.3], [7.4, -4.0]),
-                    ([-8.2, -6.0], [-8.4, -3.0]),
-                ],
-            ),
-            Trade::Redtree => (
-                ([28.0, 12.0, 9.0], 1),
-                [23.0, 21.0, 18.0, 15.0],
-                1.0,
-                &[
-                    (Sight::RedTimber, -14.0, -4.4, LOGS, 0.0),
-                    (Sight::RedTimber, -9.6, -4.4, LOGS, 0.0),
-                    (Sight::RedTimber, 13.6, -4.4, LOGS, 0.0),
-                    (Sight::RedPlanks, 7.0, -5.4, [3.6, 2.2, 1.4], 0.0),
-                    (Sight::RedPlanks, 7.4, -9.4, [3.6, 2.2, 1.0], 0.2),
-                ],
-                &[
-                    ([4.0, -6.0], [7.0, -5.4]),
-                    ([10.0, -7.6], [7.4, -9.4]),
-                    ([-6.6, -6.0], [-9.6, -5.0]),
-                ],
-            ),
-            Trade::BlackGold => (
-                ([26.0, 12.0, 8.0], 3),
-                [21.0, 19.0, 17.0, 14.0],
-                0.4,
-                &[
-                    (Sight::Jars, -10.6, -2.6, JARS, 0.0),
-                    (Sight::Jars, -6.4, -2.6, JARS, 0.0),
-                    (Sight::Jars, -8.6, -6.2, JARS, 0.0),
-                    (Sight::Barrels, 7.4, -2.6, BARRELS, 0.0),
-                    (Sight::Jars, 11.4, -2.6, JARS, 0.0),
-                ],
-                &[
-                    ([-5.4, -6.4], [-8.6, -6.2]),
-                    ([5.0, -4.6], [7.4, -2.6]),
-                    ([6.2, -6.0], [4.0, -4.4]),
-                ],
-            ),
-            Trade::Fishery => (
-                ([24.0, 11.0, 7.0], 1),
-                [20.0, 18.0, 15.0, 13.0],
-                0.0,
-                &[
-                    (Sight::FishRack, -8.6, -3.0, RACK, 0.0),
-                    (Sight::FishRack, -8.6, -6.0, RACK, 0.0),
-                    (Sight::FishRack, -8.6, -9.0, RACK, 0.0),
-                    (Sight::Rowboat, 9.4, -6.4, [1.9, 5.0, 0.9], 0.6),
-                    (Sight::Baskets, 6.0, -1.8, [2.6, 1.6, 0.9], 0.0),
-                ],
-                // Two who make sure that it stays that way.
-                &[
-                    ([-2.2, 0.4], [-2.2, -20.0]),
-                    ([2.2, 0.4], [2.2, -20.0]),
-                    ([5.6, -4.0], [6.0, -1.8]),
-                ],
-            ),
-            Trade::NariOffice => (
-                ([20.0, 11.0, 6.0], 3),
-                [17.0, 15.0, 13.0, 11.0],
-                0.0,
-                &[
-                    (Sight::Notices, -6.6, -4.4, [3.6, 0.4, 2.8], 0.0),
-                    (Sight::Notices, 6.6, -4.4, [3.6, 0.4, 2.8], 0.0),
-                ],
-                &[([-5.8, -7.0], [-6.4, -4.4]), ([2.0, -1.6], [2.0, -12.0])],
-            ),
-            Trade::ColdStore => (
-                ([26.0, 12.0, 8.0], 1),
-                [21.0, 19.0, 17.0, 14.0],
-                0.4,
-                &[
-                    (Sight::Ice, -10.4, -2.4, [3.0, 2.6, 2.8], 0.0),
-                    (Sight::Ice, -6.6, -3.0, [2.6, 2.2, 2.2], 1.1),
-                    (Sight::Ice, 10.2, -2.6, [3.0, 2.6, 2.6], 0.5),
-                    (Sight::Barrels, 6.0, -2.2, BARRELS, 0.0),
-                ],
-                &[([-8.4, -6.0], [-8.4, -3.0]), ([4.0, -4.4], [6.0, -2.2])],
-            ),
-        };
-        let (at, turn, size) = self.plant(at, source, roof, house, room);
+        // Its name, the house, how far around it is free, where its door is, and what stands before it.
+        let (says, house, room, door, yard, people): (Words, _, _, f32, &[Piece], &[Visitor]) =
+            match trade {
+                Trade::AlcoholDistrict => return self.breweries(at, source, roof).0,
+                Trade::AlcoholSchool => (
+                    Words::AlcoholSchool,
+                    ([22.0, 10.0, 7.0], 2),
+                    [19.0, 17.0, 15.0, 13.0],
+                    0.6,
+                    &[
+                        (Sight::Still, -10.0, -3.0, STILL, 0.0),
+                        (Sight::Still, -6.8, -3.4, STILL, 0.0),
+                        (Sight::Tasting, 6.0, -5.2, TABLE, 0.0),
+                        (Sight::Barrels, 11.0, -1.4, BARRELS, 0.0),
+                    ],
+                    // One teaches, and three taste.
+                    &[
+                        ([6.0, -3.6], [6.0, -9.0]),
+                        ([4.4, -7.4], [4.8, -4.0]),
+                        ([6.2, -7.6], [6.0, -4.0]),
+                        ([7.9, -7.3], [7.4, -4.0]),
+                        ([-8.2, -6.0], [-8.4, -3.0]),
+                    ],
+                ),
+                Trade::Redtree => (
+                    Words::Redtree,
+                    ([28.0, 12.0, 9.0], 1),
+                    [23.0, 21.0, 18.0, 15.0],
+                    1.0,
+                    &[
+                        (Sight::RedTimber, -14.0, -4.4, LOGS, 0.0),
+                        (Sight::RedTimber, -9.6, -4.4, LOGS, 0.0),
+                        (Sight::RedTimber, 13.6, -4.4, LOGS, 0.0),
+                        (Sight::RedPlanks, 7.0, -5.4, [3.6, 2.2, 1.4], 0.0),
+                        (Sight::RedPlanks, 7.4, -9.4, [3.6, 2.2, 1.0], 0.2),
+                    ],
+                    &[
+                        ([4.0, -6.0], [7.0, -5.4]),
+                        ([10.0, -7.6], [7.4, -9.4]),
+                        ([-6.6, -6.0], [-9.6, -5.0]),
+                    ],
+                ),
+                Trade::BlackGold => (
+                    Words::BlackGold,
+                    ([26.0, 12.0, 8.0], 3),
+                    [21.0, 19.0, 17.0, 14.0],
+                    0.4,
+                    &[
+                        (Sight::Jars, -10.6, -2.6, JARS, 0.0),
+                        (Sight::Jars, -6.4, -2.6, JARS, 0.0),
+                        (Sight::Jars, -8.6, -6.2, JARS, 0.0),
+                        (Sight::Barrels, 7.4, -2.6, BARRELS, 0.0),
+                        (Sight::Jars, 11.4, -2.6, JARS, 0.0),
+                    ],
+                    &[
+                        ([-5.4, -6.4], [-8.6, -6.2]),
+                        ([5.0, -4.6], [7.4, -2.6]),
+                        ([6.2, -6.0], [4.0, -4.4]),
+                    ],
+                ),
+                Trade::Fishery => (
+                    Words::Fishery,
+                    ([24.0, 11.0, 7.0], 1),
+                    [20.0, 18.0, 15.0, 13.0],
+                    0.0,
+                    &[
+                        (Sight::FishRack, -8.6, -3.0, RACK, 0.0),
+                        (Sight::FishRack, -8.6, -6.0, RACK, 0.0),
+                        (Sight::FishRack, -8.6, -9.0, RACK, 0.0),
+                        (Sight::Rowboat, 9.4, -6.4, [1.9, 5.0, 0.9], 0.6),
+                        (Sight::Baskets, 6.0, -1.8, [2.6, 1.6, 0.9], 0.0),
+                    ],
+                    // Two who make sure that it stays that way.
+                    &[
+                        ([-2.2, 0.4], [-2.2, -20.0]),
+                        ([2.2, 0.4], [2.2, -20.0]),
+                        ([5.6, -4.0], [6.0, -1.8]),
+                    ],
+                ),
+                Trade::NariOffice => (
+                    Words::NariOffice,
+                    ([20.0, 11.0, 6.0], 3),
+                    [17.0, 15.0, 13.0, 11.0],
+                    0.0,
+                    &[
+                        (Sight::Notices, -6.6, -4.4, [3.6, 0.4, 2.8], 0.0),
+                        (Sight::Notices, 6.6, -4.4, [3.6, 0.4, 2.8], 0.0),
+                    ],
+                    &[([-5.8, -7.0], [-6.4, -4.4]), ([2.0, -1.6], [2.0, -12.0])],
+                ),
+                Trade::ColdStore => (
+                    Words::ColdStore,
+                    ([26.0, 12.0, 8.0], 1),
+                    [21.0, 19.0, 17.0, 14.0],
+                    0.4,
+                    &[
+                        (Sight::Ice, -10.4, -2.4, [3.0, 2.6, 2.8], 0.0),
+                        (Sight::Ice, -6.6, -3.0, [2.6, 2.2, 2.2], 1.1),
+                        (Sight::Ice, 10.2, -2.6, [3.0, 2.6, 2.6], 0.5),
+                        (Sight::Barrels, 6.0, -2.2, BARRELS, 0.0),
+                    ],
+                    &[([-8.4, -6.0], [-8.4, -3.0]), ([4.0, -4.4], [6.0, -2.2])],
+                ),
+            };
+        let (at, turn, size) = self.plant(at, source, roof, house, room, says);
         let spot = |u: f32, v: f32| beside(at, turn, u * size, v * size);
         for (sight, u, v, large, lean) in yard {
             self.sight(*sight, spot(*u, *v), *large, turn + lean, source);

@@ -275,6 +275,16 @@ A `Regular` has hours of its own. Most taverns are open from 11 until 2 at night
 
 ![Signs of the taverns, and the Central Hut](pictures/taverns.png)
 
+## Names over the doors
+
+Forway's nine schools, both bathhouses, and the factories and trades of eight towns have their names in the Vraki script over the door, 23 of them, as the Atlas writes them. Whoever looks at one reads it on the screen in the walk's language, as for every sign.
+
+`Raising::name_over` hangs a name between the windows of two floors, or before the edge of a low roof, and makes it smaller where the house is not wide enough. A new one needs its word in `town/src/signs.rs` and the same word in `src/pages/walk.astro`; a test holds the two together.
+
+Tolerideme's Alcohol District has no name anywhere: it is four breweries around a square, and the World Lore names none of them.
+
+![Names over six doors](pictures/names.png)
+
 ## The arenas
 
 `town/src/arena.rs` builds two of them, with people in the seats by day (`Town::crowd`): how many come goes with the hour, as in the streets.

@@ -1,7 +1,7 @@
 //! What only a town or two have stands there, and can be walked to.
 
 use atlas::{Layout, Looks, Scenery, Sides, View, WorldMap};
-use town::{Animal, Country, Crop, GUARD, Kind, Sight, Sprite, Stand, Thing, Town, raise};
+use town::{Animal, Country, Crop, GUARD, Kind, Sight, Sprite, Stand, Thing, Town, Words, raise};
 
 fn town(id: &str) -> Town {
     let folder = concat!(env!("CARGO_MANIFEST_DIR"), "/../../atlas");
@@ -892,5 +892,74 @@ fn one_walks_into_the_central_hut_and_somebody_is_by_its_fire_at_night() {
     for (hour, least) in [(3.0, 2), (12.0, 5)] {
         let people = town.people([hut.x, hut.z], 10.0, 0.0, hour);
         assert!(people.iter().filter(|p| p.stays).count() >= least);
+    }
+}
+
+#[test]
+fn schools_factories_and_trades_have_their_names_over_the_door() {
+    /// A place, and what is over its doors.
+    type Named = (&'static str, &'static [Words]);
+    let named: [(&str, &[Named]); 8] = [
+        (
+            "forway",
+            &[
+                ("cooking-school", &[Words::CookingSchool]),
+                ("tailoring-school", &[Words::TailoringSchool]),
+                ("construction-school", &[Words::ConstructionSchool]),
+                ("accounting-school", &[Words::AccountingSchool]),
+                ("historian-teaching-school", &[Words::HistorianSchool]),
+                ("blacksmithign-school", &[Words::BlacksmithingSchool]),
+                ("combat-school", &[Words::CombatSchool]),
+                ("adventurer-school", &[Words::AdventurerSchool]),
+                ("soul-energy-school", &[Words::SoulEnergySchool]),
+            ],
+        ),
+        (
+            "waterfall",
+            &[("finger-cake-factory", &[Words::CakeFactory])],
+        ),
+        (
+            "tolerideme",
+            &[
+                ("the-300kg-club", &[Words::HeavyClub]),
+                ("the-alcohol-school", &[Words::AlcoholSchool]),
+                ("redtree-processing-center", &[Words::Redtree]),
+            ],
+        ),
+        (
+            "flatland",
+            &[("bathhouses", &[Words::OutBalls, Words::InBalls])],
+        ),
+        ("sweetlake", &[("black-gold-trading", &[Words::BlackGold])]),
+        ("ganyrami", &[("bunas-fishery", &[Words::Fishery])]),
+        (
+            "blood",
+            &[
+                ("nari-extraction-coordination-office", &[Words::NariOffice]),
+                ("animal-part-extraction-facility", &[Words::ColdStore]),
+            ],
+        ),
+        (
+            "sanbi",
+            &[
+                ("dockyard", &[Words::Dockyard]),
+                ("fish-drier-factory", &[Words::FishDrier]),
+                ("fish-oil-extractor", &[Words::FishOil]),
+                ("ungandys-factory", &[Words::BombFactory]),
+            ],
+        ),
+    ];
+    for (id, places) in named {
+        let town = town(id);
+        for (place, names) in places {
+            let spot = town.spots.iter().find(|s| s.id.ends_with(place));
+            let spot = spot.unwrap_or_else(|| panic!("{id} has no {place}"));
+            let own = town.things.iter().filter(|t| t.source == spot.source);
+            let boards: Vec<_> = own.filter_map(town::says).collect();
+            let says: Vec<_> = boards.iter().map(|(says, _)| *says).collect();
+            assert_eq!(says, *names, "{place}");
+            // One walks through below all of them.
+            assert!(boards.iter().all(|(_, up)| up[0] > 2.3), "{boards:?}");
+        }
     }
 }

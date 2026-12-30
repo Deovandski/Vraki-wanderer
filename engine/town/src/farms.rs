@@ -102,17 +102,7 @@ impl Raising<'_> {
             _ => None,
         };
         if let Some(says) = name {
-            // Between the windows of the two floors.
-            let front = spot(0.0, 14.0 - 9.0 / 2.0);
-            let front = beside(front, turn, 0.0, -0.1);
-            let [wide, deep, _] = says.board();
-            self.sight(
-                Sight::Board { says },
-                front,
-                [wide, deep, 3.62],
-                turn,
-                source,
-            );
+            self.name_over(says, spot(0.0, 14.0), turn, house, floors, source);
         }
 
         let rows = |us: &[f32], vs: &[f32], crop: Crop| -> Vec<(Sight, V2, [f32; 3])> {

@@ -26,7 +26,7 @@ pub struct Vertex {
 }
 
 /// A colour in the 16 bits of [`Vertex::paint`]. Black becomes the darkest blue, because 0 means none.
-fn paint_of([r, g, b]: [u8; 3]) -> u16 {
+pub(crate) fn paint_of([r, g, b]: [u8; 3]) -> u16 {
     let part = |v: u8, most: u32| (u32::from(v) * most + 127) / 255;
     (part(r, 31) << 11 | part(g, 63) << 5 | part(b, 31)).max(1) as u16
 }
@@ -232,7 +232,8 @@ impl Mesh {
             Stand::Chimney => self.chimney(t),
             Stand::Fountain => self.fountain(t),
             // `Scene::mesh` has the models.
-            Stand::Model(_) => {}
+            // They are more than a thing knows: `Scene` has them.
+            Stand::Model(_) | Stand::Shop(_) => {}
             Stand::Sight(s) => self.sight(t, s),
             Stand::Sprite(s) => self.sprite(t, s),
         }

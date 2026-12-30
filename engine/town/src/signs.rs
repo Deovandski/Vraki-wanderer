@@ -3,6 +3,8 @@
 //! Every word here is in English, as in the Atlas. The walk page has the same words under the same key, so that the site
 //! can say them in the language it is read in: a test holds the two together.
 
+use crate::Town;
+use crate::shops::FOOT;
 use crate::sights::Sight;
 use crate::thing::{Stand, Thing};
 
@@ -240,6 +242,18 @@ pub fn says(t: &Thing) -> Option<(Words, Hangs)> {
             Some((*words, [t.high - 0.2 - t.w, t.high - 0.2]))
         }
         _ => None,
+    }
+}
+
+impl Town {
+    /// The walk page's key for what a thing in this town says, and where on it that is written. A shop has a picture
+    /// instead of words, and the page says what kind of shop it is, as on the map.
+    pub fn says(&self, t: &Thing) -> Option<(String, Hangs)> {
+        if let Stand::Shop(n) = t.stand {
+            let (id, _) = self.fronts.get(usize::from(n))?;
+            return Some((format!("kind-{id}"), [FOOT, t.high]));
+        }
+        says(t).map(|(words, hangs)| (format!("sign-{}", words.key()), hangs))
     }
 }
 

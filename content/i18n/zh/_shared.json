@@ -59,6 +59,10 @@
   "en": "To-go restaurant",
   "t": "外带餐馆"
  },
+ "137172bbd7c8": {
+  "en": "Nari Gel shop",
+  "t": "纳里凝胶店"
+ },
  "13b8fe38a93b": {
   "en": "Workshop",
   "t": "作坊"
@@ -71,6 +75,14 @@
   "en": "You’re using the installed app.",
   "t": "你正在使用已安装的应用。"
  },
+ "17c91a5dc28a": {
+  "en": "Fishmonger",
+  "t": "鱼铺"
+ },
+ "191a402492d9": {
+  "en": "Blacksmith",
+  "t": "铁匠铺"
+ },
  "1b825bd15838": {
   "en": "The Black Bathtub",
   "t": "黑浴缸"
@@ -82,6 +94,10 @@
  "1d2679929aeb": {
   "en": "Finger Cake Factory",
   "t": "手指蛋糕工厂"
+ },
+ "1e0ecfbb6236": {
+  "en": "Toy store",
+  "t": "玩具店"
  },
  "1e50990fb8a1": {
   "en": "Link copied. Paste it anywhere.",
@@ -106,6 +122,10 @@
  "287412197565": {
   "en": "Redtree Processing Center",
   "t": "红树加工中心"
+ },
+ "2c204edc595f": {
+  "en": "Camping store",
+  "t": "露营用品店"
  },
  "2d8a6f7c3446": {
   "en": "1 day",
@@ -159,9 +179,17 @@
   "en": "Out of %",
   "t": "离开%"
  },
+ "41dc2c98c0fa": {
+  "en": "Tailor",
+  "t": "裁缝铺"
+ },
  "451876f70268": {
   "en": "The Stamped Form Inn",
   "t": "盖章表格旅馆"
+ },
+ "467cb05fdbad": {
+  "en": "Herb dryer",
+  "t": "草药干货铺"
  },
  "482e1f7ecb30": {
   "en": "Both Tusks Hotel",
@@ -239,6 +267,10 @@
   "en": "InBalls",
   "t": "因鲍尔斯"
  },
+ "5ede1d0cd482": {
+  "en": "Steen seller",
+  "t": "斯廷小贩"
+ },
  "5ff4f48f1f1d": {
   "en": "Burnt Barn Too Inn",
   "t": "又一个烧毁谷仓旅馆"
@@ -254,6 +286,10 @@
  "6160d65f747f": {
   "en": "Camp",
   "t": "营地"
+ },
+ "61911f605568": {
+  "en": "Brewer",
+  "t": "酿酒坊"
  },
  "62bce9422ff2": {
   "en": "Main",
@@ -342,6 +378,10 @@
  "815a95ad450d": {
   "en": "What you see, with a mark around the thing in the middle",
   "t": "你看到的画面，中间的物体加了标记"
+ },
+ "82689f5214d6": {
+  "en": "Paper and ink maker",
+  "t": "纸墨坊"
  },
  "8353be3510a0": {
   "en": "Fixed Price Hostel",
@@ -471,6 +511,10 @@
   "en": "Half-Cruros",
   "t": "半克鲁罗"
  },
+ "a40ce03445ed": {
+  "en": "Cheesemaker",
+  "t": "奶酪坊"
+ },
  "a46c1d42dd97": {
   "en": "Broken Knuckle",
   "t": "断指节"
@@ -506,6 +550,10 @@
  "ac3df5f617dc": {
   "en": "Broken Beak Hotel",
   "t": "断喙旅馆"
+ },
+ "aceca78e9f11": {
+  "en": "Baker",
+  "t": "面包店"
  },
  "ad84bba3aa06": {
   "en": "No Badge Hostel",
@@ -575,6 +623,10 @@
   "en": "The world, with a dot for every place. The list below has them all.",
   "t": "世界地图，每个地方有一个圆点。下面的列表包含所有地方。"
  },
+ "bad034722d1e": {
+  "en": "Butcher",
+  "t": "肉铺"
+ },
  "bbfa773e5a63": {
   "en": "Close",
   "t": "关闭"
@@ -626,6 +678,10 @@
  "c5b04c40e595": {
   "en": "Red Corner Hotel",
   "t": "红角酒店"
+ },
+ "c5ca7e039a64": {
+  "en": "Wood and stone worker",
+  "t": "木石工坊"
  },
  "c5e4c6b18f90": {
   "en": "Castle Mood Hostel",
@@ -687,6 +743,10 @@
   "en": "The picture is saved as a file. Drag it into the issue.",
   "t": "图片已保存为文件。请把它拖进 issue 里。"
  },
+ "d96e5b2dd07c": {
+  "en": "Stable",
+  "t": "马厩"
+ },
  "da1d658f2dc6": {
   "en": "Storm-Proof Hotel",
   "t": "防风暴酒店"
@@ -726,6 +786,10 @@
  "e2305d0674eb": {
   "en": "Fost Eye Inn",
   "t": "福斯特之眼旅馆"
+ },
+ "e2892f10ebaf": {
+  "en": "Goods store",
+  "t": "杂货店"
  },
  "e2ef9ce45e3a": {
   "en": "Accounting School",
@@ -791,6 +855,10 @@
   "en": "Boat to the other side",
   "t": "乘船到对岸"
  },
+ "f8a9289d923c": {
+  "en": "Tanner",
+  "t": "制革坊"
+ },
  "f99d8be996c9": {
   "en": "Pier",
   "t": "栈桥"
@@ -810,6 +878,10 @@
  "fdbe08f10a53": {
   "en": "The next season <kbd class=\"with-keys\">N</kbd>",
   "t": "下一个季节 <kbd class=\"with-keys\">N</kbd>"
+ },
+ "fe62f05a4fe4": {
+  "en": "Fishing store",
+  "t": "渔具店"
  },
  "fe6687820101": {
   "en": "Next photo",

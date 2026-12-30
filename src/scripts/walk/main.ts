@@ -245,7 +245,7 @@ class Walk {
     if ($('near').textContent !== words) $('near').textContent = words;
     // What is written on a sign is in the Vraki script. Here it is in the page's language.
     const key = this.wanderer.sign();
-    const says = key && t(`sign-${key}`);
+    const says = key && t(key).replace(/^(kind|sign)-(.*)/, (_, _of, id: string) => id.replaceAll('-', ' '));
     if ($('says').textContent !== says) $('says').textContent = says;
     const spot = this.spot();
     // Browsers allow only so many changes of the address, so it follows once one stands still.

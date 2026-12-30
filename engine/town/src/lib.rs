@@ -84,6 +84,8 @@ pub use plan::Plan;
 pub use raise::{Country, Mark, Town, raise};
 pub use rooms::Room;
 pub use sights::{Crop, Sight};
+/// The sizes of a shop's awning and board.
+pub mod shops;
 pub use signs::{Hangs, Words, says};
 pub use solid::{Solid, Solids, TREE_FOOT};
 pub use stings::Sting;

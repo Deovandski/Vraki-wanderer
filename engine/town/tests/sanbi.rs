@@ -1,7 +1,7 @@
 //! Sanbi, raised from the Atlas's own file: where every walk begins, and what changes when one of its streets moves
 //! (docs/decisions/04-names-not-dice.md).
 
-use atlas::{Houses, Index, Layout, Listed, Looks, Model, Scenery, Sides, Things, WorldMap};
+use atlas::{Houses, Index, Layout, Listed, Looks, Model, Scenery, Shops, Sides, Things, WorldMap};
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::Arc;
@@ -23,6 +23,7 @@ fn country() -> Country {
             .names(),
         sides: Sides::read("sides", &read("drafts/sides.json")).unwrap(),
         houses: Houses::read("houses", &read("models/houses.json")).unwrap(),
+        shops: Shops::read("shops", &read("shops/shops.json")).unwrap(),
         things: HashMap::from([(
             "sanbi".into(),
             Things::read("places", &read("models/places/sanbi.json")).unwrap(),
@@ -93,6 +94,38 @@ fn moving_a_street_leaves_the_rest_of_the_city_alone() {
         before.len()
     );
     assert!(share < 0.1, "{changed} of {} houses changed", before.len());
+}
+
+/// The Atlas has a spot and a look for every shop. One reads its board, and walks under the awning to its door.
+#[test]
+fn a_shop_has_its_front_on_its_house() {
+    let town = sanbi(&read("drafts/layouts/sanbi.json"), &country());
+    let shops: Vec<&Thing> = (town.things.iter())
+        .filter(|t| matches!(t.stand, Stand::Shop(_)))
+        .collect();
+    assert!(shops.len() > 10, "{} shops", shops.len());
+    for t in &shops {
+        let item = &town.source(t.source).item;
+        let (says, _) = town.says(t).expect("a board");
+        let kind = item.trim_end_matches(|c: char| c.is_ascii_digit() || c == '-');
+        assert_eq!(says, format!("kind-{kind}"));
+        let house = |h: &&Thing| h.source == t.source && matches!(h.stand, Stand::Building(_));
+        let house = town.things.iter().find(house).expect("a house");
+        // A step out of the middle of its wall, which is under the cloth.
+        let out = [t.x - house.x, t.z - house.z];
+        let long = out[0].hypot(out[1]);
+        let door = [0, 1].map(|k| [t.x, t.z][k] + out[k] / long * 0.7);
+        assert!(town.solids.clear(door, 0.35), "{item} is blocked");
+    }
+    let smith = |t: &&&Thing| town.source(t.source).item == "blacksmith-1";
+    let smith = shops.iter().find(smith).expect("Sanbi has a blacksmith");
+    let smoke = |t: &&Thing| t.stand == Stand::Sight(town::Sight::Smokestack);
+    let chimney = town
+        .things
+        .iter()
+        .filter(smoke)
+        .find(|t| t.source == smith.source);
+    assert!(chimney.is_some(), "its chimney smokes");
 }
 
 /// Every walk begins here (Deovandski, 2026-12-27: the fountain in front, and the castle behind it), so it has to stay a

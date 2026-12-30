@@ -6,7 +6,7 @@ mod gl;
 
 use atlas::{
     Calendar, Climate, Ground, Houses, Layout, Listed, Looks, Model, Scenery, Season, Seasons,
-    Sides, Sky, Sort, Things, Turn, View, Weather, Weathers, Wind,
+    Shops, Sides, Sky, Sort, Things, Turn, View, Weather, Weathers, Wind,
 };
 use gl::GlPainter;
 use look::{Air, Camera, Dress, LINES, Light, Mesh, Scene, textures};
@@ -63,6 +63,7 @@ struct Heavens {
     names: HashMap<String, String>,
     sides: Sides,
     houses: Houses,
+    shops: Shops,
     /// What stands where, by the id of each view (`models/places/` of the Atlas).
     things: HashMap<String, Things>,
     metres_per_pixel: f64,
@@ -116,6 +117,7 @@ impl Wanderer {
                 names: std::mem::take(&mut heavens.names),
                 sides: std::mem::take(&mut heavens.sides),
                 houses: std::mem::take(&mut heavens.houses),
+                shops: std::mem::take(&mut heavens.shops),
                 things: std::mem::take(&mut heavens.things),
                 models: HashMap::new(),
             },
@@ -365,7 +367,7 @@ impl Wanderer {
             return String::new();
         };
         let read = look::read(&scene.town, &self.camera(), &self.textures);
-        read.map_or_else(String::new, |(_, words)| words.key())
+        read.map_or_else(String::new, |(_, says)| says)
     }
 
     /// Where the walker is on the Atlas's picture of the town, in the picture's units, and which way it looks. Empty when

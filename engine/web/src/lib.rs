@@ -282,7 +282,15 @@ impl Wanderer {
         let mut light = Light::of(&self.heavens.sky, &self.over(), &air, self.date());
         let dark = light.night > 0.5;
         if self.indoors() {
-            light = Light::indoors();
+            let room = self
+                .scene
+                .as_ref()
+                .and_then(|s| s.town.room_around(camera.eye));
+            light = if room.is_some() {
+                Light::indoors()
+            } else {
+                Light::cave()
+            };
         }
         let from = self.sees_from();
         let mut moving = Mesh::of_people(&self.people(), from);

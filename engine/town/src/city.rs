@@ -193,6 +193,7 @@ fn fill_row(
                 door: if to_street != left { 0 } else { 2 },
                 floors,
                 stilts: false,
+                lamp: r.door_lamps(),
             });
             r.things.push(Thing {
                 stand,

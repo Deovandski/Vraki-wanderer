@@ -3,6 +3,12 @@
 //! The World Lore has the lamps (Natural and Crafted Resources.md: fost stones in glass and wood, lit by salt water, used
 //! at night, and beasts keep away from them). That a city sets them along its streets is this engine's own rule.
 //!
+//! Gandew and Sundeath light theirs with torches of animal fat: they are far from the mines, and in Gandew "public settings
+//! mostly rely on fire for light/heat as tradition demands", with fost stones inside the homes (Kingdoms.md).
+//!
+//! Beside the door of every other house hangs one too, as in the villages around Sanbi (Vol 2, picture 2_3; Deovandski,
+//! 2026-12-30: "houses in villages and the city too have fost stone lamps").
+//!
 //! In Freeish it is the Trunk People who light the streets, from old Soul Wood trees "amongst the roads" (the World
 //! Lore, Beasts.md and Kingdoms.md).
 
@@ -18,10 +24,20 @@ const TREE: f32 = 9.5;
 /// "In the Freeish Kingdom and around."
 const TRUNK_PEOPLE: [&str; 2] = ["freeish", "new-freeish"];
 
+/// "Gandew and Sundeath use more torches than elsewhere" (Natural and Crafted Resources.md).
+const TORCHES: [&str; 2] = ["gandew", "sundeath"];
+
+/// Does a town light its streets with fire?
+pub(crate) fn burns(town: &str) -> bool {
+    TORCHES.contains(&town)
+}
+
 pub(crate) fn light(r: &mut Raising<'_>, spots: &[Mark]) {
     let trees = TRUNK_PEOPLE.contains(&r.layout.id.as_str());
     let (sprite, high, room) = if trees {
         (Sprite::SoulTree, TREE, 1.6)
+    } else if burns(&r.layout.id) {
+        (Sprite::Torch, HIGH, 0.3)
     } else {
         (Sprite::Lamp, HIGH, 0.3)
     };
@@ -63,6 +79,8 @@ pub(crate) fn light(r: &mut Raising<'_>, spots: &[Mark]) {
             &s.id,
             if trees {
                 "one of the Trunk People, in a Soul Wood tree"
+            } else if burns(&r.layout.id) {
+                "a torch"
             } else {
                 "a fost lamp"
             },

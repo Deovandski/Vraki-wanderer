@@ -76,7 +76,40 @@ fn moving_a_street_leaves_the_rest_of_the_city_alone() {
 /// good place to begin.
 #[test]
 fn a_walk_begins_at_the_fountain_in_front_of_the_castle() {
-    let town = sanbi(&read("drafts/layouts/sanbi.json"), &country());
+    begins_at_the_fountain(&read("drafts/layouts/sanbi.json"));
+}
+
+/// Deovandski (2026-12-30): the fountain is "right in front of the sanbi castle main door". The Atlas moves it, and the
+/// walk follows.
+#[test]
+fn a_walk_follows_the_fountain_when_the_atlas_moves_it() {
+    let layout = read("drafts/layouts/sanbi.json");
+    let mut moved = String::new();
+    for line in layout.lines() {
+        let at = line
+            .find("\"at\": [")
+            .filter(|_| line.contains("\"id\": \"sanbi-sanbi-fountain\""));
+        if let Some(at) = at {
+            let end = at + line[at..].find(']').expect("a place has a spot");
+            moved += &line[..at];
+            moved += "\"at\": [2440, 978";
+            moved += &line[end..];
+        } else {
+            moved += line;
+        }
+        moved.push('\n');
+    }
+    let town = begins_at_the_fountain(&moved);
+    let castle = town.things.iter().find(|t| t.stand == Stand::CastleHouse);
+    let castle = castle.expect("the castle has its house");
+    assert!(
+        (town.start.0[0] - castle.x).abs() < 1.0,
+        "straight before the door"
+    );
+}
+
+fn begins_at_the_fountain(layout: &str) -> Town {
+    let town = sanbi(layout, &country());
     let castle = town.spots.iter().find(|s| s.id == "sanbi-sanbi-castle");
     assert_eq!(
         castle.unwrap().name,
@@ -113,6 +146,7 @@ fn a_walk_begins_at_the_fountain_in_front_of_the_castle() {
         assert!(town.solids.clear(p, 0.4), "{south} m south of the gate");
         assert!(town.ground.at(p[0], p[1]).walkable());
     }
+    town
 }
 
 #[test]

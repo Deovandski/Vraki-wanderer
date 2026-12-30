@@ -102,6 +102,7 @@ impl Raising<'_> {
                     door: 0,
                     floors,
                     stilts: false,
+                    lamp: self.door_lamps(),
                 }),
                 x: m[0],
                 z: m[1],

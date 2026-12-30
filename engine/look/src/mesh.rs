@@ -224,6 +224,9 @@ impl Mesh {
             }
         }
         self.gable_roof(&own, [w, d], foot + t.high, b.roof, b.wall);
+        if b.lamp {
+            self.door_lamp(p, usize::from(b.door), foot, t.high);
+        }
         // A castle has its towers, and none of them in front of its door.
         if t.w > 40.0 && b.floors >= 5 {
             for u in [-w, 0.0, w] {
@@ -241,6 +244,69 @@ impl Mesh {
                 );
             }
         }
+    }
+
+    /// The fost lamp on the wall beside a door, with its light on the wall behind it.
+    fn door_lamp(&mut self, p: [[f32; 2]; 4], side: usize, foot: f32, high: f32) {
+        const HALF: f32 = 0.19;
+        const TALL: f32 = 0.62;
+        const LIT: f32 = 1.5;
+        let (m, n) = (p[side], p[(side + 1) % 4]);
+        let long = (n[0] - m[0]).hypot(n[1] - m[1]);
+        let along = [(n[0] - m[0]) / long, (n[1] - m[1]) / long];
+        // Its walls go clockwise, so this is the way out of the house.
+        let out = [along[1], -along[0]];
+        let bays = (long / FLOOR).round().max(1.0);
+        let bay = long / bays;
+        // Where the bay of the door begins, on the beam there.
+        let u = ((bays / 2.0).floor() * bay).max(HALF + 0.1);
+        // Beside the door, for the name of a place hangs over it.
+        let y = foot + 1.75;
+        let spot = |u: f32, far: f32| [0, 1].map(|k| m[k] + along[k] * u + out[k] * far);
+        let up = [y, y + TALL];
+        let deep = 2.0 * HALF;
+        self.wall(
+            spot(u - HALF, deep),
+            spot(u + HALF, deep),
+            up,
+            Layer::FostLamp,
+            [1.0; 2],
+            1.0,
+        );
+        for u in [u - HALF, u + HALF] {
+            self.wall(
+                spot(u, 0.0),
+                spot(u, deep),
+                up,
+                Layer::FostLamp,
+                [1.0; 2],
+                0.85,
+            );
+        }
+        let middle = y + TALL / 2.0;
+        // Not over the eaves, where there is no wall.
+        let lit = LIT.min(foot + high - middle);
+        let (a, b) = (spot(u - lit, 0.03), spot(u + lit, 0.03));
+        self.wall(
+            a,
+            b,
+            [middle - lit, middle + lit],
+            Layer::Halo,
+            [1.0; 2],
+            1.0,
+        );
+    }
+
+    /// A fost lamp that hangs from the ceiling of a room.
+    fn hanging_lamp(&mut self, m: [f32; 2], high: f32) {
+        const HALF: f32 = 0.2;
+        let up = [high - 1.0, high - 0.4];
+        let p = [[-HALF, -HALF], [HALF, -HALF], [HALF, HALF], [-HALF, HALF]];
+        let p = p.map(|q| [m[0] + q[0], m[1] + q[1]]);
+        for k in 0..4 {
+            self.wall(p[k], p[(k + 1) % 4], up, Layer::FostLamp, [1.0; 2], 1.0);
+        }
+        self.hang(m, high - 0.4, [0.06, 0.4], Layer::DarkStone);
     }
 
     /// Two slopes along the longer side, and the gables under their ends.
@@ -921,6 +987,7 @@ impl Mesh {
                 1.0,
             );
         }
+        self.hanging_lamp(own.at(0.0, 0.0), t.high);
     }
 
     /// One bay of a wall inside of a great building.
@@ -1006,6 +1073,14 @@ impl Mesh {
                 let u = (k as f32 + 0.5) / beams as f32 * t.w - w;
                 let up = [t.high - 0.25, t.high];
                 self.oblong(&own, [u, 0.0], [0.1, d], up, Layer::Beam, 1.0);
+            }
+            // One lamp for about every six metres of the floor.
+            let [across, down] = [t.w, t.d].map(|v| (v / 6.5).round().max(1.0));
+            for n in 0..(across * down) as i32 {
+                let (i, j) = (n % across as i32, n / across as i32);
+                let part = |n: i32, of: f32| (n as f32 + 0.5) / of - 0.5;
+                let m = own.at(part(i, across) * t.w, part(j, down) * t.d);
+                self.hanging_lamp(m, t.high);
             }
         }
     }
@@ -1706,6 +1781,7 @@ mod tests {
             door: 1,
             floors: 2,
             stilts: false,
+            lamp: false,
         };
         let mut m = Mesh::default();
         m.stand(&thing(Stand::Building(house)));

@@ -41,7 +41,7 @@ pub use pick::{Hit, pick, read};
 pub use scene::{SQUARE, Scene, Square};
 pub use seasons::Dress;
 pub use sights::Stuff;
-pub use textures::{GLOWS, LAYERS, Layer, RAINLIT, TEXELS, textures};
+pub use textures::{GLOWS, HALO, LAYERS, Layer, RAINLIT, TEXELS, textures};
 
 /// How many lines high a picture is. The page enlarges it with hard pixels.
 pub const LINES: usize = 200;

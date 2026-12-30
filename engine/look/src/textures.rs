@@ -1,6 +1,6 @@
 //! The small pictures on walls, roofs and sprites, drawn by code.
 
-use crate::palette::{DARK, LAMPLIGHT, TIMBER, Tones, WINDOW, WOOD, roof, wall};
+use crate::palette::{BRASS, DARK, LAMPLIGHT, TIMBER, Tones, WINDOW, WOOD, roof, wall};
 use crate::{chance, sights::Stuff};
 use town::{GUARD, Roof, Sprite, Wall};
 
@@ -24,6 +24,10 @@ pub enum Layer {
     Stone,
     /// The glass around a lamp.
     LampGlass,
+    /// A side of a fost lamp: white stones behind glass, in dark wood.
+    FostLamp,
+    /// The light of such a lamp on the wall behind it. Only there while lamps are lit.
+    Halo,
     /// Posts and planks.
     Boards,
     /// A fountain's water.
@@ -164,7 +168,7 @@ pub(crate) const TREES: u8 = 4;
 
 /// How many textures there are.
 pub const LAYERS: usize =
-    PLAIN + 64 + PEOPLE + STINGS + TREES as usize + Stuff::COUNT + Sprite::ALL.len();
+    PLAIN + 66 + PEOPLE + STINGS + TREES as usize + Stuff::COUNT + Sprite::ALL.len();
 
 /// A corner has one byte for it.
 const _: () = assert!(LAYERS <= 256);
@@ -238,14 +242,16 @@ impl Layer {
             Layer::Blackboard => PLAIN + 61,
             Layer::Quests => PLAIN + 62,
             Layer::StairsBelow => PLAIN + 63,
+            Layer::FostLamp => PLAIN + 64,
+            Layer::Halo => PLAIN + 65,
             Layer::Person(look, step, back) => {
-                PLAIN + 64 + 4 * (look % (GUARD + 1)) as usize + 2 * back as usize + step as usize
+                PLAIN + 66 + 4 * (look % (GUARD + 1)) as usize + 2 * back as usize + step as usize
             }
-            Layer::Sting(left, up) => PLAIN + 64 + PEOPLE + 2 * left as usize + up as usize,
-            Layer::Tree(n) => PLAIN + 64 + PEOPLE + STINGS + (n % TREES) as usize,
-            Layer::Sight(s) => PLAIN + 64 + PEOPLE + STINGS + TREES as usize + s as usize,
+            Layer::Sting(left, up) => PLAIN + 66 + PEOPLE + 2 * left as usize + up as usize,
+            Layer::Tree(n) => PLAIN + 66 + PEOPLE + STINGS + (n % TREES) as usize,
+            Layer::Sight(s) => PLAIN + 66 + PEOPLE + STINGS + TREES as usize + s as usize,
             Layer::Sprite(s) => {
-                PLAIN + 64 + PEOPLE + STINGS + TREES as usize + Stuff::COUNT + s as usize
+                PLAIN + 66 + PEOPLE + STINGS + TREES as usize + Stuff::COUNT + s as usize
             }
         }
     }
@@ -257,6 +263,8 @@ const SOLID: u8 = 255;
 const SHINES: u8 = 200;
 /// How a texture says that a texel shines at night in its own colour.
 pub const GLOWS: u8 = 215;
+/// How a texture says that a texel shines at night in its own colour, and that there is nothing by day.
+pub const HALO: u8 = 140;
 /// How a texture says that a texel shines in the rain.
 pub const RAINLIT: u8 = 230;
 
@@ -294,7 +302,7 @@ impl Page<'_> {
 }
 
 /// Every texture, one after the other, four bytes a texel: red, green, blue, and how it is painted. The last one is 0
-/// for see-through, 255 for paint, 200 for paint that shines yellow at night, 215 for paint that shines then in its own
+/// for see-through, 255 for paint, 200 for paint that shines white at night, 140 for what is only there then, 215 for paint that shines then in its own
 /// colour, and 230 for paint that shines in the rain.
 pub fn textures() -> Vec<u8> {
     let page = TEXELS * TEXELS * 4;
@@ -303,7 +311,8 @@ pub fn textures() -> Vec<u8> {
         let at = layer.index() * page;
         draw(&mut Page(&mut all[at..at + page]));
     };
-    for w in Wall::ALL {
+    stone_house(&mut on);
+    for w in Wall::ALL.into_iter().filter(|w| *w != Wall::Stone) {
         on(Layer::Window(w), &|p| {
             plaster(p, wall(w));
             frame(p);
@@ -319,7 +328,7 @@ pub fn textures() -> Vec<u8> {
             p.block(10, 8, 21, 31, WOOD);
             p.block(13, 8, 13, 31, TIMBER);
             p.block(18, 8, 18, 31, TIMBER);
-            p.block(19, 20, 20, 21, LAMPLIGHT);
+            p.block(19, 20, 20, 21, BRASS);
         });
         on(Layer::Gable(w), &|p| {
             plaster(p, wall(w));
@@ -350,6 +359,28 @@ pub fn textures() -> Vec<u8> {
         p.block_of(0, 0, 31, 31, LAMPLIGHT, SHINES);
         for x in [0, 1, 15, 16] {
             p.block(x, 0, x, 31, DARK);
+        }
+    });
+    on(Layer::FostLamp, &|p| {
+        p.block_of(0, 0, 31, 31, 0xe3ebee, SHINES);
+        // By day one sees the stones at the bottom of the glass.
+        p.block_of(5, 20, 26, 27, 0xffffff, SHINES);
+        for (y0, y1) in [(0, 4), (27, 31)] {
+            p.block(0, y0, 31, y1, 0x4a201c);
+            p.block(0, y0, 31, y0, 0x6b322b);
+        }
+        for x in [9, 19] {
+            p.block(x, 4, x + 3, 27, 0x4a201c);
+        }
+    });
+    on(Layer::Halo, &|p| {
+        for (x, y) in (0..32).flat_map(|y| (0..32).map(move |x| (x, y))) {
+            let far = (x as f32 - 15.5).hypot(y as f32 - 15.5) / 16.0;
+            // Fewer dots the farther out.
+            if (chance(x, y + 90) & 255) as f32 / 255.0 < 1.2 - 1.2 * far {
+                let c = [0xe6ece6, 0xbccabf, 0x93aa99, 0x6f8c78][(far * 4.0).min(3.0) as usize];
+                p.block_of(x, y, x, y, c, HALO);
+            }
         }
     });
     on(Layer::Boards, &|p| {
@@ -546,7 +577,7 @@ fn tastyleaf(on: &mut Draw<'_>) {
             p.block(x, 3, x, 31, 0x75522e);
         }
         p.block(3, 26, 28, 31, 0x5c4028);
-        p.block_of(12, 4, 19, 6, 0xfee761, SHINES);
+        p.block_of(12, 4, 19, 6, 0xffffff, SHINES);
         p.each(|x, y| {
             let bar = (x + y).rem_euclid(8) == 0 || (x - y).rem_euclid(8) == 0;
             ((3..=28).contains(&x) && y > 7 && bar).then_some(0xc9973a)
@@ -562,7 +593,7 @@ fn tastyleaf(on: &mut Draw<'_>) {
             p.block(1 + n, s[1] + 1, 30 - n, s[0], 0x8b8172);
             p.block(1 + n, s[1] + 1, 30 - n, s[1] + 1, 0xd2ccbc);
         }
-        p.block_of(13, 1, 18, 4, 0xfee761, SHINES);
+        p.block_of(13, 1, 18, 4, 0xffffff, SHINES);
     });
     on(Layer::StairsDown, &|p| {
         // One sees the first steps from above and then the dark, under a slanting roof with a lamp.
@@ -575,8 +606,8 @@ fn tastyleaf(on: &mut Draw<'_>) {
         for n in 0..6 {
             p.block(n * 2, n, 31 - n * 2, n, 0x5c4028);
         }
-        p.block_of(3, 9, 5, 12, 0xfee761, SHINES);
-        p.block_of(26, 9, 28, 12, 0xfee761, SHINES);
+        p.block_of(3, 9, 5, 12, 0xffffff, SHINES);
+        p.block_of(26, 9, 28, 12, 0xffffff, SHINES);
     });
     rooms(on);
     on(Layer::OldBark, &|p| {
@@ -699,7 +730,7 @@ fn black(on: &mut Draw<'_>) {
         p.block(15, 8, 16, 31, 0x3a4466);
         for x in [1, 28] {
             p.block(x, 13, x + 2, 18, 0x733e39);
-            p.block_of(x, 14, x + 2, 17, 0xfee761, SHINES);
+            p.block_of(x, 14, x + 2, 17, 0xffffff, SHINES);
         }
     });
     on(Layer::Shine, &|p| {
@@ -811,7 +842,7 @@ fn rooms(on: &mut Draw<'_>) {
     on(Layer::ForwayWall, &|p| {
         hall(p);
         p.block(14, 8, 17, 11, 0xb86f50);
-        p.block_of(15, 9, 16, 10, 0xfee761, SHINES);
+        p.block_of(15, 9, 16, 10, 0xffffff, SHINES);
     });
     on(Layer::ForwayWindow, &|p| {
         hall(p);
@@ -973,6 +1004,61 @@ fn rooms(on: &mut Draw<'_>) {
     });
 }
 
+/// The houses in the villages around Sanbi, after Vol 2, picture 2_3, by Mitsukiven and Feiourm: pale stone without
+/// beams, a window in a brown frame, a blue door under a stone lintel, and a window of triangles in the gable.
+fn stone_house(on: &mut Draw<'_>) {
+    const FRAME: u32 = 0x5e2f28;
+    const PANE: u32 = 0x5f93bd;
+    let wall_of = |p: &mut Page<'_>| {
+        let [base, spot, light] = wall(Wall::Stone);
+        p.block(0, 0, 31, 31, base);
+        for (x, y, long, c) in [
+            (2, 3, 5, spot),
+            (21, 6, 4, light),
+            (25, 16, 5, spot),
+            (1, 20, 4, light),
+            (4, 27, 6, spot),
+            (19, 28, 5, spot),
+            (14, 1, 4, light),
+        ] {
+            p.block(x, y, x + long, y + 1, c);
+        }
+    };
+    on(Layer::Window(Wall::Stone), &|p| {
+        wall_of(p);
+        p.block(8, 9, 23, 22, FRAME);
+        p.block_of(9, 10, 22, 21, PANE, SHINES);
+        p.block(15, 9, 16, 22, FRAME);
+        p.block(8, 15, 23, 16, FRAME);
+    });
+    on(Layer::Door(Wall::Stone), &|p| {
+        wall_of(p);
+        p.block(6, 4, 25, 7, 0x9d9aa3);
+        p.block(7, 5, 24, 6, 0xc9c6cb);
+        p.block(9, 8, 22, 31, 0x4f86c6);
+        for x in [12, 17] {
+            p.block(x, 8, x, 31, 0x4377b3);
+        }
+        p.block(10, 19, 10, 22, 0x2b3a55);
+    });
+    on(Layer::Gable(Wall::Stone), &|p| {
+        wall_of(p);
+        // The gable is a triangle: its texture is as wide as the house at the bottom, and a point at the top.
+        // A dot of it is more than twice as wide as it is high.
+        for y in 8..=25i32 {
+            let half = (y - 6) / 4;
+            for x in 15 - half..=16 + half {
+                let edge = x == 15 - half || x == 16 + half;
+                if edge || y == 25 || y == 17 || (y > 17 && (x == 15 || x == 16) && y < 20) {
+                    p.block(x, y, x, y, 0x8a5a34);
+                } else {
+                    p.block_of(x, y, x, y, PANE, SHINES);
+                }
+            }
+        }
+    });
+}
+
 /// Tolerideme's brick, in the colours of the Atlas's `landmarks.ts`.
 fn brick(on: &mut Draw<'_>) {
     const WHITE: u32 = 0xf2e6da;
@@ -1117,8 +1203,24 @@ fn sprite(p: &mut Page<'_>, s: Sprite) {
         Sprite::Lamp => {
             p.block(15, 8, 16, 31, 0x3a4466);
             p.block(13, 30, 18, 31, 0x3a4466);
-            p.block(12, 1, 19, 8, 0x3a4466);
-            p.block_of(13, 2, 18, 7, LAMPLIGHT, SHINES);
+            // White stones behind glass, in wood.
+            p.block(12, 0, 19, 8, 0x4a201c);
+            p.block_of(13, 2, 18, 6, 0xffffff, SHINES);
+        }
+        Sprite::Torch => {
+            p.block(15, 7, 16, 31, 0x5c4028);
+            p.block(14, 6, 17, 9, 0x3f2832);
+            for (x, y0, y1, c) in [
+                (13, 3, 6, 0xe43b44),
+                (14, 1, 6, 0xf77622),
+                (15, 0, 6, 0xf77622),
+                (16, 2, 6, 0xf77622),
+                (17, 3, 6, 0xe43b44),
+                (15, 3, 6, 0xfee761),
+                (16, 4, 6, 0xfee761),
+            ] {
+                p.block_of(x, y0, x, y1, c, GLOWS);
+            }
         }
         Sprite::Lonllow => crate::bruntos::lonllow(p),
         Sprite::SoulTree => {

@@ -7,6 +7,7 @@
 //! Everything read here remembers where it came from: [`Origin`] is a file, a line and the Atlas's own words about it.
 
 mod daylight;
+mod houses;
 mod layout;
 mod looks;
 mod roads;
@@ -19,12 +20,13 @@ mod wind;
 mod world;
 
 pub use daylight::{Calendar, Heavens, Seen, Sky};
+pub use houses::{Habits, Houses, Where};
 pub use layout::{Exit, Frame, Layout, Origin, Part, Shape, Space, Spot};
 pub use looks::{Look, Looks, Quarters};
 pub use roads::{End, OffRoad, Path, Paths, Stage, TravelRules};
 pub use scenery::{Scenery, is_wet};
 pub use seasons::{Season, Seasons, Turn};
-pub use sides::{Chamber, Door, Dot, Floor, Join, Side, Sides};
+pub use sides::{Chamber, Door, Dot, Floor, Join, Measure, Side, Sides};
 pub use view::View;
 pub use weather::{Climate, HUNKS, Sort, Weather, Weathers, Zones};
 pub use wind::{Ground, Wind};

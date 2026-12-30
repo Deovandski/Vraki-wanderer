@@ -275,6 +275,10 @@
   "en": "Inside Sanbi Castle",
   "t": "सनबी क़िले के अंदर"
  },
+ "f215535a1c7f": {
+  "en": "The tall castle of red brick in Tolerideme, at the end of a street with white houses",
+  "t": "टॉलरिडीम का लाल ईंटों वाला ऊँचा क़िला, सफ़ेद घरों वाली सड़क के छोर पर"
+ },
  "f54bbd6a8e5b": {
   "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">GitHub issues</a>.",
   "t": "इस वेबसाइट पर न कुकीज़ हैं, न एनालिटिक्स, न विज्ञापन। यह GitHub Pages पर होस्ट है, इसलिए पेज भेजते समय <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> आपका IP पता देखता है। सवाल <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">GitHub इश्यू</a> में पूछें।"
@@ -282,9 +286,5 @@
  "f8c94a3b4b1e": {
   "en": "What it is",
   "t": "यह क्या है"
- },
- "fc0539d2ac3f": {
-  "en": "The tall castle of red brick in Tolerideme, at the end of a street with red roofs",
-  "t": "टॉलरिडीम का लाल ईंटों वाला ऊँचा क़िला, लाल छतों वाली सड़क के छोर पर"
  }
 }

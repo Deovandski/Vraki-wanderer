@@ -275,6 +275,10 @@
   "en": "Inside Sanbi Castle",
   "t": "Bên trong lâu đài Sanbi"
  },
+ "f215535a1c7f": {
+  "en": "The tall castle of red brick in Tolerideme, at the end of a street with white houses",
+  "t": "Lâu đài cao bằng gạch đỏ ở Tolerideme, cuối con đường có những ngôi nhà trắng"
+ },
  "f54bbd6a8e5b": {
   "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">GitHub issues</a>.",
   "t": "Trang web này không có cookie, không có phân tích và không có quảng cáo. Trang được lưu trữ trên GitHub Pages, nên <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> thấy địa chỉ IP của bạn khi gửi trang cho bạn. Có câu hỏi xin gửi vào <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">GitHub issues</a>."
@@ -282,9 +286,5 @@
  "f8c94a3b4b1e": {
   "en": "What it is",
   "t": "Đây là gì"
- },
- "fc0539d2ac3f": {
-  "en": "The tall castle of red brick in Tolerideme, at the end of a street with red roofs",
-  "t": "Lâu đài cao bằng gạch đỏ ở Tolerideme, cuối con đường có những mái nhà đỏ"
  }
 }

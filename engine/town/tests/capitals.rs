@@ -1,6 +1,6 @@
 //! The great buildings of the capitals stand where one sees them, and one can walk up to their doors.
 
-use atlas::{Layout, Looks, Scenery, Sides, View, WorldMap};
+use atlas::{Houses, Layout, Looks, Scenery, Sides, View, WorldMap};
 use town::{Country, Kind, Roof, Sight, Sprite, Stand, Thing, Town, raise};
 
 fn read(file: &str) -> String {
@@ -16,6 +16,7 @@ fn town(id: &str) -> Town {
             .unwrap()
             .names(),
         sides: Sides::read("sides", &read("drafts/sides.json")).unwrap(),
+        houses: Houses::read("houses", &read("models/houses.json")).unwrap(),
     };
     let layout = Layout::read(id, &read(&format!("drafts/layouts/{id}.json"))).unwrap();
     let view = View::read(id, &read(&format!("views/{id}.json"))).unwrap();

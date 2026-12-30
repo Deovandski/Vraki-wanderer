@@ -6,13 +6,16 @@
 //!
 //! A lot is named by its street, its side, its row and its number, and that name decides everything about it. When a
 //! street of the Atlas moves, its own houses move along and the rest of the city stays as it was.
+//!
+//! Where the Atlas says how a town builds (`style.rs`), its lots follow that: in line and all alike, or a bit out of line,
+//! wall to wall, and with so many floors.
 
 use crate::Dice;
 use crate::geometry::{V2, along, gap, length};
 use crate::ground::Kind;
 use crate::quarters::Quarters;
 use crate::raise::{Raising, Street};
-use crate::thing::{Building, Lot, SourceId, Stand, Thing};
+use crate::thing::{Building, Lot, SourceId, Stand, Thing, Wall};
 
 /// How far along a street a block goes, and the lane that ends it.
 const BLOCK: f32 = 62.0;
@@ -20,6 +23,9 @@ const LANE: f32 = 4.0;
 /// How deep a row of lots is, and how many rows go back from a street.
 const ROW: f32 = 10.5;
 const ROWS: u8 = 8;
+/// How many houses fill a row of a block where all are alike, and how deep those are.
+const ALIKE: f32 = 6.0;
+const ALIKE_DEEP: f32 = 9.0;
 /// The most lots a row of one block can have; a lot's number counts through all the blocks before it.
 const MOST_IN_BLOCK: u16 = 12;
 
@@ -52,6 +58,17 @@ pub(crate) fn fill(r: &mut Raising<'_>) {
     }
     for t in r.things.clone() {
         taken.take(r, [t.x, t.z], [t.w + 4.0, t.d.max(t.w * 0.2) + 4.0], t.turn);
+    }
+    if r.habits.strict.is_some() {
+        // Wall to wall, nobody would squeeze through to a dock: its way to the street stays free.
+        for p in &r.layout.places {
+            let at = r.plan.ground(p.at);
+            if let Some((street, ..)) = r.nearest_street(at) {
+                let (m, long) = (along(at, street, 0.5), gap(at, street));
+                let turn = (street[1] - at[1]).atan2(street[0] - at[0]);
+                taken.take(r, m, [long + 4.0, 5.0], turn);
+            }
+        }
     }
     let mut streets: Vec<Street> = r
         .streets
@@ -103,26 +120,55 @@ fn fill_row(
     for block in 0..(long / BLOCK).ceil() as u16 {
         let mut at = f32::from(block) * BLOCK + LANE / 2.0;
         let end = (at + BLOCK - LANE).min(long);
+        // The ground of the house before, which the next one may touch where they stand wall to wall.
+        let mut before: Vec<usize> = vec![];
         for n in 0..MOST_IN_BLOCK {
             let number = block * MOST_IN_BLOCK + n;
             let mut dice = family.numbered([i64::from(left), i64::from(row), i64::from(number)]);
-            let (w, d) = (dice.between(7.5, 11.5), dice.between(8.0, 9.6));
-            if at + w > end {
+            let (mut w, mut d) = (dice.between(7.5, 11.5), dice.between(8.0, 9.6));
+            let strict = r.habits.strict == Some(true);
+            if strict {
+                (w, d) = ((BLOCK - LANE) / ALIKE, ALIKE_DEEP);
+            }
+            // Six that are alike fill a block to the millimetre, but for the last bit of a number.
+            let slack = if strict { 0.01 } else { 0.0 };
+            if at + w > end + slack {
                 break;
             }
             let (on, way) = spot_on(&street.line, at + w / 2.0);
-            at += w + 0.6;
-            if !dice.chance(0.94 * full) {
-                continue; // a garden
-            }
-            let m = [on[0] - way[1] * off, on[1] + way[0] * off];
-            let turn = way[1].atan2(way[0]);
-            if !taken.free(r, m, [w, d], turn) {
+            let garden = !dice.chance(0.94 * full);
+            // What the Atlas tells has dice of its own, so that a town without it stays as it is.
+            let mut own = family.numbered([i64::from(left) + 2, i64::from(row), i64::from(number)]);
+            let mut m = [on[0] - way[1] * off, on[1] + way[0] * off];
+            let glued = own.chance(r.habits.glued(m));
+            at += w + if glued { 0.0 } else { 0.6 };
+            if garden && !(glued && own.chance(full)) {
+                before.clear();
                 continue;
+            }
+            let mut turn = way[1].atan2(way[0]);
+            if r.habits.strict == Some(false) {
+                // A bit out of line: a step back from the street, and where it touches nobody a little askew.
+                let back = own.between(-0.4, 1.4) * if left { -1.0 } else { 1.0 };
+                m = [m[0] - way[1] * back, m[1] + way[0] * back];
+                if !glued {
+                    turn += own.between(-0.07, 0.07);
+                }
+            }
+            if !taken.free(r, m, [w, d], turn, &before) {
+                before.clear();
+                continue;
+            }
+            before.clear();
+            if glued {
+                before.extend(cells(r, m, [w, d], turn).flatten());
             }
             taken.take(r, m, [w, d], turn);
             pave_around(r, m, [w, d], turn);
             let mut floors = if row < 3 && dice.chance(0.3) { 2 } else { 1 };
+            if let Some(told) = r.habits.storeys(m, &mut own) {
+                floors = told;
+            }
             if r.plan.terraces.is_some() {
                 floors += 1; // "Tall, boarded" (the Atlas's `towerHouse`): there is little room on a step.
             }
@@ -132,8 +178,18 @@ fn fill_row(
                 roof: quarters
                     .as_ref()
                     .and_then(|q| q.roof(m, r.roofs[0], &mut dice))
-                    .unwrap_or_else(|| *dice.pick(&r.roofs)),
-                wall: r.wall(&mut dice),
+                    .unwrap_or_else(|| {
+                        if strict {
+                            r.roofs[0]
+                        } else {
+                            *dice.pick(&r.roofs)
+                        }
+                    }),
+                wall: if strict {
+                    Wall::White
+                } else {
+                    r.wall(&mut dice)
+                },
                 door: if to_street != left { 0 } else { 2 },
                 floors,
                 stilts: false,
@@ -216,8 +272,9 @@ fn cells(r: &Raising<'_>, m: V2, [w, d]: V2, turn: f32) -> impl Iterator<Item = 
 }
 
 impl Taken {
-    fn free(&self, r: &Raising<'_>, m: V2, size: V2, turn: f32) -> bool {
-        cells(r, m, size, turn).all(|i| i.is_some_and(|i| !self.0[i]))
+    /// Is its ground free, but for what the house before it has?
+    fn free(&self, r: &Raising<'_>, m: V2, size: V2, turn: f32, before: &[usize]) -> bool {
+        cells(r, m, size, turn).all(|i| i.is_some_and(|i| !self.0[i] || before.contains(&i)))
     }
 
     fn take(&mut self, r: &Raising<'_>, m: V2, size: V2, turn: f32) {

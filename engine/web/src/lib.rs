@@ -5,8 +5,8 @@ mod debug;
 mod gl;
 
 use atlas::{
-    Calendar, Climate, Ground, Layout, Looks, Scenery, Season, Seasons, Sides, Sky, Sort, Turn,
-    View, Weather, Weathers, Wind,
+    Calendar, Climate, Ground, Houses, Layout, Looks, Scenery, Season, Seasons, Sides, Sky, Sort,
+    Turn, View, Weather, Weathers, Wind,
 };
 use gl::GlPainter;
 use look::{Air, Camera, Dress, LINES, Light, Mesh, Scene, textures};
@@ -61,6 +61,7 @@ struct Heavens {
     calendar: Calendar,
     names: HashMap<String, String>,
     sides: Sides,
+    houses: Houses,
     metres_per_pixel: f64,
     weathers: Weathers,
     ground: Ground,
@@ -111,6 +112,7 @@ impl Wanderer {
                 looks: Looks::read("drafts/pixel.json", looks).map_err(words)?,
                 names: std::mem::take(&mut heavens.names),
                 sides: std::mem::take(&mut heavens.sides),
+                houses: std::mem::take(&mut heavens.houses),
             },
             heavens,
             scene: None,

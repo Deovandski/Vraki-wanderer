@@ -275,6 +275,10 @@
   "en": "Inside Sanbi Castle",
   "t": "Di dalam Istana Sanbi"
  },
+ "f215535a1c7f": {
+  "en": "The tall castle of red brick in Tolerideme, at the end of a street with white houses",
+  "t": "Istana tinggi daripada bata merah di Tolerideme, di hujung jalan berumah putih"
+ },
  "f54bbd6a8e5b": {
   "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">GitHub issues</a>.",
   "t": "Laman web ini tiada kuki, tiada analitik dan tiada iklan. Ia dihoskan di GitHub Pages, jadi <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> melihat alamat IP anda apabila menghantar halaman kepada anda. Soalan boleh dihantar ke <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">isu GitHub</a>."
@@ -282,9 +286,5 @@
  "f8c94a3b4b1e": {
   "en": "What it is",
   "t": "Apakah ini"
- },
- "fc0539d2ac3f": {
-  "en": "The tall castle of red brick in Tolerideme, at the end of a street with red roofs",
-  "t": "Istana tinggi daripada bata merah di Tolerideme, di hujung jalan berbumbung merah"
  }
 }

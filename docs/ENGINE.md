@@ -49,6 +49,20 @@ Most places of a layout become an ordinary building of a fitting size. The ones 
 
 The Atlas draws such a building many times larger than its scale, so that it can be seen on a map, and ends the streets at the edge of the drawing. In metres that left an empty field around Forway's palace, so its streets go on here until they meet the yard.
 
+## How a city's houses stand
+
+The Atlas has only a city's major roads, and which rules its houses follow (`models/houses.json`, read by `atlas::Houses`). `town/src/city.rs` fills the blocks between the roads by them, and `town/src/style.rs` says what is true at a spot: in line and all alike, or a bit out of line; wall to wall, or with a gap; and how many floors.
+
+- **Sanbi** has houses of three floors, wall to wall, near its castle. Farther out they go down to one or two, with gaps between them. None stands quite in line.
+- **Tolerideme** has rows of houses of five floors that touch each other to the millimetre, six to a block, with the same roof and the same white wall.
+- **Every other city** has one rule until the Atlas has a line about it: 0.6 metres between two houses, and one floor or two.
+
+![Before on the left, now on the right: Sanbi around its castle, Tolerideme from above, and the start of a walk in Tolerideme](pictures/houses.png)
+
+A fact that is true "near" a place is true for all houses within 150 metres of it, for none past 520, and in between for ever fewer, so that no line shows. An inn or another named house has as many floors as its neighbours. `town/tests/sanbi.rs` holds both towns to this.
+
+A wall of five floors is as cheap to paint as one of a single floor: it is one piece with its texture repeated, except around the door.
+
 ## The light
 
 `atlas::Sky` tells where the sun and the moon stand over a spot of the world at a moment, by the Atlas's own rules. `look::Light` makes the colours of the sky, the haze and everything else from that. The night has the green of the moon: [decision 8](decisions/08-the-sky-is-the-atlass.md).
@@ -328,13 +342,13 @@ Inns and hostels have stairs in the corner behind the hearth, up to where the gu
 
 A lighthouse has a door on the side of the street, and its stairs lead to the gallery around the lamp, 22 metres up (`town/src/lookouts.rs`). The gallery is a room beside the town, like every floor over the ground, so the walker stays on flat ground and can't walk off the edge. Only the eyes are elsewhere: `Town::sees_from` and `Town::height` put them over the lighthouse, and from there they see the town and not the room, twice as far as from the street. ![From the lighthouses](pictures/lookouts.png)
 
-The three towers of Sanbi Castle have a walk around their upper half, 14 metres up, with stairs from their highest floor. Forway's palace has a terrace, 9 metres up, with a door from its third floor, because the Atlas keeps the floors over that for staff. Both are a `Roof` of their building (`town/src/insides.rs`). The buildings have rooms of their own right under them, so what one sees goes by the eyes and not by the spot: `Town::room_around` knows no room for eyes that high.
+The three towers of Sanbi Castle have a walk around their upper half, with stairs from their highest floor. Forway's palace has a terrace, 9 metres up, with a door from its third floor, because the Atlas keeps the floors over that for staff. Both are a `Roof` of their building (`town/src/insides.rs`). The buildings have rooms of their own right under them, so what one sees goes by the eyes and not by the spot: `Town::room_around` knows no room for eyes that high.
 
 ![From the southeast tower, the south tower, and the terrace of Forway's palace](pictures/towers.png)
 
 ## Inside the great buildings
 
-The embassies, Forway's palace, Sanbi Castle with its three towers and Tolerideme's castle have their floors from the Atlas (`drafts/sides.json`, read by `atlas::Sides` and raised by `town/src/insides.rs`). Sanbi Castle's are plans from above, after Deovandski's own, so every room, doorway and front door is where he drew it. The others are cut open from the side: the Atlas says which floors there are and what stands on each, and how far to the right, and this engine picks how far to the back.
+The embassies, Forway's palace, Sanbi Castle with its three towers and Tolerideme's castle have their floors from the Atlas (`drafts/sides.json`, read by `atlas::Sides` and raised by `town/src/insides.rs`). Sanbi Castle's are plans from above, after Deovandski's own, so every room, doorway and front door is where he drew it. How large it is comes from `measures` in the same file: the house is 40 metres long (Deovandski, 2026-12-30), and `town/src/castle.rs` works out everything else from that. The others are cut open from the side: the Atlas says which floors there are and what stands on each, and how far to the right, and this engine picks how far to the back.
 
 The ground floor lies in its building. The floors over it lie beside the town, out of sight, and the stairs are passages. `Town::really_at` says where somebody on such a floor really is, for the map and the debug screen. A floor that the Atlas keeps for staff has no stairs to it.
 

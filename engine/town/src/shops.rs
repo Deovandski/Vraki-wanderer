@@ -2,6 +2,7 @@
 //! sold there. Which kinds there are, their colours and the picture on the board come from the Atlas (`shops/shops.json`),
 //! and so does the spot of each. How large the awning and the board are, is this engine's.
 
+use crate::folk::Build;
 use crate::geometry::V2;
 use crate::people::{LOOKS, Person};
 use crate::raise::Raising;
@@ -78,6 +79,7 @@ impl Raising<'_> {
                     look: (dice.roll() * f32::from(LOOKS)) as u8,
                     step: false,
                     stays: true,
+                    build: Build::default(),
                 },
                 hours: [7.0, 19.0],
             });

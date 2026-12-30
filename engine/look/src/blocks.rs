@@ -132,6 +132,7 @@ fn block(out: &mut Model, s: &Slice, hangs: bool) {
                 way,
                 colour: s.colour(),
                 glows: s.glows(),
+                paint: 0,
             });
         }
     };

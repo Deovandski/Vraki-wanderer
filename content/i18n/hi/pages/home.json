@@ -35,6 +35,10 @@
   "en": "Walk through the towns of Vraki",
   "t": "व्राकी के शहरों में घूमें"
  },
+ "1f721ed570a9": {
+  "en": "A Darfaries in Gandew",
+  "t": "गैंड्यू में एक डारफ़ेरीज़"
+ },
  "200d475f6871": {
   "en": "A waterfall that comes down a cliff higher than one can see, behind red roofs and a tree with pink leaves",
   "t": "इतनी ऊँची चट्टान से गिरता झरना कि उसका सिरा नहीं दिखता, सामने लाल छतें और गुलाबी पत्तों वाला एक पेड़"
@@ -43,6 +47,10 @@
   "en": "Lonida Stadium in Forway",
   "t": "फ़ॉरवे का लोनिडा स्टेडियम"
  },
+ "20f107fe4ba5": {
+  "en": "A tall Darfaries in a red robe behind the counter of an inn in Gandew",
+  "t": "गैंड्यू की एक सराय के काउंटर के पीछे लाल चोगे में एक लंबे डारफ़ेरीज़"
+ },
  "2452ac676c7b": {
   "en": "Inside Gandew's mountain",
   "t": "गैंड्यू पर्वत के अंदर"
@@ -50,6 +58,10 @@
  "299b04f71055": {
   "en": "Walk through Sanbi",
   "t": "सनबी में घूमें"
+ },
+ "2c3083f4e11e": {
+  "en": "Sanbi's guards",
+  "t": "सनबी के पहरेदार"
  },
  "34757c4b6f38": {
   "en": "What you can see",
@@ -99,6 +111,10 @@
   "en": "<strong>It keeps Vraki's time.</strong> The date, the weather, the moon and the season are the ones that Vraki Atlas shows for today. Press N in the walk for the next season.",
   "t": "<strong>यह व्राकी के समय पर चलता है।</strong> तारीख़, मौसम, चाँद और ऋतु वही हैं जो Vraki Atlas आज के लिए दिखाता है। अगली ऋतु के लिए सैर में N दबाएँ।"
  },
+ "4db7664f85bb": {
+  "en": "Two guards in blue, with helmets and bows, at the gate of Sanbi Castle",
+  "t": "सनबी क़िले के फाटक पर नीले कपड़ों में दो पहरेदार, हेलमेट और धनुष के साथ"
+ },
  "4df02cc740c3": {
   "en": "To open without a connection, the site saves copies of the pages you visit, with their styles and scripts, in your browser's storage. Images are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.",
   "t": "बिना इंटरनेट के खुलने के लिए, साइट आपके देखे गए पेजों की कॉपी, उनकी स्टाइल और स्क्रिप्ट के साथ, आपके ब्राउज़र के स्टोरेज में रखती है। तस्वीरें कभी नहीं सहेजी जातीं। कॉपी आपके डिवाइस पर रहती हैं और कहीं नहीं भेजी जातीं; साइट का डेटा मिटाने से वे हट जाती हैं।"
@@ -130,6 +146,10 @@
  "621aeee3bb59": {
   "en": "The Finger Cake Factory of Waterfall",
   "t": "वॉटरफ़ॉल का फ़िंगर केक कारख़ाना"
+ },
+ "646b18e33898": {
+  "en": "Wozefaries in Flatland",
+  "t": "फ़्लैटलैंड में वोज़फ़ेरीज़"
  },
  "657f5fbca20b": {
   "en": "A long house behind a fence with the sign of a pot, pupils in front of a teacher, and pots that steam over fires",
@@ -198,6 +218,10 @@
  "9ba3ae53f81e": {
   "en": "Fall in Freeish",
   "t": "फ़्रीइश में पतझड़"
+ },
+ "9d0d1028d043": {
+  "en": "Two Wozefaries with yellow and violet hair on a street of Flatland, between white houses with straw-colored roofs",
+  "t": "फ़्लैटलैंड की एक सड़क पर पीले और बैंगनी बालों वाले दो वोज़फ़ेरीज़, भूसे के रंग की छतों वाले सफ़ेद घरों के बीच"
  },
  "9fa57b8c77d2": {
   "en": "A gate with a banner that shows a tub between two balls. Behind it people sit in a steaming hot spring",

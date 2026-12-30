@@ -6,8 +6,10 @@ use crate::chart::Chart;
 use crate::crossings::Route;
 use crate::dice::Drift;
 use crate::falls;
+use crate::folk::Populace;
 use crate::geometry::{V2, gap, inside, middle, nearest_on, walk};
 use crate::ground::{Ground, Kind, distances};
+use crate::guards::{self, Patrol};
 use crate::line::{self, Line};
 use crate::models::{self, Shape, Standing};
 use crate::outside::Outside;
@@ -24,8 +26,8 @@ use crate::{
     stings, terraces,
 };
 use atlas::{
-    Creatures, Front, Houses, Layout, Look, Looks, Origin, Part, Refused, Rows, Scenery, Shops,
-    Sides, Surface, Things, View,
+    Creatures, Folk, Front, Houses, Layout, Look, Looks, Origin, Part, Refused, Rows, Scenery,
+    Shops, Sides, Surface, Things, View,
 };
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -51,6 +53,8 @@ pub struct Country {
     pub rows: Rows,
     /// The creatures that have a model.
     pub creatures: Creatures,
+    /// Who lives where, and what they look like.
+    pub folk: Folk,
     /// The models that are loaded, by their ids.
     pub models: HashMap<String, Arc<Shape>>,
 }
@@ -138,6 +142,16 @@ pub struct Town {
     pub(crate) regulars: Vec<crate::taverns::Regular>,
     /// The guards who stand somewhere at every hour.
     pub(crate) posts: Vec<Person>,
+    /// The groups of them that walk the streets.
+    pub(crate) patrols: Vec<Patrol>,
+    /// Who lives here.
+    pub(crate) folk: Populace,
+    /// The ids of the models that they need, by the number in [`crate::Guise::body`].
+    pub bodies: Vec<String>,
+    /// Which day it is. Patrols come by on one day and not on another.
+    pub today: i64,
+    /// Dice for whoever stands somewhere.
+    pub(crate) names: Dice,
     /// Who comes to an arena.
     pub(crate) crowd: Vec<Guest>,
     /// Are they there in every season, and not only in summer?
@@ -1959,6 +1973,34 @@ impl Raising<'_> {
             }
         });
         let paths = streets.chain(squares).collect();
+        let mut paths: Vec<Path> = paths;
+        let folk = Populace::of(self.country, &layout.id);
+        if paths.is_empty() && folk.lives {
+            // A place without a street: its people go around their houses.
+            let homes = spots
+                .iter()
+                .filter(|m| ["landmark", "tribe-hut"].contains(&m.kind.as_str()));
+            paths.extend(homes.filter_map(|m| {
+                let house = self.things.iter().find(|t| t.source == m.source)?;
+                let far = house.w.hypot(house.d) / 2.0 + 4.0;
+                let family = self.dice(&format!("{}/people", m.id));
+                Some(Path {
+                    apart: 12.0,
+                    ..Path::around([house.x, house.z], far, family)
+                })
+            }));
+        }
+        let mut posts = std::mem::take(&mut self.posts);
+        // Forway's guards before the pipe of its sewer.
+        if let Some(watch) = folk.watches.first() {
+            let mut dice = self.dice("guards/end-lake");
+            for p in &mut posts {
+                p.build = folk.guard(watch, &mut dice);
+            }
+        }
+        posts.extend(guards::posted(&self, &folk, &spots, &exits, &solids));
+        let names = self.dice("folk");
+        let patrols = guards::patrols(&self, &folk, &paths, posts.len());
         let swarms = stings::swarms(&self);
         let beaches = roundies::beaches(&self, &spots, &solids);
         let exits = exits
@@ -2004,7 +2046,12 @@ impl Raising<'_> {
             bathers: self.bathers,
             visitors: self.visitors,
             regulars: self.regulars,
-            posts: self.posts,
+            posts,
+            patrols,
+            bodies: folk.bodies.clone(),
+            folk,
+            names,
+            today: 0,
             crowd: self.crowd,
             bathes_all_year: self.bathes_all_year,
             beaches,

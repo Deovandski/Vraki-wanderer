@@ -9,6 +9,7 @@
 
 use crate::animals::part;
 use crate::dice::Dice;
+use crate::folk::Build;
 use crate::geometry::{V2, along, gap};
 use crate::ground::Kind;
 use crate::passage::Passage;
@@ -242,6 +243,7 @@ impl Raising<'_> {
                     look: (dice.roll() * f32::from(LOOKS)) as u8,
                     step: false,
                     stays: true,
+                    build: Build::default(),
                 });
             }
         }
@@ -267,7 +269,10 @@ impl Town {
         let open = summer || self.bathes_all_year;
         if room.is_none() && open && (9.0..23.0).contains(&hour) {
             let near = |p: &&Person| gap(p.at, from) < far;
-            self.bathers.iter().filter(near).copied().collect()
+            {
+                let near = self.bathers.iter().filter(near);
+                near.map(|p| self.known(*p)).collect()
+            }
         } else {
             vec![]
         }

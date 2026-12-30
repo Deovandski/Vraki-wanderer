@@ -29,6 +29,15 @@ pub fn pack(atlas: &Path, to: &Path) -> Result<(), String> {
         if !models.is_empty() {
             place["models"] = json!(models);
         }
+        let folk: Vec<&Listed> = r
+            .town
+            .iter()
+            .flat_map(|t| &t.bodies)
+            .filter_map(|id| files.index().of(id))
+            .collect();
+        if !folk.is_empty() {
+            place["folk"] = json!(folk);
+        }
         (place, findings::see(id, &r))
     })?;
     let (mut places, mut seen) = (BTreeMap::new(), BTreeMap::new());
@@ -96,6 +105,7 @@ pub fn pack(atlas: &Path, to: &Path) -> Result<(), String> {
         "things": files.things(),
         "rows": files.rows(),
         "creatures": files.creatures(),
+        "folk": files.folk(),
         "metres_per_pixel": world.metres_per_pixel(),
     });
     write(to, "country.json", &country)?;

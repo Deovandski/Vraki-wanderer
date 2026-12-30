@@ -1,5 +1,6 @@
 //! Two great houses: the hall that Triangle City is built around, and the homestead of Forway's White Bell.
 
+use crate::folk::Build;
 use crate::geometry::V2;
 use crate::ground::Kind;
 use crate::people::{LOOKS, Person};
@@ -60,6 +61,7 @@ impl Raising<'_> {
                 look: (dice.roll() * f32::from(LOOKS)) as u8,
                 step: false,
                 stays: true,
+                build: Build::default(),
             });
         }
         beside(at, turn, 0.0, -near - 4.0)

@@ -35,6 +35,10 @@
   "en": "Walk through the towns of Vraki",
   "t": "브라키의 도시를 걸어 보세요"
  },
+ "1f721ed570a9": {
+  "en": "A Darfaries in Gandew",
+  "t": "간듀의 다르파리에스"
+ },
  "200d475f6871": {
   "en": "A waterfall that comes down a cliff higher than one can see, behind red roofs and a tree with pink leaves",
   "t": "꼭대기가 보이지 않을 만큼 높은 절벽에서 떨어지는 폭포, 그 앞의 빨간 지붕들과 분홍 잎 나무"
@@ -43,6 +47,10 @@
   "en": "Lonida Stadium in Forway",
   "t": "포웨이의 로니다 경기장"
  },
+ "20f107fe4ba5": {
+  "en": "A tall Darfaries in a red robe behind the counter of an inn in Gandew",
+  "t": "간듀의 여관 카운터 뒤에 선, 붉은 로브를 입은 키 큰 다르파리에스"
+ },
  "2452ac676c7b": {
   "en": "Inside Gandew's mountain",
   "t": "간듀의 산속"
@@ -50,6 +58,10 @@
  "299b04f71055": {
   "en": "Walk through Sanbi",
   "t": "산비 걷기"
+ },
+ "2c3083f4e11e": {
+  "en": "Sanbi's guards",
+  "t": "산비의 경비병"
  },
  "34757c4b6f38": {
   "en": "What you can see",
@@ -99,6 +111,10 @@
   "en": "<strong>It keeps Vraki's time.</strong> The date, the weather, the moon and the season are the ones that Vraki Atlas shows for today. Press N in the walk for the next season.",
   "t": "<strong>브라키의 시간을 따릅니다.</strong> 날짜, 날씨, 달, 계절은 Vraki Atlas가 오늘로 보여 주는 것과 같습니다. 산책 중에 N을 누르면 다음 계절로 넘어갑니다."
  },
+ "4db7664f85bb": {
+  "en": "Two guards in blue, with helmets and bows, at the gate of Sanbi Castle",
+  "t": "산비 성 문 앞에 선, 투구를 쓰고 활을 멘 파란 옷의 경비병 두 명"
+ },
  "4df02cc740c3": {
   "en": "To open without a connection, the site saves copies of the pages you visit, with their styles and scripts, in your browser's storage. Images are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.",
   "t": "인터넷 연결 없이도 열 수 있도록, 이 사이트는 방문한 페이지의 사본을 스타일, 스크립트와 함께 브라우저 저장소에 보관합니다. 이미지는 절대 저장하지 않습니다. 사본은 여러분의 기기에 남고 어디에도 전송되지 않으며, 사이트 데이터를 지우면 삭제됩니다."
@@ -130,6 +146,10 @@
  "621aeee3bb59": {
   "en": "The Finger Cake Factory of Waterfall",
   "t": "워터폴의 핑거 케이크 공장"
+ },
+ "646b18e33898": {
+  "en": "Wozefaries in Flatland",
+  "t": "플랫랜드의 워제파리에스"
  },
  "657f5fbca20b": {
   "en": "A long house behind a fence with the sign of a pot, pupils in front of a teacher, and pots that steam over fires",
@@ -198,6 +218,10 @@
  "9ba3ae53f81e": {
   "en": "Fall in Freeish",
   "t": "프리이시의 가을"
+ },
+ "9d0d1028d043": {
+  "en": "Two Wozefaries with yellow and violet hair on a street of Flatland, between white houses with straw-colored roofs",
+  "t": "밀짚색 지붕의 하얀 집들 사이로 난 플랫랜드 거리의, 노란 머리와 보라색 머리를 한 워제파리에스 두 명"
  },
  "9fa57b8c77d2": {
   "en": "A gate with a banner that shows a tub between two balls. Behind it people sit in a steaming hot spring",

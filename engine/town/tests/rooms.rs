@@ -31,6 +31,7 @@ fn raise_all() -> Vec<Town> {
         houses: Houses::read("houses", &text("models/houses.json")).unwrap(),
         shops: Shops::read("shops", &text("shops/shops.json")).unwrap(),
         rows: Rows::read("rows", &text("models/made/street-lamps.json")).unwrap(),
+        folk: atlas::Folk::read("folk", &text("models/made/folk.json")).unwrap(),
         creatures: Creatures::read("creatures", &text("models/creatures.json")).unwrap(),
         things: HashMap::new(),
         models: HashMap::new(),

@@ -35,6 +35,10 @@
   "en": "Walk through the towns of Vraki",
   "t": "تجوّل في مدن فراكي"
  },
+ "1f721ed570a9": {
+  "en": "A Darfaries in Gandew",
+  "t": "أحد أفراد دارفاريس في غانديو"
+ },
  "200d475f6871": {
   "en": "A waterfall that comes down a cliff higher than one can see, behind red roofs and a tree with pink leaves",
   "t": "شلال ينزل من جرف أعلى من أن تُرى قمته، خلف أسطح حمراء وشجرة أوراقها وردية"
@@ -43,6 +47,10 @@
   "en": "Lonida Stadium in Forway",
   "t": "ملعب لونيدا في فورواي"
  },
+ "20f107fe4ba5": {
+  "en": "A tall Darfaries in a red robe behind the counter of an inn in Gandew",
+  "t": "أحد أفراد دارفاريس، طويل القامة وبرداء أحمر، خلف منضدة نُزُل في غانديو"
+ },
  "2452ac676c7b": {
   "en": "Inside Gandew's mountain",
   "t": "داخل جبل غانديو"
@@ -50,6 +58,10 @@
  "299b04f71055": {
   "en": "Walk through Sanbi",
   "t": "تجوّل في سانبي"
+ },
+ "2c3083f4e11e": {
+  "en": "Sanbi's guards",
+  "t": "حراس سانبي"
  },
  "34757c4b6f38": {
   "en": "What you can see",
@@ -99,6 +111,10 @@
   "en": "<strong>It keeps Vraki's time.</strong> The date, the weather, the moon and the season are the ones that Vraki Atlas shows for today. Press N in the walk for the next season.",
   "t": "<strong>تتبع توقيت فراكي.</strong> التاريخ والطقس والقمر والفصل هي نفسها التي يعرضها Vraki Atlas لهذا اليوم. اضغط N أثناء الجولة للانتقال إلى الفصل التالي."
  },
+ "4db7664f85bb": {
+  "en": "Two guards in blue, with helmets and bows, at the gate of Sanbi Castle",
+  "t": "حارسان بالزي الأزرق، بخوذتين وقوسين، عند بوابة قلعة سانبي"
+ },
  "4df02cc740c3": {
   "en": "To open without a connection, the site saves copies of the pages you visit, with their styles and scripts, in your browser's storage. Images are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.",
   "t": "ليفتح الموقع دون اتصال، يحفظ نسخًا من الصفحات التي تزورها، مع أنماطها ونصوصها البرمجية، في مساحة تخزين متصفحك. لا تُحفظ الصور أبدًا. تبقى النسخ على جهازك ولا تُرسل إلى أي مكان، ومسح بيانات الموقع يحذفها."
@@ -130,6 +146,10 @@
  "621aeee3bb59": {
   "en": "The Finger Cake Factory of Waterfall",
   "t": "مصنع كعكة الأصابع في ووترفول"
+ },
+ "646b18e33898": {
+  "en": "Wozefaries in Flatland",
+  "t": "ووزيفاريس في فلاتلاند"
  },
  "657f5fbca20b": {
   "en": "A long house behind a fence with the sign of a pot, pupils in front of a teacher, and pots that steam over fires",
@@ -198,6 +218,10 @@
  "9ba3ae53f81e": {
   "en": "Fall in Freeish",
   "t": "الخريف في فريئيش"
+ },
+ "9d0d1028d043": {
+  "en": "Two Wozefaries with yellow and violet hair on a street of Flatland, between white houses with straw-colored roofs",
+  "t": "اثنان من ووزيفاريس بشعر أصفر وبنفسجي في أحد شوارع فلاتلاند، بين بيوت بيضاء بأسقف بلون القش"
  },
  "9fa57b8c77d2": {
   "en": "A gate with a banner that shows a tub between two balls. Behind it people sit in a steaming hot spring",

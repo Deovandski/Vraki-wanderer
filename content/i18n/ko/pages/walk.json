@@ -39,6 +39,10 @@
   "en": "Up <kbd class=\"with-keys\">Space</kbd>",
   "t": "위로 <kbd class=\"with-keys\">Space</kbd>"
  },
+ "550788d74f70": {
+  "en": "Sends about 1150 KB when you press it.",
+  "t": "누르면 약 1150 KB를 전송합니다."
+ },
  "573dd2c2ed95": {
   "en": "Mouse",
   "t": "마우스"
@@ -70,10 +74,6 @@
  "747bcc37b96a": {
   "en": "Walk through Vraki",
   "t": "브라키 걷기"
- },
- "7b458ccb01d2": {
-  "en": "Sends about 980 KB when you press it.",
-  "t": "누르면 약 980 KB를 전송합니다."
  },
  "801c31f12382": {
   "en": "Menu <kbd class=\"with-keys\">Esc</kbd>",

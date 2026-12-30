@@ -63,7 +63,8 @@ Only what the walk would otherwise make up. The Atlas decides whether, where and
 | **Where Sanbi's metres are** | Things at an `at` are in the units of the layout. For Sanbi those are 2.6 m by its file and 26.9 m by its travel times ([issue 92](https://github.com/Deovandski/vraki-atlas/issues/92)) |
 | **How high the castle's wall and gate are** | About 3.7 m by the gate, measured in Vol 2, picture 2_2. The walk takes one floor for the wall, 4 m, and one and a half for the gate |
 | **What moves** | Water that falls, a cog that turns. The walk can go by the material `water`, and has no word for the rest |
-| **Who is there, and when** | Opening hours, guards, animals, and how busy a street is: `rules.json` has them all |
+| **Who is there, and when** | Opening hours, animals, and how busy a street is: `rules.json` has them all. Races and guards are there since pull request 110 |
+| **A body for humans** | Every other race has a model. Humans are still this engine's flat figure, and they stand out beside the others |
 
 ## Two places in Sanbi that show the gap
 
@@ -116,7 +117,7 @@ Deovandski, 2026-12-30: "the houses seem to be just randomly spread, but that's 
 
 ![Houses in this engine's sizes on the left, and in the Atlas's on the right: Sanbi and Tolerideme from above](pictures/house-sizes.png)
 
-A house that a layout draws keeps its size from there. In Tolerideme's villages those are about 10 by 7 m, and `houses.json` says 5 to 6 by 4.5 to 6. The roads between the Atlas's major ones are still this engine's, and so are the one roof and the one wall that all houses of Tolerideme have. An inn or another named house without floors of its own gets those of its neighbours. Other towns stay as they were until the Atlas has a line about them: `models/houses.json` is all that has to change.
+A house that a layout draws keeps its size from there. In Tolerideme's villages those are 5 to 6 m wide since pull request 111, as `houses.json` says. The roads between the Atlas's major ones are still this engine's, and so are the one roof and the one wall that all houses of Tolerideme have. An inn or another named house without floors of its own gets those of its neighbours. Other towns stay as they were until the Atlas has a line about them: `models/houses.json` is all that has to change.
 
 ## In which order
 

@@ -158,6 +158,7 @@ class Walk {
     $('map-title').textContent = nameOf(place);
     stage.dataset.state = 'walking';
     this.walking = true;
+    void this.meet(place);
     this.last = 0;
     this.fit();
     stage.focus({ preventScroll: true });
@@ -276,6 +277,15 @@ class Walk {
     for (const b of ['winga', 'menu-winga']) $(b).setAttribute('aria-pressed', String(on));
     for (const b of ['up', 'down']) $(b).hidden = !on;
     if (!on) this.controls.climbing = 0;
+  }
+
+  /** Fetches whoever lives here and isn't a human, and the guards. They come after the town: until then all look human. */
+  private async meet(place: Place): Promise<void> {
+    try {
+      for (const [id, light] of await library.folk(place)) this.wanderer.meet(id, light);
+    } catch (why) {
+      this.debug.notes.set('people missing', String(why));
+    }
   }
 
   /** Fetches the Big Winga, once. It comes after the first town, so nobody waits for it. Without it one stays on the ground. */

@@ -7,6 +7,7 @@
 //! How many there are, and that they go up and down one street or around one square, is this engine's own rule.
 
 use crate::dice::Dice;
+use crate::folk::{Build, STRIDE};
 use crate::geometry::{V2, along, gap, length};
 use crate::raise::{BODY, Town};
 
@@ -131,12 +132,23 @@ pub struct Person {
     pub step: bool,
     /// Do they stay where they are, like an innkeeper?
     pub stays: bool,
+    /// How tall they are, and what race.
+    pub build: Build,
+}
+
+impl Person {
+    /// Which foot is in front after so many metres.
+    pub(crate) fn foot(gone: f32) -> bool {
+        (gone / STRIDE) as i64 % 2 == 0
+    }
 }
 
 /// How many looks there are.
 pub const LOOKS: u8 = 6;
-/// How long a step is.
-const STRIDE: f32 = 0.7;
+/// The dice for what somebody looks like, and those of somebody who stands.
+const FOLK: i64 = 6;
+/// Nobody indoors is taller than this: the rooms of this engine are 2.9 metres high.
+const INDOORS: f32 = 2.75;
 
 /// How many of a town's people are out at an hour of the day, from 0 to 1: few at night, most by day.
 pub(crate) fn out(hour: f32) -> f32 {
@@ -150,7 +162,15 @@ impl Town {
     pub fn people(&self, at: V2, far: f32, seconds: f64, hour: f32) -> Vec<Person> {
         let (from, room) = self.eyes(at);
         if let Some(room) = room {
-            return self.rooms[room].people.clone();
+            let people = self.rooms[room].people.iter();
+            return people
+                .map(|p| {
+                    let mut p = self.known(*p);
+                    p.build.high = p.build.high.min(INDOORS);
+                    p.build.lift = p.build.lift.min(INDOORS - p.build.high);
+                    p
+                })
+                .collect();
         }
         let mut found = vec![];
         let awake = out(hour);
@@ -158,7 +178,9 @@ impl Town {
             if !near(&p.line, from, far) {
                 continue;
             }
-            for w in (0..p.count(p.apart)).filter_map(|n| p.walker(n, PERSON, seconds, awake)) {
+            let all = (0..p.count(p.apart))
+                .filter_map(|n| Some((n, p.walker(n, PERSON, seconds, awake)?)));
+            for (n, w) in all {
                 if gap(w.at, from) < far
                     && self.ground.at(w.at[0], w.at[1]).walkable()
                     && self.solids.clear(w.at, BODY)
@@ -167,19 +189,32 @@ impl Town {
                         at: w.at,
                         way: w.way,
                         look: (w.look * f32::from(LOOKS)) as u8,
-                        step: (w.gone / STRIDE) as i64 % 2 == 0,
+                        step: Person::foot(w.gone),
                         stays: false,
+                        build: self
+                            .folk
+                            .build(&mut p.family.numbered([n, FOLK, 0]))
+                            .gone(w.gone),
                     });
                 }
             }
         }
         let there = (self.visitors.len() as f32 * awake).round() as usize;
         let visitors = self.visitors.iter().take(there);
-        found.extend(visitors.filter(|p| gap(p.at, from) < far));
+        let visitors = visitors.filter(|p| gap(p.at, from) < far);
+        found.extend(visitors.map(|p| self.known(*p)));
         let regulars = self.regulars.iter().filter(|r| r.there(hour));
-        found.extend(regulars.map(|r| r.who).filter(|p| gap(p.at, from) < far));
-        found.extend(self.guards(from, far, seconds));
+        let regulars = regulars.map(|r| r.who).filter(|p| gap(p.at, from) < far);
+        found.extend(regulars.map(|p| self.known(p)));
+        found.extend(self.guards(from, far, seconds, hour));
         found
+    }
+
+    /// Somebody who stands somewhere, as who they are: the same person at every visit.
+    pub(crate) fn known(&self, p: Person) -> Person {
+        let [x, z] = p.at.map(|v| (v * 10.0).round() as i64);
+        let build = self.folk.build(&mut self.names.numbered([x, z, FOLK]));
+        Person { build, ..p }
     }
 }
 

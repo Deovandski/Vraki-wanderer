@@ -39,6 +39,10 @@
   "en": "Up <kbd class=\"with-keys\">Space</kbd>",
   "t": "上へ <kbd class=\"with-keys\">Space</kbd>"
  },
+ "550788d74f70": {
+  "en": "Sends about 1150 KB when you press it.",
+  "t": "押すと約 1150 KB を受信します。"
+ },
  "573dd2c2ed95": {
   "en": "Mouse",
   "t": "マウス"
@@ -70,10 +74,6 @@
  "747bcc37b96a": {
   "en": "Walk through Vraki",
   "t": "ヴラキを歩く"
- },
- "7b458ccb01d2": {
-  "en": "Sends about 980 KB when you press it.",
-  "t": "押すと約 980 KB を受信します。"
  },
  "801c31f12382": {
   "en": "Menu <kbd class=\"with-keys\">Esc</kbd>",

@@ -28,6 +28,7 @@ const index = JSON.parse(world('places.json')) as World;
 const bring = (w: Wanderer, id: string): void => {
   const file = (name: string): Uint8Array => gunzipSync(fs.readFileSync(path.join(PUBLIC, 'world/models/made', `${name}.gz`)));
   for (const m of index.places.find((p) => p.id === id)?.models ?? []) w.bring(JSON.stringify(m), file(m.file), m.light && file(m.light.file));
+  for (const m of index.places.find((p) => p.id === id)?.folk ?? []) w.meet(m.id, file((m.light ?? m).file));
   for (const m of index.ride) w.bring(JSON.stringify(m), file((m.light ?? m).file), undefined);
 };
 const make = (webgl: boolean): Wanderer => new module.Wanderer(new HTMLCanvasElement(), webgl, world('drafts/scenery.json'), world('drafts/pixel.json'), world('country.json'), 2026, 360);
@@ -80,7 +81,7 @@ assert.throws(() => w.open('{"format": 99}', undefined, undefined, () => 0), /fo
 w.paint(); // and the engine goes on
 // The start screen says how much one press loads. GitHub Pages sends everything but pictures packed.
 const says = Number(/Sends about (\d+) KB/.exec(fs.readFileSync(path.join(PUBLIC, '../src/pages/walk.astro'), 'utf8'))![1]);
-const loads = [`engine/${name}.js`, `engine/${name}_bg.wasm`, ...['places.json', 'country.json', 'drafts/scenery.json', 'drafts/pixel.json', 'drafts/layouts/sanbi.json', 'views/sanbi.json', 'views/pixel/sanbi.png', ...index.places.find((p) => p.id === 'sanbi')!.models!.flatMap((m) => [m.file, m.light!.file]).map((f) => `models/made/${f}.gz`), ...index.ride.map((m) => `models/made/${m.light!.file}.gz`)].map((f) => `world/${f}`)]
+const loads = [`engine/${name}.js`, `engine/${name}_bg.wasm`, ...['places.json', 'country.json', 'drafts/scenery.json', 'drafts/pixel.json', 'drafts/layouts/sanbi.json', 'views/sanbi.json', 'views/pixel/sanbi.png', ...index.places.find((p) => p.id === 'sanbi')!.models!.flatMap((m) => [m.file, m.light!.file]).map((f) => `models/made/${f}.gz`), ...[...index.ride, ...index.places.find((p) => p.id === 'sanbi')!.folk!].map((m) => `models/made/${m.light!.file}.gz`)].map((f) => `world/${f}`)]
   .map((f) => ({ f, bytes: fs.readFileSync(path.join(PUBLIC, f)) }))
   .reduce((sum, { f, bytes }) => sum + (/\.(png|gz)$/.test(f) ? bytes : gzipSync(bytes)).length, 0) / 1000;
 assert.ok(Math.abs(loads / says - 1) < 0.1, `one press loads ${loads.toFixed(0)} KB, and the walk page says ${says}`);

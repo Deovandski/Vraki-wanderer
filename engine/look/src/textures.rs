@@ -2,7 +2,7 @@
 
 use crate::palette::{BRASS, DARK, LAMPLIGHT, TIMBER, Tones, WINDOW, WOOD, roof, wall};
 use crate::{chance, sights::Stuff};
-use town::{GUARD, Roof, Sprite, Wall};
+use town::{LOOKS, Roof, Sprite, Wall};
 
 /// How many texels a texture has each way.
 pub const TEXELS: usize = 32;
@@ -166,8 +166,8 @@ const WALLS: usize = Wall::ALL.len();
 const ROOFS: usize = Roof::ALL.len();
 const PLAIN: usize = 3 * WALLS + ROOFS;
 
-/// Everybody's, and the guards' after those.
-const PEOPLE: usize = 4 * (GUARD as usize + 1);
+/// Everybody's.
+const PEOPLE: usize = 4 * LOOKS as usize;
 const STINGS: usize = 4;
 /// How many trees there are that lose their leaves. In summer they are all the same.
 pub(crate) const TREES: u8 = 4;
@@ -254,7 +254,7 @@ impl Layer {
             Layer::Glow => PLAIN + 67,
             Layer::HaloQuarter => PLAIN + 68,
             Layer::Person(look, step, back) => {
-                PLAIN + 69 + 4 * (look % (GUARD + 1)) as usize + 2 * back as usize + step as usize
+                PLAIN + 69 + 4 * (look % LOOKS) as usize + 2 * back as usize + step as usize
             }
             Layer::Sting(left, up) => PLAIN + 69 + PEOPLE + 2 * left as usize + up as usize,
             Layer::Tree(n) => PLAIN + 69 + PEOPLE + STINGS + (n % TREES) as usize,
@@ -505,15 +505,11 @@ pub fn textures() -> Vec<u8> {
     });
     tastyleaf(&mut on);
     landmarks(&mut on);
-    for look in 0..=GUARD {
+    for look in 0..LOOKS {
         for step in [false, true] {
             for back in [false, true] {
                 on(Layer::Person(look, step, back), &|p| {
-                    if look == GUARD {
-                        crate::end_lake::guard(p, step, back);
-                    } else {
-                        person(p, look, step, back);
-                    }
+                    person(p, look, step, back);
                 });
             }
         }

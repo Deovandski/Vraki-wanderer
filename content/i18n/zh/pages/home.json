@@ -35,6 +35,10 @@
   "en": "Walk through the towns of Vraki",
   "t": "漫步弗拉基的城镇"
  },
+ "1f721ed570a9": {
+  "en": "A Darfaries in Gandew",
+  "t": "甘杜的达尔法里斯"
+ },
  "200d475f6871": {
   "en": "A waterfall that comes down a cliff higher than one can see, behind red roofs and a tree with pink leaves",
   "t": "一道瀑布从高得看不到顶的悬崖上落下，前面是红色屋顶和一棵粉色叶子的树"
@@ -43,6 +47,10 @@
   "en": "Lonida Stadium in Forway",
   "t": "福威的洛尼达体育场"
  },
+ "20f107fe4ba5": {
+  "en": "A tall Darfaries in a red robe behind the counter of an inn in Gandew",
+  "t": "甘杜一家旅店的柜台后，一名身穿红袍的高个子达尔法里斯"
+ },
  "2452ac676c7b": {
   "en": "Inside Gandew's mountain",
   "t": "甘杜山内部"
@@ -50,6 +58,10 @@
  "299b04f71055": {
   "en": "Walk through Sanbi",
   "t": "漫步桑比"
+ },
+ "2c3083f4e11e": {
+  "en": "Sanbi's guards",
+  "t": "桑比的卫兵"
  },
  "34757c4b6f38": {
   "en": "What you can see",
@@ -99,6 +111,10 @@
   "en": "<strong>It keeps Vraki's time.</strong> The date, the weather, the moon and the season are the ones that Vraki Atlas shows for today. Press N in the walk for the next season.",
   "t": "<strong>它遵循弗拉基的时间。</strong>日期、天气、月亮和季节，都与 Vraki Atlas 今天显示的一致。在漫步中按 N 可切换到下一个季节。"
  },
+ "4db7664f85bb": {
+  "en": "Two guards in blue, with helmets and bows, at the gate of Sanbi Castle",
+  "t": "桑比城堡大门前的两名蓝衣卫兵，戴着头盔，背着弓"
+ },
  "4df02cc740c3": {
   "en": "To open without a connection, the site saves copies of the pages you visit, with their styles and scripts, in your browser's storage. Images are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.",
   "t": "为了在没有网络时也能打开，本网站会把你访问过的页面连同样式和脚本保存在浏览器的存储空间里。图片从不保存。这些副本留在你的设备上，不会发送到任何地方；清除网站数据就会删除它们。"
@@ -130,6 +146,10 @@
  "621aeee3bb59": {
   "en": "The Finger Cake Factory of Waterfall",
   "t": "沃特福尔的手指蛋糕工厂"
+ },
+ "646b18e33898": {
+  "en": "Wozefaries in Flatland",
+  "t": "弗拉特兰的沃泽法里斯"
  },
  "657f5fbca20b": {
   "en": "A long house behind a fence with the sign of a pot, pupils in front of a teacher, and pots that steam over fires",
@@ -198,6 +218,10 @@
  "9ba3ae53f81e": {
   "en": "Fall in Freeish",
   "t": "弗里伊什之秋"
+ },
+ "9d0d1028d043": {
+  "en": "Two Wozefaries with yellow and violet hair on a street of Flatland, between white houses with straw-colored roofs",
+  "t": "弗拉特兰的一条街上，两名黄发和紫发的沃泽法里斯走在草黄色屋顶的白色房屋之间"
  },
  "9fa57b8c77d2": {
   "en": "A gate with a banner that shows a tub between two balls. Behind it people sit in a steaming hot spring",

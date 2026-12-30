@@ -3,6 +3,7 @@
 //! That is all the World Lore tells of how it looks, and the Atlas draws a large inn. The two wings, the pool between
 //! them and the palms are this engine's own.
 
+use crate::folk::Build;
 use crate::geometry::V2;
 use crate::ground::Kind;
 use crate::people::{LOOKS, Person};
@@ -114,6 +115,7 @@ impl Raising<'_> {
                 look: (dice.roll() * f32::from(LOOKS)) as u8,
                 step: false,
                 stays: true,
+                build: Build::default(),
             });
         }
         // It is warm here in every season.

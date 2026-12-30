@@ -12,6 +12,7 @@
 use crate::castle::{DOORS, Scale};
 use crate::chart::{self, Chart};
 use crate::dice::Dice;
+use crate::folk::Build;
 use crate::geometry::{V2, inside};
 use crate::passage::Passage;
 use crate::people::{LOOKS, Person};
@@ -193,6 +194,7 @@ impl Storey {
             look: (self.dice.roll() * f32::from(LOOKS)) as u8,
             step: false,
             stays: true,
+            build: Build::default(),
         };
         self.people.push(person);
     }

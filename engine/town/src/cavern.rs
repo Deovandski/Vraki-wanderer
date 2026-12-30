@@ -79,6 +79,7 @@ pub(crate) fn pathways(r: &mut Raising<'_>) {
         });
         let line = w.points.iter().map(|p| r.plan.ground(*p)).collect();
         r.streets.push(Street {
+            surface: None,
             id: w.id.clone(),
             kind: "main-street".into(),
             line,

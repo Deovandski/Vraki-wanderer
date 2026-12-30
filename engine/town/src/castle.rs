@@ -6,7 +6,7 @@
 //! side, and paths between them. The numbers below are the plan's own, in its units. How many metres a unit is, and how high
 //! a floor, the Atlas says with its `measures`: the house is 40 metres long (Deovandski, 2026-12-30).
 
-use crate::geometry::V2;
+use crate::geometry::{V2, gap};
 use crate::ground::Kind;
 use crate::raise::Raising;
 use crate::thing::{SourceId, Sprite, Stand, Thing};
@@ -78,6 +78,8 @@ const BUSHES: [V2; 7] = [
 ];
 /// How far on the other side of the fountain a walk begins, in metres.
 const BEFORE_FOUNTAIN: f32 = 21.0;
+/// How wide the grass along the wall is where the Atlas has a road around it, in metres. The Atlas says it beside that road.
+const STRIP: f32 = 1.5;
 
 /// Where one stands at the castle, and where a walk begins: the spot, and what one looks at from it.
 pub(crate) struct Front {
@@ -110,8 +112,18 @@ pub(crate) fn build(r: &mut Raising<'_>, at: V2, source: SourceId) -> Front {
             .map(|p| [at[0] + p[0], at[1] + p[1]])
             .collect()
     };
-    // A paved walk around the walls, and a lawn inside of them.
-    r.lay_area(source, &ring(5.0), Kind::Paving, &|k| !k.wet());
+    // The Atlas has the road around the castle since 2026-12-30, with a strip of grass along the wall. Where it has none,
+    // this lays a walk around the walls, and a square with the fountain.
+    let far = gap(on_walls(0.0, unit, 0.0), [0.0, 0.0]) + 15.0;
+    let has_road = r.streets.iter().any(|s| {
+        s.kind == "ring-road" && !s.line.is_empty() && s.line.iter().all(|p| gap(*p, at) < far)
+    });
+    if has_road {
+        r.lay_area(source, &ring(STRIP), Kind::Green, &|k| !k.wet());
+    } else {
+        r.lay_area(source, &ring(5.0), Kind::Paving, &|k| !k.wet());
+    }
+    // A lawn inside of the walls.
     r.lay_area(source, &ring(0.0), Kind::Green, &|k| !k.wet());
     for [x0, z0, x1, z1] in PATHS {
         let corners = [[x0, z0], [x1, z0], [x1, z1], [x0, z1]].map(spot);
@@ -222,18 +234,22 @@ pub(crate) fn build(r: &mut Raising<'_>, at: V2, source: SourceId) -> Front {
             f[0] + way[0] / far * BEFORE_FOUNTAIN,
             f[1] + way[1] / far * BEFORE_FOUNTAIN,
         ];
-        r.lay_line(source, &[front, f], 13.0, Kind::Paving, &|k| !k.wet());
-        r.lay_line(source, &[f, begin], 13.0, Kind::Paving, &|k| !k.wet());
-        r.lay_line(source, &[front, begin], 9.0, Kind::Paving, &|k| !k.wet());
+        if !has_road {
+            for (way, half) in [
+                ([front, f], 13.0),
+                ([f, begin], 13.0),
+                ([front, begin], 9.0),
+            ] {
+                r.lay_line(source, &way, half, Kind::Paving, &|k| !k.wet());
+            }
+        }
         (begin, f)
     });
-    if let Some((street, ..)) = r.nearest_street(front) {
-        r.lay_line(source, &[front, street], 4.0, Kind::Street, &|k| !k.wet());
-    }
-    if let Some((from, _)) = begin
-        && let Some((street, ..)) = r.nearest_street(from)
-    {
-        r.lay_line(source, &[from, street], 4.0, Kind::Street, &|k| !k.wet());
+    // And a way from both to the nearest street.
+    for from in [Some(front), begin.map(|b| b.0)].into_iter().flatten() {
+        if !has_road && let Some((street, ..)) = r.nearest_street(from) {
+            r.lay_line(source, &[from, street], 4.0, Kind::Street, &|k| !k.wet());
+        }
     }
     Front { gate: front, begin }
 }

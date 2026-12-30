@@ -187,6 +187,41 @@ pub fn chance(x: i32, y: i32) -> u32 {
     h ^ (h >> 16)
 }
 
+/// Cobblestones: which of a street's three tones a spot has, in eighths of a metre. 0 is a stone, 1 the joint between two
+/// and 2 a lighter stone. `ground.frag` in the web crate does the same: change both.
+pub fn cobble(x: i32, y: i32) -> usize {
+    const WIDE: i32 = 7;
+    let at = [x.div_euclid(WIDE), y.div_euclid(WIDE)];
+    let (mut first, mut second, mut stone) = (9999, 9999, 0);
+    // From the spot to the middles of the two nearest stones.
+    let (mut one, mut other) = ([0; 2], [0; 2]);
+    for j in -1..=1 {
+        for i in -1..=1 {
+            let of = [at[0] + i, at[1] + j];
+            let h = chance(of[0], of[1]);
+            let off = [
+                x - of[0] * WIDE - (h % 7) as i32,
+                y - of[1] * WIDE - ((h >> 8) % 7) as i32,
+            ];
+            let far = off[0] * off[0] + off[1] * off[1];
+            if far < first {
+                (second, first, stone) = (first, far, h);
+                (other, one) = (one, off);
+            } else if far < second {
+                (second, other) = (far, off);
+            }
+        }
+    }
+    let between = [one[0] - other[0], one[1] - other[1]];
+    if (second - first).pow(2) <= between[0].pow(2) + between[1].pow(2) {
+        1
+    } else if (stone >> 19) & 3 == 0 {
+        2
+    } else {
+        0
+    }
+}
+
 /// Where on a ball's near side one looks, if one looks at it: the way its ground faces there.
 fn disc(way: [f32; 3], at: [f32; 3], size: f32) -> Option<[f32; 3]> {
     let c = dot(way, at);
@@ -223,6 +258,19 @@ fn ease(n: f32) -> f32 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn cobblestones_are_mostly_stone() {
+        let mut found = [0; 3];
+        for x in -100..100 {
+            for y in -100..100 {
+                found[cobble(x, y)] += 1;
+            }
+        }
+        // Of 40,000: stones, a third of them for the joints at most, and a few that are lighter.
+        assert!((8_000..16_000).contains(&found[1]), "{found:?}");
+        assert!((4_000..12_000).contains(&found[2]), "{found:?}");
+    }
 
     fn sky() -> Sky {
         let read = |f: &str| {

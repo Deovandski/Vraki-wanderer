@@ -23,7 +23,8 @@ use crate::{
     stings, terraces,
 };
 use atlas::{
-    Front, Houses, Layout, Look, Looks, Origin, Part, Refused, Scenery, Shops, Sides, Things, View,
+    Front, Houses, Layout, Look, Looks, Origin, Part, Refused, Scenery, Shops, Sides, Surface,
+    Things, View,
 };
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -325,6 +326,7 @@ pub(crate) struct Street {
     pub kind: String,
     pub line: Vec<V2>,
     pub half: f32,
+    pub surface: Option<Surface>,
     pub source: SourceId,
 }
 
@@ -775,7 +777,9 @@ impl Raising<'_> {
 
     fn keep(&mut self, source: SourceId, points: Vec<V2>, half: Option<f32>, kind: Kind) {
         let kinds = match kind {
-            Kind::Street | Kind::Lane | Kind::Planks => [kind, Kind::Planks, Kind::Verge],
+            Kind::Street | Kind::Cobble | Kind::Lane | Kind::Planks => {
+                [kind, Kind::Planks, Kind::Verge]
+            }
             _ => [kind; 3],
         };
         self.laid.push(Laid {
@@ -928,6 +932,7 @@ impl Raising<'_> {
                 kind: w.kind.clone(),
                 line,
                 half: w.width.map_or(usual, |v| (v as f32 / 2.0).max(1.2)),
+                surface: w.surface,
                 source,
             });
         }
@@ -953,7 +958,9 @@ impl Raising<'_> {
         let bridges = self.look.bridges != Some(false);
         for s in &streets {
             let deck = matches!(s.kind.as_str(), "dock" | "bridge" | "boardwalk");
-            let kind = if s.is_street() {
+            let kind = if s.surface == Some(Surface::Cobblestone) {
+                Kind::Cobble
+            } else if s.is_street() {
                 Kind::Street
             } else {
                 Kind::Lane
@@ -1124,7 +1131,7 @@ impl Raising<'_> {
             for (p, way) in stretches {
                 // A gate wherever a street goes through.
                 let k = self.ground.at(p[0], p[1]);
-                if matches!(k, Kind::Street | Kind::Lane | Kind::Planks | Kind::Verge) || k.wet() {
+                if k.street() || matches!(k, Kind::Lane | Kind::Planks | Kind::Verge) || k.wet() {
                     continue;
                 }
                 self.things.push(Thing {

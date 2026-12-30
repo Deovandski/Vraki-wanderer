@@ -36,7 +36,7 @@ mod works;
 
 pub use air::Air;
 pub use camera::Camera;
-pub use light::{Light, MOON_SIZE, SUN_SIZE, chance};
+pub use light::{Light, MOON_SIZE, SUN_SIZE, chance, cobble};
 pub use mesh::{Mesh, Vertex, colour_of};
 pub use pick::{Hit, pick, read};
 pub use scene::{SQUARE, Scene, Square};

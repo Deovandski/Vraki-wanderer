@@ -6,7 +6,7 @@
 
 use look::{
     Camera, Dress, GLOWS, HALO, LINES, Light, Mesh, RAINLIT, Scene, Square, TEXELS, Vertex, chance,
-    colour_of, palette, textures,
+    cobble, colour_of, palette, textures,
 };
 use std::collections::HashMap;
 use town::Kind;
@@ -134,6 +134,12 @@ impl Soft {
                         2
                     } else {
                         0
+                    };
+                    let tone = if kind == Kind::Cobble && deep < 45.0 {
+                        let [x, z] = at.map(|v| (v * 8.0).floor() as i32);
+                        cobble(x, z)
+                    } else {
+                        tone
                     };
                     if kind == Kind::Air {
                         light.haze

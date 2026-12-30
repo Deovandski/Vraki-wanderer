@@ -78,6 +78,19 @@ pub struct Frame {
     pub at: Option<Point>,
 }
 
+/// What a road is made of: an id of the Atlas's `SURFACES`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum Surface {
+    /// Large, flat, irregular stones.
+    Cobblestone,
+    /// Earth.
+    Dirt,
+    /// A word of the Atlas's that this engine doesn't know yet. Such a road looks like one that says nothing.
+    #[serde(other)]
+    Other,
+}
+
 /// A thing with corners: an area or a line.
 #[derive(Debug, Clone, Deserialize)]
 pub struct Shape {
@@ -92,8 +105,10 @@ pub struct Shape {
     /// True for an area.
     #[serde(default)]
     pub closed: bool,
-    /// Metres, on a line. Villages only.
+    /// Metres, on a line.
     pub width: Option<f64>,
+    /// What a road is made of, when the Atlas says.
+    pub surface: Option<Surface>,
     /// What a field grows, when the Atlas says.
     pub crop: Option<String>,
     #[serde(default)]

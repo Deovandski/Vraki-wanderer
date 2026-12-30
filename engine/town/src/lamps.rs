@@ -55,7 +55,7 @@ pub(crate) fn light(r: &mut Raising<'_>, spots: &[Mark]) {
             let kind = r.ground.at(at[0], at[1]);
             // Off the wagons' way, and with room to walk around it.
             kind.walkable()
-                && kind != crate::Kind::Street
+                && !kind.street()
                 && solids.clear(*at, 2.0 * BODY + room)
                 // Nor right before the eyes of somebody whose walk begins there.
                 && spots

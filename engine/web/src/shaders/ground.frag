@@ -14,7 +14,7 @@ uniform vec3 sun_at, moon_at, moon;  // the ways to them, and the moon's colour
 uniform vec4 heavens;                // how much night, the halo of the moon, the size of the moon, the size of the sun
 uniform vec4 clouds;                 // their colour, and how much of the sky they cover
 uniform vec2 drift;                  // how far they have drifted
-uniform vec3 tones[102];
+uniform vec3 tones[105];
 uniform usampler2D kinds;
 out vec4 colour;
 
@@ -76,6 +76,34 @@ vec3 sky_at(float up, vec3 way) {
   return clouded(c, way);
 }
 
+// Cobblestones: which of a street's three tones a spot has, in eighths of a metre. `cobble` in the look crate does the same in Rust: change both.
+int cobble(ivec2 p) {
+  const int WIDE = 7;
+  ivec2 at = ivec2(floor(vec2(p) / float(WIDE)));
+  int first = 9999, second = 9999;
+  ivec2 one = ivec2(0), other = ivec2(0);  // from the spot to the middles of the two nearest stones
+  uint stone = 0u;
+  for (int j = -1; j <= 1; j++)
+    for (int i = -1; i <= 1; i++) {
+      uint h = chance(at + ivec2(i, j));
+      ivec2 off = p - (at + ivec2(i, j)) * WIDE - ivec2(int(h % 7u), int((h >> 8) % 7u));
+      int far = off.x * off.x + off.y * off.y;
+      if (far < first) {
+        second = first;
+        other = one;
+        first = far;
+        one = off;
+        stone = h;
+      } else if (far < second) {
+        second = far;
+        other = off;
+      }
+    }
+  ivec2 between = one - other;
+  int gap = second - first;
+  return gap * gap <= between.x * between.x + between.y * between.y ? 1 : ((stone >> 19) & 3u) == 0u ? 2 : 0;
+}
+
 void main() {
   float up = spot.y + view.z;
   float down = -up * view.x;
@@ -103,5 +131,6 @@ void main() {
   }
   uint blade = chance(ivec2(floor(at.x * 2.0), texel.y)) & 255u;
   int tone = deep > 90.0 ? 0 : blade < 22u ? 1 : blade > 236u ? 2 : 0;
+  if (kind == 34 && deep < 45.0) tone = cobble(ivec2(floor(at * 8.0)));  // Kind::Cobble
   colour = vec4(mix(tones[kind * 3 + tone] * sun, haze, faded), 1.0);
 }

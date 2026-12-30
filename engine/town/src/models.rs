@@ -35,7 +35,7 @@ pub fn turned(t: &Thing, [x, z]: V2) -> V2 {
     [t.x - x * c + z * s, t.z - x * s - z * c]
 }
 
-/// Stands a model up at a spot, and says where a visitor stands before it.
+/// Stands a model up right at the Atlas's spot, on a street too, and says where a visitor stands before it.
 pub(crate) fn stand(
     r: &mut Raising<'_>,
     placed: &Placed,
@@ -45,7 +45,6 @@ pub(crate) fn stand(
 ) -> V2 {
     let [low, high] = shape.model.bounds();
     let size = [0, 1, 2].map(|k| high[k] - low[k]);
-    let at = r.settle(at, size[0].max(size[2]) / 2.0);
     let t = Thing {
         stand: Stand::Model(r.models.len() as u16),
         x: at[0],

@@ -71,7 +71,7 @@ pub(crate) fn plant(r: &mut Raising<'_>, spots: &[Mark]) {
     let red = r.look.trees.as_deref() == Some("redtree");
     let lonllows = bruntos::home(&r.layout.id);
     let solids = r.solids();
-    let near_town = (!village).then(|| r.ground.far(|k| matches!(k, Kind::Street | Kind::Floor)));
+    let near_town = (!village).then(|| r.ground.far(|k| k.street() || k == Kind::Floor));
     let family = Dice::new(&format!("{}/trees", r.layout.id));
     let (w, h) = (
         r.ground.w as f32 * r.ground.cell,

@@ -1,7 +1,6 @@
 //! Is a raised town whole? Can one walk to everything in it?
 
 use crate::geometry::V2;
-use crate::ground::Kind;
 use crate::raise::{BODY, Town};
 use crate::rooms;
 use crate::thing::{SourceId, Stand};
@@ -61,7 +60,7 @@ pub fn check(town: &Town) -> Vec<Finding> {
         let kind = town.ground.at(t.x, t.z);
         let (flaw, wrong) = match kind {
             k if k.wet() => (Flaw::Water, "stands in the water"),
-            Kind::Street => (Flaw::Street, "stands on a street"),
+            k if k.street() => (Flaw::Street, "stands on a street"),
             _ => continue,
         };
         found.push(Finding {

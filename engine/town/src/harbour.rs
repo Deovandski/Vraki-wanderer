@@ -33,7 +33,7 @@ impl Shore {
 
 /// What a yard may be laid on: nobody loses a street to it.
 fn yard(k: Kind) -> bool {
-    !k.wet() && !matches!(k, Kind::Street | Kind::Lane)
+    !k.wet() && !(k.street() || k == Kind::Lane)
 }
 
 impl Raising<'_> {

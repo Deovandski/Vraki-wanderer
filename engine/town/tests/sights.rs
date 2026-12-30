@@ -977,3 +977,43 @@ fn schools_factories_and_trades_have_their_names_over_the_door() {
         }
     }
 }
+
+/// Where a town has no room for a shop, the Atlas has it sell at the market (`at_market` in shops/shops.json).
+#[test]
+fn trades_without_a_shop_sell_at_the_market() {
+    for (id, count) in [
+        ("waterfall", 12),
+        ("gandew", 8),
+        ("deltacross", 6),
+        ("tolerideme", 6),
+        ("sanbi", 0),
+    ] {
+        let town = town(id);
+        let stalls: Vec<&Thing> = town
+            .things
+            .iter()
+            .filter(|t| matches!(t.stand, Stand::Stall(_)))
+            .collect();
+        assert_eq!(stalls.len(), count, "{id}");
+        for t in &stalls {
+            assert!(
+                town.ground.at(t.x, t.z).walkable(),
+                "{id}: a stall in the water"
+            );
+            let (says, _) = town.says(t).expect("it has a sign");
+            assert_eq!(says, format!("kind-{}", town.source(t.source).item));
+            // Its seller stands behind the counter by day, and has gone home at night.
+            let seller = |hour: f32| {
+                let people = town.people([t.x, t.z], 3.0, 0.0, hour);
+                people.iter().filter(|p| p.stays).count()
+            };
+            assert_eq!([seller(12.0), seller(23.0)], [1, 0], "{id}: {says}");
+        }
+        if let Some(t) = stalls.first() {
+            // One comes in between them, and sees them.
+            let (at, _) = town.visit("market-1").expect("it has a market");
+            assert!(town.solids.clear(at, 0.3));
+            assert!((at[0] - t.x).hypot(at[1] - t.z) < 25.0);
+        }
+    }
+}

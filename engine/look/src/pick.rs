@@ -133,6 +133,9 @@ impl Ray {
                 let foot = if b.stilts { 1.6 } else { 0.0 };
                 return self.meets_house(t, foot);
             }
+            Stand::Stall(_) => {
+                return self.within(&box_planes(t, [t.w / 2.0, t.d / 2.0], [0.0, t.high]));
+            }
             Stand::Lighthouse => 1.04 * t.high,
             Stand::Tower(_) if t.high < 3.0 || t.w > 60.0 => t.high,
             Stand::Tower(_) => t.high + (t.w * 0.7).min(16.0) * 0.5,

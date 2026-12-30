@@ -69,6 +69,9 @@ pub struct Shop {
     /// What it looks like. A market has none: it is an open square.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub front: Option<Front>,
+    /// The towns with no room for one. There it sells at the market.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub at_market: Vec<String>,
 }
 
 /// All of them.
@@ -84,6 +87,13 @@ impl Shops {
     /// Reads the file.
     pub fn read(file: &str, text: &str) -> Result<Shops, Refused> {
         read_format(file, text, 1)
+    }
+
+    /// The shops that sell at the market of a town, in the file's order.
+    pub fn at_market<'a>(&'a self, town: &'a str) -> impl Iterator<Item = &'a Shop> {
+        self.types
+            .iter()
+            .filter(move |t| t.at_market.iter().any(|at| at == town))
     }
 
     /// The shop that a spot of this kind is, if it is one.

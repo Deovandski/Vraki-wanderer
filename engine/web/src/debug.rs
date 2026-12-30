@@ -196,6 +196,7 @@ fn looked_at(town: &Town, hit: Hit) -> Vec<Line> {
                     )
                 }
                 Stand::Shop(n) => format!("the front of a shop, {}", town.fronts[usize::from(n)].0),
+                Stand::Stall(n) => format!("a market stall, {}", town.fronts[usize::from(n)].0),
                 Stand::Sight(s) => s.name().into(),
                 Stand::Sprite(s) => format!("a flat picture, {s:?}").to_lowercase(),
             };

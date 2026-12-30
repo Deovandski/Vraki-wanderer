@@ -229,6 +229,7 @@ impl Scene {
             let t = &self.town.things[*n as usize];
             match t.stand {
                 Stand::Shop(n) => mesh.shop(t, &self.town.fronts[usize::from(n)].1),
+                Stand::Stall(n) => mesh.stall(t, &self.town.fronts[usize::from(n)].1),
                 _ => mesh.stand(t),
             }
         }

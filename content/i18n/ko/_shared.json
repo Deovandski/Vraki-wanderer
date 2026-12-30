@@ -15,6 +15,10 @@
   "en": "Drunk Step Bar",
   "t": "취한 계단 바"
  },
+ "06b9cb52a76c": {
+  "en": "Same Hour Inn",
+  "t": "같은 시각 여관"
+ },
  "0719b738063c": {
   "en": "Ungady's factory",
   "t": "운가디의 공장"
@@ -22,6 +26,14 @@
  "0858047f1a06": {
   "en": "Write to the Atlas",
   "t": "Atlas에 쓰기"
+ },
+ "086343ad10fa": {
+  "en": "Sticky Floor Hostel",
+  "t": "끈적한 바닥 호스텔"
+ },
+ "08b090322567": {
+  "en": "Third Corner Hostel",
+  "t": "세 번째 모퉁이 호스텔"
  },
  "09972524c11e": {
   "en": "Previous photo",
@@ -75,6 +87,10 @@
   "en": "Link copied. Paste it anywhere.",
   "t": "링크를 복사했어요. 어디에든 붙여 넣으세요."
  },
+ "1f52d275675f": {
+  "en": "Glowing Harbor Inn",
+  "t": "빛나는 항구 여관"
+ },
  "22fb76e46f64": {
   "en": "Travel",
   "t": "여행"
@@ -94,6 +110,10 @@
  "2d8a6f7c3446": {
   "en": "1 day",
   "t": "1일"
+ },
+ "2f53ca180632": {
+  "en": "Spent Sapphire Hotel",
+  "t": "써 버린 사파이어 호텔"
  },
  "31b05e0c12ab": {
   "en": "Debug screen <kbd class=\"with-keys\">F3</kbd>",
@@ -119,6 +139,14 @@
   "en": "Into the mountain: inside %",
   "t": "산속으로: % 안"
  },
+ "39382aa78ffb": {
+  "en": "All In Inn",
+  "t": "올인 여관"
+ },
+ "3bfc0e010d63": {
+  "en": "Long Bridge Rest",
+  "t": "긴 다리 쉼터"
+ },
  "3cc6e124a8e4": {
   "en": "Text size",
   "t": "글자 크기"
@@ -130,6 +158,14 @@
  "40c6cfeb3972": {
   "en": "Out of %",
   "t": "나가기: %"
+ },
+ "451876f70268": {
+  "en": "The Stamped Form Inn",
+  "t": "도장 찍힌 서류 여관"
+ },
+ "482e1f7ecb30": {
+  "en": "Both Tusks Hotel",
+  "t": "두 엄니 호텔"
  },
  "486acbf65a77": {
   "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/Vraki-wanderer/#privacy\">Privacy</a>.",
@@ -159,9 +195,17 @@
   "en": "GitHub",
   "t": "GitHub"
  },
+ "557e6ccb02a1": {
+  "en": "On Time Inn",
+  "t": "제시간 여관"
+ },
  "55b75f0e4e35": {
   "en": "Scientist",
   "t": "과학자"
+ },
+ "55cf4bea49e2": {
+  "en": "Glowing Tree Hotel",
+  "t": "빛나는 나무 호텔"
  },
  "569bbd757e1b": {
   "en": "Market",
@@ -195,9 +239,17 @@
   "en": "InBalls",
   "t": "인볼스"
  },
+ "5ff4f48f1f1d": {
+  "en": "Burnt Barn Too Inn",
+  "t": "불탄 헛간 2호 여관"
+ },
  "612707a71e2e": {
   "en": "Food stall",
   "t": "음식 노점"
+ },
+ "61562736f311": {
+  "en": "Fogged Window Hotel",
+  "t": "김 서린 창 호텔"
  },
  "6160d65f747f": {
   "en": "Camp",
@@ -215,6 +267,18 @@
   "en": "Report what you see <kbd class=\"with-keys\">R</kbd>",
   "t": "보이는 것 신고하기 <kbd class=\"with-keys\">R</kbd>"
  },
+ "663e6eb17adc": {
+  "en": "Warm Ash Hostel",
+  "t": "따뜻한 재 호스텔"
+ },
+ "6734128fe076": {
+  "en": "Mud Hole Hostel",
+  "t": "진흙 구덩이 호스텔"
+ },
+ "6b1a64839b70": {
+  "en": "Halfway Inn",
+  "t": "중간 여관"
+ },
  "6fe15b203e41": {
   "en": "Swap the Atlas's picture and the engine's ground",
   "t": "Atlas의 그림과 엔진의 땅 바꿔 보기"
@@ -231,6 +295,10 @@
   "en": "The Biggest Catch",
   "t": "가장 큰 수확"
  },
+ "74a1104c5c84": {
+  "en": "Hive View Hotel",
+  "t": "벌집 전망 호텔"
+ },
  "769b621b9929": {
   "en": "The 300kg Club",
   "t": "300kg 클럽"
@@ -242,6 +310,10 @@
  "79cbf6e1eaf6": {
   "en": "Copy the picture",
   "t": "그림 복사"
+ },
+ "7af0df43a10f": {
+  "en": "Fallen Leaf Hostel",
+  "t": "낙엽 호스텔"
  },
  "7d688f632cc2": {
   "en": "Miirin's Cookery",
@@ -263,9 +335,17 @@
   "en": "Blacksmithing School",
   "t": "대장장이 학교"
  },
+ "810e014f00c5": {
+  "en": "Great Hunter Hotel",
+  "t": "위대한 사냥꾼 호텔"
+ },
  "815a95ad450d": {
   "en": "What you see, with a mark around the thing in the middle",
   "t": "지금 보이는 장면. 가운데 있는 것에 표시가 되어 있습니다"
+ },
+ "8353be3510a0": {
+  "en": "Fixed Price Hostel",
+  "t": "정가 호스텔"
  },
  "850f3d8d0c38": {
   "en": "Lender",
@@ -290,6 +370,14 @@
  "8b6300d965ca": {
   "en": "The Corkscrew &amp; Shovel",
   "t": "코르크 따개와 삽"
+ },
+ "8bf4a50d15d7": {
+  "en": "Geyser Side Hostel",
+  "t": "간헐천 옆 호스텔"
+ },
+ "8bfcb75b221a": {
+  "en": "FoodShare Inn",
+  "t": "음식 나눔 여관"
  },
  "8c0ab1ecc5c7": {
   "en": "The Dead Wozen",
@@ -335,6 +423,10 @@
   "en": "Historian/Teaching School",
   "t": "역사가·교육 학교"
  },
+ "96db3649f958": {
+  "en": "Two-Handed Bowl Inn",
+  "t": "두 손 사발 여관"
+ },
  "9af00c62c396": {
   "en": "OutBalls",
   "t": "아웃볼스"
@@ -355,6 +447,10 @@
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
   "t": "설치 버튼이 없나요? 이 페이지를 Chrome에서 열고(⋮ → Chrome에서 열기), ⋮ → 앱 설치."
  },
+ "9f33048aae04": {
+  "en": "Boiling Ramen Inn",
+  "t": "끓는 라멘 여관"
+ },
  "a1a357330356": {
   "en": "Tailoring School",
   "t": "재봉 학교"
@@ -362,6 +458,10 @@
  "a2c1a3d6bc23": {
   "en": "Both open GitHub with the place, the file and the spot filled in. Say what is wrong and paste the picture. Nothing is posted until you submit it there, with your own GitHub account.",
   "t": "둘 다 장소, 파일, 서 있는 자리를 채운 채로 GitHub를 엽니다. 무엇이 잘못되었는지 쓰고 그림을 붙여 넣으세요. 그곳에서 본인의 GitHub 계정으로 제출하기 전에는 아무것도 게시되지 않습니다."
+ },
+ "a2f8cb4fe695": {
+  "en": "Cocona Inn",
+  "t": "코코나 여관"
  },
  "a32b206dcfe6": {
   "en": "The signs in the walk are written in the Vraki typeface, © 2024 Deovandski Skibinski Junior.",
@@ -375,17 +475,53 @@
   "en": "Broken Knuckle",
   "t": "부러진 주먹"
  },
+ "a57ebe6a8968": {
+  "en": "Drenched in Perfume Hotel",
+  "t": "향수에 젖은 호텔"
+ },
  "a581af4a4de9": {
   "en": "Black Gold Trading",
   "t": "검은 황금 무역"
+ },
+ "a5bef1a6951d": {
+  "en": "Above the Clouds Hotel",
+  "t": "구름 위 호텔"
+ },
+ "a70e9cf55bf4": {
+  "en": "Black Mead Inn",
+  "t": "검은 벌꿀술 여관"
+ },
+ "a8aea5bab4b3": {
+  "en": "Longing for Sun Hotel",
+  "t": "해를 그리는 호텔"
  },
  "aa650b563b5d": {
   "en": "Soul Energy School",
   "t": "영혼 에너지 학교"
  },
+ "aab82d0170f8": {
+  "en": "Fish Gut Hostel",
+  "t": "생선 내장 호스텔"
+ },
+ "ac3df5f617dc": {
+  "en": "Broken Beak Hotel",
+  "t": "부러진 부리 호텔"
+ },
+ "ad84bba3aa06": {
+  "en": "No Badge Hostel",
+  "t": "배지 없는 호스텔"
+ },
+ "aeec0cd4350a": {
+  "en": "Green Circle Hotel",
+  "t": "초록 원 호텔"
+ },
  "b08bb4792245": {
   "en": "A village without a name",
   "t": "이름 없는 마을"
+ },
+ "b0a07411caca": {
+  "en": "Lazy Morning Hotel",
+  "t": "게으른 아침 호텔"
  },
  "b0cbdba7340d": {
   "en": "Door: %",
@@ -415,6 +551,10 @@
   "en": "Stats for nerds",
   "t": "전문가용 통계"
  },
+ "b5f51dad70cb": {
+  "en": "Pathway Hostel",
+  "t": "오솔길 호스텔"
+ },
  "b7ac1c49db50": {
   "en": "Enlarge",
   "t": "확대"
@@ -422,6 +562,10 @@
  "b8469b5cdde8": {
   "en": "Buna's Fishery",
   "t": "부나 어장"
+ },
+ "b8c84be02b51": {
+  "en": "Damp Blanket Hostel",
+  "t": "눅눅한 담요 호스텔"
  },
  "b900c1e34202": {
   "en": "You are here",
@@ -455,6 +599,10 @@
   "en": "The days follow the Atlas's roads and boats, a circle a day. Where no road is drawn, they are a guess in a straight line.",
   "t": "날수는 Atlas의 길과 배를 따라 세며, 동그라미 하나가 하루입니다. 길이 그려져 있지 않은 곳은 직선거리로 어림한 값입니다."
  },
+ "c20c6f8e3374": {
+  "en": "The Sunken Egua Hotel",
+  "t": "가라앉은 에구아 호텔"
+ },
  "c21c542abac7": {
   "en": "Cooking School",
   "t": "요리 학교"
@@ -463,6 +611,10 @@
   "en": "Carbeyland",
   "t": "카베이랜드"
  },
+ "c5266fec659a": {
+  "en": "The Floating Egua Hotel",
+  "t": "떠다니는 에구아 호텔"
+ },
  "c528b0e13516": {
   "en": "Construction School",
   "t": "건축 학교"
@@ -470,6 +622,14 @@
  "c5862c2a4dd9": {
   "en": "What you see: streets, houses and trees in pixel art",
   "t": "보이는 것: 픽셀 아트로 그린 거리, 집, 나무"
+ },
+ "c5b04c40e595": {
+  "en": "Red Corner Hotel",
+  "t": "붉은 모퉁이 호텔"
+ },
+ "c5e4c6b18f90": {
+  "en": "Castle Mood Hostel",
+  "t": "성 기분 호스텔"
  },
  "c6e31145c428": {
   "en": "Ruin",
@@ -527,6 +687,10 @@
   "en": "The picture is saved as a file. Drag it into the issue.",
   "t": "그림을 파일로 저장했습니다. 이슈로 끌어다 놓으세요."
  },
+ "da1d658f2dc6": {
+  "en": "Storm-Proof Hotel",
+  "t": "폭풍에 끄떡없는 호텔"
+ },
  "da56f94abdfd": {
   "en": "Back to the walk <kbd class=\"with-keys\">Esc</kbd>",
   "t": "산책으로 돌아가기 <kbd class=\"with-keys\">Esc</kbd>"
@@ -539,9 +703,17 @@
   "en": "Trader",
   "t": "상인"
  },
+ "df86a2b1428b": {
+  "en": "Never Robbed Hotel",
+  "t": "털린 적 없는 호텔"
+ },
  "df9433d2bdd5": {
   "en": "Randy's Payupfront",
   "t": "랜디의 선불집"
+ },
+ "e0003f334285": {
+  "en": "Sandal Rack Hostel",
+  "t": "샌들 걸이 호스텔"
  },
  "e0b827d09c29": {
   "en": "Watchtower",
@@ -551,9 +723,17 @@
   "en": "Walk",
   "t": "걷기"
  },
+ "e2305d0674eb": {
+  "en": "Fost Eye Inn",
+  "t": "포스트 눈 여관"
+ },
  "e2ef9ce45e3a": {
   "en": "Accounting School",
   "t": "회계 학교"
+ },
+ "e355c3aade18": {
+  "en": "WhiteLeaf Hotel/Tavern",
+  "t": "하얀 잎 호텔/주점"
  },
  "e3a579ba2c5e": {
   "en": "Lighthouse",
@@ -579,9 +759,33 @@
   "en": "Pick a place to go straight to it.",
   "t": "장소를 고르면 바로 그곳으로 갑니다."
  },
+ "ea231d86c4ad": {
+  "en": "Two Pearl Hostel",
+  "t": "진주 두 알 호스텔"
+ },
+ "ea4e4cf36215": {
+  "en": "Lime White Hotel",
+  "t": "석회빛 흰 호텔"
+ },
+ "ea6b2d8777a7": {
+  "en": "Good Mood Inn",
+  "t": "좋은 기분 여관"
+ },
  "ef58de4ff02e": {
   "en": "Boat",
   "t": "배"
+ },
+ "f002b52b1837": {
+  "en": "Half Face Hotel",
+  "t": "반쪽 얼굴 호텔"
+ },
+ "f3f42c9ea4f3": {
+  "en": "Empty Glass Hotel",
+  "t": "빈 잔 호텔"
+ },
+ "f60a2938841d": {
+  "en": "Wrong Feet Hostel",
+  "t": "엉뚱한 발 호스텔"
  },
  "f6ed6f9e7dd0": {
   "en": "Boat to the other side",
@@ -595,6 +799,14 @@
   "en": "App",
   "t": "앱"
  },
+ "fc711f972129": {
+  "en": "Lonllow Breadcake Inn",
+  "t": "론로 빵케이크 여관"
+ },
+ "fcb3c40c6c92": {
+  "en": "Bone Meal Inn",
+  "t": "뼛가루 여관"
+ },
  "fdbe08f10a53": {
   "en": "The next season <kbd class=\"with-keys\">N</kbd>",
   "t": "다음 계절 <kbd class=\"with-keys\">N</kbd>"
@@ -602,6 +814,10 @@
  "fe6687820101": {
   "en": "Next photo",
   "t": "다음 사진"
+ },
+ "fed493153278": {
+  "en": "New Name Inn",
+  "t": "새 이름 여관"
  },
  "ffe724e363a3": {
   "en": "Animal Part Extraction Facility",

@@ -285,6 +285,10 @@ Tolerideme's Alcohol District has no name anywhere: it is four breweries around 
 
 ![Names over six doors](pictures/names.png)
 
+**The inns, hostels and hotels** have theirs too, 54 of them, listed in `town/src/inns.rs` as the Atlas writes them. Three are in Aldemeri and Bahyum, which nobody can walk through until the Atlas has a scale for them. A test goes through every town: an inn that the Atlas adds or renames fails it until its name is in the list and on the walk page.
+
+![Names over six inns](pictures/inns.png)
+
 ## The arenas
 
 `town/src/arena.rs` builds two of them, with people in the seats by day (`Town::crowd`): how many come goes with the hour, as in the streets.

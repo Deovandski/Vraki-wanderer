@@ -33,6 +33,7 @@ mod guards;
 mod guests;
 mod halls;
 mod harbour;
+mod inns;
 mod insides;
 mod lamps;
 mod line;

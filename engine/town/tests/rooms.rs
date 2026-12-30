@@ -380,3 +380,22 @@ fn every_house_on_a_cliff_can_be_walked_to() {
         "no house stands on a cliff any more: this test has nothing to look at"
     );
 }
+
+#[test]
+fn every_inn_has_its_name_over_the_door() {
+    let mut inns = 0;
+    for town in towns() {
+        for spot in &town.spots {
+            let kind = spot.id.rsplit('-').next().unwrap();
+            if spot.kind != "inn" && !["inn", "hostel", "hotel"].contains(&kind) {
+                continue;
+            }
+            let own = town.things.iter().filter(|t| t.source == spot.source);
+            let says: Vec<_> = own.filter_map(town::says).collect();
+            assert_eq!(says.len(), 1, "{}: {}", town.id, spot.id);
+            assert_eq!(says[0].0.text(), spot.name, "{}: {}", town.id, spot.id);
+            inns += 1;
+        }
+    }
+    assert!(inns >= 51, "{inns}");
+}

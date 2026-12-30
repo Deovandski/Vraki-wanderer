@@ -15,6 +15,10 @@
   "en": "Drunk Step Bar",
   "t": "บาร์ก้าวเมา"
  },
+ "06b9cb52a76c": {
+  "en": "Same Hour Inn",
+  "t": "โรงเตี๊ยมชั่วโมงเดียวกัน"
+ },
  "0719b738063c": {
   "en": "Ungady's factory",
   "t": "โรงงานของอุงกาดี"
@@ -22,6 +26,14 @@
  "0858047f1a06": {
   "en": "Write to the Atlas",
   "t": "เขียนถึง Atlas"
+ },
+ "086343ad10fa": {
+  "en": "Sticky Floor Hostel",
+  "t": "โฮสเทลพื้นเหนียว"
+ },
+ "08b090322567": {
+  "en": "Third Corner Hostel",
+  "t": "โฮสเทลมุมที่สาม"
  },
  "09972524c11e": {
   "en": "Previous photo",
@@ -75,6 +87,10 @@
   "en": "Link copied. Paste it anywhere.",
   "t": "คัดลอกลิงก์แล้ว วางได้ทุกที่"
  },
+ "1f52d275675f": {
+  "en": "Glowing Harbor Inn",
+  "t": "โรงเตี๊ยมท่าเรือเรืองแสง"
+ },
  "22fb76e46f64": {
   "en": "Travel",
   "t": "เดินทาง"
@@ -94,6 +110,10 @@
  "2d8a6f7c3446": {
   "en": "1 day",
   "t": "1 วัน"
+ },
+ "2f53ca180632": {
+  "en": "Spent Sapphire Hotel",
+  "t": "โรงแรมแซฟไฟร์ที่ใช้หมด"
  },
  "31b05e0c12ab": {
   "en": "Debug screen <kbd class=\"with-keys\">F3</kbd>",
@@ -119,6 +139,14 @@
   "en": "Into the mountain: inside %",
   "t": "เข้าไปในภูเขา: ภายใน %"
  },
+ "39382aa78ffb": {
+  "en": "All In Inn",
+  "t": "โรงเตี๊ยมหมดหน้าตัก"
+ },
+ "3bfc0e010d63": {
+  "en": "Long Bridge Rest",
+  "t": "ที่พักสะพานยาว"
+ },
  "3cc6e124a8e4": {
   "en": "Text size",
   "t": "ขนาดตัวอักษร"
@@ -130,6 +158,14 @@
  "40c6cfeb3972": {
   "en": "Out of %",
   "t": "ออกจาก %"
+ },
+ "451876f70268": {
+  "en": "The Stamped Form Inn",
+  "t": "โรงเตี๊ยมแบบฟอร์มประทับตรา"
+ },
+ "482e1f7ecb30": {
+  "en": "Both Tusks Hotel",
+  "t": "โรงแรมงาคู่"
  },
  "486acbf65a77": {
   "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/Vraki-wanderer/#privacy\">Privacy</a>.",
@@ -159,9 +195,17 @@
   "en": "GitHub",
   "t": "GitHub"
  },
+ "557e6ccb02a1": {
+  "en": "On Time Inn",
+  "t": "โรงเตี๊ยมตรงเวลา"
+ },
  "55b75f0e4e35": {
   "en": "Scientist",
   "t": "นักวิทยาศาสตร์"
+ },
+ "55cf4bea49e2": {
+  "en": "Glowing Tree Hotel",
+  "t": "โรงแรมต้นไม้เรืองแสง"
  },
  "569bbd757e1b": {
   "en": "Market",
@@ -195,9 +239,17 @@
   "en": "InBalls",
   "t": "อินบอลส์"
  },
+ "5ff4f48f1f1d": {
+  "en": "Burnt Barn Too Inn",
+  "t": "โรงเตี๊ยมยุ้งไหม้ภาคสอง"
+ },
  "612707a71e2e": {
   "en": "Food stall",
   "t": "แผงขายอาหาร"
+ },
+ "61562736f311": {
+  "en": "Fogged Window Hotel",
+  "t": "โรงแรมหน้าต่างฝ้า"
  },
  "6160d65f747f": {
   "en": "Camp",
@@ -215,6 +267,18 @@
   "en": "Report what you see <kbd class=\"with-keys\">R</kbd>",
   "t": "รายงานสิ่งที่คุณเห็น <kbd class=\"with-keys\">R</kbd>"
  },
+ "663e6eb17adc": {
+  "en": "Warm Ash Hostel",
+  "t": "โฮสเทลขี้เถ้าอุ่น"
+ },
+ "6734128fe076": {
+  "en": "Mud Hole Hostel",
+  "t": "โฮสเทลหลุมโคลน"
+ },
+ "6b1a64839b70": {
+  "en": "Halfway Inn",
+  "t": "โรงเตี๊ยมกลางทาง"
+ },
  "6fe15b203e41": {
   "en": "Swap the Atlas's picture and the engine's ground",
   "t": "สลับระหว่างภาพของ Atlas กับพื้นดินของเอนจิน"
@@ -231,6 +295,10 @@
   "en": "The Biggest Catch",
   "t": "ปลาตัวใหญ่ที่สุด"
  },
+ "74a1104c5c84": {
+  "en": "Hive View Hotel",
+  "t": "โรงแรมวิวรังผึ้ง"
+ },
  "769b621b9929": {
   "en": "The 300kg Club",
   "t": "ชมรม 300 กก."
@@ -242,6 +310,10 @@
  "79cbf6e1eaf6": {
   "en": "Copy the picture",
   "t": "คัดลอกภาพ"
+ },
+ "7af0df43a10f": {
+  "en": "Fallen Leaf Hostel",
+  "t": "โฮสเทลใบไม้ร่วง"
  },
  "7d688f632cc2": {
   "en": "Miirin's Cookery",
@@ -263,9 +335,17 @@
   "en": "Blacksmithing School",
   "t": "โรงเรียนช่างตีเหล็ก"
  },
+ "810e014f00c5": {
+  "en": "Great Hunter Hotel",
+  "t": "โรงแรมนักล่าผู้ยิ่งใหญ่"
+ },
  "815a95ad450d": {
   "en": "What you see, with a mark around the thing in the middle",
   "t": "สิ่งที่คุณเห็น พร้อมเครื่องหมายรอบสิ่งที่อยู่ตรงกลาง"
+ },
+ "8353be3510a0": {
+  "en": "Fixed Price Hostel",
+  "t": "โฮสเทลราคาตายตัว"
  },
  "850f3d8d0c38": {
   "en": "Lender",
@@ -290,6 +370,14 @@
  "8b6300d965ca": {
   "en": "The Corkscrew &amp; Shovel",
   "t": "เหล็กไขจุกกับพลั่ว"
+ },
+ "8bf4a50d15d7": {
+  "en": "Geyser Side Hostel",
+  "t": "โฮสเทลข้างน้ำพุร้อน"
+ },
+ "8bfcb75b221a": {
+  "en": "FoodShare Inn",
+  "t": "โรงเตี๊ยมแบ่งอาหาร"
  },
  "8c0ab1ecc5c7": {
   "en": "The Dead Wozen",
@@ -335,6 +423,10 @@
   "en": "Historian/Teaching School",
   "t": "โรงเรียนนักประวัติศาสตร์และการสอน"
  },
+ "96db3649f958": {
+  "en": "Two-Handed Bowl Inn",
+  "t": "โรงเตี๊ยมชามสองมือ"
+ },
  "9af00c62c396": {
   "en": "OutBalls",
   "t": "เอาต์บอลส์"
@@ -355,6 +447,10 @@
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
   "t": "ไม่เห็นปุ่มติดตั้ง? เปิดหน้านี้ใน Chrome (⋮ → เปิดใน Chrome) แล้ว ⋮ → ติดตั้งแอป"
  },
+ "9f33048aae04": {
+  "en": "Boiling Ramen Inn",
+  "t": "โรงเตี๊ยมราเมงเดือด"
+ },
  "a1a357330356": {
   "en": "Tailoring School",
   "t": "โรงเรียนตัดเย็บ"
@@ -362,6 +458,10 @@
  "a2c1a3d6bc23": {
   "en": "Both open GitHub with the place, the file and the spot filled in. Say what is wrong and paste the picture. Nothing is posted until you submit it there, with your own GitHub account.",
   "t": "ทั้งสองปุ่มจะเปิด GitHub โดยกรอกสถานที่ ไฟล์ และจุดไว้ให้แล้ว บอกว่ามีอะไรผิดแล้ววางภาพลงไป จะไม่มีอะไรถูกเผยแพร่จนกว่าคุณจะส่งที่นั่นด้วยบัญชี GitHub ของคุณเอง"
+ },
+ "a2f8cb4fe695": {
+  "en": "Cocona Inn",
+  "t": "โรงเตี๊ยมโคโคนา"
  },
  "a32b206dcfe6": {
   "en": "The signs in the walk are written in the Vraki typeface, © 2024 Deovandski Skibinski Junior.",
@@ -375,17 +475,53 @@
   "en": "Broken Knuckle",
   "t": "ข้อนิ้วหัก"
  },
+ "a57ebe6a8968": {
+  "en": "Drenched in Perfume Hotel",
+  "t": "โรงแรมชุ่มน้ำหอม"
+ },
  "a581af4a4de9": {
   "en": "Black Gold Trading",
   "t": "การค้าทองคำดำ"
+ },
+ "a5bef1a6951d": {
+  "en": "Above the Clouds Hotel",
+  "t": "โรงแรมเหนือเมฆ"
+ },
+ "a70e9cf55bf4": {
+  "en": "Black Mead Inn",
+  "t": "โรงเตี๊ยมเหล้าน้ำผึ้งดำ"
+ },
+ "a8aea5bab4b3": {
+  "en": "Longing for Sun Hotel",
+  "t": "โรงแรมโหยหาตะวัน"
  },
  "aa650b563b5d": {
   "en": "Soul Energy School",
   "t": "โรงเรียนพลังวิญญาณ"
  },
+ "aab82d0170f8": {
+  "en": "Fish Gut Hostel",
+  "t": "โฮสเทลไส้ปลา"
+ },
+ "ac3df5f617dc": {
+  "en": "Broken Beak Hotel",
+  "t": "โรงแรมจะงอยปากหัก"
+ },
+ "ad84bba3aa06": {
+  "en": "No Badge Hostel",
+  "t": "โฮสเทลไร้บัตร"
+ },
+ "aeec0cd4350a": {
+  "en": "Green Circle Hotel",
+  "t": "โรงแรมวงกลมเขียว"
+ },
  "b08bb4792245": {
   "en": "A village without a name",
   "t": "หมู่บ้านไร้ชื่อ"
+ },
+ "b0a07411caca": {
+  "en": "Lazy Morning Hotel",
+  "t": "โรงแรมเช้าขี้เกียจ"
  },
  "b0cbdba7340d": {
   "en": "Door: %",
@@ -415,6 +551,10 @@
   "en": "Stats for nerds",
   "t": "สถิติสำหรับคนเนิร์ด"
  },
+ "b5f51dad70cb": {
+  "en": "Pathway Hostel",
+  "t": "โฮสเทลทางเดิน"
+ },
  "b7ac1c49db50": {
   "en": "Enlarge",
   "t": "ขยาย"
@@ -422,6 +562,10 @@
  "b8469b5cdde8": {
   "en": "Buna's Fishery",
   "t": "ฟาร์มปลาของบูนา"
+ },
+ "b8c84be02b51": {
+  "en": "Damp Blanket Hostel",
+  "t": "โฮสเทลผ้าห่มชื้น"
  },
  "b900c1e34202": {
   "en": "You are here",
@@ -455,6 +599,10 @@
   "en": "The days follow the Atlas's roads and boats, a circle a day. Where no road is drawn, they are a guess in a straight line.",
   "t": "จำนวนวันนับตามถนนและเรือของ Atlas วงกลมหนึ่งวงคือหนึ่งวัน ที่ใดไม่มีถนนวาดไว้ เป็นการประมาณตามเส้นตรง"
  },
+ "c20c6f8e3374": {
+  "en": "The Sunken Egua Hotel",
+  "t": "โรงแรมเอกัวจมน้ำ"
+ },
  "c21c542abac7": {
   "en": "Cooking School",
   "t": "โรงเรียนทำอาหาร"
@@ -463,6 +611,10 @@
   "en": "Carbeyland",
   "t": "คาร์บีย์แลนด์"
  },
+ "c5266fec659a": {
+  "en": "The Floating Egua Hotel",
+  "t": "โรงแรมเอกัวลอยน้ำ"
+ },
  "c528b0e13516": {
   "en": "Construction School",
   "t": "โรงเรียนก่อสร้าง"
@@ -470,6 +622,14 @@
  "c5862c2a4dd9": {
   "en": "What you see: streets, houses and trees in pixel art",
   "t": "สิ่งที่คุณเห็น: ถนน บ้าน และต้นไม้ในแบบพิกเซลอาร์ต"
+ },
+ "c5b04c40e595": {
+  "en": "Red Corner Hotel",
+  "t": "โรงแรมหัวมุมแดง"
+ },
+ "c5e4c6b18f90": {
+  "en": "Castle Mood Hostel",
+  "t": "โฮสเทลอารมณ์ปราสาท"
  },
  "c6e31145c428": {
   "en": "Ruin",
@@ -527,6 +687,10 @@
   "en": "The picture is saved as a file. Drag it into the issue.",
   "t": "บันทึกภาพเป็นไฟล์แล้ว ลากไปใส่ใน issue ได้เลย"
  },
+ "da1d658f2dc6": {
+  "en": "Storm-Proof Hotel",
+  "t": "โรงแรมกันพายุ"
+ },
  "da56f94abdfd": {
   "en": "Back to the walk <kbd class=\"with-keys\">Esc</kbd>",
   "t": "กลับไปเดินชม <kbd class=\"with-keys\">Esc</kbd>"
@@ -539,9 +703,17 @@
   "en": "Trader",
   "t": "พ่อค้า"
  },
+ "df86a2b1428b": {
+  "en": "Never Robbed Hotel",
+  "t": "โรงแรมไม่เคยถูกปล้น"
+ },
  "df9433d2bdd5": {
   "en": "Randy's Payupfront",
   "t": "จ่ายก่อนของแรนดี"
+ },
+ "e0003f334285": {
+  "en": "Sandal Rack Hostel",
+  "t": "โฮสเทลชั้นวางรองเท้าแตะ"
  },
  "e0b827d09c29": {
   "en": "Watchtower",
@@ -551,9 +723,17 @@
   "en": "Walk",
   "t": "เดิน"
  },
+ "e2305d0674eb": {
+  "en": "Fost Eye Inn",
+  "t": "โรงเตี๊ยมตาฟอสต์"
+ },
  "e2ef9ce45e3a": {
   "en": "Accounting School",
   "t": "โรงเรียนบัญชี"
+ },
+ "e355c3aade18": {
+  "en": "WhiteLeaf Hotel/Tavern",
+  "t": "โรงแรม/โรงเตี๊ยมใบไม้ขาว"
  },
  "e3a579ba2c5e": {
   "en": "Lighthouse",
@@ -579,9 +759,33 @@
   "en": "Pick a place to go straight to it.",
   "t": "เลือกสถานที่เพื่อไปที่นั่นทันที"
  },
+ "ea231d86c4ad": {
+  "en": "Two Pearl Hostel",
+  "t": "โฮสเทลสองไข่มุก"
+ },
+ "ea4e4cf36215": {
+  "en": "Lime White Hotel",
+  "t": "โรงแรมขาวปูน"
+ },
+ "ea6b2d8777a7": {
+  "en": "Good Mood Inn",
+  "t": "โรงเตี๊ยมอารมณ์ดี"
+ },
  "ef58de4ff02e": {
   "en": "Boat",
   "t": "เรือ"
+ },
+ "f002b52b1837": {
+  "en": "Half Face Hotel",
+  "t": "โรงแรมครึ่งหน้า"
+ },
+ "f3f42c9ea4f3": {
+  "en": "Empty Glass Hotel",
+  "t": "โรงแรมแก้วเปล่า"
+ },
+ "f60a2938841d": {
+  "en": "Wrong Feet Hostel",
+  "t": "โฮสเทลเท้าผิดข้าง"
  },
  "f6ed6f9e7dd0": {
   "en": "Boat to the other side",
@@ -595,6 +799,14 @@
   "en": "App",
   "t": "แอป"
  },
+ "fc711f972129": {
+  "en": "Lonllow Breadcake Inn",
+  "t": "โรงเตี๊ยมขนมปังเค้กลอนโลว์"
+ },
+ "fcb3c40c6c92": {
+  "en": "Bone Meal Inn",
+  "t": "โรงเตี๊ยมผงกระดูก"
+ },
  "fdbe08f10a53": {
   "en": "The next season <kbd class=\"with-keys\">N</kbd>",
   "t": "ฤดูถัดไป <kbd class=\"with-keys\">N</kbd>"
@@ -602,6 +814,10 @@
  "fe6687820101": {
   "en": "Next photo",
   "t": "รูปถัดไป"
+ },
+ "fed493153278": {
+  "en": "New Name Inn",
+  "t": "โรงเตี๊ยมชื่อใหม่"
  },
  "ffe724e363a3": {
   "en": "Animal Part Extraction Facility",

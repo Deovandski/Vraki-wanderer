@@ -1,8 +1,8 @@
 //! The Atlas's files on this computer: a clone of the Atlas, or this repository's copy, which has the same folders.
 
 use atlas::{
-    Calendar, Ground, Layout, Look, Looks, Paths, Scenery, Seasons, Sides, Sky, TravelRules, View,
-    Weathers, WorldMap, Zones,
+    Calendar, Ground, Houses, Layout, Look, Looks, Paths, Scenery, Seasons, Sides, Sky,
+    TravelRules, View, Weathers, WorldMap, Zones,
 };
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -20,12 +20,20 @@ impl Files {
         let (scenery, looks) = ("drafts/scenery.json", "drafts/pixel.json");
         let world = "world/world-map.json";
         let sides = "drafts/sides.json";
+        // A copy from before the Atlas had this one is still read, to say what a new copy changes.
+        let houses = "models/houses.json";
+        let houses = if folder.join(houses).exists() {
+            Houses::read(houses, &read(houses)?).map_err(words)?
+        } else {
+            Houses::default()
+        };
         Ok(Files {
             country: Country {
                 scenery: Scenery::read(scenery, &read(scenery)?).map_err(words)?,
                 looks: Looks::read(looks, &read(looks)?).map_err(words)?,
                 names: WorldMap::read(world, &read(world)?).map_err(words)?.names(),
                 sides: Sides::read(sides, &read(sides)?).map_err(words)?,
+                houses,
             },
             folder: folder.into(),
         })
@@ -50,6 +58,10 @@ impl Files {
 
     pub fn sides(&self) -> &Sides {
         &self.country.sides
+    }
+
+    pub fn houses(&self) -> &Houses {
+        &self.country.houses
     }
 
     pub fn world(&self) -> Result<WorldMap, String> {

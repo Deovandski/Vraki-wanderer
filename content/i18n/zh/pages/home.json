@@ -275,6 +275,10 @@
   "en": "Inside Sanbi Castle",
   "t": "桑比城堡内部"
  },
+ "f215535a1c7f": {
+  "en": "The tall castle of red brick in Tolerideme, at the end of a street with white houses",
+  "t": "托勒里德梅高大的红砖城堡，立在一条白房子街道的尽头"
+ },
  "f54bbd6a8e5b": {
   "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">GitHub issues</a>.",
   "t": "本网站没有 Cookie、没有统计分析，也没有广告。网站托管在 GitHub Pages 上，因此 <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> 在向你发送页面时会看到你的 IP 地址。有问题请到 <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">GitHub issues</a>。"
@@ -282,9 +286,5 @@
  "f8c94a3b4b1e": {
   "en": "What it is",
   "t": "这是什么"
- },
- "fc0539d2ac3f": {
-  "en": "The tall castle of red brick in Tolerideme, at the end of a street with red roofs",
-  "t": "托勒里德梅高大的红砖城堡，立在一条红屋顶街道的尽头"
  }
 }

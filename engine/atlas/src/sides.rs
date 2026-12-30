@@ -3,6 +3,7 @@
 
 use crate::{Refused, refuse};
 use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
 
 /// A second view: a building cut open, or one floor of a building seen from above.
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -129,6 +130,27 @@ pub struct Path {
     pub line: u32,
 }
 
+/// A length in metres, and where it begins and ends on every view that shows it. It gives those views their scale.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Measure {
+    /// Its id.
+    pub id: String,
+    /// How long, or how high.
+    pub metres: f32,
+    /// How sure the Atlas is of it.
+    #[serde(default)]
+    pub basis: String,
+    /// Where the Atlas took it from, in its own words.
+    #[serde(default)]
+    pub source: String,
+    /// The two ends, for each view.
+    #[serde(default)]
+    pub spans: BTreeMap<String, [[f32; 2]; 2]>,
+    /// The views that are one floor of this height, up to the next.
+    #[serde(default)]
+    pub storey_of: Vec<String>,
+}
+
 /// All of them.
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 #[allow(missing_docs)]
@@ -141,6 +163,8 @@ pub struct Sides {
     pub joins: Vec<Join>,
     #[serde(default)]
     pub ways: Vec<Path>,
+    #[serde(default)]
+    pub measures: Vec<Measure>,
 }
 
 impl Sides {
@@ -190,6 +214,22 @@ impl Sides {
         self.sides.iter().find(|s| s.id == id)
     }
 
+    /// How many metres one unit of a view is, when a length on it is known.
+    pub fn metres_per_unit(&self, view: &str) -> Option<f32> {
+        self.measures.iter().find_map(|m| {
+            let [a, b] = m.spans.get(view)?;
+            let long = (b[0] - a[0]).hypot(b[1] - a[1]);
+            (long > 0.0 && m.metres > 0.0).then(|| m.metres / long)
+        })
+    }
+
+    /// How high a floor is, up to the next one.
+    pub fn storey(&self, view: &str) -> Option<f32> {
+        let mut all = self.measures.iter();
+        let of = all.find(|m| m.storey_of.iter().any(|v| v == view))?;
+        (of.metres > 0.0).then_some(of.metres)
+    }
+
     /// The view that a place of a town opens into.
     pub fn behind(&self, town: &str, place: &str) -> Option<&Side> {
         let door = |d: &&Door| d.view == town && d.point.as_deref() == Some(place);
@@ -222,5 +262,10 @@ mod tests {
         assert!(all.ways.iter().any(|w| w.view == "sundeath"));
         assert!(all.rooms.iter().any(|r| r.id == "parlor"));
         assert!(all.side("triangle-lighthouse").is_none());
+        // "Sanbi Castle's house is 40 metres long" (Deovandski, 2026-12-30), and 340 units on the plan of its grounds.
+        let unit = all.metres_per_unit("sanbi-castle-grounds").unwrap();
+        assert!((unit * 340.0 - 40.0).abs() < 0.01, "{unit}");
+        assert!(all.storey("sanbi-castle-1").is_some());
+        assert!(all.metres_per_unit("embassy").is_none());
     }
 }

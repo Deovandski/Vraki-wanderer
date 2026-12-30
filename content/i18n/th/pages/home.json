@@ -275,6 +275,10 @@
   "en": "Inside Sanbi Castle",
   "t": "ภายในปราสาทซันบี"
  },
+ "f215535a1c7f": {
+  "en": "The tall castle of red brick in Tolerideme, at the end of a street with white houses",
+  "t": "ปราสาทอิฐแดงสูงตระหง่านในโทเลอริดีม ที่ปลายถนนซึ่งมีบ้านสีขาว"
+ },
  "f54bbd6a8e5b": {
   "en": "This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">GitHub issues</a>.",
   "t": "เว็บไซต์นี้ไม่มีคุกกี้ ไม่มีการวิเคราะห์ และไม่มีโฆษณา เว็บไซต์โฮสต์บน GitHub Pages ดังนั้น <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> จะเห็นที่อยู่ IP ของคุณเมื่อส่งหน้าเว็บให้คุณ มีคำถามส่งได้ที่ <a href=\"https://github.com/Deovandski/Vraki-wanderer/issues\">GitHub issues</a>"
@@ -282,9 +286,5 @@
  "f8c94a3b4b1e": {
   "en": "What it is",
   "t": "นี่คืออะไร"
- },
- "fc0539d2ac3f": {
-  "en": "The tall castle of red brick in Tolerideme, at the end of a street with red roofs",
-  "t": "ปราสาทอิฐแดงสูงตระหง่านในโทเลอริดีม ที่ปลายถนนซึ่งมีหลังคาสีแดง"
  }
 }

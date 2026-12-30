@@ -11,7 +11,8 @@ use std::path::Path;
 use std::process::Command;
 
 /// What is copied: a folder of the Atlas, and which files in it.
-const WANTED: [(&str, Which); 8] = [
+const WANTED: [(&str, Which); 9] = [
+    ("models", Which::Named(&["houses.json"])),
     ("drafts/layouts", Which::Ending(".json")),
     (
         "drafts",
@@ -101,6 +102,17 @@ pub fn copy(from: &Path, to: &Path) -> Result<(), String> {
     list(
         "**Towns one can't walk in any more**",
         &before.difference(&after).collect::<Vec<_>>(),
+    );
+    let files = Files::open(to)?;
+    let unknown: Vec<String> = files
+        .houses()
+        .unknown()
+        .into_iter()
+        .map(|id| format!("{id} (models/houses.json)"))
+        .collect();
+    list(
+        "Left out, because this engine doesn't know the words yet",
+        &unknown.iter().collect::<Vec<_>>(),
     );
     println!("{} towns are ready.", after.len());
     Ok(())

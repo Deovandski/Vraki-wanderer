@@ -54,6 +54,7 @@ mod sights;
 mod signs;
 mod solid;
 mod stings;
+mod style;
 mod taverns;
 mod terraces;
 mod thing;

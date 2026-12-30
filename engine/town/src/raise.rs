@@ -15,12 +15,13 @@ use crate::plan::Plan;
 use crate::rooms::{self, Room};
 use crate::roundies::{self, Beach};
 use crate::solid::Solids;
+use crate::style::Style;
 use crate::thing::{Building, Roof, Source, SourceId, Sprite, Stand, Thing, Wall};
 use crate::{
     Dice, boats, cavern, city, insides, lamps, lookouts, outside, plants, quarters, schools,
     stings, terraces,
 };
-use atlas::{Layout, Look, Looks, Origin, Part, Refused, Scenery, Sides, View};
+use atlas::{Houses, Layout, Look, Looks, Origin, Part, Refused, Scenery, Sides, View};
 use std::collections::HashMap;
 
 /// What the Atlas says about the whole world, which every town is raised in.
@@ -34,6 +35,8 @@ pub struct Country {
     pub names: HashMap<String, String>,
     /// What is inside of the great buildings.
     pub sides: Sides,
+    /// How the towns build their houses.
+    pub houses: Houses,
 }
 
 /// A way out of a town, or a named spot in it.
@@ -269,6 +272,7 @@ pub(crate) struct Raising<'a> {
     pub looks: &'a Looks,
     pub names: &'a HashMap<String, String>,
     pub sides: &'a Sides,
+    pub(crate) habits: Style,
     pub plan: Plan,
     pub ground: Ground,
     pub things: Vec<Thing>,
@@ -350,12 +354,14 @@ pub fn raise(layout: &Layout, view: Option<&View>, country: &Country) -> Result<
     if roofs.is_empty() {
         roofs = vec![Roof::Blue, Roof::Brown, Roof::Slate];
     }
+    let habits = Style::of(&country.houses, layout, &plan);
     let mut r = Raising {
         layout,
         look,
         looks: &country.looks,
         names: &country.names,
         sides: &country.sides,
+        habits,
         plan,
         ground: Ground::new(low, high, cell),
         things: Vec::new(),
@@ -1446,6 +1452,11 @@ impl Raising<'_> {
             } => {
                 let at = self.settle(at, w.hypot(d) / 2.0);
                 let (turn, v) = self.facing(at);
+                // As tall as its neighbours, where the Atlas tells how tall they are.
+                let mut own = self
+                    .dice("floors")
+                    .numbered([at[0] as i64, at[1] as i64, 0]);
+                let told = self.habits.storeys(at, &mut own).unwrap_or(floors);
                 let stand = Stand::Building(Building {
                     roof: roof.unwrap_or(*dice.pick(&self.roofs)),
                     wall: if floors > 4 {
@@ -1454,10 +1465,10 @@ impl Raising<'_> {
                         self.wall(&mut dice)
                     },
                     door: 0,
-                    floors,
+                    floors: told,
                     stilts: false,
                 });
-                push(self, stand, at, w, d, turn, f32::from(floors) * 3.0);
+                push(self, stand, at, w, d, turn, f32::from(told) * 3.0);
                 let out = d / 2.0 + 1.5;
                 [at[0] + v[0] * out, at[1] + v[1] * out]
             }

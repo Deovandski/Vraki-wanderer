@@ -195,24 +195,24 @@ impl Mesh {
                 let u = k as f32 / bays as f32;
                 [m[0] + (n[0] - m[0]) * u, m[1] + (n[1] - m[1]) * u]
             };
-            for floor in 0..b.floors {
-                let low = foot + f32::from(floor) * FLOOR;
-                for bay in 0..bays {
-                    let door = floor == 0 && side == usize::from(b.door) && bay == bays / 2;
-                    let layer = if door {
-                        Layer::Door(b.wall)
-                    } else {
-                        Layer::Window(b.wall)
-                    };
-                    self.wall(
-                        spot(bay),
-                        spot(bay + 1),
-                        [low, low + FLOOR],
-                        layer,
-                        [1.0, 1.0],
-                        shade,
-                    );
+            // Every bay has the same window, so a wall is one piece with its texture repeated, but for the one with the
+            // door.
+            let mut piece = |from: usize, to: usize, floors: [u8; 2], layer: Layer| {
+                if from < to && floors[0] < floors[1] {
+                    let up = floors.map(|f| foot + f32::from(f) * FLOOR);
+                    let times = [(to - from) as f32, f32::from(floors[1] - floors[0])];
+                    self.wall(spot(from), spot(to), up, layer, times, shade);
                 }
+            };
+            let window = Layer::Window(b.wall);
+            if side == usize::from(b.door) {
+                let door = bays / 2;
+                piece(0, door, [0, 1], window);
+                piece(door, door + 1, [0, 1], Layer::Door(b.wall));
+                piece(door + 1, bays, [0, 1], window);
+                piece(0, bays, [1, b.floors], window);
+            } else {
+                piece(0, bays, [0, b.floors], window);
             }
         }
         if b.stilts {
@@ -442,14 +442,14 @@ impl Mesh {
     fn gatehouse(&mut self, t: &Thing) {
         let own = Own::of(t);
         let v = t.d * 0.2;
-        const HALF: f32 = 3.2;
-        const LEAF: f32 = 2.5;
-        let top = t.high - 1.4;
+        // The arch between the two towers, and one of its doors.
+        let (gap, leaf) = (t.w * 0.22, t.w * 0.17);
+        let top = t.high - 1.2;
         for v in [-v, v] {
-            let (a, b) = (own.at(-HALF, v), own.at(HALF, v));
+            let (a, b) = (own.at(-gap, v), own.at(gap, v));
             self.wall(a, b, [0.0, top], Layer::GateArch, [1.0, 1.0], 1.0);
         }
-        let p = [(-HALF, -v), (HALF, -v), (HALF, v), (-HALF, v)];
+        let p = [(-gap, -v), (gap, -v), (gap, v), (-gap, v)];
         self.quad(
             p.map(|(u, v)| {
                 let q = own.at(u, v);
@@ -459,7 +459,7 @@ impl Mesh {
             1.0,
         );
         for side in [-1.0, 1.0] {
-            let (a, b) = (own.at(side * LEAF, v), own.at(side * LEAF, v + LEAF));
+            let (a, b) = (own.at(side * leaf, v), own.at(side * leaf, v + leaf));
             let (up, times) = ([0.0, top * 0.86], [1.0, 1.0]);
             self.wall(a, b, up, Layer::RedDoor, times, 0.9);
         }
@@ -468,7 +468,7 @@ impl Mesh {
     fn gate_tower(&mut self, t: &Thing) {
         let (m, r) = ([t.x, t.z], t.w / 2.0);
         self.ring(m, [r, r], [0.0, t.high], Layer::Stone, 2.0, 10);
-        let (roof, up) = (Layer::Roof(Roof::Navy), [t.high, t.high + 4.0]);
+        let (roof, up) = (Layer::Roof(Roof::Navy), [t.high, t.high + r * 1.7]);
         self.ring(m, [r * 1.2, 0.05], up, roof, 1.0, 10);
     }
 
@@ -1711,8 +1711,8 @@ mod tests {
         m.stand(&thing(Stand::Building(house)));
         let door = Layer::Door(Wall::White).index() as u8;
         assert_eq!(m.corners.iter().filter(|c| c.layer == door).count(), 6);
-        // 2 floors of 3 + 2 + 3 + 2 bays, a roof of two slopes and two gables.
-        assert_eq!(m.triangles(), 2 * 10 * 2 + 4 + 2);
+        // Three walls in one piece, one in three around its door and one above that, a roof of two slopes and two gables.
+        assert_eq!(m.triangles(), 2 * (3 + 3) + 4 + 2);
     }
 
     #[test]

@@ -9,7 +9,7 @@
 //! level, and the stairs are passages between them ([`Room::away`] says how far). A floor that the Atlas keeps for staff
 //! stays shut.
 
-use crate::castle::DOORS;
+use crate::castle::{DOORS, Scale};
 use crate::dice::Dice;
 use crate::geometry::{V2, inside};
 use crate::passage::Passage;
@@ -590,6 +590,7 @@ fn castle<'a>(
             doors.push((to, along, doorway(house, to, along)));
         }
     }
+    let scale = Scale::of(r.sides);
     let mut out = vec![];
     let ways = r.sides.doors.iter().filter(|d| d.view == grounds.id);
     for door in ways {
@@ -599,7 +600,7 @@ fn castle<'a>(
         if side.side == "floor" && out.is_empty() {
             let building = Building {
                 spot,
-                base: within(house, house.high / 2.0 - 0.2),
+                base: within(house, scale.storey - 0.2),
                 round: false,
                 finish: Finish::White,
                 doors: doors.clone(),
@@ -610,7 +611,7 @@ fn castle<'a>(
         }
         if side.side == "tower" {
             // The towers stand in a row, as on the plan, where the house has its middle at 320.
-            let x = house.x + (door.at.map_or(320.0, |a| a[0]) - 320.0) * crate::castle::UNIT;
+            let x = house.x + (door.at.map_or(320.0, |a| a[0]) - 320.0) * scale.unit;
             let towers = r.things.iter().filter(|t| t.stand == Stand::CastleTower);
             let near = |t: &&Thing| (t.x - x).abs();
             let Some(t) = towers.min_by(|a, b| near(a).total_cmp(&near(b))) else {
@@ -618,7 +619,7 @@ fn castle<'a>(
             };
             let building = Building {
                 spot,
-                base: within(t, 3.6),
+                base: within(t, scale.storey - 0.4),
                 round: true,
                 finish: Finish::White,
                 doors: vec![(To::Front, 0.0, doorway(t, To::Front, 0.0))],
@@ -1227,9 +1228,12 @@ fn furnish(s: &mut Storey, kind: &str, [u0, v0, u1, v1]: [f32; 4], holds: &dyn F
         }
         "parlor" => {
             // "It has a bar with an alcohol cabinet behind it" (the World Lore, Kingdoms.md).
-            s.desk([u1 - 5.0, v1 - 2.0], To::Front, 4.4, true);
+            // In a small parlor it stands on the other side, where the way in from the garden stays free.
+            let small = w < 16.0;
+            let bar = if small { u0 + 3.2 } else { u1 - 5.0 };
+            s.desk([bar, v1 - 2.0], To::Front, 4.4, true);
             for k in 0..4 {
-                let stool = [u1 - 6.5 + k as f32, v1 - 2.8];
+                let stool = [bar - 1.5 + k as f32, v1 - 2.8];
                 s.put(Furniture::Stool, stool, [0.38, 0.38, 0.7], To::Front);
             }
             if outer {
@@ -1240,13 +1244,17 @@ fn furnish(s: &mut Storey, kind: &str, [u0, v0, u1, v1]: [f32; 4], holds: &dyn F
                     To::Left,
                 );
             }
-            s.put(
-                Furniture::Rug,
-                [m[0] - 2.0, m[1]],
-                [5.6, 4.0, 0.02],
-                To::Front,
-            );
-            s.tables([u0 + 1.4, v0 + 1.2, u1 - 3.6, v1 - 3.2], 4, 0.6);
+            let (rug, size) = if small {
+                ([u1 - 4.2, v0 + 2.4], [5.0, 2.8, 0.02])
+            } else {
+                ([m[0] - 2.0, m[1]], [5.6, 4.0, 0.02])
+            };
+            s.put(Furniture::Rug, rug, size, To::Front);
+            if small {
+                s.tables([u0 + 5.2, v0 + 0.4, u1 - 1.2, v1 - 2.6], 4, 0.8);
+            } else {
+                s.tables([u0 + 1.4, v0 + 1.2, u1 - 3.6, v1 - 3.2], 4, 0.6);
+            }
         }
         "storage" => {
             s.shelves([u0 + 0.6, v0 + 0.25], [u1 - 0.6, v0 + 0.25], To::Back);
@@ -1286,7 +1294,9 @@ fn furnish(s: &mut Storey, kind: &str, [u0, v0, u1, v1]: [f32; 4], holds: &dyn F
             }
         }
         "lab" => {
-            s.desk([0.0, 0.6], To::Front, 3.0, false);
+            // In a narrow tower the stairs to its walk take the right side.
+            let (u, long) = if w < 10.0 { (-0.5, 2.2) } else { (0.0, 3.0) };
+            s.desk([u, 0.6], To::Front, long, false);
             for (u, to) in [(u0 + 1.4, To::Right), (u1 - 1.4, To::Left)] {
                 s.put(Furniture::Shelf, [u, m[1]], [2.4, 0.4, 2.55], to);
             }
@@ -1303,7 +1313,13 @@ fn furnish(s: &mut Storey, kind: &str, [u0, v0, u1, v1]: [f32; 4], holds: &dyn F
         }
         _ if s.round => {
             s.put(Furniture::Rug, m, [w * 0.45, d * 0.35, 0.02], To::Front);
-            s.person([m[0] - 1.2, m[1]], To::Front);
+            // Where there is room: on the left, or else in the first free corner.
+            let corners = [[0.25, 0.3], [0.25, 0.7], [0.75, 0.7], [0.75, 0.3]];
+            let mut spots = corners.map(|[u, v]| [u0 + u * w, v0 + v * d]).to_vec();
+            spots.insert(0, [m[0] - 1.2, m[1]]);
+            if let Some(spot) = spots.into_iter().find(|p| s.fits(*p, [0.2, 0.2])) {
+                s.person(spot, To::Front);
+            }
             s.tables([u0 + 1.6, v0 + 3.0, u1 - 1.6, v1 - 1.6], 3, 0.6);
             s.put(
                 Furniture::Shelf,
@@ -1321,7 +1337,7 @@ fn furnish(s: &mut Storey, kind: &str, [u0, v0, u1, v1]: [f32; 4], holds: &dyn F
                 To::Front,
             );
             for (u, to) in [(u0 + 1.2, To::Right), (u1 - 1.2, To::Left)] {
-                s.person([u, v0 + 2.0], to);
+                s.person([u, v0 + if d < 20.0 { 1.4 } else { 2.0 }], to);
             }
         }
     }

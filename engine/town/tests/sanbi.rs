@@ -1,7 +1,7 @@
 //! Sanbi, raised from the Atlas's own file: where every walk begins, and what changes when one of its streets moves
 //! (docs/decisions/04-names-not-dice.md).
 
-use atlas::{Layout, Looks, Scenery, Sides, WorldMap};
+use atlas::{Houses, Layout, Looks, Scenery, Sides, WorldMap};
 use std::collections::HashMap;
 use std::path::PathBuf;
 use town::{Country, Stand, Thing, Town, raise};
@@ -21,6 +21,7 @@ fn country() -> Country {
             .unwrap()
             .names(),
         sides: Sides::read("sides", &read("drafts/sides.json")).unwrap(),
+        houses: Houses::read("houses", &read("models/houses.json")).unwrap(),
     }
 }
 
@@ -106,7 +107,8 @@ fn a_walk_begins_at_the_fountain_in_front_of_the_castle() {
     // The gate stands open: one walks straight through it, from the square to the castle's door.
     let gate = town.things.iter().find(|t| t.stand == Stand::Gatehouse);
     let gate = gate.expect("the castle has its gate");
-    for south in -5..12 {
+    let door = (castle.z - castle.d / 2.0 - gate.z) as i32;
+    for south in -5..door {
         let p = [gate.x, gate.z + south as f32];
         assert!(town.solids.clear(p, 0.4), "{south} m south of the gate");
         assert!(town.ground.at(p[0], p[1]).walkable());
@@ -153,4 +155,68 @@ fn the_same_second_finds_the_same_people() {
             assert!(town.ground.at(p.at[0], p.at[1]).walkable());
         }
     }
+}
+
+/// "The houses near a castle are usually three stories tall and get to one story or two stories the farther it goes from
+/// the center", and in Tolerideme they are "very strictly organized and very neatly packed" (Deovandski, 2026-12-30).
+#[test]
+fn houses_stand_as_the_atlas_says() {
+    let country = country();
+    let lots = |t: &Town| -> Vec<(f32, Thing, u8)> {
+        let castle = t.things.iter().find(|c| c.stand == Stand::CastleHouse);
+        let [x, z] = castle.map_or([0.0; 2], |c| [c.x, c.z]);
+        t.things
+            .iter()
+            .filter(|h| h.lot.is_some())
+            .filter_map(|h| match h.stand {
+                Stand::Building(b) => Some(((h.x - x).hypot(h.z - z), *h, b.floors)),
+                _ => None,
+            })
+            .collect()
+    };
+    let town = sanbi(&read("drafts/layouts/sanbi.json"), &country);
+    let all = lots(&town);
+    let mean = |from: f32, to: f32| {
+        let some = all.iter().filter(|h| (from..to).contains(&h.0));
+        let floors: Vec<f32> = some.map(|h| f32::from(h.2)).collect();
+        assert!(floors.len() > 20, "{} houses", floors.len());
+        floors.iter().sum::<f32>() / floors.len() as f32
+    };
+    let steps = [
+        mean(0.0, 150.0),
+        mean(150.0, 335.0),
+        mean(335.0, 520.0),
+        mean(520.0, 4000.0),
+    ];
+    println!("Sanbi's floors, from the castle out: {steps:?}");
+    assert_eq!(steps[0], 3.0);
+    assert!(steps.windows(2).all(|s| s[0] > s[1]), "{steps:?}");
+    assert!((1.3..1.7).contains(&steps[3]), "{steps:?}");
+
+    let layout = Layout::read("tolerideme", &read("drafts/layouts/tolerideme.json")).unwrap();
+    let town = raise(&layout, None, &country).expect("Tolerideme raises");
+    let all = lots(&town);
+    assert!(all.len() > 1000, "{} houses", all.len());
+    let first = &all[0].1;
+    for (_, h, floors) in &all {
+        assert_eq!(*floors, 5);
+        assert!((h.w - first.w).abs() < 0.001 && (h.d - first.d).abs() < 0.001);
+        // Only the door may be on the other side, where a row looks at the other street.
+        let look = |h: &Thing| match h.stand {
+            Stand::Building(b) => (b.roof, b.wall),
+            _ => unreachable!("only buildings are in the list"),
+        };
+        assert_eq!(look(h), look(first), "nearly identical");
+    }
+    // Wall to wall: whoever has a next house in the row touches it to the millimetre.
+    let touching = all
+        .windows(2)
+        .filter(|p| {
+            let (a, b) = (&p[0].1, &p[1].1);
+            let far = (a.x - b.x).hypot(a.z - b.z);
+            a.turn == b.turn && (far - a.w).abs() < 0.001
+        })
+        .count();
+    println!("{touching} of {} touch the next one", all.len());
+    assert!(touching * 10 > all.len() * 7, "{touching} of {}", all.len());
 }

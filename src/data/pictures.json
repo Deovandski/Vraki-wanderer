@@ -3,10 +3,10 @@
   "pictures": [
     { "id": "sanbi", "town": "sanbi", "title": "Sanbi", "alt": "Sanbi Castle behind its wall and Sanbi's Fountain, with people in the square" },
     { "id": "sanbi-night", "town": "sanbi", "hour": 22, "title": "Sanbi at night", "alt": "The same square at night, green in the light of the moon, with yellow windows in the castle" },
-    { "id": "castle", "town": "sanbi", "spot": [325, 232, 115], "title": "Inside Sanbi Castle", "alt": "The drinking parlor of Sanbi Castle: a fire, tables, a bar and a red carpet" },
+    { "id": "castle", "town": "sanbi", "spot": [317.5, 236, 100], "title": "Inside Sanbi Castle", "alt": "The drinking parlor of Sanbi Castle: a fire, tables, a bar and a red carpet" },
     { "id": "forway", "town": "forway", "title": "Forway", "alt": "A street of Forway that leads to the black palace, high above the houses" },
     { "id": "gandew-inside", "town": "gandew", "spot": [32, 319, 0], "title": "Inside Gandew's mountain", "alt": "A round hall inside the mountain of Gandew, with galleries and an elevator in the middle" },
-    { "id": "tolerideme", "town": "tolerideme", "title": "Tolerideme", "alt": "The tall castle of red brick in Tolerideme, at the end of a street with red roofs" },
+    { "id": "tolerideme", "town": "tolerideme", "title": "Tolerideme", "alt": "The tall castle of red brick in Tolerideme, at the end of a street with white houses" },
     { "id": "sundeath", "town": "sundeath", "seconds": 20, "title": "Sundeath, under its mountain", "alt": "A wide street in a cavern, with lit windows on both sides and spikes of rock on the roof high above" },
     { "id": "sweetlake", "town": "sweetlake", "spot": [-838, 556, 165], "seconds": 26, "title": "The nests of Sweetlake", "alt": "A tall nest of red earth on a shore, flowers as big as a person, and Sweet Stings in the air: bees with black stripes" },
     { "id": "fall", "town": "freeish", "spot": [-1052, 420, -27], "season": "fall", "title": "Fall in Freeish", "alt": "The great tree of Treetop with orange leaves, high above houses with yellow and green roofs" },

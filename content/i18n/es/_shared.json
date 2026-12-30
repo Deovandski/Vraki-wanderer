@@ -307,6 +307,10 @@
   "en": "Day %",
   "t": "Día %"
  },
+ "657ebf4e2f89": {
+  "en": "There is nobody here whom one knows by name",
+  "t": "Aquí no hay nadie a quien se conozca por su nombre"
+ },
  "663740d5f0c8": {
   "en": "Report what you see <kbd class=\"with-keys\">R</kbd>",
   "t": "Informar de lo que ves <kbd class=\"with-keys\">R</kbd>"
@@ -595,6 +599,10 @@
   "en": "Baker",
   "t": "Panadería"
  },
+ "ad5d75607ae2": {
+  "en": "One moment…",
+  "t": "Un momento…"
+ },
  "ad84bba3aa06": {
   "en": "No Badge Hostel",
   "t": "Albergue Sin Insignia"
@@ -674,6 +682,10 @@
  "bad034722d1e": {
   "en": "Butcher",
   "t": "Carnicería"
+ },
+ "bbbde31d1b8b": {
+  "en": "What happens in the novels: this gives the story away",
+  "t": "Lo que pasa en las novelas: esto desvela la historia"
  },
  "bbc2672cb6a0": {
   "en": "Copy the spots for the Atlas",
@@ -770,6 +782,10 @@
  "ccd62e5d37a0": {
   "en": "To install it, open this page in Chrome, Edge or Samsung Internet. On iPhone or iPad: Share, then Add to Home Screen.",
   "t": "Para instalarla, abre esta página en Chrome, Edge o Samsung Internet. En iPhone o iPad: Compartir → Añadir a pantalla de inicio."
+ },
+ "ce3d012dd1d4": {
+  "en": "Who is that?",
+  "t": "¿Quién es?"
  },
  "cf01481f626d": {
   "en": "Privacy",
@@ -874,6 +890,10 @@
  "e3a579ba2c5e": {
   "en": "Lighthouse",
   "t": "Faro"
+ },
+ "e5ab230fc8e9": {
+  "en": "Nobody has written anything about them yet.",
+  "t": "Nadie ha escrito nada aún sobre esta persona."
  },
  "e5f79aa13bd5": {
   "en": "Install app",

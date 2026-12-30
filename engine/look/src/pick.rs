@@ -1,7 +1,7 @@
 //! What is in the middle of the view? The debug screen asks.
 
 use crate::{Camera, Layer, TEXELS};
-use town::{Bay, Furniture, Stand, Thing, Town, V2};
+use town::{Bay, Furniture, Person, Stand, Thing, Town, V2};
 
 /// What a ray met first.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -57,15 +57,6 @@ pub fn read<'a>(town: &'a Town, camera: &Camera, textures: &[u8]) -> Option<(&'a
     if town.room_around(camera.eye).is_some() {
         return None;
     }
-    let (ahead, right) = camera.ways();
-    let on_picture = |p: [f32; 3]| -> Option<([f32; 2], f32)> {
-        let d = [p[0] - camera.eye[0], p[2] - camera.eye[2]];
-        let deep = d[0] * ahead[0] + d[1] * ahead[1];
-        let side = d[0] * right[0] + d[1] * right[1];
-        let wide = Camera::HALF * camera.shape;
-        let up = (p[1] - camera.eye[1]) / deep / Camera::HALF - camera.pitch;
-        (deep > 0.5).then_some(([side / deep / wide, up], deep))
-    };
     let mut best: Option<(f32, &Thing, String)> = None;
     for t in &town.things {
         let d = [t.x - camera.eye[0], t.z - camera.eye[2]];
@@ -79,7 +70,7 @@ pub fn read<'a>(town: &'a Town, camera: &Camera, textures: &[u8]) -> Option<(&'a
         for part in [-0.4, -0.2, 0.0, 0.2, 0.4] {
             let u = part * t.w;
             let p = [t.x + u * c, (low + high) / 2.0, t.z + u * s];
-            let Some(([x, y], deep)) = on_picture(p) else {
+            let Some(([x, y], deep)) = on_picture(camera, p) else {
                 continue;
             };
             let off = (x / NEAR_THE_MIDDLE[0]).hypot(y / NEAR_THE_MIDDLE[1]);
@@ -97,6 +88,66 @@ pub fn read<'a>(town: &'a Town, camera: &Camera, textures: &[u8]) -> Option<(&'a
         }
     }
     best.map(|(_, t, says)| (t, says))
+}
+
+/// Where a spot is in the picture, x and y from -1 to 1 with y up, and how far ahead it is. Nothing for what is behind.
+fn on_picture(camera: &Camera, p: [f32; 3]) -> Option<([f32; 2], f32)> {
+    let (ahead, right) = camera.ways();
+    let d = [p[0] - camera.eye[0], p[2] - camera.eye[2]];
+    let deep = d[0] * ahead[0] + d[1] * ahead[1];
+    let side = d[0] * right[0] + d[1] * right[1];
+    let wide = Camera::HALF * camera.shape;
+    let up = (p[1] - camera.eye[1]) / deep / Camera::HALF - camera.pitch;
+    (deep > 0.5).then_some(([side / deep / wide, up], deep))
+}
+
+/// Somebody whom one can know by name, in the picture.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Known {
+    /// Their number in [`Town::named`].
+    pub who: u16,
+    /// Where the top of their head is in the picture, x and y from -1 to 1 with y up.
+    pub head: [f32; 2],
+    /// How far down their feet are.
+    pub feet: f32,
+    /// How far away they are, in metres.
+    pub far: f32,
+}
+
+/// Those with a name whom one sees from near enough to know them, the nearest first.
+pub fn known(town: &Town, people: &[Person], camera: &Camera, textures: &[u8]) -> Vec<Known> {
+    /// From how far away one can tell who somebody is, in metres.
+    const FAR: f32 = 22.0;
+    let mut all: Vec<Known> = people
+        .iter()
+        .filter_map(|p| {
+            let who = p.build.who?;
+            let far = (p.at[0] - camera.eye[0]).hypot(p.at[1] - camera.eye[2]);
+            if far > FAR {
+                return None;
+            }
+            let low = p.build.lift;
+            let spot = |up: f32| on_picture(camera, [p.at[0], low + up, p.at[1]]);
+            let ((head, deep), (feet, _)) = (spot(p.build.high)?, spot(0.0)?);
+            if head[0].abs() > 1.0 || head[1] < -1.0 || feet[1] > 1.0 {
+                return None;
+            }
+            // Over a counter one still sees their face.
+            let face = spot(p.build.high * 0.92)?.0;
+            let hidden = match pick(town, camera, face, textures) {
+                Some(Hit::Thing(_, far)) => far < deep - 0.4,
+                Some(Hit::Ground(..)) | None => false,
+            };
+            (!hidden).then_some(Known {
+                who,
+                head,
+                feet: feet[1],
+                far,
+            })
+        })
+        .collect();
+    all.sort_by(|a, b| a.far.total_cmp(&b.far));
+    all
 }
 
 struct Ray {

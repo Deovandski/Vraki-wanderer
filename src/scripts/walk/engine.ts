@@ -1,6 +1,7 @@
 // The engine and the Atlas's files, fetched when somebody asks to walk. What the engine can do is in
 // engine/web/src/lib.rs; this file only says the same in TypeScript.
 
+import { read, type Profile } from './profiles';
 import type { Waypoint } from './waypoints';
 
 export interface Wanderer {
@@ -25,6 +26,8 @@ export interface Wanderer {
   ground_map(): Uint8Array;
   near(): string;
   sign(): string;
+  /** Those in sight whom one can know by name, a line each: id, name, x, top, feet (0 to 1) and metres, by tabs. */
+  known(): string;
   spots(): string;
   visit(id: string): boolean;
   time(): string;
@@ -94,6 +97,16 @@ export class Library {
 
   /** Where the novels' pictures were taken, as the Atlas has them. */
   waypoints = async (): Promise<Waypoint[]> => ((await (await this.get('world/waypoints.json')).json()) as { waypoints: Waypoint[] }).waypoints;
+
+  /** What the Atlas knows about somebody, in the page's language where it has that, or else in English. */
+  profile = async (id: string): Promise<Profile> => {
+    const mine = document.documentElement.lang || 'en';
+    if (mine !== 'en') {
+      const answer = await fetch(`${this.base}/world/people/profiles/${mine}/${id}.json?v=${this.version}`);
+      if (answer.ok) return read(await answer.json(), mine);
+    }
+    return read(await (await this.get(`people/profiles/${id}.json`)).json(), 'en');
+  };
 
   days = async (): Promise<Days> => (await this.get('days.json')).json() as Promise<Days>;
 

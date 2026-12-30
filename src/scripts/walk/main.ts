@@ -6,6 +6,7 @@ import { DebugScreen } from './debug';
 import { KEYS, type Pressed } from './keys';
 import { Library, type Place, type Wanderer, type World } from './engine';
 import { Minimap } from './minimap';
+import { Names } from './names';
 import { Pictures } from './pictures';
 import { Report } from './report';
 import { TimeKeeper } from './time-keeper';
@@ -59,6 +60,7 @@ class Walk {
   private travel!: Travel;
   private report!: Report;
   private pictures!: Pictures;
+  private names!: Names;
   private keeper?: TimeKeeper;
   private controls: Controls;
   private place?: Place;
@@ -76,6 +78,7 @@ class Walk {
     this.controls = new Controls({
       stage, stick: $('stick'),
       look: (x, y) => this.wanderer?.look(x, y),
+      press: (at) => this.names.hit(at),
       on: () => this.walking && !document.querySelector('dialog[open]'),
     });
   }
@@ -119,6 +122,10 @@ class Walk {
       go: (place, spot) => this.go(place, undefined, spot),
       here: () => this.place?.id,
       tell: (what) => this.say(t(what)),
+    });
+    this.names = new Names({ tags: $('names'), view, dialog: $<HTMLDialogElement>('profile'), title: $('profile-title'), about: $('profile-about') }, {
+      fetch: library.profile,
+      before: () => { this.controls.letGo(); if (document.pointerLockElement) document.exitPointerLock(); },
     });
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
     this.wanderer.steady(calm.matches);
@@ -183,7 +190,7 @@ class Walk {
     const { width, height } = stage.getBoundingClientRect();
     const shape = Math.max(NARROWEST, Math.min(2.6, width / Math.max(1, height)));
     const high = Math.min(height, width / shape);
-    view.style.height = $('over').style.height = `${high}px`;
+    view.style.height = $('over').style.height = $('names').style.height = `${high}px`;
     $('cross').style.top = `${high / 2}px`;
     return Math.round(LINES * shape);
   }
@@ -239,6 +246,7 @@ class Walk {
     // The world stands still behind the menu and the maps.
     if (!document.querySelector('dialog[open]')) this.wanderer.go(seconds, i.ahead, i.aside, i.turn, i.run, i.climb);
     this.wanderer.paint();
+    this.names.show(this.wanderer.known());
     this.debug.frame(now, performance.now() - started);
     if (now - this.slow > 120) {
       this.slow = now;
@@ -427,7 +435,7 @@ class Walk {
     const list = (): void => { this.showKeys(!!$('keys').hidden); save({ keys: !$('keys').hidden }); };
     const does: Record<Pressed, () => void> = {
       winga: () => this.winga(), menu: pause, map, travel, report, debug, full, keys: list, later: () => this.wanderer.pass(1), season,
-      pictures, keep: () => this.pictures.keep(), over: () => this.pictures.over(),
+      who: () => { if (!this.names.ask()) this.say(t('nobody')); }, pictures, keep: () => this.pictures.keep(), over: () => this.pictures.over(),
       ground: compare, painter: () => this.swap(!this.webgl), compare: () => this.compare(),
     };
     addEventListener('keydown', (e) => {
@@ -444,7 +452,7 @@ class Walk {
       does[key.does as Pressed]();
     });
     addEventListener('hashchange', () => { const a = address(); if (a.id !== this.place?.id || a.spot) void this.go(a.id, undefined, a.spot).catch(failed); });
-    for (const d of [dialog, menu, $<HTMLDialogElement>('travel'), $<HTMLDialogElement>('report'), $<HTMLDialogElement>('pictures')]) d.addEventListener('close', () => stage.focus({ preventScroll: true }));
+    for (const d of [dialog, menu, $<HTMLDialogElement>('travel'), $<HTMLDialogElement>('report'), $<HTMLDialogElement>('pictures'), $<HTMLDialogElement>('profile')]) d.addEventListener('close', () => stage.focus({ preventScroll: true }));
   }
 }
 

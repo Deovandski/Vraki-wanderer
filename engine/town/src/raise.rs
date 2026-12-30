@@ -144,6 +144,8 @@ pub struct Town {
     pub(crate) posts: Vec<Person>,
     /// The groups of them that walk the streets.
     pub(crate) patrols: Vec<Patrol>,
+    /// Whom one can know by name.
+    pub named: Vec<crate::Named>,
     /// Who lives here.
     pub(crate) folk: Populace,
     /// The ids of the models that they need, by the number in [`crate::Guise::body`].
@@ -481,7 +483,9 @@ pub fn raise(layout: &Layout, view: Option<&View>, country: &Country) -> Result<
     } else {
         plants::plant(&mut r, &spots);
     }
-    Ok(r.finish(spots, from_map))
+    let mut town = r.finish(spots, from_map);
+    town.acquaint(country);
+    Ok(town)
 }
 
 impl Raising<'_> {
@@ -2050,6 +2054,7 @@ impl Raising<'_> {
             patrols,
             bodies: folk.bodies.clone(),
             folk,
+            named: vec![],
             names,
             today: 0,
             crowd: self.crowd,

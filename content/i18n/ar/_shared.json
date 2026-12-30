@@ -307,6 +307,10 @@
   "en": "Day %",
   "t": "اليوم %"
  },
+ "657ebf4e2f89": {
+  "en": "There is nobody here whom one knows by name",
+  "t": "لا يوجد هنا أحد معروف بالاسم"
+ },
  "663740d5f0c8": {
   "en": "Report what you see <kbd class=\"with-keys\">R</kbd>",
   "t": "الإبلاغ عمّا تراه <kbd class=\"with-keys\">R</kbd>"
@@ -595,6 +599,10 @@
   "en": "Baker",
   "t": "الخبّاز"
  },
+ "ad5d75607ae2": {
+  "en": "One moment…",
+  "t": "لحظة…"
+ },
  "ad84bba3aa06": {
   "en": "No Badge Hostel",
   "t": "نُزل بلا شارة"
@@ -674,6 +682,10 @@
  "bad034722d1e": {
   "en": "Butcher",
   "t": "الجزّار"
+ },
+ "bbbde31d1b8b": {
+  "en": "What happens in the novels: this gives the story away",
+  "t": "ما يحدث في الروايات: هذا يكشف أحداث القصة"
  },
  "bbc2672cb6a0": {
   "en": "Copy the spots for the Atlas",
@@ -770,6 +782,10 @@
  "ccd62e5d37a0": {
   "en": "To install it, open this page in Chrome, Edge or Samsung Internet. On iPhone or iPad: Share, then Add to Home Screen.",
   "t": "لتثبيته، افتح هذه الصفحة في Chrome أو Edge أو Samsung Internet. على iPhone أو iPad: مشاركة ← إضافة إلى الشاشة الرئيسية."
+ },
+ "ce3d012dd1d4": {
+  "en": "Who is that?",
+  "t": "من هذا؟"
  },
  "cf01481f626d": {
   "en": "Privacy",
@@ -874,6 +890,10 @@
  "e3a579ba2c5e": {
   "en": "Lighthouse",
   "t": "منارة"
+ },
+ "e5ab230fc8e9": {
+  "en": "Nobody has written anything about them yet.",
+  "t": "لم يكتب أحد شيئًا عن هذه الشخصية بعد."
  },
  "e5f79aa13bd5": {
   "en": "Install app",

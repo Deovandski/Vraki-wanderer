@@ -13,6 +13,8 @@ interface Options {
   stick: HTMLElement;
   /** Told how far to turn the head: radians clockwise, and half pictures up. */
   look: (clockwise: number, up: number) => void;
+  /** Told of a click or a tap: where on the page, or nothing while the mouse is held. Says whether something was there. */
+  press: (at?: [x: number, y: number]) => boolean;
   /** Whether the walk is on. Keys do nothing while it isn't. */
   on: () => boolean;
 }
@@ -21,12 +23,16 @@ const TURN = 1.9;            // radians a second, with the arrow keys
 const MOUSE = 0.0026;        // radians for a pixel of the mouse
 const THUMB = 0.0075;        // and of a thumb
 const REACH = 52;            // how far the left thumb goes, in pixels
+const TAP = 350;             // a finger that is up again after so many milliseconds
+const STILL = 10;            // and went no farther than so many pixels only tapped
 
 export class Controls {
   private o: Options;
   private held = new Set<string>(); // the keys' codes, so that letting go of one of two that do the same stops nothing
   private thumb = { id: -1, x: 0, y: 0, ahead: 0, aside: 0 };
   private drag = { id: -1, x: 0, y: 0 };
+  /** Where a finger came down, and when, to tell a tap from a drag. */
+  private touch = { id: -1, x: 0, y: 0, at: 0 };
   /** The Run button, for thumbs. */
   running = false;
   /** Up and down, by the buttons that a finger holds: 1, -1 or 0. */
@@ -80,7 +86,7 @@ export class Controls {
     if (!this.o.on() || (e.target as Element).closest('button, a, input, dialog')) return;
     const box = this.o.stage.getBoundingClientRect();
     if (e.pointerType === 'mouse') {
-      if (e.button !== 0) return;
+      if (e.button !== 0 || this.o.press(document.pointerLockElement === this.o.stage ? undefined : [e.clientX, e.clientY])) return;
       // The mouse is held until Esc. A browser that won't hold it lets one drag instead.
       try { void Promise.resolve(this.o.stage.requestPointerLock()).catch(() => {}); } catch { /* drag */ }
       this.drag = { id: e.pointerId, x: e.clientX, y: e.clientY };
@@ -91,6 +97,7 @@ export class Controls {
     } else if (this.drag.id < 0) {
       this.drag = { id: e.pointerId, x: e.clientX, y: e.clientY };
     }
+    if (e.pointerType !== 'mouse') this.touch = { id: e.pointerId, x: e.clientX, y: e.clientY, at: e.timeStamp };
     this.o.stage.setPointerCapture(e.pointerId);
     e.preventDefault();
   }
@@ -113,6 +120,10 @@ export class Controls {
   private up(e: PointerEvent): void {
     if (e.pointerId === this.thumb.id) this.lift();
     if (e.pointerId === this.drag.id) this.drag.id = -1;
+    if (e.pointerId !== this.touch.id) return;
+    const { x, y, at } = this.touch;
+    this.touch.id = -1;
+    if (e.type === 'pointerup' && e.timeStamp - at < TAP && Math.hypot(e.clientX - x, e.clientY - y) < STILL) this.o.press([x, y]);
   }
 
   private lift(): void {

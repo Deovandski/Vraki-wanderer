@@ -490,6 +490,25 @@ impl Wanderer {
         read.map_or_else(String::new, |(_, says)| says)
     }
 
+    /// Those in the picture whom one can know by name, the nearest first, a line each: id, name, where the top of their
+    /// head is from the left and from the top, where their feet are, all from 0 to 1, and how far away they are in metres.
+    pub fn known(&self) -> String {
+        let Some(scene) = self.scene.as_ref().filter(|s| !s.town.named.is_empty()) else {
+            return String::new();
+        };
+        let all = look::known(&scene.town, &self.people(), &self.camera(), &self.textures);
+        let line = |k: look::Known| {
+            let named = &scene.town.named[usize::from(k.who)];
+            let (x, y) = ((k.head[0] + 1.0) / 2.0, (1.0 - k.head[1]) / 2.0);
+            let feet = (1.0 - k.feet) / 2.0;
+            format!(
+                "{}\t{}\t{x:.4}\t{y:.4}\t{feet:.4}\t{:.1}",
+                named.id, named.name, k.far
+            )
+        };
+        all.into_iter().map(line).collect::<Vec<_>>().join("\n")
+    }
+
     /// Where the walker is on the Atlas's picture of the town, in the picture's units, and which way it looks. Empty when
     /// there is no picture, or when the walker is before the mountain that hides the town: there the engine's own map
     /// has more to show.

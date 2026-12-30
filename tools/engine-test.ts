@@ -5,7 +5,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { parseHTML } from 'linkedom';
 import type { Days, Wanderer, World } from '../src/scripts/walk/engine.ts';
+import { Names } from '../src/scripts/walk/names.ts';
+import { read } from '../src/scripts/walk/profiles.ts';
 import { seen, toAtlas, toWalk } from '../src/scripts/walk/issue.ts';
 import { lines, pictureOf, toAtlasList, words as told, type Shot, type Spots, type Waypoint } from '../src/scripts/walk/waypoints.ts';
 
@@ -61,6 +64,53 @@ for (const id of ['cocona-island', 'cliffbay', 'sanbi', 'unnamed-16']) {
   assert.equal(w.on_picture().length, place.picture ? 3 : 0);
   assert.ok(w.ground_map().length > 8);
   console.log(`${id}: raised, painted, walked ${far.toFixed(1)} m, looked at ${file}, ${Math.round(performance.now() - started)} ms`);
+}
+
+// Whom one can know by name has a name over them, and a window with what is known. These two are made up for this test.
+{
+  const country = JSON.parse(world('country.json')) as { folk: { named?: unknown[] } };
+  country.folk.named = [
+    { id: 'ann', name: 'Ann Example', place: 'sanbi', view: 'sanbi-castle-1', room: 'parlor', at: [540, 240], faces: 270 },
+    { id: 'bob', name: 'Bob Example', place: 'sanbi', near: 'sanbi-sanbi-embassy' },
+  ];
+  const me: Wanderer = new module.Wanderer(new HTMLCanvasElement(), false, world('drafts/scenery.json'), world('drafts/pixel.json'), JSON.stringify(country), 2026, 360);
+  bring(me, 'sanbi');
+  me.open(world('drafts/layouts/sanbi.json'), world('views/sanbi.json'), undefined, () => performance.now());
+  assert.equal(me.known(), '', 'nobody by the fountain has a name');
+  assert.ok(me.stand_at('sanbi-castle-1', 'parlor', 490, 240, 90, 0), 'one stands in the parlor');
+  const known = me.known();
+  const [id, who, x, top, feet, far] = known.split('\t');
+  assert.deepEqual([id, who], ['ann', 'Ann Example']);
+  assert.ok(Math.abs(Number(x) - 0.5) < 0.15 && Number(top) < 0.5 && Number(feet) > 0.5 && Number(far) < 10, `she is ahead: ${known}`);
+  me.look(Math.PI, 0);
+  assert.equal(me.known(), '', 'and not behind one\'s back');
+
+  const { document } = parseHTML('<html lang="en"><body><div id="tags"></div><div id="view"></div><dialog><h2></h2><section></section></dialog><div id="ui-strings"></div></body></html>');
+  Object.assign(globalThis, { document, CSS: { escape: (v: string) => v } });
+  const $ = (what: string): HTMLElement => document.querySelector(what)!;
+  const dialog = $('dialog') as HTMLDialogElement;
+  dialog.showModal = () => dialog.setAttribute('open', '');
+  $('#view').getBoundingClientRect = () => ({ left: 0, top: 0, width: 960, height: 600 }) as DOMRect;
+  const file = {
+    name: 'Ann Example', about: 'She is an example.',
+    sections: [{ title: 'Likes', facts: ['Tea', { name: 'Color', says: 'Red' }, { name: 'Empty' }] }, { title: 'Later', spoils: true, facts: ['She leaves.'] }],
+  };
+  let stopped = 0;
+  const names = new Names({ tags: $('#tags'), view: $('#view'), dialog, title: $('h2'), about: $('section') }, { fetch: async () => read(file, 'en'), before: () => stopped++ });
+  names.show(known);
+  assert.equal($('#tags button span').textContent, 'Ann Example');
+  assert.ok($('#tags button').hasAttribute('data-looked'));
+  assert.ok(!names.hit([5, 5]) && !stopped, 'a click beside her is none on her');
+  assert.ok(names.hit(), 'a click in the middle is');
+  await new Promise((done) => setTimeout(done));
+  assert.equal(stopped, 1);
+  const about = $('section');
+  assert.deepEqual([...about.querySelectorAll('dt, dd, li')].map((e) => e.textContent), ['Color', 'Red', 'Tea', 'She leaves.']);
+  assert.equal(about.querySelector('details li')?.textContent, 'She leaves.', 'what gives the story away is closed');
+  assert.ok(!about.querySelector('details')!.hasAttribute('open'));
+  names.show('');
+  assert.equal($('#tags').childElementCount, 0);
+  console.log(`sanbi: met ${who} in the castle, ${far} m away, and read her profile`);
 }
 
 // A sign is in the Vraki script, and whoever looks at it gets the page's words for it.

@@ -307,6 +307,10 @@
   "en": "Day %",
   "t": "%日目"
  },
+ "657ebf4e2f89": {
+  "en": "There is nobody here whom one knows by name",
+  "t": "ここには名前のわかる人はいません"
+ },
  "663740d5f0c8": {
   "en": "Report what you see <kbd class=\"with-keys\">R</kbd>",
   "t": "見えているものを報告する <kbd class=\"with-keys\">R</kbd>"
@@ -595,6 +599,10 @@
   "en": "Baker",
   "t": "パン屋"
  },
+ "ad5d75607ae2": {
+  "en": "One moment…",
+  "t": "少々お待ちください…"
+ },
  "ad84bba3aa06": {
   "en": "No Badge Hostel",
   "t": "身分証なしホステル"
@@ -674,6 +682,10 @@
  "bad034722d1e": {
   "en": "Butcher",
   "t": "肉屋"
+ },
+ "bbbde31d1b8b": {
+  "en": "What happens in the novels: this gives the story away",
+  "t": "小説での出来事（物語のネタバレを含みます）"
  },
  "bbc2672cb6a0": {
   "en": "Copy the spots for the Atlas",
@@ -770,6 +782,10 @@
  "ccd62e5d37a0": {
   "en": "To install it, open this page in Chrome, Edge or Samsung Internet. On iPhone or iPad: Share, then Add to Home Screen.",
   "t": "インストールするには、このページを Chrome、Edge、Samsung Internet で開いてください。iPhone・iPad では：共有 → ホーム画面に追加。"
+ },
+ "ce3d012dd1d4": {
+  "en": "Who is that?",
+  "t": "あれは誰？"
  },
  "cf01481f626d": {
   "en": "Privacy",
@@ -874,6 +890,10 @@
  "e3a579ba2c5e": {
   "en": "Lighthouse",
   "t": "灯台"
+ },
+ "e5ab230fc8e9": {
+  "en": "Nobody has written anything about them yet.",
+  "t": "この人物については、まだ何も書かれていません。"
  },
  "e5f79aa13bd5": {
   "en": "Install app",

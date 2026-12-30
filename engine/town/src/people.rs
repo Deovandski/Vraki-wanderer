@@ -162,10 +162,11 @@ impl Town {
     pub fn people(&self, at: V2, far: f32, seconds: f64, hour: f32) -> Vec<Person> {
         let (from, room) = self.eyes(at);
         if let Some(room) = room {
-            let people = self.rooms[room].people.iter();
+            let people = self.rooms[room].people.iter().map(|p| self.known(*p));
+            let named = self.acquaintances(Some(room), from, far, seconds, hour);
             return people
-                .map(|p| {
-                    let mut p = self.known(*p);
+                .chain(named)
+                .map(|mut p| {
                     p.build.high = p.build.high.min(INDOORS);
                     p.build.lift = p.build.lift.min(INDOORS - p.build.high);
                     p
@@ -207,6 +208,7 @@ impl Town {
         let regulars = regulars.map(|r| r.who).filter(|p| gap(p.at, from) < far);
         found.extend(regulars.map(|p| self.known(p)));
         found.extend(self.guards(from, far, seconds, hour));
+        found.extend(self.acquaintances(None, from, far, seconds, hour));
         found
     }
 

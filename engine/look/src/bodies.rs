@@ -446,6 +446,7 @@ mod tests {
                 steps,
                 lift: 0.0,
                 guise: Some(guise),
+                who: None,
             },
         };
         let see = Watching {

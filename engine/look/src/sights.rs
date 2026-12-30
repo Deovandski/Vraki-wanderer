@@ -146,11 +146,23 @@ pub enum Stuff {
     NariBombs,
     /// Ice.
     Ice,
+    /// `trades.rs`, from here on: copper.
+    Copper,
+    /// The wood of a redtree.
+    RedWood,
+    /// The end of a redtree trunk.
+    RedRings,
+    /// A jar of black honey.
+    Jar,
+    /// A mug of beer.
+    Mug,
+    /// Sheets of paper on a board.
+    Notices,
 }
 
 impl Stuff {
     /// How many there are.
-    pub const COUNT: usize = Stuff::Ice as usize + 1;
+    pub const COUNT: usize = Stuff::Notices as usize + 1;
 }
 
 /// How far from the eye something still rises.
@@ -248,6 +260,13 @@ impl Mesh {
             Sight::Ice => self.ice(t),
             Sight::Barrels => self.barrels(t),
             Sight::Bombs => self.nari_bombs(t),
+            Sight::Still => self.still(t),
+            Sight::Tasting => self.tasting(t),
+            Sight::RedTimber => self.red_timber(t),
+            Sight::RedPlanks => self.red_planks(t),
+            Sight::Jars => self.jars(t),
+            Sight::FishRack => self.fish_rack(t),
+            Sight::Notices => self.notices(t),
         }
     }
 

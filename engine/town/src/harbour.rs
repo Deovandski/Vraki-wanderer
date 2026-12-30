@@ -183,12 +183,12 @@ impl Raising<'_> {
     }
 
     /// A house with room before it: where its yard begins to count from, which way it looks, and how large all of it is.
-    fn plant(
+    pub(crate) fn plant(
         &mut self,
         at: V2,
         source: SourceId,
         roof: Roof,
-        [wide, deep, back]: [f32; 3],
+        ([wide, deep, back], floors): ([f32; 3], u8),
         room: [f32; 4],
     ) -> (V2, f32, f32) {
         let (at, r) = self.meadow(at, room);
@@ -201,13 +201,20 @@ impl Raising<'_> {
         self.lay_area(source, &ground, Kind::Paving, &|k| !k.wet());
         // The house first: whoever arrives looks at it.
         let house = spot(0.0, back);
-        self.works_house(house, turn, [wide * size, deep * size], 2, roof, source);
+        self.works_house(
+            house,
+            turn,
+            [wide * size, deep * size],
+            floors,
+            roof,
+            source,
+        );
         (at, turn, size)
     }
 
     /// "A large factory with tons of glass greenhouses used to dry fish in the sun" (the World Lore, Kingdoms.md).
     pub(crate) fn fish_drier(&mut self, at: V2, source: SourceId, roof: Roof) -> V2 {
-        let house = [34.0, 11.0, 14.0];
+        let house = ([34.0, 11.0, 14.0], 2);
         let (at, turn, size) = self.plant(at, source, roof, house, [28.0, 25.0, 22.0, 19.0]);
         let spot = |u: f32, v: f32| beside(at, turn, u * size, v * size);
         for u in [-17.0, -8.6, 8.6, 17.0] {
@@ -232,7 +239,7 @@ impl Raising<'_> {
     /// "A large factory used to extract fish oil prior to sending the fish to the Drier Factory. Often hire scientists to
     /// perform Elemental Ice" (the World Lore, Kingdoms.md).
     pub(crate) fn fish_oil(&mut self, at: V2, source: SourceId, roof: Roof) -> V2 {
-        let house = [28.0, 11.0, 9.0];
+        let house = ([28.0, 11.0, 9.0], 2);
         let (at, turn, size) = self.plant(at, source, roof, house, [23.0, 21.0, 18.0, 16.0]);
         let spot = |u: f32, v: f32| beside(at, turn, u * size, v * size);
         for (u, v) in [(-14.0, -3.0), (-8.6, -3.0), (-11.3, -8.4)] {
@@ -265,7 +272,7 @@ impl Raising<'_> {
 
     /// "Most are known for making Deep blue non-explosive nari bombs" (the World Lore, Kingdoms.md).
     pub(crate) fn bomb_factory(&mut self, at: V2, source: SourceId, roof: Roof) -> V2 {
-        let house = [26.0, 11.0, 7.0];
+        let house = ([26.0, 11.0, 7.0], 2);
         let (at, turn, size) = self.plant(at, source, roof, house, [20.0, 18.0, 16.0, 14.0]);
         let spot = |u: f32, v: f32| beside(at, turn, u * size, v * size);
         for (u, v) in [(-10.4, -3.4), (-6.6, -3.4), (-8.5, -6.6), (8.0, -3.6)] {

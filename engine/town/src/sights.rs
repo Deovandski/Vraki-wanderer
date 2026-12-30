@@ -185,6 +185,20 @@ pub enum Sight {
     Barrels,
     /// A crate of deep blue nari bombs.
     Bombs,
+    /// `trades.rs`: a pot of copper that spirits are made in.
+    Still,
+    /// A table with mugs of beer.
+    Tasting,
+    /// A heap of redtree trunks.
+    RedTimber,
+    /// Boards sawn from them.
+    RedPlanks,
+    /// Jars of black honey.
+    Jars,
+    /// Fish that dry in the open.
+    FishRack,
+    /// A board with notices.
+    Notices,
 }
 
 impl Sight {
@@ -259,6 +273,13 @@ impl Sight {
             Sight::Ice => "Elemental Ice",
             Sight::Barrels => "barrels of fish oil",
             Sight::Bombs => "deep blue nari bombs",
+            Sight::Still => "a still of copper",
+            Sight::Tasting => "beer to taste",
+            Sight::RedTimber => "redtree trunks",
+            Sight::RedPlanks => "redtree boards",
+            Sight::Jars => "jars of black honey",
+            Sight::FishRack => "fish on a rack",
+            Sight::Notices => "a board with notices",
         }
     }
 
@@ -321,6 +342,12 @@ impl Sight {
                 | Sight::Baskets
                 | Sight::Barrels
                 | Sight::Bombs
+                | Sight::Tasting
+                | Sight::RedTimber
+                | Sight::RedPlanks
+                | Sight::Jars
+                | Sight::FishRack
+                | Sight::Notices
         )
     }
 

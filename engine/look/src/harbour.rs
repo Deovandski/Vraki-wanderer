@@ -252,6 +252,11 @@ impl Mesh {
 
     /// Trunks in a heap, one row on the other.
     pub(crate) fn timber(&mut self, t: &Thing) {
+        self.trunks(t, Layer::OldBark, Layer::Boards);
+    }
+
+    /// The same of one kind of bark, with another picture for their ends.
+    pub(crate) fn trunks(&mut self, t: &Thing, bark: Layer, cut: Layer) {
         let own = Own::of(t);
         let r = t.w / 8.0;
         let step = r * 1.74;
@@ -262,19 +267,17 @@ impl Mesh {
                 let y = r + f32::from(row) * step;
                 // No two of them are of one length.
                 let end = t.d / 2.0 * (1.0 - 0.05 * f32::from((k * 3 + row * 2) % 4));
-                self.beam(
-                    own.spot(u, y, -end),
-                    own.spot(u, y, end),
-                    r * 1.9,
-                    Layer::OldBark,
-                );
+                self.beam(own.spot(u, y, -end), own.spot(u, y, end), r * 1.9, bark);
                 for (side, v) in [(-1.0, -end), (1.0, end)] {
                     let p = |a: f32, b: f32| {
                         let at = own.spot(u + a * r * 0.95, y + b * r * 0.95, v + side * 0.02);
-                        ([at[0], at[1].max(0.0), at[2]], [a * 0.5, b * 0.5])
+                        (
+                            [at[0], at[1].max(0.0), at[2]],
+                            [a * 0.5 + 0.5, b * 0.5 + 0.5],
+                        )
                     };
                     let q = [p(-1.0, -1.0), p(1.0, -1.0), p(1.0, 1.0), p(-1.0, 1.0)];
-                    self.quad(q, Layer::Boards, 1.15);
+                    self.quad(q, cut, 1.15);
                 }
             }
         }

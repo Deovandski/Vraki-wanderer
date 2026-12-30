@@ -159,6 +159,8 @@ pub struct Corner {
 pub struct Model {
     /// The corners.
     pub corners: Vec<Corner>,
+    /// The ids of its parts, and the corner that each begins with.
+    pub parts: Vec<(String, usize)>,
 }
 
 /// More than this in one model is a mistake: the Atlas allows 20,000.
@@ -169,6 +171,15 @@ impl Model {
     /// they belong, with positions, normals and one colour each. Anything else is refused in words.
     pub fn read(file: &str, bytes: &[u8]) -> Result<Model, Refused> {
         Glb::open(file, bytes)?.model()
+    }
+
+    /// The corners of the parts whose ids begin like this.
+    pub fn part<'a>(&'a self, id: &'a str) -> impl Iterator<Item = &'a Corner> {
+        let ends = self.parts.iter().skip(1).map(|(_, n)| *n);
+        let ends = ends.chain([self.corners.len()]);
+        let parts = self.parts.iter().zip(ends);
+        let these = parts.filter(move |((name, _), _)| name.starts_with(id));
+        these.flat_map(|((_, from), to)| &self.corners[*from..to])
     }
 
     /// The lowest and the highest corner.
@@ -231,7 +242,10 @@ impl<'a> Glb<'a> {
             }
         }
         let mut corners = vec![];
-        for part in list(&self.json["meshes"]).flat_map(|m| list(&m["primitives"])) {
+        let mut parts = vec![];
+        let meshes = list(&self.json["meshes"]);
+        for (mesh, part) in meshes.flat_map(|m| list(&m["primitives"]).map(move |p| (m, p))) {
+            parts.push((mesh["name"].as_str().unwrap_or("").into(), corners.len()));
             if part["mode"].as_u64().unwrap_or(4) != 4 {
                 return refuse(format!("{}: not only triangles", self.file));
             }
@@ -255,7 +269,7 @@ impl<'a> Glb<'a> {
             let count = corners.len() / 3;
             return refuse(format!("{}: {count} triangles", self.file));
         }
-        Ok(Model { corners })
+        Ok(Model { corners, parts })
     }
 
     /// The bytes of a list of numbers, with the size of each group of them that lie together.

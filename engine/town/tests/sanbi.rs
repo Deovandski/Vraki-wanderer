@@ -2,7 +2,8 @@
 //! (docs/decisions/04-names-not-dice.md).
 
 use atlas::{
-    Houses, Index, Layout, Listed, Looks, Model, Rows, Scenery, Shops, Sides, Things, WorldMap,
+    Creatures, Houses, Index, Layout, Listed, Looks, Model, Rows, Scenery, Shops, Sides, Things,
+    WorldMap,
 };
 use std::collections::HashMap;
 use std::path::PathBuf;
@@ -27,6 +28,7 @@ fn country() -> Country {
         houses: Houses::read("houses", &read("models/houses.json")).unwrap(),
         shops: Shops::read("shops", &read("shops/shops.json")).unwrap(),
         rows: Rows::read("rows", &read("models/made/street-lamps.json")).unwrap(),
+        creatures: Creatures::read("creatures", &read("models/creatures.json")).unwrap(),
         things: HashMap::from([(
             "sanbi".into(),
             Things::read("places", &read("models/places/sanbi.json")).unwrap(),

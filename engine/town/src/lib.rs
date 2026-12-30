@@ -54,6 +54,7 @@ mod schools;
 mod sights;
 mod signs;
 mod solid;
+mod steed;
 mod stings;
 mod style;
 mod taverns;
@@ -88,6 +89,7 @@ pub use sights::{Crop, Sight};
 pub mod shops;
 pub use signs::{Hangs, Words, says};
 pub use solid::{Solid, Solids, TREE_FOOT};
+pub use steed::{BIG_WINGA, Steed};
 pub use stings::Sting;
 pub use thing::{
     Bay, Building, Finish, Furniture, Lot, Roof, Source, SourceId, Sprite, Stand, Thing, Wall,

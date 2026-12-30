@@ -5,15 +5,15 @@ mod debug;
 mod gl;
 
 use atlas::{
-    Calendar, Climate, Ground, Houses, Layout, Listed, Looks, Model, Rows, Scenery, Season,
-    Seasons, Shops, Sides, Sky, Sort, Things, Turn, View, Weather, Weathers, Wind,
+    Calendar, Climate, Creatures, Ground, Houses, Layout, Listed, Looks, Model, Rows, Scenery,
+    Season, Seasons, Shops, Sides, Sky, Sort, Things, Turn, View, Weather, Weathers, Wind,
 };
 use gl::GlPainter;
 use look::{Air, Camera, Dress, LINES, Light, Mesh, Myself, Ridden, Roofs, Scene, textures};
 use soft::Soft;
 use std::collections::HashMap;
 use std::sync::Arc;
-use town::{Country, Mark, Shape};
+use town::{BIG_WINGA, Country, Mark, Shape, Steed};
 use walk::{Clock, Intent, Sky as Above, Spot, Walker, Wings};
 use wasm_bindgen::prelude::*;
 use web_sys::{CanvasRenderingContext2d, HtmlCanvasElement, ImageData};
@@ -88,6 +88,7 @@ struct Heavens {
     things: HashMap<String, Things>,
     /// What stands in rows along the roads (`models/made/street-lamps.json`).
     rows: Rows,
+    creatures: Creatures,
     metres_per_pixel: f64,
     weathers: Weathers,
     ground: Ground,
@@ -140,6 +141,7 @@ impl Wanderer {
                 shops: std::mem::take(&mut heavens.shops),
                 things: std::mem::take(&mut heavens.things),
                 rows: std::mem::take(&mut heavens.rows),
+                creatures: std::mem::take(&mut heavens.creatures),
                 models: HashMap::new(),
             },
             heavens,
@@ -293,13 +295,22 @@ impl Wanderer {
         };
         if self.walker.flight.is_some() {
             self.walker.dismount(&over);
-        } else if self.ride.is_none() && !self.indoors() && over.open(self.walker.at) {
-            self.walker.mount(Wings::BIG_WINGA);
+        } else if self.ride.is_none()
+            && !self.indoors()
+            && over.open(self.walker.at)
+            && let Some(wings) = self.steed().as_ref().and_then(Wings::of)
+        {
+            self.walker.mount(wings);
         } else {
             return "no sky".into();
         }
         let lands = self.walker.flight.is_some_and(|f| f.lands());
         if lands { "lands" } else { "rides" }.into()
+    }
+
+    /// Were the models of it brought?
+    pub fn knows_winga(&self) -> bool {
+        self.steed().is_some()
     }
 
     /// Is one on a Big Winga?
@@ -390,6 +401,7 @@ impl Wanderer {
             };
         }
         let me = self.myself();
+        let steed = me.ridden.and_then(|_| self.steed());
         let from = self.sees_from();
         let mut moving = Mesh::of_people(&self.people(), from);
         let stings = self.stings();
@@ -417,7 +429,7 @@ impl Wanderer {
         moving.falling(&air, camera.eye, self.lived);
         // On the zip line one holds on to it, over one's head.
         if self.ride.is_none() {
-            moving.myself(&me, &camera);
+            moving.myself(&me, steed.as_ref(), &camera);
         }
         match &mut self.painter {
             Painter::Gl(gl) => gl.paint(scene, &moving, &camera, &light),
@@ -800,6 +812,11 @@ impl Wanderer {
     /// Where the walker holds on to the zip line, while on it: east, up and south.
     fn riding(&self) -> Option<[f32; 3]> {
         self.scene.as_ref()?.town.line()?.at(self.ride?)
+    }
+
+    /// What one can ride through the air, once its models were brought.
+    fn steed(&self) -> Option<Steed> {
+        Steed::of(&self.country, BIG_WINGA)
     }
 
     /// What one sees of oneself.

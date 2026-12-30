@@ -94,6 +94,7 @@ pub fn pack(atlas: &Path, to: &Path) -> Result<(), String> {
         "shops": files.shops(),
         "things": files.things(),
         "rows": files.rows(),
+        "creatures": files.creatures(),
         "metres_per_pixel": world.metres_per_pixel(),
     });
     write(to, "country.json", &country)?;
@@ -102,6 +103,7 @@ pub fn pack(atlas: &Path, to: &Path) -> Result<(), String> {
     let index = json!({
         "atlas": { "repo": version["repo"], "commit": version["commit"], "date": version["date"] },
         "map": { "size": world.size },
+        "ride": ride(&files)?,
         "places": places.into_values().collect::<Vec<_>>(),
     });
     fs::write(to.join("places.json"), index.to_string())
@@ -133,6 +135,16 @@ fn models<'a>(files: &'a Files, r: &Raised) -> Vec<&'a Listed> {
     let models = r.town.iter().flat_map(|t| &t.models);
     let ids: BTreeSet<&str> = models.map(|m| m.shape.id.as_str()).collect();
     ids.iter().filter_map(|id| files.index().of(id)).collect()
+}
+
+/// The models that somebody needs to ride.
+fn ride(files: &Files) -> Result<Vec<&Listed>, String> {
+    let steed = files.steed()?;
+    let shapes = [&steed.model, &steed.gear];
+    Ok(shapes
+        .into_iter()
+        .filter_map(|s| files.index().of(&s.id))
+        .collect())
 }
 
 fn write(to: &Path, name: &str, what: &Value) -> Result<(), String> {

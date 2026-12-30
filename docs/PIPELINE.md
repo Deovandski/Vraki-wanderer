@@ -8,7 +8,7 @@ Deovandski, 2026-12-30: "anything factual is stored on the Atlas, not on other p
 
 | File | What is in it |
 |---|---|
-| [`atlas/rules.json`](atlas/rules.json) | 64 rules and sizes, each with whether the World Lore says so, the file it is in, and where the Atlas could keep it. At its end is what isn't about Vraki and stays here. |
+| [`atlas/rules.json`](atlas/rules.json) | 63 rules and sizes, each with whether the World Lore says so, the file it is in, and where the Atlas could keep it. At its end is what isn't about Vraki and stays here. |
 | [`atlas/kinds.json`](atlas/kinds.json) | 119 kinds of things. 20 look as they do in a picture, 35 go by the World Lore's words, and 64 are this engine's idea. 51 are one of a kind and need a model. For the other 68 it is enough to say that one stands there. |
 | [`atlas/placed.json`](atlas/placed.json) | What stands at 248 named places and in 18 rooms, with the Atlas's own ids, in metres. Made by `inspect facts`, never by hand. |
 
@@ -28,6 +28,7 @@ As everything of the Atlas: the daily copy takes it, reads it, and never runs it
 | `models/places/<town>.json` | 2026-12-30, for things with a `point` and a `model` | Stands a thing at its `point`, in place of this engine's own. In a room that is `told`, nothing of this engine's own is left | A line of `placed.json` for each |
 | `models/made/<model>.glb` | 2026-12-30, for files made from a shape | Reads its triangles and colours, and turns it by `faces`. From 60 m on it shows the light model |
 | `models/made/index.json`, `solid` | 2026-12-30 | Stops the walker at those bodies, and at the whole box of a model without them | A drawing in `engine/look/` for each |
+| `models/creatures.json` | 2026-12-30, for the creature that one rides | How fast and how high it flies, where its rider's eyes are and where its wings turn. How the wings beat is this engine's | This engine's own bird and its numbers |
 | `shops/shops.json` | 2026-12-30 | Puts an awning, a board with its sign, and a smoking chimney on the house at every spot whose `kind` is a shop, and says on screen what kind it is. A town in its `at_market` gets a stall at the market for it | A plain house for each, and the plain stalls of four markets |
 | `models/kinds.json` | not yet | A kind without a model gets this engine's own drawing, in the Atlas's `size` | Nothing |
 

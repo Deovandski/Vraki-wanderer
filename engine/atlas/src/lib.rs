@@ -6,6 +6,7 @@
 //!
 //! Everything read here remembers where it came from: [`Origin`] is a file, a line and the Atlas's own words about it.
 
+mod creatures;
 mod daylight;
 mod houses;
 mod layout;
@@ -21,6 +22,7 @@ mod weather;
 mod wind;
 mod world;
 
+pub use creatures::{Creature, Creatures, Hinge, Pose};
 pub use daylight::{Calendar, Heavens, Seen, Sky};
 pub use houses::{Habits, Houses, Where};
 pub use layout::{Exit, Frame, Layout, Origin, Part, Roads, Shape, Space, Spot, Surface, Told};

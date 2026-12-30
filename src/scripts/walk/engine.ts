@@ -9,6 +9,7 @@ export interface Wanderer {
   look(clockwise: number, up: number): void;
   go(seconds: number, ahead: number, aside: number, turn: number, run: boolean, climb?: number): void;
   winga(): string;
+  knows_winga(): boolean;
   flies(): boolean;
   steady(steady: boolean): void;
   paint(): void;
@@ -46,6 +47,8 @@ export interface World {
   atlas: { repo: string; commit: string; date: string };
   map: { size: [number, number] };
   places: Place[];
+  /** What one rides through the air: a Big Winga and its seat. */
+  ride: Model[];
 }
 
 /** How many days it is from each ready place to each: public/world/days.json. */
@@ -113,6 +116,11 @@ export class Library {
     place.models?.forEach((m) => this.has.add(m.id));
     return shapes;
   }
+
+  /** What one rides, by its light models alone: its rider never sees all of it at once. */
+  ride = async (world: World): Promise<Shape[]> => Promise.all(world.ride.map(async (m): Promise<Shape> => [
+    JSON.stringify(m), await this.bytes(`models/made/${(m.light ?? m).file}`), undefined,
+  ]));
 
   async town(place: Place): Promise<TownFiles> {
     const [layout, view, picture, models] = await Promise.all([

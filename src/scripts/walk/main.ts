@@ -60,6 +60,7 @@ class Walk {
   private keeper?: TimeKeeper;
   private controls: Controls;
   private place?: Place;
+  private saddling?: Promise<void>;
   private last = 0;
   private slow = 0;
   private walking = false;
@@ -150,6 +151,7 @@ class Walk {
     this.fit();
     stage.focus({ preventScroll: true });
     requestAnimationFrame((now) => this.frame(now));
+    void this.saddle();
   }
 
   /** A canvas can only ever have one kind of painter, so another painter gets another canvas. */
@@ -265,8 +267,18 @@ class Walk {
     if (!on) this.controls.climbing = 0;
   }
 
+  /** Fetches the Big Winga, once. It comes after the first town, so nobody waits for it. Without it one stays on the ground. */
+  private saddle(): Promise<void> {
+    if (this.wanderer.knows_winga()) return Promise.resolve();
+    return (this.saddling ??= library.ride(this.world)
+      .then((shapes) => shapes.forEach((shape) => this.wanderer.bring(...shape)))
+      .catch((why: unknown) => { this.debug.notes.set('no Big Winga', String(why)); })
+      .finally(() => { this.saddling = undefined; }));
+  }
+
   /** On the back of a Big Winga, or off it again. */
-  private winga(): void {
+  private async winga(): Promise<void> {
+    await this.saddle();
     const says = this.wanderer.winga();
     this.showWinga(this.wanderer.flies());
     if (says === 'rides') return;

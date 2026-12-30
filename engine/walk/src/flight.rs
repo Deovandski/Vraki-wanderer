@@ -5,6 +5,7 @@
 
 use crate::{Intent, STEP, Spot, Walker};
 use std::f64::consts::{PI, TAU};
+use town::Steed;
 
 /// What somebody asks of the air they fly through.
 pub trait Sky {
@@ -27,6 +28,8 @@ pub struct Wings {
     pub fast: f64,
     /// Up and down.
     pub climb: f64,
+    /// Up and down in a hurry.
+    pub climb_fast: f64,
     /// How long it takes to get to that speed, or to stop.
     pub start: f64,
     /// On its feet.
@@ -40,18 +43,22 @@ pub struct Wings {
 }
 
 impl Wings {
-    /// A Big Winga is "about 2.9 m tall to the head, 3.5 m to the crest" (the World Lore, Beasts.md), and in its picture
-    /// the eyes of the guard on its back are 2.3 m high. The rest is this engine's own.
-    pub const BIG_WINGA: Wings = Wings {
-        speed: 12.0,
-        fast: 28.0,
-        climb: 7.0,
-        start: 0.45,
-        walk: 2.5,
-        body: 1.4,
-        seat: 2.3,
-        most: 120.0,
-    };
+    /// How a creature of the Atlas flies, by its own numbers. How soon it gets to its speed, how it goes on its feet and how
+    /// much room it needs are this engine's. Nothing where the Atlas doesn't say how fast it is.
+    pub fn of(steed: &Steed) -> Option<Wings> {
+        let is = |about: &str| steed.creature.is(about);
+        Some(Wings {
+            speed: is("speed")?,
+            fast: is("fast")?,
+            climb: is("climb")?,
+            climb_fast: is("climb-fast")?,
+            start: 0.45,
+            walk: 2.5,
+            body: 1.4,
+            seat: is("eyes")?,
+            most: is("highest")?,
+        })
+    }
 }
 
 /// Whoever gets on goes up this far at once, so that one is in the air.
@@ -210,7 +217,7 @@ impl Walker {
             climb = 1.0; // over what is in the way
         }
         let hurry = if intent.run && f.landing.is_none() {
-            2.0
+            wings.climb_fast / wings.climb
         } else {
             1.0
         };
@@ -261,6 +268,18 @@ impl Walker {
 mod tests {
     use super::*;
 
+    const BIRD: Wings = Wings {
+        speed: 12.0,
+        fast: 28.0,
+        climb: 7.0,
+        climb_fast: 14.0,
+        start: 0.45,
+        walk: 2.5,
+        body: 1.4,
+        seat: 2.3,
+        most: 120.0,
+    };
+
     /// A field with a house of 6 metres in the middle, 20 by 20, and the end of the land in the east.
     struct Yard;
 
@@ -283,7 +302,7 @@ mod tests {
 
     fn up(at: Spot, yaw: f64) -> Walker {
         let mut w = Walker::new(at, yaw);
-        w.mount(Wings::BIG_WINGA);
+        w.mount(BIRD);
         w.fly(&Yard, &Intent::default(), 0.0);
         go(&mut w, Intent::default(), 3.0);
         w
@@ -329,7 +348,7 @@ mod tests {
             },
             40.0,
         );
-        assert!((height(&w) - Wings::BIG_WINGA.most).abs() < 1e-6);
+        assert!((height(&w) - BIRD.most).abs() < 1e-6);
         go(
             &mut w,
             Intent {

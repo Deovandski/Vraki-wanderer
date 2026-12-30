@@ -3,6 +3,10 @@
   "en": "Swap the painter",
   "t": "화가 바꾸기"
  },
+ "20bec35bcec3": {
+  "en": "Down <kbd class=\"with-keys\">X</kbd>",
+  "t": "아래로 <kbd class=\"with-keys\">X</kbd>"
+ },
  "2553656e77c5": {
   "en": "Hold to run",
   "t": "누르고 있으면 달리기"
@@ -23,9 +27,17 @@
   "en": "Debug <kbd class=\"with-keys\">F3</kbd>",
   "t": "디버그 <kbd class=\"with-keys\">F3</kbd>"
  },
+ "4edbb140d93d": {
+  "en": "Get on a Big Winga, or off it",
+  "t": "빅 윙가에 타기, 내리기"
+ },
  "4f8c59db6981": {
   "en": "An hour later <kbd class=\"with-keys\">T</kbd>",
   "t": "한 시간 뒤 <kbd class=\"with-keys\">T</kbd>"
+ },
+ "50e7c5ba7a57": {
+  "en": "Up <kbd class=\"with-keys\">Space</kbd>",
+  "t": "위로 <kbd class=\"with-keys\">Space</kbd>"
  },
  "573dd2c2ed95": {
   "en": "Mouse",
@@ -34,6 +46,10 @@
  "6112da23d87f": {
   "en": "Walk through the towns of Vraki in first person, in your browser. Every street and house comes from the maps of Vraki Atlas.",
   "t": "브라우저에서 브라키의 도시를 1인칭으로 걸어 보세요. 모든 거리와 집은 Vraki Atlas의 지도에서 옵니다."
+ },
+ "62d577ec133d": {
+  "en": "Up, on the Big Winga",
+  "t": "위로 (빅 윙가)"
  },
  "6b428445f731": {
   "en": "Map of the engine’s ground",
@@ -83,6 +99,10 @@
   "en": "A walk through a town of Vraki",
   "t": "브라키의 한 도시를 걷는 산책"
  },
+ "b1e723223f72": {
+  "en": "Down, on the Big Winga",
+  "t": "아래로 (빅 윙가)"
+ },
  "b9a0b9a60e28": {
   "en": "Look around: click the picture first",
   "t": "둘러보기: 먼저 그림을 클릭하세요"
@@ -98,6 +118,10 @@
  "d15f886d60b1": {
   "en": "Full screen",
   "t": "전체 화면"
+ },
+ "d2baaa4d97e8": {
+  "en": "Big Winga <kbd class=\"with-keys\">B</kbd>",
+  "t": "빅 윙가 <kbd class=\"with-keys\">B</kbd>"
  },
  "dc1e6866f7be": {
   "en": "Hide these keys",

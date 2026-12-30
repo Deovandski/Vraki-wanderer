@@ -59,6 +59,10 @@
   "en": "What you can see",
   "t": "你能看到什么"
  },
+ "34df3882651b": {
+  "en": "On a Big Winga over Sanbi",
+  "t": "骑着大温加飞越桑比"
+ },
  "37f3cfb19e9d": {
   "en": "<strong>Two painters, one picture.</strong> One uses the graphics card through WebGL 2. The other is plain Rust, for a computer without one, and it paints every picture on this page.",
   "t": "<strong>两位画师，同一幅画。</strong>一位通过 WebGL 2 使用显卡；另一位是纯 Rust，供没有显卡的电脑使用，本页的每张图都出自它手。"
@@ -246,6 +250,10 @@
  "c60f2f817f12": {
   "en": "Source on GitHub",
   "t": "GitHub 上的源代码"
+ },
+ "c6742bf8dd01": {
+  "en": "Hands in yellow sleeves on the reins of a giant blue parrot, with its colorful wing raised, over the roofs around Sanbi Castle",
+  "t": "桑比城堡周围的屋顶上空，一双黄袖子的手握着巨大蓝鹦鹉的缰绳，它彩色的翅膀高高扬起"
  },
  "d187be30f40e": {
   "en": "A small 3D engine that raises the towns of <a href=\"https://husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a> from their official maps, so you can walk their streets in a browser. It starts in Sanbi, outside the castle's gate, and more than a hundred other places are a journey away.",

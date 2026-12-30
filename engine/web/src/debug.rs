@@ -38,6 +38,7 @@ pub fn screen(w: &Wanderer) -> String {
             let up = w
                 .riding()
                 .map_or_else(|| town.height(w.walker.at.map(|v| v as f32)), |on| on[1]);
+            let up = w.walker.flight.map_or(up, |f| f.height as f32);
             let up = if up > 0.0 {
                 format!(", {up:.0} up")
             } else {
@@ -56,10 +57,17 @@ pub fn screen(w: &Wanderer) -> String {
             ),
         ),
         ("facing", format!("{} ({degrees:.0}°)", compass(degrees))),
-        ("pace", format!("{:.1} m/s", w.walker.pace())),
+        ("pace", {
+            let on = w.walker.flight.map_or(String::new(), |f| {
+                format!(" and {:.1} up, on a Big Winga", f.rise())
+            });
+            format!("{:.1} m/s{on}", w.walker.pace())
+        }),
         (
             "ground",
-            if town.room_at(w.walker.at.map(|v| v as f32)).is_some() {
+            if w.flies() {
+                format!("{}, far below", kind.name())
+            } else if town.room_at(w.walker.at.map(|v| v as f32)).is_some() {
                 "a floor".into()
             } else {
                 format!("{}, a cell of {:.2} m", kind.name(), town.ground.cell)

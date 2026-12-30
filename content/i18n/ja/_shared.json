@@ -427,9 +427,17 @@
   "en": "Lane",
   "t": "路地"
  },
+ "8cf8d35690a8": {
+  "en": "The Big Winga flies down to let you off",
+  "t": "ビッグウィンガが降りて、あなたを下ろします"
+ },
  "8d4acb4f2fa1": {
   "en": "Is something wrong on the map, like where a house stands or what it is called? That goes to Vraki Atlas. Is it drawn wrong, or can't you walk where you should? That goes to the walk.",
   "t": "家の場所や名前など、地図がおかしいですか？ それは Vraki Atlas へ。描かれ方がおかしい、または歩けるはずの場所を歩けないなら、散歩へ送ってください。"
+ },
+ "8d5294bec0f8": {
+  "en": "Ride a Big Winga <kbd class=\"with-keys\">B</kbd>",
+  "t": "ビッグウィンガに乗る <kbd class=\"with-keys\">B</kbd>"
  },
  "8f26c6520d61": {
   "en": "Loading",
@@ -878,6 +886,10 @@
  "fdbe08f10a53": {
   "en": "The next season <kbd class=\"with-keys\">N</kbd>",
   "t": "次の季節 <kbd class=\"with-keys\">N</kbd>"
+ },
+ "fe5731081095": {
+  "en": "A Big Winga needs the open sky",
+  "t": "ビッグウィンガには広い空が必要です"
  },
  "fe62f05a4fe4": {
   "en": "Fishing store",

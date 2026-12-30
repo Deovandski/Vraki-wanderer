@@ -427,9 +427,17 @@
   "en": "Lane",
   "t": "Gang"
  },
+ "8cf8d35690a8": {
+  "en": "The Big Winga flies down to let you off",
+  "t": "Big Winga terbang turun untuk menurunkanmu"
+ },
  "8d4acb4f2fa1": {
   "en": "Is something wrong on the map, like where a house stands or what it is called? That goes to Vraki Atlas. Is it drawn wrong, or can't you walk where you should? That goes to the walk.",
   "t": "Ada yang salah di peta, misalnya letak sebuah rumah atau namanya? Itu untuk Vraki Atlas. Gambarnya salah, atau Anda tidak bisa berjalan di tempat yang seharusnya bisa? Itu untuk Vraki Wanderer."
+ },
+ "8d5294bec0f8": {
+  "en": "Ride a Big Winga <kbd class=\"with-keys\">B</kbd>",
+  "t": "Tunggangi Big Winga <kbd class=\"with-keys\">B</kbd>"
  },
  "8f26c6520d61": {
   "en": "Loading",
@@ -878,6 +886,10 @@
  "fdbe08f10a53": {
   "en": "The next season <kbd class=\"with-keys\">N</kbd>",
   "t": "Musim berikutnya <kbd class=\"with-keys\">N</kbd>"
+ },
+ "fe5731081095": {
+  "en": "A Big Winga needs the open sky",
+  "t": "Big Winga butuh langit terbuka"
  },
  "fe62f05a4fe4": {
   "en": "Fishing store",

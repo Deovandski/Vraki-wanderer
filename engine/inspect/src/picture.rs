@@ -2,7 +2,7 @@
 
 use crate::files::Files;
 use atlas::{Season, Sort, Turn, Wind};
-use look::{Air, Camera, Dress, LINES, Light, Mesh, Scene};
+use look::{Air, Camera, Dress, LINES, Light, Mesh, Myself, Ridden, Scene};
 use soft::Soft;
 use std::fs::File;
 use std::io::BufWriter;
@@ -55,6 +55,24 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
     if let Some(on) = ride.and_then(|since| town.line()?.at(since)) {
         camera.eye = [on[0], on[1] - 1.0, on[2]];
     }
+    // ME shows one's own hands and feet, that many steps into the walk. WINGA is how high one is on a Big Winga, BEAT how
+    // far its wings are in their beat, and HEADING how many degrees it points away from where one looks.
+    let me = std::env::var("ME").ok().and_then(|v| v.parse().ok());
+    let ridden = std::env::var("WINGA").ok().and_then(|v| v.parse().ok());
+    if let Some(high) = ridden {
+        camera.eye[1] = high + walk::Wings::BIG_WINGA.seat as f32;
+        camera.far = look::far(camera.eye[1], 420.0);
+    }
+    let me = (me.is_some() || ridden.is_some()).then(|| Myself {
+        steps: me.unwrap_or(0.0),
+        pace: 1.0,
+        ridden: ridden.map(|high: f32| Ridden {
+            heading: yaw + env("HEADING", 0.0).to_radians(),
+            beat: env("BEAT", 0.1),
+            effort: env("EFFORT", 0.7),
+            spread: if high > 0.0 { 1.0 } else { 0.0 },
+        }),
+    });
     let [x, _, z] = camera.eye;
     let plan = town.plan;
     let mut scene = Scene::new(town);
@@ -81,7 +99,7 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
     let over = sky.over(day, plan.on_map(f64::from(x), f64::from(z), per_pixel));
     let mut light = Light::of(&sky, &over, &air, day);
     scene.dark = light.night > 0.5;
-    if scene.town.indoors(here) {
+    if ridden.is_none() && scene.town.indoors(here) {
         let room = scene.town.room_around(camera.eye).is_some();
         light = if room {
             Light::indoors()
@@ -118,6 +136,9 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
     }
     scene.rising(&mut moving, &camera, air.wind, seconds);
     moving.falling(&air, camera.eye, seconds);
+    if let Some(me) = &me {
+        moving.myself(me, &camera);
+    }
     soft.paint(&scene, &moving, &camera, &light);
     let started = Instant::now();
     soft.paint(&scene, &moving, &camera, &light);

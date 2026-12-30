@@ -8,7 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
-interface Picture { id: string; town: string; hour?: number; season?: string; seconds?: number; eye?: number; spot?: number[] }
+interface Picture { id: string; town: string; hour?: number; season?: string; seconds?: number; eye?: number; winga?: number; beat?: number; heading?: number; pitch?: number; spot?: number[] }
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const OUT = path.join(ROOT, 'src/assets/walk');
@@ -17,13 +17,17 @@ const { pictures } = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/pictur
 const build = spawnSync('cargo', ['build', '--locked', '--release', '-q', '-p', 'inspect'], { cwd: path.join(ROOT, 'engine'), stdio: 'inherit' });
 if (build.status !== 0) process.exit(build.status ?? 1);
 
+/** What a picture says about itself, for `inspect picture`. */
+const env = (all: Record<string, number | undefined>): Record<string, string> =>
+  Object.fromEntries(Object.entries(all).filter(([, v]) => v !== undefined).map(([k, v]) => [k, String(v)]));
+
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'pictures-'));
 fs.mkdirSync(OUT, { recursive: true });
 for (const [n, p] of pictures.entries()) {
   const file = path.join(work, `${p.id}.png`);
   const paint = spawnSync(path.join(ROOT, 'engine/target/release/inspect'), ['picture', path.join(ROOT, 'atlas'), p.town, file, ...(p.spot ?? []).map(String)], {
     stdio: ['ignore', 'ignore', 'inherit'],
-    env: { ...process.env, HOUR: String(p.hour ?? 12), SEASON: p.season ?? 'summer', SECONDS: String(p.seconds ?? 0), ...(p.eye ? { EYE: String(p.eye) } : {}) },
+    env: { ...process.env, HOUR: String(p.hour ?? 12), SEASON: p.season ?? 'summer', SECONDS: String(p.seconds ?? 0), ...env({ EYE: p.eye, WINGA: p.winga, BEAT: p.beat, HEADING: p.heading, PITCH: p.pitch }) },
   });
   if (paint.status !== 0) process.exit(paint.status ?? 1);
   await sharp(file).webp({ lossless: true, effort: 6 }).toFile(path.join(OUT, `${p.id}.webp`));

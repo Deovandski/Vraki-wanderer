@@ -427,9 +427,17 @@
   "en": "Lane",
   "t": "小巷"
  },
+ "8cf8d35690a8": {
+  "en": "The Big Winga flies down to let you off",
+  "t": "大温加正飞下去让你落地"
+ },
  "8d4acb4f2fa1": {
   "en": "Is something wrong on the map, like where a house stands or what it is called? That goes to Vraki Atlas. Is it drawn wrong, or can't you walk where you should? That goes to the walk.",
   "t": "是地图上有问题吗，比如房子的位置或名称不对？那就写给 Vraki Atlas。是画错了，或者该能走的地方走不过去？那就写给漫步。"
+ },
+ "8d5294bec0f8": {
+  "en": "Ride a Big Winga <kbd class=\"with-keys\">B</kbd>",
+  "t": "骑大温加 <kbd class=\"with-keys\">B</kbd>"
  },
  "8f26c6520d61": {
   "en": "Loading",
@@ -878,6 +886,10 @@
  "fdbe08f10a53": {
   "en": "The next season <kbd class=\"with-keys\">N</kbd>",
   "t": "下一个季节 <kbd class=\"with-keys\">N</kbd>"
+ },
+ "fe5731081095": {
+  "en": "A Big Winga needs the open sky",
+  "t": "大温加需要开阔的天空"
  },
  "fe62f05a4fe4": {
   "en": "Fishing store",

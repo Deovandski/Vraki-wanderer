@@ -2,8 +2,8 @@
 // screen, so a key that is shown always works and one that works is always shown. `says` ends up in the page's HTML, where
 // it is translated with everything else.
 
-export type Held = 'ahead' | 'back' | 'left' | 'right' | 'turnLeft' | 'turnRight' | 'run';
-export type Pressed = 'menu' | 'map' | 'travel' | 'later' | 'season' | 'report' | 'full' | 'debug' | 'keys' | 'ground' | 'painter' | 'compare';
+export type Held = 'ahead' | 'back' | 'left' | 'right' | 'turnLeft' | 'turnRight' | 'run' | 'up' | 'down';
+export type Pressed = 'winga' | 'menu' | 'map' | 'travel' | 'later' | 'season' | 'report' | 'full' | 'debug' | 'keys' | 'ground' | 'painter' | 'compare';
 
 export interface Line {
   /** The keys, as they are written on a keyboard, by the code a browser has for them. */
@@ -19,6 +19,9 @@ export const LINES: Line[] = [
   { keys: [['←', 'ArrowLeft', 'turnLeft'], ['→', 'ArrowRight', 'turnRight']], says: 'Turn' },
   { keys: [['Q', 'KeyQ', 'turnLeft'], ['E', 'KeyE', 'turnRight']], says: 'Turn' },
   { keys: [['Shift', 'ShiftLeft', 'run']], says: 'Hold to run' },
+  { keys: [['B', 'KeyB', 'winga']], says: 'Get on a Big Winga, or off it' },
+  { keys: [['Space', 'Space', 'up']], says: 'Up, on the Big Winga' },
+  { keys: [['X', 'KeyX', 'down']], says: 'Down, on the Big Winga' },
   { keys: [['M', 'KeyM', 'map']], says: 'Map' },
   { keys: [['F', 'KeyF', 'travel']], says: 'Travel' },
   { keys: [['T', 'KeyT', 'later']], says: 'An hour later' },

@@ -1,6 +1,6 @@
 //! Somebody on foot, or whatever else gets about on the ground.
 
-use crate::{Gait, Land, STEP, Spot};
+use crate::{Flight, Gait, Land, STEP, Spot};
 use std::f64::consts::{PI, TAU};
 
 /// What a walker wants to do, from the keys, the mouse or a thumb.
@@ -14,6 +14,8 @@ pub struct Intent {
     pub turn: f64,
     /// Run instead of walking.
     pub run: bool,
+    /// Up, from -1 (down) to 1. Only somebody in the air can.
+    pub climb: f64,
 }
 
 /// Where a walker is, and how it is going.
@@ -27,14 +29,18 @@ pub struct Walker {
     pub pitch: f64,
     /// How it gets about right now.
     pub gait: Gait,
-    speed: Spot,
+    /// How it is up in the air, when it is.
+    pub flight: Option<Flight>,
+    pub(crate) speed: Spot,
     /// How far it has walked, for the rise and fall of the view.
     walked: f64,
-    left_over: f64,
+    pub(crate) left_over: f64,
 }
 
 /// How far up or down one can look.
 const MOST_PITCH: f64 = 1.6;
+/// Farther down than up, for there are one's own feet, and the town under somebody who flies.
+const LEAST_PITCH: f64 = -2.4;
 /// How much the view rises and falls with every step.
 const BOB: f32 = 0.035;
 
@@ -46,6 +52,7 @@ impl Walker {
             yaw,
             pitch: 0.0,
             gait: Gait::WALK,
+            flight: None,
             speed: [0.0, 0.0],
             walked: 0.0,
             left_over: 0.0,
@@ -55,7 +62,7 @@ impl Walker {
     /// Turns the head: radians clockwise, and half pictures up.
     pub fn look(&mut self, clockwise: f64, up: f64) {
         self.yaw = (self.yaw + clockwise + PI).rem_euclid(TAU) - PI;
-        self.pitch = (self.pitch + up).clamp(-MOST_PITCH, MOST_PITCH);
+        self.pitch = (self.pitch + up).clamp(LEAST_PITCH, MOST_PITCH);
     }
 
     /// Lets some seconds go by.
@@ -119,6 +126,11 @@ impl Walker {
         let dip = if bob { BOB * (1.0 - sway) / 2.0 } else { 0.0 };
         let up = land.height(self.at) + self.gait.eyes - dip;
         [self.at[0], f64::from(up), self.at[1]]
+    }
+
+    /// How many times both feet have made a step.
+    pub fn steps(&self) -> f64 {
+        self.walked / self.gait.stride / 2.0
     }
 
     /// Metres a second, right now.

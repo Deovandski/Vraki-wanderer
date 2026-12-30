@@ -427,9 +427,17 @@
   "en": "Lane",
   "t": "Viela"
  },
+ "8cf8d35690a8": {
+  "en": "The Big Winga flies down to let you off",
+  "t": "O Big Winga desce voando para deixar você no chão"
+ },
  "8d4acb4f2fa1": {
   "en": "Is something wrong on the map, like where a house stands or what it is called? That goes to Vraki Atlas. Is it drawn wrong, or can't you walk where you should? That goes to the walk.",
   "t": "Há algo errado no mapa, como o lugar de uma casa ou o nome dela? Isso vai para o Vraki Atlas. Está desenhado errado, ou você não consegue andar onde deveria? Isso vai para o passeio."
+ },
+ "8d5294bec0f8": {
+  "en": "Ride a Big Winga <kbd class=\"with-keys\">B</kbd>",
+  "t": "Montar em um Big Winga <kbd class=\"with-keys\">B</kbd>"
  },
  "8f26c6520d61": {
   "en": "Loading",
@@ -878,6 +886,10 @@
  "fdbe08f10a53": {
   "en": "The next season <kbd class=\"with-keys\">N</kbd>",
   "t": "A próxima estação <kbd class=\"with-keys\">N</kbd>"
+ },
+ "fe5731081095": {
+  "en": "A Big Winga needs the open sky",
+  "t": "Um Big Winga precisa de céu aberto"
  },
  "fe62f05a4fe4": {
   "en": "Fishing store",

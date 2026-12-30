@@ -7,7 +7,9 @@ export interface Wanderer {
   repaint(canvas: HTMLCanvasElement, webgl: boolean): void;
   resize(width: number): void;
   look(clockwise: number, up: number): void;
-  go(seconds: number, ahead: number, aside: number, turn: number, run: boolean): void;
+  go(seconds: number, ahead: number, aside: number, turn: number, run: boolean, climb?: number): void;
+  winga(): string;
+  flies(): boolean;
   steady(steady: boolean): void;
   paint(): void;
   show_weather(name: string): boolean;

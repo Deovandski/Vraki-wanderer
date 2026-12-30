@@ -179,6 +179,33 @@ assert.ok(Math.abs(w.at()[0] - hall[0]) > 1000, `the stairs go up, from ${hall.j
 assert.ok(Math.hypot(w.on_picture()[0] - onMap[0], w.on_picture()[1] - onMap[1]) < 30, 'the map shows the embassy');
 w.paint();
 console.log('sanbi: climbed the stairs of the embassy');
+// On the back of a Big Winga over the castle, and down again.
+w.open(world('drafts/layouts/sanbi.json'), world('views/sanbi.json'), undefined, () => 0);
+const ground = w.at();
+const height = (): number => Number(/\tposition\t.*, (\d+) up\n/.exec(w.debug())?.[1] ?? 0);
+assert.equal(w.flies(), false);
+assert.equal(w.winga(), 'rides');
+for (let n = 0; n < 100; n++) w.go(0.05, 0, 0, 0, false);
+assert.ok(height() >= 3 && height() < 6, `it floats: ${height()} m`);
+for (let n = 0; n < 100; n++) w.go(0.05, 0, 0, 0, false, 1);
+assert.ok(height() > 25, `it goes up: ${height()} m`);
+w.paint();
+assert.ok(colours() > 40, `one sees the town from up there: ${colours()} colours`);
+let slowest = 0;
+for (let n = 0; n < 160; n++) {
+  const before = performance.now();
+  w.go(0.05, 1, 0, 0, n > 80);
+  slowest = Math.max(slowest, performance.now() - before);
+}
+const flown = Math.hypot(w.at()[0] - ground[0], w.at()[1] - ground[1]);
+assert.ok(flown > 120, `it flies: ${flown} m`);
+assert.equal(w.winga(), 'lands');
+for (let n = 0; n < 500 && w.flies(); n++) w.go(0.05, 0, 0, 0, false);
+assert.ok(!w.flies() && height() === 0, 'it lets its rider off on the ground');
+w.paint();
+console.log(`sanbi: flew ${Math.round(flown)} m on a Big Winga, ${slowest.toFixed(1)} ms at most to look out for roofs`);
+w.open(world('drafts/layouts/sundeath.json'), world('views/sundeath.json'), undefined, () => 0);
+assert.equal(w.winga(), 'no sky', 'nobody flies inside a mountain');
 // From the end of a landing stage a boat goes to the other side.
 w.open(world('drafts/layouts/deltacross.json'), world('views/deltacross.json'), undefined, () => 0);
 const landing = w.spots().split('\n').map((l) => l.split('\t')).find((l) => l[2] === 'ferry')!;
@@ -243,6 +270,7 @@ const indoors = () => w.near().split('\t')[2] === 'outdoors';
 for (let n = 0; n < 400 && !indoors(); n++) w.go(0.1, 1, 0, 0, false);
 assert.ok(indoors(), `one can walk into ${inn[1]}`);
 w.paint();
+assert.equal(w.winga(), 'no sky', 'nor in a house');
 assert.match(w.debug(), /a (room|counter|table|stool|shelf|hearth|person)|the ground/);
 w.go(0.1, 0, 0, Math.PI, false);
 console.log(`cocona-island: walked into ${inn[1]}`);

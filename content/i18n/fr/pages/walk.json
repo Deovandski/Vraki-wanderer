@@ -3,6 +3,10 @@
   "en": "Swap the painter",
   "t": "Changer de peintre"
  },
+ "20bec35bcec3": {
+  "en": "Down <kbd class=\"with-keys\">X</kbd>",
+  "t": "Bas <kbd class=\"with-keys\">X</kbd>"
+ },
  "2553656e77c5": {
   "en": "Hold to run",
   "t": "Maintenir pour courir"
@@ -23,9 +27,17 @@
   "en": "Debug <kbd class=\"with-keys\">F3</kbd>",
   "t": "Débogage <kbd class=\"with-keys\">F3</kbd>"
  },
+ "4edbb140d93d": {
+  "en": "Get on a Big Winga, or off it",
+  "t": "Monter sur un Big Winga, ou en descendre"
+ },
  "4f8c59db6981": {
   "en": "An hour later <kbd class=\"with-keys\">T</kbd>",
   "t": "Une heure plus tard <kbd class=\"with-keys\">T</kbd>"
+ },
+ "50e7c5ba7a57": {
+  "en": "Up <kbd class=\"with-keys\">Space</kbd>",
+  "t": "Haut <kbd class=\"with-keys\">Space</kbd>"
  },
  "573dd2c2ed95": {
   "en": "Mouse",
@@ -34,6 +46,10 @@
  "6112da23d87f": {
   "en": "Walk through the towns of Vraki in first person, in your browser. Every street and house comes from the maps of Vraki Atlas.",
   "t": "Promenez-vous à la première personne dans les villes de Vraki, dans votre navigateur. Chaque rue et chaque maison vient des cartes de Vraki Atlas."
+ },
+ "62d577ec133d": {
+  "en": "Up, on the Big Winga",
+  "t": "Monter, sur le Big Winga"
  },
  "6b428445f731": {
   "en": "Map of the engine’s ground",
@@ -83,6 +99,10 @@
   "en": "A walk through a town of Vraki",
   "t": "Une balade dans une ville de Vraki"
  },
+ "b1e723223f72": {
+  "en": "Down, on the Big Winga",
+  "t": "Descendre, sur le Big Winga"
+ },
  "b9a0b9a60e28": {
   "en": "Look around: click the picture first",
   "t": "Regarder autour de soi : cliquez d’abord sur l’image"
@@ -98,6 +118,10 @@
  "d15f886d60b1": {
   "en": "Full screen",
   "t": "Plein écran"
+ },
+ "d2baaa4d97e8": {
+  "en": "Big Winga <kbd class=\"with-keys\">B</kbd>",
+  "t": "Big Winga <kbd class=\"with-keys\">B</kbd>"
  },
  "dc1e6866f7be": {
   "en": "Hide these keys",

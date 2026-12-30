@@ -52,6 +52,13 @@ impl Camera {
     }
 }
 
+/// How far one sees from this high, in metres, when it is `usual` on foot: twice as far from a lookout, and a little
+/// farther still from the back of something that flies.
+pub fn far(high: f32, usual: f32) -> f32 {
+    let from = |low: f32, wide: f32| ((high - low) / wide).clamp(0.0, 1.0);
+    usual * (1.0 + from(5.0, 12.0) + 0.6 * from(30.0, 70.0))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

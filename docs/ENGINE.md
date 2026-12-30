@@ -28,7 +28,7 @@ bind   makes the browser's file out of `web`
 | `inspect` | Raises and checks every town, paints pictures of them, brings the Atlas's files in, packs them for the website | |
 | `bind` | Makes the JavaScript around the WebAssembly, with the very version of wasm-bindgen that `web` uses | |
 
-`walk` sees `town` but not `look`, and `inspect` uses everything but `walk` and `web`.
+`walk` sees `town` but not `look`, and `inspect` uses everything but `web`.
 
 ## From a file to a frame
 
@@ -409,6 +409,21 @@ Their coats, hair and skin are the colours of the Atlas's `creatures.ts`. How ma
 Every house has a fost stone lamp beside its door, in villages too, and its light is white, in the windows and in the rooms (Deovandski, 2026-12-30). `Building.lamp` says whether one hangs there, and `Mesh::door_lamp` hangs it. Its shine on the wall is a texture of its own (`Layer::Halo`), whose dots are only there at night: they have the alpha `HALO`, which both painters know. Rooms get about one lamp for every six metres of floor (`Mesh::hanging_lamp`). `Light::indoors` is white, and `Light::cave` stays warm, for the fires in a cavern.
 
 In Gandew and Sundeath torches stand along the streets, because both are far from where fost stones are mined, and Gandew's public places rely on fire. Their homes have fost stones. The fourteen villages of Sanbi's region (Villages.md) are of plain pale stone with blue roofs, as in Vol 2 (`Wall::Stone`).
+
+## A Big Winga, and one's own hands
+
+![On foot with one's hands in front, the boots when one looks down, and Sanbi from the back of a Big Winga](pictures/big-winga.png)
+
+Deovandski, 2026-12-30: "big winga" mode "puts the viewer on top of a big winga and allows them to float go up down", with "a bird flap animation", and "the player is seeing the world through me". B gets on and off, Space goes up and X down. On a touch screen three buttons do the same.
+
+- **Flying** is `walk/src/flight.rs`. A `Walker` with a `Flight` goes over a `Sky`, a trait like `Land`: whether there is air to fly in, how high what stands there is, and where one can get off. Whoever gets on goes up 4 metres at once and floats there. While it floats the bird keeps its way, so one can look around on its back, and it turns after its rider once it goes somewhere. It beats its wings hard to float and to climb, and hardly at all when it sinks or goes fast.
+- **How high everything is** comes from the triangles that are painted (`look/src/roofs.rs`), a square of the town at a time when one comes near. So nothing that one sees can be flown through, a new kind of thing needs no height of its own, and one can land on a roof.
+- **Getting off** takes one down to the nearest spot where one can stand, around whatever is in the way.
+- **Not everywhere:** there is no flying in a house, in Gandew's halls or in Sundeath, which lies inside its mountain, nor past the edge of a town.
+- **The bird and oneself** are `look/src/rider.rs`: about 1,500 triangles in the colours of the World Lore's pictures, made anew for every frame. The camera slides its picture instead of turning it, so one's own body is small and close to the eyes, which looks the same as large and farther down and reaches into no wall.
+- **From up there** one sees up to 2.6 times as far as on foot. Over Sanbi that is about 65,000 triangles at most, against 36,000 at the fountain.
+
+To paint it without a browser: `WINGA=18 BEAT=0.25 HEADING=-20 PITCH=-0.2 inspect picture atlas sanbi out.png 309 135 180`, and `ME=0.25` for the hands and feet on foot. `WINGA` is how high it is, and `BEAT` how far its wings are in their beat.
 
 ## When a picture looks wrong
 

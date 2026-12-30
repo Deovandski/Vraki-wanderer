@@ -65,6 +65,8 @@ class Walk {
   private walking = false;
   /** Where the road one stands at leads, when one can walk there. */
   private wayOut?: string;
+  /** Something to say for a moment, where the name of a place stands. */
+  private notice = { words: '', until: 0 };
 
   constructor(world: World) {
     this.world = world;
@@ -221,7 +223,7 @@ class Walk {
     const i = this.controls.intent;
     const started = performance.now();
     // The world stands still behind the menu and the maps.
-    if (!document.querySelector('dialog[open]')) this.wanderer.go(seconds, i.ahead, i.aside, i.turn, i.run);
+    if (!document.querySelector('dialog[open]')) this.wanderer.go(seconds, i.ahead, i.aside, i.turn, i.run, i.climb);
     this.wanderer.paint();
     this.debug.frame(now, performance.now() - started);
     if (now - this.slow > 120) {
@@ -242,7 +244,9 @@ class Walk {
     if (ends.length) words = `${words} → ${ends.map(nameOf).join(', ')}`;
     this.wayOut = ends.find((p) => p.ready)?.id;
     if ($('leave').hidden === !!this.wayOut) $('leave').hidden = !this.wayOut;
+    if (performance.now() < this.notice.until) words = this.notice.words;
     if ($('near').textContent !== words) $('near').textContent = words;
+    this.showWinga(this.wanderer.flies());
     // What is written on a sign is in the Vraki script. Here it is in the page's language.
     const key = this.wanderer.sign();
     const says = key && t(key).replace(/^(kind|sign)-(.*)/, (_, _of, id: string) => id.replaceAll('-', ' '));
@@ -250,6 +254,24 @@ class Walk {
     const spot = this.spot();
     // Browsers allow only so many changes of the address, so it follows once one stands still.
     if (location.hash !== spot && !Object.values(this.controls.intent).some(Boolean)) history.replaceState(null, '', spot);
+  }
+
+  /** The Up and Down buttons are there only for somebody in the air. */
+  private showWinga(on: boolean): void {
+    if (stage.dataset.flies === String(on)) return;
+    stage.dataset.flies = String(on);
+    for (const b of ['winga', 'menu-winga']) $(b).setAttribute('aria-pressed', String(on));
+    for (const b of ['up', 'down']) $(b).hidden = !on;
+    if (!on) this.controls.climbing = 0;
+  }
+
+  /** On the back of a Big Winga, or off it again. */
+  private winga(): void {
+    const says = this.wanderer.winga();
+    this.showWinga(this.wanderer.flies());
+    if (says === 'rides') return;
+    this.notice = { words: t(says === 'lands' ? 'winga-lands' : 'winga-no-sky'), until: performance.now() + 3500 };
+    this.signs();
   }
 
   /** Where one stands, as the page's address has it. */
@@ -324,6 +346,7 @@ class Walk {
       this.wanderer.show_season('');
       this.wanderer.next_season();
     };
+    from('menu-winga', () => this.winga());
     from('menu-season', season);
     from('menu-report', report);
     from('menu-full', () => full());
@@ -336,6 +359,17 @@ class Walk {
     $('to-travel').addEventListener('click', () => { dialog.close(); travel(); });
     press('debug-button', debug);
     press('run', () => { this.controls.running = !this.controls.running; $('run').setAttribute('aria-pressed', String(this.controls.running)); });
+    press('winga', () => this.winga());
+    // They work as long as a finger, the mouse or a key holds them.
+    for (const [what, way] of [['up', 1], ['down', -1]] as const) {
+      const hold = (on: boolean): void => { this.controls.climbing = on ? way : 0; };
+      const b = $(what);
+      b.addEventListener('pointerdown', (e) => { hold(true); b.setPointerCapture(e.pointerId); e.preventDefault(); });
+      for (const end of ['pointerup', 'pointercancel', 'lostpointercapture', 'blur']) b.addEventListener(end, () => hold(false));
+      b.addEventListener('keydown', (e) => { if (e.code === 'Space' || e.code === 'Enter') { hold(true); e.preventDefault(); } });
+      b.addEventListener('keyup', () => hold(false));
+      b.addEventListener('contextmenu', (e) => e.preventDefault());
+    }
     press('later', () => this.wanderer.pass(1));
     $('compare').addEventListener('click', compare);
     const full = (): void => void (document.fullscreenElement ? document.exitFullscreen() : stage.requestFullscreen?.());
@@ -343,7 +377,7 @@ class Walk {
     $('full').hidden = $('menu-full').hidden = !stage.requestFullscreen;
     const list = (): void => { this.showKeys(!!$('keys').hidden); save({ keys: !$('keys').hidden }); };
     const does: Record<Pressed, () => void> = {
-      menu: pause, map, travel, report, debug, full, keys: list, later: () => this.wanderer.pass(1), season,
+      winga: () => this.winga(), menu: pause, map, travel, report, debug, full, keys: list, later: () => this.wanderer.pass(1), season,
       ground: compare, painter: () => this.swap(!this.webgl), compare: () => this.compare(),
     };
     addEventListener('keydown', (e) => {

@@ -427,9 +427,17 @@
   "en": "Lane",
   "t": "골목"
  },
+ "8cf8d35690a8": {
+  "en": "The Big Winga flies down to let you off",
+  "t": "빅 윙가가 내려가서 당신을 내려 줍니다"
+ },
  "8d4acb4f2fa1": {
   "en": "Is something wrong on the map, like where a house stands or what it is called? That goes to Vraki Atlas. Is it drawn wrong, or can't you walk where you should? That goes to the walk.",
   "t": "집의 위치나 이름처럼 지도에 잘못된 것이 있나요? 그것은 Vraki Atlas로 보내 주세요. 잘못 그려졌거나, 걸을 수 있어야 할 곳을 걸을 수 없나요? 그것은 산책으로 보내 주세요."
+ },
+ "8d5294bec0f8": {
+  "en": "Ride a Big Winga <kbd class=\"with-keys\">B</kbd>",
+  "t": "빅 윙가 타기 <kbd class=\"with-keys\">B</kbd>"
  },
  "8f26c6520d61": {
   "en": "Loading",
@@ -878,6 +886,10 @@
  "fdbe08f10a53": {
   "en": "The next season <kbd class=\"with-keys\">N</kbd>",
   "t": "다음 계절 <kbd class=\"with-keys\">N</kbd>"
+ },
+ "fe5731081095": {
+  "en": "A Big Winga needs the open sky",
+  "t": "빅 윙가는 탁 트인 하늘이 필요해요"
  },
  "fe62f05a4fe4": {
   "en": "Fishing store",

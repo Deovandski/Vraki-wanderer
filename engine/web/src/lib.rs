@@ -9,12 +9,12 @@ use atlas::{
     Shops, Sides, Sky, Sort, Things, Turn, View, Weather, Weathers, Wind,
 };
 use gl::GlPainter;
-use look::{Air, Camera, Dress, LINES, Light, Mesh, Scene, textures};
+use look::{Air, Camera, Dress, LINES, Light, Mesh, Myself, Ridden, Roofs, Scene, textures};
 use soft::Soft;
 use std::collections::HashMap;
 use std::sync::Arc;
 use town::{Country, Mark, Shape};
-use walk::{Clock, Intent, Walker};
+use walk::{Clock, Intent, Sky as Above, Spot, Walker, Wings};
 use wasm_bindgen::prelude::*;
 use web_sys::{CanvasRenderingContext2d, HtmlCanvasElement, ImageData};
 
@@ -35,6 +35,8 @@ pub struct Wanderer {
     walker: Walker,
     /// Seconds since the walker let go of the frame at the top of a zip line, while they are on it.
     ride: Option<f32>,
+    /// How high everything is, for whoever flies over it.
+    roofs: Roofs,
     clock: Clock,
     textures: Vec<u8>,
     width: usize,
@@ -53,6 +55,24 @@ pub struct Wanderer {
     dress: Option<Dress>,
     /// When it last looked which one that is, in steps of a quarter of an hour.
     dressed_at: Option<i64>,
+}
+
+/// The air over a town.
+struct Open<'a> {
+    town: &'a town::Town,
+    roofs: &'a Roofs,
+}
+
+impl Above for Open<'_> {
+    fn open(&self, at: Spot) -> bool {
+        self.town.open_sky(at.map(|v| v as f32))
+    }
+    fn top(&self, at: Spot, body: f64) -> f64 {
+        self.roofs.top(at.map(|v| v as f32), body as f32).into()
+    }
+    fn ground(&self, at: Spot) -> Spot {
+        self.town.landing(at.map(|v| v as f32)).map(f64::from)
+    }
 }
 
 /// What `inspect pack` wrote about the whole world, `country.json`.
@@ -79,8 +99,6 @@ struct Heavens {
 
 /// How far one sees, in metres.
 const FAR: f32 = 420.0;
-/// Whose eyes are higher than this sees twice as far.
-const HIGH: f32 = 10.0;
 /// How far below a zip line the eyes of its rider are.
 const UNDER_LINE: f32 = 1.0;
 /// Who comes out on a lookout looks down at the town a little, in half pictures.
@@ -126,6 +144,7 @@ impl Wanderer {
             view: None,
             walker: Walker::new([0.0, 0.0], 0.0),
             ride: None,
+            roofs: Roofs::default(),
             clock: Clock::default(),
             textures: textures(),
             width,
@@ -187,6 +206,7 @@ impl Wanderer {
         let (at, yaw) = door.and_then(|d| town.arrive(&d)).unwrap_or(town.start);
         self.walker = Walker::new(at.map(f64::from), f64::from(yaw));
         self.ride = None;
+        self.roofs = Roofs::default();
         self.climate = match self.heavens.spots.get(&town.id) {
             Some((at, zone)) => Some((
                 *at,
@@ -258,8 +278,42 @@ impl Wanderer {
         self.clock.pass(days * 24.0);
     }
 
-    /// Lets some seconds go by.
-    pub fn go(&mut self, seconds: f64, ahead: f64, aside: f64, turn: f64, run: bool) {
+    /// Gets on a Big Winga, or asks it to go down and let one off. Says what became of it: `rides`, `lands`, or `no sky`
+    /// where there is none to fly in.
+    pub fn winga(&mut self) -> String {
+        let Some(scene) = &self.scene else {
+            return String::new();
+        };
+        let over = Open {
+            town: &scene.town,
+            roofs: &self.roofs,
+        };
+        if self.walker.flight.is_some() {
+            self.walker.dismount(&over);
+        } else if self.ride.is_none() && !self.indoors() && over.open(self.walker.at) {
+            self.walker.mount(Wings::BIG_WINGA);
+        } else {
+            return "no sky".into();
+        }
+        let lands = self.walker.flight.is_some_and(|f| f.lands());
+        if lands { "lands" } else { "rides" }.into()
+    }
+
+    /// Is one on a Big Winga?
+    pub fn flies(&self) -> bool {
+        self.walker.flight.is_some()
+    }
+
+    /// Lets some seconds go by. `climb` is up or down, for somebody who flies.
+    pub fn go(
+        &mut self,
+        seconds: f64,
+        ahead: f64,
+        aside: f64,
+        turn: f64,
+        run: bool,
+        climb: Option<f64>,
+    ) {
         let Some(scene) = &self.scene else { return };
         self.lived += seconds.min(1.0);
         if let (Some(since), Some(line)) = (self.ride, scene.town.line()) {
@@ -283,7 +337,19 @@ impl Wanderer {
             aside,
             turn,
             run,
+            climb: climb.unwrap_or(0.0),
         };
+        if self.walker.flight.is_some() {
+            let here = self.walker.at.map(|v| v as f32);
+            self.roofs.measure(scene, here);
+            let over = Open {
+                town: &scene.town,
+                roofs: &self.roofs,
+            };
+            self.walker.fly(&over, &intent, seconds);
+            self.clock.go_on(seconds.min(1.0));
+            return;
+        }
         self.walker.go(&scene.town, &intent, seconds);
         if let Some(way) = scene.town.through(self.walker.at.map(|v| v as f32)) {
             if way.kind == "ride" && !self.steady {
@@ -320,6 +386,7 @@ impl Wanderer {
                 Light::cave()
             };
         }
+        let me = self.myself();
         let from = self.sees_from();
         let mut moving = Mesh::of_people(&self.people(), from);
         let stings = self.stings();
@@ -345,6 +412,10 @@ impl Wanderer {
         }
         scene.rising(&mut moving, &camera, air.wind, self.lived);
         moving.falling(&air, camera.eye, self.lived);
+        // On the zip line one holds on to it, over one's head.
+        if self.ride.is_none() {
+            moving.myself(&me, &camera);
+        }
         match &mut self.painter {
             Painter::Gl(gl) => gl.paint(scene, &moving, &camera, &light),
             Painter::Soft(soft, canvas) => {
@@ -503,7 +574,9 @@ impl Wanderer {
         let Some(scene) = &self.scene else {
             return String::new();
         };
-        if self.ride.is_some() {
+        // From up there one reads no sign, and no road leads away.
+        let high = self.walker.flight.is_some_and(|f| f.height > 6.0);
+        if self.ride.is_some() || high {
             return String::new();
         }
         let [x, z] = self.walker.at;
@@ -668,8 +741,9 @@ impl Wanderer {
 
     /// Is the walker inside a mountain, where there is no sky?
     fn indoors(&self) -> bool {
+        // Whoever flies over a house isn't in it, and nobody flies inside a mountain.
         let at = self.walker.at.map(|v| v as f32);
-        self.scene.as_ref().is_some_and(|s| s.town.indoors(at))
+        self.walker.flight.is_none() && self.scene.as_ref().is_some_and(|s| s.town.indoors(at))
     }
 
     /// What day it is, on the Atlas's count.
@@ -725,10 +799,32 @@ impl Wanderer {
         self.scene.as_ref()?.town.line()?.at(self.ride?)
     }
 
+    /// What one sees of oneself.
+    fn myself(&self) -> Myself {
+        let ridden = self.walker.flight.map(|f| Ridden {
+            heading: f.heading as f32,
+            // As many beats as there are lose their fine steps in 32 bits.
+            beat: f.beat.fract() as f32,
+            effort: f.effort as f32,
+            spread: f.spread as f32,
+        });
+        let pace = self.walker.pace() / walk::Gait::WALK.speed;
+        Myself {
+            steps: self.walker.steps().fract() as f32,
+            pace: if self.steady {
+                0.0
+            } else {
+                pace.min(1.0) as f32
+            },
+            ridden,
+        }
+    }
+
     fn camera(&self) -> Camera {
         let eye = match &self.scene {
             // One hangs below the line.
             Some(_) if let Some(on) = self.riding() => on[1] - UNDER_LINE,
+            Some(_) if let Some(f) = &self.walker.flight => f.eyes(!self.steady) as f32,
             Some(s) => self.walker.eyes(&s.town, !self.steady)[1] as f32,
             None => 0.0,
         };
@@ -738,7 +834,7 @@ impl Wanderer {
             yaw: self.walker.yaw as f32,
             pitch: self.walker.pitch as f32,
             shape: self.width as f32 / LINES as f32,
-            far: if eye > HIGH { 2.0 * self.far } else { self.far },
+            far: look::far(eye, self.far),
         }
     }
 

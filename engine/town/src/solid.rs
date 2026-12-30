@@ -45,6 +45,8 @@ impl Solid {
             Stand::Building(b) if b.stilts => None,
             // The bodies that the Atlas gives it are in the way: `models::stand`.
             Stand::Model(_) => None,
+            // One walks under the awning.
+            Stand::Shop(_) => None,
             Stand::Atrium | Stand::Room { .. } => None,
             Stand::CaveRoof | Stand::CaveSpike => None,
             // Its front is narrower than its back.

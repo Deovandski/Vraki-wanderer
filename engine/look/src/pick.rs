@@ -1,7 +1,7 @@
 //! What is in the middle of the view? The debug screen asks.
 
 use crate::{Camera, Layer, TEXELS};
-use town::{Bay, Furniture, Stand, Thing, Town, V2, Words};
+use town::{Bay, Furniture, Stand, Thing, Town, V2};
 
 /// What a ray met first.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -50,7 +50,7 @@ pub fn pick(town: &Town, camera: &Camera, [x, y]: [f32; 2], textures: &[u8]) -> 
 
 /// The sign that somebody reads who looks this way: near enough, not hidden, and about in the middle of the picture. A
 /// board hangs over one's head, so it may be farther up than to the side.
-pub fn read<'a>(town: &'a Town, camera: &Camera, textures: &[u8]) -> Option<(&'a Thing, Words)> {
+pub fn read<'a>(town: &'a Town, camera: &Camera, textures: &[u8]) -> Option<(&'a Thing, String)> {
     /// From how far away one can still tell that something is written there, in metres.
     const FAR: f32 = 45.0;
     const NEAR_THE_MIDDLE: [f32; 2] = [0.4, 0.85];
@@ -66,13 +66,13 @@ pub fn read<'a>(town: &'a Town, camera: &Camera, textures: &[u8]) -> Option<(&'a
         let up = (p[1] - camera.eye[1]) / deep / Camera::HALF - camera.pitch;
         (deep > 0.5).then_some(([side / deep / wide, up], deep))
     };
-    let mut best: Option<(f32, &Thing, Words)> = None;
+    let mut best: Option<(f32, &Thing, String)> = None;
     for t in &town.things {
         let d = [t.x - camera.eye[0], t.z - camera.eye[2]];
         if d[0].hypot(d[1]) > FAR {
             continue;
         }
-        let Some((words, [low, high])) = town::says(t) else {
+        let Some((says, [low, high])) = town.says(t) else {
             continue;
         };
         let (s, c) = t.turn.sin_cos();
@@ -83,7 +83,7 @@ pub fn read<'a>(town: &'a Town, camera: &Camera, textures: &[u8]) -> Option<(&'a
                 continue;
             };
             let off = (x / NEAR_THE_MIDDLE[0]).hypot(y / NEAR_THE_MIDDLE[1]);
-            if off > 1.0 || best.is_some_and(|b| b.0 <= off) {
+            if off > 1.0 || best.as_ref().is_some_and(|b| b.0 <= off) {
                 continue;
             }
             // Whatever belongs to the sign's own place doesn't hide it: a house is right behind its board.
@@ -92,11 +92,11 @@ pub fn read<'a>(town: &'a Town, camera: &Camera, textures: &[u8]) -> Option<(&'a
                 Some(Hit::Ground(..)) | None => false,
             };
             if !hidden {
-                best = Some((off, t, words));
+                best = Some((off, t, says.clone()));
             }
         }
     }
-    best.map(|(_, t, words)| (t, words))
+    best.map(|(_, t, says)| (t, says))
 }
 
 struct Ray {
@@ -124,6 +124,8 @@ impl Ray {
     fn meets(&self, t: &Thing, camera: &Camera, textures: &[u8]) -> Option<f32> {
         let high = match t.stand {
             Stand::CaveRoof | Stand::CaveSpike => return None,
+            // One sees the house that it hangs on.
+            Stand::Shop(_) => return None,
             Stand::Atrium | Stand::Room { .. } | Stand::Slab { .. } => return None,
             Stand::Panel(_, Bay::Lintel) | Stand::Furniture(Furniture::Rug) => return None,
             Stand::Sprite(s) => return self.meets_picture(t, Layer::Sprite(s), camera, textures),

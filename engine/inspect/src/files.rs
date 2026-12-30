@@ -2,7 +2,7 @@
 
 use atlas::{
     Calendar, Ground, Houses, Index, Layout, Listed, Look, Looks, Model, Paths, Scenery, Seasons,
-    Sides, Sky, Things, TravelRules, View, Weathers, WorldMap, Zones,
+    Shops, Sides, Sky, Things, TravelRules, View, Weathers, WorldMap, Zones,
 };
 use std::collections::HashMap;
 use std::fs;
@@ -30,6 +30,12 @@ impl Files {
         } else {
             Houses::default()
         };
+        let shops = "shops/shops.json";
+        let shops = if folder.join(shops).exists() {
+            Shops::read(shops, &read(shops)?).map_err(words)?
+        } else {
+            Shops::default()
+        };
         let things = things(folder)?;
         let index = index(folder)?;
         let mut models = HashMap::new();
@@ -44,6 +50,7 @@ impl Files {
                 names: WorldMap::read(world, &read(world)?).map_err(words)?.names(),
                 sides: Sides::read(sides, &read(sides)?).map_err(words)?,
                 houses,
+                shops,
                 things,
                 models,
             },
@@ -83,6 +90,10 @@ impl Files {
 
     pub fn houses(&self) -> &Houses {
         &self.country.houses
+    }
+
+    pub fn shops(&self) -> &Shops {
+        &self.country.shops
     }
 
     pub fn world(&self) -> Result<WorldMap, String> {

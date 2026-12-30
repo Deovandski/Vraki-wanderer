@@ -91,6 +91,7 @@ pub fn pack(atlas: &Path, to: &Path) -> Result<(), String> {
         "names": world.names(),
         "sides": files.sides(),
         "houses": files.houses(),
+        "shops": files.shops(),
         "things": files.things(),
         "metres_per_pixel": world.metres_per_pixel(),
     });

@@ -22,7 +22,9 @@ use crate::{
     Dice, boats, cavern, city, insides, lamps, lookouts, outside, plants, quarters, schools,
     stings, terraces,
 };
-use atlas::{Houses, Layout, Look, Looks, Origin, Part, Refused, Scenery, Sides, Things, View};
+use atlas::{
+    Front, Houses, Layout, Look, Looks, Origin, Part, Refused, Scenery, Shops, Sides, Things, View,
+};
 use std::collections::HashMap;
 use std::sync::Arc;
 
@@ -39,6 +41,8 @@ pub struct Country {
     pub sides: Sides,
     /// How the towns build their houses.
     pub houses: Houses,
+    /// The kinds of shop.
+    pub shops: Shops,
     /// What the Atlas stands where, by the id of the town or the floor.
     pub things: HashMap<String, Things>,
     /// The models that are loaded, by their ids.
@@ -91,6 +95,8 @@ pub struct Town {
     pub things: Vec<Thing>,
     /// The Atlas's models that stand in it, by the number in [`Stand::Model`].
     pub models: Vec<Standing>,
+    /// What each kind of shop in it looks like, with the kind's id, by the number in [`Stand::Shop`].
+    pub fronts: Vec<(String, Front)>,
     /// What one bumps into.
     pub solids: Solids,
     /// Named spots.
@@ -286,6 +292,7 @@ pub(crate) struct Raising<'a> {
     pub things: Vec<Thing>,
     country: &'a Country,
     pub(crate) models: Vec<Standing>,
+    pub(crate) fronts: Vec<(String, Front)>,
     /// What one bumps into in them.
     pub(crate) bodies: Vec<Solid>,
     pub roofs: Vec<Roof>,
@@ -404,6 +411,7 @@ pub fn raise(layout: &Layout, view: Option<&View>, country: &Country) -> Result<
         things: Vec::new(),
         country,
         models: Vec::new(),
+        fronts: Vec::new(),
         bodies: Vec::new(),
         roofs,
         sources: Vec::new(),
@@ -1156,6 +1164,15 @@ impl Raising<'_> {
                 "Central Hut" => Place::CentralHut,
                 _ => Place::of(drawn, &p.kind, own.unwrap_or(&p.id)),
             };
+            let shop = self.country.shops.of(&p.kind).filter(|s| s.front.is_some());
+            // A restaurant and a tailor had houses of their own before the Atlas had its shops.
+            let what = match (what, shop) {
+                (Place::ANY, Some(_)) => {
+                    let (size, floors) = crate::shops::HOUSE;
+                    Place::House { size, floors }
+                }
+                (what, _) => what,
+            };
             let placed = self.country.things.get(&layout.id);
             let placed = placed.and_then(|t| t.at(&p.id)).and_then(|t| {
                 let shape = self.country.models.get(t.model.as_ref()?)?;
@@ -1237,6 +1254,9 @@ impl Raising<'_> {
             };
             if let Some(says) = name.and_then(crate::inns::named) {
                 self.name_inn(says, source);
+            }
+            if let Some(shop) = shop {
+                self.shop_front(shop, source);
             }
             if p.id.ends_with("-fost-eye-inn") {
                 self.mud_protectors(source);
@@ -1880,6 +1900,7 @@ impl Raising<'_> {
             ground: self.ground,
             things: self.things,
             models: self.models,
+            fronts: self.fronts,
             solids,
             spots,
             exits,
@@ -2021,12 +2042,13 @@ enum Place {
 
 impl Place {
     /// By what the Atlas draws it as, then by its kind, then by a word in its id: the order the Atlas itself uses.
+    /// What has no look of its own.
+    const ANY: Place = Place::House {
+        size: [14.0, 11.0],
+        floors: 2,
+    };
+
     fn of(drawn: Option<&str>, kind: &str, id: &str) -> Place {
-        /// What has no look of its own.
-        const ANY: Place = Place::House {
-            size: [14.0, 11.0],
-            floors: 2,
-        };
         let house = |w, d, floors| Place::House {
             size: [w, d],
             floors,
@@ -2082,7 +2104,7 @@ impl Place {
                     Place::Mansion
                 }
                 "hall" if schools::number(id).is_some() => {
-                    schools::number(id).map_or(ANY, Place::School)
+                    schools::number(id).map_or(Place::ANY, Place::School)
                 }
                 "workshop" | "lender" | "restaurant" | "scientist" | "tailor" | "hall" => {
                     house(13.0, 10.0, 2)
@@ -2128,7 +2150,7 @@ impl Place {
                 ["hostel", "inn", "hotel", "resort"]
                     .into_iter()
                     .find(|w| id.ends_with(w))
-                    .map(|_| ANY)
+                    .map(|_| Place::ANY)
             })
             .or_else(|| {
                 // The Atlas's own words (`BY_WORD` in its `view.ts`), and what each stands for.
@@ -2173,7 +2195,7 @@ impl Place {
                     .any(|w| id.contains(w))
                     .then_some(Place::Nothing)
             })
-            .unwrap_or(ANY)
+            .unwrap_or(Place::ANY)
     }
 }
 

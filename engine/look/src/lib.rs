@@ -26,6 +26,7 @@ mod saynas;
 mod scene;
 mod schools;
 mod seasons;
+mod shops;
 mod sights;
 mod taverns;
 mod textures;

@@ -59,6 +59,10 @@
   "en": "To-go restaurant",
   "t": "Restoran bawa pulang"
  },
+ "137172bbd7c8": {
+  "en": "Nari Gel shop",
+  "t": "Kedai gel nari"
+ },
  "13b8fe38a93b": {
   "en": "Workshop",
   "t": "Bengkel"
@@ -71,6 +75,14 @@
   "en": "You’re using the installed app.",
   "t": "Anda sedang menggunakan apl yang dipasang."
  },
+ "17c91a5dc28a": {
+  "en": "Fishmonger",
+  "t": "Penjual ikan"
+ },
+ "191a402492d9": {
+  "en": "Blacksmith",
+  "t": "Tukang besi"
+ },
  "1b825bd15838": {
   "en": "The Black Bathtub",
   "t": "Tab Mandi Hitam"
@@ -82,6 +94,10 @@
  "1d2679929aeb": {
   "en": "Finger Cake Factory",
   "t": "Kilang Finger Cake"
+ },
+ "1e0ecfbb6236": {
+  "en": "Toy store",
+  "t": "Kedai mainan"
  },
  "1e50990fb8a1": {
   "en": "Link copied. Paste it anywhere.",
@@ -106,6 +122,10 @@
  "287412197565": {
   "en": "Redtree Processing Center",
   "t": "Pusat Pemprosesan Redtree"
+ },
+ "2c204edc595f": {
+  "en": "Camping store",
+  "t": "Kedai perkhemahan"
  },
  "2d8a6f7c3446": {
   "en": "1 day",
@@ -159,9 +179,17 @@
   "en": "Out of %",
   "t": "Keluar dari %"
  },
+ "41dc2c98c0fa": {
+  "en": "Tailor",
+  "t": "Tukang jahit"
+ },
  "451876f70268": {
   "en": "The Stamped Form Inn",
   "t": "Rumah Tumpangan Borang Bercop"
+ },
+ "467cb05fdbad": {
+  "en": "Herb dryer",
+  "t": "Pengering herba"
  },
  "482e1f7ecb30": {
   "en": "Both Tusks Hotel",
@@ -239,6 +267,10 @@
   "en": "InBalls",
   "t": "InBalls"
  },
+ "5ede1d0cd482": {
+  "en": "Steen seller",
+  "t": "Penjual Steen"
+ },
  "5ff4f48f1f1d": {
   "en": "Burnt Barn Too Inn",
   "t": "Rumah Tumpangan Bangsal Terbakar Dua"
@@ -254,6 +286,10 @@
  "6160d65f747f": {
   "en": "Camp",
   "t": "Perkhemahan"
+ },
+ "61911f605568": {
+  "en": "Brewer",
+  "t": "Pembuat bir"
  },
  "62bce9422ff2": {
   "en": "Main",
@@ -342,6 +378,10 @@
  "815a95ad450d": {
   "en": "What you see, with a mark around the thing in the middle",
   "t": "Apa yang anda lihat, dengan tanda di sekeliling benda di tengah"
+ },
+ "82689f5214d6": {
+  "en": "Paper and ink maker",
+  "t": "Pembuat kertas dan dakwat"
  },
  "8353be3510a0": {
   "en": "Fixed Price Hostel",
@@ -471,6 +511,10 @@
   "en": "Half-Cruros",
   "t": "Half-Cruros"
  },
+ "a40ce03445ed": {
+  "en": "Cheesemaker",
+  "t": "Pembuat keju"
+ },
  "a46c1d42dd97": {
   "en": "Broken Knuckle",
   "t": "Buku Lima Patah"
@@ -506,6 +550,10 @@
  "ac3df5f617dc": {
   "en": "Broken Beak Hotel",
   "t": "Hotel Paruh Patah"
+ },
+ "aceca78e9f11": {
+  "en": "Baker",
+  "t": "Kedai roti"
  },
  "ad84bba3aa06": {
   "en": "No Badge Hostel",
@@ -575,6 +623,10 @@
   "en": "The world, with a dot for every place. The list below has them all.",
   "t": "Dunia ini, dengan titik bagi setiap tempat. Senarai di bawah memuatkan semuanya."
  },
+ "bad034722d1e": {
+  "en": "Butcher",
+  "t": "Penjual daging"
+ },
  "bbfa773e5a63": {
   "en": "Close",
   "t": "Tutup"
@@ -626,6 +678,10 @@
  "c5b04c40e595": {
   "en": "Red Corner Hotel",
   "t": "Hotel Sudut Merah"
+ },
+ "c5ca7e039a64": {
+  "en": "Wood and stone worker",
+  "t": "Tukang kayu dan batu"
  },
  "c5e4c6b18f90": {
   "en": "Castle Mood Hostel",
@@ -687,6 +743,10 @@
   "en": "The picture is saved as a file. Drag it into the issue.",
   "t": "Gambar sudah disimpan sebagai fail. Seret ke dalam isu."
  },
+ "d96e5b2dd07c": {
+  "en": "Stable",
+  "t": "Kandang kuda"
+ },
  "da1d658f2dc6": {
   "en": "Storm-Proof Hotel",
   "t": "Hotel Tahan Ribut"
@@ -726,6 +786,10 @@
  "e2305d0674eb": {
   "en": "Fost Eye Inn",
   "t": "Rumah Tumpangan Mata Fost"
+ },
+ "e2892f10ebaf": {
+  "en": "Goods store",
+  "t": "Kedai barangan"
  },
  "e2ef9ce45e3a": {
   "en": "Accounting School",
@@ -791,6 +855,10 @@
   "en": "Boat to the other side",
   "t": "Bot ke seberang"
  },
+ "f8a9289d923c": {
+  "en": "Tanner",
+  "t": "Penyamak kulit"
+ },
  "f99d8be996c9": {
   "en": "Pier",
   "t": "Jeti"
@@ -810,6 +878,10 @@
  "fdbe08f10a53": {
   "en": "The next season <kbd class=\"with-keys\">N</kbd>",
   "t": "Musim seterusnya <kbd class=\"with-keys\">N</kbd>"
+ },
+ "fe62f05a4fe4": {
+  "en": "Fishing store",
+  "t": "Kedai memancing"
  },
  "fe6687820101": {
   "en": "Next photo",

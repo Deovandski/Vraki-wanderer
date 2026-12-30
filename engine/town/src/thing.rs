@@ -232,6 +232,8 @@ pub struct Building {
 pub enum Stand {
     /// A model of the Atlas, by its number in [`crate::Town::models`].
     Model(u16),
+    /// The awning and the board of a shop, by the number of its front in [`crate::Town::fronts`]. It hangs on a house.
+    Shop(u16),
     /// A house, an inn, a hall.
     Building(Building),
     /// The black tower with a lamp that every lighthouse of Vraki is.

@@ -59,6 +59,10 @@
   "en": "To-go restaurant",
   "t": "ร้านอาหารแบบซื้อกลับ"
  },
+ "137172bbd7c8": {
+  "en": "Nari Gel shop",
+  "t": "ร้านเจลนาริ"
+ },
  "13b8fe38a93b": {
   "en": "Workshop",
   "t": "โรงฝีมือ"
@@ -71,6 +75,14 @@
   "en": "You’re using the installed app.",
   "t": "คุณกำลังใช้แอปที่ติดตั้งแล้ว"
  },
+ "17c91a5dc28a": {
+  "en": "Fishmonger",
+  "t": "ร้านขายปลา"
+ },
+ "191a402492d9": {
+  "en": "Blacksmith",
+  "t": "ช่างตีเหล็ก"
+ },
  "1b825bd15838": {
   "en": "The Black Bathtub",
   "t": "อ่างอาบน้ำสีดำ"
@@ -82,6 +94,10 @@
  "1d2679929aeb": {
   "en": "Finger Cake Factory",
   "t": "โรงงานฟิงเกอร์เค้ก"
+ },
+ "1e0ecfbb6236": {
+  "en": "Toy store",
+  "t": "ร้านของเล่น"
  },
  "1e50990fb8a1": {
   "en": "Link copied. Paste it anywhere.",
@@ -106,6 +122,10 @@
  "287412197565": {
   "en": "Redtree Processing Center",
   "t": "ศูนย์แปรรูปเรดทรี"
+ },
+ "2c204edc595f": {
+  "en": "Camping store",
+  "t": "ร้านอุปกรณ์ตั้งแคมป์"
  },
  "2d8a6f7c3446": {
   "en": "1 day",
@@ -159,9 +179,17 @@
   "en": "Out of %",
   "t": "ออกจาก %"
  },
+ "41dc2c98c0fa": {
+  "en": "Tailor",
+  "t": "ช่างตัดเสื้อ"
+ },
  "451876f70268": {
   "en": "The Stamped Form Inn",
   "t": "โรงเตี๊ยมแบบฟอร์มประทับตรา"
+ },
+ "467cb05fdbad": {
+  "en": "Herb dryer",
+  "t": "ร้านสมุนไพรตากแห้ง"
  },
  "482e1f7ecb30": {
   "en": "Both Tusks Hotel",
@@ -239,6 +267,10 @@
   "en": "InBalls",
   "t": "อินบอลส์"
  },
+ "5ede1d0cd482": {
+  "en": "Steen seller",
+  "t": "คนขายสตีน"
+ },
  "5ff4f48f1f1d": {
   "en": "Burnt Barn Too Inn",
   "t": "โรงเตี๊ยมยุ้งไหม้ภาคสอง"
@@ -254,6 +286,10 @@
  "6160d65f747f": {
   "en": "Camp",
   "t": "ค่ายพัก"
+ },
+ "61911f605568": {
+  "en": "Brewer",
+  "t": "คนต้มเบียร์"
  },
  "62bce9422ff2": {
   "en": "Main",
@@ -342,6 +378,10 @@
  "815a95ad450d": {
   "en": "What you see, with a mark around the thing in the middle",
   "t": "สิ่งที่คุณเห็น พร้อมเครื่องหมายรอบสิ่งที่อยู่ตรงกลาง"
+ },
+ "82689f5214d6": {
+  "en": "Paper and ink maker",
+  "t": "ช่างทำกระดาษและหมึก"
  },
  "8353be3510a0": {
   "en": "Fixed Price Hostel",
@@ -471,6 +511,10 @@
   "en": "Half-Cruros",
   "t": "ฮาล์ฟครูโร"
  },
+ "a40ce03445ed": {
+  "en": "Cheesemaker",
+  "t": "คนทำชีส"
+ },
  "a46c1d42dd97": {
   "en": "Broken Knuckle",
   "t": "ข้อนิ้วหัก"
@@ -506,6 +550,10 @@
  "ac3df5f617dc": {
   "en": "Broken Beak Hotel",
   "t": "โรงแรมจะงอยปากหัก"
+ },
+ "aceca78e9f11": {
+  "en": "Baker",
+  "t": "ร้านขนมปัง"
  },
  "ad84bba3aa06": {
   "en": "No Badge Hostel",
@@ -575,6 +623,10 @@
   "en": "The world, with a dot for every place. The list below has them all.",
   "t": "โลก พร้อมจุดสำหรับทุกสถานที่ รายการด้านล่างมีครบทุกแห่ง"
  },
+ "bad034722d1e": {
+  "en": "Butcher",
+  "t": "ร้านขายเนื้อ"
+ },
  "bbfa773e5a63": {
   "en": "Close",
   "t": "ปิด"
@@ -626,6 +678,10 @@
  "c5b04c40e595": {
   "en": "Red Corner Hotel",
   "t": "โรงแรมหัวมุมแดง"
+ },
+ "c5ca7e039a64": {
+  "en": "Wood and stone worker",
+  "t": "ช่างไม้และช่างหิน"
  },
  "c5e4c6b18f90": {
   "en": "Castle Mood Hostel",
@@ -687,6 +743,10 @@
   "en": "The picture is saved as a file. Drag it into the issue.",
   "t": "บันทึกภาพเป็นไฟล์แล้ว ลากไปใส่ใน issue ได้เลย"
  },
+ "d96e5b2dd07c": {
+  "en": "Stable",
+  "t": "คอกม้า"
+ },
  "da1d658f2dc6": {
   "en": "Storm-Proof Hotel",
   "t": "โรงแรมกันพายุ"
@@ -726,6 +786,10 @@
  "e2305d0674eb": {
   "en": "Fost Eye Inn",
   "t": "โรงเตี๊ยมตาฟอสต์"
+ },
+ "e2892f10ebaf": {
+  "en": "Goods store",
+  "t": "ร้านขายของชำ"
  },
  "e2ef9ce45e3a": {
   "en": "Accounting School",
@@ -791,6 +855,10 @@
   "en": "Boat to the other side",
   "t": "เรือไปอีกฝั่ง"
  },
+ "f8a9289d923c": {
+  "en": "Tanner",
+  "t": "ช่างฟอกหนัง"
+ },
  "f99d8be996c9": {
   "en": "Pier",
   "t": "สะพานท่าเรือ"
@@ -810,6 +878,10 @@
  "fdbe08f10a53": {
   "en": "The next season <kbd class=\"with-keys\">N</kbd>",
   "t": "ฤดูถัดไป <kbd class=\"with-keys\">N</kbd>"
+ },
+ "fe62f05a4fe4": {
+  "en": "Fishing store",
+  "t": "ร้านอุปกรณ์ตกปลา"
  },
  "fe6687820101": {
   "en": "Next photo",

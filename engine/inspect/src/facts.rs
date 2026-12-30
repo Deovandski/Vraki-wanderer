@@ -70,6 +70,8 @@ fn places(town: &Town) -> Vec<Value> {
             by.entry(t.source).or_default().push(t);
         }
     }
+    // What a shop looks like is the Atlas's.
+    by.retain(|_, things| !things.iter().any(|t| matches!(t.stand, Stand::Shop(_))));
     by.into_iter()
         .map(|(id, things)| {
             let source = town.source(id);

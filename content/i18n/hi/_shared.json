@@ -59,6 +59,10 @@
   "en": "To-go restaurant",
   "t": "पार्सल वाला रेस्तराँ"
  },
+ "137172bbd7c8": {
+  "en": "Nari Gel shop",
+  "t": "नरी जेल की दुकान"
+ },
  "13b8fe38a93b": {
   "en": "Workshop",
   "t": "कार्यशाला"
@@ -71,6 +75,14 @@
   "en": "You’re using the installed app.",
   "t": "आप इंस्टॉल किया हुआ ऐप इस्तेमाल कर रहे हैं।"
  },
+ "17c91a5dc28a": {
+  "en": "Fishmonger",
+  "t": "मछली की दुकान"
+ },
+ "191a402492d9": {
+  "en": "Blacksmith",
+  "t": "लोहार"
+ },
  "1b825bd15838": {
   "en": "The Black Bathtub",
   "t": "काला टब"
@@ -82,6 +94,10 @@
  "1d2679929aeb": {
   "en": "Finger Cake Factory",
   "t": "फ़िंगर केक कारख़ाना"
+ },
+ "1e0ecfbb6236": {
+  "en": "Toy store",
+  "t": "खिलौनों की दुकान"
  },
  "1e50990fb8a1": {
   "en": "Link copied. Paste it anywhere.",
@@ -106,6 +122,10 @@
  "287412197565": {
   "en": "Redtree Processing Center",
   "t": "रेडट्री प्रसंस्करण केंद्र"
+ },
+ "2c204edc595f": {
+  "en": "Camping store",
+  "t": "कैंपिंग की दुकान"
  },
  "2d8a6f7c3446": {
   "en": "1 day",
@@ -159,9 +179,17 @@
   "en": "Out of %",
   "t": "% से बाहर"
  },
+ "41dc2c98c0fa": {
+  "en": "Tailor",
+  "t": "दर्ज़ी"
+ },
  "451876f70268": {
   "en": "The Stamped Form Inn",
   "t": "मुहर लगे फ़ॉर्म की सराय"
+ },
+ "467cb05fdbad": {
+  "en": "Herb dryer",
+  "t": "जड़ी-बूटी सुखाने वाला"
  },
  "482e1f7ecb30": {
   "en": "Both Tusks Hotel",
@@ -239,6 +267,10 @@
   "en": "InBalls",
   "t": "इनबॉल्स"
  },
+ "5ede1d0cd482": {
+  "en": "Steen seller",
+  "t": "स्टीन बेचने वाला"
+ },
  "5ff4f48f1f1d": {
   "en": "Burnt Barn Too Inn",
   "t": "जला खलिहान भी सराय"
@@ -254,6 +286,10 @@
  "6160d65f747f": {
   "en": "Camp",
   "t": "शिविर"
+ },
+ "61911f605568": {
+  "en": "Brewer",
+  "t": "शराब बनाने वाला"
  },
  "62bce9422ff2": {
   "en": "Main",
@@ -342,6 +378,10 @@
  "815a95ad450d": {
   "en": "What you see, with a mark around the thing in the middle",
   "t": "जो आपको दिख रहा है, बीच की चीज़ के चारों ओर निशान के साथ"
+ },
+ "82689f5214d6": {
+  "en": "Paper and ink maker",
+  "t": "काग़ज़ और स्याही बनाने वाला"
  },
  "8353be3510a0": {
   "en": "Fixed Price Hostel",
@@ -471,6 +511,10 @@
   "en": "Half-Cruros",
   "t": "हाफ़-क्रूरो"
  },
+ "a40ce03445ed": {
+  "en": "Cheesemaker",
+  "t": "पनीर बनाने वाला"
+ },
  "a46c1d42dd97": {
   "en": "Broken Knuckle",
   "t": "टूटी गाँठ"
@@ -506,6 +550,10 @@
  "ac3df5f617dc": {
   "en": "Broken Beak Hotel",
   "t": "टूटी चोंच होटल"
+ },
+ "aceca78e9f11": {
+  "en": "Baker",
+  "t": "बेकरी"
  },
  "ad84bba3aa06": {
   "en": "No Badge Hostel",
@@ -575,6 +623,10 @@
   "en": "The world, with a dot for every place. The list below has them all.",
   "t": "दुनिया, जिसमें हर जगह के लिए एक बिंदु है। नीचे की सूची में सब हैं।"
  },
+ "bad034722d1e": {
+  "en": "Butcher",
+  "t": "कसाई"
+ },
  "bbfa773e5a63": {
   "en": "Close",
   "t": "बंद करें"
@@ -626,6 +678,10 @@
  "c5b04c40e595": {
   "en": "Red Corner Hotel",
   "t": "लाल कोना होटल"
+ },
+ "c5ca7e039a64": {
+  "en": "Wood and stone worker",
+  "t": "लकड़ी और पत्थर का कारीगर"
  },
  "c5e4c6b18f90": {
   "en": "Castle Mood Hostel",
@@ -687,6 +743,10 @@
   "en": "The picture is saved as a file. Drag it into the issue.",
   "t": "तस्वीर फ़ाइल के रूप में सहेजी गई। उसे खींचकर इश्यू में डालें।"
  },
+ "d96e5b2dd07c": {
+  "en": "Stable",
+  "t": "अस्तबल"
+ },
  "da1d658f2dc6": {
   "en": "Storm-Proof Hotel",
   "t": "तूफ़ान-रोधी होटल"
@@ -726,6 +786,10 @@
  "e2305d0674eb": {
   "en": "Fost Eye Inn",
   "t": "फ़ॉस्ट आँख सराय"
+ },
+ "e2892f10ebaf": {
+  "en": "Goods store",
+  "t": "किराने की दुकान"
  },
  "e2ef9ce45e3a": {
   "en": "Accounting School",
@@ -791,6 +855,10 @@
   "en": "Boat to the other side",
   "t": "दूसरे किनारे के लिए नाव"
  },
+ "f8a9289d923c": {
+  "en": "Tanner",
+  "t": "चमड़ा बनाने वाला"
+ },
  "f99d8be996c9": {
   "en": "Pier",
   "t": "जेटी"
@@ -810,6 +878,10 @@
  "fdbe08f10a53": {
   "en": "The next season <kbd class=\"with-keys\">N</kbd>",
   "t": "अगली ऋतु <kbd class=\"with-keys\">N</kbd>"
+ },
+ "fe62f05a4fe4": {
+  "en": "Fishing store",
+  "t": "मछली पकड़ने के सामान की दुकान"
  },
  "fe6687820101": {
   "en": "Next photo",

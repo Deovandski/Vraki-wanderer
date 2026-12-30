@@ -297,6 +297,14 @@ A `Regular` has hours of its own. Most taverns are open from 11 until 2 at night
 
 ![Signs of the taverns, and the Central Hut](pictures/taverns.png)
 
+## Shops
+
+![Four shops: a blacksmith in Sanbi, a baker in Tolerideme, a fishmonger in Freeish and a toy store in Endlessfog](pictures/shops.png)
+
+The Atlas lists the kinds of shops and what each looks like (`shops/shops.json`), and a town's layout has a spot for each shop, with that kind. `town/src/shops.rs` gives such a spot an ordinary house, as tall as its neighbours, and hangs a `Stand::Shop` on it. `Mesh::shop` paints its awning in the two colours, and the picture on its board dot by dot, with colours on the corners as for a model. So a new kind of shop needs no new texture and no change here.
+
+Whoever looks at the board reads what kind of shop it is, in the page's language. The page's word for it is `kind-<id>`, the same as on the map. A kind that the page has no word for yet shows its id.
+
 ## Names over the doors
 
 Forway's nine schools, both bathhouses, and the factories and trades of eight towns have their names in the Vraki script over the door, 23 of them, as the Atlas writes them. Whoever looks at one reads it on the screen in the walk's language, as for every sign.

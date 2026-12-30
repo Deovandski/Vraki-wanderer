@@ -59,6 +59,10 @@
   "en": "To-go restaurant",
   "t": "Ristorante da asporto"
  },
+ "137172bbd7c8": {
+  "en": "Nari Gel shop",
+  "t": "Negozio di gel nari"
+ },
  "13b8fe38a93b": {
   "en": "Workshop",
   "t": "Bottega"
@@ -71,6 +75,14 @@
   "en": "You’re using the installed app.",
   "t": "Stai usando l’app installata."
  },
+ "17c91a5dc28a": {
+  "en": "Fishmonger",
+  "t": "Pescheria"
+ },
+ "191a402492d9": {
+  "en": "Blacksmith",
+  "t": "Fabbro"
+ },
  "1b825bd15838": {
   "en": "The Black Bathtub",
   "t": "La Vasca Nera"
@@ -82,6 +94,10 @@
  "1d2679929aeb": {
   "en": "Finger Cake Factory",
   "t": "Fabbrica di Finger Cake"
+ },
+ "1e0ecfbb6236": {
+  "en": "Toy store",
+  "t": "Negozio di giocattoli"
  },
  "1e50990fb8a1": {
   "en": "Link copied. Paste it anywhere.",
@@ -106,6 +122,10 @@
  "287412197565": {
   "en": "Redtree Processing Center",
   "t": "Centro di lavorazione del Redtree"
+ },
+ "2c204edc595f": {
+  "en": "Camping store",
+  "t": "Negozio di campeggio"
  },
  "2d8a6f7c3446": {
   "en": "1 day",
@@ -159,9 +179,17 @@
   "en": "Out of %",
   "t": "Esci da: %"
  },
+ "41dc2c98c0fa": {
+  "en": "Tailor",
+  "t": "Sartoria"
+ },
  "451876f70268": {
   "en": "The Stamped Form Inn",
   "t": "Locanda del Modulo Timbrato"
+ },
+ "467cb05fdbad": {
+  "en": "Herb dryer",
+  "t": "Essiccatore di erbe"
  },
  "482e1f7ecb30": {
   "en": "Both Tusks Hotel",
@@ -239,6 +267,10 @@
   "en": "InBalls",
   "t": "InBalls"
  },
+ "5ede1d0cd482": {
+  "en": "Steen seller",
+  "t": "Venditore di Steen"
+ },
  "5ff4f48f1f1d": {
   "en": "Burnt Barn Too Inn",
   "t": "Locanda Fienile Bruciato Bis"
@@ -254,6 +286,10 @@
  "6160d65f747f": {
   "en": "Camp",
   "t": "Accampamento"
+ },
+ "61911f605568": {
+  "en": "Brewer",
+  "t": "Birrificio"
  },
  "62bce9422ff2": {
   "en": "Main",
@@ -342,6 +378,10 @@
  "815a95ad450d": {
   "en": "What you see, with a mark around the thing in the middle",
   "t": "Quello che vedi, con un segno intorno alla cosa al centro"
+ },
+ "82689f5214d6": {
+  "en": "Paper and ink maker",
+  "t": "Produttore di carta e inchiostro"
  },
  "8353be3510a0": {
   "en": "Fixed Price Hostel",
@@ -471,6 +511,10 @@
   "en": "Half-Cruros",
   "t": "Half-Cruros"
  },
+ "a40ce03445ed": {
+  "en": "Cheesemaker",
+  "t": "Caseificio"
+ },
  "a46c1d42dd97": {
   "en": "Broken Knuckle",
   "t": "Nocca Rotta"
@@ -506,6 +550,10 @@
  "ac3df5f617dc": {
   "en": "Broken Beak Hotel",
   "t": "Hotel Becco Rotto"
+ },
+ "aceca78e9f11": {
+  "en": "Baker",
+  "t": "Panetteria"
  },
  "ad84bba3aa06": {
   "en": "No Badge Hostel",
@@ -575,6 +623,10 @@
   "en": "The world, with a dot for every place. The list below has them all.",
   "t": "Il mondo, con un punto per ogni luogo. L'elenco qui sotto li ha tutti."
  },
+ "bad034722d1e": {
+  "en": "Butcher",
+  "t": "Macelleria"
+ },
  "bbfa773e5a63": {
   "en": "Close",
   "t": "Chiudi"
@@ -626,6 +678,10 @@
  "c5b04c40e595": {
   "en": "Red Corner Hotel",
   "t": "Hotel Angolo Rosso"
+ },
+ "c5ca7e039a64": {
+  "en": "Wood and stone worker",
+  "t": "Artigiano del legno e della pietra"
  },
  "c5e4c6b18f90": {
   "en": "Castle Mood Hostel",
@@ -687,6 +743,10 @@
   "en": "The picture is saved as a file. Drag it into the issue.",
   "t": "L'immagine è salvata come file. Trascinala nella segnalazione."
  },
+ "d96e5b2dd07c": {
+  "en": "Stable",
+  "t": "Stalla"
+ },
  "da1d658f2dc6": {
   "en": "Storm-Proof Hotel",
   "t": "Hotel Antitempesta"
@@ -726,6 +786,10 @@
  "e2305d0674eb": {
   "en": "Fost Eye Inn",
   "t": "Locanda Occhio di Fost"
+ },
+ "e2892f10ebaf": {
+  "en": "Goods store",
+  "t": "Emporio"
  },
  "e2ef9ce45e3a": {
   "en": "Accounting School",
@@ -791,6 +855,10 @@
   "en": "Boat to the other side",
   "t": "Barca per l'altra riva"
  },
+ "f8a9289d923c": {
+  "en": "Tanner",
+  "t": "Conceria"
+ },
  "f99d8be996c9": {
   "en": "Pier",
   "t": "Pontile"
@@ -810,6 +878,10 @@
  "fdbe08f10a53": {
   "en": "The next season <kbd class=\"with-keys\">N</kbd>",
   "t": "La stagione successiva <kbd class=\"with-keys\">N</kbd>"
+ },
+ "fe62f05a4fe4": {
+  "en": "Fishing store",
+  "t": "Negozio di pesca"
  },
  "fe6687820101": {
   "en": "Next photo",

@@ -187,6 +187,7 @@ fn looked_at(town: &Town, hit: Hit) -> Vec<Line> {
                         town.models[usize::from(n)].shape.id
                     )
                 }
+                Stand::Shop(n) => format!("the front of a shop, {}", town.fronts[usize::from(n)].0),
                 Stand::Sight(s) => s.name().into(),
                 Stand::Sprite(s) => format!("a flat picture, {s:?}").to_lowercase(),
             };

@@ -226,6 +226,22 @@ The World Lore says what Sanbi lives from (Kingdoms.md), and `town/src/harbour.r
 
 ![The dockyard, the Old Wharf, the three factories, and Sanbi from the water](pictures/harbour.png)
 
+## Seven more trades
+
+`town/src/trades.rs` has a table of what stands in the yard of each, after what the World Lore says of them (City.md and Kingdoms.md):
+
+- **Tolerideme's Alcohol School**, where workers learn to "test alcohol": stills, and a table where a teacher lets them taste.
+- **Its Alcohol District**, "where many small beer, ale & spirit crafting companies [...] compete for the popular vote": four breweries around a square, each with its vat and its own table.
+- **Its Redtree Processing Center**, "the biggest place to buy Wood People-related paraphernalia": trunks and boards of redtree.
+- **Sweetlake's Black Gold Trading**, a "corporate office": three floors, with jars of the black honey that Sweetlake lives from.
+- **Ganyrami's fishery**, that "somehow never got robbed": fish on racks, and two who watch the door.
+- **Blood City's Nari Extraction Coordination Office**, that "investigates and prosecutes": boards with notices.
+- **Its Animal Part Extraction Facility**, which keeps things as fresh as can be: blocks of ice.
+
+The Atlas gives them their spots and the colours of their roofs. The rest is this engine's own.
+
+![The seven, in this order](pictures/trades.png)
+
 ## The arenas
 
 `town/src/arena.rs` builds two of them, with people in the seats by day (`Town::crowd`): how many come goes with the hour, as in the streets.

@@ -27,6 +27,7 @@ mod schools;
 mod seasons;
 mod sights;
 mod textures;
+mod trades;
 mod works;
 
 pub use air::Air;

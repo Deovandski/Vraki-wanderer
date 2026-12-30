@@ -1110,6 +1110,10 @@ impl Raising<'_> {
                     (door, Some((from, seen)))
                 }
                 Place::EndLake => (at, self.end_lake(at, source)),
+                Place::Trade(crate::trades::Trade::AlcoholDistrict) => {
+                    let seen = self.breweries(at, source, roof.unwrap_or(self.roofs[0]));
+                    (seen.0, Some(seen))
+                }
                 Place::Dockyard => {
                     let roof = roof.unwrap_or(self.roofs[0]);
                     let seen = self.dockyard(at, source, roof);
@@ -1248,6 +1252,10 @@ impl Raising<'_> {
             Place::CakeFactory => {
                 let roof = roof.unwrap_or(self.roofs[0]);
                 self.cake_factory(at, source, roof)
+            }
+            Place::Trade(trade) => {
+                let roof = roof.unwrap_or(self.roofs[0]);
+                self.trade(trade, at, source, roof)
             }
             Place::FishDrier => {
                 let roof = roof.unwrap_or(self.roofs[0]);
@@ -1869,6 +1877,8 @@ enum Place {
     Mansion,
     /// `works.rs`.
     CakeFactory,
+    /// A house of `trades.rs`.
+    Trade(crate::trades::Trade),
     /// Sanbi's dockyard.
     Dockyard,
     /// Its Old Wharf.
@@ -1899,6 +1909,10 @@ impl Place {
             size: [w, d],
             floors,
         };
+        // The Atlas draws these as halls, factories and markets, and the World Lore says what they are.
+        if let Some(trade) = crate::trades::of(id) {
+            return Place::Trade(trade);
+        }
         let named = |word: &str| -> Option<Place> {
             Some(match word {
                 "tree" if drawn == Some("tree") => Place::GreatTree,

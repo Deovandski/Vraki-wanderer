@@ -53,6 +53,7 @@ mod solid;
 mod stings;
 mod terraces;
 mod thing;
+mod trades;
 mod works;
 
 pub use animals::{Animal, Beast};

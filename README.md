@@ -29,6 +29,8 @@ Vraki Atlas ──once a day, checked──▶ atlas/ ──▶ engine/ (Rust) �
 
 The design is in [docs/ENGINE.md](docs/ENGINE.md), and why it is so in [docs/decisions/](docs/decisions/README.md).
 
+What about Vraki is still only in this engine, and how the Atlas could take it over: [docs/PIPELINE.md](docs/PIPELINE.md).
+
 ## Layout
 
 | Path | What it is |

@@ -327,7 +327,7 @@ pub(crate) fn doorless(town: &Town) -> impl Iterator<Item = &Mark> {
 pub(crate) fn open(r: &mut Raising<'_>, spots: &[Mark]) -> Vec<Room> {
     let mut rooms: Vec<Room> = vec![];
     let mut above: Vec<Room> = vec![];
-    let solids = Solids::new(&r.things);
+    let solids = r.solids();
     for spot in spots {
         let Some(what) = Use::of(&spot.name, &spot.kind) else {
             continue;

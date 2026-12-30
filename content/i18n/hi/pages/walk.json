@@ -75,10 +75,6 @@
   "en": "Debug screen",
   "t": "डीबग स्क्रीन"
  },
- "a1e89f5782af": {
-  "en": "Sends about 750 KB when you press it.",
-  "t": "दबाने पर लगभग 750 KB भेजता है।"
- },
  "ab478f3efc84": {
   "en": "Map",
   "t": "नक़्शा"
@@ -90,6 +86,10 @@
  "b9a0b9a60e28": {
   "en": "Look around: click the picture first",
   "t": "चारों ओर देखें: पहले तस्वीर पर क्लिक करें"
+ },
+ "c048e7e8e3a2": {
+  "en": "Sends about 900 KB when you press it.",
+  "t": "दबाने पर लगभग 900 KB भेजता है।"
  },
  "c56cbfe68e15": {
   "en": "Right thumb",

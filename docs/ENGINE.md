@@ -49,6 +49,14 @@ Most places of a layout become an ordinary building of a fitting size. The ones 
 
 The Atlas draws such a building many times larger than its scale, so that it can be seen on a map, and ends the streets at the edge of the drawing. In metres that left an empty field around Forway's palace, so its streets go on here until they meet the yard.
 
+## The Atlas's own models
+
+![Sanbi's Fountain, the Atlas's model of it, from across the square and from close by](pictures/fountain.png)
+
+What the Atlas has a model of comes before anything that this engine would build (`town/src/models.rs`). `models/places/<town>.json` there says where it stands and which way it looks, and `models/made/` has its triangles. `atlas::Model` reads a `.glb` with nothing but plain colours, and refuses one that needs more. `Stand::Model` is its place in the town, and one bumps into the bodies that the Atlas gives it.
+
+A model has too many colours for the 256 textures of this engine. So each corner has a colour of its own (`Vertex::paint`, 16 bits), over the one light grey `Layer::Grain`, and both painters multiply the two. From 60 metres on, `Scene` shows the light model. `inspect pack` writes into `places.json` which models a town needs. The page fetches them with the town, and gives them to the engine with `Wanderer::bring`.
+
 ## How a city's houses stand
 
 The Atlas has only a city's major roads, and which rules its houses follow (`models/houses.json`, read by `atlas::Houses`). `town/src/city.rs` fills the blocks between the roads by them, and `town/src/style.rs` says what is true at a spot: in line and all alike, or a bit out of line; wall to wall, or with a gap; and how many floors.

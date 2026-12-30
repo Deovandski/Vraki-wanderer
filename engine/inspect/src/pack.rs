@@ -2,12 +2,14 @@
 //! it is from each to each, and what is wrong with the maps.
 
 use crate::check::{Raised, every};
-use crate::files::Files;
+use crate::files::{Files, MADE};
 use crate::findings;
+use atlas::Listed;
 use roads::Roads;
 use serde_json::{Value, json};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
+use std::iter::once;
 use std::path::Path;
 
 pub fn pack(atlas: &Path, to: &Path) -> Result<(), String> {
@@ -22,7 +24,12 @@ pub fn pack(atlas: &Path, to: &Path) -> Result<(), String> {
             .chain(&world.unnamed)
             .find(|p| p.id == id);
         let picture = atlas.join(format!("views/pixel/{id}.png")).exists();
-        (place(id, &r, on_map, picture), findings::see(id, &r))
+        let mut place = place(id, &r, on_map, picture);
+        let models = models(&files, &r);
+        if !models.is_empty() {
+            place["models"] = json!(models);
+        }
+        (place, findings::see(id, &r))
     })?;
     let (mut places, mut seen) = (BTreeMap::new(), BTreeMap::new());
     for (id, (place, found)) in towns {
@@ -41,6 +48,11 @@ pub fn pack(atlas: &Path, to: &Path) -> Result<(), String> {
             ] {
                 carry(atlas, to, &name)?;
             }
+        }
+    }
+    for m in &files.index().models {
+        for file in once(&m.file).chain(m.light.as_ref().map(|l| &l.file)) {
+            carry(atlas, to, &format!("{MADE}/{file}"))?;
         }
     }
     carry(atlas, to, "drafts/scenery.json")?;
@@ -79,6 +91,7 @@ pub fn pack(atlas: &Path, to: &Path) -> Result<(), String> {
         "names": world.names(),
         "sides": files.sides(),
         "houses": files.houses(),
+        "things": files.things(),
         "metres_per_pixel": world.metres_per_pixel(),
     });
     write(to, "country.json", &country)?;
@@ -111,6 +124,13 @@ fn place(id: &str, r: &Raised, on_map: Option<&atlas::MapPlace>, picture: bool) 
         _ => out["why"] = json!(r.why_not()),
     }
     out
+}
+
+/// The Atlas's models that a town needs, as its index has them.
+fn models<'a>(files: &'a Files, r: &Raised) -> Vec<&'a Listed> {
+    let models = r.town.iter().flat_map(|t| &t.models);
+    let ids: BTreeSet<&str> = models.map(|m| m.shape.id.as_str()).collect();
+    ids.iter().filter_map(|id| files.index().of(id)).collect()
 }
 
 fn write(to: &Path, name: &str, what: &Value) -> Result<(), String> {

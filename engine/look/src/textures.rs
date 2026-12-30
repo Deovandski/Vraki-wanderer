@@ -10,6 +10,8 @@ pub const TEXELS: usize = 32;
 /// Which texture a triangle wears.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Layer {
+    /// Nearly white, for what brings its own colour: a model of the Atlas.
+    Grain,
     /// A bay of a wall with a window.
     Window(Wall),
     /// A bay with a door.
@@ -168,7 +170,7 @@ pub(crate) const TREES: u8 = 4;
 
 /// How many textures there are.
 pub const LAYERS: usize =
-    PLAIN + 66 + PEOPLE + STINGS + TREES as usize + Stuff::COUNT + Sprite::ALL.len();
+    PLAIN + 67 + PEOPLE + STINGS + TREES as usize + Stuff::COUNT + Sprite::ALL.len();
 
 /// A corner has one byte for it.
 const _: () = assert!(LAYERS <= 256);
@@ -244,14 +246,15 @@ impl Layer {
             Layer::StairsBelow => PLAIN + 63,
             Layer::FostLamp => PLAIN + 64,
             Layer::Halo => PLAIN + 65,
+            Layer::Grain => PLAIN + 66,
             Layer::Person(look, step, back) => {
-                PLAIN + 66 + 4 * (look % (GUARD + 1)) as usize + 2 * back as usize + step as usize
+                PLAIN + 67 + 4 * (look % (GUARD + 1)) as usize + 2 * back as usize + step as usize
             }
-            Layer::Sting(left, up) => PLAIN + 66 + PEOPLE + 2 * left as usize + up as usize,
-            Layer::Tree(n) => PLAIN + 66 + PEOPLE + STINGS + (n % TREES) as usize,
-            Layer::Sight(s) => PLAIN + 66 + PEOPLE + STINGS + TREES as usize + s as usize,
+            Layer::Sting(left, up) => PLAIN + 67 + PEOPLE + 2 * left as usize + up as usize,
+            Layer::Tree(n) => PLAIN + 67 + PEOPLE + STINGS + (n % TREES) as usize,
+            Layer::Sight(s) => PLAIN + 67 + PEOPLE + STINGS + TREES as usize + s as usize,
             Layer::Sprite(s) => {
-                PLAIN + 66 + PEOPLE + STINGS + TREES as usize + Stuff::COUNT + s as usize
+                PLAIN + 67 + PEOPLE + STINGS + TREES as usize + Stuff::COUNT + s as usize
             }
         }
     }
@@ -351,6 +354,16 @@ pub fn textures() -> Vec<u8> {
             });
         });
     }
+    // One dot in five is a little darker, so that a plain colour looks as painted as everything around it.
+    on(Layer::Grain, &|p| {
+        p.each(|x, y| {
+            Some(match chance(x, y) % 16 {
+                0 | 1 => 0xe4e4e4,
+                2 => 0xd6d6d6,
+                _ => 0xffffff,
+            })
+        });
+    });
     on(Layer::DarkStone, &|p| {
         stones(p, 0x262b44, 0x181425, 0x3a4466)
     });

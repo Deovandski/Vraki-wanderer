@@ -6,7 +6,7 @@
 
 use look::{
     Camera, Dress, GLOWS, HALO, LINES, Light, Mesh, RAINLIT, Scene, Square, TEXELS, Vertex, chance,
-    palette, textures,
+    colour_of, palette, textures,
 };
 use std::collections::HashMap;
 use town::Kind;
@@ -216,6 +216,7 @@ impl Soft {
         }
         let page = TEXELS * TEXELS * 4;
         let texture = usize::from(v.layer) * page;
+        let own = colour_of(v.paint);
         for y in y0..=y1 as usize {
             for x in x0..=x1 as usize {
                 let (px, py) = (x as f32 + 0.5, y as f32 + 0.5);
@@ -241,7 +242,7 @@ impl Soft {
                     continue;
                 }
                 self.near[i] = near;
-                let c = [0, 1, 2].map(|n| f32::from(paint[n]) / 255.0);
+                let c = [0, 1, 2].map(|n| f32::from(paint[n]) / 255.0 * own[n]);
                 let mut lit = lit(c, light.sun, v.shade);
                 let mut faded = fade(deep, camera.far);
                 let shines = match paint[3] {

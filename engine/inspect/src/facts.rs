@@ -60,6 +60,10 @@ fn seen_from(t: &Thing, from: &Thing) -> Value {
 fn places(town: &Town) -> Vec<Value> {
     let mut by: BTreeMap<SourceId, Vec<&Thing>> = BTreeMap::new();
     for t in &town.things {
+        // The Atlas has those already.
+        if matches!(t.stand, Stand::Model(_)) {
+            continue;
+        }
         let source = town.source(t.source);
         let named = source.part == Some(atlas::Part::Places) || source.file.is_some();
         if named && source.rule.is_none() && t.lot.is_none() {

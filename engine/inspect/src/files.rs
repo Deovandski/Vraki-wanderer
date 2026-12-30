@@ -1,16 +1,19 @@
 //! The Atlas's files on this computer: a clone of the Atlas, or this repository's copy, which has the same folders.
 
 use atlas::{
-    Calendar, Ground, Houses, Layout, Look, Looks, Paths, Scenery, Seasons, Sides, Sky,
-    TravelRules, View, Weathers, WorldMap, Zones,
+    Calendar, Ground, Houses, Index, Layout, Listed, Look, Looks, Model, Paths, Scenery, Seasons,
+    Sides, Sky, Things, TravelRules, View, Weathers, WorldMap, Zones,
 };
+use std::collections::HashMap;
 use std::fs;
 use std::path::{Path, PathBuf};
-use town::{Country, Town};
+use std::sync::Arc;
+use town::{Country, Shape, Town};
 
 pub struct Files {
     folder: PathBuf,
     country: Country,
+    index: Index,
 }
 
 impl Files {
@@ -27,13 +30,22 @@ impl Files {
         } else {
             Houses::default()
         };
+        let things = things(folder)?;
+        let index = index(folder)?;
+        let mut models = HashMap::new();
+        for listed in &index.models {
+            models.insert(listed.id.clone(), Arc::new(shape(folder, listed)?));
+        }
         Ok(Files {
+            index,
             country: Country {
                 scenery: Scenery::read(scenery, &read(scenery)?).map_err(words)?,
                 looks: Looks::read(looks, &read(looks)?).map_err(words)?,
                 names: WorldMap::read(world, &read(world)?).map_err(words)?.names(),
                 sides: Sides::read(sides, &read(sides)?).map_err(words)?,
                 houses,
+                things,
+                models,
             },
             folder: folder.into(),
         })
@@ -58,6 +70,15 @@ impl Files {
 
     pub fn sides(&self) -> &Sides {
         &self.country.sides
+    }
+
+    /// What stands where, and the list of the models.
+    pub fn things(&self) -> &HashMap<String, Things> {
+        &self.country.things
+    }
+
+    pub fn index(&self) -> &Index {
+        &self.index
     }
 
     pub fn houses(&self) -> &Houses {
@@ -131,4 +152,44 @@ impl Files {
 
 fn read(path: &Path) -> Result<String, String> {
     fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))
+}
+
+/// Where the Atlas has its models.
+pub const MADE: &str = "models/made";
+
+/// `models/places/`, by the id of each view. The Atlas had none of it until 2026-12-30.
+fn things(folder: &Path) -> Result<HashMap<String, Things>, String> {
+    let mut all = HashMap::new();
+    let list = fs::read_dir(folder.join("models/places"));
+    for file in list.into_iter().flatten().filter_map(Result::ok) {
+        let path = file.path();
+        if path.extension().is_some_and(|e| e == "json") {
+            let name = path.display().to_string();
+            let things = Things::read(&name, &read(&path)?).map_err(|e| e.0)?;
+            all.insert(things.view.clone(), things);
+        }
+    }
+    Ok(all)
+}
+
+fn index(folder: &Path) -> Result<Index, String> {
+    let file = folder.join(MADE).join("index.json");
+    if !file.exists() {
+        return Ok(Index::default());
+    }
+    Index::read(&file.display().to_string(), &read(&file)?).map_err(|e| e.0)
+}
+
+fn shape(folder: &Path, listed: &Listed) -> Result<Shape, String> {
+    let model = |name: &String| {
+        let path = folder.join(MADE).join(name);
+        let bytes = fs::read(&path).map_err(|e| format!("{}: {e}", path.display()))?;
+        Model::read(name, &bytes).map_err(|e| e.0)
+    };
+    Ok(Shape {
+        id: listed.id.clone(),
+        model: model(&listed.file)?,
+        light: listed.light.as_ref().map(|l| model(&l.file)).transpose()?,
+        solid: listed.solid.clone(),
+    })
 }

@@ -135,6 +135,7 @@ class Walk {
     this.walking = false;
     this.controls.letGo();
     const files = await library.town(place);
+    for (const shape of files.models) this.wanderer.bring(...shape);
     this.wanderer.open(files.layout, files.view, from, () => performance.now());
     if (spot) this.wanderer.stand(spot[0], spot[1], (spot[2] * Math.PI) / 180);
     this.map.open(files.picture);

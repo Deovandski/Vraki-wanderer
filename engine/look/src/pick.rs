@@ -166,6 +166,7 @@ impl Ray {
             | Stand::BrickTower
             | Stand::LiftShaft
             | Stand::Fountain
+            | Stand::Model(_)
             | Stand::Sight(_)
             | Stand::Hive
             | Stand::Nest => t.high,

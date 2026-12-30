@@ -43,6 +43,8 @@ impl Solid {
         };
         match t.stand {
             Stand::Building(b) if b.stilts => None,
+            // The bodies that the Atlas gives it are in the way: `models::stand`.
+            Stand::Model(_) => None,
             Stand::Atrium | Stand::Room { .. } => None,
             Stand::CaveRoof | Stand::CaveSpike => None,
             // Its front is narrower than its back.
@@ -187,8 +189,17 @@ pub struct Solids {
 
 impl Solids {
     pub(crate) fn new(things: &[Thing]) -> Solids {
+        Solids::with(things, &[])
+    }
+
+    /// Of things, and of bodies that aren't a thing's own.
+    pub(crate) fn with(things: &[Thing], bodies: &[Solid]) -> Solids {
         let mut s = Solids::default();
-        for solid in things.iter().filter_map(Solid::of) {
+        for solid in things
+            .iter()
+            .filter_map(Solid::of)
+            .chain(bodies.iter().copied())
+        {
             let n = s.list.len() as u32;
             let (at, r) = solid.reach();
             let square = |v: f32| (v / SQUARE).floor() as i32;

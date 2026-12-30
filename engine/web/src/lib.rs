@@ -5,14 +5,15 @@ mod debug;
 mod gl;
 
 use atlas::{
-    Calendar, Climate, Ground, Houses, Layout, Looks, Scenery, Season, Seasons, Sides, Sky, Sort,
-    Turn, View, Weather, Weathers, Wind,
+    Calendar, Climate, Ground, Houses, Layout, Listed, Looks, Model, Scenery, Season, Seasons,
+    Sides, Sky, Sort, Things, Turn, View, Weather, Weathers, Wind,
 };
 use gl::GlPainter;
 use look::{Air, Camera, Dress, LINES, Light, Mesh, Scene, textures};
 use soft::Soft;
 use std::collections::HashMap;
-use town::{Country, Mark};
+use std::sync::Arc;
+use town::{Country, Mark, Shape};
 use walk::{Clock, Intent, Walker};
 use wasm_bindgen::prelude::*;
 use web_sys::{CanvasRenderingContext2d, HtmlCanvasElement, ImageData};
@@ -62,6 +63,8 @@ struct Heavens {
     names: HashMap<String, String>,
     sides: Sides,
     houses: Houses,
+    /// What stands where, by the id of each view (`models/places/` of the Atlas).
+    things: HashMap<String, Things>,
     metres_per_pixel: f64,
     weathers: Weathers,
     ground: Ground,
@@ -113,6 +116,8 @@ impl Wanderer {
                 names: std::mem::take(&mut heavens.names),
                 sides: std::mem::take(&mut heavens.sides),
                 houses: std::mem::take(&mut heavens.houses),
+                things: std::mem::take(&mut heavens.things),
+                models: HashMap::new(),
             },
             heavens,
             scene: None,
@@ -132,6 +137,27 @@ impl Wanderer {
             dress: None,
             dressed_at: None,
         })
+    }
+
+    /// Takes one of the Atlas's models, before the first town with it is opened: its entry in `models/made/index.json`,
+    /// its file, and the file of its light model.
+    pub fn bring(
+        &mut self,
+        listed: &str,
+        model: &[u8],
+        light: Option<Vec<u8>>,
+    ) -> Result<(), JsValue> {
+        let listed: Listed = serde_json::from_str(listed)
+            .map_err(|e| JsValue::from_str(&format!("models/made/index.json: {e}")))?;
+        let read = |bytes: &[u8]| Model::read(&listed.id, bytes).map_err(words);
+        let shape = Shape {
+            model: read(model)?,
+            light: light.as_deref().map(read).transpose()?,
+            id: listed.id.clone(),
+            solid: listed.solid,
+        };
+        self.country.models.insert(listed.id, Arc::new(shape));
+        Ok(())
     }
 
     /// Raises a town and stands the walker in it: where `door` leads (`town::Town::arrive`), or at its start.

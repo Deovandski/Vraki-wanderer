@@ -2,6 +2,7 @@
 // engine/web/src/lib.rs; this file only says the same in TypeScript.
 
 export interface Wanderer {
+  bring(listed: string, model: Uint8Array, light: Uint8Array | undefined): void;
   open(layout: string, view: string | undefined, door: string | undefined, now: () => number): void;
   repaint(canvas: HTMLCanvasElement, webgl: boolean): void;
   resize(width: number): void;
@@ -35,8 +36,10 @@ interface Module {
 /** A place of the Atlas: public/world/places.json, written by engine/inspect/src/pack.rs. */
 export interface Place {
   id: string; ready: boolean; name?: string | null; kind?: string; at?: [number, number];
-  picture?: boolean; leads?: string[]; why?: string;
+  picture?: boolean; models?: Model[]; leads?: string[]; why?: string;
 }
+/** One of the Atlas's 3D models, as models/made/index.json has it. The engine reads the rest of it. */
+export interface Model { id: string; file: string; light?: { file: string } }
 export interface World {
   atlas: { repo: string; commit: string; date: string };
   map: { size: [number, number] };
@@ -46,12 +49,17 @@ export interface World {
 /** How many days it is from each ready place to each: public/world/days.json. */
 export interface Days { places: string[]; days: number[][] }
 
+/** A model and its files, for `Wanderer.bring`. */
+export type Shape = [listed: string, model: Uint8Array, light: Uint8Array | undefined];
+
 /** What a town is raised from, and its picture for the map. */
-export interface TownFiles { layout: string; view?: string; picture?: ImageBitmap }
+export interface TownFiles { layout: string; view?: string; picture?: ImageBitmap; models: Shape[] }
 
 export class Library {
   private base: string;
   private version: string;
+  /** The models that the engine was given. */
+  private has = new Set<string>();
 
   /** `base` is the site's folder, `version` the Atlas's commit: a new copy gets new addresses, so no old file is mixed in. */
   constructor(base: string, version: string) {
@@ -62,6 +70,11 @@ export class Library {
     const answer = await fetch(`${this.base}/world/${file}?v=${this.version}`);
     if (!answer.ok) throw new Error(`${file}: ${answer.status}`);
     return answer;
+  }
+  /** A file that tools/engine.ts packed, because GitHub Pages packs only the kinds it knows, and a model isn't one. */
+  private async bytes(file: string): Promise<Uint8Array> {
+    const packed = (await this.get(`${file}.gz`)).body!.pipeThrough(new DecompressionStream('gzip'));
+    return new Uint8Array(await new Response(packed).arrayBuffer());
   }
   private text = async (file: string): Promise<string> => (await this.get(file)).text();
 
@@ -90,12 +103,22 @@ export class Library {
     return { wanderer: make(false) };
   }
 
+  /** The models of a place that weren't fetched before. */
+  private async models(place: Place): Promise<Shape[]> {
+    const shapes = await Promise.all((place.models ?? []).filter((m) => !this.has.has(m.id)).map(async (m): Promise<Shape> => [
+      JSON.stringify(m), ...await Promise.all([this.bytes(`models/made/${m.file}`), m.light ? this.bytes(`models/made/${m.light.file}`) : undefined]),
+    ]));
+    place.models?.forEach((m) => this.has.add(m.id));
+    return shapes;
+  }
+
   async town(place: Place): Promise<TownFiles> {
-    const [layout, view, picture] = await Promise.all([
+    const [layout, view, picture, models] = await Promise.all([
       this.text(`drafts/layouts/${place.id}.json`),
       place.picture ? this.text(`views/${place.id}.json`) : undefined,
       place.picture ? this.get(`views/pixel/${place.id}.png`).then((r) => r.blob()).then(createImageBitmap) : undefined,
+      this.models(place),
     ]);
-    return { layout, view, picture };
+    return { layout, view, picture, models };
   }
 }

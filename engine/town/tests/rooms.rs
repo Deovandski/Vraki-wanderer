@@ -1,7 +1,7 @@
 //! Behind the doors: one can come into every room, walk up to whoever keeps it, and leave again.
 
 use atlas::{Houses, Layout, Looks, Scenery, Sides, View, WorldMap};
-use std::collections::VecDeque;
+use std::collections::{HashMap, VecDeque};
 use std::sync::LazyLock;
 use town::{Country, Flaw, Furniture, Room, Stand, Town, V2, raise};
 
@@ -29,6 +29,8 @@ fn raise_all() -> Vec<Town> {
             .names(),
         sides: Sides::read("sides", &text("drafts/sides.json")).unwrap(),
         houses: Houses::read("houses", &text("models/houses.json")).unwrap(),
+        things: HashMap::new(),
+        models: HashMap::new(),
     };
     let folder = concat!(env!("CARGO_MANIFEST_DIR"), "/../../atlas/drafts/layouts");
     let files = std::fs::read_dir(folder).unwrap();

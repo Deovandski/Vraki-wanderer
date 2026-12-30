@@ -7,7 +7,6 @@ use crate::bruntos::{self, LONLLOW};
 use crate::geometry::{V2, gap, nearest_on};
 use crate::ground::Kind;
 use crate::raise::{BODY, Mark, Raising};
-use crate::solid::Solids;
 use crate::thing::{Sprite, Stand, Thing};
 use crate::{Dice, Sight, stings};
 
@@ -71,7 +70,7 @@ pub(crate) fn plant(r: &mut Raising<'_>, spots: &[Mark]) {
     let wild = r.look.wild.unwrap_or(1.0);
     let red = r.look.trees.as_deref() == Some("redtree");
     let lonllows = bruntos::home(&r.layout.id);
-    let solids = Solids::new(&r.things);
+    let solids = r.solids();
     let near_town = (!village).then(|| r.ground.far(|k| matches!(k, Kind::Street | Kind::Floor)));
     let family = Dice::new(&format!("{}/trees", r.layout.id));
     let (w, h) = (

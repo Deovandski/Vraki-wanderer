@@ -47,7 +47,7 @@ fn sight(things: &[Thing], from: V2) -> Option<V2> {
 /// Opens every lighthouse that has a side one can walk to. Those that the map has no spot for get one.
 pub(crate) fn open(r: &mut Raising<'_>, spots: &mut Vec<Mark>) -> Vec<Room> {
     let mut rooms = vec![];
-    let solids = Solids::new(&r.things);
+    let solids = r.solids();
     let far = r.ground.h as f32 * r.ground.cell + 400.0;
     for n in 0..r.things.len() {
         let t = r.things[n];

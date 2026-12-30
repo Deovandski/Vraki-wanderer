@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { gzipSync } from 'node:zlib';
+import { gunzipSync, gzipSync } from 'node:zlib';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import type { Days, Wanderer, World } from '../src/scripts/walk/engine.ts';
 import { seen, toAtlas, toWalk } from '../src/scripts/walk/issue.ts';
@@ -23,6 +23,11 @@ const module = await import(pathToFileURL(path.join(PUBLIC, 'engine', `${name}.j
 const wasm = await module.default({ module_or_path: fs.readFileSync(path.join(PUBLIC, 'engine', `${name}_bg.wasm`)) });
 const module_memory = (): number => (wasm.memory as WebAssembly.Memory).buffer.byteLength;
 const index = JSON.parse(world('places.json')) as World;
+/** Gives the engine a place's models, as the page does. */
+const bring = (w: Wanderer, id: string): void => {
+  const file = (name: string): Uint8Array => gunzipSync(fs.readFileSync(path.join(PUBLIC, 'world/models/made', `${name}.gz`)));
+  for (const m of index.places.find((p) => p.id === id)?.models ?? []) w.bring(JSON.stringify(m), file(m.file), m.light && file(m.light.file));
+};
 const make = (webgl: boolean): Wanderer => new module.Wanderer(new HTMLCanvasElement(), webgl, world('drafts/scenery.json'), world('drafts/pixel.json'), world('country.json'), 2026, 360);
 
 assert.throws(() => make(true), 'without WebGL 2 the engine says so, and the page takes the other painter');
@@ -70,14 +75,16 @@ assert.throws(() => w.open('{"format": 99}', undefined, undefined, () => 0), /fo
 w.paint(); // and the engine goes on
 // The start screen says how much one press loads. GitHub Pages sends everything but pictures packed.
 const says = Number(/Sends about (\d+) KB/.exec(fs.readFileSync(path.join(PUBLIC, '../src/pages/walk.astro'), 'utf8'))![1]);
-const loads = [`engine/${name}.js`, `engine/${name}_bg.wasm`, ...['places.json', 'country.json', 'drafts/scenery.json', 'drafts/pixel.json', 'drafts/layouts/sanbi.json', 'views/sanbi.json', 'views/pixel/sanbi.png'].map((f) => `world/${f}`)]
+const loads = [`engine/${name}.js`, `engine/${name}_bg.wasm`, ...['places.json', 'country.json', 'drafts/scenery.json', 'drafts/pixel.json', 'drafts/layouts/sanbi.json', 'views/sanbi.json', 'views/pixel/sanbi.png', ...index.places.find((p) => p.id === 'sanbi')!.models!.flatMap((m) => [m.file, m.light!.file]).map((f) => `models/made/${f}.gz`)].map((f) => `world/${f}`)]
   .map((f) => ({ f, bytes: fs.readFileSync(path.join(PUBLIC, f)) }))
-  .reduce((sum, { f, bytes }) => sum + (f.endsWith('.png') ? bytes : gzipSync(bytes)).length, 0) / 1000;
+  .reduce((sum, { f, bytes }) => sum + (/\.(png|gz)$/.test(f) ? bytes : gzipSync(bytes)).length, 0) / 1000;
 assert.ok(Math.abs(loads / says - 1) < 0.1, `one press loads ${loads.toFixed(0)} KB, and the walk page says ${says}`);
 console.log(`one press loads ${loads.toFixed(0)} KB, and the page says ${says}`);
 
 // What every visitor loads first: Sanbi, with its fountain in front and the castle behind that.
+// The fountain is the Atlas's own model of it.
 const started = performance.now();
+bring(w, 'sanbi');
 w.open(world('drafts/layouts/sanbi.json'), world('views/sanbi.json'), 'sanbi-sanbi-castle', () => performance.now());
 w.paint();
 const took = performance.now() - started;

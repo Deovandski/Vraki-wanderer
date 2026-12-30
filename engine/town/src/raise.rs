@@ -8,21 +8,23 @@ use crate::falls;
 use crate::geometry::{V2, gap, inside, middle, nearest_on, walk};
 use crate::ground::{Ground, Kind, distances};
 use crate::line::{self, Line};
+use crate::models::{self, Shape, Standing};
 use crate::outside::Outside;
 use crate::passage::Passage;
 use crate::people::{Path, Person};
 use crate::plan::Plan;
 use crate::rooms::{self, Room};
 use crate::roundies::{self, Beach};
-use crate::solid::Solids;
+use crate::solid::{Solid, Solids};
 use crate::style::Style;
 use crate::thing::{Building, Roof, Source, SourceId, Sprite, Stand, Thing, Wall};
 use crate::{
     Dice, boats, cavern, city, insides, lamps, lookouts, outside, plants, quarters, schools,
     stings, terraces,
 };
-use atlas::{Houses, Layout, Look, Looks, Origin, Part, Refused, Scenery, Sides, View};
+use atlas::{Houses, Layout, Look, Looks, Origin, Part, Refused, Scenery, Sides, Things, View};
 use std::collections::HashMap;
+use std::sync::Arc;
 
 /// What the Atlas says about the whole world, which every town is raised in.
 #[derive(Debug, Clone)]
@@ -37,6 +39,10 @@ pub struct Country {
     pub sides: Sides,
     /// How the towns build their houses.
     pub houses: Houses,
+    /// What the Atlas stands where, by the id of the town or the floor.
+    pub things: HashMap<String, Things>,
+    /// The models that are loaded, by their ids.
+    pub models: HashMap<String, Arc<Shape>>,
 }
 
 /// A way out of a town, or a named spot in it.
@@ -83,6 +89,8 @@ pub struct Town {
     pub ground: Ground,
     /// What stands on it.
     pub things: Vec<Thing>,
+    /// The Atlas's models that stand in it, by the number in [`Stand::Model`].
+    pub models: Vec<Standing>,
     /// What one bumps into.
     pub solids: Solids,
     /// Named spots.
@@ -276,6 +284,10 @@ pub(crate) struct Raising<'a> {
     pub plan: Plan,
     pub ground: Ground,
     pub things: Vec<Thing>,
+    country: &'a Country,
+    pub(crate) models: Vec<Standing>,
+    /// What one bumps into in them.
+    pub(crate) bodies: Vec<Solid>,
     pub roofs: Vec<Roof>,
     sources: Vec<Source>,
     laid: Vec<Laid>,
@@ -390,6 +402,9 @@ pub fn raise(layout: &Layout, view: Option<&View>, country: &Country) -> Result<
         plan,
         ground: Ground::new(low, high, cell),
         things: Vec::new(),
+        country,
+        models: Vec::new(),
+        bodies: Vec::new(),
         roofs,
         sources: Vec::new(),
         laid: Vec::new(),
@@ -1141,7 +1156,16 @@ impl Raising<'_> {
                 "Central Hut" => Place::CentralHut,
                 _ => Place::of(drawn, &p.kind, own.unwrap_or(&p.id)),
             };
+            let placed = self.country.things.get(&layout.id);
+            let placed = placed.and_then(|t| t.at(&p.id)).and_then(|t| {
+                let shape = self.country.models.get(t.model.as_ref()?)?;
+                Some((t, shape))
+            });
             let (at, begin) = match what {
+                // What the Atlas has a model of comes before anything that this engine knows.
+                _ if let Some((t, shape)) = placed => {
+                    (models::stand(self, t, shape, at, source), None)
+                }
                 Place::SanbiCastle => {
                     let front = crate::castle::build(self, at, source);
                     (front.gate, front.begin)
@@ -1285,9 +1309,9 @@ impl Raising<'_> {
                 [at[0], at[1] + wide / 2.0 + 1.5]
             }
             Place::Fountain => {
-                const WIDE: f32 = 9.0;
+                const WIDE: f32 = 5.0;
                 let at = self.settle(at, WIDE / 2.0);
-                push(self, Stand::Fountain, at, WIDE, WIDE, 0.0, 5.5);
+                push(self, Stand::Fountain, at, WIDE, WIDE, 0.0, 0.9);
                 [at[0], at[1] + WIDE / 2.0 + 1.5]
             }
             Place::Fireplaces => self.fireplaces(at, source),
@@ -1490,7 +1514,10 @@ impl Raising<'_> {
                 let mut own = self
                     .dice("floors")
                     .numbered([at[0] as i64, at[1] as i64, 0]);
-                let told = self.habits.storeys(at, &mut own).unwrap_or(floors);
+                // Not in a village: its houses are smaller than those of its city (Deovandski, 2026-12-30, of Tolerideme's),
+                // and the Atlas doesn't tell yet how small.
+                let told = self.habits.storeys(at, &mut own);
+                let told = told.filter(|_| !self.village()).unwrap_or(floors);
                 let stand = Stand::Building(Building {
                     roof: roof.unwrap_or(*dice.pick(&self.roofs)),
                     wall: if floors > 4 {
@@ -1646,6 +1673,11 @@ impl Raising<'_> {
             .find(|p| self.ground.at(p[0], p[1]).walkable())
     }
 
+    /// What one bumps into so far.
+    pub(crate) fn solids(&self) -> Solids {
+        Solids::with(&self.things, &self.bodies)
+    }
+
     pub(crate) fn settle(&self, at: V2, r: f32) -> V2 {
         self.room_for(at, r).unwrap_or(at)
     }
@@ -1768,7 +1800,7 @@ impl Raising<'_> {
         let lookouts = lookouts::open(&mut self, &mut spots);
         rooms.extend(line::open(&mut self, lookouts.len()));
         rooms.extend(lookouts);
-        let solids = Solids::new(&self.things);
+        let solids = self.solids();
         let ground = &self.ground;
         let stand = |at: V2| standing_room(ground, &solids, at);
         let spots: Vec<Mark> = spots
@@ -1814,6 +1846,9 @@ impl Raising<'_> {
             let what = self.things.iter().find(|t| t.source == m.source)?;
             match what.stand {
                 Stand::Fountain => Some(Path::around([what.x, what.z], 13.0, family)),
+                Stand::Model(n) if self.models[usize::from(n)].kind == "fountain" => {
+                    Some(Path::around([what.x, what.z], 13.0, family))
+                }
                 Stand::Sprite(Sprite::Stall) => Some(Path::around(m.at, 11.0, family)),
                 Stand::Atrium => Some(Path::around([what.x, what.z], 25.0, family)),
                 _ => None,
@@ -1844,6 +1879,7 @@ impl Raising<'_> {
             cave: self.look.cave,
             ground: self.ground,
             things: self.things,
+            models: self.models,
             solids,
             spots,
             exits,

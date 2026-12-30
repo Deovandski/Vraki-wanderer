@@ -100,11 +100,48 @@ impl Mesh {
                     at: [east, y, south],
                     uv: uv.map(|v| v * TIMES),
                     side: 0.0,
-                    layer: Layer::Grain.index() as u8,
-                    shade: shade.clamp(0.5, 1.0),
+                    layer: if v.glows { Layer::Glow } else { Layer::Grain }.index() as u8,
+                    shade: if v.glows { 1.0 } else { shade.clamp(0.5, 1.0) },
                     paint: paint_of(v.colour),
                 });
             }
+        }
+    }
+
+    /// The light around whatever glows in a model. One only sees it while lamps are lit. For somebody near it, it has four
+    /// times as many dots.
+    pub(crate) fn shine(&mut self, t: &Thing, model: &atlas::Model, near: bool) {
+        const LIT: f32 = 1.1;
+        let lit = || model.corners.iter().filter(|c| c.glows);
+        let count = lit().count() as f32;
+        if count == 0.0 {
+            return;
+        }
+        let [x, y, z] = [0, 1, 2].map(|k| lit().map(|c| c.at[k]).sum::<f32>() / count);
+        let [east, south] = town::turned(t, [x, z]);
+        let mut piece = |layer: Layer, [s0, s1]: [f32; 2], [u0, u1]: [f32; 2]| {
+            let q = [
+                (s0, u0, [0.0, 0.0]),
+                (s1, u0, [1.0, 0.0]),
+                (s1, u1, [1.0, 1.0]),
+            ];
+            let q = [q[0], q[1], q[2], q[0], q[2], (s0, u1, [0.0, 1.0])];
+            self.corners.extend(q.map(|(side, up, uv)| Vertex {
+                at: [east, y + LIT * up, south],
+                uv,
+                side: side * LIT,
+                layer: layer.index() as u8,
+                shade: 1.0,
+                paint: 0,
+            }));
+        };
+        if near {
+            // One quarter, and the same in three mirrors.
+            for (side, up) in [(1.0, 1.0), (1.0, -1.0), (-1.0, 1.0), (-1.0, -1.0)] {
+                piece(Layer::HaloQuarter, [0.0, side], [0.0, up]);
+            }
+        } else {
+            piece(Layer::Halo, [-1.0, 1.0], [-1.0, 1.0]);
         }
     }
 

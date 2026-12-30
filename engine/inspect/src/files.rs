@@ -1,8 +1,8 @@
 //! The Atlas's files on this computer: a clone of the Atlas, or this repository's copy, which has the same folders.
 
 use atlas::{
-    Calendar, Ground, Houses, Index, Layout, Listed, Look, Looks, Model, Paths, Scenery, Seasons,
-    Shops, Sides, Sky, Things, TravelRules, View, Weathers, WorldMap, Zones,
+    Calendar, Ground, Houses, Index, Layout, Listed, Look, Looks, Model, Paths, Rows, Scenery,
+    Seasons, Shops, Sides, Sky, Things, TravelRules, View, Weathers, WorldMap, Zones,
 };
 use std::collections::HashMap;
 use std::fs;
@@ -36,6 +36,12 @@ impl Files {
         } else {
             Shops::default()
         };
+        let rows = format!("{MADE}/street-lamps.json");
+        let rows = if folder.join(&rows).exists() {
+            Rows::read(&rows, &read(&rows)?).map_err(words)?
+        } else {
+            Rows::default()
+        };
         let things = things(folder)?;
         let index = index(folder)?;
         let mut models = HashMap::new();
@@ -52,6 +58,7 @@ impl Files {
                 houses,
                 shops,
                 things,
+                rows,
                 models,
             },
             folder: folder.into(),
@@ -82,6 +89,11 @@ impl Files {
     /// What stands where, and the list of the models.
     pub fn things(&self) -> &HashMap<String, Things> {
         &self.country.things
+    }
+
+    /// What stands in rows along the roads.
+    pub fn rows(&self) -> &Rows {
+        &self.country.rows
     }
 
     pub fn index(&self) -> &Index {

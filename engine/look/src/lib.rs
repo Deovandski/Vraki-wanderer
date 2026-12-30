@@ -7,6 +7,7 @@ mod air;
 mod animals;
 mod arena;
 mod baths;
+mod blocks;
 mod boats;
 mod bruntos;
 mod camera;

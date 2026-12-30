@@ -232,9 +232,11 @@ impl GlPainter {
         for s in seen {
             let piece = match self.pieces.entry(s) {
                 Entry::Occupied(p) => p.into_mut(),
-                Entry::Vacant(_) if may_make == 0 => continue,
+                Entry::Vacant(_) if may_make == 0 && !Scene::small(s) => continue,
                 Entry::Vacant(place) => {
-                    may_make -= 1;
+                    if !Scene::small(s) {
+                        may_make -= 1;
+                    }
                     place.insert(Piece::new(&gl, &scene.mesh(s))?)
                 }
             };

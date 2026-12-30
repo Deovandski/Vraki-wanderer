@@ -111,6 +111,8 @@ pub struct Shape {
     pub surface: Option<Surface>,
     /// What a field grows, when the Atlas says.
     pub crop: Option<String>,
+    /// How sure the lamps along a road are, on a road that has any.
+    pub lamps_basis: Option<String>,
     #[serde(default)]
     basis: String,
     #[serde(default)]
@@ -118,6 +120,22 @@ pub struct Shape {
     /// Where it is written.
     #[serde(skip)]
     pub origin: Origin,
+}
+
+/// What the Atlas says about all the roads of a town at once.
+#[derive(Debug, Clone, Default, Deserialize)]
+pub struct Roads {
+    /// Where their lamps come from.
+    #[serde(default)]
+    pub lamps: Told,
+}
+
+/// Where a fact comes from.
+#[derive(Debug, Clone, Default, Deserialize)]
+pub struct Told {
+    /// In the Atlas's words.
+    #[serde(default)]
+    pub source: String,
 }
 
 /// A thing at one spot.
@@ -183,6 +201,9 @@ pub struct Layout {
     /// Streets, docks, bridges and canals.
     #[serde(default)]
     pub ways: Vec<Shape>,
+    /// What is true of all the ways.
+    #[serde(default)]
+    pub roads: Roads,
     /// Walls.
     #[serde(default)]
     pub walls: Vec<Shape>,

@@ -135,8 +135,13 @@ impl Town {
                 };
                 let long = gap(a, b).max(0.1);
                 let way = [(a[0] - b[0]) / long, (a[1] - b[1]) / long];
-                // On the right side of the street.
-                let right = [-way[1], way[0]].map(|v| v * p.half * 0.45);
+                // On the right side of the street, and in the middle of what is free there.
+                let beside = if p.middle > 0.0 {
+                    (p.middle + p.half) / 2.0
+                } else {
+                    p.half * 0.45
+                };
+                let right = [-way[1], way[0]].map(|v| v * beside);
                 let place = |m: V2| [m[0] + right[0], m[1] + right[1]];
                 let m = place([(a[0] + b[0]) / 2.0, (a[1] + b[1]) / 2.0]);
                 let clear = [m, place(a), place(b)].iter().all(|q| {

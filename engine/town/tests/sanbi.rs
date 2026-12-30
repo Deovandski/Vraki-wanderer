@@ -1,7 +1,9 @@
 //! Sanbi, raised from the Atlas's own file: where every walk begins, and what changes when one of its streets moves
 //! (docs/decisions/04-names-not-dice.md).
 
-use atlas::{Houses, Index, Layout, Listed, Looks, Model, Scenery, Shops, Sides, Things, WorldMap};
+use atlas::{
+    Houses, Index, Layout, Listed, Looks, Model, Rows, Scenery, Shops, Sides, Things, WorldMap,
+};
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::Arc;
@@ -24,6 +26,7 @@ fn country() -> Country {
         sides: Sides::read("sides", &read("drafts/sides.json")).unwrap(),
         houses: Houses::read("houses", &read("models/houses.json")).unwrap(),
         shops: Shops::read("shops", &read("shops/shops.json")).unwrap(),
+        rows: Rows::read("rows", &read("models/made/street-lamps.json")).unwrap(),
         things: HashMap::from([(
             "sanbi".into(),
             Things::read("places", &read("models/places/sanbi.json")).unwrap(),
@@ -363,4 +366,60 @@ fn houses_stand_as_the_atlas_says() {
         .count();
     println!("{touching} of {} touch the next one", all.len());
     assert!(touching * 10 > all.len() * 7, "{touching} of {}", all.len());
+}
+
+/// The Atlas has every street lamp of Sanbi (Vol 2, chapter 2: brick posts in the middle of the streets, equally spaced).
+#[test]
+fn lamps_stand_where_the_atlas_has_them() {
+    let country = country();
+    let town = sanbi(&read("drafts/layouts/sanbi.json"), &country);
+    let told: usize = country.rows.of("sanbi").map(|r| r.at.len()).sum();
+    let lamps: Vec<&Thing> = town
+        .things
+        .iter()
+        .filter(|t| matches!(t.stand, Stand::Model(n) if town.models[usize::from(n)].row))
+        .collect();
+    assert!(
+        told > 1000 && lamps.len() == told,
+        "{} of {told}",
+        lamps.len()
+    );
+    let own = |t: &&Thing| matches!(t.stand, Stand::Sprite(town::Sprite::Lamp));
+    assert!(!town.things.iter().any(|t| own(&t)), "and no others");
+    let source = town.source(lamps[0].source);
+    assert_eq!(
+        (source.item.as_str(), source.origin.basis.as_str()),
+        ("main-street-1", "proposed")
+    );
+    assert!(source.origin.source.contains("Vol 2"));
+
+    // One sees the castle from where a walk begins, and not the back of a lamp.
+    let ([x, z], yaw) = town.start;
+    for l in &lamps {
+        let (dx, dz) = (l.x - x, l.z - z);
+        let ahead = dx * yaw.sin() - dz * yaw.cos();
+        let side = (dx * yaw.cos() + dz * yaw.sin()).abs();
+        assert!(
+            !(0.0..12.0).contains(&ahead) || side > 1.5,
+            "{side} m beside it"
+        );
+    }
+
+    // Nobody walks or drives through one.
+    let near = |p: [f32; 2], r: f32| lamps.iter().any(|l| (l.x - p[0]).hypot(l.z - p[1]) < r);
+    let mut seen = [0; 2];
+    for second in (0..600).step_by(10) {
+        let at = [0.0, -40.0];
+        for p in town.people(at, 160.0, f64::from(second), 12.0) {
+            seen[0] += 1;
+            assert!(!near(p.at, 0.7) || p.stays, "somebody at {:?}", p.at);
+        }
+        for b in town.animals(at, 160.0, f64::from(second), 12.0) {
+            if b.animal == town::Animal::Egua {
+                seen[1] += 1;
+                assert!(!near(b.at, 1.4), "a wagon at {:?}", b.at);
+            }
+        }
+    }
+    assert!(seen[0] > 500 && seen[1] > 20, "{seen:?}");
 }

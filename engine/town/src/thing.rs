@@ -69,6 +69,18 @@ impl Roof {
         Some(Self::ALL[n])
     }
 
+    /// The colour of each, in the order of their numbers. The look crate paints them, and a test there holds the two together.
+    pub const COLOURS: [u32; 21] = [
+        0x0099db, 0x3a77b8, 0x1b6fa8, 0x2f9c95, 0xbe4a2f, 0xa33c26, 0xb86f50, 0x733e39, 0x3e8948,
+        0x2f7a45, 0x63c74d, 0xe8b84a, 0xd99f3e, 0xd2925f, 0xead4aa, 0x5a6988, 0xc0cbdc, 0xffffff,
+        0xf6757a, 0x8d5fc4, 0xe07b39,
+    ];
+
+    /// The nearest of them to a colour.
+    pub fn nearest(colour: u32) -> Roof {
+        Self::ALL[nearest(colour, Self::COLOURS)]
+    }
+
     /// The Atlas's name for it.
     pub fn name(self) -> &'static str {
         Self::NAMES[self as usize]
@@ -84,8 +96,8 @@ pub enum Wall {
     Cream,
     Grey,
     Dark,
-    /// Pale stone with no beams, as the houses in the villages around Sanbi.
-    Stone,
+    /// Pale plaster with stones in it and no beams, and a blue door: the houses in the villages around Sanbi.
+    Village,
 }
 
 impl Wall {
@@ -95,7 +107,7 @@ impl Wall {
         Wall::Cream,
         Wall::Grey,
         Wall::Dark,
-        Wall::Stone,
+        Wall::Village,
     ];
 
     /// The nearest of them to a colour of the Atlas, `rrggbb`.
@@ -106,6 +118,26 @@ impl Wall {
             _ => Wall::Cream,
         }
     }
+
+    /// The nearest of the plain ones to a colour.
+    pub fn nearest(colour: u32) -> Wall {
+        let plain = [
+            (0xffffff, Wall::White),
+            (0xead4aa, Wall::Cream),
+            (0xc0cbdc, Wall::Grey),
+            (0x3a4466, Wall::Dark),
+        ];
+        plain[nearest(colour, plain.map(|p| p.0))].1
+    }
+}
+
+/// Which of some colours is the nearest to one.
+fn nearest<const N: usize>(colour: u32, of: [u32; N]) -> usize {
+    let far = |c: u32| -> u32 {
+        let part = |s: u32| (c >> s & 255).abs_diff(colour >> s & 255).pow(2);
+        [16, 8, 0].map(part).iter().sum()
+    };
+    (0..N).min_by_key(|n| far(of[*n])).unwrap_or(0)
 }
 
 /// A flat picture that turns to whoever looks.

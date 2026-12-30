@@ -23,7 +23,8 @@ As everything of the Atlas: the daily copy takes it, reads it, and never runs it
 | The Atlas's file | Since | What the walk does with it | What goes from this engine |
 |---|---|---|---|
 | `drafts/sides.json`, `measures` | 2026-12-30 | Works out the metres of a unit from a length and its two ends, and the height of a floor from `storey_of` | The 0.2 m a unit that made Sanbi Castle 68 m long |
-| `models/houses.json` | 2026-12-30 | Fills a city's blocks by it: `strict` puts a block's houses in one line, all alike, `loose` leaves them a little out of line, `none` stands them wall to wall, and `storeys` gives their floors | One rule for every city, for those that are in it |
+| `models/houses.json` | 2026-12-30 | Fills a city's blocks by it: `strict` puts a block's houses in one line, all alike, `loose` leaves them a little out of line, `none` stands them wall to wall, and `storeys` gives their floors. `walls`, `roofs` and `doors` give the nearest of this engine's own, before the colours of `pixel.json`. A `street-light` that is redder than blue is fire, so torches stand there. A town's own line comes first, then its kingdom's, then what is true everywhere | One rule for every city, for those that are in it. The list of Sanbi's villages, and the two towns with torches |
+| `models/made/street-lamps.json` | 2026-12-30 | Stands the model at every spot, and keeps walkers and wagons beside the row. A town that isn't in it keeps this engine's own lamps | The lamps along Sanbi's streets |
 | `models/places/<town>.json` | 2026-12-30, for things with a `point` and a `model` | Stands a thing at its `point`, in place of this engine's own. In a room that is `told`, nothing of this engine's own is left | A line of `placed.json` for each |
 | `models/made/<model>.glb` | 2026-12-30, for files made from a shape | Reads its triangles and colours, and turns it by `faces`. From 60 m on it shows the light model |
 | `models/made/index.json`, `solid` | 2026-12-30 | Stops the walker at those bodies, and at the whole box of a model without them | A drawing in `engine/look/` for each |
@@ -56,7 +57,7 @@ Only what the walk would otherwise make up. The Atlas decides whether, where and
 | What is missing | Why the walk needs it |
 |---|---|
 | **What a road is made of,** outside Sanbi | The Atlas says cobblestone for Sanbi's 28 roads since pull request 102, and how wide each is. Every other town keeps the sand and earth of this engine, and 612 of its 1,015 ways that one can walk on have no width |
-| **A kingdom's habits** | Deovandski said it of the Tolerideme Kingdom. A fact in `houses.json` is about one town, so its villages have none |
+| **Street lamps of the other cities** | Sanbi has 2,449 since pull request 104. The rest have this engine's own: one every 26 m, or a torch |
 | **Which place a thing belongs to** | A thing at an `at` in a town has no link to the house whose yard it is in. When the house moves, its barrels stay |
 | **Where Sanbi's metres are** | Things at an `at` are in the units of the layout. For Sanbi those are 2.6 m by its file and 26.9 m by its travel times ([issue 92](https://github.com/Deovandski/vraki-atlas/issues/92)) |
 | **How high the castle's wall and gate are** | About 3.7 m by the gate, measured in Vol 2, picture 2_2. The walk takes one floor for the wall, 4 m, and one and a half for the gate |

@@ -27,12 +27,40 @@ pub struct Standing {
     pub kind: String,
     /// The model.
     pub shape: Arc<Shape>,
+    /// Do many of it stand in rows along the roads?
+    pub row: bool,
+}
+
+impl Shape {
+    /// The model with few triangles, or the only one there is.
+    pub fn light(&self) -> &Model {
+        self.light.as_ref().unwrap_or(&self.model)
+    }
 }
 
 /// A spot of a model on the ground of the town: glTF has its front in the south, and a thing at 0 looks north.
 pub fn turned(t: &Thing, [x, z]: V2) -> V2 {
     let (s, c) = t.turn.sin_cos();
     [t.x - x * c + z * s, t.z - x * s - z * c]
+}
+
+/// Stands models up in a row, all alike, right where the Atlas has them.
+pub(crate) fn line_up(
+    r: &mut Raising<'_>,
+    kind: &str,
+    shape: &Arc<Shape>,
+    at: impl Iterator<Item = (V2, f32)>,
+    source: SourceId,
+) {
+    let model = r.models.len() as u16;
+    r.models.push(Standing {
+        kind: kind.into(),
+        shape: shape.clone(),
+        row: true,
+    });
+    for (at, faces) in at {
+        put(r, model, shape, at, faces, source);
+    }
 }
 
 /// Stands a model up right at the Atlas's spot, on a street too, and says where a visitor stands before it.
@@ -43,23 +71,38 @@ pub(crate) fn stand(
     at: V2,
     source: SourceId,
 ) -> V2 {
+    let model = r.models.len() as u16;
+    r.models.push(Standing {
+        kind: placed.kind.clone(),
+        shape: shape.clone(),
+        row: false,
+    });
+    let deep = put(r, model, shape, at, placed.faces, source);
+    [at[0], at[1] + deep / 2.0 + 1.5]
+}
+
+/// Puts one there, and says how deep it is.
+fn put(
+    r: &mut Raising<'_>,
+    model: u16,
+    shape: &Shape,
+    at: V2,
+    faces: f32,
+    source: SourceId,
+) -> f32 {
     let [low, high] = shape.model.bounds();
     let size = [0, 1, 2].map(|k| high[k] - low[k]);
     let t = Thing {
-        stand: Stand::Model(r.models.len() as u16),
+        stand: Stand::Model(model),
         x: at[0],
         z: at[1],
         w: size[0],
         d: size[2],
-        turn: placed.faces.to_radians(),
+        turn: faces.to_radians(),
         high: size[1],
         source,
         lot: None,
     };
-    r.models.push(Standing {
-        kind: placed.kind.clone(),
-        shape: shape.clone(),
-    });
     let whole = [Body {
         form: "box".into(),
         at: [(low[0] + high[0]) / 2.0, (low[2] + high[2]) / 2.0],
@@ -81,5 +124,5 @@ pub(crate) fn stand(
         });
     }
     r.things.push(t);
-    [at[0], at[1] + size[2] / 2.0 + 1.5]
+    size[2]
 }

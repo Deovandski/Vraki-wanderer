@@ -117,7 +117,7 @@ Deovandski, 2026-12-30: "the houses seem to be just randomly spread, but that's 
 
 ![Houses in this engine's sizes on the left, and in the Atlas's on the right: Sanbi and Tolerideme from above](pictures/house-sizes.png)
 
-A house that a layout draws keeps its size from there. In Tolerideme's villages those are about 10 by 7 m, and `houses.json` says 5 to 6 by 4.5 to 6. The roads between the Atlas's major ones are still this engine's, and so are the one roof and the one wall that all houses of Tolerideme have. An inn or another named house without floors of its own gets those of its neighbours. Other towns stay as they were until the Atlas has a line about them: `models/houses.json` is all that has to change.
+A house that a layout draws keeps its size from there. In Tolerideme's villages those are 5 to 6 m wide since pull request 111, as `houses.json` says. The roads between the Atlas's major ones are still this engine's, and so are the one roof and the one wall that all houses of Tolerideme have. An inn or another named house without floors of its own gets those of its neighbours. Other towns stay as they were until the Atlas has a line about them: `models/houses.json` is all that has to change.
 
 ## In which order
 

@@ -9,6 +9,7 @@ mod arena;
 mod baths;
 mod blocks;
 mod boats;
+mod bodies;
 mod bruntos;
 mod camera;
 mod end_lake;
@@ -38,6 +39,7 @@ mod vraki;
 mod works;
 
 pub use air::Air;
+pub use bodies::{Body, Gait};
 pub use camera::{Camera, far};
 pub use light::{Light, MOON_SIZE, SUN_SIZE, chance, cobble};
 pub use mesh::{Mesh, Vertex, colour_of};

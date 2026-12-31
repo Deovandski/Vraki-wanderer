@@ -22,9 +22,6 @@ pub struct Folk {
     pub bodies: Vec<Figure>,
     /// Who lives where.
     pub places: Vec<Home>,
-    /// Those whom one can know by name. The Atlas has none yet: these are the words that this engine would read them by.
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub named: Vec<Someone>,
 }
 
 /// Colours, as six letters each, and how many in a hundred have each.
@@ -48,7 +45,7 @@ pub struct Race {
     pub id: String,
     /// The shortest and the tallest grown one, in metres.
     pub tall: [f32; 2],
-    /// What they look like. Humans have no model.
+    /// What they look like. Humans dress by where they grew up, and [`crate::Roster`] has how.
     #[serde(default)]
     pub models: Both<String>,
     /// The colours of their hair.
@@ -109,6 +106,32 @@ pub struct Figure {
     /// Where it bends. A part whose id begins with a longer one of these moves with the shorter one too.
     #[serde(default)]
     pub joints: Vec<Hinge>,
+    /// Where something goes that they have on.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub holds: Option<Holds>,
+}
+
+/// Where a body has its hat and its tool.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Holds {
+    /// On the head.
+    pub head: Hold,
+    /// In the hand.
+    pub hand: Hold,
+}
+
+/// A spot of a body that the zero of another model comes to.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Hold {
+    /// The spot, in the metres of the body.
+    pub at: [f32; 3],
+    /// How many times as wide as its file the other model has to be.
+    #[serde(default = "as_it_is")]
+    pub wide: f32,
+}
+
+fn as_it_is() -> f32 {
+    1.0
 }
 
 /// Who lives in one place.
@@ -116,6 +139,9 @@ pub struct Figure {
 pub struct Home {
     /// The place's id.
     pub id: String,
+    /// The place whose layout it is a part of.
+    #[serde(default, rename = "in", skip_serializing_if = "Option::is_none")]
+    pub within: Option<String>,
     /// How many in a hundred are of each race.
     pub races: BTreeMap<String, f32>,
     /// Whose colours they have.
@@ -151,51 +177,6 @@ pub struct Post {
     pub kind: String,
     /// Where that is, in the units of the layout.
     pub xy: [f64; 2],
-}
-
-/// Somebody with a name of their own.
-#[derive(Debug, Clone, Default, Serialize, Deserialize)]
-#[serde(default)]
-pub struct Someone {
-    /// Their id, which their profile has too.
-    pub id: String,
-    /// What they are called.
-    pub name: String,
-    /// The id of the place that they live in.
-    pub place: String,
-    /// Their race. Nothing for a human.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub race: Option<String>,
-    /// The model that they have, when it isn't that of everybody of their race.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub model: Option<String>,
-    /// Do they look like the women of their race, or like the men?
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub man: Option<bool>,
-    /// How tall they are, in metres.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub tall: Option<f32>,
-    /// Their own colours, by `skin`, `hair`, `eyes`, `clothes` and `trim`.
-    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
-    pub colours: BTreeMap<String, String>,
-    /// The view that `at` is in, when it isn't their place's layout.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub view: Option<String>,
-    /// The room, or the floor.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub room: Option<String>,
-    /// Where they stand.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub at: Option<[f64; 2]>,
-    /// Which way they look, in degrees clockwise from north.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub faces: Option<f32>,
-    /// The named spot that they are at, when nobody knows where exactly.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub near: Option<String>,
-    /// From when until when they are there.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub hours: Option<[f32; 2]>,
 }
 
 impl Folk {

@@ -25,7 +25,7 @@ const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
     <div class="walk-panel">
       <p class="walk-town" data-walk="first" translate="no">Sanbi</p>
       <button class="btn" type="button" data-walk="start" disabled={!engine.name}>Walk</button>
-      <p class="walk-words" data-walk="words" role="status">{engine.name ? 'Sends about 1150 KB when you press it.' : 'The engine isn’t built. Run npm run engine first.'}</p>
+      <p class="walk-words" data-walk="words" role="status">{engine.name ? 'Sends about 1420 KB when you press it.' : 'The engine isn’t built. Run npm run engine first.'}</p>
       <ul class="walk-keys"><WalkKeys /></ul>
       <noscript><p>The walk needs JavaScript.</p></noscript>
     </div>
@@ -164,6 +164,30 @@ const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
     <span data-k="choose">Choose a place on the map or in the list.</span>
     <span data-k="unnamed">A village without a name</span>
     <span data-k="picture">What you see: streets, houses and trees in pixel art</span>
+    {/* About whom the Atlas made up (models/made/roster.json): the walk shows its own word for one that isn't here. */}
+    <span data-k="about-made">The Atlas made this person up for the town. The novels don't mention them.</span>
+    <span data-k="about-race">Race</span><span data-k="about-trade">Work</span><span data-k="about-age">Age</span><span data-k="about-traits">Character</span>
+    <span data-k="race-human">Human</span><span data-k="race-darfaries">Darfaries</span><span data-k="race-wozefaries">Wozefaries</span>
+    <span data-k="trade-accountant">Accountant</span><span data-k="trade-amethyst-adventurer">Amethyst adventurer</span><span data-k="trade-aquamarine-adventurer">Aquamarine adventurer</span><span data-k="trade-artisan-blacksmith">Artisan blacksmith</span><span data-k="trade-artisan-cheesemaker">Artisan cheesemaker</span>
+    <span data-k="trade-artisan-tailor">Artisan tailor</span><span data-k="trade-baker">Baker</span><span data-k="trade-bard">Bard</span><span data-k="trade-blacksmith">Blacksmith</span><span data-k="trade-boat-repairer">Boat repairer</span>
+    <span data-k="trade-boatman">Boatman</span><span data-k="trade-brewer">Brewer</span><span data-k="trade-butcher">Butcher</span><span data-k="trade-cheesemaker">Cheesemaker</span><span data-k="trade-construction-manager">Construction manager</span>
+    <span data-k="trade-construction-worker">Construction worker</span><span data-k="trade-cook">Cook</span><span data-k="trade-courier">Courier</span><span data-k="trade-diener">Diener</span><span data-k="trade-egua-rider">Egua rider</span>
+    <span data-k="trade-elevator-hand">Elevator hand</span><span data-k="trade-embassy-clerk">Embassy clerk</span><span data-k="trade-farmer">Farmer</span><span data-k="trade-finger-cake-baker">Finger cake baker</span><span data-k="trade-fish-dryer">Fish dryer</span>
+    <span data-k="trade-fisherman">Fisherman</span><span data-k="trade-foodshare-carrier">FoodShare carrier</span><span data-k="trade-fruit-and-herb-dryer">Fruit and herb dryer</span><span data-k="trade-glassmaker">Glassmaker</span><span data-k="trade-healer">Healer</span>
+    <span data-k="trade-hunter">Hunter</span><span data-k="trade-ink-crafter">Ink crafter</span><span data-k="trade-innkeeper">Innkeeper</span><span data-k="trade-large-farm-owner">Large farm owner</span><span data-k="trade-laying-flat">Laying flat</span>
+    <span data-k="trade-local-merchant">Local merchant</span><span data-k="trade-lumberjack">Lumberjack</span><span data-k="trade-maid">Maid</span><span data-k="trade-medium-farm-owner">Medium farm owner</span><span data-k="trade-miller">Miller</span>
+    <span data-k="trade-moneylender">Moneylender</span><span data-k="trade-nari-gel-maker">Nari gel maker</span><span data-k="trade-on-the-street">On the street</span><span data-k="trade-ore-miner">Ore miner</span><span data-k="trade-ore-smelter">Ore smelter</span>
+    <span data-k="trade-paper-crafter">Paper crafter</span><span data-k="trade-pearl-adventurer">Pearl adventurer</span><span data-k="trade-perfumer">Perfumer</span><span data-k="trade-quarryman">Quarryman</span><span data-k="trade-road-maintainer">Road maintainer</span>
+    <span data-k="trade-salt-maker">Salt maker</span><span data-k="trade-small-farm-owner">Small farm owner</span><span data-k="trade-stable-hand">Stable hand</span><span data-k="trade-stable-hand-manager">Stable hand manager</span><span data-k="trade-street-cleaner">Street cleaner</span>
+    <span data-k="trade-tailor">Tailor</span><span data-k="trade-tanner">Tanner</span><span data-k="trade-teacher">Teacher</span><span data-k="trade-travelling-merchant">Travelling merchant</span><span data-k="trade-waste-manager">Waste manager</span>
+    <span data-k="trade-winga-tamer">Winga tamer</span><span data-k="trade-wood-and-stone-worker">Wood and stone worker</span><span data-k="trade-wooly-herder">Wooly herder</span><span data-k="trade-wooly-herder-manager">Wooly herder manager</span>
+    <span data-k="trait-ambitious">ambitious</span><span data-k="trait-brave">brave</span><span data-k="trait-careful">careful</span><span data-k="trait-cheerful">cheerful</span><span data-k="trait-clever">clever</span>
+    <span data-k="trait-cold">cold</span><span data-k="trait-content">content</span><span data-k="trait-cowardly">cowardly</span><span data-k="trait-discreet">discreet</span><span data-k="trait-down-to-earth">down-to-earth</span>
+    <span data-k="trait-easily-led">easily led</span><span data-k="trait-fickle">fickle</span><span data-k="trait-forgiving">forgiving</span><span data-k="trait-generous">generous</span><span data-k="trait-gloomy">gloomy</span>
+    <span data-k="trait-gossip">gossip</span><span data-k="trait-greedy">greedy</span><span data-k="trait-gullible">gullible</span><span data-k="trait-hardworking">hardworking</span><span data-k="trait-honest">honest</span>
+    <span data-k="trait-humble">humble</span><span data-k="trait-lazy">lazy</span><span data-k="trait-loyal">loyal</span><span data-k="trait-patient">patient</span><span data-k="trait-proud">proud</span>
+    <span data-k="trait-quick-tempered">quick-tempered</span><span data-k="trait-reckless">reckless</span><span data-k="trait-sly">sly</span><span data-k="trait-stubborn">stubborn</span><span data-k="trait-superstitious">superstitious</span>
+    <span data-k="trait-vengeful">vengeful</span><span data-k="trait-warm">warm</span>
     {/* What the signs say (engine/town/src/signs.rs). */}
     <span data-k="sign-carbeyland">Carbeyland</span><span data-k="sign-gyut-farming-guild">Gyut Farming Guild</span>
     <span data-k="sign-greenbread-farming-guild">Greenbread Farming Guild</span><span data-k="sign-two-hearts">Two Hearts</span>

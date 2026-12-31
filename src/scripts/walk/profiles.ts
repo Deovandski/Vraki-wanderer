@@ -1,23 +1,47 @@
-// What the Atlas knows about somebody, as the profile window shows it. The Atlas has no profiles yet, so these are this
-// walk's own words for them; when they come in others, `read` is the one thing here to change.
+// What the Atlas knows about somebody, as the profile window shows it. For the people of the World Lore those are the
+// words of husbandoutworld.com, in every language it has (people/profiles/ in the Atlas). For whom the Atlas made up,
+// it is what they do and what they are like.
 
 /** One thing about somebody: "Birthday", and when that is. Without a name it is a line of its own. */
-export interface Fact { name?: string; says: string }
-export interface Section { title: string; facts: Fact[]; /** It tells what happens in the novels. */ spoils?: boolean }
-export interface Profile { name: string; /** Paragraphs. */ about: string[]; sections: Section[]; /** The language it is written in. */ lang: string }
+export interface Fact { name?: string; says: string; /** The language it is written in. */ lang: string }
+export interface Section { facts: Fact[]; /** It tells what happens in the novels. */ spoils?: boolean }
+export interface Profile { name: string; /** Paragraphs. */ about: Fact[]; sections: Section[] }
 
-const text = (v: unknown): string => (typeof v === 'string' ? v.trim() : typeof v === 'number' ? String(v) : '');
-const list = (v: unknown): Record<string, unknown>[] => (Array.isArray(v) ? v.map((x) => (x && typeof x === 'object' ? x : { says: x }) as Record<string, unknown>) : []);
+/** people/profiles/en.json, and the same file in another language: only its words. */
+export interface English { people: { id: string; name: string; lines: { id: string; kind: string; name?: string; text: string; spoiler?: true }[] }[] }
+export interface Told { language: string; people: { id: string; name: string; names?: Record<string, string>; lines?: Record<string, string> }[] }
 
-/** Takes a profile as it is written in a file. Whatever is empty is left out. */
-export function read(file: unknown, lang: string): Profile {
-  const p = (file ?? {}) as Record<string, unknown>;
-  const fact = (f: Record<string, unknown>): Fact => ({ name: text(f.name) || undefined, says: text(f.says) });
-  const sections = list(p.sections).map((s) => ({ title: text(s.title), facts: list(s.facts).map(fact).filter((f) => f.says), spoils: s.spoils === true }));
-  return {
-    name: text(p.name),
-    about: (Array.isArray(p.about) ? p.about : [p.about]).map(text).filter(Boolean),
-    sections: sections.filter((s) => s.facts.length),
-    lang,
+/** Somebody's profile. What isn't translated yet is in English. */
+export function read(id: string, english: English, told?: Told): Profile | undefined {
+  const [en, mine] = [english.people.find((p) => p.id === id), told?.people.find((p) => p.id === id)];
+  if (!en) return undefined;
+  type Line = English['people'][number]['lines'][number];
+  const fact = (l: Line): Fact => {
+    const says = mine?.lines?.[l.id];
+    return { name: (says && mine?.names?.[l.id]) || l.name, says: says || l.text, lang: says ? told!.language : 'en' };
   };
+  const { lines } = en;
+  const of = (which: (l: Line) => boolean): Fact[] => lines.filter((l) => l.text && which(l)).map(fact);
+  return {
+    name: mine?.name || en.name,
+    about: of((l) => l.kind === 'public' && !l.spoiler),
+    sections: [{ facts: of((l) => l.kind !== 'public' && !l.spoiler) }, { facts: of((l) => !!l.spoiler), spoils: true }].filter((s) => s.facts.length),
+  };
+}
+
+/** One of those whom the Atlas made up, as people/towns/ has them. */
+export interface Resident { region: string; who: number; name: string; race: string; born?: number; trade?: string; traits?: string[] }
+
+/** What there is to say about them. `t` has the page's word for a word of the Atlas, or nothing. */
+export function made(p: Resident, year: number, t: (key: string) => string | undefined): Profile {
+  const lang = document.documentElement.lang || 'en';
+  const slug = (word: string): string => word.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const word = (kind: string, of: string): [string, string] => { const known = t(`${kind}-${slug(of)}`); return known ? [known, lang] : [of, 'en']; };
+  const fact = (name: string, [says, its]: [string, string]): Fact => ({ name: t(`about-${name}`), says, lang: its });
+  const facts: Fact[] = [fact('race', word('race', p.race))];
+  if (p.trade) facts.push(fact('trade', word('trade', p.trade)));
+  if (p.born) facts.push(fact('age', [String(year - p.born), lang]));
+  const traits = (p.traits ?? []).map((w) => word('trait', w));
+  if (traits.length) facts.push(fact('traits', [traits.map(([says]) => says).join(', '), traits.some(([, l]) => l === 'en') ? 'en' : lang]));
+  return { name: p.name, about: [{ says: t('about-made') ?? '', lang }], sections: [{ facts }] };
 }

@@ -193,18 +193,24 @@ impl Calendar {
         (self.earth.vraki + year - self.earth.year) * YEAR + of
     }
 
-    /// A date in words: "Adrian 80th, 1100 A.G."
-    pub fn words(&self, day: f64) -> String {
+    /// The month of a day, from 0, and its date.
+    pub fn month(&self, day: f64) -> [i32; 2] {
         let mut left = day.rem_euclid(YEAR) as u32;
-        let mut month = &self.months[0];
-        for m in &self.months {
-            month = m;
+        let mut month = 0;
+        for (n, m) in self.months.iter().enumerate() {
+            month = n;
             if left < m.days {
                 break;
             }
             left -= m.days;
         }
-        let date = left + 1;
+        [month as i32, left as i32 + 1]
+    }
+
+    /// A date in words: "Adrian 80th, 1100 A.G."
+    pub fn words(&self, day: f64) -> String {
+        let [n, date] = self.month(day);
+        let month = &self.months[n as usize];
         let end = match (date % 100, date % 10) {
             (11..=13, _) => "th",
             (_, 1) => "st",

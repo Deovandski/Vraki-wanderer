@@ -12,6 +12,9 @@ use std::fs;
 use std::iter::once;
 use std::path::Path;
 
+/// Where the people of each town are.
+const PEOPLE: &str = "people/towns";
+
 pub fn pack(atlas: &Path, to: &Path) -> Result<(), String> {
     let files = Files::open(atlas)?;
     let world = files.world()?;
@@ -29,14 +32,17 @@ pub fn pack(atlas: &Path, to: &Path) -> Result<(), String> {
         if !models.is_empty() {
             place["models"] = json!(models);
         }
-        let folk: Vec<&Listed> = r
-            .town
-            .iter()
-            .flat_map(|t| &t.bodies)
+        let outfits = r.town.iter().flat_map(|t| &t.outfits);
+        let ids: BTreeSet<&String> = outfits.flat_map(|o| o.models()).collect();
+        let folk: Vec<&Listed> = ids
+            .into_iter()
             .filter_map(|id| files.index().of(id))
             .collect();
         if !folk.is_empty() {
             place["folk"] = json!(folk);
+        }
+        if r.town.as_ref().is_ok_and(|t| !t.named.is_empty()) {
+            place["people"] = json!(true);
         }
         (place, findings::see(id, &r))
     })?;
@@ -63,6 +69,24 @@ pub fn pack(atlas: &Path, to: &Path) -> Result<(), String> {
         for file in once(&m.file).chain(m.light.as_ref().map(|l| &l.file)) {
             carry(atlas, to, &format!("{MADE}/{file}"))?;
         }
+    }
+    for (id, place) in &places {
+        if place["ready"] == true {
+            let homes = files.folk().places.iter();
+            let within = homes.filter(|h| h.within.as_ref() == Some(id));
+            let here: Vec<&str> = once(id.as_str())
+                .chain(within.map(|h| h.id.as_str()))
+                .collect();
+            let roster = files.roster().of(&here);
+            if place["people"] == true {
+                let folder = to.join(PEOPLE);
+                fs::create_dir_all(&folder).map_err(|e| format!("{PEOPLE}: {e}"))?;
+                write(&folder, &format!("{id}.json"), &json!(roster))?;
+            }
+        }
+    }
+    for file in files.list("people/profiles") {
+        carry(atlas, to, &file)?;
     }
     carry(atlas, to, "drafts/scenery.json")?;
     carry(atlas, to, "drafts/pixel.json")?;
@@ -106,6 +130,7 @@ pub fn pack(atlas: &Path, to: &Path) -> Result<(), String> {
         "rows": files.rows(),
         "creatures": files.creatures(),
         "folk": files.folk(),
+        "faces": files.faces(),
         "metres_per_pixel": world.metres_per_pixel(),
     });
     write(to, "country.json", &country)?;

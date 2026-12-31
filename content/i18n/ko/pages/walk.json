@@ -39,10 +39,6 @@
   "en": "Up <kbd class=\"with-keys\">Space</kbd>",
   "t": "위로 <kbd class=\"with-keys\">Space</kbd>"
  },
- "550788d74f70": {
-  "en": "Sends about 1150 KB when you press it.",
-  "t": "누르면 약 1150 KB를 전송합니다."
- },
  "573dd2c2ed95": {
   "en": "Mouse",
   "t": "마우스"
@@ -50,6 +46,10 @@
  "6112da23d87f": {
   "en": "Walk through the towns of Vraki in first person, in your browser. Every street and house comes from the maps of Vraki Atlas.",
   "t": "브라우저에서 브라키의 도시를 1인칭으로 걸어 보세요. 모든 거리와 집은 Vraki Atlas의 지도에서 옵니다."
+ },
+ "62a79d503711": {
+  "en": "Sends about 1420 KB when you press it.",
+  "t": "누르면 약 1420 KB를 전송합니다."
  },
  "62d577ec133d": {
   "en": "Up, on the Big Winga",

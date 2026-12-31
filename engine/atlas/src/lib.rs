@@ -8,12 +8,14 @@
 
 mod creatures;
 mod daylight;
+mod faces;
 mod folk;
 mod houses;
 mod layout;
 mod looks;
 mod models;
 mod roads;
+mod roster;
 mod scenery;
 mod seasons;
 mod shops;
@@ -25,14 +27,18 @@ mod world;
 
 pub use creatures::{Creature, Creatures, Hinge, Pose};
 pub use daylight::{Calendar, Heavens, Seen, Sky};
+pub use faces::Faces;
 pub use folk::{
-    Both, Colours, Duty, Figure, Folk, Guard, Home, Post, Race, Rounds, Someone, Stock, colour,
+    Both, Colours, Duty, Figure, Folk, Guard, Hold, Holds, Home, Post, Race, Rounds, Stock, colour,
 };
 pub use houses::{Habits, Houses, Where};
 pub use layout::{Exit, Frame, Layout, Origin, Part, Roads, Shape, Space, Spot, Surface, Told};
 pub use looks::{Look, Looks, Quarters};
 pub use models::{Body, Corner, Index, Light, Listed, Model, Placed, Row, Rows, Things, Word};
 pub use roads::{End, OffRoad, Path, Paths, Stage, TravelRules};
+pub use roster::{
+    Haunt, Looks as Appearance, On, Resident, Residents, Roster, Someone, Wear, Worn,
+};
 pub use scenery::{Scenery, is_wet};
 pub use seasons::{Season, Seasons, Turn};
 pub use shops::{Colour, Front, Shop, Shops};

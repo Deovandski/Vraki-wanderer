@@ -5,12 +5,13 @@ mod debug;
 mod gl;
 
 use atlas::{
-    Calendar, Climate, Creatures, Folk, Ground, Houses, Layout, Listed, Looks, Model, Rows,
-    Scenery, Season, Seasons, Shops, Sides, Sky, Sort, Things, Turn, View, Weather, Weathers, Wind,
+    Calendar, Climate, Creatures, Faces, Folk, Ground, Houses, Layout, Listed, Looks, Model,
+    Roster, Rows, Scenery, Season, Seasons, Shops, Sides, Sky, Sort, Things, Turn, View, Weather,
+    Weathers, Wind,
 };
 use gl::GlPainter;
 use look::{
-    Air, Bodies, Body, Camera, Dress, LINES, Light, Mesh, Myself, Ridden, Roofs, Scene, Watching,
+    Air, Bodies, Camera, Dress, LINES, Light, Mesh, Myself, Ridden, Roofs, Scene, Watching,
     textures,
 };
 use serde_json::json;
@@ -97,6 +98,8 @@ struct Heavens {
     creatures: Creatures,
     /// Who lives where (`models/made/folk.json`).
     folk: Folk,
+    /// What the light models of its people lack.
+    faces: Faces,
     metres_per_pixel: f64,
     weathers: Weathers,
     ground: Ground,
@@ -151,11 +154,12 @@ impl Wanderer {
                 rows: std::mem::take(&mut heavens.rows),
                 creatures: std::mem::take(&mut heavens.creatures),
                 folk: std::mem::take(&mut heavens.folk),
+                roster: Roster::default(),
                 models: HashMap::new(),
             },
+            bodies: Bodies::new(std::mem::take(&mut heavens.faces)),
             heavens,
             scene: None,
-            bodies: Bodies::new(),
             view: None,
             walker: Walker::new([0.0, 0.0], 0.0),
             ride: None,
@@ -196,17 +200,21 @@ impl Wanderer {
         Ok(())
     }
 
-    /// Takes the light model of one of the people, whenever it comes: until then they are this engine's own humans.
+    /// Takes the light model of one of the people, or of something that they wear, whenever it comes: until all of theirs are
+    /// there, somebody is one of this engine's own humans.
     pub fn meet(&mut self, id: &str, light: &[u8]) -> Result<(), JsValue> {
-        let Some(figure) = self.country.folk.body(id) else {
-            return Ok(());
-        };
         let model = Model::read(id, light).map_err(words)?;
-        let body = Arc::new(Body::of(&model, figure));
-        self.bodies.insert(id.into(), body);
+        let figure = self.country.folk.body(id).cloned();
+        self.bodies.add(id, model, figure);
         if let Some(scene) = &mut self.scene {
             scene.meet(&self.bodies);
         }
+        Ok(())
+    }
+
+    /// Takes whom one can know by name in the next town, and what its people wear: its file of `people/towns/`.
+    pub fn know(&mut self, roster: &str) -> Result<(), JsValue> {
+        self.country.roster = Roster::read("people/towns", roster).map_err(words)?;
         Ok(())
     }
 
@@ -429,8 +437,10 @@ impl Wanderer {
         let steed = me.ridden.and_then(|_| self.steed());
         let from = self.sees_from();
         let today = self.date().floor() as i64;
+        let date = self.heavens.calendar.month(self.date());
         if let Some(scene) = &mut self.scene {
             scene.town.today = today;
+            scene.town.date = date;
         }
         let people = self.people();
         let stings = self.stings();
@@ -491,7 +501,7 @@ impl Wanderer {
     }
 
     /// Those in the picture whom one can know by name, the nearest first, a line each: id, name, where the top of their
-    /// head is from the left and from the top, where their feet are, all from 0 to 1, and how far away they are in metres.
+    /// head is from the left and from the top, where their feet are, all from 0 to 1, how far away they are in metres, and 1 for those of the World Lore or 0 for whom the Atlas made up.
     pub fn known(&self) -> String {
         let Some(scene) = self.scene.as_ref().filter(|s| !s.town.named.is_empty()) else {
             return String::new();
@@ -502,8 +512,11 @@ impl Wanderer {
             let (x, y) = ((k.head[0] + 1.0) / 2.0, (1.0 - k.head[1]) / 2.0);
             let feet = (1.0 - k.feet) / 2.0;
             format!(
-                "{}\t{}\t{x:.4}\t{y:.4}\t{feet:.4}\t{:.1}",
-                named.id, named.name, k.far
+                "{}\t{}\t{x:.4}\t{y:.4}\t{feet:.4}\t{:.1}\t{}",
+                named.id,
+                named.name,
+                k.far,
+                u8::from(named.lore)
             )
         };
         all.into_iter().map(line).collect::<Vec<_>>().join("\n")

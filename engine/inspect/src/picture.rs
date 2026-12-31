@@ -21,12 +21,32 @@ pub enum From<'a> {
     Spot([f32; 3]),
 }
 
+fn env_or(name: &str, usual: f32) -> f32 {
+    let said = std::env::var(name).ok();
+    said.and_then(|v| v.parse().ok()).unwrap_or(usual)
+}
+
 /// Paints one town into a file.
 pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), String> {
     let files = Files::open(folder)?;
-    let town = files.raise(id)?;
+    let mut town = files.raise(id)?;
+    // MONTH, from 0, is for those who are somewhere only for some days.
+    town.date = [env_or("MONTH", 0.0) as i32, 1];
     let ([x, z], yaw) = match from {
         From::Start => town.start,
+        // `who/<id>`: before somebody with a name, a few steps away.
+        From::Door(door) if door.starts_with("who/") => {
+            let who = &door[4..];
+            let (p, _) = town
+                .find(who, env_or("SECONDS", 0.0).into(), env_or("HOUR", 12.0))
+                .ok_or(format!("{who} isn't in {id} now"))?;
+            let far = |far: f32| [0, 1].map(|k| p.at[k] + p.way[k] * far);
+            let steps = [env_or("NEAR", 1.4), 1.0];
+            let clear = steps.into_iter().map(far);
+            let mut clear = clear.filter(|q| town.push_out(*q, 0.2).is_none());
+            let at = clear.next().unwrap_or(far(1.0));
+            (at, (-p.way[0]).atan2(p.way[1]))
+        }
         From::Door(door) => town
             .visit(door)
             .or_else(|| town.arrive(door))
@@ -34,12 +54,7 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
             .ok_or(format!("{id} has no way in by {door}"))?,
         From::Spot([x, z, yaw]) => ([x, z], yaw.to_radians()),
     };
-    let env = |name: &str, usual: f32| {
-        std::env::var(name)
-            .ok()
-            .and_then(|v| v.parse().ok())
-            .unwrap_or(usual)
-    };
+    let env = env_or;
     let up = town.height([x, z]);
     let here = [x, z];
     let [x, z] = town.sees_from([x, z].map(f64::from)).map(|v| v as f32);

@@ -21,6 +21,7 @@ fn town(id: &str) -> Town {
         shops: Shops::read("shops", &read("shops/shops.json")).unwrap(),
         rows: Rows::read("rows", &read("models/made/street-lamps.json")).unwrap(),
         folk: atlas::Folk::read("folk", &read("models/made/folk.json")).unwrap(),
+        roster: atlas::Roster::read("roster", &read("models/made/roster.json")).unwrap(),
         creatures: Creatures::read("creatures", &read("models/creatures.json")).unwrap(),
         things: HashMap::new(),
         models: HashMap::new(),

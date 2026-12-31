@@ -50,7 +50,7 @@ pub struct Scene {
     pub town: Town,
     /// Is it night outside? One sees that through the windows of a room.
     pub dark: bool,
-    /// What is loaded of the town's [`Town::bodies`], in the same order.
+    /// What is loaded of the town's [`Town::outfits`], in the same order.
     pub bodies: Vec<Option<Arc<Body>>>,
     squares: BTreeMap<Square, Vec<u32>>,
     /// The things that the Atlas has a model of. Each is on its own, for it is painted in one way or another.
@@ -65,10 +65,14 @@ pub struct Scene {
 }
 
 impl Scene {
-    /// Takes the bodies of its people out of all that are loaded.
+    /// Dresses its people in what is loaded. Those whose models came earlier stay as they are.
     pub fn meet(&mut self, known: &Bodies) {
-        let all = self.town.bodies.iter();
-        self.bodies = all.map(|id| known.get(id).cloned()).collect();
+        self.bodies.resize(self.town.outfits.len(), None);
+        for (outfit, body) in self.town.outfits.iter().zip(&mut self.bodies) {
+            if body.is_none() {
+                *body = known.dress(outfit).map(Arc::new);
+            }
+        }
     }
 
     /// Sorts a town's things into squares.

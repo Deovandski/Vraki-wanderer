@@ -1,7 +1,7 @@
 // The names over those whom one can know, and the window with what is known about them. The engine says who is in sight
 // (`known`), and the Atlas who they are.
 import { t } from '../i18n.ts'; // with its ending, for tools/engine-test.ts
-import type { Profile, Section } from './profiles';
+import type { Fact, Profile, Section } from './profiles';
 
 interface Parts { tags: HTMLElement; view: HTMLElement; dialog: HTMLDialogElement; title: HTMLElement; about: HTMLElement }
 interface Hooks {
@@ -10,7 +10,7 @@ interface Hooks {
   /** The walk stops for the window. */
   before: () => void;
 }
-interface Seen { id: string; name: string; x: number; top: number; feet: number; far: number }
+interface Seen { id: string; name: string; x: number; top: number; feet: number; far: number; /** Are they of the World Lore? */ lore: boolean }
 
 /** So many names at once are enough to read. */
 const MOST = 6;
@@ -31,13 +31,16 @@ export class Names {
   /** Puts the names where the engine says that their owners are: once a picture. */
   show(known: string): void {
     if (!known && !this.seen.length) return;
-    this.seen = known.split('\n').filter(Boolean).slice(0, MOST).map((line) => {
-      const [id, name, x, top, feet, far] = line.split('\t');
-      return { id, name, x: Number(x), top: Number(top), feet: Number(feet), far: Number(far) };
+    this.seen = known.split('\n').filter(Boolean).map((line) => {
+      const [id, name, x, top, feet, far, lore] = line.split('\t');
+      return { id, name, x: Number(x), top: Number(top), feet: Number(feet), far: Number(far), lore: lore === '1' };
     });
     const looked = this.looked();
-    for (const [id, tag] of this.tags) if (!this.seen.some((s) => s.id === id)) { tag.remove(); this.tags.delete(id); }
-    for (const s of this.seen) {
+    // Those of the novels have their names over them. Of everybody else one learns it by looking at them.
+    const shown = this.seen.filter((s) => s.lore).slice(0, MOST);
+    if (looked && !shown.includes(looked)) shown.push(looked);
+    for (const [id, tag] of this.tags) if (!shown.some((s) => s.id === id)) { tag.remove(); this.tags.delete(id); }
+    for (const s of shown) {
       const tag = this.tags.get(s.id) ?? this.tag(s);
       tag.style.left = `${(s.x * 100).toFixed(2)}%`;
       tag.style.top = `${(Math.max(0.04, s.top) * 100).toFixed(2)}%`;
@@ -101,16 +104,13 @@ export class Names {
 
   private fill(p: Profile): void {
     if (p.name) this.el.title.textContent = p.name;
-    this.el.about.lang = p.lang;
-    this.el.about.dir = p.lang === 'ar' ? 'rtl' : 'ltr';
-    const parts: HTMLElement[] = p.about.map((a) => words('p', a));
+    const parts: HTMLElement[] = p.about.map((a) => said('p', a));
     parts.push(...p.sections.filter((s) => !s.spoils).flatMap(section));
     // What gives the story away stays closed until somebody opens it.
     const spoils = p.sections.filter((s) => s.spoils);
     if (spoils.length) {
-      const [closed, open] = [document.createElement('details'), words('summary', t('spoils'))];
-      [open.lang, open.dir] = [document.documentElement.lang, document.documentElement.dir || 'ltr'];
-      closed.append(open, ...spoils.flatMap(section));
+      const closed = document.createElement('details');
+      closed.append(words('summary', t('spoils')), ...spoils.flatMap(section));
       parts.push(closed);
     }
     if (!parts.length) parts.push(words('p', t('nothing-known')));
@@ -125,11 +125,18 @@ function words(tag: string, says: string): HTMLElement {
   return el;
 }
 
+/** Somebody's words, in the language that they are in: some aren't translated yet. */
+function said(tag: string, f: Fact): HTMLElement {
+  const el = words(tag, f.says);
+  if (f.lang !== document.documentElement.lang) [el.lang, el.dir] = [f.lang, f.lang === 'ar' ? 'rtl' : 'ltr'];
+  return el;
+}
+
 /** Facts with a name are a list of names and what they are, and the others are lines. */
 function section(s: Section): HTMLElement[] {
   const [named, lines] = [document.createElement('dl'), document.createElement('ul')];
   for (const f of s.facts) {
-    if (f.name) named.append(words('dt', f.name), words('dd', f.says)); else lines.append(words('li', f.says));
+    if (f.name) named.append(said('dt', { ...f, says: f.name }), said('dd', f)); else lines.append(said('li', f));
   }
-  return [words('h3', s.title), named, lines].filter((el) => el.tagName === 'H3' ? s.title : el.childElementCount);
+  return [lines, named].filter((el) => el.childElementCount);
 }

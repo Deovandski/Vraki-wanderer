@@ -32,6 +32,7 @@ fn raise_all() -> Vec<Town> {
         shops: Shops::read("shops", &text("shops/shops.json")).unwrap(),
         rows: Rows::read("rows", &text("models/made/street-lamps.json")).unwrap(),
         folk: atlas::Folk::read("folk", &text("models/made/folk.json")).unwrap(),
+        roster: atlas::Roster::read("roster", &text("models/made/roster.json")).unwrap(),
         creatures: Creatures::read("creatures", &text("models/creatures.json")).unwrap(),
         things: HashMap::new(),
         models: HashMap::new(),
@@ -405,4 +406,30 @@ fn every_inn_has_its_name_over_the_door() {
         }
     }
     assert!(inns >= 51, "{inns}");
+}
+
+/// The Atlas says where everybody of the World Lore is, and by day one finds them there.
+#[test]
+fn nobody_is_lost() {
+    let roster = atlas::Roster::read("roster", &read("models/made/roster.json").unwrap()).unwrap();
+    let mut met = std::collections::HashSet::new();
+    for town in raise_all() {
+        let named = roster.named.iter().filter(|s| s.looks.model.is_some());
+        for one in named {
+            let mut haunts = one.haunts.iter();
+            let holds = |h: &&atlas::Haunt| h.holds(roster.year, town.date, 12.0);
+            // Whoever is in two places at noon is where the hours say.
+            let timed = haunts.clone().find(|h| h.hours.is_some() && holds(h));
+            let now = timed.or_else(|| haunts.find(|h| h.point.is_some() && holds(h)));
+            if now.is_some_and(|h| h.place == town.id) {
+                // Whoever walks is behind something for a moment.
+                let found = (0..30u8).find_map(|n| town.find(&one.id, f64::from(n), 12.0));
+                assert!(found.is_some(), "{} isn't in {}", one.id, town.id);
+            }
+            if town.find(&one.id, 0.0, 12.0).is_some() {
+                met.insert(one.id.clone());
+            }
+        }
+    }
+    assert!(met.len() >= 50, "one meets {} of them at noon", met.len());
 }

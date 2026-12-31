@@ -1,4 +1,4 @@
-//! Somebody as a model of the Atlas: one of the other races, or a guard.
+//! Somebody as a model of the Atlas, with everything that they have on.
 //!
 //! The Atlas says what they look like, where the model bends and which of its paints somebody has in a colour of their own
 //! (`bodies` in `models/made/folk.json`). This file makes it go: legs and arms swing, knees and elbows bend, and it is as
@@ -9,11 +9,11 @@
 
 use crate::mesh::paint_of;
 use crate::{Camera, Layer, Mesh, Vertex};
-use atlas::{Corner, Figure, Model};
+use atlas::{Corner, Faces, Figure, Hold, Model, On};
 use std::collections::HashMap;
 use std::f32::consts::{PI, TAU};
 use std::sync::Arc;
-use town::{Guise, PAINTS, Person};
+use town::{Dye, Garment, Guise, Outfit, PAINTS, Person};
 
 /// Within so many metres one sees the whole model, and up to so many a few boxes for each limb.
 const WHOLE: f32 = 13.0;
@@ -101,9 +101,20 @@ struct Piece {
     hangs: Vec<usize>,
 }
 
+/// What somebody has in their hand. It stays upright, however the arm swings.
+#[derive(Debug, Clone)]
+struct Tool {
+    /// The spot of the hand, and the joints that it hangs on.
+    at: [f32; 3],
+    hangs: Vec<usize>,
+    whole: Vec<Spot>,
+    few: Vec<Spot>,
+}
+
 /// A model that can walk.
 #[derive(Debug, Clone)]
 pub struct Body {
+    tools: Vec<Tool>,
     joints: Vec<Joint>,
     whole: Vec<Piece>,
     limbs: Vec<Piece>,
@@ -113,31 +124,132 @@ pub struct Body {
     high: f32,
 }
 
-/// The bodies that are loaded, by the ids of their models.
-pub type Bodies = HashMap<String, Arc<Body>>;
+/// The models of people that are loaded, by their ids: bodies with how they move, and what goes on them.
+#[derive(Debug, Clone, Default)]
+pub struct Bodies {
+    models: HashMap<String, (Model, Option<Figure>)>,
+    /// What the light models lack.
+    faces: Faces,
+}
+
+impl Bodies {
+    /// Nobody yet. `faces` is what the light models lack.
+    pub fn new(faces: Faces) -> Bodies {
+        Bodies {
+            models: HashMap::new(),
+            faces,
+        }
+    }
+
+    /// Takes one more. `figure` is how a body moves.
+    pub fn add(&mut self, id: &str, mut model: Model, figure: Option<Figure>) {
+        self.faces.give(id, &mut model);
+        self.models.insert(id.into(), (model, figure));
+    }
+
+    /// Somebody with everything on. Nothing until all of its models are there.
+    pub(crate) fn dress(&self, outfit: &Outfit) -> Option<Body> {
+        let (model, figure) = self.models.get(&outfit.model)?;
+        let wears = outfit.wears.iter();
+        let wears = wears.map(|w| Some((w, &self.models.get(&w.model)?.0)));
+        let wears: Option<Vec<_>> = wears.collect();
+        Some(Body::of(model, figure.as_ref()?, outfit, &wears?))
+    }
+}
+
+/// Some corners of a model, and the joints that they hang on.
+type Hung = (Vec<Spot>, Vec<usize>);
+
+/// Something that somebody has on, with its zero at a spot of the body.
+fn garment(garment: &Garment, model: &Model, at: [f32; 3], wide: f32) -> Vec<Spot> {
+    let dyes: Vec<Option<Dye>> = model
+        .paints
+        .iter()
+        .map(|p| garment.paints.iter().find(|(id, _)| id == p).map(|d| d.1))
+        .collect();
+    model
+        .corners
+        .iter()
+        .map(|c| {
+            let mut s = spot(c, &[]);
+            s.at = [
+                at[0] + c.at[0] * wide,
+                at[1] + c.at[1],
+                at[2] + c.at[2] * wide,
+            ];
+            match dyes.get(usize::from(c.paint)).copied().flatten() {
+                Some(Dye::Of(colour)) => s.colour = colour,
+                Some(Dye::Own(n)) => s.own = Some((n, 1.0)),
+                None => {}
+            }
+            s
+        })
+        .collect()
+}
 
 impl Body {
-    /// Takes a model apart, as the Atlas says that it bends.
-    pub fn of(model: &Model, figure: &Figure) -> Body {
+    /// Takes a model apart, as the Atlas says that it bends, and puts on what it has on.
+    fn of(model: &Model, figure: &Figure, outfit: &Outfit, wears: &[(&Garment, &Model)]) -> Body {
         let mut hinges: Vec<_> = figure.joints.iter().collect();
         // The longest first: whoever hangs on an elbow hangs on it before the shoulder.
         hinges.sort_by_key(|h| std::cmp::Reverse(h.parts.len()));
-        let joints = hinges.iter().map(|h| Joint::of(&h.parts, h.at)).collect();
+        let deep = |[x, y, z]: [f32; 3]| [x, y, z * outfit.wide];
+        let joints = hinges
+            .iter()
+            .map(|h| Joint::of(&h.parts, deep(h.at)))
+            .collect();
         let owns = owners(model, figure);
-        let mut whole: Vec<Piece> = vec![];
+        let hung = |id: &str| -> Vec<usize> {
+            let hangs = hinges.iter().enumerate();
+            let hangs = hangs.filter(|(_, h)| id.starts_with(&h.parts));
+            hangs.map(|(n, _)| n).collect()
+        };
+        let mut all: Vec<Hung> = vec![];
         let ends = model.parts.iter().skip(1).map(|(_, n)| *n);
         let ends = ends.chain([model.corners.len()]);
         for ((id, from), to) in model.parts.iter().zip(ends) {
-            let hangs = hinges.iter().enumerate();
-            let hangs = hangs.filter(|(_, h)| id.starts_with(&h.parts));
-            let hangs: Vec<usize> = hangs.map(|(n, _)| n).collect();
+            if outfit.hides.iter().any(|h| id.starts_with(h)) {
+                continue;
+            }
             let spots = model.corners[*from..to].iter().map(|c| spot(c, &owns));
+            all.push((spots.collect(), hung(id)));
+        }
+        let mut tools = vec![];
+        let nowhere = Hold {
+            at: [0.0; 3],
+            wide: 1.0,
+        };
+        let holds = figure.holds.as_ref();
+        let [head, hand] = [holds.map(|h| &h.head), holds.map(|h| &h.hand)];
+        let [head, hand] = [head, hand].map(|h| h.unwrap_or(&nowhere));
+        for (what, model) in wears {
+            match what.on {
+                On::Head => all.push((garment(what, model, head.at, head.wide), hung("head"))),
+                On::Body => all.push((garment(what, model, nowhere.at, nowhere.wide), vec![])),
+                On::Hand => {
+                    let whole = garment(what, model, nowhere.at, hand.wide);
+                    tools.push(Tool {
+                        at: [
+                            hand.at[0] * outfit.wide,
+                            hand.at[1],
+                            hand.at[2] * outfit.wide,
+                        ],
+                        hangs: hung("arm-east-lower"),
+                        few: boxes(&whole, 3),
+                        whole,
+                    });
+                }
+            }
+        }
+        let mut whole: Vec<Piece> = vec![];
+        for (mut spots, hangs) in all {
+            for s in &mut spots {
+                s.at[0] *= outfit.wide;
+                s.at[2] *= outfit.wide;
+            }
             match whole.iter_mut().find(|p| p.hangs == hangs) {
                 Some(p) => p.spots.extend(spots),
-                None => whole.push(Piece {
-                    spots: spots.collect(),
-                    hangs,
-                }),
+                None => whole.push(Piece { spots, hangs }),
             }
         }
         // From far away an arm is one box, however it bends.
@@ -176,6 +288,7 @@ impl Body {
             }
         }
         Body {
+            tools,
             feet,
             joints,
             limbs: boxed(&whole, 4),
@@ -312,7 +425,7 @@ fn put(out: &mut Vec<Spot>, paint: &Spot, [x0, y0, z0]: [f32; 3], [x1, y1, z1]: 
 pub struct Watching<'a> {
     /// The camera.
     pub camera: &'a Camera,
-    /// What is loaded of the town's [`town::Town::bodies`], in the same order.
+    /// What is loaded of the town's [`town::Town::outfits`], in the same order.
     pub bodies: &'a [Option<Arc<Body>>],
 }
 
@@ -344,12 +457,27 @@ impl Mesh {
                 g if g < LIMBS => &body.limbs,
                 _ => &body.few,
             };
-            self.body(body, pieces, p, up, &guise);
+            // Nobody takes a shovel to the inn.
+            let tools: Vec<&[Spot]> = match gone {
+                _ if p.stays && p.build.who.is_none() => vec![],
+                g if g < WHOLE => body.tools.iter().map(|t| &t.whole[..]).collect(),
+                g if g < LIMBS => body.tools.iter().map(|t| &t.few[..]).collect(),
+                _ => vec![],
+            };
+            self.body(body, pieces, &tools, p, up, &guise);
         }
         true
     }
 
-    fn body(&mut self, body: &Body, pieces: &[Piece], p: &Person, up: f32, guise: &Guise) {
+    fn body(
+        &mut self,
+        body: &Body,
+        pieces: &[Piece],
+        tools: &[&[Spot]],
+        p: &Person,
+        up: f32,
+        guise: &Guise,
+    ) {
         let size = p.build.high / body.high;
         let flies = p.build.lift > 0.0;
         let up = up + p.build.lift;
@@ -371,29 +499,37 @@ impl Mesh {
         let low = low.reduce(f32::min).filter(|_| !flies).unwrap_or(0.0);
         let up = up - low * size;
         let [a, b] = p.way;
+        let mut put = |v: &Spot, at: [f32; 3], [wx, wy, wz]: [f32; 3]| {
+            let [x, y, z] = at.map(|k| k * size);
+            // glTF has the front of a model at +z and its left side at +x.
+            let shade = 0.8 + 0.14 * wy + 0.06 * (wz * b - wx * a);
+            let own = v.own.and_then(|(n, light)| {
+                let c = guise.colours[usize::from(n)]?;
+                Some(c.map(|k| (f32::from(k) * light).min(255.0) as u8))
+            });
+            self.corners.push(Vertex {
+                at: [p.at[0] + a * z + b * x, up + y, p.at[1] + b * z - a * x],
+                uv: [v.at[0] + v.at[2], v.at[1]].map(|k| k / 1.5),
+                side: 0.0,
+                layer: if v.glows { Layer::Glow } else { Layer::Grain }.index() as u8,
+                shade: if v.glows { 1.0 } else { shade.clamp(0.5, 1.0) },
+                paint: paint_of(own.unwrap_or(v.colour)),
+            });
+        };
         for piece in pieces {
             for v in &piece.spots {
-                let [x, y, z] = turned(&piece.hangs, v.at);
                 let [wx, mut wy, mut wz] = v.way;
                 for n in &piece.hangs {
                     let (_, (s, c)) = turns[*n];
                     (wy, wz) = (wy * c + wz * s, wz * c - wy * s);
                 }
-                let [x, y, z] = [x, y, z].map(|k| k * size);
-                // glTF has the front of a model at +z and its left side at +x.
-                let shade = 0.8 + 0.14 * wy + 0.06 * (wz * b - wx * a);
-                let own = v.own.and_then(|(n, light)| {
-                    let c = guise.colours[usize::from(n)]?;
-                    Some(c.map(|k| (f32::from(k) * light).min(255.0) as u8))
-                });
-                self.corners.push(Vertex {
-                    at: [p.at[0] + a * z + b * x, up + y, p.at[1] + b * z - a * x],
-                    uv: [v.at[0] + v.at[2], v.at[1]].map(|k| k / 1.5),
-                    side: 0.0,
-                    layer: if v.glows { Layer::Glow } else { Layer::Grain }.index() as u8,
-                    shade: if v.glows { 1.0 } else { shade.clamp(0.5, 1.0) },
-                    paint: paint_of(own.unwrap_or(v.colour)),
-                });
+                put(v, turned(&piece.hangs, v.at), [wx, wy, wz]);
+            }
+        }
+        for (tool, spots) in body.tools.iter().zip(tools) {
+            let hand = turned(&tool.hangs, tool.at);
+            for v in *spots {
+                put(v, [0, 1, 2].map(|k| hand[k] + v.at[k]), v.way);
             }
         }
     }
@@ -415,8 +551,22 @@ mod tests {
     }
 
     fn body(folk: &Folk, id: &str) -> Arc<Body> {
-        let model = Model::read(id, &made(&format!("{id}.light.glb"))).unwrap();
-        Arc::new(Body::of(&model, folk.body(id).unwrap()))
+        let outfit = Outfit {
+            model: id.into(),
+            wide: 1.0,
+            hides: vec![],
+            wears: vec![],
+        };
+        dressed(folk, &outfit)
+    }
+
+    fn dressed(folk: &Folk, outfit: &Outfit) -> Arc<Body> {
+        let mut all = Bodies::default();
+        for id in outfit.models() {
+            let model = Model::read(id, &made(&format!("{id}.light.glb"))).unwrap();
+            all.add(id, model, folk.body(id).cloned());
+        }
+        Arc::new(all.dress(outfit).unwrap())
     }
 
     const RED: [u8; 3] = [255, 0, 0];
@@ -501,7 +651,7 @@ mod tests {
             let (near, street, far) = (count(5.0), count(30.0), count(90.0));
             let id = &figure.model;
             assert!(
-                near > 700 && street <= 260 && far <= 90,
+                near > 600 && street <= 260 && far <= 90,
                 "{id}: {near} {street} {far}"
             );
         }
@@ -525,6 +675,61 @@ mod tests {
                 .count();
             assert!(red * 20 > mesh.corners.len(), "{red} corners at {far}");
         }
+    }
+
+    #[test]
+    fn somebody_wears_a_hat_and_holds_a_shovel_upright() {
+        let folk = folk();
+        let wear = |model: &str, on, paint: &str, dye| Garment {
+            model: model.into(),
+            on,
+            paints: vec![(paint.into(), dye)],
+        };
+        const BLUE: [u8; 3] = [0, 0, 255];
+        let bare = Outfit {
+            model: "human-sanbi-man".into(),
+            wide: 1.0,
+            hides: ["head-hair", "head-fringe", "head-lock"]
+                .map(String::from)
+                .into(),
+            wears: vec![],
+        };
+        let full = Outfit {
+            wears: vec![
+                wear("hair-short", On::Head, "hair", Dye::Own(3)),
+                wear("hat-straw", On::Head, "hat", Dye::Of(BLUE)),
+                wear("tool-shovel", On::Hand, "", Dye::Own(0)),
+            ],
+            ..bare.clone()
+        };
+        let [bare, full] = [bare, full].map(|o| dressed(&folk, &o));
+        let of = |mesh: &Mesh, colour| {
+            let mut heights: Vec<f32> = vec![];
+            let mine = mesh.corners.iter().filter(|c| c.paint == paint_of(colour));
+            heights.extend(mine.map(|c| c.at[1]));
+            heights
+        };
+        let near = seen(&full, 5.0, Some(0.25));
+        // The hat is on the head, and the hair under it has its owner's colour.
+        let hat = of(&near, BLUE);
+        assert!(!hat.is_empty() && hat.iter().all(|h| *h > 2.3), "{hat:?}");
+        assert!(of(&near, RED).len() > of(&seen(&bare, 5.0, Some(0.25)), RED).len());
+        // The hand goes to and fro, and what is in it doesn't lean.
+        let lean = |steps| {
+            let [with, without] = [&full, &bare].map(|b| ends(&seen(b, 5.0, steps), 1)[1]);
+            with - without
+        };
+        assert!((lean(Some(0.25)) - lean(None)).abs() < 0.15);
+        // Whoever stands at a counter has their hands free.
+        let there = full.tools.iter().map(|t| t.whole.len()).sum::<usize>();
+        assert!(there > 0 && bare.tools.is_empty());
+        let count = |far| seen(&full, far, None).triangles();
+        assert!(
+            count(30.0) <= 320 && count(90.0) <= 90,
+            "{} {}",
+            count(30.0),
+            count(90.0)
+        );
     }
 
     #[test]

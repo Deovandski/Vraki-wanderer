@@ -1,12 +1,14 @@
 // The engine and the Atlas's files, fetched when somebody asks to walk. What the engine can do is in
 // engine/web/src/lib.rs; this file only says the same in TypeScript.
 
-import { read, type Profile } from './profiles';
+import { known } from '../i18n';
+import { made, read, type English, type Profile, type Resident, type Told } from './profiles';
 import type { Waypoint } from './waypoints';
 
 export interface Wanderer {
   bring(listed: string, model: Uint8Array, light: Uint8Array | undefined): void;
   meet(id: string, light: Uint8Array): void;
+  know(roster: string): void;
   open(layout: string, view: string | undefined, door: string | undefined, now: () => number): void;
   repaint(canvas: HTMLCanvasElement, webgl: boolean): void;
   resize(width: number): void;
@@ -49,7 +51,7 @@ interface Module {
 /** A place of the Atlas: public/world/places.json, written by engine/inspect/src/pack.rs. */
 export interface Place {
   id: string; ready: boolean; name?: string | null; kind?: string; at?: [number, number];
-  picture?: boolean; models?: Model[]; folk?: Model[]; leads?: string[]; why?: string;
+  picture?: boolean; models?: Model[]; folk?: Model[]; /** Has it a file of its people? */ people?: boolean; leads?: string[]; why?: string;
 }
 /** One of the Atlas's 3D models, as models/made/index.json has it. The engine reads the rest of it. */
 export interface Model { id: string; file: string; light?: { file: string } }
@@ -68,13 +70,21 @@ export interface Days { places: string[]; days: number[][] }
 export type Shape = [listed: string, model: Uint8Array, light: Uint8Array | undefined];
 
 /** What a town is raised from, and its picture for the map. */
-export interface TownFiles { layout: string; view?: string; picture?: ImageBitmap; models: Shape[] }
+export interface TownFiles { layout: string; view?: string; picture?: ImageBitmap; models: Shape[]; people: string }
+
+/** Whom one can know by name in a town: public/world/people/towns/. The engine reads the rest of it. */
+interface Roster { year: number; places: { people: Resident[] }[] }
+const NOBODY = '{"format": 1, "year": 0}';
 
 export class Library {
   private base: string;
   private version: string;
   /** The models that the engine was given. */
   private has = new Set<string>();
+  /** The people of the last town. */
+  private people = NOBODY;
+  /** What was fetched of the profiles, by language. */
+  private told = new Map<string, Promise<unknown>>();
 
   /** `base` is the site's folder, `version` the Atlas's commit: a new copy gets new addresses, so no old file is mixed in. */
   constructor(base: string, version: string) {
@@ -100,13 +110,26 @@ export class Library {
 
   /** What the Atlas knows about somebody, in the page's language where it has that, or else in English. */
   profile = async (id: string): Promise<Profile> => {
+    const { year, places } = JSON.parse(this.people) as Roster;
+    const resident = places?.flatMap((p) => p.people).find((p) => `${p.region}-${p.who}` === id);
+    if (resident) return made(resident, year, known);
     const mine = document.documentElement.lang || 'en';
-    if (mine !== 'en') {
-      const answer = await fetch(`${this.base}/world/people/profiles/${mine}/${id}.json?v=${this.version}`);
-      if (answer.ok) return read(await answer.json(), mine);
-    }
-    return read(await (await this.get(`people/profiles/${id}.json`)).json(), 'en');
+    const [english, told] = await Promise.all([
+      this.profiles('en') as Promise<English>,
+      // A language that the Atlas doesn't have is no reason to show nothing.
+      mine === 'en' ? undefined : (this.profiles(mine) as Promise<Told>).catch(() => undefined),
+    ]);
+    const profile = read(id, english, told);
+    if (!profile) throw new Error(`${id}: no profile`);
+    return profile;
   };
+
+  private profiles(lang: string): Promise<unknown> {
+    const asked = this.told.get(lang) ?? this.get(`people/profiles/${lang}.json`).then((r) => r.json());
+    this.told.set(lang, asked);
+    asked.catch(() => this.told.delete(lang));
+    return asked;
+  }
 
   days = async (): Promise<Days> => (await this.get('days.json')).json() as Promise<Days>;
 
@@ -154,12 +177,14 @@ export class Library {
   };
 
   async town(place: Place): Promise<TownFiles> {
-    const [layout, view, picture, models] = await Promise.all([
+    const [layout, view, picture, models, people] = await Promise.all([
       this.text(`drafts/layouts/${place.id}.json`),
       place.picture ? this.text(`views/${place.id}.json`) : undefined,
       place.picture ? this.get(`views/pixel/${place.id}.png`).then((r) => r.blob()).then(createImageBitmap) : undefined,
       this.models(place),
+      place.people ? this.text(`people/towns/${place.id}.json`) : NOBODY,
     ]);
-    return { layout, view, picture, models };
+    this.people = people;
+    return { layout, view, picture, models, people };
   }
 }

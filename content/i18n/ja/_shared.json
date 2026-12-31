@@ -1,4 +1,8 @@
 {
+ "00040bab8a78": {
+  "en": "Work",
+  "t": "仕事"
+ },
  "00b7051632fd": {
   "en": "Share this page",
   "t": "このページを共有"
@@ -7,9 +11,29 @@
   "en": "Stairs down to %",
   "t": "%への下り階段"
  },
+ "040f06fd7740": {
+  "en": "content",
+  "t": "満ち足りている"
+ },
+ "043a3f84cd00": {
+  "en": "Street cleaner",
+  "t": "道の清掃員"
+ },
+ "049901e0b612": {
+  "en": "vengeful",
+  "t": "執念深い"
+ },
+ "055b9a4cd714": {
+  "en": "humble",
+  "t": "謙虚"
+ },
  "0569968210e0": {
   "en": "% days",
   "t": "%日"
+ },
+ "0646d81881a2": {
+  "en": "On the street",
+  "t": "路上で暮らす"
  },
  "069a4f426ead": {
   "en": "Drunk Step Bar",
@@ -19,9 +43,21 @@
   "en": "Same Hour Inn",
   "t": "同じ時刻の宿"
  },
+ "06d4da32e397": {
+  "en": "forgiving",
+  "t": "寛容"
+ },
+ "06d9b46880ca": {
+  "en": "stubborn",
+  "t": "頑固"
+ },
  "0719b738063c": {
   "en": "Ungady's factory",
   "t": "ウンガディの工場"
+ },
+ "0793b775d4fa": {
+  "en": "greedy",
+  "t": "欲張り"
  },
  "0858047f1a06": {
   "en": "Write to the Atlas",
@@ -39,6 +75,10 @@
   "en": "Previous photo",
   "t": "前の写真"
  },
+ "09d1158c4a7b": {
+  "en": "Diener",
+  "t": "遺体安置所の係"
+ },
  "09e83df7010b": {
   "en": "Main door",
   "t": "正門"
@@ -47,13 +87,33 @@
   "en": "Elevator to %",
   "t": "%へのエレベーター"
  },
+ "0b4b5ba7a870": {
+  "en": "gullible",
+  "t": "だまされやすい"
+ },
  "0bf69fd28269": {
   "en": "Down from the beds: %",
   "t": "ベッドのある階から下りる：%"
  },
+ "0d2564b23f03": {
+  "en": "Perfumer",
+  "t": "香水職人"
+ },
  "0d5cc7a695a9": {
   "en": "Combat School",
   "t": "戦闘学校"
+ },
+ "0f4d4213d6d9": {
+  "en": "proud",
+  "t": "誇り高い"
+ },
+ "0f7753941a45": {
+  "en": "Innkeeper",
+  "t": "宿屋の主人"
+ },
+ "1078cf414b26": {
+  "en": "lazy",
+  "t": "怠け者"
  },
  "123efa6f7762": {
   "en": "To-go restaurant",
@@ -67,13 +127,25 @@
   "en": "Workshop",
   "t": "工房"
  },
+ "147847d73ee8": {
+  "en": "Hunter",
+  "t": "狩人"
+ },
  "14e766384812": {
   "en": "Raising the town…",
   "t": "町を建てています…"
  },
+ "150ad3b8cb38": {
+  "en": "Travelling merchant",
+  "t": "旅商人"
+ },
  "15c61d430df1": {
   "en": "You’re using the installed app.",
   "t": "インストール済みのアプリで見ています。"
+ },
+ "15e0e04f84b2": {
+  "en": "Elevator hand",
+  "t": "昇降機の係"
  },
  "17c91a5dc28a": {
   "en": "Fishmonger",
@@ -107,6 +179,10 @@
   "en": "Glowing Harbor Inn",
   "t": "輝く港の宿"
  },
+ "224dde66bb79": {
+  "en": "hardworking",
+  "t": "働き者"
+ },
  "22fb76e46f64": {
   "en": "Travel",
   "t": "旅をする"
@@ -115,6 +191,22 @@
   "en": "Shaved Bagarisa",
   "t": "剃られたバガリサ"
  },
+ "243a2dc48e1f": {
+  "en": "Darfaries",
+  "t": "ダルファリエス"
+ },
+ "26d8adce8cfa": {
+  "en": "Paper crafter",
+  "t": "紙職人"
+ },
+ "26e333cd3a31": {
+  "en": "Waste manager",
+  "t": "ごみ処理の責任者"
+ },
+ "276c59d61c74": {
+  "en": "Construction worker",
+  "t": "建設作業員"
+ },
  "27a20898595d": {
   "en": "Inside %",
   "t": "%の中"
@@ -122,6 +214,10 @@
  "287412197565": {
   "en": "Redtree Processing Center",
   "t": "レッドツリー加工センター"
+ },
+ "29a73f35968b": {
+  "en": "Ore smelter",
+  "t": "製錬工"
  },
  "2c204edc595f": {
   "en": "Camping store",
@@ -135,9 +231,17 @@
   "en": "Spent Sapphire Hotel",
   "t": "使い果たしたサファイア・ホテル"
  },
+ "30b1b0fd7395": {
+  "en": "Aquamarine adventurer",
+  "t": "アクアマリンの冒険者"
+ },
  "31b05e0c12ab": {
   "en": "Debug screen <kbd class=\"with-keys\">F3</kbd>",
   "t": "デバッグ画面 <kbd class=\"with-keys\">F3</kbd>"
+ },
+ "32ed08835c99": {
+  "en": "Lumberjack",
+  "t": "木こり"
  },
  "34987d6f9d5f": {
   "en": "Nari Extraction Coordination Office",
@@ -187,6 +291,14 @@
   "en": "Tailor",
   "t": "仕立屋"
  },
+ "424fa43965bd": {
+  "en": "cold",
+  "t": "冷淡"
+ },
+ "443c7114ac67": {
+  "en": "Wooly herder manager",
+  "t": "ウーリー飼いの責任者"
+ },
  "451876f70268": {
   "en": "The Stamped Form Inn",
   "t": "判押し書類の宿"
@@ -203,9 +315,21 @@
   "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/Vraki-wanderer/#privacy\">Privacy</a>.",
   "t": "作者のオリジナルをもとに AI の支援で作られています：<a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/AI-DISCLOSURE.md\">AI に関する開示</a>。<a href=\"/Vraki-wanderer/#privacy\">プライバシー</a>。"
  },
+ "4afaaa009357": {
+  "en": "Local merchant",
+  "t": "地元の商人"
+ },
+ "4b003d9bc44c": {
+  "en": "Nari gel maker",
+  "t": "ナリジェル職人"
+ },
  "4c9c67fc6d7b": {
   "en": "Trail",
   "t": "小道"
+ },
+ "4d41730456f2": {
+  "en": "down-to-earth",
+  "t": "堅実"
  },
  "4e06b21f91e7": {
   "en": "Full screen <kbd class=\"with-keys\">Enter</kbd>",
@@ -227,6 +351,10 @@
   "en": "The spots are saved as a file.",
   "t": "地点をファイルに保存しました。"
  },
+ "53861851a146": {
+  "en": "honest",
+  "t": "正直"
+ },
  "5442e2b64fa0": {
   "en": "GitHub",
   "t": "GitHub"
@@ -247,6 +375,10 @@
   "en": "Market",
   "t": "市場"
  },
+ "56eae83c07b6": {
+  "en": "Salt maker",
+  "t": "塩職人"
+ },
  "5701b5f6feaa": {
   "en": "Gate",
   "t": "門"
@@ -262,6 +394,10 @@
  "5882f3a4f137": {
   "en": "Sanbi Fish Oil Extractor",
   "t": "サンビ魚油搾り場"
+ },
+ "59e7e507c185": {
+  "en": "Ore miner",
+  "t": "鉱夫"
  },
  "5a0e1818803b": {
   "en": "Gateway",
@@ -319,13 +455,49 @@
   "en": "Warm Ash Hostel",
   "t": "温かい灰ホステル"
  },
+ "6643dce8e4d3": {
+  "en": "Race",
+  "t": "種族"
+ },
+ "66e81e8b3465": {
+  "en": "Fish dryer",
+  "t": "魚の干物職人"
+ },
  "6734128fe076": {
   "en": "Mud Hole Hostel",
   "t": "泥穴ホステル"
  },
+ "68ad5b4ed0bd": {
+  "en": "loyal",
+  "t": "忠実"
+ },
  "6b1a64839b70": {
   "en": "Halfway Inn",
   "t": "中間の宿"
+ },
+ "6b927bbea293": {
+  "en": "Small farm owner",
+  "t": "小さな農場の主"
+ },
+ "6bffbe6c6f07": {
+  "en": "Embassy clerk",
+  "t": "大使館の事務員"
+ },
+ "6c7a310c265a": {
+  "en": "discreet",
+  "t": "口が堅い"
+ },
+ "6c964e497e38": {
+  "en": "Medium farm owner",
+  "t": "中規模農場の主"
+ },
+ "6cad85d7f7dc": {
+  "en": "Healer",
+  "t": "治療師"
+ },
+ "6e46e6413363": {
+  "en": "Pearl adventurer",
+  "t": "パールの冒険者"
  },
  "6fe15b203e41": {
   "en": "Swap the Atlas's picture and the engine's ground",
@@ -335,6 +507,10 @@
   "en": "Home",
   "t": "住まい"
  },
+ "721060d3a17e": {
+  "en": "gossip",
+  "t": "うわさ好き"
+ },
  "721f96629429": {
   "en": "Map <kbd class=\"with-keys\">M</kbd>",
   "t": "地図 <kbd class=\"with-keys\">M</kbd>"
@@ -342,6 +518,10 @@
  "7270d1c0a255": {
   "en": "The Biggest Catch",
   "t": "一番の大物"
+ },
+ "744943d2425b": {
+  "en": "Miller",
+  "t": "粉ひき"
  },
  "74a1104c5c84": {
   "en": "Hive View Hotel",
@@ -371,6 +551,14 @@
   "en": "Kept here",
   "t": "ここに保存済み"
  },
+ "7c02325d59c3": {
+  "en": "Boat repairer",
+  "t": "船の修理工"
+ },
+ "7c41bee11e41": {
+  "en": "careful",
+  "t": "慎重"
+ },
  "7d688f632cc2": {
   "en": "Miirin's Cookery",
   "t": "ミーリンの料理店"
@@ -382,6 +570,10 @@
  "7e3bbeee9821": {
   "en": "The Wood People Picker",
   "t": "ウッドピープル摘み"
+ },
+ "7ef6c8883562": {
+  "en": "Finger cake baker",
+  "t": "フィンガーケーキ職人"
  },
  "804dc8bcd04a": {
   "en": "Write to the walk",
@@ -395,13 +587,25 @@
   "en": "Great Hunter Hotel",
   "t": "偉大な狩人ホテル"
  },
+ "812b84ec0b97": {
+  "en": "Maid",
+  "t": "屋敷の使用人"
+ },
  "815a95ad450d": {
   "en": "What you see, with a mark around the thing in the middle",
   "t": "今見えている景色。真ん中のものに印が付いています"
  },
+ "81b444533ae8": {
+  "en": "Fruit and herb dryer",
+  "t": "果物と薬草の乾燥職人"
+ },
  "82689f5214d6": {
   "en": "Paper and ink maker",
   "t": "紙とインクの職人"
+ },
+ "830fc458c04d": {
+  "en": "Boatman",
+  "t": "船頭"
  },
  "8353be3510a0": {
   "en": "Fixed Price Hostel",
@@ -410,6 +614,10 @@
  "850f3d8d0c38": {
   "en": "Lender",
   "t": "金貸し"
+ },
+ "86009f1efd28": {
+  "en": "Glassmaker",
+  "t": "ガラス職人"
  },
  "8857213d8350": {
   "en": "Travel <kbd class=\"with-keys\">F</kbd>",
@@ -427,9 +635,17 @@
   "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT license</a>.",
   "t": "制作：<a href=\"https://github.com/Deovandski\">Deovandski</a>。© 2026 Deovandski Skibinski Junior。コードは <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT ライセンス</a>です。"
  },
+ "8a8de46f15c8": {
+  "en": "easily led",
+  "t": "流されやすい"
+ },
  "8afe72f08c3d": {
   "en": "The novels’ pictures",
   "t": "小説の絵"
+ },
+ "8b2e03a72a77": {
+  "en": "sly",
+  "t": "ずる賢い"
  },
  "8b6300d965ca": {
   "en": "The Corkscrew &amp; Shovel",
@@ -467,6 +683,14 @@
   "en": "Ride a Big Winga <kbd class=\"with-keys\">B</kbd>",
   "t": "ビッグウィンガに乗る <kbd class=\"with-keys\">B</kbd>"
  },
+ "8ec029c6336f": {
+  "en": "Construction manager",
+  "t": "建設の監督"
+ },
+ "8f137ffa75bc": {
+  "en": "Artisan tailor",
+  "t": "名匠の仕立て職人"
+ },
  "8f26c6520d61": {
   "en": "Loading",
   "t": "読み込み中"
@@ -474,6 +698,10 @@
  "8f625382acaa": {
   "en": "Landmark",
   "t": "名所"
+ },
+ "8fff6f6b73dc": {
+  "en": "Artisan cheesemaker",
+  "t": "名匠のチーズ職人"
  },
  "90c41721e9d2": {
   "en": "Out to the terrace: %",
@@ -491,9 +719,21 @@
   "en": "Out of the mountain",
   "t": "山の外へ"
  },
+ "92e2f13e7df3": {
+  "en": "cowardly",
+  "t": "臆病"
+ },
+ "931308947502": {
+  "en": "gloomy",
+  "t": "陰気"
+ },
  "93d57f40c99a": {
   "en": "In from the terrace: %",
   "t": "テラスから入る：%"
+ },
+ "9401050c9957": {
+  "en": "Artisan blacksmith",
+  "t": "名匠の鍛冶職人"
  },
  "95d33a8ea114": {
   "en": "Historian/Teaching School",
@@ -503,9 +743,17 @@
   "en": "Two-Handed Bowl Inn",
   "t": "両手鉢の宿"
  },
+ "975d0a4654ff": {
+  "en": "Stable hand manager",
+  "t": "厩舎の責任者"
+ },
  "97c8e68b446f": {
   "en": "The Atlas doesn't know yet where this is. Travel to the place you think it is.",
   "t": "ここがどこなのか、Atlas はまだ知りません。ここだと思う場所へ旅してください。"
+ },
+ "99e01bcf76fb": {
+  "en": "Moneylender",
+  "t": "金貸し"
  },
  "9af00c62c396": {
   "en": "OutBalls",
@@ -531,6 +779,10 @@
   "en": "Boiling Ramen Inn",
   "t": "煮えたぎるラーメンの宿"
  },
+ "9fc1aa648fa1": {
+  "en": "brave",
+  "t": "勇敢"
+ },
  "a1a357330356": {
   "en": "Tailoring School",
   "t": "仕立て学校"
@@ -543,6 +795,10 @@
   "en": "Cocona Inn",
   "t": "ココナの宿"
  },
+ "a31a61e94f37": {
+  "en": "clever",
+  "t": "利口"
+ },
  "a32b206dcfe6": {
   "en": "The signs in the walk are written in the Vraki typeface, © 2024 Deovandski Skibinski Junior.",
   "t": "散策に出てくる看板は Vraki 書体で書かれています。© 2024 Deovandski Skibinski Junior"
@@ -550,6 +806,10 @@
  "a3ae0cc20090": {
   "en": "Half-Cruros",
   "t": "ハーフ・クルロ"
+ },
+ "a3e9d1b2e1bb": {
+  "en": "Quarryman",
+  "t": "石切り職人"
  },
  "a40ce03445ed": {
   "en": "Cheesemaker",
@@ -583,6 +843,10 @@
   "en": "Longing for Sun Hotel",
   "t": "太陽恋しホテル"
  },
+ "a996e6d271b1": {
+  "en": "Ink crafter",
+  "t": "インク職人"
+ },
  "aa650b563b5d": {
   "en": "Soul Energy School",
   "t": "魂のエネルギー学校"
@@ -591,6 +855,10 @@
   "en": "Fish Gut Hostel",
   "t": "魚わたホステル"
  },
+ "ac21a4765ce8": {
+  "en": "Accountant",
+  "t": "会計係"
+ },
  "ac3df5f617dc": {
   "en": "Broken Beak Hotel",
   "t": "折れたくちばしホテル"
@@ -598,6 +866,10 @@
  "aceca78e9f11": {
   "en": "Baker",
   "t": "パン屋"
+ },
+ "aced4e518a92": {
+  "en": "fickle",
+  "t": "移り気"
  },
  "ad5d75607ae2": {
   "en": "One moment…",
@@ -619,6 +891,10 @@
   "en": "Lazy Morning Hotel",
   "t": "怠けた朝ホテル"
  },
+ "b0b7c5f49126": {
+  "en": "Wooly herder",
+  "t": "ウーリー飼い"
+ },
  "b0cbdba7340d": {
   "en": "Door: %",
   "t": "扉：%"
@@ -626,6 +902,10 @@
  "b0e11c035f6d": {
   "en": "Inn",
   "t": "宿屋"
+ },
+ "b1b0b8de8a62": {
+  "en": "patient",
+  "t": "忍耐強い"
  },
  "b362225987df": {
   "en": "Old Bert's Bar",
@@ -651,6 +931,10 @@
   "en": "Pathway Hostel",
   "t": "小道ホステル"
  },
+ "b6182062037b": {
+  "en": "Egua rider",
+  "t": "エグア乗り"
+ },
  "b6fd57b43c2c": {
   "en": "Where would one stand to see what a picture shows? Pick one, walk to the spot, look the same way and keep it. The list says what happens in volumes 1 to 3.",
   "t": "絵に描かれた景色は、どこに立てば見えるでしょうか？ 一枚選んでその地点まで歩き、同じ方を向いて残してください。一覧には1巻から3巻の出来事が書かれています。"
@@ -663,9 +947,17 @@
   "en": "Buna's Fishery",
   "t": "ブナの漁場"
  },
+ "b895567878cf": {
+  "en": "Large farm owner",
+  "t": "大農場の主"
+ },
  "b8c84be02b51": {
   "en": "Damp Blanket Hostel",
   "t": "湿った毛布ホステル"
+ },
+ "b8ed474e5e70": {
+  "en": "ambitious",
+  "t": "野心的"
  },
  "b900c1e34202": {
   "en": "You are here",
@@ -678,6 +970,14 @@
  "b9e2dd27765b": {
   "en": "It could not be fetched. Is there a connection?",
   "t": "読み込めませんでした。接続はありますか？"
+ },
+ "ba54c879f0cb": {
+  "en": "Amethyst adventurer",
+  "t": "アメジストの冒険者"
+ },
+ "ba9a209577ca": {
+  "en": "FoodShare carrier",
+  "t": "フードシェアの運び手"
  },
  "bad034722d1e": {
   "en": "Butcher",
@@ -711,9 +1011,25 @@
   "en": "Up to the top: %",
   "t": "上へのぼる：%"
  },
+ "bd9916c5183d": {
+  "en": "Wozefaries",
+  "t": "ウォゼファリエス"
+ },
+ "be0b0bab5584": {
+  "en": "Courier",
+  "t": "配達人"
+ },
  "bf218730a9e9": {
   "en": "Couldn’t share it here. The address is {url}",
   "t": "ここでは共有できませんでした。アドレスは {url} です"
+ },
+ "bfc28e7c9e09": {
+  "en": "Winga tamer",
+  "t": "ウィンガの調教師"
+ },
+ "c0e3b918c774": {
+  "en": "superstitious",
+  "t": "迷信深い"
  },
  "c0e851221827": {
   "en": "The days follow the Atlas's roads and boats, a circle a day. Where no road is drawn, they are a guess in a straight line.",
@@ -775,9 +1091,21 @@
   "en": "Volume %",
   "t": "%巻"
  },
+ "ca0ac5acc47e": {
+  "en": "Stable hand",
+  "t": "厩舎の係"
+ },
  "ca9b7e7e1f0d": {
   "en": "Findings",
   "t": "見つかった問題"
+ },
+ "cc39950b13a6": {
+  "en": "Fisherman",
+  "t": "漁師"
+ },
+ "cc7050355ecd": {
+  "en": "The Atlas made this person up for the town. The novels don't mention them.",
+  "t": "この人物は、アトラスが町のために考えた人です。小説には登場しません。"
  },
  "ccd62e5d37a0": {
   "en": "To install it, open this page in Chrome, Edge or Samsung Internet. On iPhone or iPad: Share, then Add to Home Screen.",
@@ -807,6 +1135,10 @@
   "en": "The novels’ pictures <kbd class=\"with-keys\">V</kbd>",
   "t": "小説の絵 <kbd class=\"with-keys\">V</kbd>"
  },
+ "d20d57c1b7d0": {
+  "en": "Laying flat",
+  "t": "何もせず気ままに暮らす"
+ },
  "d29f9d420fd0": {
   "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
   "t": "ちょっと待ってね<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>"
@@ -827,6 +1159,10 @@
   "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
   "t": "iPhone・iPad では：共有をタップして、ホーム画面に追加。"
  },
+ "d83fc386ba33": {
+  "en": "warm",
+  "t": "温かい"
+ },
  "d8d7d7ef035a": {
   "en": "The picture is saved as a file. Drag it into the issue.",
   "t": "画像をファイルとして保存しました。issue にドラッグしてください。"
@@ -835,9 +1171,17 @@
   "en": "Stable",
   "t": "厩舎"
  },
+ "d9b8535f0b7a": {
+  "en": "reckless",
+  "t": "向こう見ず"
+ },
  "da1d658f2dc6": {
   "en": "Storm-Proof Hotel",
   "t": "嵐に負けないホテル"
+ },
+ "da33ddcb584a": {
+  "en": "Teacher",
+  "t": "教師"
  },
  "da56f94abdfd": {
   "en": "Back to the walk <kbd class=\"with-keys\">Esc</kbd>",
@@ -846,6 +1190,10 @@
  "dc8745ba30be": {
   "en": "House",
   "t": "家"
+ },
+ "de24a2eb3bf3": {
+  "en": "Cook",
+  "t": "料理人"
  },
  "de5e04489960": {
   "en": "Trader",
@@ -883,6 +1231,10 @@
   "en": "Accounting School",
   "t": "会計学校"
  },
+ "e31663b107b9": {
+  "en": "Human",
+  "t": "人間"
+ },
  "e355c3aade18": {
   "en": "WhiteLeaf Hotel/Tavern",
   "t": "白い葉ホテル／酒場"
@@ -895,6 +1247,10 @@
   "en": "Nobody has written anything about them yet.",
   "t": "この人物については、まだ何も書かれていません。"
  },
+ "e5c4e470299e": {
+  "en": "Farmer",
+  "t": "農家"
+ },
  "e5f79aa13bd5": {
   "en": "Install app",
   "t": "アプリをインストール"
@@ -902,6 +1258,10 @@
  "e60d5f3af653": {
   "en": "This place could not be opened. Try again, or go to another one.",
   "t": "この場所を開けませんでした。もう一度試すか、別の場所へ行ってください。"
+ },
+ "e86b4785d14f": {
+  "en": "cheerful",
+  "t": "陽気"
  },
  "e8b5cbf904f4": {
   "en": "Dock",
@@ -927,6 +1287,10 @@
   "en": "Good Mood Inn",
   "t": "上機嫌の宿"
  },
+ "ee9946c82d4a": {
+  "en": "Character",
+  "t": "性格"
+ },
  "ef58de4ff02e": {
   "en": "Boat",
   "t": "船"
@@ -943,6 +1307,10 @@
   "en": "Wrong Feet Hostel",
   "t": "間違った足ホステル"
  },
+ "f61d47f96d93": {
+  "en": "Road maintainer",
+  "t": "道の補修係"
+ },
  "f69572fee87a": {
   "en": "On the Atlas",
   "t": "Atlas にあり"
@@ -958,6 +1326,14 @@
  "f99d8be996c9": {
   "en": "Pier",
   "t": "桟橋"
+ },
+ "fa4fe5be9ef6": {
+  "en": "Bard",
+  "t": "吟遊詩人"
+ },
+ "faef7a2a9da5": {
+  "en": "quick-tempered",
+  "t": "短気"
  },
  "fb0449e88a8c": {
   "en": "Spots kept here: %",
@@ -991,9 +1367,17 @@
   "en": "Next photo",
   "t": "次の写真"
  },
+ "feb97d0e31b0": {
+  "en": "generous",
+  "t": "気前がいい"
+ },
  "fed493153278": {
   "en": "New Name Inn",
   "t": "新しい名前の宿"
+ },
+ "ff9f1ff32120": {
+  "en": "Age",
+  "t": "年齢"
  },
  "ffe724e363a3": {
   "en": "Animal Part Extraction Facility",

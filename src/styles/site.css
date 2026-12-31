@@ -275,7 +275,6 @@ html[dir="rtl"] .walk-debug > div + div { text-align: left; }
 .walk-names kbd { margin-inline-start: 8px; padding: 0 5px; border: 1px solid currentColor; border-radius: 4px; font: 700 .85em ui-monospace, Consolas, monospace; }
 .walk-profile { width: min(680px, calc(100vw - 24px)); }
 .walk-profile [data-walk="profile-about"] { max-height: 66vh; overflow: auto; overflow-wrap: anywhere; }
-.walk-profile h3 { margin: 16px 0 4px; font-size: calc(16px * var(--scale)); }
 .walk-profile dl { display: grid; grid-template-columns: minmax(90px, max-content) 1fr; gap: 4px 14px; margin: 0; }
 .walk-profile dt { font-weight: 700; }
 .walk-profile dd { margin: 0; }

@@ -35,10 +35,6 @@
   "en": "<code translate=\"no\">sounds/sounds.json</code>, until Vraki Atlas has a library of sounds",
   "t": "<code translate=\"no\">sounds/sounds.json</code> จนกว่า Vraki Atlas จะมีคลังเสียง"
  },
- "4e42c813d59b": {
-  "en": "Birds that nobody sees call from the trees by day, and crickets chirp at night. Inside a house the street is quieter, and louder again while the door is open.",
-  "t": "กลางวันมีนกที่ไม่มีใครเห็นร้องจากต้นไม้ และกลางคืนมีจิ้งหรีดร้อง ในบ้านเสียงถนนจะเบาลง และดังขึ้นอีกครั้งขณะที่ประตูเปิดอยู่"
- },
  "5a48965ada19": {
   "en": "The engine looks at what is near",
   "t": "เอนจินดูว่ามีอะไรอยู่ใกล้ๆ"
@@ -82,6 +78,10 @@
  "b42224d0a626": {
   "en": "Many bird recordings may not be used commercially. Water, rain and fire sound wrong when code makes them, so those are recordings.",
   "t": "เสียงนกที่บันทึกไว้จำนวนมากนำไปใช้เชิงพาณิชย์ไม่ได้ ส่วนน้ำ ฝน และไฟฟังไม่เป็นธรรมชาติเมื่อสร้างด้วยโค้ด เสียงเหล่านี้จึงเป็นเสียงที่บันทึกไว้"
+ },
+ "c1ea5711addd": {
+  "en": "Birds that nobody sees call from the trees by day, and crickets chirp at night. Birds and Wingas take turns, so there is quiet between two calls. Inside a house the street is quieter, and louder again while the door is open.",
+  "t": "กลางวันมีนกที่ไม่มีใครเห็นร้องจากต้นไม้ และกลางคืนมีจิ้งหรีดร้อง นกและวิงกาผลัดกันร้อง จึงมีช่วงเงียบระหว่างเสียงร้องสองครั้ง ในบ้านเสียงถนนจะเบาลง และดังขึ้นอีกครั้งขณะที่ประตูเปิดอยู่"
  },
  "c2c2e0a09174": {
   "en": "The hour and the weather change it",

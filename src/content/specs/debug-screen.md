@@ -27,6 +27,8 @@ see: { page: "findings/", name: "The findings of this build" }
 
 The engine sends a ray through the middle of the view and takes the first thing that it meets. Everything knows where it came from: a line of a map, or a rule of this engine. The screen says which of the two it is.
 
+A report takes the whole screen along: where one stood, on which floor and how high, which way one looked, and what the engine was doing.
+
 Under the small map are the last 60 pictures, a bar for each: how long it took, and how much of that the engine needed. It is the performance counter of Sinoi the Fisherman.
 
 The Findings page lists what is odd on the maps: a house in the water, a road that only one of two maps has, a place that nobody can walk to. It is made again at every build, so it is never older than the maps.

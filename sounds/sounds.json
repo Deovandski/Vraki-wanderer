@@ -8,7 +8,7 @@
   "plays: which facts of the Atlas's sound library a sound fits, by the ids that it has for them (its branch of 2026-12-31).",
   "from: the files of the recordings, in the ESC-10 part of https://github.com/karolpiczak/ESC-50 (audio/), which is where they were taken from.",
   "heard: which sounds stand for what the engine hears. gain: how loud right beside one. near: as many metres away it is half as loud. far: from there on nobody hears it.",
-  "wild: birds and crickets that nobody sees. on: near which ground, of woods, green, water and town. hours: from when to when. every: one call in so many seconds where that ground is all around.",
+  "wild: birds and crickets that nobody sees. on: near which ground, of woods, green, water and town. hours: from when to when. every: one call in so many seconds where that ground is all around. They take turns with each other and with the Wingas, so none calls at the same time as another.",
   "All numbers here, and which birds live where, are this repository's own and not lore, but for \"Quil!\" (Vol 1)."
  ],
  "sounds": [
@@ -429,11 +429,11 @@
   {"cue": "hoof/earth", "sounds": ["hoof-earth"], "gain": 0.42, "near": 6, "far": 55},
   {"cue": "wagon", "sounds": ["wagon"], "gain": 0.42, "near": 6, "far": 60},
   {"cue": "wagon/creak", "sounds": ["wagon-creak"], "gain": 0.2, "near": 6, "far": 45},
-  {"cue": "winga/call", "sounds": ["winga-quil", "winga-quil", "winga-quil", "winga-squawk"], "gain": 0.5, "near": 20, "far": 150},
+  {"cue": "winga/call", "sounds": ["winga-quil", "winga-quil", "winga-quil", "winga-squawk"], "gain": 0.42, "near": 20, "far": 150},
   {"cue": "winga/flap", "sounds": ["winga-flap"], "gain": 0.3, "near": 6, "far": 45},
   {"cue": "big-winga/flap", "sounds": ["big-winga-flap"], "gain": 0.6, "near": 8, "far": 60},
   {"cue": "rush", "sounds": ["wind"], "gain": 0.8, "near": 1, "far": 1},
-  {"cue": "bem-te-vi", "sounds": ["bem-te-vi"], "gain": 0.45, "near": 18, "far": 90},
+  {"cue": "bem-te-vi", "sounds": ["bem-te-vi"], "gain": 0.36, "near": 18, "far": 90},
   {"cue": "bird/song", "sounds": ["bird-song"], "gain": 0.26, "near": 16, "far": 80},
   {"cue": "bird/chirp", "sounds": ["bird-chirp"], "gain": 0.2, "near": 12, "far": 60},
   {"cue": "crickets", "sounds": ["crickets"], "gain": 0.12, "near": 1, "far": 1},
@@ -452,8 +452,8 @@
   {"cue": "door/shut", "sounds": ["door-shut"], "gain": 0.45, "near": 4, "far": 30}
  ],
  "wild": [
-  {"cue": "bem-te-vi", "on": ["woods", "green", "town"], "hours": [5, 19], "every": 6},
-  {"cue": "bird/song", "on": ["woods", "green"], "hours": [4.5, 20], "every": 6},
-  {"cue": "bird/chirp", "on": ["woods", "green", "town"], "hours": [5, 19.5], "every": 4}
+  {"cue": "bem-te-vi", "on": ["woods", "green", "town"], "hours": [5, 19], "every": 22},
+  {"cue": "bird/song", "on": ["woods", "green"], "hours": [4.5, 20], "every": 11},
+  {"cue": "bird/chirp", "on": ["woods", "green", "town"], "hours": [5, 19.5], "every": 30}
  ]
 }

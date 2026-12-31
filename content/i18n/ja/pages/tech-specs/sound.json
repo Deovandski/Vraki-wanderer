@@ -35,10 +35,6 @@
   "en": "<code translate=\"no\">sounds/sounds.json</code>, until Vraki Atlas has a library of sounds",
   "t": "<code translate=\"no\">sounds/sounds.json</code>（Vraki Atlas に音のライブラリができるまで）"
  },
- "4e42c813d59b": {
-  "en": "Birds that nobody sees call from the trees by day, and crickets chirp at night. Inside a house the street is quieter, and louder again while the door is open.",
-  "t": "昼は姿の見えない鳥が木々から鳴き、夜はコオロギが鳴きます。家の中では通りの音が小さくなり、扉が開いているあいだはまた大きくなります。"
- },
  "5a48965ada19": {
   "en": "The engine looks at what is near",
   "t": "エンジンが近くにあるものを調べる"
@@ -82,6 +78,10 @@
  "b42224d0a626": {
   "en": "Many bird recordings may not be used commercially. Water, rain and fire sound wrong when code makes them, so those are recordings.",
   "t": "鳥の録音の多くは商用に使えません。水と雨と火はコードで作ると不自然に聞こえるので、これらは録音です。"
+ },
+ "c1ea5711addd": {
+  "en": "Birds that nobody sees call from the trees by day, and crickets chirp at night. Birds and Wingas take turns, so there is quiet between two calls. Inside a house the street is quieter, and louder again while the door is open.",
+  "t": "昼は姿の見えない鳥が木々から鳴き、夜はコオロギが鳴きます。鳥とウィンガは交代で鳴くので、声と声のあいだは静かです。家の中では通りの音が小さくなり、扉が開いているあいだはまた大きくなります。"
  },
  "c2c2e0a09174": {
   "en": "The hour and the weather change it",

@@ -35,14 +35,26 @@ export function toAtlas(s: Seen, atlas: World['atlas'], here: string): string {
   })}`;
 }
 
+/** What says where one stood and what it was like, in the order of the report. */
+const TOLD = ['position', 'floor', 'on the plan', 'facing', 'pace', 'ground', 'clock', 'weather', 'painter', 'picture'];
+/** Already in the report under another name, or so long that the address would get longer than GitHub takes. */
+const LEFT_OUT = ['place', 'looking at', 'which is', 'item', 'file', 'made here', 'the Atlas says'];
+
+/** The rest of the debug screen, folded away. */
+function rest(s: Seen): string {
+  const others = [...s].filter(([k]) => !TOLD.includes(k) && !LEFT_OUT.includes(k)).map(([k, words]) => `${k}: ${words}`);
+  return `\n<details><summary>The rest of the debug screen</summary>\n\n\`\`\`text\n${others.join('\n')}\n\`\`\`\n</details>`;
+}
+
 export function toWalk(s: Seen, atlas: World['atlas'], here: string, repo: string): string {
   return `${repo}/issues/new?${new URLSearchParams({
     title: `${(s.get('place') ?? '').replace(/ \([^()]*\)$/, '')}: `,
     body: lines(
       '### What is wrong\n\n\n### Picture\n\n\n### What the walk knew',
       facts(s, atlas, here),
-      ...['position', 'clock', 'weather', 'painter', 'picture'].filter((k) => s.has(k)).map((k) => `- **${k[0].toUpperCase()}${k.slice(1)}:** ${s.get(k)}`),
+      ...TOLD.filter((k) => s.has(k)).map((k) => `- **${k[0].toUpperCase()}${k.slice(1)}:** ${s.get(k)}`),
       `- **Atlas:** ${atlas.commit.slice(0, 7)} of ${atlas.date}`,
+      rest(s),
     ),
   })}`;
 }

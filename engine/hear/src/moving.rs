@@ -28,9 +28,11 @@ fn passed(a: f32, b: f32, beats: f32) -> Option<(f32, i64)> {
 }
 
 impl Listening<'_> {
-    /// Everybody in the street who is near.
-    pub(crate) fn moving(&mut self, ground: &impl Fn(V2) -> Kind) {
-        let Some(at) = self.who.street else { return };
+    /// Everybody in the street who is near. Gives the Wingas in the air, who may call.
+    pub(crate) fn moving(&mut self, ground: &impl Fn(V2) -> Kind) -> Vec<Beast> {
+        let Some(at) = self.who.street else {
+            return vec![];
+        };
         let (moment, town) = (self.now, self.town);
         let beasts = |t: f64| town.animals_now(at, WINGAS, moment.at(t));
         let (now, soon) = (beasts(self.from), beasts(self.to));
@@ -54,8 +56,8 @@ impl Listening<'_> {
         for b in wingas.iter().take(2) {
             self.flap(b, &later);
         }
-        self.call(&wingas);
         self.others(at, ground);
+        wingas
     }
 
     /// The same one a moment later, and how much of the time between its beat needs.
@@ -106,28 +108,6 @@ impl Listening<'_> {
             let mut dice = self.family.numbered([(when * 10.0) as i64, 0, 8]);
             let at = [b.at[0], b.high, b.at[1]];
             self.outside("winga/flap", when, at, 1.0, &mut dice);
-        }
-    }
-
-    /// Now and then one of the Wingas in the air calls, a few times: "Quil! Quil! Quil! Quil!" (Vol 1).
-    fn call(&mut self, wingas: &[Beast]) {
-        for n in self.slots(1.0) {
-            let mut dice = self.family.numbered([n, 0, 9]);
-            if wingas.is_empty() || !dice.chance(0.1 + 0.03 * wingas.len().min(4) as f32) {
-                continue;
-            }
-            let b = *dice.pick(wingas);
-            let Some(c) = self.sounds.cue("winga/call") else {
-                return;
-            };
-            let at = [b.at[0], b.high, b.at[1]];
-            let how = self.walls(self.how(c.near, c.far, at, c.gain));
-            let how = crate::shaded(how, self.behind.shade(self.who.at, at));
-            let sound = dice.pick(&c.sounds);
-            let every = f64::from(dice.between(0.36, 0.55));
-            for k in 0..1 + (dice.roll() * 4.0) as i64 {
-                self.play_that(sound, n as f64 + k as f64 * every, how, &mut dice);
-            }
         }
     }
 

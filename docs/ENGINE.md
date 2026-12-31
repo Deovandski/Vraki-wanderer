@@ -492,6 +492,7 @@ N goes to the middle of the next season. To look at one season whatever the day 
 - **Whoever rides** hears the Egua and the wheels of their own wagon, or the water along their boat (`ride.rs`), and no steps.
 - **Wingas** beat their wings where one sees them, and call "Quil!" as in volume 1.
 - **Birds that nobody sees** are the lines in `wild`: near which ground, from when to when, and how often. The bem-te-vi is one of them. Rain and snow silence them, and at night there are crickets.
+- **Calls take turns** (`calls.rs`): in every five seconds one Winga or one bird calls, or nobody. So two never call at once, and there is quiet between them. In a street of Sanbi that makes about 9 calls a minute, and more in the woods. Before, it was 55, which was too much for Deovandski.
 - **Nothing is thrown by the clock.** Which bird calls in which second goes by the name of the town and that second, as everything that moves here ([decision 4](decisions/04-names-not-dice.md)).
 
 All 32 files are 791 KB, and nobody loads one before hearing it. `npm run sounds` makes them again. L turns the sound off, and the menu has the volume.

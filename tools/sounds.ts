@@ -163,9 +163,10 @@ const after = (...parts: [Wave, number][]): Wave => {
   for (const [x, at] of parts) put(out, x, at);
   return out;
 };
+// None is higher than it has to be: the first ones were too much for Deovandski (2026-12-31).
 const BIRDS: Record<string, (d: Dice) => Wave> = {
   // "Quil!": the k is a click, then the mouth opens from u to i and closes on the l.
-  quil: (d) => voice({ long: 0.3, pitch: [560, 820, 900, 640], loud: [0.2, 1, 0.95, 0.5, 0], mouth: [[[520, 640, 480, 420], 5, 1], [[950, 2100, 2650, 1500], 6, 1.6], [[2700, 3300, 3500, 2800], 7, 0.7]], rough: 0.35, roughAt: 62, breath: 0.12, clicks: true }, d),
+  quil: (d) => voice({ long: 0.3, pitch: [420, 610, 670, 480], loud: [0.2, 1, 0.95, 0.5, 0], mouth: [[[480, 580, 440, 390], 5, 1], [[850, 1700, 2100, 1250], 6, 1.4], [[2400, 2800, 2950, 2400], 7, 0.45]], rough: 0.35, roughAt: 62, breath: 0.12, clicks: true }, d),
   squawk: (d) => voice({ long: 0.52, pitch: [430, 610, 590, 520, 380], loud: [0, 1, 0.9, 0.8, 0], mouth: [[[1150, 1450, 1350, 1050], 4, 1.2], [[2300, 2650, 2500, 2200], 5, 1.1], [[3600, 3900, 3600], 5, 0.6]], rough: 0.75, roughAt: 78, breath: 0.4 }, d),
   // The great kiskadee says its name: bem, te, vi. The last one is the longest and falls.
   'bem-te-vi': (d) => after(
@@ -175,7 +176,7 @@ const BIRDS: Record<string, (d: Dice) => Wave> = {
   ),
   // A thrush in a tree: a few round tones, each time others.
   song: (d) => { const parts: [Wave, number][] = []; let at = 0; for (let n = 0; n < 4 + Math.floor(d.roll() * 3); n++) { const long = d.between(0.13, 0.28), f = d.between(1700, 2900); parts.push([whistle(long, [f, f * d.between(0.86, 1.2), f * d.between(0.8, 1.15)], [0, 1, 0.8, 0], d, 0.06), at]); at += long + d.between(0.03, 0.11); } return after(...parts); },
-  chirp: (d) => { const f = d.between(3600, 5200), n = 2 + Math.floor(d.roll() * 4), step = d.between(0.075, 0.12); return after(...Array.from({ length: n }, (_, i): [Wave, number] => [whistle(0.055, [f * 1.18, f, f * 0.84], [0, 1, 0], d, 0.05), i * step])); },
+  chirp: (d) => { const f = d.between(2500, 3400), n = 2 + Math.floor(d.roll() * 4), step = d.between(0.075, 0.12); return after(...Array.from({ length: n }, (_, i): [Wave, number] => [whistle(0.055, [f * 1.18, f, f * 0.84], [0, 1, 0], d, 0.05), i * step])); },
 };
 /** Wings push air: `hz` is how deep, by how large they are. */
 const flap = (long: number, hz: number) => (d: Dice): Wave => mix(

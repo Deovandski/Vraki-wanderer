@@ -35,10 +35,6 @@
   "en": "<code translate=\"no\">sounds/sounds.json</code>, until Vraki Atlas has a library of sounds",
   "t": "<code translate=\"no\">sounds/sounds.json</code>, hasta que Vraki Atlas tenga una biblioteca de sonidos"
  },
- "4e42c813d59b": {
-  "en": "Birds that nobody sees call from the trees by day, and crickets chirp at night. Inside a house the street is quieter, and louder again while the door is open.",
-  "t": "Pájaros que nadie ve cantan desde los árboles de día, y los grillos cantan de noche. Dentro de una casa la calle se oye menos, y otra vez más fuerte mientras la puerta está abierta."
- },
  "5a48965ada19": {
   "en": "The engine looks at what is near",
   "t": "El motor mira qué hay cerca"
@@ -82,6 +78,10 @@
  "b42224d0a626": {
   "en": "Many bird recordings may not be used commercially. Water, rain and fire sound wrong when code makes them, so those are recordings.",
   "t": "Muchas grabaciones de aves no se pueden usar con fines comerciales. El agua, la lluvia y el fuego suenan mal cuando se hacen con código, así que esos son grabaciones."
+ },
+ "c1ea5711addd": {
+  "en": "Birds that nobody sees call from the trees by day, and crickets chirp at night. Birds and Wingas take turns, so there is quiet between two calls. Inside a house the street is quieter, and louder again while the door is open.",
+  "t": "Pájaros que nadie ve cantan desde los árboles de día, y los grillos cantan de noche. Los pájaros y las Wingas se turnan, así que hay calma entre dos llamadas. Dentro de una casa la calle se oye menos, y otra vez más fuerte mientras la puerta está abierta."
  },
  "c2c2e0a09174": {
   "en": "The hour and the weather change it",

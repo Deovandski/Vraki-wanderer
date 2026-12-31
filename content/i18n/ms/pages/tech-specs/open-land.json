@@ -1,15 +1,11 @@
 {
- "047a94ce99bf": {
-  "en": "A test over the whole map: no step between two pieces, all water level, and a way out of every gate",
-  "t": "Satu ujian ke atas seluruh peta: tiada aras yang terputus antara dua keping tanah, semua permukaan air rata, dan ada jalan keluar dari setiap pintu gerbang"
- },
  "0643a9af15cc": {
   "en": "Somebody leaves a town",
   "t": "Seseorang meninggalkan bandar"
  },
- "0fcb925a0f8d": {
-  "en": "The Atlas has a height only here and there. The hills in between are this engine’s own, and so are the bends of a road.",
-  "t": "Atlas hanya mempunyai ketinggian di beberapa tempat. Bukit-bukit di antaranya ialah rekaan enjin ini sendiri, begitu juga selekoh jalannya."
+ "2799e66d99e5": {
+  "en": "The Atlas has a height only here and there. The hills in between are this engine’s own.",
+  "t": "Atlas hanya mempunyai ketinggian di beberapa tempat. Bukit-bukit di antaranya ialah rekaan enjin ini sendiri."
  },
  "2c18fb2c3217": {
   "en": "The land between the towns is raised piece by piece",
@@ -67,6 +63,10 @@
   "en": "Halfway there, metres are counted from it",
   "t": "Di separuh jalan, meter mula dikira dari bandar itu"
  },
+ "a9212ecc1733": {
+  "en": "The Atlas says which places a road joins, and not where it runs. So the build looks for the easiest way over the Atlas’s own ground, around lakes and mountains, and puts a bridge where a road still comes to water. At each circle of the world map stand a signpost and a campfire.",
+  "t": "Atlas menyatakan tempat mana yang dihubungkan oleh sesebuah jalan, tetapi bukan laluannya. Jadi semasa laman dibina, laluan paling mudah dicari di atas tanah Atlas, mengelilingi tasik dan gunung, dan jambatan diletakkan di tempat jalan itu masih bertemu air. Di setiap bulatan pada peta dunia berdiri tiang penunjuk jalan dan unggun api."
+ },
  "aab170f48242": {
   "en": "Deovandski chose the scale of Sanbi’s streets for the land. From Forway to Sanbi it is two hours on foot. The clock still counts the days of the Atlas.",
   "t": "Deovandski memilih skala jalan di Sanbi untuk tanah itu. Dari Forway ke Sanbi mengambil masa dua jam berjalan kaki. Jamnya tetap mengira hari mengikut Atlas."
@@ -94,6 +94,14 @@
  "de169f528b22": {
   "en": "A piece of land is 256 metres wide. Its place on the map alone decides how it looks, so the same hill is there on every visit.",
   "t": "Sekeping tanah lebarnya 256 meter. Hanya tempatnya pada peta yang menentukan rupanya, jadi bukit yang sama ada di situ pada setiap lawatan."
+ },
+ "e9d44e1b8ff1": {
+  "en": "What stands on the road goes by the Atlas's circles",
+  "t": "Apa yang berdiri di jalan mengikut bulatan Atlas"
+ },
+ "efaa9ad0c86a": {
+  "en": "A test over the whole map: no step between two pieces, all water level, a way out of every gate, and every road open from end to end",
+  "t": "Satu ujian ke atas seluruh peta: tiada aras yang terputus antara dua keping tanah, semua permukaan air rata, ada jalan keluar dari setiap pintu gerbang, dan setiap jalan boleh dilalui dari hujung ke hujung"
  },
  "f25fcfbfc6b7": {
   "en": "<code translate=\"no\">land.json</code>, where each town lies and ends, at every build",

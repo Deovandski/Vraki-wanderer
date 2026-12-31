@@ -351,6 +351,10 @@
   "en": "Trail",
   "t": "Sendero"
  },
+ "4cdfe54765d5": {
+  "en": "North Light Inn",
+  "t": "Posada Luz del Norte"
+ },
  "4d41730456f2": {
   "en": "down-to-earth",
   "t": "sencillez"
@@ -579,6 +583,10 @@
   "en": "List of keys <kbd class=\"with-keys\">H</kbd>",
   "t": "Lista de teclas <kbd class=\"with-keys\">H</kbd>"
  },
+ "78f34ff9bd59": {
+  "en": "Dry Wagon Inn",
+  "t": "Posada Carreta Seca"
+ },
  "79cbf6e1eaf6": {
   "en": "Copy the picture",
   "t": "Copiar la imagen"
@@ -614,6 +622,10 @@
  "7ef6c8883562": {
   "en": "Finger cake baker",
   "t": "Pastelería de Finger Cakes"
+ },
+ "800035a85b00": {
+  "en": "Sunpathing Tower",
+  "t": "Torre Sunpathing"
  },
  "804dc8bcd04a": {
   "en": "Write to the walk",
@@ -787,6 +799,10 @@
   "en": "Two-Handed Bowl Inn",
   "t": "Posada Cuenco a Dos Manos"
  },
+ "974224a9e1a2": {
+  "en": "Blocked Road Inn",
+  "t": "Posada Camino Cortado"
+ },
  "975d0a4654ff": {
   "en": "Stable hand manager",
   "t": "Dirección de los establos"
@@ -806,6 +822,10 @@
  "9af00c62c396": {
   "en": "OutBalls",
   "t": "OutBalls"
+ },
+ "9b10ac14f99a": {
+  "en": "Banhia Traveler's Inn",
+  "t": "Posada del Viajero de Banhia"
  },
  "9b1ff2c96b99": {
   "en": "Writes",
@@ -1111,6 +1131,10 @@
   "en": "Cooking School",
   "t": "Escuela de Cocina"
  },
+ "c35a78a592e2": {
+  "en": "First Steam Inn",
+  "t": "Posada Primer Vapor"
+ },
  "c4ec7b295f32": {
   "en": "Carbeyland",
   "t": "Carbeyland"
@@ -1223,6 +1247,10 @@
   "en": "Travel to another place",
   "t": "Viajar a otro lugar"
  },
+ "d5491a6beab9": {
+  "en": "To Bed Inn",
+  "t": "Posada A la Cama"
+ },
  "d5636c56abfd": {
   "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
   "t": "En iPhone o iPad: toca Compartir y luego Añadir a pantalla de inicio."
@@ -1314,6 +1342,10 @@
  "e3a579ba2c5e": {
   "en": "Lighthouse",
   "t": "Faro"
+ },
+ "e49aa068acd7": {
+  "en": "Shore Cast Inn",
+  "t": "Posada Lance de Orilla"
  },
  "e5ab230fc8e9": {
   "en": "Nobody has written anything about them yet.",

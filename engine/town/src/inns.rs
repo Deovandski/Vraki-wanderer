@@ -5,10 +5,11 @@
 use crate::geometry::V2;
 use crate::raise::Raising;
 use crate::signs::Words;
-use crate::thing::{SourceId, Stand};
+use crate::thing::{Building, Roof, SourceId, Stand, Thing, Wall};
+use crate::{Dice, Sight};
 
 /// All of them, by town.
-pub(crate) const NAMES: [&str; 54] = [
+pub(crate) const NAMES: [&str; 62] = [
     // aldemeri
     "Burnt Barn Too Inn",
     // bahyum
@@ -85,7 +86,70 @@ pub(crate) const NAMES: [&str; 54] = [
     // wingarest
     "Mud Hole Hostel",
     "Lazy Morning Hotel",
+    // Beside the roads, outside of every town.
+    "To Bed Inn",
+    "North Light Inn",
+    "Shore Cast Inn",
+    "First Steam Inn",
+    "Banhia Traveler's Inn",
+    "Blocked Road Inn",
+    "Dry Wagon Inn",
+    // Where the desert guides are.
+    "Sunpathing Tower",
 ];
+
+/// Those of them that stand beside a road.
+pub const ROAD_INNS: &[&str] = {
+    let (_, outside) = NAMES.split_at(54);
+    outside.split_at(7).0
+};
+
+/// How wide and how deep a road inn is, in metres.
+pub const ROAD_INN: V2 = [15.0, 9.0];
+
+/// An inn beside a road, that no town has: its house, and its name over the door. `turn` 0 looks to the north. What it
+/// looks like is this engine's own.
+pub fn road_inn(name: &str, turn: f32, stilts: bool) -> Vec<Thing> {
+    const ROOFS: [Roof; 6] = [
+        Roof::Red,
+        Roof::Brown,
+        Roof::Blue,
+        Roof::Moss,
+        Roof::Straw,
+        Roof::Slate,
+    ];
+    const FLOORS: u8 = 2;
+    let mut dice = Dice::new(name);
+    let stand = |stand, z, [w, d]: V2, high| Thing {
+        stand,
+        x: -turn.sin() * z,
+        z: turn.cos() * z,
+        w,
+        d,
+        turn,
+        high,
+        source: 0,
+        lot: None,
+    };
+    let house = Stand::Building(Building {
+        roof: *dice.pick(&ROOFS),
+        wall: Wall::Cream,
+        door: 0,
+        floors: FLOORS,
+        stilts,
+        lamp: true,
+    });
+    let mut all = vec![stand(house, 0.0, ROAD_INN, f32::from(FLOORS) * 3.0)];
+    // Under stilts nobody could read it.
+    if let Some(says) = named(name).filter(|_| !stilts) {
+        let [wide, deep, _] = says.board();
+        let less = (ROAD_INN[0] * 0.96 / wide).min(1.0);
+        let front = -ROAD_INN[1] / 2.0 - 0.1;
+        let board = Stand::Sight(Sight::Board { says });
+        all.push(stand(board, front, [wide * less, deep], 3.62));
+    }
+    all
+}
 
 /// The words for an inn of this name.
 pub(crate) fn named(name: &str) -> Option<Words> {

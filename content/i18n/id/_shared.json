@@ -351,6 +351,10 @@
   "en": "Trail",
   "t": "Jalan setapak"
  },
+ "4cdfe54765d5": {
+  "en": "North Light Inn",
+  "t": "Penginapan Cahaya Utara"
+ },
  "4d41730456f2": {
   "en": "down-to-earth",
   "t": "membumi"
@@ -579,6 +583,10 @@
   "en": "List of keys <kbd class=\"with-keys\">H</kbd>",
   "t": "Daftar tombol <kbd class=\"with-keys\">H</kbd>"
  },
+ "78f34ff9bd59": {
+  "en": "Dry Wagon Inn",
+  "t": "Penginapan Gerobak Kering"
+ },
  "79cbf6e1eaf6": {
   "en": "Copy the picture",
   "t": "Salin gambar"
@@ -614,6 +622,10 @@
  "7ef6c8883562": {
   "en": "Finger cake baker",
   "t": "Pembuat Finger Cake"
+ },
+ "800035a85b00": {
+  "en": "Sunpathing Tower",
+  "t": "Menara Sunpathing"
  },
  "804dc8bcd04a": {
   "en": "Write to the walk",
@@ -787,6 +799,10 @@
   "en": "Two-Handed Bowl Inn",
   "t": "Penginapan Mangkuk Dua Tangan"
  },
+ "974224a9e1a2": {
+  "en": "Blocked Road Inn",
+  "t": "Penginapan Jalan Tertutup"
+ },
  "975d0a4654ff": {
   "en": "Stable hand manager",
   "t": "Kepala pekerja kandang"
@@ -806,6 +822,10 @@
  "9af00c62c396": {
   "en": "OutBalls",
   "t": "OutBalls"
+ },
+ "9b10ac14f99a": {
+  "en": "Banhia Traveler's Inn",
+  "t": "Penginapan Musafir Banhia"
  },
  "9b1ff2c96b99": {
   "en": "Writes",
@@ -1111,6 +1131,10 @@
   "en": "Cooking School",
   "t": "Sekolah Memasak"
  },
+ "c35a78a592e2": {
+  "en": "First Steam Inn",
+  "t": "Penginapan Uap Pertama"
+ },
  "c4ec7b295f32": {
   "en": "Carbeyland",
   "t": "Carbeyland"
@@ -1223,6 +1247,10 @@
   "en": "Travel to another place",
   "t": "Bepergian ke tempat lain"
  },
+ "d5491a6beab9": {
+  "en": "To Bed Inn",
+  "t": "Penginapan Ke Ranjang"
+ },
  "d5636c56abfd": {
   "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
   "t": "Di iPhone atau iPad: ketuk Bagikan, lalu Tambahkan ke Layar Utama."
@@ -1314,6 +1342,10 @@
  "e3a579ba2c5e": {
   "en": "Lighthouse",
   "t": "Mercusuar"
+ },
+ "e49aa068acd7": {
+  "en": "Shore Cast Inn",
+  "t": "Penginapan Lempar dari Tepi"
  },
  "e5ab230fc8e9": {
   "en": "Nobody has written anything about them yet.",

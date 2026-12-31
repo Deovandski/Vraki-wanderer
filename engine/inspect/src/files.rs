@@ -2,13 +2,13 @@
 
 use crate::check;
 use atlas::{
-    Calendar, Creatures, Faces, Folk, Ground, Houses, Index, Layout, Listed, Look, Looks, Model,
-    Paths, Roster, Rows, Scenery, Seasons, Shops, Sides, Sky, Things, TravelRules, View, Weathers,
-    Word, WorldMap, Zones,
+    Calendar, Creatures, End, Faces, Folk, Ground, Houses, Index, Layout, Listed, Look, Looks,
+    MapPlace, Model, Paths, Roster, Rows, Scenery, Seasons, Shops, Sides, Sky, Things, TravelRules,
+    View, Weathers, Word, WorldMap, Zones,
 };
-use land::{Circle, Land, Link, Outline, Site};
+use land::{Circle, Land, Link, Outline, Site, Stop};
 use look::Bodies;
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
@@ -246,11 +246,73 @@ impl Files {
             id: c.id,
             at: [c.x, c.y],
         });
-        Ok(Outline {
+        let mut links = Link::all(&world, &self.paths()?);
+        let stops = self.stops(&world)?;
+        // The way from its circle to each of them.
+        links.extend(stops.iter().map(|s| Link {
+            ends: [End::Circle(s.by), End::Place(s.id.clone())],
+            over: vec![],
+            guess: vec![],
+            trail: !s.tower,
+        }));
+        let place = |p: &MapPlace| {
+            let city = p.kind == "city";
+            Some((p.id.clone(), (p.name.clone()?, city)))
+        };
+        let mut named: BTreeMap<_, _> = (world.places.iter())
+            .filter(|p| p.kind == "city" || p.kind == "village")
+            .filter_map(place)
+            .collect();
+        named.extend((stops.iter()).map(|s| (s.id.clone(), (s.name.clone(), false))));
+        let mut outline = Outline {
             sites,
-            links: Link::all(&world, &self.paths()?),
+            goals: land::goals(&links, world.circles.iter().map(|c| c.id), &named),
+            links,
             circles: circles.collect(),
-        })
+            stops,
+        };
+        let land = Land::new(outline.clone(), &self.ground()?, &self.country.scenery);
+        outline.links = land.courses(&self.country.scenery, &outline.links);
+        Ok(outline)
+    }
+
+    /// The same for a test.
+    #[cfg(test)]
+    pub fn outline_stops(&self) -> Result<Vec<Stop>, String> {
+        self.stops(&self.world()?)
+    }
+
+    /// The inns and the towers that stand beside a road and in no town.
+    fn stops(&self, world: &WorldMap) -> Result<Vec<Stop>, String> {
+        let rest = self.travel_rules()?.winga_mail.rest_stops;
+        let tower = |id: &str| rest.iter().any(|r| r.id == id && r.kind == "tower");
+        let inn = |p: &MapPlace| town::ROAD_INNS.contains(&p.name.as_deref().unwrap_or_default());
+        let outside = world.places.iter().filter(|p| p.kind == "poi");
+        let outside = outside.filter(|p| inn(p) || tower(&p.id));
+        let stop = |p: &MapPlace| {
+            let told = rest.iter().find(|r| r.id == p.id);
+            let told = told.and_then(|r| {
+                r.by.iter().find_map(|e| match e {
+                    End::Circle(n) => Some(*n),
+                    End::Place(_) => None,
+                })
+            });
+            let far = |c: &&atlas::Circle| (c.x - p.x).hypot(c.y - p.y);
+            let near = || {
+                world
+                    .circles
+                    .iter()
+                    .min_by(|a, b| far(a).total_cmp(&far(b)))
+            };
+            Some(Stop {
+                id: p.id.clone(),
+                name: p.name.clone()?,
+                at: [p.x, p.y],
+                by: told.or_else(|| Some(near()?.id))?,
+                tower: tower(&p.id),
+            })
+        };
+        Ok(outside.filter_map(stop).collect())
     }
 
     /// The land between the towns. It takes some seconds to measure all of them, so OUTLINE may name the file that

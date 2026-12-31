@@ -12,19 +12,23 @@
 //! between two circles, and which spot has a tree.
 
 mod around;
+mod course;
 mod piece;
 mod relief;
 mod site;
+mod stops;
 mod ways;
 
 pub use around::Around;
 pub use piece::{GRID, KINDS, PIECE, Piece};
 pub use site::{Edge, Gate, Seat, Site};
+pub use stops::{Board, Built, Goal, Stop, goals};
 pub use ways::{Circle, Link, Way};
 
 use atlas::{Ground, Scenery};
 use relief::Relief;
 use town::{Drift, Kind};
+use ways::Near;
 
 /// Metres in one pixel of the world map: what Deovandski settled for Sanbi (2026-12-27).
 pub const SCALE: f64 = 26.9;
@@ -41,6 +45,12 @@ pub struct Outline {
     pub links: Vec<Link>,
     /// The circles on the roads.
     pub circles: Vec<Circle>,
+    /// The inns and the towers beside the roads.
+    #[serde(default)]
+    pub stops: Vec<Stop>,
+    /// Where the roads that leave each circle lead.
+    #[serde(default)]
+    pub goals: std::collections::BTreeMap<u32, Vec<Goal>>,
 }
 
 /// All of the land, ready to be raised.
@@ -48,6 +58,8 @@ pub struct Land {
     seats: Vec<Seat>,
     ways: Vec<Way>,
     circles: Vec<Circle>,
+    stops: Vec<Stop>,
+    built: Vec<Built>,
     relief: Relief,
     /// How wide and how high the map is.
     size: Spot,
@@ -63,15 +75,23 @@ impl Land {
         for s in &mut seats {
             s.settle(&relief, scenery);
         }
-        let (ways, circles) = ways::lay(&seats, &outline.links, outline.circles);
-        Land {
+        let circles = ways::circles(&seats, outline.circles);
+        let mut land = Land {
             seats,
-            ways,
+            ways: vec![],
             circles,
+            stops: vec![],
+            built: vec![],
             relief,
             size: scenery.reach().map(|v| v * SCALE),
             edges: Drift::new("land/edges"),
-        }
+        };
+        land.stops = land.settle(scenery, outline.stops);
+        let courses = ways::courses(&land.seats, &outline.links, &land.circles, &land.stops);
+        land.ways = ways::lay(courses);
+        land.bridge(scenery);
+        land.built = land.build(scenery, outline.goals);
+        land
     }
 
     /// The towns, where they lie.
@@ -129,31 +149,82 @@ impl Land {
         Kind::of_letter(scenery.at(map))
     }
 
+    /// Finds out where the roads go over water.
+    fn bridge(&mut self, scenery: &Scenery) {
+        /// How far apart two looks at the ground are, how far a bridge reaches over the shore, and how much dry land there
+        /// has to be between two of them, in metres.
+        const LOOK: f64 = 4.0;
+        const OVER: f64 = 7.0;
+        const DRY: f64 = 30.0;
+        let mut ways = std::mem::take(&mut self.ways);
+        for way in &mut ways {
+            let mut found: Vec<[f64; 2]> = vec![];
+            for n in 1..way.line.len() {
+                let from = way.far[n - 1];
+                // Most of them are far from any water.
+                let map = way.line[n].map(|v| (v / SCALE / 2.0) as i64);
+                let near = |(x, y)| atlas::is_wet(scenery.cell(map[0] + x, map[1] + y));
+                let seats: Vec<&Seat> = self.about(way.line[n], 0.0).collect();
+                let mut cells = (-2..=2).flat_map(|x| (-2..=2).map(move |y| (x, y)));
+                if seats.is_empty() && !cells.any(near) {
+                    continue;
+                }
+                let many = ((way.far[n] - from) / LOOK).ceil() as usize;
+                for k in 0..many {
+                    let far = from + k as f64 * LOOK;
+                    let (at, along) = way.at(far);
+                    let wet = |side: f64| {
+                        let at = [at[0] - along[1] * side, at[1] + along[0] * side];
+                        self.wild(scenery, &seats, at).wet()
+                    };
+                    if ![-way.half, 0.0, way.half].into_iter().any(wet) {
+                        continue;
+                    }
+                    let one = [far - OVER, far + LOOK + OVER].map(|v| v.clamp(0.0, way.long()));
+                    match found.last_mut() {
+                        Some(last) if one[0] - last[1] < DRY => last[1] = one[1],
+                        _ => found.push(one),
+                    }
+                }
+            }
+            way.bridges = found;
+        }
+        self.ways = ways;
+    }
+
     /// What one walks on at a spot.
     pub fn kind(&self, scenery: &Scenery, at: Spot) -> Kind {
         let about: Vec<&Seat> = self.about(at, 0.0).collect();
-        let near: Vec<&Way> = self.ways.iter().filter(|w| w.near(at, 40.0)).collect();
-        self.paved(self.wild(scenery, &about, at), &near, &about, at)
+        let near = Near::new(&self.ways, at, 12.0);
+        let wild = self.wild(scenery, &about, at);
+        let wild = (self.built(at, 12.0)).fold(wild, |k, b| stops::trodden(b, at, k));
+        self.paved(wild, &near, at).0
     }
 
-    /// The same with the roads that come by.
-    fn paved(&self, wild: Kind, near: &[&Way], about: &[&Seat], at: Spot) -> Kind {
-        let Some((far, way)) = ways::nearest(near, &self.edges, about, at) else {
-            return wild;
+    /// The same with the roads that come by, and whether that is a bridge.
+    fn paved(&self, wild: Kind, near: &Near, at: Spot) -> (Kind, bool) {
+        let Some((off, far, way)) = near.nearest(at) else {
+            return (wild, false);
         };
-        if far < way.half {
-            if wild.wet() { Kind::Planks } else { way.kind }
-        } else if far < way.half + 1.0 && !wild.wet() && way.kind == Kind::Street {
-            Kind::Verge
+        if off < way.half {
+            let bridge = way.bridges.iter().any(|b| (b[0]..=b[1]).contains(&far));
+            if bridge || wild.wet() {
+                (Kind::Planks, bridge)
+            } else {
+                (way.kind, false)
+            }
+        } else if off < way.half + 1.0 && !wild.wet() && way.kind == Kind::Street {
+            (Kind::Verge, false)
         } else {
-            wild
+            (wild, false)
         }
     }
 
     /// How high the ground is at a spot, in metres over the sea.
     pub fn height(&self, scenery: &Scenery, at: Spot) -> f64 {
         let about: Vec<&Seat> = self.about(at, 0.0).collect();
-        self.high(scenery, &about, at)
+        let high = self.high(scenery, &about, at);
+        (self.built(at, Built::REACH)).fold(high, |high, b| b.levels(at, high))
     }
 
     fn high(&self, scenery: &Scenery, about: &[&Seat], at: Spot) -> f64 {

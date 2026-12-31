@@ -38,7 +38,7 @@ pub use models::{
     Below, Body, Corner, Gap, Index, Light, Listed, Model, Opening, Pattern, Placed, Row, Rows,
     Skin, Stood, Things, Word,
 };
-pub use roads::{End, OffRoad, Path, Paths, Stage, TravelRules};
+pub use roads::{End, OffRoad, Path, Paths, RestStop, Stage, TravelRules, WingaMail};
 pub use roster::{
     Haunt, Looks as Appearance, On, Resident, Residents, Roster, Someone, Wear, Worn,
 };

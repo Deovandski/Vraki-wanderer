@@ -331,6 +331,14 @@ pub(crate) fn paint(on: &mut Draw<'_>) {
     on(Layer::Sight(Stuff::Paper), &|p| {
         p.block(0, 0, 31, 31, 0xf6ecd4)
     });
+    on(Layer::Sight(Stuff::Flash), &|p| {
+        p.each(|x, y| {
+            let (u, v) = ((x as f32 - 15.5).abs(), (y as f32 - 15.5).abs());
+            // Four long rays, and a round middle.
+            let ray = u.min(v) * 7.0 + u.max(v) < 16.5;
+            (ray || u.hypot(v) < 6.5).then_some(0xffffff)
+        });
+    });
     on(HEARTS, &|p| {
         p.block(0, 0, 31, 31, 0x3a4466);
         p.block(1, 0, 1, 31, 0xfeae34);

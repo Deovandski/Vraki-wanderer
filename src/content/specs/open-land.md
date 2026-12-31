@@ -14,19 +14,21 @@ chart:
 sheet:
   reads: "The scenery, the heights and the roads of the world map"
   writes: "`land.json`, where each town lies and ends, at every build"
-  checked: "A test over the whole map: no step between two pieces, all water level, and a way out of every gate"
+  checked: "A test over the whole map: no step between two pieces, all water level, a way out of every gate, and every road open from end to end"
   code: ["engine/land/src/", "engine/walk/src/open.rs", "engine/look/src/vista.rs", "engine/inspect/src/out.rs"]
 why:
   - { what: "An open world", because: "Deovandski, 2026-12-30: “make this truly open world and we allow people to travel between places”." }
   - { what: "Made piece by piece, and not stored", because: "One large file of the land would be tens of megabytes. A piece takes about a thousandth of a second, so it can be made when somebody comes near and forgotten afterwards." }
   - { what: "Much smaller than in the novels", because: "Deovandski chose the scale of Sanbi’s streets for the land. From Forway to Sanbi it is two hours on foot. The clock still counts the days of the Atlas." }
-decisions: [6, 7, 16]
+decisions: [6, 7, 16, 17]
 see: { page: "walk/#fork-point", name: "Fork-point, with a road out of town" }
 ---
 
 A piece of land is 256 metres wide. Its place on the map alone decides how it looks, so the same hill is there on every visit.
 
-The Atlas has a height only here and there. The hills in between are this engine’s own, and so are the bends of a road.
+The Atlas has a height only here and there. The hills in between are this engine’s own.
+
+The Atlas says which places a road joins, and not where it runs. So the build looks for the easiest way over the Atlas’s own ground, around lakes and mountains, and puts a bridge where a road still comes to water. At each circle of the world map stand a signpost and a campfire.
 
 How far one sees depends on the painter: three times as far with a graphics card as without one.
 

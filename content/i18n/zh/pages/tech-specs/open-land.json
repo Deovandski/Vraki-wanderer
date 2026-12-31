@@ -1,15 +1,11 @@
 {
- "047a94ce99bf": {
-  "en": "A test over the whole map: no step between two pieces, all water level, and a way out of every gate",
-  "t": "一项覆盖整张地图的测试：两块之间没有台阶，所有水面都是平的，每座大门外都有路可走"
- },
  "0643a9af15cc": {
   "en": "Somebody leaves a town",
   "t": "有人离开一座城镇"
  },
- "0fcb925a0f8d": {
-  "en": "The Atlas has a height only here and there. The hills in between are this engine’s own, and so are the bends of a road.",
-  "t": "Atlas 只在少数地方给出了高度。其间的山丘是本引擎自己的，道路的弯曲也是。"
+ "2799e66d99e5": {
+  "en": "The Atlas has a height only here and there. The hills in between are this engine’s own.",
+  "t": "Atlas 只在少数地方给出了高度。其间的山丘是本引擎自己的。"
  },
  "2c18fb2c3217": {
   "en": "The land between the towns is raised piece by piece",
@@ -67,6 +63,10 @@
   "en": "Halfway there, metres are counted from it",
   "t": "走到一半，米数改从它算起"
  },
+ "a9212ecc1733": {
+  "en": "The Atlas says which places a road joins, and not where it runs. So the build looks for the easiest way over the Atlas’s own ground, around lakes and mountains, and puts a bridge where a road still comes to water. At each circle of the world map stand a signpost and a campfire.",
+  "t": "Atlas 说明了一条道路连接哪些地方，却没有说明它从哪里经过。因此构建网站时，会在 Atlas 自己的地面上寻找最好走的路线，绕开湖泊和山脉，并在道路仍然遇到水的地方架桥。世界地图的每个圆圈处都立着一块路牌，燃着一堆篝火。"
+ },
  "aab170f48242": {
   "en": "Deovandski chose the scale of Sanbi’s streets for the land. From Forway to Sanbi it is two hours on foot. The clock still counts the days of the Atlas.",
   "t": "Deovandski 为原野选了桑比街道的比例。从福威走到桑比要两个小时。时钟仍按 Atlas 的天数计算。"
@@ -94,6 +94,14 @@
  "de169f528b22": {
   "en": "A piece of land is 256 metres wide. Its place on the map alone decides how it looks, so the same hill is there on every visit.",
   "t": "一块原野宽 256 米。它的样子只由它在地图上的位置决定，所以每次来都是同一座山丘。"
+ },
+ "e9d44e1b8ff1": {
+  "en": "What stands on the road goes by the Atlas's circles",
+  "t": "路上立着什么，由 Atlas 的圆圈决定"
+ },
+ "efaa9ad0c86a": {
+  "en": "A test over the whole map: no step between two pieces, all water level, a way out of every gate, and every road open from end to end",
+  "t": "一项覆盖整张地图的测试：两块之间没有台阶，所有水面都是平的，每座大门外都有路可走，每条道路从头到尾都能走通"
  },
  "f25fcfbfc6b7": {
   "en": "<code translate=\"no\">land.json</code>, where each town lies and ends, at every build",

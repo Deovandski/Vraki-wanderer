@@ -43,6 +43,7 @@ mod told;
 mod trades;
 mod vista;
 mod vraki;
+mod ways;
 mod works;
 
 pub use air::Air;
@@ -60,6 +61,7 @@ pub use sights::Stuff;
 pub use sizes::{Cover, SIZES, TAPS, sizes};
 pub use textures::{GLOWS, HALO, LAYERS, Layer, RAINLIT, TEXELS, textures};
 pub use vista::{Beyond, Corner, Key, Patch, Vista, growth, relief};
+pub use ways::read_beside_the_road;
 
 /// How many lines high a picture is. The page enlarges it with hard pixels.
 pub const LINES: usize = 200;

@@ -1,15 +1,11 @@
 {
- "047a94ce99bf": {
-  "en": "A test over the whole map: no step between two pieces, all water level, and a way out of every gate",
-  "t": "पूरे नक़्शे पर एक टेस्ट: दो टुकड़ों के बीच कोई सीढ़ी नहीं, सारा पानी समतल, और हर फाटक से बाहर जाने का रास्ता"
- },
  "0643a9af15cc": {
   "en": "Somebody leaves a town",
   "t": "कोई शहर से निकलता है"
  },
- "0fcb925a0f8d": {
-  "en": "The Atlas has a height only here and there. The hills in between are this engine’s own, and so are the bends of a road.",
-  "t": "Atlas में ऊँचाई बस कहीं-कहीं दी गई है। बीच की पहाड़ियाँ इस इंजन की अपनी हैं, और सड़कों के मोड़ भी।"
+ "2799e66d99e5": {
+  "en": "The Atlas has a height only here and there. The hills in between are this engine’s own.",
+  "t": "Atlas में ऊँचाई बस कहीं-कहीं दी गई है। बीच की पहाड़ियाँ इस इंजन की अपनी हैं।"
  },
  "2c18fb2c3217": {
   "en": "The land between the towns is raised piece by piece",
@@ -67,6 +63,10 @@
   "en": "Halfway there, metres are counted from it",
   "t": "आधे रास्ते से मीटर उसी से गिने जाते हैं"
  },
+ "a9212ecc1733": {
+  "en": "The Atlas says which places a road joins, and not where it runs. So the build looks for the easiest way over the Atlas’s own ground, around lakes and mountains, and puts a bridge where a road still comes to water. At each circle of the world map stand a signpost and a campfire.",
+  "t": "Atlas बताता है कि सड़क किन जगहों को जोड़ती है, पर यह नहीं कि वह कहाँ से गुज़रती है। इसलिए साइट बनाते समय Atlas की अपनी ज़मीन पर झीलों और पहाड़ों के चारों ओर से सबसे आसान रास्ता खोजा जाता है, और जहाँ सड़क फिर भी पानी से मिलती है वहाँ पुल बनता है। दुनिया के नक़्शे के हर गोले पर एक दिशा-सूचक खंभा और एक अलाव है।"
+ },
  "aab170f48242": {
   "en": "Deovandski chose the scale of Sanbi’s streets for the land. From Forway to Sanbi it is two hours on foot. The clock still counts the days of the Atlas.",
   "t": "Deovandski ने ज़मीन के लिए सनबी की सड़कों का पैमाना चुना। फ़ॉरवे से सनबी तक पैदल दो घंटे लगते हैं। घड़ी अब भी Atlas के दिन गिनती है।"
@@ -94,6 +94,14 @@
  "de169f528b22": {
   "en": "A piece of land is 256 metres wide. Its place on the map alone decides how it looks, so the same hill is there on every visit.",
   "t": "ज़मीन का एक टुकड़ा 256 मीटर चौड़ा है। वह कैसा दिखे, यह सिर्फ़ नक़्शे पर उसकी जगह तय करती है, इसलिए हर बार वही पहाड़ी वहीं मिलती है।"
+ },
+ "e9d44e1b8ff1": {
+  "en": "What stands on the road goes by the Atlas's circles",
+  "t": "सड़क पर जो खड़ा है, वह Atlas के गोलों के हिसाब से है"
+ },
+ "efaa9ad0c86a": {
+  "en": "A test over the whole map: no step between two pieces, all water level, a way out of every gate, and every road open from end to end",
+  "t": "पूरे नक़्शे पर एक टेस्ट: दो टुकड़ों के बीच कोई सीढ़ी नहीं, सारा पानी समतल, हर फाटक से बाहर जाने का रास्ता, और हर सड़क एक सिरे से दूसरे सिरे तक चलने लायक"
  },
  "f25fcfbfc6b7": {
   "en": "<code translate=\"no\">land.json</code>, where each town lies and ends, at every build",

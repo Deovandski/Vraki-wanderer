@@ -204,6 +204,29 @@ for (const id of ['cocona-island', 'cliffbay', 'sanbi', 'unnamed-16']) {
   assert.ok(page.includes('data-k="kind-fishmonger"'));
 }
 
+// Out on the land a signpost says where each of its roads leads and how many days that is, and the page has the names.
+{
+  const page = fs.readFileSync(path.join(PUBLIC, '../src/pages/walk.astro'), 'utf8');
+  const land = JSON.parse(world('land.json')) as { sites: { id: string; at: number[] }[]; circles: { id: number; at: number[] }[] };
+  w.open(world('drafts/layouts/forway.json'), undefined, undefined, () => performance.now());
+  const from = land.sites.find((s) => s.id === 'forway')!.at;
+  const read = new Set<string>();
+  for (const id of [114, 129, 134]) {
+    const [x, z] = land.circles.find((c) => c.id === id)!.at.map((v, i) => (v - from[i]) * 26.9);
+    for (let turn = 0; turn < 12; turn++) {
+      w.stand(x, z, (turn * Math.PI) / 6);
+      w.paint();
+      for (const line of w.sign().split('\n').filter(Boolean)) read.add(line);
+    }
+  }
+  assert.ok(read.has('sanbi\t3') && read.has('blocked-road-inn\t0'), `the signposts: ${[...read].join(', ')}`);
+  for (const line of read) {
+    const [to, days] = line.split('\t');
+    assert.ok(index.places.some((p) => p.id === to) || page.includes(`data-k="sign-${to.replace(/-\d+$/, '')}"`), `the page has a name for ${to}`);
+    assert.match(days, /^\d+$/);
+  }
+}
+
 assert.throws(() => w.open('{"format": 99}', undefined, undefined, () => 0), /format 99/, 'a file in a new format is refused in words');
 w.paint(); // and the engine goes on
 // The start screen says how much one press loads. GitHub Pages sends everything but pictures packed.

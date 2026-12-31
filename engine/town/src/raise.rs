@@ -152,8 +152,8 @@ pub struct Town {
     pub(crate) folk: Populace,
     /// What they look like, by the number in [`crate::Guise::body`].
     pub outfits: Vec<Outfit>,
-    /// The month, from 0, and its date, for those who are somewhere only for some days.
-    pub date: [i32; 2],
+    /// The year, the month from 0, and the date, for those who are somewhere only for some days.
+    pub date: [i32; 3],
     /// Which day it is. Patrols come by on one day and not on another.
     pub today: i64,
     /// Dice for whoever stands somewhere.
@@ -2057,7 +2057,7 @@ impl Raising<'_> {
             posts,
             patrols,
             outfits: folk.outfits.clone(),
-            date: [0, 1],
+            date: [0, 0, 1],
             folk,
             named: vec![],
             names,

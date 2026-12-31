@@ -161,7 +161,7 @@ w.open(world('drafts/layouts/sanbi.json'), world('views/sanbi.json'), 'sanbi-san
 w.paint();
 const took = performance.now() - started;
 assert.match(w.debug(), /\titem\tsanbi-sanbi-fountain\n/);
-assert.match(w.debug(), /\tclock\t1\d:\d\d, day 1, Adrian 81st, 1100 A\.G\.\n/);
+assert.match(w.debug(), /\tclock\t1\d:\d\d, day 1, Adrian 81st, 1039 A\.G\.\n/);
 assert.match(w.debug(), /\tweather\t(clear|cloudy|rain|storm|fog|snow)( and fog)?, -?\d+ °C, \d+% humid\n/);
 // A report about the fountain: the Atlas's form with its fields filled in, and this repository's own.
 const here = 'https://example.com/walk/#sanbi@378.0,173.5,0';
@@ -184,8 +184,11 @@ w.paint();
 assert.ok(own.some((v, i) => v !== shown[i]), 'a storm looks different');
 assert.equal(w.show_weather(''), false);
 w.pass(14);
+// A clear night, since fog hides the moon.
+assert.ok(w.show_weather('clear'));
 w.paint();
 assert.ok(shown[1] > 1.5 * shown[2] && shown[1] > 1.5 * shown[0], 'and has the green of the moon at night');
+assert.equal(w.show_weather(''), false);
 w.pass(10);
 const memory = (module_memory() / 2 ** 20).toFixed(0);
 console.log(`Sanbi, where every walk begins: on the screen in ${Math.round(took)} ms, with ${memory} MB of memory.`);

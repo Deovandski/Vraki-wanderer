@@ -140,7 +140,7 @@ export class Library {
       (import(/* @vite-ignore */ `${at}.js`) as Promise<Module>).then(async (m) => { await m.default({ module_or_path: `${at}_bg.wasm` }); return m; }),
       this.text('drafts/scenery.json'), this.text('drafts/pixel.json'), this.text('country.json'),
     ]);
-    // The Vraki day beside today, by UTC, as the Atlas's own map counts it.
+    // The Vraki day beside today, by UTC, as the Atlas's own map counts it. The engine takes it to the year of the walk.
     const now = new Date(), year = now.getUTCFullYear();
     const of = Math.floor((now.getTime() - Date.UTC(year, 0, 1)) / 86_400_000);
     const make = (gl: boolean): Wanderer => new module.Wanderer(canvas(gl), gl, scenery, looks, country, year, of);

@@ -11,6 +11,10 @@
   "en": "Somebody leaves a town",
   "t": "Seseorang meninggalkan kota"
  },
+ "0a2009b9226a": {
+  "en": "On the way from one town to the next, the small map gets larger and shows the whole trip, with a chevron where you are. You can zoom in and out.",
+  "t": "Dalam perjalanan dari satu kota ke kota berikutnya, peta kecil membesar dan menampilkan seluruh perjalanan, dengan tanda panah V di tempatmu berada. Kamu bisa memperbesar dan memperkecilnya."
+ },
  "2799e66d99e5": {
   "en": "The Atlas has a height only here and there. The hills in between are this engine’s own.",
   "t": "Atlas hanya punya ketinggian di beberapa tempat. Bukit-bukit di antaranya buatan mesin ini sendiri."
@@ -51,6 +55,10 @@
   "en": "Much smaller than in the novels",
   "t": "Jauh lebih kecil daripada di novel"
  },
+ "5f197ca094c8": {
+  "en": "A Shared Wagon waits before the gates and at the circles, and a Shared Boat lies at the docks. One picks a place, and the ride goes there by itself over roads and water. The roads, the days and the fares are the Atlas’s. A seat costs pearls, and you walk as Deovandski, whose purse never gets empty.",
+  "t": "Kereta Tumpangan menunggu di depan gerbang dan di lingkaran, dan Perahu Tumpangan ada di dermaga. Orang memilih satu tempat, lalu perjalanan berlangsung sendiri ke sana lewat jalan dan air. Jalan, hari, dan ongkosnya berasal dari Atlas. Satu kursi berharga beberapa pearl, dan kamu berjalan sebagai Deovandski, yang kantongnya tidak pernah kosong."
+ },
  "6340f88472b4": {
   "en": "The next town is raised in the haze",
   "t": "Kota berikutnya didirikan di balik kabut tipis"
@@ -78,6 +86,10 @@
  "98256cb41589": {
   "en": "Vraki Wanderer · The land between the towns",
   "t": "Vraki Wanderer · Daratan di antara kota-kota"
+ },
+ "99a2f13d376c": {
+  "en": "A seat is paid from a purse that never gets empty",
+  "t": "Satu kursi dibayar dari kantong yang tidak pernah kosong"
  },
  "a4b83d487f1e": {
   "en": "Halfway there, metres are counted from it",
@@ -110,10 +122,6 @@
  "d38ddde885db": {
   "en": "On the way to the next town",
   "t": "Dalam perjalanan ke kota berikutnya"
- },
- "d92d5921d6b3": {
-  "en": "A Shared Wagon waits before the gates and at the circles, and a Shared Boat lies at the docks. One picks a place, and the ride goes there by itself over roads and water. The roads, the days and the fares are the Atlas’s. Here nobody pays.",
-  "t": "Kereta Tumpangan menunggu di depan gerbang dan di lingkaran, dan Perahu Tumpangan ada di dermaga. Orang memilih satu tempat, lalu perjalanan berlangsung sendiri ke sana lewat jalan dan air. Jalan, hari, dan ongkosnya berasal dari Atlas. Di sini tidak ada yang membayar."
  },
  "de169f528b22": {
   "en": "A piece of land is 256 metres wide. Its place on the map alone decides how it looks, so the same hill is there on every visit.",

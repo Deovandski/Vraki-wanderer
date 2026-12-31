@@ -135,6 +135,10 @@
   "en": "lazy",
   "t": "ขี้เกียจ"
  },
+ "10a088249ba4": {
+  "en": "The pearls are what a seat costs. You walk as Deovandski, and his purse never gets empty.",
+  "t": "เพิร์ลคือราคาที่นั่งหนึ่งที่ คุณเดินในบทของ Deovandski และถุงเงินของเขาไม่มีวันว่างเปล่า"
+ },
  "123efa6f7762": {
   "en": "To-go restaurant",
   "t": "ร้านอาหารแบบซื้อกลับ"
@@ -1031,10 +1035,6 @@
   "en": "patient",
   "t": "อดทน"
  },
- "b1c808890e27": {
-  "en": "The pearls are what a seat costs in Vraki. Here nobody pays.",
-  "t": "เพิร์ลคือราคาที่นั่งหนึ่งที่ในวรากี ที่นี่ไม่มีใครต้องจ่าย"
- },
  "b362225987df": {
   "en": "Old Bert's Bar",
   "t": "บาร์ของเบิร์ตเฒ่า"
@@ -1218,6 +1218,10 @@
  "c8286ba3a325": {
   "en": "The spot is forgotten",
   "t": "ลืมจุดนี้แล้ว"
+ },
+ "c8e0eec752c2": {
+  "en": "% pearls paid",
+  "t": "จ่ายแล้ว % เพิร์ล"
  },
  "c96d416e3534": {
   "en": "Find a place <input type=\"search\" data-walk=\"find\" autocomplete=\"off\" spellcheck=\"false\">",

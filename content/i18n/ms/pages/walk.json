@@ -1,7 +1,15 @@
 {
+ "032c36744f8b": {
+  "en": "Your purse: balls without end",
+  "t": "Dompet anda: bola tanpa penghujung"
+ },
  "06060f11d117": {
   "en": "Sound on or off",
   "t": "Hidupkan atau matikan bunyi"
+ },
+ "090b61026f20": {
+  "en": "Farther away",
+  "t": "Lebih jauh"
  },
  "1aa4195c263c": {
   "en": "Swap the painter",
@@ -26,6 +34,10 @@
  "40cdbaa57775": {
   "en": "Compare the painters",
   "t": "Bandingkan pelukis"
+ },
+ "480cb18f3fea": {
+  "en": "Closer",
+  "t": "Lebih dekat"
  },
  "4c4d397680a4": {
   "en": "Debug <kbd class=\"with-keys\">F3</kbd>",
@@ -178,6 +190,10 @@
  "f00039ad223e": {
   "en": "Show the picture <kbd class=\"with-keys\">O</kbd>",
   "t": "Tunjukkan gambar <kbd class=\"with-keys\">O</kbd>"
+ },
+ "f145d455ee30": {
+  "en": "Zoom the map of a trip",
+  "t": "Zum peta perjalanan"
  },
  "f70d3276c6e6": {
   "en": "Menu, and free the mouse",

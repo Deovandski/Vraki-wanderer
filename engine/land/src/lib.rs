@@ -14,6 +14,7 @@
 mod around;
 mod course;
 mod grades;
+mod journeys;
 mod piece;
 mod relief;
 mod rivers;
@@ -25,6 +26,7 @@ mod ways;
 
 pub use around::Around;
 pub use grades::Laid;
+pub use journeys::Journey;
 pub use piece::{GRID, KINDS, PIECE, Piece};
 pub use rivers::River;
 pub use site::{Edge, Gate, Seat, Site};

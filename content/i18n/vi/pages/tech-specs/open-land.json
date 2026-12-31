@@ -11,6 +11,10 @@
   "en": "Somebody leaves a town",
   "t": "Có người rời thành phố"
  },
+ "0a2009b9226a": {
+  "en": "On the way from one town to the next, the small map gets larger and shows the whole trip, with a chevron where you are. You can zoom in and out.",
+  "t": "Trên đường từ thành phố này đến thành phố kế tiếp, bản đồ nhỏ lớn hơn và cho thấy toàn bộ chuyến đi, với một mũi tên chữ V ở nơi bạn đang đứng. Bạn có thể phóng to và thu nhỏ."
+ },
  "2799e66d99e5": {
   "en": "The Atlas has a height only here and there. The hills in between are this engine’s own.",
   "t": "Atlas chỉ có độ cao ở vài nơi. Những ngọn đồi ở giữa là của riêng engine này."
@@ -51,6 +55,10 @@
   "en": "Much smaller than in the novels",
   "t": "Nhỏ hơn nhiều so với trong tiểu thuyết"
  },
+ "5f197ca094c8": {
+  "en": "A Shared Wagon waits before the gates and at the circles, and a Shared Boat lies at the docks. One picks a place, and the ride goes there by itself over roads and water. The roads, the days and the fares are the Atlas’s. A seat costs pearls, and you walk as Deovandski, whose purse never gets empty.",
+  "t": "Xe ngựa chung đợi trước các cổng và ở các vòng tròn, còn thuyền chung đậu ở bến. Người chơi chọn một nơi, và chuyến đi tự đến đó qua đường bộ và đường nước. Đường đi, số ngày và giá vé là của Atlas. Một chỗ ngồi tốn pearl, và bạn đi trong vai Deovandski, người có túi tiền không bao giờ cạn."
+ },
  "6340f88472b4": {
   "en": "The next town is raised in the haze",
   "t": "Thành phố kế tiếp được dựng trong màn sương mờ"
@@ -78,6 +86,10 @@
  "98256cb41589": {
   "en": "Vraki Wanderer · The land between the towns",
   "t": "Vraki Wanderer · Vùng đất giữa các thành phố"
+ },
+ "99a2f13d376c": {
+  "en": "A seat is paid from a purse that never gets empty",
+  "t": "Một chỗ ngồi được trả từ túi tiền không bao giờ cạn"
  },
  "a4b83d487f1e": {
   "en": "Halfway there, metres are counted from it",
@@ -110,10 +122,6 @@
  "d38ddde885db": {
   "en": "On the way to the next town",
   "t": "Trên đường đến thành phố kế tiếp"
- },
- "d92d5921d6b3": {
-  "en": "A Shared Wagon waits before the gates and at the circles, and a Shared Boat lies at the docks. One picks a place, and the ride goes there by itself over roads and water. The roads, the days and the fares are the Atlas’s. Here nobody pays.",
-  "t": "Xe ngựa chung đợi trước các cổng và ở các vòng tròn, còn thuyền chung đậu ở bến. Người chơi chọn một nơi, và chuyến đi tự đến đó qua đường bộ và đường nước. Đường đi, số ngày và giá vé là của Atlas. Ở đây không ai phải trả tiền."
  },
  "de169f528b22": {
   "en": "A piece of land is 256 metres wide. Its place on the map alone decides how it looks, so the same hill is there on every visit.",

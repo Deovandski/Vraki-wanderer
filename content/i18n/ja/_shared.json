@@ -135,6 +135,10 @@
   "en": "lazy",
   "t": "怠け者"
  },
+ "10a088249ba4": {
+  "en": "The pearls are what a seat costs. You walk as Deovandski, and his purse never gets empty.",
+  "t": "パールは一席の値段です。あなたはDeovandski として歩き、その財布が空になることはありません。"
+ },
  "123efa6f7762": {
   "en": "To-go restaurant",
   "t": "持ち帰りの食堂"
@@ -1031,10 +1035,6 @@
   "en": "patient",
   "t": "忍耐強い"
  },
- "b1c808890e27": {
-  "en": "The pearls are what a seat costs in Vraki. Here nobody pays.",
-  "t": "パールは、ヴラキでの一席の値段です。ここではだれも払いません。"
- },
  "b362225987df": {
   "en": "Old Bert's Bar",
   "t": "バート爺さんの酒場"
@@ -1218,6 +1218,10 @@
  "c8286ba3a325": {
   "en": "The spot is forgotten",
   "t": "地点を消しました"
+ },
+ "c8e0eec752c2": {
+  "en": "% pearls paid",
+  "t": "%パールを払いました"
  },
  "c96d416e3534": {
   "en": "Find a place <input type=\"search\" data-walk=\"find\" autocomplete=\"off\" spellcheck=\"false\">",

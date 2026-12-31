@@ -135,6 +135,10 @@
   "en": "lazy",
   "t": "게으름"
  },
+ "10a088249ba4": {
+  "en": "The pearls are what a seat costs. You walk as Deovandski, and his purse never gets empty.",
+  "t": "펄은 한 자리의 값입니다. 당신은 Deovandski(으)로 걷고, 그의 지갑은 절대 비지 않습니다."
+ },
  "123efa6f7762": {
   "en": "To-go restaurant",
   "t": "포장 전문 식당"
@@ -1031,10 +1035,6 @@
   "en": "patient",
   "t": "참을성 있음"
  },
- "b1c808890e27": {
-  "en": "The pearls are what a seat costs in Vraki. Here nobody pays.",
-  "t": "펄은 브라키에서 한 자리의 값입니다. 여기서는 아무도 돈을 내지 않습니다."
- },
  "b362225987df": {
   "en": "Old Bert's Bar",
   "t": "버트 영감의 바"
@@ -1218,6 +1218,10 @@
  "c8286ba3a325": {
   "en": "The spot is forgotten",
   "t": "지점을 지웠습니다"
+ },
+ "c8e0eec752c2": {
+  "en": "% pearls paid",
+  "t": "% 펄을 냈습니다"
  },
  "c96d416e3534": {
   "en": "Find a place <input type=\"search\" data-walk=\"find\" autocomplete=\"off\" spellcheck=\"false\">",

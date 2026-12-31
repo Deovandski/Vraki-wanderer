@@ -11,6 +11,10 @@
   "en": "Somebody leaves a town",
   "t": "누군가 도시를 떠난다"
  },
+ "0a2009b9226a": {
+  "en": "On the way from one town to the next, the small map gets larger and shows the whole trip, with a chevron where you are. You can zoom in and out.",
+  "t": "한 도시에서 다음 도시로 가는 길에는 작은 지도가 커져 여행 전체를 보여 주고, 당신이 있는 곳에 꺾쇠 표시가 있습니다. 확대하고 축소할 수 있습니다."
+ },
  "2799e66d99e5": {
   "en": "The Atlas has a height only here and there. The hills in between are this engine’s own.",
   "t": "Atlas에는 높이가 군데군데만 있습니다. 그 사이의 언덕은 이 엔진이 만든 것입니다."
@@ -51,6 +55,10 @@
   "en": "Much smaller than in the novels",
   "t": "소설에서보다 훨씬 작다"
  },
+ "5f197ca094c8": {
+  "en": "A Shared Wagon waits before the gates and at the circles, and a Shared Boat lies at the docks. One picks a place, and the ride goes there by itself over roads and water. The roads, the days and the fares are the Atlas’s. A seat costs pearls, and you walk as Deovandski, whose purse never gets empty.",
+  "t": "합승 마차는 성문 앞과 서클에서 기다리고, 합승 배는 부두에 있습니다. 갈 곳을 고르면 길과 물을 지나 저절로 그곳까지 갑니다. 길과 날수와 운임은 Atlas의 것입니다. 한 자리에는 펄이 들고, 당신은 지갑이 절대 비지 않는 Deovandski(으)로 걷습니다."
+ },
  "6340f88472b4": {
   "en": "The next town is raised in the haze",
   "t": "다음 도시가 안개 속에 세워진다"
@@ -78,6 +86,10 @@
  "98256cb41589": {
   "en": "Vraki Wanderer · The land between the towns",
   "t": "Vraki Wanderer · 도시 사이의 땅"
+ },
+ "99a2f13d376c": {
+  "en": "A seat is paid from a purse that never gets empty",
+  "t": "자리는 절대 비지 않는 지갑으로 값을 치른다"
  },
  "a4b83d487f1e": {
   "en": "Halfway there, metres are counted from it",
@@ -110,10 +122,6 @@
  "d38ddde885db": {
   "en": "On the way to the next town",
   "t": "다음 도시로 가는 길에"
- },
- "d92d5921d6b3": {
-  "en": "A Shared Wagon waits before the gates and at the circles, and a Shared Boat lies at the docks. One picks a place, and the ride goes there by itself over roads and water. The roads, the days and the fares are the Atlas’s. Here nobody pays.",
-  "t": "합승 마차는 성문 앞과 서클에서 기다리고, 합승 배는 부두에 있습니다. 갈 곳을 고르면 길과 물을 지나 저절로 그곳까지 갑니다. 길과 날수와 운임은 Atlas의 것입니다. 여기서는 아무도 돈을 내지 않습니다."
  },
  "de169f528b22": {
   "en": "A piece of land is 256 metres wide. Its place on the map alone decides how it looks, so the same hill is there on every visit.",

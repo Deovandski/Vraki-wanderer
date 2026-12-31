@@ -22,7 +22,16 @@ export interface Wanderer {
   enters(): string;
   /** Is one out on the land, beyond the ground of the town? */
   outside(): boolean;
-  land_map(): Uint8Array;
+  /** The trip one is on: the ids of the two towns, how far along one is and how long it is, in metres, by tabs. */
+  trip(): string;
+  /** Its way from above: metres east and south, spot after spot. */
+  trip_line(): Float64Array;
+  /** Where one is on the land, in those metres, and which way one goes. */
+  on_land(): Float64Array;
+  /** Every town, a line each: id and those metres, by tabs. */
+  towns(): string;
+  /** The land around a spot: so many cells of so many metres each. */
+  land_map(x: number, z: number, cell: number, wide: number, high: number): Uint8Array;
   repaint(canvas: HTMLCanvasElement, webgl: boolean): void;
   resize(width: number): void;
   look(clockwise: number, up: number): void;
@@ -32,8 +41,10 @@ export interface Wanderer {
   door(): string;
   /** Where one can ride to from here, the nearest first, a line each: the place's id, days, and pearls for a seat, by tabs. */
   rides(): string;
-  /** Gets on to one of those places. */
+  /** Pays, and gets on to one of those places. */
   board(to: string): boolean;
+  /** How many pearls one has. Nothing for a purse that never gets empty. */
+  purse(): number | undefined;
   /** Where the ride goes: a place's id, or nothing on one's own feet. */
   rides_to(): string;
   /** Uses the door at a spot of the picture (0 to 1 from the left and from the top), or the one before the walker. */

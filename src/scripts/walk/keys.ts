@@ -3,7 +3,7 @@
 // it is translated with everything else.
 
 export type Held = 'ahead' | 'back' | 'left' | 'right' | 'turnLeft' | 'turnRight' | 'run' | 'up' | 'down';
-export type Pressed = 'door' | 'winga' | 'menu' | 'map' | 'travel' | 'later' | 'season' | 'who' | 'report' | 'pictures' | 'keep' | 'over' | 'sound' | 'full' | 'debug' | 'keys' | 'ground' | 'painter' | 'compare';
+export type Pressed = 'door' | 'winga' | 'closer' | 'farther' | 'menu' | 'map' | 'travel' | 'later' | 'season' | 'who' | 'report' | 'pictures' | 'keep' | 'over' | 'sound' | 'full' | 'debug' | 'keys' | 'ground' | 'painter' | 'compare';
 
 export interface Line {
   /** The keys, as they are written on a keyboard, by the code a browser has for them. */
@@ -27,6 +27,7 @@ export const LINES: Line[] = [
   { keys: [['X', 'KeyX', 'down']], says: 'Down, on the Big Winga' },
   { keys: [['M', 'KeyM', 'map']], says: 'Map' },
   { keys: [['F', 'KeyF', 'travel']], says: 'Travel' },
+  { keys: [['+', 'Equal', 'closer'], ['−', 'Minus', 'farther']], says: 'Zoom the map of a trip' },
   { keys: [['T', 'KeyT', 'later']], says: 'An hour later' },
   { keys: [['N', 'KeyN', 'season']], says: 'The next season' },
   { keys: [['I', 'KeyI', 'who']], says: 'Who is that?' },
@@ -45,7 +46,7 @@ export const LINES: Line[] = [
 ];
 
 /** Second keys for the same thing, for hands that look for them there. */
-const ALSO: [code: string, does: Held | Pressed][] = [['ShiftRight', 'run'], ['Backquote', 'debug'], ['NumpadEnter', 'full']];
+const ALSO: [code: string, does: Held | Pressed][] = [['ShiftRight', 'run'], ['Backquote', 'debug'], ['NumpadEnter', 'full'], ['NumpadAdd', 'closer'], ['NumpadSubtract', 'farther']];
 
 /** What a key does, by its code. */
 export const KEYS = new Map<string, { does: Held | Pressed; debug: boolean }>([

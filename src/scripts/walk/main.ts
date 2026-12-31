@@ -13,6 +13,7 @@ import { Report } from './report';
 import { Sound } from './sound';
 import { TimeKeeper } from './time-keeper';
 import { Travel } from './travel';
+import { Trip } from './trip';
 
 const $ = <T extends HTMLElement = HTMLElement>(what: string): T => document.querySelector<T>(`[data-walk="${what}"]`)!;
 const stage = $('stage');
@@ -63,6 +64,7 @@ class Walk {
   private wanderer!: Wanderer;
   private webgl = true;
   private map!: Minimap;
+  private trip!: Trip;
   private debug!: DebugScreen;
   private travel!: Travel;
   private report!: Report;
@@ -110,6 +112,11 @@ class Walk {
     const hour = Number(asked.get('hour') ?? NaN);
     if (hour >= 0 && hour < 24) this.wanderer.pass((hour - BEGINS + 24) % 24);
     this.map = new Minimap(this.wanderer);
+    this.trip = new Trip(this.wanderer, {
+      canvas: $<HTMLCanvasElement>('minimap'), bar: $('trip'), from: $('trip-from'), to: $('trip-to'),
+      closer: $<HTMLButtonElement>('closer'), farther: $<HTMLButtonElement>('farther'),
+    }, (id) => { const place = this.world.places.find((p) => p.id === id); return place ? nameOf(place) : id; });
+    this.pocket();
     this.debug = new DebugScreen({ whole: $('debug'), left: $('debug-left'), right: $('debug-right'), graph: $('frames') }, this.world.atlas, this.wanderer);
     if (made.why !== undefined) this.debug.notes.set('no WebGL 2', String(made.why));
     this.travel = new Travel({
@@ -316,7 +323,9 @@ class Walk {
     this.debug.frame(now, { ms: seconds * 1000, steps: stepped - started, paint: painted - stepped });
     if (now - this.slow > 120) {
       this.slow = now;
-      this.map.paint($<HTMLCanvasElement>('minimap'));
+      const away = this.trip.paint(now);
+      if (!away) this.map.paint($<HTMLCanvasElement>('minimap'));
+      if (stage.hasAttribute('data-trip') !== away) stage.toggleAttribute('data-trip', away);
       this.signs();
       this.onTheWay();
       if (this.sound) this.debug.notes.set('one hears', this.sound.wrong || (this.sound.on ? this.sound.now : 'nothing: the sound is off'));
@@ -411,6 +420,11 @@ class Walk {
     this.showWinga(this.wanderer.flies());
     if (says === 'rides') return;
     this.say(t(says === 'lands' ? 'winga-lands' : 'winga-no-sky'));
+  }
+
+  /** What is in the purse. */
+  private pocket(): void {
+    $('purse').textContent = String(this.wanderer.purse() ?? '∞');
   }
 
   /** Says something for a moment. */
@@ -541,7 +555,9 @@ class Walk {
         button.append(name, far);
         button.addEventListener('click', () => {
           rides.close();
-          if (this.wanderer.board(id)) this.say(t('ride-to').replace('%', name.textContent!));
+          const paid = pearls === '0' ? [] : [t('paid').replace('%', pearls)];
+          if (this.wanderer.board(id)) this.say([t('ride-to').replace('%', name.textContent!), ...paid].join(' · '));
+          this.pocket();
           this.showDoor();
         });
         li.append(button);
@@ -556,6 +572,13 @@ class Walk {
     };
     press('door', door);
     press('winga', () => this.winga());
+    press('closer', () => this.trip.zoom(true));
+    press('farther', () => this.trip.zoom(false));
+    $('corner').addEventListener('wheel', (e) => {
+      if (!stage.hasAttribute('data-trip')) return;
+      e.preventDefault();
+      this.trip.zoom(e.deltaY < 0);
+    }, { passive: false });
     // They work as long as a finger, the mouse or a key holds them.
     for (const [what, way] of [['up', 1], ['down', -1]] as const) {
       const hold = (on: boolean): void => { this.controls.climbing = on ? way : 0; };
@@ -573,6 +596,7 @@ class Walk {
     $('full').hidden = $('menu-full').hidden = !stage.requestFullscreen;
     const list = (): void => { this.showKeys(!!$('keys').hidden); save({ keys: !$('keys').hidden }); };
     const does: Record<Pressed, () => void> = {
+      closer: () => this.trip.zoom(true), farther: () => this.trip.zoom(false),
       door, winga: () => this.winga(), menu: pause, map, travel, report, debug, full, keys: list, later: () => this.wanderer.pass(1), season,
       sound: () => { quiet(); this.say(t(this.sound?.on ? 'sound-on' : 'sound-off')); },
       who: () => { if (!this.names.ask()) this.say(t('nobody')); }, pictures, keep: () => this.pictures.keep(), over: () => this.pictures.over(),

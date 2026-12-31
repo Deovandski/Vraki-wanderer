@@ -135,6 +135,10 @@
   "en": "lazy",
   "t": "lười biếng"
  },
+ "10a088249ba4": {
+  "en": "The pearls are what a seat costs. You walk as Deovandski, and his purse never gets empty.",
+  "t": "Pearl là giá một chỗ ngồi. Bạn đi trong vai Deovandski, và túi tiền của anh ấy không bao giờ cạn."
+ },
  "123efa6f7762": {
   "en": "To-go restaurant",
   "t": "Nhà hàng bán mang về"
@@ -1031,10 +1035,6 @@
   "en": "patient",
   "t": "kiên nhẫn"
  },
- "b1c808890e27": {
-  "en": "The pearls are what a seat costs in Vraki. Here nobody pays.",
-  "t": "Pearl là giá một chỗ ngồi ở Vraki. Ở đây không ai phải trả tiền."
- },
  "b362225987df": {
   "en": "Old Bert's Bar",
   "t": "Quán bar Lão Bert"
@@ -1218,6 +1218,10 @@
  "c8286ba3a325": {
   "en": "The spot is forgotten",
   "t": "Đã quên vị trí này"
+ },
+ "c8e0eec752c2": {
+  "en": "% pearls paid",
+  "t": "Đã trả % pearl"
  },
  "c96d416e3534": {
   "en": "Find a place <input type=\"search\" data-walk=\"find\" autocomplete=\"off\" spellcheck=\"false\">",

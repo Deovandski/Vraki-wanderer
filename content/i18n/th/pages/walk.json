@@ -1,7 +1,15 @@
 {
+ "032c36744f8b": {
+  "en": "Your purse: balls without end",
+  "t": "ถุงเงินของคุณ: บอลไม่มีวันหมด"
+ },
  "06060f11d117": {
   "en": "Sound on or off",
   "t": "เปิดหรือปิดเสียง"
+ },
+ "090b61026f20": {
+  "en": "Farther away",
+  "t": "ไกลออกไป"
  },
  "1aa4195c263c": {
   "en": "Swap the painter",
@@ -26,6 +34,10 @@
  "40cdbaa57775": {
   "en": "Compare the painters",
   "t": "เปรียบเทียบจิตรกร"
+ },
+ "480cb18f3fea": {
+  "en": "Closer",
+  "t": "ใกล้ขึ้น"
  },
  "4c4d397680a4": {
   "en": "Debug <kbd class=\"with-keys\">F3</kbd>",
@@ -178,6 +190,10 @@
  "f00039ad223e": {
   "en": "Show the picture <kbd class=\"with-keys\">O</kbd>",
   "t": "แสดงภาพ <kbd class=\"with-keys\">O</kbd>"
+ },
+ "f145d455ee30": {
+  "en": "Zoom the map of a trip",
+  "t": "ซูมแผนที่การเดินทาง"
  },
  "f70d3276c6e6": {
   "en": "Menu, and free the mouse",

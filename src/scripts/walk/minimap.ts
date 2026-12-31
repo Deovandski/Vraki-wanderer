@@ -4,6 +4,8 @@ import type { Wanderer } from './engine';
 
 /** How many units of the picture the corner shows from side to side (the whole picture is 640 wide). */
 const ACROSS = 170;
+/** The size of the corner, in dots. */
+const CORNER = [170, 120] as const;
 
 /** How close to a dot counts as on it, in pixels of the screen. */
 const NEAR = 20;
@@ -49,11 +51,6 @@ export class Minimap {
     return best && far(best) < NEAR ? best : undefined;
   }
 
-  /** The land around somebody between two towns, who is always in its middle. */
-  private land(): { image: HTMLCanvasElement; wide: number; high: number } {
-    return this.image(this.wanderer.land_map());
-  }
-
   /** What the engine tells of a map: its size, and then its colours. */
   private image(bytes: Uint8Array): { image: HTMLCanvasElement; wide: number; high: number } {
     const head = new DataView(bytes.buffer, bytes.byteOffset, 8);
@@ -71,19 +68,19 @@ export class Minimap {
 
   /** Paints the map around the walker, or all of it, with an arrow for the walker. */
   paint(canvas: HTMLCanvasElement, whole = false): void {
+    // The map of a trip is larger.
+    if (!whole && canvas.width !== CORNER[0]) [canvas.width, canvas.height] = CORNER;
     const ctx = canvas.getContext('2d')!;
     // Before the mountain that a town lies in, the Atlas's picture of the town has nothing to show.
     const there = this.picture && !this.raised ? this.wanderer.on_picture() : [];
     const own = there.length < 3;
     const spot = own ? this.wanderer.on_ground_map() : there;
     if (spot.length < 3) return;
-    const out = !whole && this.wanderer.outside();
-    const map = out ? this.land() : own ? this.fromAbove() : { image: this.picture!, wide: 640, high: 400 };
+    const map = own ? this.fromAbove() : { image: this.picture!, wide: 640, high: 400 };
     const { image, wide, high } = map;
-    const [x, y] = out ? [wide / 2, high / 2] : spot;
-    const yaw = spot[2];
+    const [x, y, yaw] = spot;
     // The engine's map has cells of its own size, so its corner shows a share of it instead.
-    const across = whole ? Math.max(wide, (high * canvas.width) / canvas.height) : out ? wide : own ? Math.min(wide, Math.max(120, wide / 3)) : ACROSS;
+    const across = whole ? Math.max(wide, (high * canvas.width) / canvas.height) : own ? Math.min(wide, Math.max(120, wide / 3)) : ACROSS;
     const scale = canvas.width / across;
     const [left, top] = whole
       ? [(wide - across) / 2, (high - canvas.height / scale) / 2]

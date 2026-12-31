@@ -135,6 +135,10 @@
   "en": "lazy",
   "t": "pereza"
  },
+ "10a088249ba4": {
+  "en": "The pearls are what a seat costs. You walk as Deovandski, and his purse never gets empty.",
+  "t": "Los pearls son lo que cuesta un asiento. Caminas como Deovandski, y su bolsa nunca se vacía."
+ },
  "123efa6f7762": {
   "en": "To-go restaurant",
   "t": "Restaurante para llevar"
@@ -1031,10 +1035,6 @@
   "en": "patient",
   "t": "paciencia"
  },
- "b1c808890e27": {
-  "en": "The pearls are what a seat costs in Vraki. Here nobody pays.",
-  "t": "Los pearls son lo que cuesta un asiento en Vraki. Aquí nadie paga."
- },
  "b362225987df": {
   "en": "Old Bert's Bar",
   "t": "Bar del Viejo Bert"
@@ -1218,6 +1218,10 @@
  "c8286ba3a325": {
   "en": "The spot is forgotten",
   "t": "El punto queda olvidado"
+ },
+ "c8e0eec752c2": {
+  "en": "% pearls paid",
+  "t": "% pearls pagados"
  },
  "c96d416e3534": {
   "en": "Find a place <input type=\"search\" data-walk=\"find\" autocomplete=\"off\" spellcheck=\"false\">",

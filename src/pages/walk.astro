@@ -37,9 +37,16 @@ const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
       <button type="button" data-walk="leave" hidden>Leave this way</button>
       <button type="button" data-walk="door" hidden><span data-walk="door-says"></span> <kbd class="with-keys">U</kbd></button>
     </div>
-    <button class="walk-minimap" type="button" data-walk="minimap-button" aria-label="Open the map">
-      <canvas data-walk="minimap" width="170" height="120" aria-hidden="true"></canvas>
-    </button>
+    <div class="walk-corner" data-walk="corner">
+      <button class="walk-minimap" type="button" data-walk="minimap-button" aria-label="Open the map">
+        <canvas data-walk="minimap" width="170" height="120" aria-hidden="true"></canvas>
+      </button>
+      <div class="walk-zoom">
+        <button type="button" data-walk="closer" aria-label="Closer">+</button>
+        <button type="button" data-walk="farther" aria-label="Farther away">−</button>
+      </div>
+      <p class="walk-trip" data-walk="trip" hidden><span data-walk="trip-from" translate="no"></span><i aria-hidden="true"></i><span data-walk="trip-to" translate="no"></span></p>
+    </div>
 
     <div class="walk-debug" data-walk="debug" translate="no" hidden>
       <div data-walk="debug-left"></div>
@@ -51,6 +58,7 @@ const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
     <div class="walk-watch">
       <div data-walk="time-keeper" data-here={watch ? '' : undefined} data-place="inline" data-panel="above" data-glow></div>
       <span data-walk="time" translate="no"></span>
+      <span class="walk-purse" role="img" aria-label="Your purse: balls without end"><i></i><i></i><i></i><i></i><b data-walk="purse" translate="no">∞</b></span>
     </div>
     <div class="walk-bar" data-walk="bar" hidden>
       <p data-walk="bar-what" lang="en" dir="ltr" translate="no"></p>
@@ -109,7 +117,7 @@ const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
       <form method="dialog"><h2 id="walk-rides-title">Where to?</h2><button aria-label="Close" autofocus>✕</button></form>
       <p class="walk-note">The Shared Wagon and the Shared Boat go there by themselves, and you look around. Run makes them faster. You can get off anywhere on land.</p>
       <ul class="walk-places" data-walk="rides-list" translate="no"></ul>
-      <p class="walk-note">The pearls are what a seat costs in Vraki. Here nobody pays.</p>
+      <p class="walk-note">The pearls are what a seat costs. You walk as Deovandski, and his purse never gets empty.</p>
     </dialog>
 
     <dialog class="walk-map walk-report" data-walk="report" aria-labelledby="walk-report-title">
@@ -165,7 +173,7 @@ const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
     <span data-k="door-shut">Shut the door</span>
     <span data-k="door-board">Get on a wagon or a boat</span>
     <span data-k="door-leave">Get off</span>
-    <span data-k="pearls">% pearls</span>
+    <span data-k="pearls">% pearls</span><span data-k="paid">% pearls paid</span>
     <span data-k="ride-to">On the way to %</span>
     <span data-k="ride-there">You are there</span>
     <span data-k="winga-no-sky">A Big Winga needs the open sky</span>

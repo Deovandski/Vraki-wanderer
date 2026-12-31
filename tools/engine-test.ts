@@ -182,10 +182,16 @@ for (const id of ['cocona-island', 'cliffbay', 'sanbi', 'unnamed-16']) {
   const [x, z] = w.at();
   assert.ok(x < -4000 && Math.abs(z) < 2000, `one comes to Forway from the west: ${x}, ${z}`);
   assert.ok(w.day() - day <= 1, 'one circle at the most');
-  assert.equal(w.land_map().length, 8 + 170 * 120 * 4);
+  assert.equal(w.land_map(...w.on_land().slice(0, 2) as unknown as [number, number], 7, 170, 120).length, 8 + 170 * 120 * 4);
+  // The small map shows the way from the one town to the other, and how much of it is behind one.
+  const trip = w.trip().split('\t');
+  assert.deepEqual(trip.slice(0, 2), ['fork-point', 'forway']);
+  assert.ok(Number(trip[2]) > Number(trip[3]) / 3 && Number(trip[2]) < Number(trip[3]), `one is ${trip[2]} of ${trip[3]} m on the way`);
+  assert.ok(w.trip_line().length === 4 && w.towns().split('\n').length === index.places.filter((p) => p.ready).length);
   assert.match(w.debug(), /\tland\tsquare \d+, \d+/);
   for (let i = 0; i < 60 * 40; i++) w.go(1 / 60, 1, 0, 0, true);
   assert.ok(!w.outside(), 'and into the town');
+  assert.equal(w.trip(), '', 'there one is on no trip');
   w.paint();
   assert.ok(colours() > 20);
   console.log(`fork-point to forway: ${(step / 60).toFixed(0)} seconds of running, Forway rose in ${rises} frames, the slowest took ${slow.toFixed(1)} ms`);
@@ -243,6 +249,8 @@ for (const id of ['cocona-island', 'cliffbay', 'sanbi', 'unnamed-16']) {
   assert.ok(goes.every(([id]) => index.places.some((p) => p.id === id)), 'the page has a name for each of them');
   assert.ok(!w.board('sanbi'), 'it goes nowhere else');
   assert.ok(w.board('bahyum') && w.rides_to() === 'bahyum');
+  assert.equal(w.purse(), undefined, 'the purse never gets empty');
+  assert.match(w.trip(), /^forway\tbahyum\t/);
   for (let i = 0; i < 60 * 25; i++) w.go(1 / 60, 1, 1, 0, false);
   const before = w.at();
   assert.ok(Math.hypot(before[0] - 2723, before[1] + 3460) > 100, 'it drives by itself');
@@ -251,7 +259,7 @@ for (const id of ['cocona-island', 'cliffbay', 'sanbi', 'unnamed-16']) {
   assert.ok(w.use_door() && !w.rides_to(), 'one gets off');
   w.go(1 / 60, 0, 0, 0, false);
   assert.ok(Math.hypot(w.at()[0] - before[0], w.at()[1] - before[1]) < 12, 'right beside it');
-  for (const k of ['door-board', 'door-leave', 'ride-to', 'ride-there', 'pearls']) assert.ok(page.includes(`data-k="${k}"`), k);
+  for (const k of ['door-board', 'door-leave', 'ride-to', 'ride-there', 'pearls', 'paid']) assert.ok(page.includes(`data-k="${k}"`), k);
 
   // Whom one meets: a trader comes to rest beside the circle before evening, without a jump on the way.
   const near = () => {

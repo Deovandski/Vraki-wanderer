@@ -723,3 +723,49 @@ fn every_patrol_can_be_seen() {
     let all = ["forway", "freeish", "gandew", "sanbi", "tolerideme"];
     assert_eq!(seen, all.map(String::from).into());
 }
+
+/// Whoever leaves a town by a road is on the way to the next one with a name, and stays on it, on every road.
+#[test]
+fn every_road_leads_from_one_town_to_the_next() {
+    let (_, land) = world();
+    let named = |id: &str| !id.is_empty() && !id.starts_with("unnamed-");
+    let (mut count, mut ends) = (0, 0);
+    for way in land.ways() {
+        for last in [false, true] {
+            let atlas::End::Place(from) = &way.ends[usize::from(last)] else {
+                continue;
+            };
+            if !named(from) {
+                continue;
+            }
+            let start = way
+                .at(if last {
+                    way.long() - 60.0_f64.min(way.long())
+                } else {
+                    60.0
+                })
+                .0;
+            let Some((first, _)) = land.journey(from, start, 100.0, None) else {
+                // Its other end is a shore, or a land that the map doesn't have.
+                continue;
+            };
+            let to = &first.trip.to;
+            // Some roads end at a village without a name.
+            ends += usize::from(!named(to));
+            let long = first.trip.long;
+            let mut now = Some(first.clone());
+            let mut far = 0.0;
+            for step in 1..=(long / 100.0) as usize {
+                let (at, _) = first.trip.at(land, step as f64 * 100.0);
+                let (journey, along) = land.journey(from, at, 100.0, now.take()).unwrap();
+                assert_eq!(journey, first, "{from} to {to}, at {along}");
+                assert!(along >= far - 60.0, "{from} to {to}: {far}, then {along}");
+                far = along;
+                now = Some(journey);
+            }
+            assert!(far > long - 200.0, "{from} to {to}: {far} of {long}");
+            count += 1;
+        }
+    }
+    assert!(count > 100 && ends < count / 10, "{count}, {ends}");
+}

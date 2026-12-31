@@ -68,6 +68,40 @@ impl Trip {
         (on(far), [0, 1].map(|i| (b[i] - a[i]) / long))
     }
 
+    /// How far a spot is from it, and how far along it that is.
+    pub(crate) fn nearest(&self, land: &Land, at: Spot) -> (f64, f64) {
+        let mut before = 0.0;
+        let mut best = (f64::INFINITY, 0.0);
+        for leg in &self.legs {
+            let (off, far) = land.network(leg.way).nearest(at);
+            if off < best.0 {
+                best = (off, before + if leg.back { leg.long - far } else { far });
+            }
+            before += leg.long;
+        }
+        best
+    }
+
+    /// The whole of it from above, without the corners that nobody would see from so high: a spot at least this many
+    /// metres from the last one, and every place where one road turns into the next.
+    pub fn line(&self, land: &Land, apart: f64) -> Vec<Spot> {
+        let mut all: Vec<Spot> = vec![];
+        for leg in &self.legs {
+            let line = &land.network(leg.way).line;
+            let mut line = line.clone();
+            if leg.back {
+                line.reverse();
+            }
+            let most = line.len() - 1;
+            for (n, at) in line.into_iter().enumerate() {
+                if n == 0 || n == most || all.last().is_none_or(|b| gap(*b, at) >= apart) {
+                    all.push(at);
+                }
+            }
+        }
+        all
+    }
+
     /// How long each of its pieces is.
     pub(crate) fn lengths(&self) -> impl Iterator<Item = f64> {
         self.legs.iter().map(|l| l.long)

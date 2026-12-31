@@ -491,7 +491,8 @@ N goes to the middle of the next season. To look at one season whatever the day 
 - **Feet and hooves** go by the ground under them: stone, earth, grass, sand, snow, boards or shallow water (`around.rs`). One's own steps are those that `walk` counts, so they follow the pace. Hooves go by the speed of the wagon.
 - **Whoever rides** hears the Egua and the wheels of their own wagon, or the water along their boat (`ride.rs`), and no steps.
 - **Wingas** beat their wings where one sees them, and call "Quil!" as in volume 1, with the voices of real parrots.
-- **Birds that nobody sees** are the lines in `wild`: near which ground, from when to when, and how often. A Benti's call, the bem-te-vi, is one of them for as long as no Benti is in hearing: `Callers` in `calls.rs` takes those whom one can see, and then one of them calls from its own spot. Rain and snow silence them, and at night there are crickets.
+- **Bentis** have the call of the bem-te-vi, and nobody else has it: "when you hear the bem-te-vi call it's from an actual bird" (Deovandski, 2026-12-31). One calls from where it sits, up to 90 metres away, and once more if it is still there. Where no Benti lives, and at night, one hears none.
+- **Birds that nobody sees** are the lines in `wild`: near which ground, from when to when, and how often. Rain and snow silence them, and at night there are crickets.
 - **Calls take turns** (`calls.rs`): in every five seconds one Winga or one bird calls, or nobody. So two never call at once, and there is quiet between them. In a street of Sanbi that makes about 9 calls a minute, and more in the woods. Before, it was 55, which was too much for Deovandski.
 - **Nothing is thrown by the clock.** Which bird calls in which second goes by the name of the town and that second, as everything that moves here ([decision 4](decisions/04-names-not-dice.md)).
 

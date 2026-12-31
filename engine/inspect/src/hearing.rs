@@ -414,3 +414,58 @@ fn the_woods_are_livelier_than_a_street() {
     println!("in ten minutes: {woods} in the woods, {street} in a street, {sand} on sand");
     assert!(woods * 2 > street * 3 && street > 0 && sand == 0);
 }
+
+/// "That way when you hear the bem-te-vi call it's from an actual bird" (Deovandski, 2026-12-31).
+#[test]
+fn every_bem_te_vi_comes_from_a_benti() {
+    let sounds = sounds();
+    for id in ["sanbi", "tolerideme", "forway"] {
+        let town = files().raise(id).unwrap();
+        let ground = |p: V2| town.ground.at(p[0], p[1]);
+        let at = town.start.0;
+        // When it calls in an hour's ten minutes, and from which side, -1 to 1.
+        let heard = |at: V2, hour: f32| {
+            let (mut ears, who, mut all) = (Ears::default(), standing(at), vec![]);
+            for n in 0..6000 {
+                let seconds = NOON.seconds + f64::from(n) * 0.1;
+                let now = Moment {
+                    seconds,
+                    hour,
+                    ..NOON
+                };
+                for heard in ears.listen(&sounds, &town, &who, &now, ground, &[]) {
+                    if let Heard::Once {
+                        sound: "bem-te-vi",
+                        after,
+                        how,
+                        ..
+                    } = heard
+                    {
+                        all.push((seconds + f64::from(after), how.side));
+                    }
+                }
+            }
+            all
+        };
+        let day = heard(at, 12.0);
+        println!("{id}: {} calls of Bentis in ten minutes", day.len());
+        assert!(day.len() > 5, "{id}: {day:?}");
+        for (when, side) in day {
+            // It looks north, so what is east of one is on the right.
+            let from_here = |b: &town::Beast| {
+                let [x, z] = [b.at[0] - at[0], b.at[1] - at[1]];
+                let flat = x.hypot(z).max(0.01);
+                (x / flat * 0.85 * (flat / 4.0).min(1.0) - side).abs() < 0.02
+            };
+            let there = (0..5).any(|k| {
+                let bentis = town.animals(at, 95.0, when - f64::from(k) * 0.05, 12.0);
+                let mut bentis = bentis.iter().filter(|b| b.animal == town::Animal::Benti);
+                bentis.any(from_here)
+            });
+            assert!(there, "{id}: nobody calls at {when} from {side}");
+        }
+        // By night they sleep, and where none lives, none calls.
+        assert!(heard(at, 23.0).is_empty(), "{id}");
+        assert!(heard(NOWHERE, 12.0).is_empty(), "{id}");
+    }
+}

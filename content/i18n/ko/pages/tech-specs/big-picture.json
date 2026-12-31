@@ -95,6 +95,10 @@
   "en": "Nothing outside this website",
   "t": "이 웹사이트 밖에는 아무것도 쓰지 않습니다"
  },
+ "bce2a8857b11": {
+  "en": "<code>hear</code> says what one hears in a town, and plays nothing.",
+  "t": "<code>hear</code>는 마을에서 무엇이 들리는지 알려 줄 뿐, 아무것도 재생하지 않습니다."
+ },
  "c43dd67fcdb5": {
   "en": "checks the files and opens a pull request",
   "t": "파일을 확인하고 풀 리퀘스트를 연다"

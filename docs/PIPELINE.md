@@ -70,6 +70,7 @@ Only what the walk would otherwise make up. The Atlas decides whether, where and
 | **Where three roads lead** | Two exits of Sanbi (`road-1`, `road-3`) and one of Midridge have no `leads`, so they end at the edge of the town |
 | **What moves** | Water that falls, a cog that turns. The walk can go by the material `water`, and has no word for the rest |
 | **Who is there, and when** | Opening hours, animals, and how busy a street is: `rules.json` has them all. Races and guards are there since pull request 110 |
+| **What is heard where** | Which birds call near which ground and at which hours, how far a sound carries, and the 32 sounds with their authors and licenses: all of it is in `sounds/sounds.json`, for the Atlas to take over. Its own library was being written on 2026-12-31. `plays` in that file has the Atlas's names for what a sound fits. Once the daily copy brings the library, the walk reads that and the folder `sounds/` goes. One thing differs: there the call of the bem-te-vi is a Winga's, here it is a small bird's |
 | **A body for humans** | Every other race has a model. Humans are still this engine's flat figure, and they stand out beside the others |
 
 ## Two places in Sanbi that show the gap

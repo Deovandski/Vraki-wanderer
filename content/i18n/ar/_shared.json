@@ -11,6 +11,10 @@
   "en": "Share this page",
   "t": "شارك هذه الصفحة"
  },
+ "02a7917f9a9b": {
+  "en": "Sound <kbd class=\"with-keys\">L</kbd>",
+  "t": "الصوت <kbd class=\"with-keys\">L</kbd>"
+ },
  "040820783920": {
   "en": "Stairs down to %",
   "t": "درج نازل إلى %"
@@ -34,6 +38,10 @@
  "0569968210e0": {
   "en": "% days",
   "t": "عدد الأيام: %"
+ },
+ "056e94ad27f8": {
+  "en": "The sound is off",
+  "t": "الصوت مطفأ"
  },
  "0646d81881a2": {
   "en": "On the street",
@@ -302,6 +310,10 @@
  "3cc6e124a8e4": {
   "en": "Text size",
   "t": "حجم النص"
+ },
+ "3df3fd34438c": {
+  "en": "Volume <input type=\"range\" data-walk=\"volume\" min=\"0\" max=\"100\" step=\"5\" value=\"70\">",
+  "t": "مستوى الصوت <input type=\"range\" data-walk=\"volume\" min=\"0\" max=\"100\" step=\"5\" value=\"70\">"
  },
  "3f9d0f320cb9": {
   "en": "Greenbread Farming Guild",
@@ -926,6 +938,10 @@
  "aa650b563b5d": {
   "en": "Soul Energy School",
   "t": "مدرسة طاقة الروح"
+ },
+ "aa6ff94ed322": {
+  "en": "The sound is on",
+  "t": "الصوت مشغّل"
  },
  "aab82d0170f8": {
   "en": "Fish Gut Hostel",

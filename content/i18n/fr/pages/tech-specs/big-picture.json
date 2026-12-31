@@ -95,6 +95,10 @@
   "en": "Nothing outside this website",
   "t": "Rien en dehors de ce site"
  },
+ "bce2a8857b11": {
+  "en": "<code>hear</code> says what one hears in a town, and plays nothing.",
+  "t": "<code>hear</code> dit ce que l’on entend dans une ville, et ne joue rien."
+ },
  "c43dd67fcdb5": {
   "en": "checks the files and opens a pull request",
   "t": "vérifie les fichiers et ouvre une pull request"

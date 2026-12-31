@@ -7,6 +7,10 @@
   "en": "Slide along it",
   "t": "Trượt dọc theo nó"
  },
+ "1a9bedcd7e1d": {
+  "en": "Whether the debug screen and the list of keys are shown, and how loud the sound is",
+  "t": "Màn hình gỡ lỗi và danh sách phím có được hiện hay không, và âm thanh to đến đâu"
+ },
  "352c782d8570": {
   "en": "Steps of 1/120 of a second",
   "t": "Các bước dài 1/120 giây"
@@ -62,10 +66,6 @@
  "a23438791ef3": {
   "en": "How high a roof is comes from the same triangles that are painted. So a Big Winga can’t fly through anything that one can see, and it can land on any roof.",
   "t": "Độ cao của mái nhà được lấy từ chính những tam giác được vẽ ra. Vì vậy Big Winga không thể bay xuyên qua thứ gì nhìn thấy được, và có thể đậu trên mọi mái nhà."
- },
- "b0681a946a11": {
-  "en": "Whether the debug screen and the list of keys are shown",
-  "t": "Màn hình gỡ lỗi và danh sách phím có được hiện hay không"
  },
  "c15236e096d0": {
   "en": "What one bumps into in the town, and how a Big Winga flies from the Atlas",

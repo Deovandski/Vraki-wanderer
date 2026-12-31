@@ -1,0 +1,106 @@
+{
+ "06c2ed316b12": {
+  "en": "Steps go by the ground: stone, earth, grass, sand, snow, boards or shallow water. They follow one’s own pace, and hooves follow the speed of their wagon.",
+  "t": "Los pasos dependen del suelo: piedra, tierra, hierba, arena, nieve, tablas o agua poco profunda. Siguen el propio ritmo, y los cascos siguen la velocidad de su carro."
+ },
+ "091b00988257": {
+  "en": "Footsteps, Wingas, eguas and water",
+  "t": "Pasos, Wingas, eguas y agua"
+ },
+ "0a682c8023bb": {
+  "en": "The page asks the engine what one hears",
+  "t": "La página le pregunta al motor qué se oye"
+ },
+ "2a1163272b97": {
+  "en": "Farther away is quieter and duller",
+  "t": "Más lejos suena más bajo y más apagado"
+ },
+ "2dc18c4990d1": {
+  "en": "Vraki Wanderer · Sound",
+  "t": "Vraki Wanderer · Sonido"
+ },
+ "2e0e4871bdb8": {
+  "en": "crickets at night, no birds in the rain",
+  "t": "grillos por la noche, ningún pájaro bajo la lluvia"
+ },
+ "38ab324b5772": {
+  "en": "The page fetches a sound when it is first heard",
+  "t": "La página descarga un sonido la primera vez que se oye"
+ },
+ "4773d5517e7c": {
+  "en": "Deovandski, 2026-12-31: “ensure I can get free commercial license. If we need to display license it's okay for me.”",
+  "t": "Deovandski, 2026-12-31: «Asegúrate de que pueda tener una licencia comercial gratuita. Si hay que mostrar la licencia, me parece bien»."
+ },
+ "4ab13745d434": {
+  "en": "<code translate=\"no\">sounds/sounds.json</code>, until Vraki Atlas has a library of sounds",
+  "t": "<code translate=\"no\">sounds/sounds.json</code>, hasta que Vraki Atlas tenga una biblioteca de sonidos"
+ },
+ "4e42c813d59b": {
+  "en": "Birds that nobody sees call from the trees by day, and crickets chirp at night. Inside a house the street is quieter, and louder again while the door is open.",
+  "t": "Pájaros que nadie ve cantan desde los árboles de día, y los grillos cantan de noche. Dentro de una casa la calle se oye menos, y otra vez más fuerte mientras la puerta está abierta."
+ },
+ "5a48965ada19": {
+  "en": "The engine looks at what is near",
+  "t": "El motor mira qué hay cerca"
+ },
+ "604475dfefde": {
+  "en": "Most of them are made in code",
+  "t": "La mayoría están hechos con código"
+ },
+ "647c7933eae0": {
+  "en": "Whether the sound is on, and how loud",
+  "t": "Si el sonido está activado, y su volumen"
+ },
+ "65f479a605e1": {
+  "en": "It comes from its side",
+  "t": "Viene de su lado"
+ },
+ "75a826b18a58": {
+  "en": "From a step to your ears",
+  "t": "De un paso a tus oídos"
+ },
+ "7cd1c9a64095": {
+  "en": "Every sound, with its author",
+  "t": "Todos los sonidos, con su autor"
+ },
+ "7f34b24ae4f6": {
+  "en": "The engine says what one hears, and most sounds are made in code",
+  "t": "El motor dice qué se oye, y la mayoría de los sonidos están hechos con código"
+ },
+ "837870b1d1d0": {
+  "en": "Deovandski asked for them on 2026-12-31, with “Brazilian Amazon birds chirps like Bentivi”.",
+  "t": "Deovandski los pidió el 2026-12-31, con «cantos de aves de la Amazonia brasileña como el Bentivi»."
+ },
+ "9f8e8c9fa247": {
+  "en": "Only sounds that are free to use, also commercially",
+  "t": "Solo sonidos de uso gratuito, también comercial"
+ },
+ "a682bd2e02b4": {
+  "en": "feet, wagons, Wingas, water, fires, doors",
+  "t": "pies, carros, Wingas, agua, fuegos, puertas"
+ },
+ "c2c2e0a09174": {
+  "en": "The hour and the weather change it",
+  "t": "La hora y el tiempo lo cambian"
+ },
+ "c50c4fc0ff35": {
+  "en": "Tests that walk over each ground, stand at the fountain, and wait for night and rain",
+  "t": "Pruebas que caminan por cada tipo de suelo, se paran junto a la fuente y esperan a la noche y a la lluvia"
+ },
+ "c663ee2abc77": {
+  "en": "A browser plays nothing before somebody presses something. The press on “Walk” is enough.",
+  "t": "Un navegador no reproduce nada antes de que alguien pulse algo. Basta con pulsar «Pasear»."
+ },
+ "d02de8b29aa8": {
+  "en": "about 14 times a second",
+  "t": "unas 14 veces por segundo"
+ },
+ "d708a121f11c": {
+  "en": "Many bird recordings may not be used commercially. Rain, waves and fire are hard to make in code, so those three are recordings.",
+  "t": "Muchas grabaciones de aves no se pueden usar con fines comerciales. La lluvia, las olas y el fuego son difíciles de hacer con código, así que esos tres son grabaciones."
+ },
+ "e606a7a01c5c": {
+  "en": "The key L turns the sound off, and the menu has the volume.",
+  "t": "La tecla L quita el sonido, y el volumen está en el menú."
+ }
+}

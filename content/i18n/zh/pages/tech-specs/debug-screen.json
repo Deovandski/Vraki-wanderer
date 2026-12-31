@@ -103,6 +103,10 @@
   "en": "<code translate=\"no\">tools/engine-test.ts</code> reads the debug screen of the finished engine",
   "t": "<code translate=\"no\">tools/engine-test.ts</code> 读取成品引擎的调试界面"
  },
+ "b4e3efeba10e": {
+  "en": "Sound",
+  "t": "声音"
+ },
  "b816afb56bef": {
   "en": "Report it to Vraki Atlas",
   "t": "报告给 Vraki Atlas"

@@ -1,4 +1,8 @@
 {
+ "06060f11d117": {
+  "en": "Sound on or off",
+  "t": "打开或关闭声音"
+ },
  "1aa4195c263c": {
   "en": "Swap the painter",
   "t": "切换画师"
@@ -38,6 +42,10 @@
  "50e7c5ba7a57": {
   "en": "Up <kbd class=\"with-keys\">Space</kbd>",
   "t": "上升 <kbd class=\"with-keys\">Space</kbd>"
+ },
+ "545c6016fa73": {
+  "en": "Who made the sounds, and under which license: <a href=\"/sounds/\">the sounds of the walk</a>.",
+  "t": "声音是谁制作的，采用什么许可协议：<a href=\"/sounds/\">漫步中的声音</a>。"
  },
  "5688abf39e89": {
   "en": "Open it, or shut it",

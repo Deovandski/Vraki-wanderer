@@ -95,6 +95,10 @@
   "en": "Nothing outside this website",
   "t": "不写入本网站以外的任何东西"
  },
+ "bce2a8857b11": {
+  "en": "<code>hear</code> says what one hears in a town, and plays nothing.",
+  "t": "<code>hear</code> 说明在城镇里能听到什么，自己不播放任何声音。"
+ },
  "c43dd67fcdb5": {
   "en": "checks the files and opens a pull request",
   "t": "检查文件，并打开一个拉取请求"

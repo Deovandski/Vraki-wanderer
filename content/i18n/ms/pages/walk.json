@@ -1,4 +1,8 @@
 {
+ "06060f11d117": {
+  "en": "Sound on or off",
+  "t": "Hidupkan atau matikan bunyi"
+ },
  "1aa4195c263c": {
   "en": "Swap the painter",
   "t": "Tukar pelukis"
@@ -38,6 +42,10 @@
  "50e7c5ba7a57": {
   "en": "Up <kbd class=\"with-keys\">Space</kbd>",
   "t": "Atas <kbd class=\"with-keys\">Space</kbd>"
+ },
+ "545c6016fa73": {
+  "en": "Who made the sounds, and under which license: <a href=\"/sounds/\">the sounds of the walk</a>.",
+  "t": "Siapa yang membuat bunyi-bunyi ini, dan di bawah lesen apa: <a href=\"/sounds/\">bunyi-bunyi perjalanan</a>."
  },
  "5688abf39e89": {
   "en": "Open it, or shut it",

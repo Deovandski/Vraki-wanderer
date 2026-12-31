@@ -1,0 +1,106 @@
+{
+ "06c2ed316b12": {
+  "en": "Steps go by the ground: stone, earth, grass, sand, snow, boards or shallow water. They follow one’s own pace, and hooves follow the speed of their wagon.",
+  "t": "脚步声取决于地面：石头、泥土、草地、沙子、雪、木板或浅水。它们跟着自己的步伐，蹄声则跟着马车的速度。"
+ },
+ "091b00988257": {
+  "en": "Footsteps, Wingas, eguas and water",
+  "t": "脚步、温加、埃瓜和水"
+ },
+ "0a682c8023bb": {
+  "en": "The page asks the engine what one hears",
+  "t": "页面问引擎能听到什么"
+ },
+ "2a1163272b97": {
+  "en": "Farther away is quieter and duller",
+  "t": "越远越轻，也越闷"
+ },
+ "2dc18c4990d1": {
+  "en": "Vraki Wanderer · Sound",
+  "t": "Vraki Wanderer · 声音"
+ },
+ "2e0e4871bdb8": {
+  "en": "crickets at night, no birds in the rain",
+  "t": "夜里有蟋蟀，下雨时没有鸟"
+ },
+ "38ab324b5772": {
+  "en": "The page fetches a sound when it is first heard",
+  "t": "第一次听到某个声音时，页面才下载它"
+ },
+ "4773d5517e7c": {
+  "en": "Deovandski, 2026-12-31: “ensure I can get free commercial license. If we need to display license it's okay for me.”",
+  "t": "Deovandski，2026-12-31：“确保我能拿到免费的商用许可。如果需要展示许可协议，我没问题。”"
+ },
+ "4ab13745d434": {
+  "en": "<code translate=\"no\">sounds/sounds.json</code>, until Vraki Atlas has a library of sounds",
+  "t": "<code translate=\"no\">sounds/sounds.json</code>，直到 Vraki Atlas 有自己的声音库"
+ },
+ "4e42c813d59b": {
+  "en": "Birds that nobody sees call from the trees by day, and crickets chirp at night. Inside a house the street is quieter, and louder again while the door is open.",
+  "t": "白天，看不见的鸟在树上鸣叫，夜里有蟋蟀。在房子里，街上的声音会变小，门开着时又会变大。"
+ },
+ "5a48965ada19": {
+  "en": "The engine looks at what is near",
+  "t": "引擎查看附近有什么"
+ },
+ "604475dfefde": {
+  "en": "Most of them are made in code",
+  "t": "大多数是用代码制作的"
+ },
+ "647c7933eae0": {
+  "en": "Whether the sound is on, and how loud",
+  "t": "声音是否打开，以及音量大小"
+ },
+ "65f479a605e1": {
+  "en": "It comes from its side",
+  "t": "声音从它所在的一边传来"
+ },
+ "75a826b18a58": {
+  "en": "From a step to your ears",
+  "t": "从一步到你的耳朵"
+ },
+ "7cd1c9a64095": {
+  "en": "Every sound, with its author",
+  "t": "每一个声音及其作者"
+ },
+ "7f34b24ae4f6": {
+  "en": "The engine says what one hears, and most sounds are made in code",
+  "t": "引擎说明能听到什么，大多数声音用代码制作"
+ },
+ "837870b1d1d0": {
+  "en": "Deovandski asked for them on 2026-12-31, with “Brazilian Amazon birds chirps like Bentivi”.",
+  "t": "Deovandski 在 2026-12-31 提出了这个要求，其中有“像 Bentivi 那样的巴西亚马孙鸟鸣”。"
+ },
+ "9f8e8c9fa247": {
+  "en": "Only sounds that are free to use, also commercially",
+  "t": "只用可以免费使用的声音，包括商业用途"
+ },
+ "a682bd2e02b4": {
+  "en": "feet, wagons, Wingas, water, fires, doors",
+  "t": "脚步、马车、温加、水、火、门"
+ },
+ "c2c2e0a09174": {
+  "en": "The hour and the weather change it",
+  "t": "时间和天气会改变它"
+ },
+ "c50c4fc0ff35": {
+  "en": "Tests that walk over each ground, stand at the fountain, and wait for night and rain",
+  "t": "测试会走过每一种地面、站在喷泉边，并等到夜晚和下雨"
+ },
+ "c663ee2abc77": {
+  "en": "A browser plays nothing before somebody presses something. The press on “Walk” is enough.",
+  "t": "在有人按下什么之前，浏览器不会播放任何声音。按一下“漫步”就够了。"
+ },
+ "d02de8b29aa8": {
+  "en": "about 14 times a second",
+  "t": "每秒大约 14 次"
+ },
+ "d708a121f11c": {
+  "en": "Many bird recordings may not be used commercially. Rain, waves and fire are hard to make in code, so those three are recordings.",
+  "t": "很多鸟类录音不能用于商业用途。雨、海浪和火很难用代码做出来，所以这三种是录音。"
+ },
+ "e606a7a01c5c": {
+  "en": "The key L turns the sound off, and the menu has the volume.",
+  "t": "按 L 键关闭声音，音量在菜单里。"
+ }
+}

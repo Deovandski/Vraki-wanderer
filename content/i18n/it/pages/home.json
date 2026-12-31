@@ -31,6 +31,10 @@
   "en": "A long house with cogs of wood on its front, and people at a table full of cakes that are shaped like fingers",
   "t": "Una casa lunga con ingranaggi di legno sulla facciata, e persone a un tavolo pieno di dolci a forma di dita"
  },
+ "15cb35cd7938": {
+  "en": "Your Language and Text size choices, whether you turned off the walk's debug screen, its list of keys or its sound, how loud that is, and the spots you keep for the novels' pictures are saved in this browser only, so the site remembers them next time. None of it leaves your device, unless you send the spots to GitHub yourself.",
+  "t": "La lingua, la dimensione del testo, se hai spento la schermata di debug, l'elenco dei tasti o il suono della passeggiata, il suo volume, e i punti che tieni per le immagini dei romanzi sono salvati solo in questo browser, così il sito li ricorda la prossima volta. Niente di tutto ciò lascia il tuo dispositivo, a meno che tu stesso non mandi i punti a GitHub."
+ },
  "198def4d787e": {
   "en": "<strong>Checked before it ships.</strong> The tests open every door, walk through it and back out again, and climb the stairs of every castle, palace and embassy.",
   "t": "<strong>Controllato prima di andare online.</strong> I test aprono ogni porta, entrano e tornano fuori, e salgono le scale di ogni castello, palazzo e ambasciata."
@@ -86,10 +90,6 @@
  "37f3cfb19e9d": {
   "en": "<strong>Two painters, one picture.</strong> One uses the graphics card through WebGL 2. The other is plain Rust, for a computer without one, and it paints every picture on this page.",
   "t": "<strong>Due pittori, una sola immagine.</strong> Uno usa la scheda grafica tramite WebGL 2. L'altro è puro Rust, per un computer che non ne ha una, e dipinge tutte le immagini di questa pagina."
- },
- "3a3d82e41755": {
-  "en": "Your Language and Text size choices, whether you turned off the walk's debug screen or its list of keys, and the spots you keep for the novels' pictures are saved in this browser only, so the site remembers them next time. None of it leaves your device, unless you send the spots to GitHub yourself.",
-  "t": "La lingua, la dimensione del testo, se hai spento la schermata di debug o l'elenco dei tasti della passeggiata, e i punti che tieni per le immagini dei romanzi sono salvati solo in questo browser, così il sito li ricorda la prossima volta. Niente di tutto ciò lascia il tuo dispositivo, a meno che tu stesso non mandi i punti a GitHub."
  },
  "3dfd8a5e3026": {
   "en": "The lower city of Waterfall",

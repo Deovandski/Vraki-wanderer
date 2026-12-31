@@ -7,7 +7,7 @@ use look::{
     Scene, Spread, Square, TEXELS, growth, palette, relief, textures,
 };
 use std::collections::{HashMap, hash_map::Entry};
-use town::Kind;
+use town::{Ground, Kind};
 use wasm_bindgen::{JsCast, JsValue};
 use web_sys::{
     HtmlCanvasElement, WebGl2RenderingContext as Gl, WebGlBuffer, WebGlProgram, WebGlTexture,
@@ -62,6 +62,8 @@ pub struct GlPainter {
     textures: WebGlTexture,
     /// The town that one is at, and the other one in sight.
     towns: [Town; 2],
+    /// The ground of a town on its way, row by row: [`GlPainter::lay_rows`].
+    laying: Option<WebGlTexture>,
     patches: HashMap<Key, Patch>,
     /// Nothing was painted since the town was opened.
     first: bool,
@@ -131,6 +133,7 @@ impl GlPainter {
             empty,
             textures,
             towns: Default::default(),
+            laying: None,
             patches: HashMap::new(),
             first: true,
             moving,
@@ -198,6 +201,27 @@ impl GlPainter {
     pub fn open_other(&mut self, scene: &Scene) -> Result<(), JsValue> {
         self.forget(1);
         self.lay(1, scene)
+    }
+
+    /// Puts some rows of the ground of a town on the graphics card, before it takes the place of the other one.
+    pub fn lay_rows(&mut self, ground: &Ground, from: usize, rows: usize) -> Result<(), JsValue> {
+        let gl = &self.gl;
+        if from == 0 {
+            gl.delete_texture(self.laying.as_ref());
+            self.laying = Some(field(gl, ground.w, ground.h)?);
+        }
+        let to = (from + rows).min(ground.h);
+        let kinds = &ground.kinds[from * ground.w..to * ground.w];
+        let kinds: Vec<u8> = kinds.iter().map(|k| *k as u8).collect();
+        gl.active_texture(Gl::TEXTURE0);
+        gl.bind_texture(Gl::TEXTURE_2D, self.laying.as_ref());
+        fill_rows(gl, ground.w, from, &kinds)
+    }
+
+    /// All of its rows are there: it is the other town from now on.
+    pub fn other_is_laid(&mut self) {
+        self.forget(1);
+        self.towns[1].kinds = self.laying.take();
     }
 
     /// The other town is the one that one is at now, and the other way round.
@@ -464,23 +488,35 @@ impl Patch {
 
 /// A raster of kinds of ground, as a texture.
 fn raster(gl: &Gl, w: usize, h: usize, kinds: &[u8]) -> Result<WebGlTexture, JsValue> {
+    let t = field(gl, w, h)?;
+    fill_rows(gl, w, 0, kinds)?;
+    Ok(t)
+}
+
+/// The texture for one, with nothing in it yet.
+fn field(gl: &Gl, w: usize, h: usize) -> Result<WebGlTexture, JsValue> {
     let t = gl.create_texture().ok_or("no texture")?;
     gl.active_texture(Gl::TEXTURE0);
     gl.bind_texture(Gl::TEXTURE_2D, Some(&t));
+    gl.tex_storage_2d(Gl::TEXTURE_2D, 1, Gl::R8UI, w as i32, h as i32);
+    hard_pixels(gl, Gl::TEXTURE_2D, Gl::CLAMP_TO_EDGE);
+    Ok(t)
+}
+
+/// Fills some rows of the texture that is bound.
+fn fill_rows(gl: &Gl, w: usize, from: usize, kinds: &[u8]) -> Result<(), JsValue> {
     gl.pixel_storei(Gl::UNPACK_ALIGNMENT, 1);
-    gl.tex_image_2d_with_i32_and_i32_and_i32_and_format_and_type_and_opt_u8_array(
+    gl.tex_sub_image_2d_with_i32_and_i32_and_u32_and_type_and_opt_u8_array(
         Gl::TEXTURE_2D,
         0,
-        Gl::R8UI as i32,
-        w as i32,
-        h as i32,
         0,
+        from as i32,
+        w as i32,
+        (kinds.len() / w) as i32,
         Gl::RED_INTEGER,
         Gl::UNSIGNED_BYTE,
         Some(kinds),
-    )?;
-    hard_pixels(gl, Gl::TEXTURE_2D, Gl::CLAMP_TO_EDGE);
-    Ok(t)
+    )
 }
 
 impl Program {

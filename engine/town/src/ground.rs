@@ -1,6 +1,8 @@
 //! What one walks on: a raster of kinds of ground.
 
 use crate::geometry::{V2, gap};
+use crate::raise::AT_A_TIME;
+use crate::steps::pause;
 
 /// A kind of ground. The first fifteen are the country's, one for each letter of the Atlas's scenery; the rest are
 /// what a town lays over it.
@@ -328,17 +330,25 @@ impl Ground {
     }
 
     /// How far every cell is from the nearest one that `from` picks, in metres (a two-pass chamfer, a few percent off).
-    pub(crate) fn far(&self, from: impl Fn(Kind) -> bool) -> Vec<f32> {
-        let on: Vec<bool> = self.kinds.iter().map(|k| from(*k)).collect();
-        distances(&on, self.w, self.h, self.cell)
+    pub(crate) async fn far(&self, from: impl Fn(Kind) -> bool) -> Vec<f32> {
+        distances(|i| from(self.kinds[i]), self.w, self.h, self.cell).await
     }
 }
 
 /// How far every cell of a mask is from the nearest one that is on.
-pub(crate) fn distances(on: &[bool], w: usize, h: usize, cell: f32) -> Vec<f32> {
+pub(crate) async fn distances(
+    on: impl Fn(usize) -> bool,
+    w: usize,
+    h: usize,
+    cell: f32,
+) -> Vec<f32> {
     const SLANT: f32 = std::f32::consts::SQRT_2;
-    let mut d: Vec<f32> = on.iter().map(|v| if *v { 0.0 } else { 1e6 }).collect();
+    let mut d: Vec<f32> = Vec::with_capacity(w * h);
     for y in 0..h {
+        if y.is_multiple_of(AT_A_TIME) {
+            pause().await;
+        }
+        d.extend((y * w..(y + 1) * w).map(|i| if on(i) { 0.0 } else { 1e6 }));
         for x in 0..w {
             let i = y * w + x;
             let mut v = d[i];
@@ -358,6 +368,9 @@ pub(crate) fn distances(on: &[bool], w: usize, h: usize, cell: f32) -> Vec<f32> 
         }
     }
     for y in (0..h).rev() {
+        if y.is_multiple_of(AT_A_TIME) {
+            pause().await;
+        }
         for x in (0..w).rev() {
             let i = y * w + x;
             let mut v = d[i];
@@ -376,8 +389,9 @@ pub(crate) fn distances(on: &[bool], w: usize, h: usize, cell: f32) -> Vec<f32> 
             d[i] = v;
         }
     }
-    for v in &mut d {
-        *v *= cell;
+    for rows in d.chunks_mut(8 * w * AT_A_TIME) {
+        pause().await;
+        rows.iter_mut().for_each(|v| *v *= cell);
     }
     d
 }
@@ -434,7 +448,7 @@ mod tests {
         g.area(&[[0.0, 0.0], [5.0, 0.0], [5.0, 10.0], [0.0, 10.0]], &|_| {
             Some(Kind::Water)
         });
-        let far = g.far(Kind::wet);
+        let far = crate::steps::at_once(g.far(Kind::wet));
         let at = |x, z| far[g.index(x, z).unwrap()];
         assert!(at(2.0, 5.0) == 0.0);
         assert!((at(15.0, 5.0) - 10.0).abs() < 0.6);

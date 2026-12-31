@@ -12,7 +12,8 @@ use crate::crossings;
 use crate::geometry::{V2, along, gap};
 use crate::ground::{Ground, Kind};
 use crate::passage::Passage;
-use crate::raise::{Mark, Raising};
+use crate::raise::{AT_A_TIME, Mark, Raising};
+use crate::steps::pause;
 use crate::thing::{Stand, Thing};
 use atlas::Part;
 use std::collections::BTreeMap;
@@ -44,7 +45,7 @@ struct Parts {
 }
 
 impl Parts {
-    fn of(g: &Ground) -> Parts {
+    async fn of(g: &Ground) -> Parts {
         fn root(same: &mut [u32], mut n: u32) -> u32 {
             while same[n as usize] != n {
                 same[n as usize] = same[same[n as usize] as usize];
@@ -57,7 +58,10 @@ impl Parts {
         let mut runs: Vec<Run> = vec![];
         let mut rows = vec![0];
         let mut before = 0..0;
-        for row in g.kinds.chunks(g.w) {
+        for (n, row) in g.kinds.chunks(g.w).enumerate() {
+            if n.is_multiple_of(AT_A_TIME) {
+                pause().await;
+            }
             let first = runs.len();
             let mut at = 0;
             for stretch in row.chunk_by(|a, b| a.walkable() == b.walkable()) {
@@ -132,9 +136,11 @@ struct Shore {
 }
 
 /// Joins what water parts. Gives back a spot for every landing.
-pub(crate) fn join(r: &mut Raising<'_>, spots: &mut [Mark]) -> Vec<Mark> {
+pub(crate) async fn join(r: &mut Raising<'_>, spots: &mut [Mark]) -> Vec<Mark> {
     let mut marks = elevators(r);
-    let parts = Parts::of(&r.ground);
+    pause().await;
+    let parts = Parts::of(&r.ground).await;
+    pause().await;
     let g = &r.ground;
     // Where somebody could want to go: the named spots, the ways out by land, and the streets.
     let layout = r.layout;
@@ -155,8 +161,11 @@ pub(crate) fn join(r: &mut Raising<'_>, spots: &mut [Mark]) -> Vec<Mark> {
     }
     // The Atlas's own crossings come first.
     let over = crossings::lay(r, spots, &|r, p| parts.near(&r.ground, p));
+    pause().await;
     let shores = shores(r, &parts, &wanted, spots);
-    let mut ways = crossings(&r.ground, &shores);
+    pause().await;
+    let mut ways = crossings(&r.ground, &shores).await;
+    pause().await;
     ways.sort_by(|a, b| a.0.total_cmp(&b.0));
     // The cheapest first, as long as it joins two parts that nothing has joined yet.
     let mut joined: BTreeMap<u32, u32> = wanted.iter().map(|p| (*p, *p)).collect();
@@ -240,7 +249,7 @@ fn shores(r: &Raising<'_>, parts: &Parts, wanted: &[u32], spots: &[Mark]) -> Vec
 }
 
 /// The best crossing between every two parts: what it costs, and its two ends.
-fn crossings(g: &Ground, shores: &[Shore]) -> Vec<(f32, Shore, Shore)> {
+async fn crossings(g: &Ground, shores: &[Shore]) -> Vec<(f32, Shore, Shore)> {
     /// How many of the cheapest are looked at for land in the way.
     const LOOKED_AT: usize = 48;
     /// What a way around some land costs more. It is better than none at all.
@@ -254,9 +263,13 @@ fn crossings(g: &Ground, shores: &[Shore]) -> Vec<(f32, Shore, Shore)> {
             if ones[0].part >= others[0].part {
                 continue;
             }
+            pause().await;
             let list = best.entry((ones[0].part, others[0].part)).or_default();
             let mut most = f32::MAX;
             for (n, a) in ones.iter().enumerate() {
+                if n % 32 == 31 {
+                    pause().await;
+                }
                 for (m, b) in others.iter().enumerate() {
                     let cost = gap(a.at, b.at) + a.remote + b.remote;
                     if cost >= most {
@@ -472,12 +485,13 @@ fn elevators(r: &mut Raising<'_>) -> Vec<Mark> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::steps::at_once;
 
     #[test]
     fn two_banks_are_two_parts_until_a_bridge_joins_them() {
         let mut g = Ground::new([0.0, 0.0], [40.0, 40.0], 1.0);
         g.line(&[[0.0, 20.0], [40.0, 24.0]], 3.0, &|_| Some(Kind::Water));
-        let parts = Parts::of(&g);
+        let parts = at_once(Parts::of(&g));
         let (a, b) = (parts.at(&g, [20.5, 2.5]), parts.at(&g, [20.5, 38.5]));
         assert!(a > 0 && b > 0 && a != b);
         assert_eq!(parts.at(&g, [20.5, 22.0]), 0);
@@ -485,7 +499,7 @@ mod tests {
         assert!(open(&g, [20.0, 18.0], [20.0, 26.0]));
         assert!(!open(&g, [20.0, 2.0], [20.0, 36.0]));
         g.line(&[[30.0, 10.0], [30.0, 35.0]], 1.0, &|_| Some(Kind::Planks));
-        let parts = Parts::of(&g);
+        let parts = at_once(Parts::of(&g));
         assert_eq!(parts.at(&g, [2.5, 2.5]), parts.at(&g, [2.5, 38.5]));
     }
 }

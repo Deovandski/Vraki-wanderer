@@ -150,20 +150,22 @@ for (const id of ['cocona-island', 'cliffbay', 'sanbi', 'unnamed-16']) {
   w.open(...files('fork-point'), undefined, () => performance.now());
   assert.ok(!w.outside() && w.place() === 'fork-point');
   w.stand(225, 92, Math.PI / 2);
-  let [step, there, slow] = [0, false, 0];
+  let [step, there, slow, rises] = [0, false, 0, 0];
   const day = w.day();
   for (; step < 60 * 90 && w.place() === 'fork-point'; step++) {
     const started = performance.now();
     w.go(1 / 60, 1, 0, 0, true);
     slow = Math.max(slow, performance.now() - started);
+    rises += Number(w.debug().includes('\ton its way\tforway'));
     if (step % 30) continue;
     w.paint();
     there ||= w.outside();
     const next = w.wants();
-    if (next) w.prepare(...files(next));
+    if (next) w.prepare(...files(next), () => performance.now());
   }
   assert.equal(w.place(), 'forway', `one is still at ${w.place()} after ${step / 60} seconds`);
   assert.ok(there && w.outside(), 'the land is between the two');
+  assert.ok(rises > 50, `Forway rises a little in every frame, in ${rises} of them`);
   const [x, z] = w.at();
   assert.ok(x < -4000 && Math.abs(z) < 2000, `one comes to Forway from the west: ${x}, ${z}`);
   assert.ok(w.day() - day <= 1, 'one circle at the most');
@@ -173,7 +175,7 @@ for (const id of ['cocona-island', 'cliffbay', 'sanbi', 'unnamed-16']) {
   assert.ok(!w.outside(), 'and into the town');
   w.paint();
   assert.ok(colours() > 20);
-  console.log(`fork-point to forway: ${(step / 60).toFixed(0)} seconds of running, the slowest step ${slow.toFixed(1)} ms`);
+  console.log(`fork-point to forway: ${(step / 60).toFixed(0)} seconds of running, Forway rose in ${rises} frames, the slowest took ${slow.toFixed(1)} ms`);
 }
 
 // A sign is in the Vraki script, and whoever looks at it gets the page's words for it.

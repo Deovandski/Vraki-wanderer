@@ -1,6 +1,7 @@
 //! The engine in a browser. The page makes one [`Wanderer`], gives it the Atlas's files, and asks it for a picture every
 //! frame. The page owns the keys, the thumbs and the words; everything about the world is in here.
 
+mod coming;
 mod debug;
 mod gl;
 mod out;
@@ -9,6 +10,7 @@ use atlas::{
     Calendar, Climate, Creatures, Faces, Folk, Ground, Houses, Listed, Looks, Model, Roster, Rows,
     Scenery, Season, Seasons, Shops, Sides, Sky, Sort, Things, Turn, View, Weather, Weathers, Wind,
 };
+use coming::Coming;
 use gl::GlPainter;
 use land::{Around, Land};
 use look::{
@@ -35,7 +37,7 @@ enum Painter {
 #[wasm_bindgen]
 pub struct Wanderer {
     painter: Painter,
-    country: Country,
+    country: Arc<Country>,
     heavens: Heavens,
     scene: Option<Scene>,
     /// The land between the towns, once the page has given it.
@@ -44,6 +46,8 @@ pub struct Wanderer {
     around: Around,
     /// The town that one comes to, raised before one is there. After that it is the one that one left.
     next: Option<Next>,
+    /// The one after that, as far as it is raised.
+    coming: Option<Coming>,
     /// The circle that one was at last, and how much of a day the way took since the last one.
     stage: (Option<u32>, f64),
     /// The people whose models were brought.
@@ -118,6 +122,15 @@ fn words(e: atlas::Refused) -> JsValue {
     JsValue::from_str(&e.to_string())
 }
 
+impl Wanderer {
+    /// What is known of the country, to add something to it. A town that is on its way was begun without that, and so it
+    /// begins again when the page asks for it.
+    fn learn(&mut self) -> &mut Country {
+        self.coming = None;
+        Arc::make_mut(&mut self.country)
+    }
+}
+
 #[wasm_bindgen]
 impl Wanderer {
     /// Reads what the Atlas says about the whole world. `webgl` picks the painter for this canvas. The visit begins on the
@@ -140,7 +153,7 @@ impl Wanderer {
         canvas.set_height(LINES as u32);
         Ok(Wanderer {
             painter: painter(canvas, webgl)?,
-            country: Country {
+            country: Arc::new(Country {
                 scenery: Scenery::read("drafts/scenery.json", scenery).map_err(words)?,
                 looks: Looks::read("drafts/pixel.json", looks).map_err(words)?,
                 names: std::mem::take(&mut heavens.names),
@@ -153,13 +166,14 @@ impl Wanderer {
                 folk: std::mem::take(&mut heavens.folk),
                 roster: Roster::default(),
                 models: HashMap::new(),
-            },
+            }),
             bodies: Bodies::new(std::mem::take(&mut heavens.faces)),
             heavens,
             scene: None,
             land: None,
             around: Around::default(),
             next: None,
+            coming: None,
             stage: (None, 0.0),
             view: None,
             walker: Walker::new([0.0, 0.0], 0.0),
@@ -197,7 +211,7 @@ impl Wanderer {
             id: listed.id.clone(),
             solid: listed.solid,
         };
-        self.country.models.insert(listed.id, Arc::new(shape));
+        self.learn().models.insert(listed.id, Arc::new(shape));
         Ok(())
     }
 
@@ -215,7 +229,7 @@ impl Wanderer {
 
     /// Takes whom one can know by name in the next town, and what its people wear: its file of `people/towns/`.
     pub fn know(&mut self, roster: &str) -> Result<(), JsValue> {
-        self.country.roster = Roster::read("people/towns", roster).map_err(words)?;
+        self.learn().roster = Roster::read("people/towns", roster).map_err(words)?;
         Ok(())
     }
 
@@ -239,7 +253,11 @@ impl Wanderer {
             scene,
             view,
             climate,
-        } = self.raise(layout, view)?;
+        } = {
+            let (layout, view) = coming::read(layout, view)?;
+            let town = town::raise(&layout, view.as_ref(), &self.country).map_err(words)?;
+            self.settle(town, view)?
+        };
         let town = &scene.town;
         let (at, yaw) = door.and_then(|d| town.arrive(&d)).unwrap_or(town.start);
         self.walker = Walker::new(at.map(f64::from), f64::from(yaw));
@@ -247,6 +265,7 @@ impl Wanderer {
         self.roofs = Roofs::default();
         self.climate = climate;
         self.next = None;
+        self.coming = None;
         self.stage = (None, 0.0);
         match &mut self.painter {
             Painter::Gl(gl) => gl.open(&scene)?,
@@ -272,6 +291,7 @@ impl Wanderer {
                 gl.open_other(&next.scene)?;
             }
         }
+        self.lay_again();
         Ok(())
     }
 

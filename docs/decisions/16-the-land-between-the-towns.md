@@ -19,7 +19,7 @@ Towns keep their own size. So a few large ones don't fit where the map has them,
 Pieces of 256 metres. `engine/land` makes one from the Atlas's scenery, its heights and its roads. As one goes on, one more piece is raised in every frame until all are there that one can see: 1,260 metres with a graphics card. Without one it is 420 as before, because the processor of a phone has no time for more.
 
 - **A town ends in the land without a seam.** The land around it goes by what lies at the edge of its ground and turns into the map's own farther out. It is level there, and the hills begin behind that. All water lies at one height, so a town with water at its edge lies at the sea.
-- **The next town is raised before one is there,** and stands in the haze. Halfway to it the metres begin to be counted from its middle. Nothing on the screen moves.
+- **The next town is raised before one is there,** a little in every frame, and stands in the haze. The largest city takes about a second of work, and no frame has that. Halfway to it the metres begin to be counted from its middle. Nothing on the screen moves.
 - **Roads go from gate to gate,** over the Atlas's circles.
 - **Gandew and Sundeath** lie inside their mountains. The land has a mountain there. Whoever comes to its foot goes in by the gate, and they still leave by the map.
 - **Boats** aren't there yet. Islands can be reached on a Big Winga or by the map.

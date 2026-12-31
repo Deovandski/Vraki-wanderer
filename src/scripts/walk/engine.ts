@@ -16,7 +16,7 @@ export interface Wanderer {
   place(): string;
   /** The town one comes near, whose files `prepare` needs. Nothing most of the time. */
   wants(): string;
-  prepare(layout: string, view: string | undefined): void;
+  prepare(layout: string, view: string | undefined, now: () => number): void;
   /** The town inside a mountain whose foot one stands at. */
   enters(): string;
   /** Is one out on the land, beyond the ground of the town? */

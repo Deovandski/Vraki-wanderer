@@ -1,10 +1,10 @@
 //! Out of the town: the land around it, and the way to the next one.
 
 use crate::{FAR, Painter, Wanderer, words};
-use atlas::{Climate, Layout, View};
+use atlas::{Climate, View};
 use land::{Around, Land, Outline, PIECE};
 use look::{Roofs, Scene};
-use town::Kind;
+use town::{Kind, Town};
 use walk::{Field, Open, Sky, Spot};
 use wasm_bindgen::prelude::*;
 
@@ -94,31 +94,23 @@ impl Wanderer {
         let Some((land, there)) = self.land.as_ref().zip(self.on_the_land()) else {
             return String::new();
         };
-        let have = self.next.as_ref().map(|n| n.scene.town.id.as_str());
+        let raised = self.next.as_ref().map(|n| n.scene.town.id.as_str());
+        let have = self.coming.as_ref().map(|c| c.id.as_str()).or(raised);
         let here = self.place();
         let off = |id: &str| land.seat(id).map(|s| s.off(there));
         let reach = f64::from(self.sees_as_far_as(0.0)) + BEFORE;
-        let others = land
-            .seats()
-            .iter()
-            .filter(|s| !s.site.closed && s.site.id != here && Some(s.site.id.as_str()) != have);
+        let others = land.seats().iter().filter(|s| {
+            !s.site.closed
+                && s.site.id != here
+                && Some(s.site.id.as_str()) != have
+                && Some(s.site.id.as_str()) != raised
+        });
         let nearest = others.map(|s| (s.off(there), &s.site.id));
         let nearest = nearest.min_by(|a, b| a.0.total_cmp(&b.0));
         let already = have.and_then(off).unwrap_or(f64::INFINITY);
         nearest
             .filter(|(away, _)| *away < reach && *away < already - NEARER)
             .map_or_else(String::new, |n| n.1.clone())
-    }
-
-    /// Raises the next town while one is still on the way to it.
-    pub fn prepare(&mut self, layout: &str, view: Option<String>) -> Result<(), JsValue> {
-        let next = self.raise(layout, view)?;
-        match &mut self.painter {
-            Painter::Gl(gl) => gl.open_other(&next.scene)?,
-            Painter::Soft(soft, _) => soft.forget_other(),
-        }
-        self.next = Some(next);
-        Ok(())
     }
 
     /// The town inside a mountain whose foot one stands at, on one's own feet. One goes in by its gate.
@@ -181,14 +173,8 @@ impl Wanderer {
 }
 
 impl Wanderer {
-    /// Raises a town from its files.
-    pub(crate) fn raise(&self, layout: &str, view: Option<String>) -> Result<Next, JsValue> {
-        let layout = Layout::read("the layout", layout).map_err(words)?;
-        let view = view
-            .map(|v| View::read("the view", &v))
-            .transpose()
-            .map_err(words)?;
-        let town = town::raise(&layout, view.as_ref(), &self.country).map_err(words)?;
+    /// Everything about a town that was raised.
+    pub(crate) fn settle(&self, town: Town, view: Option<View>) -> Result<Next, JsValue> {
         let climate = match self.heavens.spots.get(&town.id) {
             Some((at, zone)) => Some((
                 *at,
@@ -274,6 +260,7 @@ impl Wanderer {
         self.spread_out(false);
         self.count_circles();
         self.cross_over();
+        self.come_on();
     }
 
     fn count_circles(&mut self) {
@@ -388,6 +375,12 @@ impl Wanderer {
         ];
         if let Some((km, id)) = circle {
             lines.push(("nearest circle", format!("{id}, {km:.0} km on the Atlas")));
+        }
+        if let Some(coming) = &self.coming {
+            lines.push((
+                "on its way",
+                format!("{}, a little in every frame", coming.id),
+            ));
         }
         if let Some((km, id)) = next {
             lines.push((

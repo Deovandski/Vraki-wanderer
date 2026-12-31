@@ -125,9 +125,13 @@ impl Scene {
             squares.entry(at).or_default().push(n as u32);
         }
         // Far from a city's streets there are only trees, and those grow when somebody comes near.
+        let mut last = None;
         for [x, z] in town.wilds() {
             let cell = |v: f32| (v / SQUARE).floor() as i32;
-            squares.entry((cell(x), cell(z))).or_default();
+            let at = (cell(x), cell(z));
+            if last.replace(at) != Some(at) {
+                squares.entry(at).or_default();
+            }
         }
         let moves = |t: &&Thing| matches!(t.stand, Stand::Sight(s) if s.moves());
         let doors = town.doors.iter().enumerate();

@@ -7,6 +7,7 @@ use crate::bruntos::{self, LONLLOW};
 use crate::geometry::{V2, gap, nearest_on};
 use crate::ground::{Ground, Kind};
 use crate::raise::{BODY, Mark, Raising, Town};
+use crate::steps::pause;
 use crate::thing::{SourceId, Sprite, Stand, Thing};
 use crate::{Dice, Sight, Solids, stings};
 
@@ -97,6 +98,8 @@ pub(crate) struct Wood {
     /// The squares far from a city's streets that may have one. There are too many of those to stand them all up: they grow
     /// when somebody comes near ([`Town::wild_trees`]).
     beyond: Vec<bool>,
+    /// Where those are: see [`Town::wilds`].
+    wilds: Vec<V2>,
 }
 
 impl Wood {
@@ -162,20 +165,14 @@ impl Town {
             .collect()
     }
 
-    /// The spots of the squares far from the streets that may have a tree, roughly.
+    /// The spots far from the streets that may have a tree. Of those in one square of 16 metres one is enough.
     pub fn wilds(&self) -> impl Iterator<Item = V2> {
-        self.wood.iter().flat_map(|w| {
-            let all = w.beyond.iter().enumerate().filter(|b| *b.1);
-            all.map(|(n, _)| {
-                let (i, j) = (n as i64 % w.across, n as i64 / w.across);
-                w.spot(&self.ground, i, j).1
-            })
-        })
+        self.wood.iter().flat_map(|w| w.wilds.iter().copied())
     }
 }
 
 /// Plants the trees that stand near somebody's street, and tells which others there may be.
-pub(crate) fn plant(r: &mut Raising<'_>, spots: &[Mark]) -> Wood {
+pub(crate) async fn plant(r: &mut Raising<'_>, spots: &[Mark]) -> Wood {
     let source = r.rule(
         None,
         "trees",
@@ -189,7 +186,10 @@ pub(crate) fn plant(r: &mut Raising<'_>, spots: &[Mark]) -> Wood {
         APART_IN_CITY
     };
     let solids = r.solids();
-    let near_town = (!village).then(|| r.ground.far(|k| k.street() || k == Kind::Floor));
+    let near_town = match village {
+        true => None,
+        false => Some(r.ground.far(|k| k.street() || k == Kind::Floor).await),
+    };
     let (w, h) = (
         r.ground.w as f32 * r.ground.cell,
         r.ground.h as f32 * r.ground.cell,
@@ -219,10 +219,13 @@ pub(crate) fn plant(r: &mut Raising<'_>, spots: &[Mark]) -> Wood {
         source,
         kept,
         beyond: vec![],
+        wilds: vec![],
     };
     let mut beyond = vec![false; if village { 0 } else { (across * down) as usize }];
     let mut trees = vec![];
+    let mut last = None;
     for j in 0..down {
+        pause().await;
         for i in 0..across {
             let Some(found) = wood.grows(&r.ground, i, j) else {
                 continue;
@@ -236,6 +239,10 @@ pub(crate) fn plant(r: &mut Raising<'_>, spots: &[Mark]) -> Wood {
                 && far[n] > IN_SIGHT_OF_CITY
             {
                 beyond[(j * across + i) as usize] = true;
+                let square = at.map(|v| (v / 16.0).floor());
+                if last.replace(square) != Some(square) {
+                    wood.wilds.push(at);
+                }
                 continue;
             }
             trees.extend(wood.stand(&r.ground, &solids, found));

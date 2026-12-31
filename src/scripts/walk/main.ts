@@ -206,7 +206,7 @@ class Walk {
       if (this.wanderer.wants() !== next) return;
       for (const shape of files.models) this.wanderer.bring(...shape);
       this.wanderer.know(files.people);
-      this.wanderer.prepare(files.layout, files.view);
+      this.wanderer.prepare(files.layout, files.view, () => performance.now());
       this.seen.set(next, files.picture);
     }).catch((why: unknown) => { this.debug.notes.set('no next town', String(why)); })
       .finally(() => { this.coming = undefined; });

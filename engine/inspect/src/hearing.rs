@@ -294,3 +294,55 @@ fn who_rides_hears_hooves_and_wheels_on_land_and_water_in_a_boat() {
     let boat = listen(&town, &on(7.0, true), &NOON, 2.0);
     assert!(boat["river"] > 0.1, "{boat:?}");
 }
+
+/// How loud and how clear the fountain of Sanbi is, a tenth of a second at a time along a way.
+fn fountain_along(town: &Town, way: impl Iterator<Item = Listener>) -> Vec<(f32, f32)> {
+    let (sounds, mut ears) = (sounds(), Ears::default());
+    let ground = |p: V2| town.ground.at(p[0], p[1]);
+    let heard = way.enumerate().map(|(n, who)| {
+        let now = Moment {
+            seconds: NOON.seconds + n as f64 * 0.1,
+            ..NOON
+        };
+        let heard = ears.listen(&sounds, town, &who, &now, ground, &[]);
+        let fountain = heard.iter().find_map(|h| match h {
+            Heard::On { cue, how, .. } if *cue == "fountain" => Some((how.gain, how.under)),
+            _ => None,
+        });
+        fountain.unwrap_or_default()
+    });
+    heard.collect()
+}
+
+#[test]
+fn the_castle_covers_the_fountain_behind_it() {
+    let town = files().raise("sanbi").unwrap();
+    let fountain = |t: &&town::Thing| match t.stand {
+        Stand::Fountain => true,
+        Stand::Model(n) => town.models[usize::from(n)].kind.contains("fountain"),
+        _ => false,
+    };
+    let f = town.things.iter().find(fountain).unwrap();
+    let from = |x: f32, z: f32| standing([f.x + x, f.z + z]);
+    let once = |who: Listener| fountain_along(&town, std::iter::once(who))[0];
+    // The castle is south of it, and the street north of it is open.
+    let (open, behind) = (once(from(0.0, -37.0)), once(from(0.0, 37.0)));
+    assert!(open.0 > 0.03, "{open:?}");
+    assert!(behind.0 < open.0 * 0.5, "{behind:?} against {open:?}");
+    assert!(behind.1 < open.1 * 0.3, "{behind:?} against {open:?}");
+    // High over the roofs nothing is between.
+    let high = |z: f32| Listener {
+        at: [f.x, 45.0, f.z + z],
+        ..from(0.0, z)
+    };
+    let (north, south) = (once(high(-37.0)), once(high(37.0)));
+    assert!((north.0 - south.0).abs() < 0.001, "{north:?}, {south:?}");
+    // Around the corner of the castle at a run, it goes down without a jump.
+    let way = (0..120).map(|n| from(34.0 - 0.3 * n as f32, 37.0));
+    let heard = fountain_along(&town, way);
+    for (n, pair) in heard.windows(2).enumerate() {
+        let jump = (pair[0].0 - pair[1].0).abs() / open.0;
+        assert!(jump < 0.08, "{jump} at step {n}: {pair:?}");
+    }
+    assert!(heard[0].1 > 3.0 * heard[110].1, "{heard:?}");
+}

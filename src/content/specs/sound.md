@@ -16,7 +16,7 @@ sheet:
   reads: "`sounds/sounds.json`, until Vraki Atlas has a library of sounds"
   keeps: "Whether the sound is on, and how loud"
   checked: "Tests that walk over each ground, stand at the fountain, and wait for night and rain"
-  code: ["engine/hear/src/lib.rs", "engine/hear/src/around.rs", "engine/hear/src/moving.rs", "engine/hear/src/places.rs", "engine/inspect/src/hearing.rs", "src/scripts/walk/sound.ts", "tools/sounds.ts"]
+  code: ["engine/hear/src/lib.rs", "engine/hear/src/around.rs", "engine/hear/src/behind.rs", "engine/town/src/covers.rs", "engine/hear/src/moving.rs", "engine/hear/src/places.rs", "engine/inspect/src/hearing.rs", "src/scripts/walk/sound.ts", "tools/sounds.ts"]
 why:
   - { what: "Footsteps, Wingas, eguas and water", because: "Deovandski asked for them on 2026-12-31, with “Brazilian Amazon birds chirps like Bentivi”." }
   - { what: "Only sounds that are free to use, also commercially", because: "Deovandski, 2026-12-31: “ensure I can get free commercial license. If we need to display license it's okay for me.”" }
@@ -28,6 +28,8 @@ see: { page: "sounds/", name: "Every sound, with its author" }
 A browser plays nothing before somebody presses something. The press on “Walk” is enough.
 
 Steps go by the ground: stone, earth, grass, sand, snow, boards or shallow water. They follow one's own pace, and hooves follow the speed of their wagon.
+
+A building between you and a sound makes it quieter and duller. It becomes clear again as you come around the corner.
 
 Birds that nobody sees call from the trees by day, and crickets chirp at night. Inside a house the street is quieter, and louder again while the door is open.
 

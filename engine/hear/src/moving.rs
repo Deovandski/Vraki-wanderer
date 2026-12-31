@@ -120,8 +120,9 @@ impl Listening<'_> {
             let Some(c) = self.sounds.cue("winga/call") else {
                 return;
             };
-            let how = self.how(c.near, c.far, [b.at[0], b.high, b.at[1]], c.gain);
-            let how = self.walls(how);
+            let at = [b.at[0], b.high, b.at[1]];
+            let how = self.walls(self.how(c.near, c.far, at, c.gain));
+            let how = crate::shaded(how, self.behind.shade(self.who.at, at));
             let sound = dice.pick(&c.sounds);
             let every = f64::from(dice.between(0.36, 0.55));
             for k in 0..1 + (dice.roll() * 4.0) as i64 {

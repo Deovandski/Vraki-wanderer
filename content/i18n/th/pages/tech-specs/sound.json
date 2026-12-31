@@ -99,6 +99,10 @@
   "en": "about 14 times a second",
   "t": "ประมาณ 14 ครั้งต่อวินาที"
  },
+ "e3fc6dae1afa": {
+  "en": "A building between you and a sound makes it quieter and duller. It becomes clear again as you come around the corner.",
+  "t": "ถ้ามีอาคารอยู่ระหว่างคุณกับเสียง เสียงจะเบาลงและทึบลง และจะชัดขึ้นอีกครั้งเมื่อคุณเดินพ้นมุมอาคาร"
+ },
  "e606a7a01c5c": {
   "en": "The key L turns the sound off, and the menu has the volume.",
   "t": "ปุ่ม L ปิดเสียง และระดับเสียงอยู่ในเมนู"

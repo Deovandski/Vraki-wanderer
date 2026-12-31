@@ -353,6 +353,7 @@ assert.match(form.get('issue')!, /`sanbi-sanbi-fountain`[^]*\/blob\/[0-9a-f]{40}
 const ours = toWalk(seen(w.debug()), index.atlas, here, 'https://github.com/Deovandski/Vraki-wanderer');
 assert.match(new URL(ours).searchParams.get('body')!, /\*\*Painter:\*\* software[^]*\*\*Atlas:\*\* [0-9a-f]{7} of \d{4}-/);
 assert.ok(ours.length < 6000, 'GitHub takes no address that is much longer');
+assert.match(new URL(ours).searchParams.get('body')!, /\*\*Facing:\*\* [^]*<details>[^]*\nin the layout: [^]*<\/details>/);
 assert.ok(shown[2] > shown[1] && shown[1] > shown[0], 'the sky is blue by day');
 assert.match(w.debug(), /\twind\t(calm|\d+ km\/h from the (north|south)?(east|west)?)\n/);
 console.log(`Sanbi's weather: ${/\tweather\t(.*)/.exec(w.debug())?.[1]}, wind ${/\twind\t(.*)/.exec(w.debug())?.[1]}`);
@@ -465,6 +466,15 @@ console.log('sanbi: climbed the stairs of the embassy');
   assert.match(told(all[0]), /^Prologue, /);
   assert.equal(w.stand_at('tolerideme-castle', '', 0, 0, 0, 0), false);
   console.log(`the novels' pictures: ${list.length} of ${all.length} are of Sanbi, and each spot is found again within ${(far * 100).toFixed(1)} cm`);
+}
+// Up in a tower of the castle a report says which floor that is and how high, although all floors lie on the same ground.
+{
+  w.open(world('drafts/layouts/sanbi.json'), world('views/sanbi.json'), undefined, () => 0);
+  assert.ok(w.enter_view('sanbi-castle-southeast-3', ''));
+  const up = new URL(toWalk(seen(w.debug()), index.atlas, here, 'https://github.com/Deovandski/Vraki-wanderer'));
+  const body = up.searchParams.get('body')!;
+  assert.match(body, /\*\*Position:\*\* .*, 8 up\n- \*\*Floor:\*\* \S+southeast-3 \(.+\), 8\.0 m up, feet 0\.00 m over it\n- \*\*On the plan:\*\* [\d.]+, [\d.]+ of sanbi-castle-southeast-3\n/);
+  assert.ok(up.href.length < 6000, 'GitHub takes no address that is much longer');
 }
 // On the back of a Big Winga over the castle, and down again.
 w.open(world('drafts/layouts/sanbi.json'), world('views/sanbi.json'), undefined, () => 0);

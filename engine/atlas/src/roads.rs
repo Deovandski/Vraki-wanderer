@@ -1,6 +1,6 @@
 //! `world/paths.json` and `world/travel.json`: which ways there are between the places, and how fast one goes.
 
-use crate::{Refused, read_format};
+use crate::{Point, Refused, read_format};
 use serde::{Deserialize, Serialize};
 
 const FORMAT: u32 = 1;
@@ -24,6 +24,9 @@ pub struct Path {
     pub b: End,
     /// `land`, `sea`, `lake`, `swamp` or `air`.
     pub on: String,
+    /// What it goes over in between, in map pixels, where the Atlas has that.
+    #[serde(default)]
+    pub line: Vec<Point>,
 }
 
 /// Every stretch there is.

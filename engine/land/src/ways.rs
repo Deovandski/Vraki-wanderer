@@ -46,7 +46,7 @@ impl Link {
         let roads = roads.filter(|p| p.on == "land" || p.on == "swamp");
         let roads = roads.map(|p| Link {
             ends: [p.a.clone(), p.b.clone()],
-            over: vec![],
+            over: p.line.clone(),
             guess: vec![],
             trail: false,
         });

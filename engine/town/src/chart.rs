@@ -158,12 +158,12 @@ impl Town {
         let room = self.room_with(pin)?;
         let chart = room.chart.as_ref()?;
         let area = chart.rooms.iter().find(|r| Some(&r.0) == pin.room.as_ref());
-        area.and_then(|(_, area)| self.corner(chart, area))
+        area.and_then(|(_, area)| self.corner(room, chart, area))
             .or_else(|| self.enter(&room.id))
     }
 
     /// The spot in an outline of a plan that is farthest from its middle and from where one sees it, and the way to look at that.
-    fn corner(&self, chart: &Chart, area: &[V2]) -> Option<(V2, f32)> {
+    fn corner(&self, room: &Room, chart: &Chart, area: &[V2]) -> Option<(V2, f32)> {
         const STEPS: u8 = 16;
         let ends = |i: usize| {
             let all = area.iter().map(|p| p[i]);
@@ -179,6 +179,13 @@ impl Town {
             .map(|(i, j)| [on(u, i), on(v, j)])
             .filter(|p| inside(area, *p))
             .map(spot)
+            // And not where a step to any side leads up the stairs or out of the door.
+            .filter(|p| {
+                let step = |n: u8| (f32::from(n) * std::f32::consts::FRAC_PI_4).sin_cos();
+                let around = |far: f32, n: u8| [p[0] + step(n).0 * far, p[1] + step(n).1 * far];
+                let mut steps = (0..8).flat_map(|n| [0.0, 0.7, 1.4].map(|far| around(far, n)));
+                room.holds(*p) && steps.all(|q| self.through(q).is_none())
+            })
             // With nothing right before one's eyes.
             .filter(|p| {
                 let way = [0, 1].map(|i| (middle[i] - p[i]) / far(p).max(0.1));

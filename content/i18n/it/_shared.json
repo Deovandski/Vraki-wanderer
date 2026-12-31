@@ -311,10 +311,6 @@
   "en": "Both Tusks Hotel",
   "t": "Hotel Entrambe le Zanne"
  },
- "486acbf65a77": {
-  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/Vraki-wanderer/#privacy\">Privacy</a>.",
-  "t": "Realizzato con l'aiuto dell'IA a partire dagli originali dell'autore: <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/AI-DISCLOSURE.md\">dichiarazione sull'IA</a>. <a href=\"/Vraki-wanderer/#privacy\">Privacy</a>."
- },
  "4afaaa009357": {
   "en": "Local merchant",
   "t": "Commercio locale"
@@ -442,6 +438,10 @@
  "62e7ef74c21e": {
   "en": "Day %",
   "t": "Giorno %"
+ },
+ "64ea78a47bd3": {
+  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/#privacy\">Privacy</a>.",
+  "t": "Realizzato con l'aiuto dell'IA a partire dagli originali dell'autore: <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/AI-DISCLOSURE.md\">dichiarazione sull'IA</a>. <a href=\"/#privacy\">Privacy</a>."
  },
  "657ebf4e2f89": {
   "en": "There is nobody here whom one knows by name",

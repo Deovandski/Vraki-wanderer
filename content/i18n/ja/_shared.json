@@ -311,10 +311,6 @@
   "en": "Both Tusks Hotel",
   "t": "両牙ホテル"
  },
- "486acbf65a77": {
-  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/Vraki-wanderer/#privacy\">Privacy</a>.",
-  "t": "作者のオリジナルをもとに AI の支援で作られています：<a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/AI-DISCLOSURE.md\">AI に関する開示</a>。<a href=\"/Vraki-wanderer/#privacy\">プライバシー</a>。"
- },
  "4afaaa009357": {
   "en": "Local merchant",
   "t": "地元の商人"
@@ -442,6 +438,10 @@
  "62e7ef74c21e": {
   "en": "Day %",
   "t": "%日目"
+ },
+ "64ea78a47bd3": {
+  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/#privacy\">Privacy</a>.",
+  "t": "作者のオリジナルをもとに AI の支援で作られています：<a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/AI-DISCLOSURE.md\">AI に関する開示</a>。<a href=\"/#privacy\">プライバシー</a>。"
  },
  "657ebf4e2f89": {
   "en": "There is nobody here whom one knows by name",

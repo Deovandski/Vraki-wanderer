@@ -311,10 +311,6 @@
   "en": "Both Tusks Hotel",
   "t": "Hotel Duas Presas"
  },
- "486acbf65a77": {
-  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/Vraki-wanderer/#privacy\">Privacy</a>.",
-  "t": "Feito com ajuda de IA a partir dos originais do autor: <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/AI-DISCLOSURE.md\">divulgação de IA</a>. <a href=\"/Vraki-wanderer/#privacy\">Privacidade</a>."
- },
  "4afaaa009357": {
   "en": "Local merchant",
   "t": "Comércio local"
@@ -442,6 +438,10 @@
  "62e7ef74c21e": {
   "en": "Day %",
   "t": "Dia %"
+ },
+ "64ea78a47bd3": {
+  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/#privacy\">Privacy</a>.",
+  "t": "Feito com ajuda de IA a partir dos originais do autor: <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/AI-DISCLOSURE.md\">divulgação de IA</a>. <a href=\"/#privacy\">Privacidade</a>."
  },
  "657ebf4e2f89": {
   "en": "There is nobody here whom one knows by name",

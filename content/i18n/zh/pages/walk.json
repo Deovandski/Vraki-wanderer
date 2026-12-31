@@ -39,6 +39,10 @@
   "en": "Up <kbd class=\"with-keys\">Space</kbd>",
   "t": "上升 <kbd class=\"with-keys\">Space</kbd>"
  },
+ "53f4e21d4782": {
+  "en": "Sends about 1660 KB when you press it.",
+  "t": "按下后会传送约 1660 KB。"
+ },
  "573dd2c2ed95": {
   "en": "Mouse",
   "t": "鼠标"
@@ -46,10 +50,6 @@
  "6112da23d87f": {
   "en": "Walk through the towns of Vraki in first person, in your browser. Every street and house comes from the maps of Vraki Atlas.",
   "t": "在浏览器里以第一人称漫步弗拉基的城镇。每条街道和每座房屋都来自 Vraki Atlas 的地图。"
- },
- "62a79d503711": {
-  "en": "Sends about 1420 KB when you press it.",
-  "t": "按下后会传送约 1420 KB。"
  },
  "62d577ec133d": {
   "en": "Up, on the Big Winga",

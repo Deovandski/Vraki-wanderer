@@ -15,6 +15,7 @@
 mod animals;
 mod arena;
 mod baths;
+mod bentis;
 mod boats;
 mod bruntos;
 mod castle;
@@ -77,6 +78,7 @@ mod works;
 
 pub use animals::{Animal, Beast};
 pub use arena::{Guest, NARROW as ARENA_NARROW, ROWS as ARENA_ROWS};
+pub use bentis::SIZE as BENTI;
 pub use castle::DOORS as CASTLE_DOORS;
 pub use cavern::{RISE as CAVE_RISE, roof as cave_roof};
 pub use chart::{Chart, Pin};

@@ -24,8 +24,8 @@ impl Mesh {
     pub fn beasts(&mut self, beasts: &[Beast], eye: [f32; 2]) {
         for b in beasts {
             let far = (b.at[0] - eye[0]).hypot(b.at[1] - eye[1]);
-            // One can step up to a Sayna: it is no higher than an ankle or two.
-            let small = matches!(b.animal, Animal::Sayna { .. });
+            // One can step up to a Sayna or a Benti: they are no higher than an ankle or two.
+            let small = matches!(b.animal, Animal::Sayna { .. } | Animal::Benti);
             let near = match b.animal {
                 Animal::Egua => 0.0,
                 _ if small => 0.35 * NEAR,
@@ -60,6 +60,7 @@ impl Mesh {
                     }
                 }
                 Animal::Winga { pink } => self.winga(&own, b, pink),
+                Animal::Benti => self.benti(&own, b, far),
                 Animal::Wooly { male } => self.wooly(&own, b.step, male, far < LEGS_FAR),
             }
         }

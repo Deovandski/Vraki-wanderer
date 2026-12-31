@@ -27,6 +27,8 @@ pub(crate) enum Going {
     Named,
     /// A patrol from elsewhere, by when it comes.
     Patrol,
+    /// A Benti: its family, and which one of it.
+    Benti,
 }
 
 /// Whom one saw a moment ago, and what one sees now.

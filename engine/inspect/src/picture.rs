@@ -53,6 +53,25 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
             town.face_to_face(who, seconds.into(), hour, env_or("NEAR", 1.4))
                 .ok_or(format!("{who} isn't in {id} now"))?
         }
+        // `benti/<n>`: before the Benti that is the nearest to where a walk begins, or the next one, or AROUND it.
+        From::Door(door) if door.starts_with("benti/") => {
+            let n: usize = door[6..].parse().map_err(|_| "which Benti?")?;
+            let from = town.start.0;
+            let [seconds, hour] = [env_or("SECONDS", 0.0), env_or("HOUR", 12.0)];
+            let mut all = town.animals(from, 70.0, seconds.into(), hour);
+            all.retain(|b| b.animal == town::Animal::Benti);
+            let off = |b: &town::Beast| (b.at[0] - from[0]).hypot(b.at[1] - from[1]);
+            all.sort_by(|a, b| off(a).total_cmp(&off(b)));
+            let b = all.get(n).ok_or(format!("{id} has no Benti {n} now"))?;
+            println!("a Benti at {b:?}");
+            let (s, c) = env_or("AROUND", 0.0).to_radians().sin_cos();
+            let way = [b.way[0] * c - b.way[1] * s, b.way[0] * s + b.way[1] * c];
+            let near = env_or("NEAR", 0.6);
+            (
+                [0, 1].map(|k| b.at[k] + way[k] * near),
+                (-way[0]).atan2(way[1]),
+            )
+        }
         From::Door(door) => town
             .visit(door)
             .or_else(|| town.arrive(door))

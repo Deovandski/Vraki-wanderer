@@ -495,6 +495,7 @@ pub fn textures() -> Vec<u8> {
     crate::roundies::paint(&mut on);
     crate::monuments::paint(&mut on);
     crate::saynas::paint(&mut on);
+    crate::bentis::paint(&mut on);
     crate::end_lake::paint(&mut on);
     crate::arena::paint(&mut on);
     crate::baths::paint(&mut on);

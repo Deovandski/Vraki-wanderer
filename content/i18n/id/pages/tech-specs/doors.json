@@ -11,6 +11,10 @@
   "en": "Doors and rooms",
   "t": "Pintu dan ruangan"
  },
+ "10a9f558db71": {
+  "en": "A home is made when its door opens",
+  "t": "Rumah tinggal dibuat saat pintunya terbuka"
+ },
  "1ab42946e80a": {
   "en": "While a door is shut, it is a wall, and only one side is painted. That costs nothing extra. While it is open, both sides are painted, the street in daylight and the room in the light of its lamps. Rain and snow stay outside.",
   "t": "Selama tertutup, pintu adalah dinding, dan hanya satu sisi yang dilukis. Itu tidak menambah beban apa pun. Selama terbuka, kedua sisinya dilukis, jalan dalam cahaya siang dan ruangan dalam cahaya lampunya. Hujan dan salju tetap di luar."
@@ -91,9 +95,13 @@
   "en": "The castles, the palace and the embassies are larger inside than a hole in a wall can show. Whoever opens one of their front doors stands behind it at once.",
   "t": "Bagian dalam kastil, istana, dan kedutaan lebih luas daripada yang bisa ditunjukkan lubang di dinding. Siapa pun yang membuka pintu depannya langsung berdiri di baliknya."
  },
- "e0703327e4ac": {
-  "en": "Which houses the Atlas names, and the inside views of the great buildings",
-  "t": "Rumah mana saja yang dinamai Atlas, dan tampilan dalam bangunan-bangunan besar"
+ "e0e48e8d67d0": {
+  "en": "Which houses the Atlas names, how many floors each house has, and the inside views of the great buildings",
+  "t": "Rumah mana yang diberi nama oleh Atlas, berapa lantai tiap rumah, dan tampilan dalam bangunan-bangunan besar"
+ },
+ "ed7f8f1eb0f3": {
+  "en": "Every other house is somebody’s home, and opens too. A city has thousands of homes, so the engine makes the rooms of one when somebody opens its door. That takes about two milliseconds, and the same house always has the same rooms. The kitchen is downstairs, and one climbs real stairs to the bedrooms.",
+  "t": "Setiap rumah lainnya adalah tempat tinggal seseorang, dan juga bisa dibuka. Sebuah kota punya ribuan rumah tinggal, jadi mesin membuat ruangannya saat seseorang membuka pintunya. Itu memakan waktu sekitar dua milidetik, dan rumah yang sama selalu punya ruangan yang sama. Dapurnya di bawah, dan orang menaiki tangga sungguhan ke kamar tidur."
  },
  "ee7272e5ff49": {
   "en": "with a key, a click or a tap",

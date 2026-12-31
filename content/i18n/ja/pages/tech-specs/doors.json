@@ -11,6 +11,10 @@
   "en": "Doors and rooms",
   "t": "扉と部屋"
  },
+ "10a9f558db71": {
+  "en": "A home is made when its door opens",
+  "t": "住まいは扉が開くときに作られる"
+ },
  "1ab42946e80a": {
   "en": "While a door is shut, it is a wall, and only one side is painted. That costs nothing extra. While it is open, both sides are painted, the street in daylight and the room in the light of its lamps. Rain and snow stay outside.",
   "t": "扉が閉まっている間は壁と同じで、片側しか描きません。余分な手間はかかりません。開いている間は両側を描きます。通りは日の光の中に、部屋はランプの光の中に。雨と雪は外にとどまります。"
@@ -91,9 +95,13 @@
   "en": "The castles, the palace and the embassies are larger inside than a hole in a wall can show. Whoever opens one of their front doors stands behind it at once.",
   "t": "城、宮殿、大使館の中は、壁の穴から見せられるよりも広くできています。その正面の扉を開けた人は、すぐに扉の内側に立っています。"
  },
- "e0703327e4ac": {
-  "en": "Which houses the Atlas names, and the inside views of the great buildings",
-  "t": "Atlas が名前を付けた家と、大きな建物の内部図"
+ "e0e48e8d67d0": {
+  "en": "Which houses the Atlas names, how many floors each house has, and the inside views of the great buildings",
+  "t": "Atlas が名前を付けている家、それぞれの家の階数、そして大きな建物の内部の眺め"
+ },
+ "ed7f8f1eb0f3": {
+  "en": "Every other house is somebody’s home, and opens too. A city has thousands of homes, so the engine makes the rooms of one when somebody opens its door. That takes about two milliseconds, and the same house always has the same rooms. The kitchen is downstairs, and one climbs real stairs to the bedrooms.",
+  "t": "ほかの家はすべて誰かの住まいで、やはり扉が開きます。一つの都市には何千もの住まいがあるので、エンジンは誰かが扉を開けたときにその部屋を作ります。かかるのは約2ミリ秒で、同じ家にはいつも同じ部屋があります。台所は下の階にあり、本物の階段を上って寝室へ行きます。"
  },
  "ee7272e5ff49": {
   "en": "with a key, a click or a tap",

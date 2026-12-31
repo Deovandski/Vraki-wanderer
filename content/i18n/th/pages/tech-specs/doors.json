@@ -11,6 +11,10 @@
   "en": "Doors and rooms",
   "t": "ประตูและห้อง"
  },
+ "10a9f558db71": {
+  "en": "A home is made when its door opens",
+  "t": "บ้านถูกสร้างขึ้นเมื่อประตูเปิด"
+ },
  "1ab42946e80a": {
   "en": "While a door is shut, it is a wall, and only one side is painted. That costs nothing extra. While it is open, both sides are painted, the street in daylight and the room in the light of its lamps. Rain and snow stay outside.",
   "t": "เมื่อประตูปิดอยู่ มันก็คือกำแพง และวาดเพียงด้านเดียว จึงไม่เปลืองอะไรเพิ่ม เมื่อประตูเปิดจะวาดทั้งสองด้าน ถนนในแสงกลางวันและห้องในแสงโคมไฟ ฝนและหิมะอยู่แต่ข้างนอก"
@@ -91,9 +95,13 @@
   "en": "The castles, the palace and the embassies are larger inside than a hole in a wall can show. Whoever opens one of their front doors stands behind it at once.",
   "t": "ปราสาท พระราชวัง และสถานทูตมีภายในใหญ่เกินกว่าที่ช่องในกำแพงจะแสดงได้ ใครที่เปิดประตูหน้าของที่เหล่านี้จะไปยืนอยู่ด้านในทันที"
  },
- "e0703327e4ac": {
-  "en": "Which houses the Atlas names, and the inside views of the great buildings",
-  "t": "บ้านหลังใดบ้างที่ Atlas ตั้งชื่อไว้ และภาพภายในของอาคารใหญ่"
+ "e0e48e8d67d0": {
+  "en": "Which houses the Atlas names, how many floors each house has, and the inside views of the great buildings",
+  "t": "Atlas ตั้งชื่อบ้านหลังใดบ้าง บ้านแต่ละหลังมีกี่ชั้น และมุมมองภายในของอาคารใหญ่"
+ },
+ "ed7f8f1eb0f3": {
+  "en": "Every other house is somebody’s home, and opens too. A city has thousands of homes, so the engine makes the rooms of one when somebody opens its door. That takes about two milliseconds, and the same house always has the same rooms. The kitchen is downstairs, and one climbs real stairs to the bedrooms.",
+  "t": "บ้านหลังอื่นทุกหลังเป็นบ้านของใครสักคน และเปิดได้เช่นกัน เมืองหนึ่งมีบ้านนับพันหลัง เอนจินจึงสร้างห้องของบ้านเมื่อมีคนเปิดประตู ซึ่งใช้เวลาราวสองมิลลิวินาที และบ้านหลังเดิมจะมีห้องเหมือนเดิมเสมอ ห้องครัวอยู่ชั้นล่าง และผู้คนเดินขึ้นบันไดจริงไปยังห้องนอน"
  },
  "ee7272e5ff49": {
   "en": "with a key, a click or a tap",

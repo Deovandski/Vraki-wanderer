@@ -190,7 +190,7 @@ impl Town {
             .filter(|p| {
                 let way = [0, 1].map(|i| (middle[i] - p[i]) / far(p).max(0.1));
                 let ahead = |n: u8| [0, 1].map(|i| p[i] + way[i] * f32::from(n) * 0.5);
-                let clear = (1..6).all(|n| self.push_out(ahead(n), 0.1).is_none());
+                let clear = (1..8).all(|n| self.push_out(ahead(n), 0.1).is_none());
                 self.push_out(*p, 0.35).is_none() && clear
             })
             .max_by(|a, b| far(a).total_cmp(&far(b)))?;

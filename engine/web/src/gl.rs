@@ -1,8 +1,10 @@
-//! The WebGL 2 painter: one draw for the sky and the ground, and one for each square of the town in sight.
+//! The WebGL 2 painter: one draw for the sky and the ground, and one for each square of the town in sight and for each
+//! piece of the land.
 
+use land::{KINDS, PIECE, Piece as LandPiece};
 use look::{
-    Camera, Dress, LAYERS, LINES, Light, Lights, MOON_SIZE, Mesh, Moving, SUN_SIZE, Scene, Square,
-    TEXELS, palette, textures,
+    Beyond, Camera, Dress, Key, LAYERS, LINES, Light, Lights, MOON_SIZE, Mesh, Moving, SUN_SIZE,
+    Scene, Spread, Square, TEXELS, growth, palette, relief, textures,
 };
 use std::collections::{HashMap, hash_map::Entry};
 use town::Kind;
@@ -14,9 +16,15 @@ use web_sys::{
 
 /// Bytes in one corner on the graphics card.
 const CORNER: i32 = 28;
+/// Bytes in one corner of the ground of the land.
+const LAND_CORNER: i32 = 16;
 /// The most squares kept on the graphics card, and how many are made in one frame while walking.
-const KEPT: usize = 600;
+const KEPT: usize = 2400;
 const MADE_A_FRAME: usize = 6;
+/// How many pieces of land are put on the graphics card in one frame: the ground of one is some thousand triangles.
+const LAID_A_FRAME: usize = 2;
+/// The first picture of a town waits for everything this near, in metres.
+const AT_ONCE: f32 = 420.0;
 
 struct Program {
     program: WebGlProgram,
@@ -29,17 +37,35 @@ struct Piece {
     count: i32,
 }
 
+/// What a town has on the graphics card.
+#[derive(Default)]
+struct Town {
+    kinds: Option<WebGlTexture>,
+    pieces: HashMap<Square, Piece>,
+}
+
+/// What a piece of land has there.
+struct Patch {
+    /// Its ground, and in how many steps that is.
+    ground: (u8, Piece),
+    trees: Piece,
+    kinds: WebGlTexture,
+}
+
 pub struct GlPainter {
     gl: Gl,
     canvas: HtmlCanvasElement,
     ground: Program,
+    land: Program,
     things: Program,
     empty: WebGlVertexArrayObject,
     textures: WebGlTexture,
-    kinds: Option<WebGlTexture>,
-    pieces: HashMap<Square, Piece>,
-    /// What moves: filled anew for every picture.
-    /// What moves in the rooms, and in the street.
+    /// The town that one is at, and the other one in sight.
+    towns: [Town; 2],
+    patches: HashMap<Key, Patch>,
+    /// Nothing was painted since the town was opened.
+    first: bool,
+    /// What moves in the rooms, and in the street: filled anew for every picture.
     moving: [Piece; 2],
     /// How many triangles the last picture had in sight.
     pub triangles: usize,
@@ -47,6 +73,7 @@ pub struct GlPainter {
     pub draws: usize,
 }
 
+const PATTERN: &str = include_str!("shaders/pattern.glsl");
 const VIEW: [&str; 3] = ["eye", "ways", "view"];
 const LIGHT: [&str; 2] = ["haze", "sun"];
 const SKY: [&str; 7] = [
@@ -62,7 +89,7 @@ impl GlPainter {
         let ground = Program::new(
             &gl,
             include_str!("shaders/ground.vert"),
-            include_str!("shaders/ground.frag"),
+            &[PATTERN, include_str!("shaders/ground.frag")].concat(),
             &[
                 &VIEW[..],
                 &LIGHT[..],
@@ -70,6 +97,12 @@ impl GlPainter {
                 &SKY[..],
             ]
             .concat(),
+        )?;
+        let land = Program::new(
+            &gl,
+            include_str!("shaders/land.vert"),
+            &[PATTERN, include_str!("shaders/land.frag")].concat(),
+            &[&VIEW[..], &LIGHT[..], &["field", "tones", "kinds", "towns"]].concat(),
         )?;
         let things = Program::new(
             &gl,
@@ -81,8 +114,10 @@ impl GlPainter {
         let textures = Self::skins(&gl)?;
         let nothing = || Piece::new(&gl, &Mesh::default());
         let moving = [nothing()?, nothing()?];
-        gl.use_program(Some(&ground.program));
-        gl.uniform1i(ground.at.get("kinds"), 0);
+        for program in [&ground, &land] {
+            gl.use_program(Some(&program.program));
+            gl.uniform1i(program.at.get("kinds"), 0);
+        }
         gl.use_program(Some(&things.program));
         gl.uniform1i(things.at.get("textures"), 1);
         let light = palette::rgb(palette::LAMPLIGHT);
@@ -91,11 +126,13 @@ impl GlPainter {
             gl,
             canvas,
             ground,
+            land,
             things,
             empty,
             textures,
-            kinds: None,
-            pieces: HashMap::new(),
+            towns: Default::default(),
+            patches: HashMap::new(),
+            first: true,
             moving,
             triangles: 0,
             draws: 0,
@@ -117,8 +154,10 @@ impl GlPainter {
             .flat_map(|k| dress.ground(*k))
             .flat_map(palette::rgb)
             .collect();
-        gl.use_program(Some(&self.ground.program));
-        gl.uniform3fv_with_f32_array(self.ground.at.get("tones"), &tones);
+        for program in [&self.ground, &self.land] {
+            gl.use_program(Some(&program.program));
+            gl.uniform3fv_with_f32_array(program.at.get("tones"), &tones);
+        }
         gl.active_texture(Gl::TEXTURE1);
         gl.bind_texture(Gl::TEXTURE_2D_ARRAY, Some(&self.textures));
         gl.tex_image_3d_with_opt_u8_array(
@@ -146,36 +185,39 @@ impl GlPainter {
 
     /// Throws away the last town and puts the ground of a new one on the graphics card.
     pub fn open(&mut self, scene: &Scene) -> Result<(), JsValue> {
-        self.forget();
-        let gl = &self.gl;
+        self.forget(0);
+        self.forget(1);
+        for (_, p) in self.patches.drain() {
+            p.delete(&self.gl);
+        }
+        self.first = true;
+        self.lay(0, scene)
+    }
+
+    /// Puts the ground of the other town there.
+    pub fn open_other(&mut self, scene: &Scene) -> Result<(), JsValue> {
+        self.forget(1);
+        self.lay(1, scene)
+    }
+
+    /// The other town is the one that one is at now, and the other way round.
+    pub fn cross(&mut self) {
+        self.towns.swap(0, 1);
+    }
+
+    fn lay(&mut self, town: usize, scene: &Scene) -> Result<(), JsValue> {
         let ground = &scene.town.ground;
         let bytes: Vec<u8> = ground.kinds.iter().map(|k| *k as u8).collect();
-        let t = gl.create_texture().ok_or("no texture")?;
-        gl.active_texture(Gl::TEXTURE0);
-        gl.bind_texture(Gl::TEXTURE_2D, Some(&t));
-        gl.pixel_storei(Gl::UNPACK_ALIGNMENT, 1);
-        gl.tex_image_2d_with_i32_and_i32_and_i32_and_format_and_type_and_opt_u8_array(
-            Gl::TEXTURE_2D,
-            0,
-            Gl::R8UI as i32,
-            ground.w as i32,
-            ground.h as i32,
-            0,
-            Gl::RED_INTEGER,
-            Gl::UNSIGNED_BYTE,
-            Some(&bytes),
-        )?;
-        hard_pixels(gl, Gl::TEXTURE_2D, Gl::CLAMP_TO_EDGE);
-        self.kinds = Some(t);
+        self.towns[town].kinds = Some(raster(&self.gl, ground.w, ground.h, &bytes)?);
         Ok(())
     }
 
-    fn forget(&mut self) {
-        for (_, p) in self.pieces.drain() {
-            self.gl.delete_vertex_array(Some(&p.list));
-            self.gl.delete_buffer(Some(&p.corners));
+    fn forget(&mut self, town: usize) {
+        let town = std::mem::take(&mut self.towns[town]);
+        for p in town.pieces.values() {
+            p.delete(&self.gl);
         }
-        self.gl.delete_texture(self.kinds.take().as_ref());
+        self.gl.delete_texture(town.kinds.as_ref());
     }
 
     pub fn paint(
@@ -184,25 +226,25 @@ impl GlPainter {
         moving: &Moving,
         camera: &Camera,
         lights: &Lights,
+        beyond: &Beyond,
     ) -> Result<(), JsValue> {
         let gl = self.gl.clone();
         let seen = scene.in_sight(camera);
         // One sees the sky only with the street.
-        let light = match seen.street {
-            Some(_) => &lights.street,
-            None => &lights.rooms,
+        let (light, beyond) = match seen.street {
+            Some(_) => (&lights.street, *beyond),
+            None => (&lights.rooms, Beyond::default()),
         };
         gl.viewport(0, 0, self.canvas.width() as i32, LINES as i32);
         gl.clear_depth(1.0);
+        gl.enable(Gl::DEPTH_TEST);
         gl.clear(Gl::DEPTH_BUFFER_BIT);
+        (self.triangles, self.draws) = (0, 1);
 
-        gl.disable(Gl::DEPTH_TEST);
+        // The sky goes over all of the picture, and puts down how deep the ground is.
+        gl.depth_func(Gl::ALWAYS);
         self.ground.look_through(&gl, camera, light);
-        let field = &scene.town.ground;
         let at = &self.ground.at;
-        let [x, y, z] = camera.eye;
-        gl.uniform3f(at.get("eye"), x, y - scene.ground(camera), z);
-        gl.uniform4f(at.get("field"), field.x0, field.z0, field.cell, 0.0);
         let (sun_at, moon_at) = (light.sun_at, light.moon_at);
         for (name, [x, y, z]) in SKY
             .into_iter()
@@ -215,68 +257,230 @@ impl GlPainter {
         let [r, g, b] = light.cloud;
         gl.uniform4f(at.get("clouds"), r, g, b, light.covers);
         gl.uniform2f(at.get("drift"), light.drift[0], light.drift[1]);
-        gl.active_texture(Gl::TEXTURE0);
-        gl.bind_texture(Gl::TEXTURE_2D, self.kinds.as_ref());
         gl.bind_vertex_array(Some(&self.empty));
-        gl.draw_arrays(Gl::TRIANGLES, 0, 3);
+        self.plane(
+            0,
+            scene,
+            camera,
+            if beyond.land.is_some() { 1.0 } else { 0.0 },
+        );
+        gl.depth_func(Gl::LESS);
+        if let Some((other, at)) = beyond.other {
+            self.plane(1, other, &camera.from(at), 2.0);
+        }
 
-        gl.enable(Gl::DEPTH_TEST);
         gl.active_texture(Gl::TEXTURE1);
         gl.bind_texture(Gl::TEXTURE_2D_ARRAY, Some(&self.textures));
-        let street = seen.street.unwrap_or_default();
-        if self.pieces.len() + street.len() + seen.rooms.len() > KEPT {
-            let kinds = self.kinds.take();
-            self.forget();
-            self.kinds = kinds;
-        }
-        // The first picture of a town waits for everything. After that a few new squares a frame are enough, near ones
+        // The first picture of a town waits for what is near. After that a few new squares a frame are enough, near ones
         // first, and the far ones come out of the haze anyway.
-        let mut may_make = if self.pieces.is_empty() {
-            usize::MAX
-        } else {
-            MADE_A_FRAME
-        };
-        (self.triangles, self.draws) = (0, 1);
+        let mut may_make = MADE_A_FRAME;
+        if let Some(land) = &beyond.land {
+            let mut towns = vec![scene.town.ground.oblong([0.0; 2])];
+            towns
+                .extend((beyond.other).map(|(other, at)| other.town.ground.oblong([at[0], at[2]])));
+            self.spread(land, &towns, camera, light)?;
+        }
+        let street = seen.street.unwrap_or_default();
         // Each side of a door in its own light.
         for (seen, moving, light, n) in [
             (seen.rooms, &moving.rooms, &lights.rooms, 0),
             (street, &moving.street, &lights.street, 1),
         ] {
-            self.things.look_through(&gl, camera, light);
-            gl.uniform2f(self.things.at.get("lamps"), light.lamps, light.wet);
-            for s in seen {
-                let piece = match self.pieces.entry(s) {
-                    Entry::Occupied(p) => p.into_mut(),
-                    Entry::Vacant(_) if may_make == 0 && !Scene::small(s) => continue,
-                    Entry::Vacant(place) => {
-                        if !Scene::small(s) {
-                            may_make -= 1;
-                        }
-                        place.insert(Piece::new(&gl, &scene.mesh(s))?)
-                    }
-                };
-                gl.bind_vertex_array(Some(&piece.list));
-                gl.draw_arrays(Gl::TRIANGLES, 0, piece.count);
-                self.triangles += piece.count as usize / 3;
-                self.draws += 1;
-            }
+            self.squares(0, scene, seen, camera, light, &mut may_make)?;
             if !moving.corners.is_empty() {
                 let piece = &mut self.moving[n];
                 piece.fill(&gl, moving, Gl::DYNAMIC_DRAW);
-                gl.bind_vertex_array(Some(&piece.list));
-                gl.draw_arrays(Gl::TRIANGLES, 0, piece.count);
+                piece.draw(&gl);
                 self.triangles += moving.triangles();
                 self.draws += 1;
             }
         }
+        if let Some((other, at)) = beyond.other {
+            let camera = camera.from(at);
+            let street = other.in_sight(&camera).street.unwrap_or_default();
+            self.squares(1, other, street, &camera, &lights.street, &mut may_make)?;
+        }
         gl.bind_vertex_array(None);
+        self.first = false;
         Ok(())
     }
 
-    /// How many squares are on the graphics card.
-    pub fn kept(&self) -> usize {
-        self.pieces.len()
+    /// The ground of one of the two towns, over all of the picture.
+    fn plane(&mut self, town: usize, scene: &Scene, camera: &Camera, how: f32) {
+        let gl = &self.gl;
+        let at = &self.ground.at;
+        let field = &scene.town.ground;
+        let [x, y, z] = camera.eye;
+        gl.uniform3f(at.get("eye"), x, y - scene.ground(camera), z);
+        gl.uniform4f(at.get("field"), field.x0, field.z0, field.cell, how);
+        gl.active_texture(Gl::TEXTURE0);
+        gl.bind_texture(Gl::TEXTURE_2D, self.towns[town].kinds.as_ref());
+        gl.draw_arrays(Gl::TRIANGLES, 0, 3);
+        self.draws += 1;
     }
+
+    /// Squares of one of the two towns.
+    fn squares(
+        &mut self,
+        town: usize,
+        scene: &Scene,
+        seen: Vec<Square>,
+        camera: &Camera,
+        light: &Light,
+        may_make: &mut usize,
+    ) -> Result<(), JsValue> {
+        let gl = &self.gl;
+        self.things.look_through(gl, camera, light);
+        gl.uniform2f(self.things.at.get("lamps"), light.lamps, light.wet);
+        let pieces = &mut self.towns[town].pieces;
+        if pieces.len() + seen.len() > KEPT {
+            pieces.retain(|s, p| {
+                let stays = seen.contains(s);
+                if !stays {
+                    p.delete(gl);
+                }
+                stays
+            });
+        }
+        for s in seen {
+            let piece = match pieces.entry(s) {
+                Entry::Occupied(p) => p.into_mut(),
+                Entry::Vacant(place) => {
+                    let waits =
+                        !Scene::small(s) && !(self.first && scene.away(s, camera) < AT_ONCE);
+                    if waits && *may_make == 0 {
+                        continue;
+                    }
+                    if waits {
+                        *may_make -= 1;
+                    }
+                    place.insert(Piece::new(gl, &scene.mesh(s))?)
+                }
+            };
+            piece.draw(gl);
+            self.triangles += piece.count as usize / 3;
+            self.draws += 1;
+        }
+        Ok(())
+    }
+
+    /// The land around the towns: its ground first, and then its trees.
+    fn spread(
+        &mut self,
+        land: &Spread,
+        towns: &[[f32; 4]],
+        camera: &Camera,
+        light: &Light,
+    ) -> Result<(), JsValue> {
+        let gl = &self.gl;
+        let around = land.around;
+        self.patches.retain(|key, patch| {
+            let there = around.piece(*key).is_some();
+            if !there {
+                patch.delete(gl);
+            }
+            there
+        });
+        let mut may_lay = if self.first { usize::MAX } else { LAID_A_FRAME };
+        let seen = land.in_sight(camera);
+        for p in &seen {
+            let Some(piece) = around.piece(p.key) else {
+                continue;
+            };
+            match self.patches.entry(p.key) {
+                Entry::Vacant(place) if may_lay > 0 => {
+                    may_lay -= 1;
+                    let kinds: Vec<u8> = piece.kinds.iter().map(|k| *k as u8).collect();
+                    place.insert(Patch {
+                        ground: (p.step, Piece::land(gl, piece, p.step)?),
+                        trees: Piece::new(gl, &growth(piece))?,
+                        kinds: raster(gl, KINDS, KINDS, &kinds)?,
+                    });
+                }
+                Entry::Occupied(mut patch) if patch.get().ground.0 != p.step && may_lay > 0 => {
+                    may_lay -= 1;
+                    let ground = (p.step, Piece::land(gl, piece, p.step)?);
+                    let old = std::mem::replace(&mut patch.get_mut().ground, ground);
+                    old.1.delete(gl);
+                }
+                _ => {}
+            }
+        }
+        self.land.look_through(gl, camera, light);
+        let at = &self.land.at;
+        let mut edges = [1.0f32, 1.0, -1.0, -1.0].repeat(2);
+        for (edge, town) in edges.as_chunks_mut::<4>().0.iter_mut().zip(towns) {
+            let [x, _, z] = camera.eye;
+            *edge = [town[0] - x, town[1] - z, town[2] - x, town[3] - z];
+        }
+        gl.uniform4fv_with_f32_array(at.get("towns"), &edges);
+        gl.uniform4f(
+            at.get("field"),
+            0.0,
+            0.0,
+            (PIECE / KINDS as f64) as f32,
+            0.0,
+        );
+        gl.active_texture(Gl::TEXTURE0);
+        for p in &seen {
+            let Some(patch) = self.patches.get(&p.key) else {
+                continue;
+            };
+            let [x, y, z] = camera.from(p.at).eye;
+            gl.uniform3f(at.get("eye"), x, y, z);
+            gl.bind_texture(Gl::TEXTURE_2D, Some(&patch.kinds));
+            patch.ground.1.draw(gl);
+            self.triangles += patch.ground.1.count as usize / 3;
+            self.draws += 1;
+        }
+        self.things.look_through(gl, camera, light);
+        gl.uniform2f(self.things.at.get("lamps"), light.lamps, light.wet);
+        for p in &seen {
+            let Some(patch) = self.patches.get(&p.key).filter(|p| p.trees.count > 0) else {
+                continue;
+            };
+            let [x, y, z] = camera.from(p.at).eye;
+            gl.uniform3f(self.things.at.get("eye"), x, y, z);
+            patch.trees.draw(gl);
+            self.triangles += patch.trees.count as usize / 3;
+            self.draws += 1;
+        }
+        Ok(())
+    }
+
+    /// How many squares are on the graphics card, and pieces of land.
+    pub fn kept(&self) -> usize {
+        self.towns.iter().map(|t| t.pieces.len()).sum::<usize>() + self.patches.len()
+    }
+}
+
+impl Patch {
+    fn delete(&self, gl: &Gl) {
+        self.ground.1.delete(gl);
+        self.trees.delete(gl);
+        gl.delete_texture(Some(&self.kinds));
+    }
+}
+
+/// A raster of kinds of ground, as a texture.
+fn raster(gl: &Gl, w: usize, h: usize, kinds: &[u8]) -> Result<WebGlTexture, JsValue> {
+    let t = gl.create_texture().ok_or("no texture")?;
+    gl.active_texture(Gl::TEXTURE0);
+    gl.bind_texture(Gl::TEXTURE_2D, Some(&t));
+    gl.pixel_storei(Gl::UNPACK_ALIGNMENT, 1);
+    gl.tex_image_2d_with_i32_and_i32_and_i32_and_format_and_type_and_opt_u8_array(
+        Gl::TEXTURE_2D,
+        0,
+        Gl::R8UI as i32,
+        w as i32,
+        h as i32,
+        0,
+        Gl::RED_INTEGER,
+        Gl::UNSIGNED_BYTE,
+        Some(kinds),
+    )?;
+    hard_pixels(gl, Gl::TEXTURE_2D, Gl::CLAMP_TO_EDGE);
+    Ok(t)
 }
 
 impl Program {
@@ -347,6 +551,36 @@ impl Piece {
         };
         piece.fill(gl, mesh, Gl::STATIC_DRAW);
         Ok(piece)
+    }
+
+    /// The ground of a piece of land.
+    fn land(gl: &Gl, piece: &LandPiece, step: u8) -> Result<Piece, JsValue> {
+        let list = gl.create_vertex_array().ok_or("no vertex array")?;
+        gl.bind_vertex_array(Some(&list));
+        let buffer = gl.create_buffer().ok_or("no buffer")?;
+        gl.bind_buffer(Gl::ARRAY_BUFFER, Some(&buffer));
+        gl.enable_vertex_attrib_array(0);
+        gl.vertex_attrib_pointer_with_i32(0, 4, Gl::FLOAT, false, LAND_CORNER, 0);
+        let corners = relief(piece, step);
+        let bytes: Vec<u8> = (corners.iter().flatten())
+            .flat_map(|v| v.to_le_bytes())
+            .collect();
+        gl.buffer_data_with_u8_array(Gl::ARRAY_BUFFER, &bytes, Gl::STATIC_DRAW);
+        Ok(Piece {
+            corners: buffer,
+            list,
+            count: corners.len() as i32,
+        })
+    }
+
+    fn draw(&self, gl: &Gl) {
+        gl.bind_vertex_array(Some(&self.list));
+        gl.draw_arrays(Gl::TRIANGLES, 0, self.count);
+    }
+
+    fn delete(&self, gl: &Gl) {
+        gl.delete_vertex_array(Some(&self.list));
+        gl.delete_buffer(Some(&self.corners));
     }
 
     /// Puts other triangles in it.

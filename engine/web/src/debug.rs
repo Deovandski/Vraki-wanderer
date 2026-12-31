@@ -16,12 +16,18 @@ pub fn screen(w: &Wanderer) -> String {
     let town = &scene.town;
     let camera = w.camera();
     let [x, z] = town.really_at(w.walker.at);
-    let map = town.plan.on_map(x, z, w.heavens.metres_per_pixel);
+    let map = w
+        .on_the_world_map()
+        .unwrap_or_else(|| town.plan.on_map(x, z, w.heavens.metres_per_pixel));
     let unit = town.plan.layout(x, z);
     let degrees = w.walker.yaw.to_degrees().rem_euclid(360.0);
-    let kind = town.ground.at(x as f32, z as f32);
+    let open = w.open_country(scene);
+    let kind = match open.out(w.walker.at) {
+        Some(field) => field.kind(w.walker.at),
+        None => town.ground.at(x as f32, z as f32),
+    };
     let (triangles, draws, kept) = w.painted();
-    let left: Vec<Line> = vec![
+    let mut left: Vec<Line> = vec![
         ("painter", w.painter_name().into()),
         ("picture", format!("{} x {}", w.width, look::LINES)),
         ("triangles", format!("{triangles} in {draws} draws")),
@@ -47,6 +53,9 @@ pub fn screen(w: &Wanderer) -> String {
             };
             format!("{x:.1} east, {z:.1} south{up}")
         }),
+    ];
+    left.extend(w.told_of_the_land());
+    left.extend([
         ("in the layout", format!("{:.2}, {:.2}", unit[0], unit[1])),
         ("on the map", format!("{:.3}, {:.3}", map[0], map[1])),
         (
@@ -137,7 +146,7 @@ pub fn screen(w: &Wanderer) -> String {
                 w.animals(w.walker.at.map(|v| v as f32)).len()
             ),
         ),
-    ];
+    ]);
     let mut out = String::new();
     let mut tell = |side: &str, lines: Vec<Line>| {
         for (name, words) in lines {

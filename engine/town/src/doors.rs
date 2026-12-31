@@ -285,6 +285,12 @@ impl Town {
         let near = self.solids.near(p, body).filter(|s| Some(**s) != house);
         door.and_then(|d| d.narrow(p, body))
             .or_else(|| near.into_iter().find_map(|s| s.push_out(p, body)))
+            .or_else(|| {
+                let far = body + 1.0;
+                let trees = self.wild_trees(p.map(|v| v - far), p.map(|v| v + far));
+                let mut trees = trees.iter().filter_map(Solid::of);
+                trees.find_map(|s| s.push_out(p, body))
+            })
     }
 
     /// The same in a room, whose doors are in the way while they are shut.

@@ -1,12 +1,12 @@
 //! `world/paths.json` and `world/travel.json`: which ways there are between the places, and how fast one goes.
 
 use crate::{Refused, read_format};
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
 const FORMAT: u32 = 1;
 
 /// Where a stretch of road ends: at a place, or at one of the numbered circles on the way.
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum End {
     /// A circle, by its number.

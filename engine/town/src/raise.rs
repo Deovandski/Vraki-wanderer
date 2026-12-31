@@ -167,6 +167,8 @@ pub struct Town {
     pub(crate) bathes_all_year: bool,
     /// Where White Roundies lie in winter.
     pub(crate) beaches: Vec<Beach>,
+    /// The trees that nobody sees from a street.
+    pub(crate) wood: Option<plants::Wood>,
     /// What is before the mountain that it lies in.
     pub(crate) outside: Option<Outside>,
     /// Its zip line.
@@ -194,6 +196,18 @@ impl Town {
                     }
             })
             .map_or(self.country, |l| l.source)
+    }
+
+    /// Where one of its ways out comes to the edge of its ground.
+    pub fn gate(&self, exit: &Mark) -> V2 {
+        let g = &self.ground;
+        let out = self.laid.iter().find(|l| {
+            let source = self.source(l.source);
+            source.rule == Some(ROAD_OUT) && source.item == exit.id
+        });
+        let high = [g.x0 + g.w as f32 * g.cell, g.z0 + g.h as f32 * g.cell];
+        out.and_then(|l| l.points.last().copied())
+            .unwrap_or_else(|| crate::geometry::over_the_edge(exit.at, [g.x0, g.z0], high))
     }
 
     /// Where one stands, and which way one looks, who comes here through `door`: from a place, by the road it lies on,
@@ -386,6 +400,9 @@ const MOST_CELLS: f32 = 4096.0;
 const ENOUGH_CELLS: f32 = 2560.0;
 const LARGEST_CELL: f32 = 2.0;
 
+/// Why a road reaches farther than the Atlas draws it.
+const ROAD_OUT: &str = "a road goes on to the edge of the ground";
+
 /// Raises a town.
 pub fn raise(layout: &Layout, view: Option<&View>, country: &Country) -> Result<Town, Refused> {
     let plan = Plan::new(layout, view)?;
@@ -471,6 +488,7 @@ pub fn raise(layout: &Layout, view: Option<&View>, country: &Country) -> Result<
         r.lay_country(&country.scenery);
         r.lay_water();
         r.lay_streets();
+        r.roads_out();
         r.stand_buildings();
     }
     spots.extend(r.stand_places());
@@ -487,12 +505,14 @@ pub fn raise(layout: &Layout, view: Option<&View>, country: &Country) -> Result<
         lamps::light(&mut r, &mut spots);
     }
     stings::grow(&mut r);
+    let mut wood = None;
     if r.look.cave {
         cavern::close(&mut r, &mut spots);
     } else {
-        plants::plant(&mut r, &spots);
+        wood = Some(plants::plant(&mut r, &spots));
     }
     let mut town = r.finish(spots, from_map);
+    town.wood = wood;
     town.acquaint(country);
     Ok(town)
 }
@@ -839,6 +859,19 @@ impl Raising<'_> {
         self.keep(source, line.to_vec(), Some(half), kind);
     }
 
+    /// The same, where not everything becomes the same kind.
+    fn lay_line_as(
+        &mut self,
+        source: SourceId,
+        line: &[V2],
+        half: f32,
+        kind: Kind,
+        change: &impl Fn(Kind) -> Option<Kind>,
+    ) {
+        self.ground.line(line, half, change);
+        self.keep(source, line.to_vec(), Some(half), kind);
+    }
+
     /// The world map draws a cliff with a broad brush, and a village can lie right on one. Its houses stand on level
     /// ground, so there the rock is flat enough to walk on. A house that is farther from the walkable ground than that
     /// gets a path to it, and is noted, because the map doesn't say how one gets there.
@@ -1003,6 +1036,49 @@ impl Raising<'_> {
             });
             let kind = if deck { Kind::Planks } else { kind };
             self.keep(s.source, s.line.clone(), Some(s.half + edge), kind);
+        }
+    }
+
+    /// A road doesn't end where its layout does: it goes on, straight ahead, to the edge of the ground, and from there the
+    /// land has it.
+    fn roads_out(&mut self) {
+        let g = &self.ground;
+        let [low, high] = [
+            [g.x0, g.z0],
+            [g.x0 + g.w as f32 * g.cell, g.z0 + g.h as f32 * g.cell],
+        ];
+        let layout = self.layout;
+        for e in &layout.exits {
+            let half = match e.kind.as_str() {
+                "road" => 3.0,
+                "trail" | "lane" => 1.4,
+                _ => continue,
+            };
+            if self.look.cave {
+                continue;
+            }
+            let at = self.plan.ground(e.at);
+            let to = crate::geometry::over_the_edge(at, low, high);
+            let source = self.item(Part::Exits, &e.id, &e.kind, None, &e.origin);
+            let mut source = self.source_of(source);
+            source.rule = Some(ROAD_OUT);
+            let source = self.add_source(source);
+            let kind = if e.kind == "road" {
+                Kind::Street
+            } else {
+                Kind::Lane
+            };
+            // Also where the Atlas's picture of the town has no bridges: one has to get away from here.
+            let over = |k: Kind| match k {
+                Kind::Street | Kind::Cobble | Kind::Planks => None,
+                k if k.wet() => Some(Kind::Planks),
+                _ => Some(kind),
+            };
+            if kind == Kind::Street {
+                let beside = |k: Kind| (k.country() && !k.wet()).then_some(Kind::Verge);
+                self.ground.line(&[at, to], half + 1.0, &beside);
+            }
+            self.lay_line_as(source, &[at, to], half, kind, &over);
         }
     }
 
@@ -2087,6 +2163,7 @@ impl Raising<'_> {
             crowd: self.crowd,
             bathes_all_year: self.bathes_all_year,
             beaches,
+            wood: None,
             outside: self.outside,
             line: self.line,
         }

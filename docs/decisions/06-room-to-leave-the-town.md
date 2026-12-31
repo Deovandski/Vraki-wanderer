@@ -11,6 +11,6 @@ At first one goes between towns by fast travel only. Four things are in place so
 
 The scale of a town lives in one place (`Plan` in `engine/town`). Outside the towns the map has its own: 1.5 km to a pixel. A city is drawn on the map far larger than it is, so its streets are never used as distances on the map.
 
-**Asked for since, 2026-12-30:** "start doing research on how to make this truly open world and we allow people to travel between places and go open doors and stuff like that". The doors came first: [decision 15](15-doors-are-opened-by-hand.md). The land between the towns comes after them.
+**Asked for since, 2026-12-30:** "start doing research on how to make this truly open world and we allow people to travel between places and go open doors and stuff like that". The doors came first: [decision 15](15-doors-are-opened-by-hand.md). Then came the land between the towns, with its hills: [decision 16](16-the-land-between-the-towns.md).
 
-**Not built, on purpose:** streaming land, wagons, heights. The Atlas has heights only every 75 km.
+**Not built yet:** wagons and boats.

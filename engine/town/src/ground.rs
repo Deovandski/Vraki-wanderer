@@ -223,6 +223,17 @@ impl Ground {
         }
     }
 
+    /// Its west, north, east and south edge, for something that begins at a spot.
+    pub fn oblong(&self, [x, z]: V2) -> [f32; 4] {
+        let (x0, z0) = (self.x0 + x, self.z0 + z);
+        [
+            x0,
+            z0,
+            x0 + self.w as f32 * self.cell,
+            z0 + self.h as f32 * self.cell,
+        ]
+    }
+
     /// What is at a spot.
     pub fn at(&self, x: f32, z: f32) -> Kind {
         let i = (((x - self.x0) / self.cell) as i64).clamp(0, self.w as i64 - 1) as usize;

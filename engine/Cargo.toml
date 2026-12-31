@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["atlas", "town", "look", "soft", "walk", "roads", "web", "inspect", "bind"]
+members = ["atlas", "town", "land", "look", "soft", "walk", "roads", "web", "inspect", "bind"]
 
 [workspace.package]
 edition = "2024"
@@ -9,6 +9,7 @@ license = "MIT"
 
 [workspace.dependencies]
 atlas = { path = "atlas" }
+land = { path = "land" }
 look = { path = "look" }
 roads = { path = "roads" }
 soft = { path = "soft" }

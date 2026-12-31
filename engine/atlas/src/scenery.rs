@@ -70,6 +70,11 @@ impl Scenery {
         (self.w, self.h)
     }
 
+    /// How wide and high it is, in pixels of the map.
+    pub fn reach(&self) -> Point {
+        [self.w, self.h].map(|n| n as f64 * self.cell)
+    }
+
     /// The letter of one cell. Past the edge, the edge goes on.
     pub fn cell(&self, x: i64, y: i64) -> u8 {
         let x = x.clamp(0, self.w as i64 - 1) as usize;

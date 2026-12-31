@@ -1,7 +1,7 @@
 //! Walking.
 //!
 //! A [`Walker`] goes over a [`Land`] with a [`Gait`]. None of the three knows the others' insides: a town is one land
-//! (`town.rs` here is the only file that knows it), and a stretch of road can be another one. Walking and running are
+//! (`town.rs` here), and a town with the open country around it is another one (`open.rs`). Walking and running are
 //! two gaits, and a wagon can be a third.
 //!
 //! Time goes in steps of [`STEP`], however fast the screen is, so everybody walks the same way.
@@ -10,13 +10,15 @@ mod clock;
 mod flight;
 mod gait;
 mod land;
+mod open;
 mod town;
 mod walker;
 
+pub use crate::land::Land;
 pub use clock::Clock;
 pub use flight::{Flight, Sky, Wings};
 pub use gait::Gait;
-pub use land::Land;
+pub use open::{Field, Open};
 pub use walker::{Intent, Walker};
 
 /// A spot: metres east and south of its place's middle. In 64 bits, so that it stays exact far from the middle too.

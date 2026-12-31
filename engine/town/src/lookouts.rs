@@ -9,7 +9,7 @@
 use crate::geometry::V2;
 use crate::passage::Passage;
 use crate::raise::{BODY, Mark, Raising, Town};
-use crate::rooms::Room;
+use crate::rooms::{BESIDE, Room};
 use crate::solid::Solids;
 use crate::thing::{Stand, Thing};
 
@@ -48,7 +48,7 @@ fn sight(things: &[Thing], from: V2) -> Option<V2> {
 pub(crate) fn open(r: &mut Raising<'_>, spots: &mut Vec<Mark>) -> Vec<Room> {
     let mut rooms = vec![];
     let solids = r.solids();
-    let far = r.ground.h as f32 * r.ground.cell + 400.0;
+    let far = r.ground.h as f32 * r.ground.cell + BESIDE;
     for n in 0..r.things.len() {
         let t = r.things[n];
         if t.stand != Stand::Lighthouse {

@@ -26,7 +26,6 @@ export class Minimap {
   }
 
   open(picture: ImageBitmap | undefined): void {
-    this.picture?.close();
     this.picture = picture;
     this.ground = undefined;
     this.spots = this.wanderer.spots().trimEnd().split('\n').filter(Boolean).map((line) => {
@@ -50,16 +49,24 @@ export class Minimap {
     return best && far(best) < NEAR ? best : undefined;
   }
 
-  /** The engine's own map, painted once for each town, when it is first asked for. */
-  private fromAbove(): { image: HTMLCanvasElement; wide: number; high: number } {
-    if (this.ground) return this.ground;
-    const bytes = this.wanderer.ground_map();
+  /** The land around somebody between two towns, who is always in its middle. */
+  private land(): { image: HTMLCanvasElement; wide: number; high: number } {
+    return this.image(this.wanderer.land_map());
+  }
+
+  /** What the engine tells of a map: its size, and then its colours. */
+  private image(bytes: Uint8Array): { image: HTMLCanvasElement; wide: number; high: number } {
     const head = new DataView(bytes.buffer, bytes.byteOffset, 8);
     const [wide, high] = [head.getUint32(0, true), head.getUint32(4, true)];
     const image = document.createElement('canvas');
     [image.width, image.height] = [wide, high];
     image.getContext('2d')!.putImageData(new ImageData(new Uint8ClampedArray(bytes.slice(8)), wide, high), 0, 0);
-    return (this.ground = { image, wide, high });
+    return { image, wide, high };
+  }
+
+  /** The engine's own map, painted once for each town, when it is first asked for. */
+  private fromAbove(): { image: HTMLCanvasElement; wide: number; high: number } {
+    return (this.ground ??= this.image(this.wanderer.ground_map()));
   }
 
   /** Paints the map around the walker, or all of it, with an arrow for the walker. */
@@ -70,10 +77,13 @@ export class Minimap {
     const own = there.length < 3;
     const spot = own ? this.wanderer.on_ground_map() : there;
     if (spot.length < 3) return;
-    const [x, y, yaw] = spot;
-    const { image, wide, high } = own ? this.fromAbove() : { image: this.picture!, wide: 640, high: 400 };
+    const out = !whole && this.wanderer.outside();
+    const map = out ? this.land() : own ? this.fromAbove() : { image: this.picture!, wide: 640, high: 400 };
+    const { image, wide, high } = map;
+    const [x, y] = out ? [wide / 2, high / 2] : spot;
+    const yaw = spot[2];
     // The engine's map has cells of its own size, so its corner shows a share of it instead.
-    const across = whole ? Math.max(wide, (high * canvas.width) / canvas.height) : own ? Math.min(wide, Math.max(120, wide / 3)) : ACROSS;
+    const across = whole ? Math.max(wide, (high * canvas.width) / canvas.height) : out ? wide : own ? Math.min(wide, Math.max(120, wide / 3)) : ACROSS;
     const scale = canvas.width / across;
     const [left, top] = whole
       ? [(wide - across) / 2, (high - canvas.height / scale) / 2]

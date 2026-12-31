@@ -23,6 +23,9 @@ use crate::wells::{Step, Well};
 
 /// How thick a house's walls are, and how high its ground floor is.
 pub(crate) const WALL: f32 = 0.2;
+/// How far from a town its floors over the ground lie, in metres. One walks on the land around a town, and nobody comes
+/// that far before another town is nearer. A power of two, so that no fine step gets lost.
+pub const BESIDE: f32 = 65_536.0;
 pub(crate) const HIGH: f32 = 3.0;
 /// How wide a bay of a wall is: the door fills one.
 const BAY: f32 = 3.0;
@@ -659,9 +662,13 @@ impl Town {
         let within = |v: f32, from: f32, cells: usize| {
             v > from + EDGE && v < from + cells as f32 * g.cell - EDGE
         };
-        within(p[0], g.x0, g.w)
-            && within(p[1], g.z0, g.h)
-            && g.at(p[0], p[1]) != crate::Kind::Air
+        within(p[0], g.x0, g.w) && within(p[1], g.z0, g.h) && self.under_the_sky(p)
+    }
+
+    /// The same for somebody who can go on over the edge.
+    pub fn under_the_sky(&self, p: V2) -> bool {
+        let g = &self.ground;
+        g.at(p[0], p[1]) != crate::Kind::Air
             && !(self.cave && !self.before_the_mountain(p))
             && !self.plan.indoors(p)
     }

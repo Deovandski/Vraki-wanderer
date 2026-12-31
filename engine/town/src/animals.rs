@@ -6,7 +6,8 @@
 use crate::dice::Dice;
 use crate::geometry::{V2, gap};
 use crate::people;
-use crate::raise::{BODY, Town};
+use crate::raise::Town;
+use crate::watched::{Going, Moment};
 
 /// Which animal it is.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -71,9 +72,9 @@ pub(crate) struct Herd {
 /// How many metres of street there are for each wagon, and the least width of half a street that has any.
 const APART: f32 = 130.0;
 const WIDE: f32 = 2.2;
-/// A wagon and its Egua, from the middle to either end, and how far from the end of a street it comes into sight.
+/// A wagon and its Egua, from the middle to either end, and how far from the end of a street it turns.
 const REACH: f32 = 3.0;
-const CORNER: f32 = 6.0;
+pub(crate) const CORNER: f32 = 6.0;
 /// One Winga flies in every square of the sky this wide.
 const SKY: f32 = 110.0;
 
@@ -85,83 +86,80 @@ pub(crate) fn part(seconds: f64, every: f32, from: f32) -> f32 {
 impl Town {
     /// Every animal within `far` metres of whoever stands at a spot: `seconds` after the visit began, at an `hour` of the day.
     pub fn animals(&self, at: V2, far: f32, seconds: f64, hour: f32) -> Vec<Beast> {
+        let now = Moment {
+            seconds,
+            hour,
+            watched: None,
+        };
+        self.animals_now(at, far, now)
+    }
+
+    /// The same for somebody who watches them.
+    pub fn animals_now(&self, at: V2, far: f32, now: Moment<'_>) -> Vec<Beast> {
         let (from, room) = self.eyes(at);
         if room.is_some() {
             return vec![];
         }
-        let awake = people::out(hour);
-        let mut found = self.wagons(from, far, seconds, awake);
+        let mut found = self.wagons(from, far, now);
         if !self.indoors(at) {
-            self.wingas(&mut found, from, far, seconds, awake);
+            self.wingas(&mut found, from, far, now);
         }
-        found.extend(self.companions(from, far, seconds, awake));
+        found.extend(self.companions(from, far, now));
         for h in self.herds.iter().filter(|h| gap(h.at, from) < far + h.r) {
-            // At night they lie down where they are; standing still has to do for that.
-            found
-                .extend((0..h.count).map(|n| graze(h, n, if awake > 0.5 { seconds } else { 0.0 })));
+            found.extend((0..h.count).map(|n| graze(h, n, now.seconds)));
         }
         found
     }
 
-    fn wagons(&self, from: V2, far: f32, seconds: f64, awake: f32) -> Vec<Beast> {
+    fn wagons(&self, from: V2, far: f32, now: Moment<'_>) -> Vec<Beast> {
+        let awake = people::out(now.hour);
         let mut found = vec![];
-        for p in self.paths.iter().filter(|p| p.carts && p.half >= WIDE) {
-            let open = p.long - 2.0 * CORNER;
-            if open < 4.0 * REACH || !people::near(&p.line, from, far) {
+        for (k, p) in self.paths.iter().enumerate() {
+            if !p.carts || p.half < WIDE || !people::near(&p.line, from, far) {
                 continue;
             }
             // All of a street go at one pace, and as far apart as they can, so that none drives into another.
             let mut street = p.family.numbered([0, 1, 0]);
-            let count = (street.roll() + p.long / APART) as u16;
-            let (pace, begin) = (street.between(1.3, 1.9), street.roll());
-            for n in 0..count {
-                if !p.family.numbered([i64::from(n), 1, 1]).chance(awake) {
-                    continue;
+            let (many, pace) = (street.roll(), street.between(1.3, 1.9));
+            let mut last = 0;
+            for round in self.drives(p, CORNER) {
+                // Up the street, around at its end, and down again.
+                let long = round.long();
+                let count = (many + long / 2.0 / APART) as i64;
+                let begin = street.roll();
+                for n in 0..count {
+                    let number = last + n;
+                    let roll = p.family.numbered([number, 1, 1]).roll();
+                    let gone =
+                        part(now.seconds, long / pace, begin + n as f32 / count as f32) * long;
+                    let [a, b] = [gone + REACH, gone - REACH].map(|v| round.around(v).0);
+                    // In the bow at the end of a street its two ends are beside each other.
+                    let long = gap(a, b);
+                    let way = if long > 0.5 {
+                        [(a[0] - b[0]) / long, (a[1] - b[1]) / long]
+                    } else {
+                        round.around(gone).1
+                    };
+                    let at = [(a[0] + b[0]) / 2.0, (a[1] + b[1]) / 2.0];
+                    let key = (Going::Wagon, k as i64, number);
+                    if gap(at, from) < far && now.shows(key, roll < awake, at) {
+                        found.push(Beast {
+                            animal: Animal::Egua,
+                            at,
+                            high: 0.0,
+                            way,
+                            step: Some((gone / 1.8).fract()),
+                        });
+                    }
                 }
-                // Up the street, out of sight, and down again.
-                let from_start = begin + f32::from(n) / f32::from(count);
-                let gone = part(seconds, 2.0 * p.long / pace, from_start) * 2.0 * p.long;
-                let (on, back) = if gone < p.long {
-                    (gone, 1.0)
-                } else {
-                    (2.0 * p.long - gone, -1.0)
-                };
-                if !(CORNER..p.long - CORNER).contains(&on) {
-                    continue;
-                }
-                let ends = [on + back * REACH, on - back * REACH].map(|v| people::spot(&p.line, v));
-                let [Some((a, _)), Some((b, _))] = ends else {
-                    continue;
-                };
-                let long = gap(a, b).max(0.1);
-                let way = [(a[0] - b[0]) / long, (a[1] - b[1]) / long];
-                // On the right side of the street, and in the middle of what is free there.
-                let beside = if p.middle > 0.0 {
-                    (p.middle + p.half) / 2.0
-                } else {
-                    p.half * 0.45
-                };
-                let right = [-way[1], way[0]].map(|v| v * beside);
-                let place = |m: V2| [m[0] + right[0], m[1] + right[1]];
-                let m = place([(a[0] + b[0]) / 2.0, (a[1] + b[1]) / 2.0]);
-                let clear = [m, place(a), place(b)].iter().all(|q| {
-                    self.ground.at(q[0], q[1]).walkable() && self.solids.clear(*q, 2.0 * BODY)
-                });
-                if clear && gap(m, from) < far {
-                    found.push(Beast {
-                        animal: Animal::Egua,
-                        at: m,
-                        high: 0.0,
-                        way,
-                        step: Some((gone / 1.8).fract()),
-                    });
-                }
+                last += count;
             }
         }
         found
     }
 
-    fn wingas(&self, found: &mut Vec<Beast>, from: V2, far: f32, seconds: f64, awake: f32) {
+    fn wingas(&self, found: &mut Vec<Beast>, from: V2, far: f32, now: Moment<'_>) {
+        let awake = people::out(now.hour);
         let family = Dice::new(&format!("{}/wingas", self.id));
         let animal = Animal::Winga {
             pink: self.id == "tolerideme",
@@ -173,12 +171,11 @@ impl Town {
             for j in cell(from[1] - far)..=cell(from[1] + far) {
                 for n in 0..count {
                     let mut dice = family.numbered([i, j, n]);
-                    if !dice.chance(awake) {
-                        continue;
-                    }
+                    let due = dice.chance(awake);
                     let m = [i, j].map(|k| (k as f32 + dice.roll()) * SKY);
-                    let b = soar(animal, m, &mut dice, seconds);
-                    if gap(b.at, from) < far {
+                    let b = soar(animal, m, &mut dice, now.seconds);
+                    let key = (Going::Winga, i * 100_000 + j, n);
+                    if gap(b.at, from) < far && now.shows(key, due, b.at) {
                         found.push(b);
                     }
                 }

@@ -23,6 +23,10 @@
   "en": "Their name, and a profile to open",
   "t": "Tên của họ, và một hồ sơ để mở"
  },
+ "239fc11a3279": {
+  "en": "Tests that meet people at their hours, one that follows everybody in a street, and one that keeps what isn’t published out",
+  "t": "Các bài kiểm tra gặp mọi người vào giờ của họ, một bài đi theo tất cả mọi người trên một con phố, và một bài giữ lại những gì chưa xuất bản"
+ },
  "2d595ed623df": {
   "en": "Who is in the street right now",
   "t": "Ai đang ở trên phố ngay lúc này"
@@ -34,6 +38,10 @@
  "312df6edfc37": {
   "en": "their race, their clothes, their guards",
   "t": "chủng tộc, trang phục, lính gác"
+ },
+ "3c09f600f7d2": {
+  "en": "Each street has lines for people and for wagons, around its lamps and walls. So nobody jumps where the street bends, and nobody disappears while you look at them. In the evening, people go home once you look away.",
+  "t": "Mỗi con phố có những đường đi cho người và cho xe hàng, vòng quanh đèn và tường của nó. Nhờ vậy không ai nhảy vọt ở chỗ phố uốn cong, và không ai biến mất khi bạn đang nhìn. Buổi tối, mọi người về nhà khi bạn nhìn đi chỗ khác."
  },
  "547a3c615485": {
   "en": "<code translate=\"no\">models/made/folk.json</code>, <code translate=\"no\">models/made/roster.json</code> and <code translate=\"no\">people/profiles/</code> of the Atlas",
@@ -54,10 +62,6 @@
  "7a9f26aea907": {
   "en": "The name and the time say where they are",
   "t": "Tên và thời gian cho biết họ đang ở đâu"
- },
- "969274a44dd7": {
-  "en": "Tests that meet people at their hours, and one that keeps what isn’t published out",
-  "t": "Các bài kiểm thử gặp từng người vào giờ của họ, và một bài giữ lại những gì chưa xuất bản"
  },
  "9c4a08fe9dd6": {
   "en": "The profiles are the words of HusbandOutWorld, in every language that it has. What isn’t published yet is left out before the files come here.",

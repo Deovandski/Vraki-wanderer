@@ -23,6 +23,10 @@
   "en": "Their name, and a profile to open",
   "t": "Namanya, dan profil yang bisa dibuka"
  },
+ "239fc11a3279": {
+  "en": "Tests that meet people at their hours, one that follows everybody in a street, and one that keeps what isn’t published out",
+  "t": "Pengujian yang menemui orang pada jam mereka, satu yang mengikuti semua orang di sebuah jalan, dan satu yang menahan hal yang belum diterbitkan"
+ },
  "2d595ed623df": {
   "en": "Who is in the street right now",
   "t": "Siapa yang ada di jalan saat ini"
@@ -34,6 +38,10 @@
  "312df6edfc37": {
   "en": "their race, their clothes, their guards",
   "t": "ras, pakaian, dan penjaganya"
+ },
+ "3c09f600f7d2": {
+  "en": "Each street has lines for people and for wagons, around its lamps and walls. So nobody jumps where the street bends, and nobody disappears while you look at them. In the evening, people go home once you look away.",
+  "t": "Setiap jalan punya garis untuk orang dan untuk kereta, mengitari lampu dan temboknya. Jadi tidak ada yang melompat di tikungan jalan, dan tidak ada yang menghilang saat kamu melihatnya. Pada malam hari, orang pulang begitu kamu memalingkan pandangan."
  },
  "547a3c615485": {
   "en": "<code translate=\"no\">models/made/folk.json</code>, <code translate=\"no\">models/made/roster.json</code> and <code translate=\"no\">people/profiles/</code> of the Atlas",
@@ -54,10 +62,6 @@
  "7a9f26aea907": {
   "en": "The name and the time say where they are",
   "t": "Nama dan waktu menentukan di mana mereka berada"
- },
- "969274a44dd7": {
-  "en": "Tests that meet people at their hours, and one that keeps what isn’t published out",
-  "t": "Pengujian yang menemui orang-orang pada jam mereka, dan satu yang menahan apa yang belum terbit"
  },
  "9c4a08fe9dd6": {
   "en": "The profiles are the words of HusbandOutWorld, in every language that it has. What isn’t published yet is left out before the files come here.",

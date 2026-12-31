@@ -15,8 +15,8 @@ chart:
         { label: "No", steps: [{ title: "Somebody in the crowd" }] } ] }
 sheet:
   reads: "`models/made/folk.json`, `models/made/roster.json` and `people/profiles/` of the Atlas"
-  checked: "Tests that meet people at their hours, and one that keeps what isn’t published out"
-  code: ["engine/town/src/people.rs", "engine/town/src/folk.rs", "engine/town/src/guards.rs", "engine/town/src/named.rs", "engine/inspect/src/unread.rs", "src/scripts/walk/profiles.ts"]
+  checked: "Tests that meet people at their hours, one that follows everybody in a street, and one that keeps what isn’t published out"
+  code: ["engine/town/src/people.rs", "engine/town/src/routes.rs", "engine/town/src/watched.rs", "engine/town/src/folk.rs", "engine/town/src/guards.rs", "engine/town/src/named.rs", "engine/inspect/src/unread.rs", "src/scripts/walk/profiles.ts"]
 why:
   - { what: "Names, and a profile on a click", because: "Deovandski, 2026-12-30: “Allow the player to see those names and click to interact to see their profile.”" }
   - { what: "Nobody is stored", because: "The same second always finds the same people in the same places, and an empty street costs nothing." }
@@ -24,6 +24,8 @@ why:
 ---
 
 Few people are out at night. Guards walk in groups, and each place has its own: the cities without guards of their own have those of Forway.
+
+Each street has lines for people and for wagons, around its lamps and walls. So nobody jumps where the street bends, and nobody disappears while you look at them. In the evening, people go home once you look away.
 
 The people of the World Lore stand where the Atlas has them, at the hours that it gives. The king of Sanbi is in his office by day and in his living room in the evening.
 

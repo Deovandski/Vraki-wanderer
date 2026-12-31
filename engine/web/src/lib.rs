@@ -66,6 +66,8 @@ pub struct Wanderer {
     steady: bool,
     /// Seconds since the visit began, which the people in the street go by.
     lived: f64,
+    /// Whom one sees, so that nobody disappears when the hour changes.
+    watched: town::Watched,
     /// Where the town is on the world map, and its climate.
     climate: Option<([f64; 2], Climate)>,
     /// A weather to look at instead of the day's.
@@ -186,6 +188,7 @@ impl Wanderer {
             far: FAR,
             steady: false,
             lived: 0.0,
+            watched: town::Watched::default(),
             climate: None,
             asked: None,
             asked_season: None,
@@ -272,6 +275,7 @@ impl Wanderer {
             Painter::Soft(soft, _) => soft.forget(),
         }
         self.scene = Some(scene);
+        self.watched.forget();
         self.view = view;
         self.dressed_at = None;
         self.spread_out(true);
@@ -499,6 +503,7 @@ impl Wanderer {
             scene.town.date = date;
         }
         let at = self.walker.at.map(|v| v as f32);
+        self.watched.look(from, camera.yaw);
         let own = self.scene.as_ref();
         let own = own.is_some_and(|s| s.town.room_around(camera.eye).is_some());
         let beyond = self.scene.as_ref();
@@ -842,6 +847,7 @@ impl Wanderer {
 
     /// Moves the clock on by some hours.
     pub fn pass(&mut self, hours: f64) {
+        self.watched.forget();
         self.clock.pass(hours);
     }
 
@@ -1037,11 +1043,19 @@ impl Wanderer {
         Ok(())
     }
 
+    fn now(&self) -> town::Moment<'_> {
+        town::Moment {
+            seconds: self.lived,
+            hour: self.clock.hour as f32,
+            watched: Some(&self.watched),
+        }
+    }
+
     /// Everybody near enough to be seen from a spot, on its side of the doors.
     fn people(&self, at: town::V2) -> Vec<town::Person> {
         self.scene.as_ref().map_or_else(Vec::new, |s| {
             let hour = self.clock.hour as f32;
-            let mut all = s.town.people(at, PEOPLE_FAR, self.lived, hour);
+            let mut all = s.town.people_now(at, PEOPLE_FAR, self.now());
             if self.in_season() == Season::Winter {
                 all.extend(s.town.with_roundies(at, PEOPLE_FAR, hour));
             }
@@ -1060,8 +1074,7 @@ impl Wanderer {
     /// Every animal near enough to be seen.
     fn animals(&self, at: town::V2) -> Vec<town::Beast> {
         self.scene.as_ref().map_or_else(Vec::new, |s| {
-            let hour = self.clock.hour as f32;
-            let mut all = s.town.animals(at, PEOPLE_FAR, self.lived, hour);
+            let mut all = s.town.animals_now(at, PEOPLE_FAR, self.now());
             if self.in_season() == Season::Winter {
                 all.extend(s.town.roundies(at, PEOPLE_FAR, self.lived));
             }

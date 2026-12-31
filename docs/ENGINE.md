@@ -158,7 +158,7 @@ What a landmark stands up as goes by the Atlas's drawing of it, then its kind, t
 
 `town/src/animals.rs` says where every animal is at a moment, and `look/src/animals.rs` builds it from a few boxes, so that one can walk around it. Like the people, none is stored. Their looks and sizes are the World Lore's (Fauna.md, with its drawings); how many there are and where they go is this engine's rule.
 
-- **Eguas** pull covered wagons through every street that is wide enough, on its right side. All wagons of a street go at one pace, so none drives into another. At night most are at home.
+- **Eguas** pull covered wagons through every street that is wide enough, on its right side, and turn at its end. All wagons of a street go at one pace, so none drives into another. At night most are at home.
 - **Wingas** fly over the roofs. Wingarest has the most, and Tolerideme's are pink and bigger.
 - **Woolies** graze at Gandew's Central Herd, a pasture with a fence and a barn. Beside the Central Farm's barn grow rows of Rakuja. No house of the city takes that ground (`Raising::kept`).
 
@@ -168,7 +168,7 @@ What a landmark stands up as goes by the Atlas's drawing of it, then its kind, t
 
 "Mostly Bruntos with humans coordinating with them" (City.md): `town/src/bruntos.rs` puts them there, and `look/src/bruntos.rs` builds one after the picture in the World Lore.
 
-- **In the streets** six of ten people have bonded with one, which walks beside them, and more are out on their own. They keep the same hours as the people (`Path::walker`).
+- **In the streets** six of ten people have bonded with one, which walks behind them, and more are out on their own. They keep the same hours as the people (`Path::walker`).
 - **The House of Bruntos** stands in a garden, with those that have no person yet. Beside it stands the statue of the one that taught people to plant Lonllows, 20 metres high and of wood. That it holds a young Lonllow is this engine's idea.
 - **Lonllows**, the palms with blue fruits, grow in the open country, and in a field beside each guild that harvests them.
 
@@ -456,6 +456,18 @@ N goes to the middle of the next season. To look at one season whatever the day 
 ## People and lamps
 
 Nobody in the street is stored. Everybody has a name (their street and a number), and `Town::people` works out from it and from the seconds gone by where they are, so the same second always finds the same people in the same places. Only those within 160 metres are worked out. Few are out at night. The painters get them as one more mesh, made anew for every picture (`Mesh::of_people`), and everything else stays in its squares.
+
+**Nobody jumps, and nobody disappears while one looks at them.** A street is a line with bends. Whoever keeps some metres to one side of it would jump at every bend, and vanish wherever a lamp or a wall stands in their way.
+
+- **Lines to go along.** `town/src/routes.rs` works out some for each street while the town is raised: around whatever stands there, and without a corner to jump over. Everybody in the street follows one of them. A group of guards changes sides on the way, before it turns back.
+- **Wagons drive a loop,** up the right side and back down the other, with a bow at each end that is as wide as the street allows.
+- **Animals walk behind their person,** on the same line.
+- **The hour.** `town/src/watched.rs` remembers whom one sees. When the evening comes, whoever is in the picture stays until one looks away, and nobody new appears in it.
+- **Close by.** A person is left out of the picture only within about a metre of the eye, where one would look into them, and a wagon only when one stands in it.
+
+`town/tests/streets.rs` watches the streets of five towns twenty times a second, and fails as soon as somebody is farther away than they can walk, or gone. In three minutes in Sanbi, the way it was before had 1,485 such moments.
+
+![The same street in Sanbi over five seconds: a wagon comes to its end, turns, and drives back](pictures/wagon-turns.png)
 
 How many there are, and the fost lamps along the streets of every city but Sanbi (`town/src/lamps.rs`), are this engine's own rules, and the debug screen says so of a lamp. In Freeish and New Freeish the lights are old Soul Wood trees with one of the Trunk People in each, as the World Lore says of Freeish.
 

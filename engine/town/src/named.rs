@@ -9,6 +9,7 @@ use crate::folk::Build;
 use crate::geometry::{V2, gap, inside};
 use crate::people::{LOOKS, PERSON, Person, out};
 use crate::raise::{BODY, Town};
+use crate::watched::{Going, Moment};
 use crate::{Country, Pin};
 use atlas::Haunt;
 
@@ -266,57 +267,76 @@ impl Town {
         room: Option<usize>,
         from: V2,
         far: f32,
-        seconds: f64,
-        hour: f32,
+        now: Moment<'_>,
     ) -> impl Iterator<Item = Person> {
-        self.named.iter().filter_map(move |one| {
+        self.named.iter().enumerate().filter_map(move |(k, one)| {
             let mut haunts = one.haunts.iter();
-            let (haunt, place) = haunts.find(|(h, _)| h.holds(self.date, hour))?;
-            let person = match place {
-                Whereabouts::Away => return None,
-                Whereabouts::Stands(at, inside, way) => {
-                    if *inside != room {
-                        return None;
-                    }
-                    Person {
-                        at: *at,
-                        way: *way,
-                        look: one.look,
-                        step: false,
-                        stays: true,
-                        build: one.build,
-                    }
-                }
-                Whereabouts::Walks(path, dice) => {
-                    // They go to bed when most people do.
-                    if room.is_some() || haunt.hours.is_none() && out(hour) < 0.5 {
-                        return None;
-                    }
-                    let w = self.paths[*path].goes(dice, 0, PERSON, seconds, 1.0)?;
-                    let free = self.ground.at(w.at[0], w.at[1]).walkable();
-                    if !free || !self.solids.clear(w.at, BODY) {
-                        return None;
-                    }
-                    Person {
-                        at: w.at,
-                        way: w.way,
-                        look: one.look,
-                        step: Person::foot(w.gone),
-                        stays: false,
-                        build: one.build.gone(w.gone),
-                    }
-                }
-            };
-            (gap(person.at, from) < far).then_some(person)
+            let due = haunts.position(|(h, _)| h.holds(self.date, now.hour));
+            // Whoever watches them sees them go nowhere, so where they were an hour ago comes before where they should be.
+            let others = (0..one.haunts.len()).filter(|n| now.watched.is_some() && Some(*n) != due);
+            let all = others.chain(due);
+            all.into_iter().find_map(|n| {
+                let (haunt, place) = &one.haunts[n];
+                let person = self.at_haunt(one, place, room, now)?;
+                let key = (Going::Named, k as i64, n as i64);
+                // They go to bed when most people do.
+                let abed = matches!(place, Whereabouts::Walks(..))
+                    && haunt.hours.is_none()
+                    && out(now.hour) < 0.5;
+                let there = gap(person.at, from) < far
+                    && now.shows(key, Some(n) == due && !abed, person.at);
+                there.then_some(person)
+            })
         })
+    }
+
+    /// Somebody where they are when they are at one of their haunts, if that is on this side of the doors.
+    fn at_haunt(
+        &self,
+        one: &Named,
+        place: &Whereabouts,
+        room: Option<usize>,
+        now: Moment<'_>,
+    ) -> Option<Person> {
+        match place {
+            Whereabouts::Away => None,
+            Whereabouts::Stands(at, inside, way) => (*inside == room).then_some(Person {
+                at: *at,
+                way: *way,
+                look: one.look,
+                step: false,
+                stays: true,
+                build: one.build,
+            }),
+            Whereabouts::Walks(path, dice) => {
+                if room.is_some() {
+                    return None;
+                }
+                let path = &self.paths[*path];
+                let w = self.walker(path, dice.numbered([0, PERSON, 0]), now.seconds)?;
+                Some(Person {
+                    at: w.at,
+                    way: w.way,
+                    look: one.look,
+                    step: Person::foot(w.gone),
+                    stays: false,
+                    build: one.build.gone(w.gone),
+                })
+            }
+        }
     }
 
     /// Somebody by their id, wherever in town they are at a moment, and the number of their room.
     pub fn find(&self, id: &str, seconds: f64, hour: f32) -> Option<(Person, Option<usize>)> {
         let who = Some(self.named.iter().position(|n| n.id == id)? as u16);
+        let now = Moment {
+            seconds,
+            hour,
+            watched: None,
+        };
         let rooms = (0..self.rooms.len()).map(Some);
         std::iter::once(None).chain(rooms).find_map(|room| {
-            let mut all = self.acquaintances(room, [0.0; 2], f32::MAX, seconds, hour);
+            let mut all = self.acquaintances(room, [0.0; 2], f32::MAX, now);
             all.find(|p| p.build.who == who).map(|p| (p, room))
         })
     }

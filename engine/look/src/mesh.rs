@@ -186,7 +186,7 @@ impl Mesh {
     pub fn of_people(people: &[Person], see: &Watching<'_>) -> Mesh {
         let eye = [see.camera.eye[0], see.camera.eye[2]];
         /// Nearer than this, somebody's coat would fill the picture.
-        const NEAR: f32 = 2.4;
+        const NEAR: f32 = 1.2;
         /// An innkeeper stands still, and one talks to them.
         const NEAR_KEEPER: f32 = 0.7;
         let mut mesh = Mesh::default();

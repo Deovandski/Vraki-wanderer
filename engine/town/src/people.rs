@@ -8,8 +8,11 @@
 
 use crate::dice::Dice;
 use crate::folk::{Build, STRIDE};
-use crate::geometry::{V2, along, gap, length};
+use crate::geometry::{V2, gap, length};
 use crate::raise::{BODY, Town};
+use crate::routes::{Route, Street, share};
+use crate::watched::{Going, Moment};
+use std::sync::OnceLock;
 
 /// A street, as the people in it need it.
 #[derive(Debug, Clone)]
@@ -24,7 +27,18 @@ pub(crate) struct Path {
     pub middle: f32,
     /// Do wagons use it?
     pub carts: bool,
+    /// Where one walks here, on a few lines beside each other.
+    pub(crate) walks: OnceLock<Vec<Vec<Route>>>,
+    /// Where a group walks.
+    pub(crate) marches: OnceLock<(Vec<Route>, bool)>,
+    /// Where the wagons drive: up one side and down the other.
+    pub(crate) drives: OnceLock<Vec<Route>>,
 }
+
+/// How many lines there are in a street for its people.
+const LINES: u8 = 8;
+/// So much more room than it takes one leaves to what one walks around.
+const LEAVES: f32 = 0.2;
 
 impl Path {
     /// Up and down a street.
@@ -38,6 +52,9 @@ impl Path {
             family,
             middle: 0.0,
             carts: false,
+            walks: OnceLock::new(),
+            marches: OnceLock::new(),
+            drives: OnceLock::new(),
         }
     }
 
@@ -60,15 +77,56 @@ pub(crate) const PERSON: i64 = 0;
 pub(crate) const ALONE: i64 = 4;
 
 /// Whoever goes up and down a street, at one moment.
-pub(crate) struct Walker {
+#[derive(Clone, Copy)]
+pub(crate) struct Walker<'a> {
     pub at: V2,
     pub way: V2,
-    /// How far they are to one side of the middle of the street.
-    pub side: f32,
     /// How far they have come, in metres.
     pub gone: f32,
     /// A throw of the dice, for how they look.
     pub look: f32,
+    /// They are out when a larger part of the town is than this.
+    pub awake: f32,
+    route: &'a Route,
+}
+
+impl<'a> Walker<'a> {
+    /// Somebody who has walked so far on a line, up it and down again.
+    pub fn on(route: &'a Route, gone: f64) -> Walker<'a> {
+        let long = route.long();
+        let gone = gone.rem_euclid(f64::from(2.0 * long)) as f32;
+        let (on, back) = if gone < long {
+            (gone, 1.0)
+        } else {
+            (2.0 * long - gone, -1.0)
+        };
+        let (at, way) = route.spot(on);
+        Walker {
+            at,
+            way: way.map(|v| v * back),
+            gone,
+            look: 0.0,
+            awake: 0.0,
+            route,
+        }
+    }
+
+    /// Whoever follows them on the same line, so many metres behind.
+    pub fn behind(&self, metres: f32) -> Walker<'a> {
+        let last = Walker::on(self.route, f64::from(self.gone - metres));
+        Walker {
+            look: self.look,
+            awake: self.awake,
+            ..last
+        }
+    }
+
+    /// How far they are from where they turn round next, or from where they did.
+    pub fn before_a_turn(&self) -> f32 {
+        let long = self.route.long();
+        let on = self.gone % long;
+        on.min(long - on)
+    }
 }
 
 impl Path {
@@ -88,45 +146,87 @@ impl Path {
     pub fn count(&self, apart: f32) -> i64 {
         (self.long / apart) as i64
     }
+}
 
-    /// One of them, unless they are at home: `awake` is the part of them that is out.
-    pub fn walker(&self, n: i64, dice: i64, seconds: f64, awake: f32) -> Option<Walker> {
-        self.goes(&self.family, n, dice, seconds, awake)
+impl Town {
+    fn street<'a>(&'a self, p: &'a Path) -> Street<'a> {
+        Street {
+            line: &p.line,
+            long: p.long,
+            ground: &self.ground,
+            solids: &self.solids,
+        }
     }
 
-    /// The same for somebody with dice of their own.
-    pub fn goes(
-        &self,
-        family: &Dice,
-        n: i64,
-        dice: i64,
-        seconds: f64,
-        awake: f32,
-    ) -> Option<Walker> {
-        let mut dice = family.numbered([n, dice, 0]);
-        if !dice.chance(awake) {
-            return None;
+    fn walks<'a>(&self, p: &'a Path) -> &'a [Vec<Route>] {
+        p.walks.get_or_init(|| {
+            let line = |n: u8| (f32::from(n) + 0.5) / f32::from(LINES) * 1.6 - 0.8;
+            let wants: Vec<f32> = (0..LINES).map(|n| p.beside(line(n) * p.half)).collect();
+            self.street(p).along(&wants, 0.95 * p.half, BODY + LEAVES)
+        })
+    }
+
+    /// The lines in a street that a group walks on, with this much room to either side of them, and whether two have room
+    /// beside each other there: in the middle, between the wagons that come and those that go, or beside the lamps.
+    pub(crate) fn marches<'a>(&self, p: &'a Path, wide: f32) -> (&'a [Route], bool) {
+        let (routes, two) = p.marches.get_or_init(|| {
+            let want = if p.middle > 0.0 {
+                p.middle + BODY + 2.0 * wide
+            } else {
+                0.0
+            };
+            let line = |body: f32| {
+                let mut all = self.street(p).along(&[want], 0.95 * p.half, body);
+                all.pop().unwrap_or_default()
+            };
+            let two = line(BODY + wide);
+            if two.is_empty() {
+                (line(BODY + LEAVES), false)
+            } else {
+                (two, true)
+            }
+        });
+        (routes, *two)
+    }
+
+    /// Where the wagons of a street drive: on the right side, in the middle of what is free there, and back on the other.
+    pub(crate) fn drives<'a>(&self, p: &'a Path, ends: f32) -> &'a [Route] {
+        p.drives.get_or_init(|| {
+            let want = if p.middle > 0.0 {
+                (p.middle + p.half) / 2.0
+            } else {
+                p.half * 0.45
+            };
+            let within = [(want - 0.5).max(0.8), (p.half * 0.8).max(want)];
+            self.street(p)
+                .round(want, within, 2.0 * BODY + LEAVES, ends)
+        })
+    }
+
+    /// Everybody's lines in a street.
+    pub(crate) fn work_out(&self, p: &Path) {
+        self.walks(p);
+        self.marches(p, crate::guards::BESIDE / 2.0);
+        if p.carts {
+            self.drives(p, crate::animals::CORNER);
         }
+    }
+
+    /// One of those who go up and down a street, with dice of their own.
+    pub(crate) fn walker<'a>(&self, p: &'a Path, dice: Dice, seconds: f64) -> Option<Walker<'a>> {
+        let mut dice = dice;
+        let awake = dice.roll();
         let pace = dice.between(0.9, 1.5);
-        let side = self.beside(dice.between(-0.8, 0.8) * self.half);
+        let line = (dice.roll() * f32::from(LINES)) as usize;
         let look = dice.roll();
-        // Up the street and down again, from a place of their own.
-        let gone = f64::from(dice.roll() * 2.0 * self.long) + seconds * f64::from(pace);
-        let gone = (gone % f64::from(2.0 * self.long)) as f32;
-        let (on, back) = if gone < self.long {
-            (gone, 1.0)
-        } else {
-            (2.0 * self.long - gone, -1.0)
-        };
-        let (m, way) = spot(&self.line, on)?;
-        // Everybody keeps to one side, and changes it where they turn round.
-        let way = way.map(|v| v * back);
+        let (route, begin) = share(&self.walks(p)[line], dice.roll())?;
+        // As many begin on the way up as on the way down.
+        let begin = if dice.chance(0.5) { begin } else { 2.0 - begin };
+        let gone = f64::from(begin * route.long()) + seconds * f64::from(pace);
         Some(Walker {
-            at: [m[0] - way[1] * side, m[1] + way[0] * side],
-            way,
-            side,
-            gone,
             look,
+            awake,
+            ..Walker::on(route, gone)
         })
     }
 }
@@ -172,11 +272,24 @@ pub(crate) fn out(hour: f32) -> f32 {
 impl Town {
     /// Everybody within `far` metres of whoever stands at a spot: `seconds` after the visit began, at an `hour` of the day.
     pub fn people(&self, at: V2, far: f32, seconds: f64, hour: f32) -> Vec<Person> {
+        self.people_now(
+            at,
+            far,
+            Moment {
+                seconds,
+                hour,
+                watched: None,
+            },
+        )
+    }
+
+    /// The same for somebody who watches them.
+    pub fn people_now(&self, at: V2, far: f32, now: Moment<'_>) -> Vec<Person> {
         let (from, room) = self.eyes(at);
         if let Some(room) = room {
             let people = self.rooms[room].people.iter().map(|p| self.known(*p));
             let people = people.chain(self.rooms[room].inner.posts.iter().map(|p| p.1));
-            let named = self.acquaintances(Some(room), from, far, seconds, hour);
+            let named = self.acquaintances(Some(room), from, far, now);
             return people
                 .chain(named)
                 .map(|mut p| {
@@ -187,18 +300,17 @@ impl Town {
                 .collect();
         }
         let mut found = vec![];
-        let awake = out(hour);
-        for p in &self.paths {
+        let awake = out(now.hour);
+        for (k, p) in self.paths.iter().enumerate() {
             if !near(&p.line, from, far) {
                 continue;
             }
-            let all = (0..p.count(p.apart))
-                .filter_map(|n| Some((n, p.walker(n, PERSON, seconds, awake)?)));
-            for (n, w) in all {
-                if gap(w.at, from) < far
-                    && self.ground.at(w.at[0], w.at[1]).walkable()
-                    && self.solids.clear(w.at, BODY)
-                {
+            for n in 0..p.count(p.apart) {
+                let Some(w) = self.walker(p, p.family.numbered([n, PERSON, 0]), now.seconds) else {
+                    continue;
+                };
+                let key = (Going::Person, k as i64, n);
+                if gap(w.at, from) < far && now.shows(key, w.awake < awake, w.at) {
                     found.push(Person {
                         at: w.at,
                         way: w.way,
@@ -213,15 +325,16 @@ impl Town {
                 }
             }
         }
-        let there = (self.visitors.len() as f32 * awake).round() as usize;
-        let visitors = self.visitors.iter().take(there);
-        let visitors = visitors.filter(|p| gap(p.at, from) < far);
-        found.extend(visitors.map(|p| self.known(*p)));
-        let regulars = self.regulars.iter().filter(|r| r.there(hour));
-        let regulars = regulars.map(|r| r.who).filter(|p| gap(p.at, from) < far);
-        found.extend(regulars.map(|p| self.known(p)));
-        found.extend(self.guards(from, far, seconds, hour));
-        found.extend(self.acquaintances(None, from, far, seconds, hour));
+        let many = (self.visitors.len() as f32 * awake).round() as usize;
+        let visitors = self.visitors.iter().enumerate().map(|(n, p)| (n < many, p));
+        let regulars = self.regulars.iter().map(|r| (r.there(now.hour), &r.who));
+        let staying = visitors.chain(regulars).enumerate();
+        let staying = staying.filter(|(n, (due, p))| {
+            gap(p.at, from) < far && now.shows((Going::Regular, *n as i64, 0), *due, p.at)
+        });
+        found.extend(staying.map(|(_, (_, p))| self.known(*p)));
+        found.extend(self.guards(from, far, now));
+        found.extend(self.acquaintances(None, from, far, now));
         found
     }
 
@@ -243,20 +356,6 @@ pub(crate) fn near(line: &[V2], p: V2, far: f32) -> bool {
     })
 }
 
-/// Where one is this far along a line, and which way it goes there.
-pub(crate) fn spot(line: &[V2], on: f32) -> Option<(V2, V2)> {
-    let mut done = 0.0;
-    for s in line.windows(2) {
-        let long = gap(s[0], s[1]);
-        if long > 1e-4 && on <= done + long {
-            let way = [(s[1][0] - s[0][0]) / long, (s[1][1] - s[0][1]) / long];
-            return Some((along(s[0], s[1], (on - done) / long), way));
-        }
-        done += long;
-    }
-    None
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -266,13 +365,5 @@ mod tests {
         assert!(out(12.0) > 0.99);
         assert!(out(2.0) < 0.1);
         assert!(out(6.5) > out(5.5));
-    }
-
-    #[test]
-    fn one_goes_along_every_part_of_a_line() {
-        let line = [[0.0, 0.0], [10.0, 0.0], [10.0, 5.0]];
-        assert_eq!(spot(&line, 4.0), Some(([4.0, 0.0], [1.0, 0.0])));
-        assert_eq!(spot(&line, 12.0), Some(([10.0, 2.0], [0.0, 1.0])));
-        assert_eq!(spot(&line, 16.0), None);
     }
 }

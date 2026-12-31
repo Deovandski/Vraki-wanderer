@@ -4,6 +4,7 @@ import { load, save } from '../saved';
 import { Controls } from './controls';
 import { DebugScreen } from './debug';
 import { KEYS, type Pressed } from './keys';
+import { arrange, BELOW } from './layout';
 import { Library, type Place, type Wanderer, type World } from './engine';
 import { Minimap } from './minimap';
 import { Doorways } from './doorways';
@@ -24,9 +25,11 @@ const library = new Library(document.documentElement.dataset.base ?? '', stage.d
 const FIRST = 'sanbi';
 /** The hour at which every walk begins (engine/walk/src/clock.rs). */
 const BEGINS = 10;
-/** The picture is always this high, and at least this wide for its height, so that a phone held upright sees enough. */
+/** The picture is always this high. How wide it is, and where it stands on the screen: layout.ts. */
 const LINES = 200;
-const NARROWEST = 0.8;
+/** A phone or a tablet that is held upright has room for touch pads. `?pads` shows them on every screen, to look at them. */
+const UPRIGHT = matchMedia('(pointer: coarse) and (orientation: portrait)');
+const PADS = new URLSearchParams(location.search).has('pads');
 /** How loud the walk is until somebody says otherwise, of 100. */
 const LOUD = 70;
 
@@ -93,7 +96,7 @@ class Walk {
     this.world = world;
     this.sound = sound;
     this.controls = new Controls({
-      stage, stick: $('stick'),
+      stage, stick: $('stick'), pads: { walk: $('pad-walk'), look: $('pad-look') },
       look: (x, y) => this.wanderer?.look(x, y),
       press: (at) => this.names.hit(at) || this.knock(at),
       on: () => this.walking && !document.querySelector('dialog[open]'),
@@ -175,6 +178,7 @@ class Walk {
 
   private showDebug(on: boolean): void {
     this.debug.on = on;
+    this.fit();
     for (const b of ['debug-button', 'menu-debug']) $(b).setAttribute('aria-pressed', String(on));
     for (const line of stage.querySelectorAll<HTMLElement>('[data-debug-key]')) line.hidden = !on;
   }
@@ -257,16 +261,17 @@ class Walk {
 
   private wide(): number {
     const { width, height } = stage.getBoundingClientRect();
-    const shape = Math.max(NARROWEST, Math.min(2.6, width / Math.max(1, height)));
-    const high = Math.min(height, width / shape);
-    view.style.height = $('over').style.height = $('names').style.height = $('doorways').style.height = `${high}px`;
-    $('cross').style.top = `${high / 2}px`;
+    const upright = PADS || UPRIGHT.matches;
+    const { above, high, shape, strip } = arrange(width, height, upright, !!this.debug?.on);
+    stage.toggleAttribute('data-upright', upright);
+    stage.toggleAttribute('data-strip', strip);
+    for (const [name, size] of [['--above', above], ['--high', high], ['--below', BELOW]] as const) stage.style.setProperty(name, `${size}px`);
     return Math.round(LINES * shape);
   }
 
   private fit(): void {
     const width = this.wide();
-    if (width === this.canvas.width) return;
+    if (!this.canvas || width === this.canvas.width) return;
     this.canvas.width = width;
     this.wanderer.resize(width);
     this.wanderer.paint();
@@ -313,7 +318,10 @@ class Walk {
     const i = this.controls.intent;
     const started = performance.now();
     // The world stands still behind the menu and the maps.
-    if (!document.querySelector('dialog[open]')) this.wanderer.go(seconds, i.ahead, i.aside, i.turn, i.run, i.climb);
+    if (!document.querySelector('dialog[open]')) {
+      if (i.nod) this.wanderer.look(0, i.nod * seconds);
+      this.wanderer.go(seconds, i.ahead, i.aside, i.turn, i.run, i.climb);
+    }
     const stepped = performance.now();
     this.wanderer.paint();
     const painted = performance.now();

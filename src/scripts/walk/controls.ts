@@ -3,14 +3,18 @@
 import { KEYS, type Held } from './keys';
 
 /** What the walker should do now: ahead and aside from -1 to 1, turning in radians a second, and up from -1 to 1 for
- *  whoever flies. */
-export interface Intent { ahead: number; aside: number; turn: number; run: boolean; climb: number }
+ *  whoever flies. `nod` turns the head up, in half pictures a second. */
+export interface Intent { ahead: number; aside: number; turn: number; nod: number; run: boolean; climb: number }
+
+type Pad = 'walk' | 'look';
 
 interface Options {
   /** What a finger or the mouse is dragged over. */
   stage: HTMLElement;
   /** The ring that shows under the left thumb, with a knob in it. */
   stick: HTMLElement;
+  /** The two rings under the picture of an upright phone: the one walks, and the other looks around. */
+  pads: Record<Pad, HTMLElement>;
   /** Told how far to turn the head: radians clockwise, and half pictures up. */
   look: (clockwise: number, up: number) => void;
   /** Told of a click or a tap: where on the page, or nothing while the mouse is held. Says whether something was there. */
@@ -22,7 +26,9 @@ interface Options {
 const TURN = 1.9;            // radians a second, with the arrow keys
 const MOUSE = 0.0026;        // radians for a pixel of the mouse
 const THUMB = 0.0075;        // and of a thumb
-const REACH = 52;            // how far the left thumb goes, in pixels
+const REACH = 52;            // how far a thumb goes on the stick or a pad, in pixels
+const PAD_TURN = 2.4;        // radians a second, with a thumb at the edge of the pad
+const PAD_NOD = 1.6;         // and half pictures a second
 const TAP = 350;             // a finger that is up again after so many milliseconds
 const STILL = 10;            // and went no farther than so many pixels only tapped
 
@@ -31,6 +37,8 @@ export class Controls {
   private held = new Set<string>(); // the keys' codes, so that letting go of one of two that do the same stops nothing
   private thumb = { id: -1, x: 0, y: 0, ahead: 0, aside: 0 };
   private drag = { id: -1, x: 0, y: 0 };
+  /** The thumb on the pad that looks around: how far it is from the middle, from -1 to 1. */
+  private gaze = { id: -1, right: 0, up: 0 };
   /** Where a finger came down, and when, to tell a tap from a drag. */
   private touch = { id: -1, x: 0, y: 0, at: 0 };
   /** The Run button, for thumbs. */
@@ -57,7 +65,8 @@ export class Controls {
     return {
       ahead: on('ahead') - on('back') + this.thumb.ahead,
       aside: on('right') - on('left') + this.thumb.aside,
-      turn: (on('turnRight') - on('turnLeft')) * TURN,
+      turn: (on('turnRight') - on('turnLeft')) * TURN + fine(this.gaze.right) * PAD_TURN,
+      nod: fine(this.gaze.up) * PAD_NOD,
       run: down.has('run') || this.running,
       climb: Math.max(-1, Math.min(1, on('up') - on('down') + this.climbing)),
     };
@@ -69,6 +78,7 @@ export class Controls {
     this.climbing = 0;
     this.drag.id = -1;
     this.lift();
+    this.rest();
   }
 
   private key(e: KeyboardEvent, down: boolean): void {
@@ -83,9 +93,12 @@ export class Controls {
   }
 
   private down(e: PointerEvent): void {
-    if (!this.o.on() || (e.target as Element).closest('button, a, input, dialog')) return;
+    if (!this.o.on() || (e.target as Element).closest('button, a, input, dialog, .walk-buttons')) return;
     const box = this.o.stage.getBoundingClientRect();
-    if (e.pointerType === 'mouse') {
+    const pad = (['walk', 'look'] as const).find((p) => this.o.pads[p].contains(e.target as Element));
+    if (pad) {
+      if (!this.onPad(pad, e)) return;
+    } else if (e.pointerType === 'mouse') {
       if (e.button !== 0 || this.o.press(document.pointerLockElement === this.o.stage ? undefined : [e.clientX, e.clientY])) return;
       // The mouse is held until Esc. A browser that won't hold it lets one drag instead.
       try { void Promise.resolve(this.o.stage.requestPointerLock()).catch(() => {}); } catch { /* drag */ }
@@ -97,19 +110,32 @@ export class Controls {
     } else if (this.drag.id < 0) {
       this.drag = { id: e.pointerId, x: e.clientX, y: e.clientY };
     }
-    if (e.pointerType !== 'mouse') this.touch = { id: e.pointerId, x: e.clientX, y: e.clientY, at: e.timeStamp };
+    if (!pad && e.pointerType !== 'mouse') this.touch = { id: e.pointerId, x: e.clientX, y: e.clientY, at: e.timeStamp };
     this.o.stage.setPointerCapture(e.pointerId);
     e.preventDefault();
   }
 
+  /** A thumb comes down on a pad. It counts from the middle of the pad, so it walks or looks at once. */
+  private onPad(pad: Pad, e: PointerEvent): boolean {
+    if ((pad === 'walk' ? this.thumb : this.gaze).id >= 0) return false;
+    const [x, y] = middle(this.o.pads[pad]);
+    if (pad === 'walk') this.thumb = { id: e.pointerId, x, y, ahead: 0, aside: 0 };
+    else this.gaze = { id: e.pointerId, right: 0, up: 0 };
+    this.o.pads[pad].dataset.held = '';
+    this.move(e);
+    return true;
+  }
+
   private move(e: PointerEvent): void {
     if (e.pointerId === this.thumb.id) {
-      let [x, y] = [(e.clientX - this.thumb.x) / REACH, (e.clientY - this.thumb.y) / REACH];
-      const far = Math.hypot(x, y);
-      if (far > 1) [x, y] = [x / far, y / far];
+      const [x, y] = within(e, [this.thumb.x, this.thumb.y]);
       [this.thumb.ahead, this.thumb.aside] = [-y, x];
-      this.o.stick.style.setProperty('--x', `${x * REACH}px`);
-      this.o.stick.style.setProperty('--y', `${y * REACH}px`);
+      knob(this.o.stick, x, y);
+      knob(this.o.pads.walk, x, y);
+    } else if (e.pointerId === this.gaze.id) {
+      const [x, y] = within(e, middle(this.o.pads.look));
+      [this.gaze.right, this.gaze.up] = [x, -y];
+      knob(this.o.pads.look, x, y);
     } else if (e.pointerId === this.drag.id && document.pointerLockElement !== this.o.stage) {
       const by = e.pointerType === 'mouse' ? MOUSE * 1.6 : THUMB;
       this.o.look((e.clientX - this.drag.x) * by, (this.drag.y - e.clientY) * by);
@@ -119,6 +145,7 @@ export class Controls {
 
   private up(e: PointerEvent): void {
     if (e.pointerId === this.thumb.id) this.lift();
+    if (e.pointerId === this.gaze.id) this.rest();
     if (e.pointerId === this.drag.id) this.drag.id = -1;
     if (e.pointerId !== this.touch.id) return;
     const { x, y, at } = this.touch;
@@ -128,8 +155,37 @@ export class Controls {
 
   private lift(): void {
     this.thumb = { id: -1, x: 0, y: 0, ahead: 0, aside: 0 };
-    delete this.o.stick.dataset.held;
-    this.o.stick.style.setProperty('--x', '0px');
-    this.o.stick.style.setProperty('--y', '0px');
+    for (const ring of [this.o.stick, this.o.pads.walk]) free(ring);
   }
+
+  private rest(): void {
+    this.gaze = { id: -1, right: 0, up: 0 };
+    free(this.o.pads.look);
+  }
+}
+
+/** Near the middle a thumb turns the head slowly, to aim, and at the edge fast. */
+const fine = (v: number): number => v * Math.abs(v);
+
+function middle(el: HTMLElement): [number, number] {
+  const box = el.getBoundingClientRect();
+  return [box.left + box.width / 2, box.top + box.height / 2];
+}
+
+/** How far a thumb is from there: at most 1, on every side. */
+function within(e: PointerEvent, [left, top]: [number, number]): [number, number] {
+  const [x, y] = [(e.clientX - left) / REACH, (e.clientY - top) / REACH];
+  const far = Math.max(1, Math.hypot(x, y));
+  return [x / far, y / far];
+}
+
+/** Where the knob of a ring is. */
+function knob(ring: HTMLElement, x: number, y: number): void {
+  ring.style.setProperty('--x', `${x * REACH}px`);
+  ring.style.setProperty('--y', `${y * REACH}px`);
+}
+
+function free(ring: HTMLElement): void {
+  delete ring.dataset.held;
+  knob(ring, 0, 0);
 }

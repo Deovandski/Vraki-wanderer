@@ -79,6 +79,10 @@
   "en": "feet, wagons, Wingas, water, fires, doors",
   "t": "Füße, Wagen, Wingas, Wasser, Feuer, Türen"
  },
+ "b42224d0a626": {
+  "en": "Many bird recordings may not be used commercially. Water, rain and fire sound wrong when code makes them, so those are recordings.",
+  "t": "Viele Vogelaufnahmen darf man nicht kommerziell verwenden. Wasser, Regen und Feuer klingen falsch, wenn Code sie macht, deshalb sind das Aufnahmen."
+ },
  "c2c2e0a09174": {
   "en": "The hour and the weather change it",
   "t": "Uhrzeit und Wetter verändern es"
@@ -94,10 +98,6 @@
  "d02de8b29aa8": {
   "en": "about 14 times a second",
   "t": "etwa 14-mal in der Sekunde"
- },
- "d708a121f11c": {
-  "en": "Many bird recordings may not be used commercially. Rain, waves and fire are hard to make in code, so those three are recordings.",
-  "t": "Viele Vogelaufnahmen darf man nicht kommerziell verwenden. Regen, Wellen und Feuer sind in Code schwer zu machen, deshalb sind diese drei Aufnahmen."
  },
  "e606a7a01c5c": {
   "en": "The key L turns the sound off, and the menu has the volume.",

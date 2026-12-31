@@ -1,0 +1,114 @@
+{
+ "0ce985f9299f": {
+  "en": "So that anybody who sees something wrong can find the line of the map that it comes from.",
+  "t": "おかしなものを見つけた人が、そのもとになった地図の行を見つけられるようにするためです。"
+ },
+ "155ecf01f0da": {
+  "en": "Everything has a name, and chance comes from the name",
+  "t": "すべてのものに名前があり、偶然は名前から生まれる"
+ },
+ "25ced8aeb381": {
+  "en": "What happens when a town opens",
+  "t": "町が開くときに起こること"
+ },
+ "2ac961576e97": {
+  "en": "Some buildings have a shape of their own, after the World Lore or after a model of the Atlas: Sanbi Castle, Forway’s palace, the Tastyleaf Tree and many more.",
+  "t": "世界観や Atlas のモデルにならった、独自の形を持つ建物もあります。サンビ城、フォーウェイの宮殿、テイスティリーフの木、そのほかにもたくさん。"
+ },
+ "3bf924aec126": {
+  "en": "Houses between the streets",
+  "t": "通りの間の家々"
+ },
+ "421645a81aa9": {
+  "en": "The layout of a town",
+  "t": "町の配置図"
+ },
+ "42293f954c7b": {
+  "en": "from the world map",
+  "t": "世界地図から"
+ },
+ "4652d3d5b710": {
+  "en": "A town in metres",
+  "t": "メートルで測った町"
+ },
+ "47b44015b889": {
+  "en": "A house that nobody drew still has a name: its street, its side, its row and its number. That name decides its colour, its windows and its furniture. When its street moves, the house moves with it, and the rest of the city stays as it was.",
+  "t": "誰も描いていない家にも名前があります。通り、どちら側か、何列目か、そして番号です。その名前で、色も窓も家具も決まります。通りが動けば家も一緒に動き、都市のほかの部分はそのままです。"
+ },
+ "47d8159791b5": {
+  "en": "Raised in the browser, and not stored",
+  "t": "ブラウザの中で建て、保存はしない"
+ },
+ "49fcd11f83cd": {
+  "en": "a few KB",
+  "t": "数 KB"
+ },
+ "5d672277ec87": {
+  "en": "Sundeath lies under its mountain",
+  "t": "サンデスは山の下にある"
+ },
+ "6c641bb562ab": {
+  "en": "Nothing: the town is only in memory",
+  "t": "何も書き出しません。町はメモリーの中にだけあります"
+ },
+ "81f18a05394c": {
+  "en": "What the engine finds wrong on the maps",
+  "t": "エンジンが地図で見つけた問題"
+ },
+ "8dfa2d294ef5": {
+  "en": "Towns are raised in the browser, not stored",
+  "t": "町はブラウザの中で建て、保存はしない"
+ },
+ "a180b3aefbe6": {
+  "en": "Gandew is three rings around its mountain",
+  "t": "ガンデューは山を囲む三つの輪"
+ },
+ "a2ba37d2bc02": {
+  "en": "Everything has a source",
+  "t": "すべてのものに出どころがある"
+ },
+ "ad18fb1c1eea": {
+  "en": "The country around it",
+  "t": "まわりの土地"
+ },
+ "b1ccd89e2074": {
+  "en": "A layout, the scenery of the world map, <code translate=\"no\">models/houses.json</code> and the shops",
+  "t": "配置図、世界地図の地形、<code translate=\"no\">models/houses.json</code>、そして店"
+ },
+ "b3fef836303f": {
+  "en": "The Atlas draws only the major roads of a city. The engine fills the blocks between them with houses, and the Atlas says how: in Sanbi they stand a little out of line and get lower away from the castle, and in Tolerideme they touch each other, all alike.",
+  "t": "Atlas が都市について描くのは、大きな通りだけです。その間の区画はエンジンが家で埋め、埋め方は Atlas が決めます。サンビの家々は少し不ぞろいに並び、城から離れるほど低くなります。トレリデメでは、どれも同じ形の家が隙間なく並びます。"
+ },
+ "be6f944a02b7": {
+  "en": "<code translate=\"no\">cargo test -p town</code>, and <code translate=\"no\">inspect check</code>, which walks to every door of every town",
+  "t": "<code translate=\"no\">cargo test -p town</code> と、すべての町のすべての扉まで歩く <code translate=\"no\">inspect check</code>"
+ },
+ "c0d3d82a31f9": {
+  "en": "Trees, lamps and what one bumps into",
+  "t": "木、ランプ、ぶつかるもの"
+ },
+ "c507cb89d3c7": {
+  "en": "by the rules for that town",
+  "t": "その町の規則にしたがって"
+ },
+ "c8d36eff7401": {
+  "en": "Water, streets and named buildings",
+  "t": "水、通り、名前のある建物"
+ },
+ "ddede80b8ab7": {
+  "en": "Vraki Wanderer · Raising a town",
+  "t": "Vraki Wanderer · 町を建てる"
+ },
+ "e21ffd6730d8": {
+  "en": "Chance comes from a name",
+  "t": "偶然は名前から生まれる"
+ },
+ "f0909fc787f5": {
+  "en": "With one run of dice for the whole town, moving one side street of Sanbi changed about two thirds of its houses. Now every house throws its own dice, by its own name.",
+  "t": "町全体でひと続きのサイコロを使うと、サンビの脇道を一本動かしただけで、およそ三分の二の家が変わってしまいました。今は、どの家も自分の名前で自分のサイコロを振ります。"
+ },
+ "f6fbe8734343": {
+  "en": "Sanbi as a finished file came to 773 KB zipped, and its layout is about 4 KB. There is also no made file that has to keep up with the rules.",
+  "t": "完成したファイルにすると、サンビは圧縮しても 773 KB ありました。配置図なら約 4 KB です。それに、規則が変わるたびに作り直すファイルもありません。"
+ }
+}

@@ -1,0 +1,110 @@
+{
+ "00297bcf162a": {
+  "en": "Files are read, and scripts are left alone. So a change in one repository can’t do anything in another.",
+  "t": "फ़ाइलें पढ़ी जाती हैं, और स्क्रिप्ट को छुआ नहीं जाता। इसलिए एक रिपॉज़िटरी का बदलाव दूसरी में कुछ नहीं कर सकता।"
+ },
+ "01ebeb448ce8": {
+  "en": "<code>docs/PIPELINE.md</code> lists what is still only in this engine, so that it can move to the Atlas.",
+  "t": "<code>docs/PIPELINE.md</code> में उन चीज़ों की सूची है जो अब भी सिर्फ़ इस इंजन में हैं, ताकि वे Atlas में जा सकें।"
+ },
+ "0b049b53465f": {
+  "en": "Nothing to do",
+  "t": "करने को कुछ नहीं"
+ },
+ "15ce1ae44a41": {
+  "en": "What the engine doesn’t know in a file, it leaves out, and the pull request says so. A file that it can’t understand at all is refused by name, with its line.",
+  "t": "फ़ाइल में जो बात इंजन नहीं जानता, उसे वह छोड़ देता है, और पुल रिक्वेस्ट यह बता देती है। जो फ़ाइल वह बिल्कुल नहीं समझ पाता, उसे नाम और पंक्ति बताकर लौटा दिया जाता है।"
+ },
+ "25d3c7e39ddd": {
+  "en": "Can the engine read them all?",
+  "t": "क्या इंजन सबको पढ़ सकता है?"
+ },
+ "2995582a86cb": {
+  "en": "Vraki Wanderer · The daily copy",
+  "t": "Vraki Wanderer · रोज़ की कॉपी"
+ },
+ "2b7e51f2bb3c": {
+  "en": "Stop, and say which file",
+  "t": "रुकना, और बताना कि कौन-सी फ़ाइल"
+ },
+ "2c45aaac25d3": {
+  "en": "Worked out afterwards",
+  "t": "बाद में समझी गई वजह"
+ },
+ "2e0c3d0176ae": {
+  "en": "Every night at 3:39 AM in Chicago",
+  "t": "हर रात 3:39 बजे, शिकागो के समय से"
+ },
+ "415c630cff00": {
+  "en": "Nothing of the Atlas is ever run here",
+  "t": "Atlas का कुछ भी यहाँ कभी नहीं चलाया जाता"
+ },
+ "515c18e77fa1": {
+  "en": "Did anything change?",
+  "t": "क्या कुछ बदला?"
+ },
+ "5c8e261f4842": {
+  "en": "Raising a town",
+  "t": "शहर खड़ा करना"
+ },
+ "5f5211112276": {
+  "en": "Read every file with the engine’s own reader",
+  "t": "हर फ़ाइल को इंजन के अपने रीडर से पढ़ना"
+ },
+ "66480e7334d0": {
+  "en": "Fetch Vraki Atlas",
+  "t": "Vraki Atlas को लाना"
+ },
+ "6a8c29afa915": {
+  "en": "Deovandski, 2026-12-27: “this 3D render does not get in the way of the pipeline, but more like it's just another way to see the world”. A broken walk can’t hold up the Atlas or a game, because none of them reads anything from here.",
+  "t": "Deovandski, 2026-12-27: “यह 3D रेंडर पाइपलाइन के रास्ते में नहीं आता, बल्कि यह दुनिया को देखने का बस एक और तरीक़ा है”। बिगड़ी हुई सैर न Atlas को रोक सकती है, न किसी गेम को, क्योंकि उनमें से कोई भी यहाँ से कुछ नहीं पढ़ता।"
+ },
+ "6b6eeeb933e9": {
+  "en": "They all take the same version of the world.",
+  "t": "सब दुनिया का एक ही संस्करण लेती हैं।"
+ },
+ "846a7c94ff6f": {
+  "en": "How the newest maps get here every night, and what happens when one of them is broken.",
+  "t": "हर रात सबसे नए नक़्शे यहाँ कैसे पहुँचते हैं, और उनमें से कोई ख़राब हो तो क्या होता है।"
+ },
+ "85edac40e15b": {
+  "en": "Deovandski merges it, and the website follows",
+  "t": "Deovandski उसे मर्ज करते हैं, और वेबसाइट भी बदल जाती है"
+ },
+ "91cb1a09a2ac": {
+  "en": "The engine’s own reader, then every check that a pull request gets",
+  "t": "इंजन का अपना रीडर, फिर हर वह जाँच जो पुल रिक्वेस्ट की होती है"
+ },
+ "98ccf501d55e": {
+  "en": "The copy is never edited here. A wrong fact is changed in Vraki Atlas, and the next copy brings it.",
+  "t": "कॉपी यहाँ कभी नहीं बदली जाती। ग़लत तथ्य Vraki Atlas में बदला जाता है, और अगली कॉपी उसे ले आती है।"
+ },
+ "b2edf7f85736": {
+  "en": "Copy them",
+  "t": "उन्हें कॉपी करना"
+ },
+ "c2a4d35921de": {
+  "en": "Every repository copies at the same minute",
+  "t": "हर रिपॉज़िटरी एक ही मिनट पर कॉपी करती है"
+ },
+ "cca171d85f22": {
+  "en": "<code translate=\"no\">atlas/</code>, with the commit that it came from, and one pull request",
+  "t": "<code translate=\"no\">atlas/</code>, उस कमिट के साथ जिससे वह आया, और एक पुल रिक्वेस्ट"
+ },
+ "d07e84e69d81": {
+  "en": "The files of Vraki Atlas that the engine knows by name",
+  "t": "Vraki Atlas की वे फ़ाइलें जिन्हें इंजन नाम से जानता है"
+ },
+ "d34ca58336f7": {
+  "en": "Data flows one way",
+  "t": "डेटा एक ही दिशा में बहता है"
+ },
+ "e826a4a1c92c": {
+  "en": "the website stays as it was",
+  "t": "वेबसाइट जैसी थी वैसी ही रहती है"
+ },
+ "ed8af0c56945": {
+  "en": "One pull request",
+  "t": "एक पुल रिक्वेस्ट"
+ }
+}

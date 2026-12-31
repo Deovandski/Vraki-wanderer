@@ -1,0 +1,106 @@
+{
+ "047a94ce99bf": {
+  "en": "A test over the whole map: no step between two pieces, all water level, and a way out of every gate",
+  "t": "地図全体にわたるテスト：かけらの境目に段差がなく、水面はすべて水平で、どの門からも外へ出られること"
+ },
+ "0643a9af15cc": {
+  "en": "Somebody leaves a town",
+  "t": "誰かが町を出る"
+ },
+ "0fcb925a0f8d": {
+  "en": "The Atlas has a height only here and there. The hills in between are this engine’s own, and so are the bends of a road.",
+  "t": "Atlas に高さが書かれているのは、ところどころだけです。その間の丘はこのエンジンが作ったもので、道の曲がり方もそうです。"
+ },
+ "2c18fb2c3217": {
+  "en": "The land between the towns is raised piece by piece",
+  "t": "町と町の間の土地は、ひとかけらずつ作られる"
+ },
+ "2dd849023d6f": {
+  "en": "Fork-point, with a road out of town",
+  "t": "町の外へ道が続くフォークポイント"
+ },
+ "414b3ff2b601": {
+  "en": "An open world",
+  "t": "オープンワールド"
+ },
+ "4c1a2c354622": {
+  "en": "They walk in through its gate",
+  "t": "門をくぐって中へ入る"
+ },
+ "54cc5ac285b0": {
+  "en": "One large file of the land would be tens of megabytes. A piece takes about a thousandth of a second, so it can be made when somebody comes near and forgotten afterwards.",
+  "t": "土地をひとつの大きなファイルにすると、数十 MB になります。ひとかけらは約千分の一秒で作れるので、誰かが近づいたときに作り、あとは忘れてしまえます。"
+ },
+ "582fed7c3e37": {
+  "en": "a little in every picture",
+  "t": "絵を一枚描くたびに少しずつ"
+ },
+ "5e07aef8f3ad": {
+  "en": "Much smaller than in the novels",
+  "t": "小説よりずっと小さい"
+ },
+ "6340f88472b4": {
+  "en": "The next town is raised in the haze",
+  "t": "次の町がかすみの中に建つ"
+ },
+ "63efc1c8bbc3": {
+  "en": "How far one sees depends on the painter: three times as far with a graphics card as without one.",
+  "t": "どこまで見えるかは絵描きしだいです。グラフィックカードがあれば、ない場合の三倍遠くまで見えます。"
+ },
+ "678aacecae81": {
+  "en": "The walk starts in Sanbi, at the scale Deovandski settled",
+  "t": "散歩は、Deovandski が決めた縮尺で、サンビから始まる"
+ },
+ "6a4c37ffabd5": {
+  "en": "The scenery, the heights and the roads of the world map",
+  "t": "世界地図の地形、高さ、道"
+ },
+ "844eb99f10d4": {
+  "en": "Room to leave the town later",
+  "t": "いつか町を出られるように余地を残す"
+ },
+ "98256cb41589": {
+  "en": "Vraki Wanderer · The land between the towns",
+  "t": "Vraki Wanderer · 町と町の間の土地"
+ },
+ "a4b83d487f1e": {
+  "en": "Halfway there, metres are counted from it",
+  "t": "途中で、メートルの基準が次の町に移る"
+ },
+ "aab170f48242": {
+  "en": "Deovandski chose the scale of Sanbi’s streets for the land. From Forway to Sanbi it is two hours on foot. The clock still counts the days of the Atlas.",
+  "t": "Deovandski は、土地にもサンビの通りと同じ縮尺を選びました。フォーウェイからサンビまでは歩いて二時間です。時計は今も Atlas の日数で数えます。"
+ },
+ "bdc43c708218": {
+  "en": "Made piece by piece, and not stored",
+  "t": "ひとかけらずつ作り、保存はしない"
+ },
+ "bf9aaf33686e": {
+  "en": "one more in every picture",
+  "t": "絵を一枚描くたびに、もうひとつ"
+ },
+ "c96471cf548f": {
+  "en": "Deovandski, 2026-12-30: “make this truly open world and we allow people to travel between places”.",
+  "t": "Deovandski、2026-12-30：「これを本当のオープンワールドにして、場所から場所へ旅ができるようにしよう」"
+ },
+ "caa70aec71ad": {
+  "en": "Gandew and Sundeath lie inside their mountains. Whoever comes to the foot of the mountain goes in by its gate.",
+  "t": "ガンデューとサンデスは、それぞれの山の中にあります。ふもとまで来た人は、山の門から入ります。"
+ },
+ "d38ddde885db": {
+  "en": "On the way to the next town",
+  "t": "次の町へ向かう途中"
+ },
+ "de169f528b22": {
+  "en": "A piece of land is 256 metres wide. Its place on the map alone decides how it looks, so the same hill is there on every visit.",
+  "t": "土地のひとかけらは幅 256 メートルです。見た目は地図の上の位置だけで決まるので、いつ来ても同じ丘がそこにあります。"
+ },
+ "f25fcfbfc6b7": {
+  "en": "<code translate=\"no\">land.json</code>, where each town lies and ends, at every build",
+  "t": "<code translate=\"no\">land.json</code>：それぞれの町がどこにあり、どこで終わるか。ビルドのたびに書き出します"
+ },
+ "ff3d76f919e9": {
+  "en": "The land comes piece by piece",
+  "t": "土地がひとかけらずつ現れる"
+ }
+}

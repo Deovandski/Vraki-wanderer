@@ -1,0 +1,142 @@
+{
+ "0265a28be8ae": {
+  "en": "languages",
+  "t": "bahasa"
+ },
+ "0cfbed75aa99": {
+  "en": "They come from what was written down at the time. One that was worked out afterwards says so.",
+  "t": "Ia diambil daripada apa yang ditulis pada masa itu. Sebab yang disimpulkan kemudian menyatakannya."
+ },
+ "0dd703cc14d6": {
+  "en": "How 3D models of buildings, furniture, people and lamps get into the town, near and far.",
+  "t": "Bagaimana model 3D bangunan, perabot, orang dan lampu masuk ke dalam bandar, dekat dan jauh."
+ },
+ "103dc5b9c2c9": {
+  "en": "From the maps to a town",
+  "t": "Daripada peta ke bandar"
+ },
+ "1079e8f9ba52": {
+  "en": "Kept current",
+  "t": "Sentiasa terkini"
+ },
+ "16ddfb1dd15c": {
+  "en": "The way from a map to a town, the 3D engine, the walk itself, and this website",
+  "t": "Perjalanan daripada peta ke bandar, enjin 3D, jalan-jalan itu sendiri, dan laman web ini"
+ },
+ "2eb56be3c2d9": {
+  "en": "Sources",
+  "t": "Sumber"
+ },
+ "3db83b3e089c": {
+  "en": "How one walks out of a town and into the next one, with no loading in between.",
+  "t": "Bagaimana seseorang berjalan keluar dari satu bandar dan masuk ke bandar seterusnya, tanpa menunggu pemuatan."
+ },
+ "3e75f31584d7": {
+  "en": "This build",
+  "t": "Binaan ini"
+ },
+ "473d46dd47b5": {
+  "en": "A change to a part changes its spec in the same pull request. The build stops when a spec names a file that is gone.",
+  "t": "Perubahan pada sesuatu bahagian turut mengubah spesifikasinya dalam pull request yang sama. Binaan terhenti apabila sesuatu spesifikasi menamakan fail yang sudah tiada."
+ },
+ "51a349b4ad51": {
+  "en": "tests of the engine before every merge",
+  "t": "ujian enjin sebelum setiap penggabungan"
+ },
+ "54d6f39ffdb2": {
+  "en": "One scene, two painters",
+  "t": "Satu pemandangan, dua pelukis"
+ },
+ "5dc059c26940": {
+  "en": "lines of Rust",
+  "t": "baris Rust"
+ },
+ "613b24bb40f1": {
+  "en": "Sky, weather and seasons",
+  "t": "Langit, cuaca dan musim"
+ },
+ "648f97e32ad4": {
+  "en": "Walking, and riding a Big Winga",
+  "t": "Berjalan, dan menunggang Big Winga"
+ },
+ "662b2996a57a": {
+  "en": "How a visitor moves, bumps into things and flies, at the same speed on every computer.",
+  "t": "Bagaimana pelawat bergerak, terlanggar benda dan terbang, pada kelajuan yang sama pada setiap komputer."
+ },
+ "6d018fd77ed9": {
+  "en": "Why it rains here on the day that it rains in every other game of Vraki.",
+  "t": "Sebab hujan turun di sini pada hari yang sama seperti dalam setiap permainan Vraki yang lain."
+ },
+ "6e23b7391a98": {
+  "en": "How Vraki Wanderer works, and why: a page for each part of its 3D engine, with a flowchart, the files behind it and the reasons.",
+  "t": "Bagaimana Vraki Wanderer berfungsi, dan sebabnya: satu halaman bagi setiap bahagian enjin 3Dnya, dengan carta alir, fail di sebaliknya dan sebab-sebabnya."
+ },
+ "6f44046c786d": {
+  "en": "The pages around the walk, their languages, and what they keep about a visitor.",
+  "t": "Halaman-halaman di sekeliling jalan-jalan ini, bahasanya, dan apa yang disimpannya tentang pelawat."
+ },
+ "70dbd1e5b9c0": {
+  "en": "decisions written down",
+  "t": "keputusan yang dicatat"
+ },
+ "72509a618134": {
+  "en": "models from the Atlas",
+  "t": "model daripada Atlas"
+ },
+ "7a269c05f60b": {
+  "en": "How a town gets onto the screen, on a graphics card or without one.",
+  "t": "Bagaimana sebuah bandar sampai ke skrin, dengan kad grafik atau tanpanya."
+ },
+ "87b6d1c312e1": {
+  "en": "places one can walk in",
+  "t": "tempat yang boleh dijelajahi"
+ },
+ "8db786b84342": {
+  "en": "Checks, and this website",
+  "t": "Pemeriksaan, dan laman web ini"
+ },
+ "967e07024435": {
+  "en": "<a href=\"/debug/\">Stats for nerds</a> has the live numbers, and the code is on <a href=\"https://github.com/Deovandski/Vraki-wanderer\">GitHub</a>",
+  "t": "<a href=\"/debug/\">Statistik untuk nerd</a> memaparkan angka semasa, dan kodnya ada di <a href=\"https://github.com/Deovandski/Vraki-wanderer\">GitHub</a>"
+ },
+ "a6c44a90337a": {
+  "en": "Covers",
+  "t": "Merangkumi"
+ },
+ "a927ef2f9fbe": {
+  "en": "How a list of streets and buildings becomes a whole town, the same one on every computer.",
+  "t": "Bagaimana senarai jalan dan bangunan menjadi sebuah bandar lengkap, yang sama pada setiap komputer."
+ },
+ "bd655080aebe": {
+  "en": "KB to download the engine",
+  "t": "KB untuk memuat turun enjin"
+ },
+ "c3bf84287c91": {
+  "en": "Reasons",
+  "t": "Sebab"
+ },
+ "c5744c5c17ff": {
+  "en": "The Atlas’s models",
+  "t": "Model-model Atlas"
+ },
+ "cd54be2a66f1": {
+  "en": "How the streets fill with people whom nobody stores, and how one meets the people of the novels.",
+  "t": "Bagaimana jalan dipenuhi orang yang tidak disimpan di mana-mana, dan bagaimana bertemu watak-watak novel."
+ },
+ "d9c635179b10": {
+  "en": "In the walk",
+  "t": "Dalam jalan-jalan"
+ },
+ "df2d6bca0ea1": {
+  "en": "The code, the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/docs/ENGINE.md\">notes on the engine</a>, and the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/docs/decisions/README.md\">decisions</a>",
+  "t": "Kodnya, <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/docs/ENGINE.md\">nota tentang enjin</a>, dan <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/docs/decisions/README.md\">keputusan-keputusannya</a>"
+ },
+ "e99d19aa283e": {
+  "en": "Vraki Wanderer · Tech Specs",
+  "t": "Vraki Wanderer · Spesifikasi Teknikal"
+ },
+ "f2329305ac71": {
+  "en": "How the walk works, and why it works that way. Each part has a page of its own: a flowchart, a spec sheet with the files behind it, and the reasons.",
+  "t": "Bagaimana jalan-jalan ini berfungsi, dan mengapa ia begitu. Setiap bahagian ada halamannya sendiri: carta alir, helaian spesifikasi dengan fail di sebaliknya, dan sebab-sebabnya."
+ }
+}

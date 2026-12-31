@@ -1,0 +1,110 @@
+{
+ "0335e2de745a": {
+  "en": "<strong>The towns and the land:</strong> each town is raised, and so is the country around it. A check looks for houses in the water, for doors without a free side, and for places that one can’t walk to.",
+  "t": "<strong>शहर और ज़मीन:</strong> हर शहर खड़ा किया जाता है, और उसके आसपास का इलाक़ा भी। एक जाँच पानी में खड़े घर, बिना खाली तरफ़ वाले दरवाज़े और ऐसी जगहें ढूँढती है जहाँ पैदल नहीं पहुँचा जा सकता।"
+ },
+ "04f132f276bf": {
+  "en": "A pull request",
+  "t": "एक पुल रिक्वेस्ट"
+ },
+ "06a213204f22": {
+  "en": "The checks need no browser",
+  "t": "जाँच को ब्राउज़र नहीं चाहिए"
+ },
+ "097230f60a70": {
+  "en": "<strong>No photo with a location</strong> can be merged, and neither can a key or a password.",
+  "t": "<strong>लोकेशन वाली कोई फ़ोटो</strong> मर्ज नहीं हो सकती, और न ही कोई गुप्त कुंजी या पासवर्ड।"
+ },
+ "097ed23ecede": {
+  "en": "What happens between a change and the live website.",
+  "t": "किसी बदलाव और लाइव वेबसाइट के बीच क्या होता है।"
+ },
+ "0d2ff9e9baf6": {
+  "en": "The engine runs on the command line with the same code as on the website. So a machine without a screen can walk through every town.",
+  "t": "इंजन कमांड लाइन पर उसी कोड से चलता है जिससे वेबसाइट पर। इसलिए बिना स्क्रीन वाली मशीन भी हर शहर में चल सकती है।"
+ },
+ "12220cd987ab": {
+  "en": "The website is built",
+  "t": "वेबसाइट बनती है"
+ },
+ "27f442e579c4": {
+  "en": "Vraki Wanderer · Checking and publishing",
+  "t": "Vraki Wanderer · जाँच और प्रकाशन"
+ },
+ "2ed6f9ba6df0": {
+  "en": "From a change to the website",
+  "t": "बदलाव से वेबसाइट तक"
+ },
+ "36f800782dd2": {
+  "en": "This website",
+  "t": "यह वेबसाइट"
+ },
+ "3e31d7ec81ab": {
+  "en": "GitHub Actions, on every pull request",
+  "t": "GitHub Actions, हर पुल रिक्वेस्ट पर"
+ },
+ "432590330f68": {
+  "en": "and the finished engine walks in it",
+  "t": "और तैयार इंजन उसमें चलता है"
+ },
+ "602c96b70232": {
+  "en": "Checking and publishing",
+  "t": "जाँच और प्रकाशन"
+ },
+ "65459f9caf4c": {
+  "en": "Every town is raised and walked through",
+  "t": "हर शहर खड़ा होता है और उसमें चलकर देखा जाता है"
+ },
+ "6acdd2356f6d": {
+  "en": "The debug screen and the findings",
+  "t": "डीबग स्क्रीन और मिली गड़बड़ियाँ"
+ },
+ "714d96c1d9f7": {
+  "en": "The compiler then rules out a whole family of faults, and nobody has to look for them.",
+  "t": "तब कंपाइलर ग़लतियों के एक पूरे परिवार को रोक देता है, और किसी को उन्हें ढूँढना नहीं पड़ता।"
+ },
+ "880cc36851be": {
+  "en": "<strong>The website:</strong> the types are checked, every page is built in every language, and each page has a budget for what a visitor downloads.",
+  "t": "<strong>वेबसाइट:</strong> टाइप जाँचे जाते हैं, हर पेज हर भाषा में बनता है, और हर पेज की एक सीमा है कि आने वाले को कितना डाउनलोड करना पड़े।"
+ },
+ "a68ff2d77fbb": {
+  "en": "<code translate=\"no\">_site/</code>, which goes to GitHub Pages, and pictures of six towns for whoever reviews",
+  "t": "<code translate=\"no\">_site/</code>, जो GitHub Pages पर जाता है, और समीक्षा करने वाले के लिए छह शहरों की तस्वीरें"
+ },
+ "a8633377a0fc": {
+  "en": "Unsafe Rust is forbidden",
+  "t": "असुरक्षित Rust मना है"
+ },
+ "c579377848d2": {
+  "en": "Merged and published",
+  "t": "मर्ज और प्रकाशित"
+ },
+ "e1cb049a8291": {
+  "en": "<strong>The engine:</strong> its layout, the strictest hints of the Rust compiler, and all its tests. The programs for the graphics card are compiled too.",
+  "t": "<strong>इंजन:</strong> उसके कोड की सजावट, Rust कंपाइलर के सबसे सख़्त सुझाव, और उसके सभी टेस्ट। ग्राफ़िक्स कार्ड के प्रोग्राम भी कंपाइल किए जाते हैं।"
+ },
+ "eeaeb0d7548a": {
+  "en": "Back to work",
+  "t": "फिर से काम पर"
+ },
+ "f365474e5f0b": {
+  "en": "The repository",
+  "t": "रिपॉज़िटरी"
+ },
+ "f8db199dc4fc": {
+  "en": "Every change is a pull request",
+  "t": "हर बदलाव एक पुल रिक्वेस्ट है"
+ },
+ "fa00358ca5ca": {
+  "en": "All green, and Deovandski agrees?",
+  "t": "सब हरा है, और Deovandski सहमत हैं?"
+ },
+ "fcbc26470444": {
+  "en": "The tests of the engine",
+  "t": "इंजन के टेस्ट"
+ },
+ "ff570a0ebec6": {
+  "en": "Deovandski, 2026-12-27: “you should always do pull requests. I can override the pull requests but basically I use them for crosscheck”.",
+  "t": "Deovandski, 2026-12-27: “तुम्हें हमेशा पुल रिक्वेस्ट बनानी चाहिए। मैं पुल रिक्वेस्ट को ओवरराइड कर सकता हूँ, लेकिन असल में मैं उनका इस्तेमाल दोबारा जाँचने के लिए करता हूँ”।"
+ }
+}

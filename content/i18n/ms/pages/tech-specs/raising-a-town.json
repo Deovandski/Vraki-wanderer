@@ -1,0 +1,114 @@
+{
+ "0ce985f9299f": {
+  "en": "So that anybody who sees something wrong can find the line of the map that it comes from.",
+  "t": "Supaya sesiapa yang nampak sesuatu yang salah boleh mencari baris peta asalnya."
+ },
+ "155ecf01f0da": {
+  "en": "Everything has a name, and chance comes from the name",
+  "t": "Semuanya ada nama, dan kebetulan datang daripada nama itu"
+ },
+ "25ced8aeb381": {
+  "en": "What happens when a town opens",
+  "t": "Apa yang berlaku apabila sebuah bandar dibuka"
+ },
+ "2ac961576e97": {
+  "en": "Some buildings have a shape of their own, after the World Lore or after a model of the Atlas: Sanbi Castle, Forway’s palace, the Tastyleaf Tree and many more.",
+  "t": "Sesetengah bangunan mempunyai bentuknya sendiri, mengikut Lore Dunia atau mengikut model Atlas: Istana Sanbi, istana Forway, Pokok Tastyleaf dan banyak lagi."
+ },
+ "3bf924aec126": {
+  "en": "Houses between the streets",
+  "t": "Rumah-rumah di antara jalan"
+ },
+ "421645a81aa9": {
+  "en": "The layout of a town",
+  "t": "Pelan sebuah bandar"
+ },
+ "42293f954c7b": {
+  "en": "from the world map",
+  "t": "daripada peta dunia"
+ },
+ "4652d3d5b710": {
+  "en": "A town in metres",
+  "t": "Sebuah bandar dalam meter"
+ },
+ "47b44015b889": {
+  "en": "A house that nobody drew still has a name: its street, its side, its row and its number. That name decides its colour, its windows and its furniture. When its street moves, the house moves with it, and the rest of the city stays as it was.",
+  "t": "Rumah yang tidak dilukis sesiapa tetap ada nama: jalannya, sisinya, barisnya dan nombornya. Nama itu menentukan warna, tingkap dan perabotnya. Apabila jalannya berpindah, rumahnya turut berpindah, dan bahagian lain bandar kekal seperti sedia ada."
+ },
+ "47d8159791b5": {
+  "en": "Raised in the browser, and not stored",
+  "t": "Dibina dalam pelayar, dan tidak disimpan"
+ },
+ "49fcd11f83cd": {
+  "en": "a few KB",
+  "t": "beberapa KB"
+ },
+ "5d672277ec87": {
+  "en": "Sundeath lies under its mountain",
+  "t": "Sundeath terletak di bawah gunungnya"
+ },
+ "6c641bb562ab": {
+  "en": "Nothing: the town is only in memory",
+  "t": "Tiada: bandar itu hanya ada dalam ingatan"
+ },
+ "81f18a05394c": {
+  "en": "What the engine finds wrong on the maps",
+  "t": "Kesilapan pada peta yang ditemui enjin"
+ },
+ "8dfa2d294ef5": {
+  "en": "Towns are raised in the browser, not stored",
+  "t": "Bandar dibina dalam pelayar, tidak disimpan"
+ },
+ "a180b3aefbe6": {
+  "en": "Gandew is three rings around its mountain",
+  "t": "Gandew ialah tiga gelang di sekeliling gunungnya"
+ },
+ "a2ba37d2bc02": {
+  "en": "Everything has a source",
+  "t": "Semuanya ada sumber"
+ },
+ "ad18fb1c1eea": {
+  "en": "The country around it",
+  "t": "Tanah di sekelilingnya"
+ },
+ "b1ccd89e2074": {
+  "en": "A layout, the scenery of the world map, <code translate=\"no\">models/houses.json</code> and the shops",
+  "t": "Sebuah pelan, pemandangan daripada peta dunia, <code translate=\"no\">models/houses.json</code> dan kedai-kedai"
+ },
+ "b3fef836303f": {
+  "en": "The Atlas draws only the major roads of a city. The engine fills the blocks between them with houses, and the Atlas says how: in Sanbi they stand a little out of line and get lower away from the castle, and in Tolerideme they touch each other, all alike.",
+  "t": "Atlas hanya melukis jalan-jalan utama sesebuah bandar. Enjin mengisi blok di antaranya dengan rumah, dan Atlas menyatakan caranya: di Sanbi rumahnya berdiri sedikit tidak sebaris dan semakin rendah apabila jauh dari istana, manakala di Tolerideme rumahnya bersentuhan antara satu sama lain dan semuanya serupa."
+ },
+ "be6f944a02b7": {
+  "en": "<code translate=\"no\">cargo test -p town</code>, and <code translate=\"no\">inspect check</code>, which walks to every door of every town",
+  "t": "<code translate=\"no\">cargo test -p town</code>, dan <code translate=\"no\">inspect check</code>, yang berjalan ke setiap pintu di setiap bandar"
+ },
+ "c0d3d82a31f9": {
+  "en": "Trees, lamps and what one bumps into",
+  "t": "Pokok, lampu dan apa yang boleh dilanggar"
+ },
+ "c507cb89d3c7": {
+  "en": "by the rules for that town",
+  "t": "mengikut peraturan bandar itu"
+ },
+ "c8d36eff7401": {
+  "en": "Water, streets and named buildings",
+  "t": "Air, jalan dan bangunan bernama"
+ },
+ "ddede80b8ab7": {
+  "en": "Vraki Wanderer · Raising a town",
+  "t": "Vraki Wanderer · Membina sebuah bandar"
+ },
+ "e21ffd6730d8": {
+  "en": "Chance comes from a name",
+  "t": "Kebetulan datang daripada nama"
+ },
+ "f0909fc787f5": {
+  "en": "With one run of dice for the whole town, moving one side street of Sanbi changed about two thirds of its houses. Now every house throws its own dice, by its own name.",
+  "t": "Dengan satu rangkaian balingan dadu untuk seluruh bandar, memindahkan satu lorong di Sanbi mengubah kira-kira dua pertiga rumahnya. Kini setiap rumah membaling dadunya sendiri, mengikut namanya sendiri."
+ },
+ "f6fbe8734343": {
+  "en": "Sanbi as a finished file came to 773 KB zipped, and its layout is about 4 KB. There is also no made file that has to keep up with the rules.",
+  "t": "Sanbi sebagai fail siap bersaiz 773 KB selepas dimampatkan, sedangkan pelannya kira-kira 4 KB. Selain itu, tiada fail siap yang perlu terus mengikut peraturannya."
+ }
+}

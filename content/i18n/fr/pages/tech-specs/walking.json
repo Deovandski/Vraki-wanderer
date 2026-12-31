@@ -1,0 +1,98 @@
+{
+ "00ef133ca786": {
+  "en": "Small steps that are always the same",
+  "t": "De petits pas toujours identiques"
+ },
+ "18dd76622712": {
+  "en": "Slide along it",
+  "t": "Glisser le long"
+ },
+ "352c782d8570": {
+  "en": "Steps of 1/120 of a second",
+  "t": "Des pas de 1/120 de seconde"
+ },
+ "46c1085fe61e": {
+  "en": "A slow phone and a fast computer then walk the same way.",
+  "t": "Un téléphone lent et un ordinateur rapide marchent ainsi de la même façon."
+ },
+ "49b1d058a258": {
+  "en": "On a phone, the left thumb walks and the right one looks around.",
+  "t": "Sur un téléphone, le pouce gauche fait marcher et le droit fait regarder autour de soi."
+ },
+ "4f9c67404f09": {
+  "en": "Is there something in the way?",
+  "t": "Y a-t-il un obstacle ?"
+ },
+ "5059bcf80cfd": {
+  "en": "Vraki Wanderer · Walking, and riding a Big Winga",
+  "t": "Vraki Wanderer · Marcher, et monter un Big Winga"
+ },
+ "57508bb6798a": {
+  "en": "The clock moves on",
+  "t": "L’horloge avance"
+ },
+ "5b2e217ad84f": {
+  "en": "Every walk begins in Sanbi, by the fountain, in front of the castle. The map in the corner leads to any other place in one press, and the roads lead there on foot.",
+  "t": "Chaque balade commence à Sanbi, près de la fontaine, devant le château. La carte dans le coin mène à n’importe quel autre lieu d’un seul appui, et les routes y mènent à pied."
+ },
+ "76475a6a6b13": {
+  "en": "The walker doesn’t know what a town is",
+  "t": "Le marcheur ne sait pas ce qu’est une ville"
+ },
+ "776d449ee1a3": {
+  "en": "The walker only asks three things of the ground: may one stand here, how high is it, and what is in the way?",
+  "t": "Le marcheur ne demande que trois choses au sol : peut-on se tenir ici, à quelle hauteur est-ce, et qu’est-ce qui gêne le passage ?"
+ },
+ "864e33bbd5af": {
+  "en": "No Big Winga in buildings",
+  "t": "Pas de Big Winga dans les bâtiments"
+ },
+ "96bdfdf14492": {
+  "en": "Keeps in the browser",
+  "t": "Garde dans le navigateur"
+ },
+ "98912e7f1829": {
+  "en": "What a key press does",
+  "t": "Ce que fait l’appui sur une touche"
+ },
+ "a019864c52d3": {
+  "en": "A key, the mouse or a finger",
+  "t": "Une touche, la souris ou un doigt"
+ },
+ "a23438791ef3": {
+  "en": "How high a roof is comes from the same triangles that are painted. So a Big Winga can’t fly through anything that one can see, and it can land on any roof.",
+  "t": "La hauteur d’un toit vient des mêmes triangles que ceux qui sont peints. Un Big Winga ne peut donc rien traverser de ce que l’on voit, et il peut se poser sur n’importe quel toit."
+ },
+ "b0681a946a11": {
+  "en": "Whether the debug screen and the list of keys are shown",
+  "t": "Si l’écran de débogage et la liste des touches sont affichés"
+ },
+ "c15236e096d0": {
+  "en": "What one bumps into in the town, and how a Big Winga flies from the Atlas",
+  "t": "Ce à quoi l’on se cogne dans la ville, et comment vole un Big Winga, d’après l’Atlas"
+ },
+ "c1b43d24b7b2": {
+  "en": "Deovandski, 2026-12-27: “setup the engine to allow actually going outside the city and travel by wagon, foot, etc”. The land between the towns came later, and the walker stayed as it was.",
+  "t": "Deovandski, 2026-12-27 : « Prépare le moteur pour qu’on puisse vraiment sortir de la ville et voyager en chariot, à pied, etc. ». Les terres entre les villes sont venues plus tard, et le marcheur est resté comme il était."
+ },
+ "c64ebd8a5c35": {
+  "en": "Deovandski, 2026-12-30: “make sure to not allow big winga inside of buildings”.",
+  "t": "Deovandski, 2026-12-30 : « Veille à ne pas autoriser le Big Winga dans les bâtiments »."
+ },
+ "c754519414ad": {
+  "en": "<code translate=\"no\">cargo test -p walk</code>, and a walk through a few towns with the finished engine",
+  "t": "<code translate=\"no\">cargo test -p walk</code>, et une balade dans quelques villes avec le moteur terminé"
+ },
+ "cf4d8a25151c": {
+  "en": "Go there",
+  "t": "Y aller"
+ },
+ "ddf8d236b120": {
+  "en": "as many as the time that went by",
+  "t": "autant que le temps écoulé"
+ },
+ "f4a50d11ae14": {
+  "en": "The next picture",
+  "t": "L’image suivante"
+ }
+}

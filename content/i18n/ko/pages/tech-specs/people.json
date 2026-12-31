@@ -1,0 +1,90 @@
+{
+ "17e6a605cfb7": {
+  "en": "Somebody in the crowd",
+  "t": "군중 속의 한 사람"
+ },
+ "1964aa3f323a": {
+  "en": "The town and the time",
+  "t": "도시와 시각"
+ },
+ "1f55bd940e62": {
+  "en": "Everybody has a name",
+  "t": "누구에게나 이름이 있다"
+ },
+ "205186a5816f": {
+  "en": "Deovandski, 2026-12-30: “Allow the player to see those names and click to interact to see their profile.”",
+  "t": "Deovandski, 2026-12-30: “플레이어가 그 이름들을 보고, 클릭으로 상호작용해서 프로필을 볼 수 있게 하자.”"
+ },
+ "20e3507c9ef0": {
+  "en": "Spoilers are closed at first",
+  "t": "스포일러는 처음에 닫혀 있다"
+ },
+ "21996df2c6b2": {
+  "en": "Their name, and a profile to open",
+  "t": "이름과, 열어 볼 수 있는 프로필"
+ },
+ "2d595ed623df": {
+  "en": "Who is in the street right now",
+  "t": "지금 거리에 있는 사람은 누구인가"
+ },
+ "30afdc0f9a35": {
+  "en": "Names, and a profile on a click",
+  "t": "이름, 그리고 클릭하면 나오는 프로필"
+ },
+ "312df6edfc37": {
+  "en": "their race, their clothes, their guards",
+  "t": "종족, 옷, 경비병"
+ },
+ "547a3c615485": {
+  "en": "<code translate=\"no\">models/made/folk.json</code>, <code translate=\"no\">models/made/roster.json</code> and <code translate=\"no\">people/profiles/</code> of the Atlas",
+  "t": "Atlas의 <code translate=\"no\">models/made/folk.json</code>, <code translate=\"no\">models/made/roster.json</code>, <code translate=\"no\">people/profiles/</code>"
+ },
+ "64c3ac8e45a2": {
+  "en": "The people of the World Lore stand where the Atlas has them, at the hours that it gives. The king of Sanbi is in his office by day and in his living room in the evening.",
+  "t": "세계관의 사람들은 Atlas가 둔 자리에, Atlas가 정한 시간에 서 있습니다. 산비의 왕은 낮에는 집무실에, 저녁에는 거실에 있습니다."
+ },
+ "7128735a1752": {
+  "en": "Vraki Wanderer · People and their profiles",
+  "t": "Vraki Wanderer · 사람들과 그 프로필"
+ },
+ "7450fb61a68f": {
+  "en": "Is it somebody from the World Lore?",
+  "t": "세계관에 나오는 사람인가요?"
+ },
+ "7a9f26aea907": {
+  "en": "The name and the time say where they are",
+  "t": "이름과 시각이 있는 곳을 말해 준다"
+ },
+ "969274a44dd7": {
+  "en": "Tests that meet people at their hours, and one that keeps what isn’t published out",
+  "t": "사람들을 그들의 시간에 만나는 테스트, 그리고 아직 출간되지 않은 것을 막는 테스트"
+ },
+ "9c4a08fe9dd6": {
+  "en": "The profiles are the words of HusbandOutWorld, in every language that it has. What isn’t published yet is left out before the files come here.",
+  "t": "프로필은 HusbandOutWorld의 글 그대로이며, 그곳에 있는 모든 언어로 되어 있습니다. 아직 출간되지 않은 것은 파일이 이곳에 오기 전에 빼 둡니다."
+ },
+ "a263785a4a8f": {
+  "en": "Few people are out at night. Guards walk in groups, and each place has its own: the cities without guards of their own have those of Forway.",
+  "t": "밤에는 밖에 있는 사람이 적습니다. 경비병은 무리 지어 다니며, 곳마다 자기 경비병이 있습니다. 자기 경비병이 없는 도시에는 포웨이의 경비병이 있습니다."
+ },
+ "aecc285547ad": {
+  "en": "their street and a number",
+  "t": "사는 거리와 번호"
+ },
+ "c849d3214123": {
+  "en": "What happens in the novels stays shut until somebody opens it.",
+  "t": "소설에서 일어나는 일은 누군가 열기 전까지 닫혀 있습니다."
+ },
+ "cb28d08f8167": {
+  "en": "The same second always finds the same people in the same places, and an empty street costs nothing.",
+  "t": "같은 초에는 언제나 같은 사람들이 같은 자리에 있고, 텅 빈 거리에는 드는 힘이 없습니다."
+ },
+ "df44ffc88309": {
+  "en": "The Atlas says who lives here",
+  "t": "누가 사는지는 Atlas가 말해 준다"
+ },
+ "f295775fef69": {
+  "en": "Nobody is stored",
+  "t": "아무도 저장되지 않는다"
+ }
+}

@@ -1,0 +1,106 @@
+{
+ "047a94ce99bf": {
+  "en": "A test over the whole map: no step between two pieces, all water level, and a way out of every gate",
+  "t": "지도 전체에 대한 테스트: 조각 사이에 턱이 없고, 물은 모두 수평이며, 모든 성문에서 나가는 길이 있을 것"
+ },
+ "0643a9af15cc": {
+  "en": "Somebody leaves a town",
+  "t": "누군가 도시를 떠난다"
+ },
+ "0fcb925a0f8d": {
+  "en": "The Atlas has a height only here and there. The hills in between are this engine’s own, and so are the bends of a road.",
+  "t": "Atlas에는 높이가 군데군데만 있습니다. 그 사이의 언덕은 이 엔진이 만든 것이고, 길의 굽이도 그렇습니다."
+ },
+ "2c18fb2c3217": {
+  "en": "The land between the towns is raised piece by piece",
+  "t": "도시 사이의 땅은 한 조각씩 세워진다"
+ },
+ "2dd849023d6f": {
+  "en": "Fork-point, with a road out of town",
+  "t": "도시 밖으로 길이 난 포크포인트"
+ },
+ "414b3ff2b601": {
+  "en": "An open world",
+  "t": "오픈 월드"
+ },
+ "4c1a2c354622": {
+  "en": "They walk in through its gate",
+  "t": "성문으로 걸어 들어간다"
+ },
+ "54cc5ac285b0": {
+  "en": "One large file of the land would be tens of megabytes. A piece takes about a thousandth of a second, so it can be made when somebody comes near and forgotten afterwards.",
+  "t": "땅을 큰 파일 하나로 만들면 수십 MB가 됩니다. 한 조각은 천분의 일 초쯤이면 만들 수 있어서, 누군가 가까이 오면 만들고 나중에 잊어도 됩니다."
+ },
+ "582fed7c3e37": {
+  "en": "a little in every picture",
+  "t": "그림 한 장마다 조금씩"
+ },
+ "5e07aef8f3ad": {
+  "en": "Much smaller than in the novels",
+  "t": "소설에서보다 훨씬 작다"
+ },
+ "6340f88472b4": {
+  "en": "The next town is raised in the haze",
+  "t": "다음 도시가 안개 속에 세워진다"
+ },
+ "63efc1c8bbc3": {
+  "en": "How far one sees depends on the painter: three times as far with a graphics card as without one.",
+  "t": "얼마나 멀리 보이는지는 화가에 달려 있습니다. 그래픽 카드가 있으면 없을 때보다 세 배 멀리 보입니다."
+ },
+ "678aacecae81": {
+  "en": "The walk starts in Sanbi, at the scale Deovandski settled",
+  "t": "산책은 Deovandski가 정한 축척으로 산비에서 시작한다"
+ },
+ "6a4c37ffabd5": {
+  "en": "The scenery, the heights and the roads of the world map",
+  "t": "세계 지도의 지형, 높이, 길"
+ },
+ "844eb99f10d4": {
+  "en": "Room to leave the town later",
+  "t": "나중에 도시를 떠날 수 있도록 남겨 둔 여지"
+ },
+ "98256cb41589": {
+  "en": "Vraki Wanderer · The land between the towns",
+  "t": "Vraki Wanderer · 도시 사이의 땅"
+ },
+ "a4b83d487f1e": {
+  "en": "Halfway there, metres are counted from it",
+  "t": "반쯤 가면 미터를 그 도시부터 잰다"
+ },
+ "aab170f48242": {
+  "en": "Deovandski chose the scale of Sanbi’s streets for the land. From Forway to Sanbi it is two hours on foot. The clock still counts the days of the Atlas.",
+  "t": "Deovandski는 땅에도 산비 거리의 축척을 골랐습니다. 포웨이에서 산비까지 걸어서 두 시간입니다. 시계는 여전히 Atlas의 날수를 셉니다."
+ },
+ "bdc43c708218": {
+  "en": "Made piece by piece, and not stored",
+  "t": "한 조각씩 만들고, 저장하지 않는다"
+ },
+ "bf9aaf33686e": {
+  "en": "one more in every picture",
+  "t": "그림 한 장마다 한 조각 더"
+ },
+ "c96471cf548f": {
+  "en": "Deovandski, 2026-12-30: “make this truly open world and we allow people to travel between places”.",
+  "t": "Deovandski, 2026-12-30: “이것을 진짜 오픈 월드로 만들고, 사람들이 여러 곳을 오갈 수 있게 하자.”"
+ },
+ "caa70aec71ad": {
+  "en": "Gandew and Sundeath lie inside their mountains. Whoever comes to the foot of the mountain goes in by its gate.",
+  "t": "간듀와 선데스는 저마다의 산속에 있습니다. 산기슭에 다다른 사람은 산의 문으로 들어갑니다."
+ },
+ "d38ddde885db": {
+  "en": "On the way to the next town",
+  "t": "다음 도시로 가는 길에"
+ },
+ "de169f528b22": {
+  "en": "A piece of land is 256 metres wide. Its place on the map alone decides how it looks, so the same hill is there on every visit.",
+  "t": "땅 한 조각의 너비는 256미터입니다. 모습은 지도 위의 자리만으로 정해지므로, 언제 찾아와도 같은 언덕이 그곳에 있습니다."
+ },
+ "f25fcfbfc6b7": {
+  "en": "<code translate=\"no\">land.json</code>, where each town lies and ends, at every build",
+  "t": "<code translate=\"no\">land.json</code>, 도시마다 어디에 있고 어디에서 끝나는지를 빌드할 때마다"
+ },
+ "ff3d76f919e9": {
+  "en": "The land comes piece by piece",
+  "t": "땅이 한 조각씩 나타난다"
+ }
+}

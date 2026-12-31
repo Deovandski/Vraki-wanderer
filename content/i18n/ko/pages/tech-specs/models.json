@@ -1,0 +1,106 @@
+{
+ "06f00f5c6cb2": {
+  "en": "Vraki Wanderer · The Atlas’s models",
+  "t": "Vraki Wanderer · Atlas의 모델"
+ },
+ "145ddda80ab3": {
+  "en": "A person is a model with joints. The engine bends its hips, knees, shoulders and elbows, and the feet decide how high the body is, so nobody sinks into the street.",
+  "t": "사람은 관절이 있는 모델입니다. 엔진은 골반, 무릎, 어깨, 팔꿈치를 굽히고, 몸의 높이는 발이 정합니다. 그래서 아무도 거리에 가라앉지 않습니다."
+ },
+ "290503835f3d": {
+  "en": "Colours sit on the corners of a model",
+  "t": "색은 모델의 모서리에 있다"
+ },
+ "2d3e177824ec": {
+  "en": "How one model is shown",
+  "t": "모델 하나가 보이기까지"
+ },
+ "323abdcfb1d4": {
+  "en": "A model of the Atlas",
+  "t": "Atlas의 모델"
+ },
+ "3b47e1054854": {
+  "en": "Packed for the website",
+  "t": "웹사이트용으로 묶기"
+ },
+ "49b2cf9ade90": {
+  "en": "Far",
+  "t": "멂"
+ },
+ "5853766f797a": {
+  "en": "cut from the model itself",
+  "t": "모델 자체에서 잘라 낸 것"
+ },
+ "58af05c812cf": {
+  "en": "A model of the Atlas comes before anything this engine would build",
+  "t": "이 엔진이 만드는 것보다 Atlas의 모델이 먼저"
+ },
+ "65954ecd9474": {
+  "en": "plain colours, no textures",
+  "t": "단색만, 텍스처 없음"
+ },
+ "70f71bf8cb3c": {
+  "en": "Its light version",
+  "t": "가벼운 버전"
+ },
+ "78d1efe042f7": {
+  "en": "The rooms of Sanbi Castle and its three towers come from there too, with their walls, windows, doors and every piece of furniture. What the Atlas has no model of yet is drawn by this engine, in the size that the Atlas gives.",
+  "t": "산비 성의 방들과 세 탑도 벽, 창문, 문, 가구 하나하나까지 Atlas에서 옵니다. Atlas에 아직 모델이 없는 것은 Atlas가 알려 주는 크기로 이 엔진이 그립니다."
+ },
+ "7997146b871c": {
+  "en": "<code translate=\"no\">models/made/</code> and <code translate=\"no\">models/places/</code> of the Atlas",
+  "t": "Atlas의 <code translate=\"no\">models/made/</code>와 <code translate=\"no\">models/places/</code>"
+ },
+ "89d7e525a91b": {
+  "en": "The daily copy refuses a model that needs more than plain colours",
+  "t": "단색 말고 다른 것이 필요한 모델은 매일의 복사가 받지 않습니다"
+ },
+ "a8d4b8fbae2f": {
+  "en": "Painted with the town",
+  "t": "도시와 함께 그려진다"
+ },
+ "bd9add876187": {
+  "en": "Far models are made from the near ones",
+  "t": "먼 모델은 가까운 모델로 만든다"
+ },
+ "bdede33e34c8": {
+  "en": "Deovandski, 2026-12-30: “we should allow 3D models or something of the sort for a better pipeline structure”.",
+  "t": "Deovandski, 2026-12-30: “파이프라인 구조를 더 좋게 하려면 3D 모델 같은 것을 쓸 수 있게 해야 한다.”"
+ },
+ "c1d923c0c1e1": {
+  "en": "A model has more colours than there is room for among the engine’s textures.",
+  "t": "모델 하나의 색은 엔진의 텍스처에 다 들어가지 못할 만큼 많습니다."
+ },
+ "c4fcc88e213f": {
+  "en": "The whole model",
+  "t": "온전한 모델"
+ },
+ "c7a5ba000789": {
+  "en": "A new model then needs nothing by hand, and a street with hundreds of lamps still paints fast.",
+  "t": "그러면 새 모델에 손으로 할 일이 없고, 등불이 수백 개인 거리도 빠르게 그려집니다."
+ },
+ "dd011a3eb44b": {
+  "en": "How far away is it?",
+  "t": "얼마나 멀리 있나요?"
+ },
+ "dff3ff082161": {
+  "en": "The Atlas says where a thing stands, which way it looks and what one bumps into. The engine only reads that.",
+  "t": "무엇이 어디에 서 있고, 어느 쪽을 보고, 어디에 부딪히는지는 Atlas가 정합니다. 엔진은 그것을 읽기만 합니다."
+ },
+ "e5d853e246fc": {
+  "en": "a town fetches only the ones it needs",
+  "t": "도시는 필요한 것만 가져온다"
+ },
+ "ec42b1898270": {
+  "en": "A few blocks",
+  "t": "블록 몇 개"
+ },
+ "fcc451567343": {
+  "en": "Near",
+  "t": "가까움"
+ },
+ "ff9e40754248": {
+  "en": "Farther",
+  "t": "조금 멂"
+ }
+}

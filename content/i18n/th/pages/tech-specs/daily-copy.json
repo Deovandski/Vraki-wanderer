@@ -1,0 +1,110 @@
+{
+ "00297bcf162a": {
+  "en": "Files are read, and scripts are left alone. So a change in one repository can’t do anything in another.",
+  "t": "ไฟล์ถูกอ่านอย่างเดียว ไม่มีการแตะต้องสคริปต์ การแก้ไขในที่เก็บโค้ดหนึ่งจึงทำอะไรกับอีกที่หนึ่งไม่ได้"
+ },
+ "01ebeb448ce8": {
+  "en": "<code>docs/PIPELINE.md</code> lists what is still only in this engine, so that it can move to the Atlas.",
+  "t": "<code>docs/PIPELINE.md</code> ระบุรายการสิ่งที่ยังอยู่ในเอนจินนี้เท่านั้น เพื่อให้ย้ายไป Atlas ได้"
+ },
+ "0b049b53465f": {
+  "en": "Nothing to do",
+  "t": "ไม่มีอะไรต้องทำ"
+ },
+ "15ce1ae44a41": {
+  "en": "What the engine doesn’t know in a file, it leaves out, and the pull request says so. A file that it can’t understand at all is refused by name, with its line.",
+  "t": "สิ่งใดในไฟล์ที่เอนจินไม่รู้จัก เอนจินจะข้ามไป และ pull request จะบอกไว้ ส่วนไฟล์ที่ไม่เข้าใจเลยจะถูกปฏิเสธ พร้อมบอกชื่อไฟล์และบรรทัด"
+ },
+ "25d3c7e39ddd": {
+  "en": "Can the engine read them all?",
+  "t": "เอนจินอ่านได้ทุกไฟล์ไหม"
+ },
+ "2995582a86cb": {
+  "en": "Vraki Wanderer · The daily copy",
+  "t": "Vraki Wanderer · การคัดลอกรายวัน"
+ },
+ "2b7e51f2bb3c": {
+  "en": "Stop, and say which file",
+  "t": "หยุด แล้วบอกว่าไฟล์ไหน"
+ },
+ "2c45aaac25d3": {
+  "en": "Worked out afterwards",
+  "t": "สรุปขึ้นภายหลัง"
+ },
+ "2e0c3d0176ae": {
+  "en": "Every night at 3:39 AM in Chicago",
+  "t": "ทุกคืน เวลา 3:39 น. ตามเวลาชิคาโก"
+ },
+ "415c630cff00": {
+  "en": "Nothing of the Atlas is ever run here",
+  "t": "ไม่มีอะไรของ Atlas ถูกรันที่นี่"
+ },
+ "515c18e77fa1": {
+  "en": "Did anything change?",
+  "t": "มีอะไรเปลี่ยนไหม"
+ },
+ "5c8e261f4842": {
+  "en": "Raising a town",
+  "t": "การสร้างเมือง"
+ },
+ "5f5211112276": {
+  "en": "Read every file with the engine’s own reader",
+  "t": "อ่านทุกไฟล์ด้วยตัวอ่านของเอนจินเอง"
+ },
+ "66480e7334d0": {
+  "en": "Fetch Vraki Atlas",
+  "t": "ดึง Vraki Atlas"
+ },
+ "6a8c29afa915": {
+  "en": "Deovandski, 2026-12-27: “this 3D render does not get in the way of the pipeline, but more like it's just another way to see the world”. A broken walk can’t hold up the Atlas or a game, because none of them reads anything from here.",
+  "t": "Deovandski, 2026-12-27: “ภาพ 3D นี้ไม่ได้ขวางทางไปป์ไลน์ แต่เป็นเพียงอีกวิธีหนึ่งในการมองโลก” ถ้าการเดินชมเสีย ก็ไม่ทำให้ Atlas หรือเกมใดต้องหยุดรอ เพราะไม่มีตัวไหนอ่านอะไรจากที่นี่"
+ },
+ "6b6eeeb933e9": {
+  "en": "They all take the same version of the world.",
+  "t": "ทุกแห่งจึงได้โลกเวอร์ชันเดียวกัน"
+ },
+ "846a7c94ff6f": {
+  "en": "How the newest maps get here every night, and what happens when one of them is broken.",
+  "t": "แผนที่ล่าสุดมาถึงที่นี่ทุกคืนอย่างไร และจะเกิดอะไรขึ้นเมื่อมีแผนที่เสีย"
+ },
+ "85edac40e15b": {
+  "en": "Deovandski merges it, and the website follows",
+  "t": "Deovandski รวมเข้า แล้วเว็บไซต์ก็เปลี่ยนตาม"
+ },
+ "91cb1a09a2ac": {
+  "en": "The engine’s own reader, then every check that a pull request gets",
+  "t": "ตัวอ่านของเอนจินเอง จากนั้นเป็นการตรวจสอบทุกอย่างที่ pull request ต้องผ่าน"
+ },
+ "98ccf501d55e": {
+  "en": "The copy is never edited here. A wrong fact is changed in Vraki Atlas, and the next copy brings it.",
+  "t": "สำเนานี้ไม่เคยถูกแก้ที่นี่ ข้อเท็จจริงที่ผิดจะแก้ใน Vraki Atlas แล้วการคัดลอกครั้งถัดไปจะนำมาให้"
+ },
+ "b2edf7f85736": {
+  "en": "Copy them",
+  "t": "คัดลอกไฟล์"
+ },
+ "c2a4d35921de": {
+  "en": "Every repository copies at the same minute",
+  "t": "ที่เก็บโค้ดทุกแห่งคัดลอกในนาทีเดียวกัน"
+ },
+ "cca171d85f22": {
+  "en": "<code translate=\"no\">atlas/</code>, with the commit that it came from, and one pull request",
+  "t": "<code translate=\"no\">atlas/</code> พร้อมคอมมิตที่เป็นที่มา และ pull request หนึ่งรายการ"
+ },
+ "d07e84e69d81": {
+  "en": "The files of Vraki Atlas that the engine knows by name",
+  "t": "ไฟล์ของ Vraki Atlas ที่เอนจินรู้จักชื่อ"
+ },
+ "d34ca58336f7": {
+  "en": "Data flows one way",
+  "t": "ข้อมูลไหลทางเดียว"
+ },
+ "e826a4a1c92c": {
+  "en": "the website stays as it was",
+  "t": "เว็บไซต์คงอยู่อย่างเดิม"
+ },
+ "ed8af0c56945": {
+  "en": "One pull request",
+  "t": "pull request เดียว"
+ }
+}

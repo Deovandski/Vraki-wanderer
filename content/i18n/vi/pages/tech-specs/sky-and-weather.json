@@ -1,0 +1,106 @@
+{
+ "096b74e5f3b4": {
+  "en": "The weather is the Atlas's, worked out again here",
+  "t": "Thời tiết là của Atlas, được tính lại ở đây"
+ },
+ "0ad963a13d2e": {
+  "en": "The season, and the snow of the last five days",
+  "t": "Mùa, và tuyết của năm ngày vừa qua"
+ },
+ "168ad84e3544": {
+  "en": "The weather of that day",
+  "t": "Thời tiết của ngày hôm đó"
+ },
+ "31dd1a753ddf": {
+  "en": "Flashes can harm people with photosensitive epilepsy.",
+  "t": "Ánh chớp có thể gây hại cho người mắc chứng động kinh nhạy cảm với ánh sáng."
+ },
+ "3c8cc08bd6ce": {
+  "en": "A storm in Sanbi",
+  "t": "Một cơn bão ở Sanbi"
+ },
+ "3f7d3153068c": {
+  "en": "Deovandski, 2026-12-26: “That way the weather is going to be the same for all games on all those days”.",
+  "t": "Deovandski, 2026-12-26: “Như vậy thời tiết sẽ giống nhau trong mọi trò chơi vào tất cả những ngày đó”."
+ },
+ "4f2a16847e28": {
+  "en": "Deovandski, 2026-12-27: “the night color of the sky is not matching the actual moon color in the story”. The moon of Vraki is green.",
+  "t": "Deovandski, 2026-12-27: “màu trời đêm không khớp với màu thật của mặt trăng trong truyện”. Mặt trăng của Vraki màu xanh lục."
+ },
+ "533ebcaa81f7": {
+  "en": "Snow lies where the weather of the last days left it. Trees turn one kind after the other, so a wood changes tree by tree.",
+  "t": "Tuyết nằm ở nơi thời tiết những ngày qua để lại. Cây đổi màu lần lượt từng loài, nên một khu rừng thay đổi từng cây một."
+ },
+ "5df6ca23a1a7": {
+  "en": "Nights are green",
+  "t": "Ban đêm có màu xanh lục"
+ },
+ "5ffda3c42c48": {
+  "en": "The sky is the Atlas's",
+  "t": "Bầu trời là của Atlas"
+ },
+ "6aad7135f217": {
+  "en": "What the sky looks like right now",
+  "t": "Bầu trời ngay lúc này trông ra sao"
+ },
+ "7bbecabd04cb": {
+  "en": "Vraki Wanderer · Sky, weather and seasons",
+  "t": "Vraki Wanderer · Bầu trời, thời tiết và các mùa"
+ },
+ "7f5d20fbf5dd": {
+  "en": "The Atlas’s worked examples: 400 for the weather and the wind, and 180 for the seasons",
+  "t": "Các ví dụ tính sẵn của Atlas: 400 cho thời tiết và gió, 180 cho các mùa"
+ },
+ "808723e82b69": {
+  "en": "The date decides the weather",
+  "t": "Ngày tháng quyết định thời tiết"
+ },
+ "84c324d2ffe2": {
+  "en": "The sun rises earlier in the east and later in the west, and a full moon makes a brighter night than none. In a storm the lamps are lit by day.",
+  "t": "Mặt trời mọc sớm hơn ở phía đông và muộn hơn ở phía tây, và đêm trăng tròn sáng hơn đêm không trăng. Khi có bão, đèn được thắp cả ban ngày."
+ },
+ "a194895cf12d": {
+  "en": "from the date alone",
+  "t": "chỉ dựa vào ngày tháng"
+ },
+ "a4e953535c0f": {
+  "en": "Where the sun and the moon stand",
+  "t": "Vị trí của mặt trời và mặt trăng"
+ },
+ "a88cf5c463b8": {
+  "en": "Storing the weather is what the Atlas avoids, and running the Atlas’s own code here would go against the one way that data flows. The examples prove that both give the same.",
+  "t": "Lưu sẵn thời tiết là điều mà Atlas tránh, còn chạy mã của chính Atlas ở đây thì trái với nguyên tắc dữ liệu chảy một chiều. Các ví dụ chứng minh rằng cả hai cho cùng kết quả."
+ },
+ "af05f7b29e04": {
+  "en": "A day, an hour and a town",
+  "t": "Một ngày, một giờ và một thành phố"
+ },
+ "bd0200a6bd47": {
+  "en": "The steps are written again in Rust",
+  "t": "Các bước được viết lại bằng Rust"
+ },
+ "c49349e5ef95": {
+  "en": "The colours of light, haze and lamps",
+  "t": "Màu của ánh sáng, sương mờ và đèn"
+ },
+ "d309d2c17233": {
+  "en": "Both painters use them",
+  "t": "Cả hai họa sĩ đều dùng chúng"
+ },
+ "d8dcab496cee": {
+  "en": "<code translate=\"no\">daylight/</code>, <code translate=\"no\">weather/</code> and <code translate=\"no\">seasons/</code> of the Atlas",
+  "t": "<code translate=\"no\">daylight/</code>, <code translate=\"no\">weather/</code> và <code translate=\"no\">seasons/</code> của Atlas"
+ },
+ "e5e3a3b81c57": {
+  "en": "There is no lightning",
+  "t": "Không có sấm chớp"
+ },
+ "ef41c9cac98a": {
+  "en": "The seasons are the Atlas's, with its days, its snow and its colours",
+  "t": "Các mùa là của Atlas, với số ngày, tuyết và màu sắc của nó"
+ },
+ "fd0b340481b5": {
+  "en": "A visit begins on the day of Vraki’s calendar beside today’s, in the year 1039 A.G. The watch in the corner is the Time Keeper of HusbandOutWorld.",
+  "t": "Chuyến thăm bắt đầu vào ngày trong lịch Vraki tương ứng với hôm nay, năm 1039 A.G. Chiếc đồng hồ ở góc là đồng hồ Time Keeper của HusbandOutWorld."
+ }
+}

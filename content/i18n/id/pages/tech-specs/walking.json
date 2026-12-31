@@ -1,0 +1,98 @@
+{
+ "00ef133ca786": {
+  "en": "Small steps that are always the same",
+  "t": "Langkah kecil yang selalu sama"
+ },
+ "18dd76622712": {
+  "en": "Slide along it",
+  "t": "Menyusurinya"
+ },
+ "352c782d8570": {
+  "en": "Steps of 1/120 of a second",
+  "t": "Langkah-langkah 1/120 detik"
+ },
+ "46c1085fe61e": {
+  "en": "A slow phone and a fast computer then walk the same way.",
+  "t": "Dengan begitu ponsel yang lambat dan komputer yang cepat berjalan dengan cara yang sama."
+ },
+ "49b1d058a258": {
+  "en": "On a phone, the left thumb walks and the right one looks around.",
+  "t": "Di ponsel, jempol kiri untuk berjalan dan jempol kanan untuk melihat sekeliling."
+ },
+ "4f9c67404f09": {
+  "en": "Is there something in the way?",
+  "t": "Ada sesuatu yang menghalangi?"
+ },
+ "5059bcf80cfd": {
+  "en": "Vraki Wanderer · Walking, and riding a Big Winga",
+  "t": "Vraki Wanderer · Berjalan, dan menunggangi Big Winga"
+ },
+ "57508bb6798a": {
+  "en": "The clock moves on",
+  "t": "Jam terus berjalan"
+ },
+ "5b2e217ad84f": {
+  "en": "Every walk begins in Sanbi, by the fountain, in front of the castle. The map in the corner leads to any other place in one press, and the roads lead there on foot.",
+  "t": "Setiap jalan-jalan dimulai di Sanbi, di dekat air mancur, di depan kastil. Peta di sudut membawa Anda ke tempat lain mana pun dengan sekali tekan, dan lewat jalan raya Anda bisa ke sana dengan berjalan kaki."
+ },
+ "76475a6a6b13": {
+  "en": "The walker doesn’t know what a town is",
+  "t": "Bagian yang berjalan tidak tahu apa itu kota"
+ },
+ "776d449ee1a3": {
+  "en": "The walker only asks three things of the ground: may one stand here, how high is it, and what is in the way?",
+  "t": "Bagian yang berjalan hanya menanyakan tiga hal kepada tanah: bolehkah berdiri di sini, setinggi apa, dan apa yang menghalangi?"
+ },
+ "864e33bbd5af": {
+  "en": "No Big Winga in buildings",
+  "t": "Tidak ada Big Winga di dalam bangunan"
+ },
+ "96bdfdf14492": {
+  "en": "Keeps in the browser",
+  "t": "Disimpan di peramban"
+ },
+ "98912e7f1829": {
+  "en": "What a key press does",
+  "t": "Apa yang terjadi saat tombol ditekan"
+ },
+ "a019864c52d3": {
+  "en": "A key, the mouse or a finger",
+  "t": "Tombol, mouse, atau jari"
+ },
+ "a23438791ef3": {
+  "en": "How high a roof is comes from the same triangles that are painted. So a Big Winga can’t fly through anything that one can see, and it can land on any roof.",
+  "t": "Tinggi sebuah atap diambil dari segitiga yang sama dengan yang dilukis. Jadi Big Winga tidak bisa terbang menembus apa pun yang terlihat, dan bisa mendarat di atap mana pun."
+ },
+ "b0681a946a11": {
+  "en": "Whether the debug screen and the list of keys are shown",
+  "t": "Apakah layar debug dan daftar tombol ditampilkan"
+ },
+ "c15236e096d0": {
+  "en": "What one bumps into in the town, and how a Big Winga flies from the Atlas",
+  "t": "Apa yang bisa ditabrak di kota, dan cara Big Winga terbang, dari Atlas"
+ },
+ "c1b43d24b7b2": {
+  "en": "Deovandski, 2026-12-27: “setup the engine to allow actually going outside the city and travel by wagon, foot, etc”. The land between the towns came later, and the walker stayed as it was.",
+  "t": "Deovandski, 2026-12-27: “siapkan mesinnya supaya benar-benar bisa keluar dari kota dan bepergian dengan gerobak, berjalan kaki, dll”. Daratan di antara kota-kota baru datang kemudian, dan bagian yang berjalan tetap seperti semula."
+ },
+ "c64ebd8a5c35": {
+  "en": "Deovandski, 2026-12-30: “make sure to not allow big winga inside of buildings”.",
+  "t": "Deovandski, 2026-12-30: “pastikan big winga tidak boleh masuk ke dalam bangunan”."
+ },
+ "c754519414ad": {
+  "en": "<code translate=\"no\">cargo test -p walk</code>, and a walk through a few towns with the finished engine",
+  "t": "<code translate=\"no\">cargo test -p walk</code>, dan jalan-jalan melewati beberapa kota dengan mesin yang sudah jadi"
+ },
+ "cf4d8a25151c": {
+  "en": "Go there",
+  "t": "Pergi ke sana"
+ },
+ "ddf8d236b120": {
+  "en": "as many as the time that went by",
+  "t": "sebanyak waktu yang sudah berlalu"
+ },
+ "f4a50d11ae14": {
+  "en": "The next picture",
+  "t": "Gambar berikutnya"
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "16d3169e4977": {
+  "en": "The language, the text size, a few choices of the walk, and the pages that were visited, for when there is no connection",
+  "t": "语言、文字大小、漫步的几项选择，以及访问过的页面，供没有网络连接时使用"
+ },
+ "20b0f7844191": {
+  "en": "The walk is a page like any other. Its engine is fetched only when that page opens, so the rest of the website stays light.",
+  "t": "漫步和其他页面没有两样。只有打开那个页面时才会获取它的引擎，所以网站的其余部分一直很轻。"
+ },
+ "246ea1f9a90a": {
+  "en": "A page in English",
+  "t": "一个英文页面"
+ },
+ "2573cc19b2d5": {
+  "en": "The type check finds a mistake before a page breaks. The whole discussion is in <code translate=\"no\">docs/ARCHITECTURE.md</code>.",
+  "t": "类型检查会在页面出错之前找到错误。完整的讨论在 <code translate=\"no\">docs/ARCHITECTURE.md</code> 里。"
+ },
+ "2bc966fe99d1": {
+  "en": "Cut into sentences and headings",
+  "t": "切成句子和标题"
+ },
+ "2f938f46cdb7": {
+  "en": "A sentence that doesn’t change is never translated twice. When the English changes, only that sentence shows in English until it has a new translation.",
+  "t": "没有改动的句子从不翻译第二遍。英文改了，也只有那一句会显示英文，直到有新的译文。"
+ },
+ "377f415dafbf": {
+  "en": "Use it",
+  "t": "使用译文"
+ },
+ "3b50aad9dd12": {
+  "en": "GitHub Pages",
+  "t": "GitHub Pages"
+ },
+ "3f42a45fbc21": {
+  "en": "A copy of the page for each language",
+  "t": "每种语言各有一份页面"
+ },
+ "4610fa592653": {
+  "en": "What the site remembers stays in the visitor’s own browser.",
+  "t": "网站记住的东西都留在访客自己的浏览器里。"
+ },
+ "483d1d1a68ab": {
+  "en": "Vraki Wanderer · This website",
+  "t": "Vraki Wanderer · 本网站"
+ },
+ "49c0dfde4d29": {
+  "en": "There is no server and no database. Whatever a page shows was built beforehand or is worked out in the browser.",
+  "t": "没有服务器，也没有数据库。页面显示的一切，要么事先构建好，要么在浏览器里算出来。"
+ },
+ "5066a07ecc25": {
+  "en": "A page then opens at once in any language, and nothing that a visitor reads goes to a translation service.",
+  "t": "这样，页面用任何语言都能立刻打开，访客读到的内容也不会送到任何翻译服务。"
+ },
+ "63a9683a91d6": {
+  "en": "From one English page to every language",
+  "t": "从一个英文页面到每种语言"
+ },
+ "7537b8ff0e3f": {
+  "en": "Leave it in English",
+  "t": "保留英文"
+ },
+ "9610eab0364e": {
+  "en": "Translations are written ahead of time",
+  "t": "译文事先写好"
+ },
+ "9c9961994792": {
+  "en": "No cookies, no analytics and no ads",
+  "t": "没有 Cookie，没有统计分析，也没有广告"
+ },
+ "b67c194d9575": {
+  "en": "Plain files, a Markdown copy of each page, and a list of them for AI tools",
+  "t": "普通文件、每个页面的 Markdown 副本，以及给 AI 工具用的页面清单"
+ },
+ "bd33f6d4f40c": {
+  "en": "Astro and TypeScript",
+  "t": "Astro 和 TypeScript"
+ },
+ "cdfb6c888f8a": {
+  "en": "<code translate=\"no\">src/</code> and <code translate=\"no\">content/i18n/</code>",
+  "t": "<code translate=\"no\">src/</code> 和 <code translate=\"no\">content/i18n/</code>"
+ },
+ "ebbffbd4100d": {
+  "en": "Is there a translation?",
+  "t": "有译文吗？"
+ },
+ "fd2ccead310d": {
+  "en": "<code translate=\"no\">npm run check</code>, <code translate=\"no\">npm run build</code> and <code translate=\"no\">npm run perf</code>",
+  "t": "<code translate=\"no\">npm run check</code>、<code translate=\"no\">npm run build</code> 和 <code translate=\"no\">npm run perf</code>"
+ }
+}

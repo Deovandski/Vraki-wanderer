@@ -1,0 +1,98 @@
+{
+ "02c856055c07": {
+  "en": "A picture, 200 lines high",
+  "t": "Un'immagine alta 200 righe"
+ },
+ "0b178981fd40": {
+  "en": "The town, the time and the weather",
+  "t": "La città, l'ora e il meteo"
+ },
+ "0eecd72f5150": {
+  "en": "only the squares near the camera",
+  "t": "solo i quadrati vicini alla telecamera"
+ },
+ "18b93bef5a23": {
+  "en": "Far away, one dot of the picture covers many tiles of a roof or stones of a street. It gets the mean of them all. With only one of them it would flicker when somebody turns around.",
+  "t": "In lontananza, un punto dell'immagine copre molte tegole di un tetto o molte pietre di una strada. Riceve la media di tutte. Con una sola di loro, sfarfallerebbe quando qualcuno si gira."
+ },
+ "18dd67894081": {
+  "en": "Vraki Wanderer · One scene, two painters",
+  "t": "Vraki Wanderer · Una scena, due pittori"
+ },
+ "3b2ac0a3a360": {
+  "en": "One key swaps them",
+  "t": "Un tasto li scambia"
+ },
+ "3ce421229ceb": {
+  "en": "The graphics card paints",
+  "t": "Dipinge la scheda grafica"
+ },
+ "5f8b3cd77f95": {
+  "en": "A town is cut into squares of 64 metres. The engine builds the triangles of a square when somebody comes near and forgets them later.",
+  "t": "Una città è divisa in quadrati di 64 metri. Il motore costruisce i triangoli di un quadrato quando qualcuno si avvicina, e più tardi li dimentica."
+ },
+ "66193fd5a442": {
+  "en": "Pictures that the engine painted itself",
+  "t": "Immagini dipinte dal motore stesso"
+ },
+ "7bcc060f29e0": {
+  "en": "The ground has no triangles for its pattern. Both painters work out for each dot of the picture which stone, plank or blade of grass lies there. So that rule is written twice, once in Rust and once for the graphics card, and the two have to give the same picture.",
+  "t": "Il terreno non ha triangoli per il suo disegno. Entrambi i pittori calcolano, per ogni punto dell'immagine, quale pietra, asse o filo d'erba si trova lì. Perciò quella regola è scritta due volte, una in Rust e una per la scheda grafica, e le due devono dare la stessa immagine."
+ },
+ "7e593022cc60": {
+  "en": "Enlarged with hard pixels",
+  "t": "Ingrandita con pixel netti"
+ },
+ "905c90fb8861": {
+  "en": "The processor’s painter runs in every check, and paints the pictures for a pull request",
+  "t": "Il pittore del processore lavora in ogni controllo, e dipinge le immagini per una pull request"
+ },
+ "a112c8f4302e": {
+  "en": "The processor paints",
+  "t": "Dipinge il processore"
+ },
+ "a17ed7643045": {
+  "en": "A small picture with hard pixels",
+  "t": "Un'immagine piccola con pixel netti"
+ },
+ "ba0152ae5353": {
+  "en": "Two painters",
+  "t": "Due pittori"
+ },
+ "c8c84479c901": {
+  "en": "Does the browser have WebGL 2?",
+  "t": "Il browser ha WebGL 2?"
+ },
+ "dfc841d31d48": {
+  "en": "It is the pixel art look that Deovandski chose, and it is small enough for the processor to keep up.",
+  "t": "È lo stile pixel art scelto da Deovandski, ed è abbastanza piccola perché il processore riesca a stare al passo."
+ },
+ "e0ee6dfe8b8c": {
+  "en": "With the debug screen open, C paints the same view with both and counts the dots that differ.",
+  "t": "Con la schermata di debug aperta, C dipinge la stessa vista con entrambi e conta i punti diversi."
+ },
+ "e2ae667866f0": {
+  "en": "From a town to a picture",
+  "t": "Da una città a un'immagine"
+ },
+ "e3a32594a201": {
+  "en": "A town",
+  "t": "Una città"
+ },
+ "e623756ab3f1": {
+  "en": "The second one needs no graphics card. It paints pictures where the checks run, and nobody with an old browser meets a black page.",
+  "t": "Il secondo non ha bisogno di una scheda grafica. Dipinge le immagini là dove girano i controlli, e nessuno con un vecchio browser si trova davanti una pagina nera."
+ },
+ "e811b77f519e": {
+  "en": "Triangles, textures and light",
+  "t": "Triangoli, texture e luce"
+ },
+ "f3359043039f": {
+  "en": "If only one of them paints something wrong, the fault is in that painter. If both do, it is in the town.",
+  "t": "Se solo uno dei due dipinge qualcosa di sbagliato, il difetto è in quel pittore. Se lo fanno entrambi, è nella città."
+ },
+ "fc54136e3379": {
+  "en": "Two painters behind one scene",
+  "t": "Due pittori dietro una sola scena"
+ }
+}

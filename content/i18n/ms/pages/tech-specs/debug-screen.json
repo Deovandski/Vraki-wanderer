@@ -1,0 +1,114 @@
+{
+ "1137a53e74ef": {
+  "en": "the file, the line and the version",
+  "t": "fail, baris dan versinya"
+ },
+ "12863f1cf7bb": {
+  "en": "The engine sends a ray through the middle of the view and takes the first thing that it meets. Everything knows where it came from: a line of a map, or a rule of this engine. The screen says which of the two it is.",
+  "t": "Enjin menghantar satu sinar melalui tengah pandangan dan mengambil benda pertama yang ditemuinya. Setiap benda tahu asalnya: satu baris dalam peta, atau satu peraturan enjin ini. Skrin menyatakan yang mana satu."
+ },
+ "13cb9c24767f": {
+  "en": "The Findings page lists what is odd on the maps: a house in the water, a road that only one of two maps has, a place that nobody can walk to. It is made again at every build, so it is never older than the maps.",
+  "t": "Halaman Penemuan menyenaraikan apa yang pelik pada peta: rumah di dalam air, jalan yang hanya ada pada satu daripada dua peta, tempat yang tidak dapat dicapai sesiapa dengan berjalan. Ia dihasilkan semula pada setiap binaan, jadi ia tidak pernah lebih lama daripada petanya."
+ },
+ "15c4b25f29ad": {
+  "en": "Where is the mistake?",
+  "t": "Di mana silapnya?"
+ },
+ "167a59b68dfc": {
+  "en": "The findings of this build",
+  "t": "Penemuan binaan ini"
+ },
+ "1dbbcf19a410": {
+  "en": "A report is filled in, and never sent by itself",
+  "t": "Laporan sudah siap diisi, dan tidak pernah dihantar sendiri"
+ },
+ "1fa5fd2a4a4b": {
+  "en": "From something odd to the line behind it",
+  "t": "Daripada sesuatu yang pelik ke baris di sebaliknya"
+ },
+ "2531b2be2160": {
+  "en": "with the debug screen open",
+  "t": "dengan skrin nyahpepijat terbuka"
+ },
+ "26ce47b4c4c2": {
+  "en": "Under the small map are the last 60 pictures, a bar for each: how long it took, and how much of that the engine needed. It is the performance counter of Sinoi the Fisherman.",
+  "t": "Di bawah peta kecil ada 60 gambar terakhir, satu bar bagi setiap satu: berapa lama masanya, dan berapa banyak daripadanya yang diperlukan enjin. Ia ialah pembilang prestasi daripada Sinoi the Fisherman."
+ },
+ "2d0f6f6e9a41": {
+  "en": "In the map",
+  "t": "Dalam peta"
+ },
+ "30b76f91ef33": {
+  "en": "The source that everything in a town carries with it",
+  "t": "Sumber yang dibawa oleh setiap benda di dalam bandar"
+ },
+ "355d872ec729": {
+  "en": "People and their profiles",
+  "t": "Orang ramai dan profil mereka"
+ },
+ "365bd3d9962c": {
+  "en": "The screen names its source",
+  "t": "Skrin menamakan sumbernya"
+ },
+ "367a4257e45e": {
+  "en": "The engine looks for mistakes by itself",
+  "t": "Enjin mencari kesilapan sendiri"
+ },
+ "4754dcd26b96": {
+  "en": "Report it here",
+  "t": "Laporkan di sini"
+ },
+ "4ad365a3a89f": {
+  "en": "Something looks wrong",
+  "t": "Ada yang nampak salah"
+ },
+ "57f35bddd593": {
+  "en": "It gets fixed at its source",
+  "t": "Ia dibaiki di sumbernya"
+ },
+ "592dcd381553": {
+  "en": "The visitor sees what it says and sends it on GitHub, or doesn’t.",
+  "t": "Pelawat melihat isinya lalu menghantarnya di GitHub, atau tidak."
+ },
+ "77be2c1244f4": {
+  "en": "Deovandski, 2026-12-27: “We're going to have something like the debug screen of Minecraft as well.” It is on from the start, as he asked.",
+  "t": "Deovandski, 2026-12-27: “Kita akan ada sesuatu seperti skrin nyahpepijat Minecraft juga.” Ia terpasang dari mula, seperti yang dimintanya."
+ },
+ "85fbd4473d0a": {
+  "en": "How anybody can find the line of the map behind the house they look at.",
+  "t": "Bagaimana sesiapa sahaja boleh mencari baris peta di sebalik rumah yang dipandangnya."
+ },
+ "8af1b0b520a0": {
+  "en": "Vraki Wanderer · The debug screen and the findings",
+  "t": "Vraki Wanderer · Skrin nyahpepijat dan penemuan"
+ },
+ "9106bb487271": {
+  "en": "In the engine",
+  "t": "Dalam enjin"
+ },
+ "9961db2db380": {
+  "en": "A debug screen for everybody",
+  "t": "Skrin nyahpepijat untuk semua orang"
+ },
+ "9b7dea3c76b7": {
+  "en": "To raise a town, it has to understand every line of the map. What it stumbles over is worth knowing for whoever draws the maps.",
+  "t": "Untuk membina sebuah bandar, enjin mesti memahami setiap baris petanya. Apa yang membuatnya tersandung patut diketahui oleh sesiapa yang melukis peta itu."
+ },
+ "a538246e5eec": {
+  "en": "Look at it",
+  "t": "Pandang ke arahnya"
+ },
+ "a91f68c7c2b1": {
+  "en": "<code translate=\"no\">tools/engine-test.ts</code> reads the debug screen of the finished engine",
+  "t": "<code translate=\"no\">tools/engine-test.ts</code> membaca skrin nyahpepijat enjin yang siap"
+ },
+ "b816afb56bef": {
+  "en": "Report it to Vraki Atlas",
+  "t": "Laporkan kepada Vraki Atlas"
+ },
+ "b9bf75df04aa": {
+  "en": "<code translate=\"no\">findings.json</code>, the list for the Findings page, at every build",
+  "t": "<code translate=\"no\">findings.json</code>, senarai untuk halaman Penemuan, pada setiap binaan"
+ }
+}

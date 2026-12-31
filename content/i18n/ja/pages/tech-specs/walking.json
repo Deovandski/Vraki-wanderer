@@ -1,0 +1,98 @@
+{
+ "00ef133ca786": {
+  "en": "Small steps that are always the same",
+  "t": "いつも同じ小さな歩み"
+ },
+ "18dd76622712": {
+  "en": "Slide along it",
+  "t": "それに沿って滑る"
+ },
+ "352c782d8570": {
+  "en": "Steps of 1/120 of a second",
+  "t": "1/120 秒ずつの歩み"
+ },
+ "46c1085fe61e": {
+  "en": "A slow phone and a fast computer then walk the same way.",
+  "t": "そうすれば、遅いスマートフォンでも速いコンピューターでも、同じように歩けます。"
+ },
+ "49b1d058a258": {
+  "en": "On a phone, the left thumb walks and the right one looks around.",
+  "t": "スマートフォンでは、左の親指で歩き、右の親指で見回します。"
+ },
+ "4f9c67404f09": {
+  "en": "Is there something in the way?",
+  "t": "行く手に何かある？"
+ },
+ "5059bcf80cfd": {
+  "en": "Vraki Wanderer · Walking, and riding a Big Winga",
+  "t": "Vraki Wanderer · 歩く、ビッグウィンガに乗る"
+ },
+ "57508bb6798a": {
+  "en": "The clock moves on",
+  "t": "時計が進む"
+ },
+ "5b2e217ad84f": {
+  "en": "Every walk begins in Sanbi, by the fountain, in front of the castle. The map in the corner leads to any other place in one press, and the roads lead there on foot.",
+  "t": "散歩はいつもサンビの、城の前にある噴水のそばから始まります。隅の地図を使えば、ひと押しでほかのどの場所へも行けます。道をたどって歩いて行くこともできます。"
+ },
+ "76475a6a6b13": {
+  "en": "The walker doesn’t know what a town is",
+  "t": "歩き手は町が何かを知らない"
+ },
+ "776d449ee1a3": {
+  "en": "The walker only asks three things of the ground: may one stand here, how high is it, and what is in the way?",
+  "t": "歩き手が地面にたずねるのは三つだけです。ここに立てるか、高さはどのくらいか、行く手に何があるか。"
+ },
+ "864e33bbd5af": {
+  "en": "No Big Winga in buildings",
+  "t": "建物の中ではビッグウィンガに乗れない"
+ },
+ "96bdfdf14492": {
+  "en": "Keeps in the browser",
+  "t": "ブラウザに残すもの"
+ },
+ "98912e7f1829": {
+  "en": "What a key press does",
+  "t": "キーを押すと起こること"
+ },
+ "a019864c52d3": {
+  "en": "A key, the mouse or a finger",
+  "t": "キー、マウス、または指"
+ },
+ "a23438791ef3": {
+  "en": "How high a roof is comes from the same triangles that are painted. So a Big Winga can’t fly through anything that one can see, and it can land on any roof.",
+  "t": "屋根の高さは、絵に描かれるのと同じ三角形から取ります。だから、ビッグウィンガは目に見えるものを通り抜けられず、どの屋根にも降りられます。"
+ },
+ "b0681a946a11": {
+  "en": "Whether the debug screen and the list of keys are shown",
+  "t": "デバッグ画面とキー一覧を表示するかどうか"
+ },
+ "c15236e096d0": {
+  "en": "What one bumps into in the town, and how a Big Winga flies from the Atlas",
+  "t": "町の中でぶつかるものと、Atlas にあるビッグウィンガの飛び方"
+ },
+ "c1b43d24b7b2": {
+  "en": "Deovandski, 2026-12-27: “setup the engine to allow actually going outside the city and travel by wagon, foot, etc”. The land between the towns came later, and the walker stayed as it was.",
+  "t": "Deovandski、2026-12-27：「都市の外へ実際に出て、馬車や徒歩などで旅ができるようにエンジンを組んでおいて」。町と町の間の土地はあとからできましたが、歩き手は元のままです。"
+ },
+ "c64ebd8a5c35": {
+  "en": "Deovandski, 2026-12-30: “make sure to not allow big winga inside of buildings”.",
+  "t": "Deovandski、2026-12-30：「建物の中では絶対にビッグウィンガに乗れないようにして」"
+ },
+ "c754519414ad": {
+  "en": "<code translate=\"no\">cargo test -p walk</code>, and a walk through a few towns with the finished engine",
+  "t": "<code translate=\"no\">cargo test -p walk</code> と、完成したエンジンで歩くいくつかの町"
+ },
+ "cf4d8a25151c": {
+  "en": "Go there",
+  "t": "そこへ進む"
+ },
+ "ddf8d236b120": {
+  "en": "as many as the time that went by",
+  "t": "過ぎた時間の分だけ"
+ },
+ "f4a50d11ae14": {
+  "en": "The next picture",
+  "t": "次の絵"
+ }
+}

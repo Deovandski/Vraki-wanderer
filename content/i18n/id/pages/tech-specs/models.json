@@ -1,0 +1,106 @@
+{
+ "06f00f5c6cb2": {
+  "en": "Vraki Wanderer · The Atlas’s models",
+  "t": "Vraki Wanderer · Model-model Atlas"
+ },
+ "145ddda80ab3": {
+  "en": "A person is a model with joints. The engine bends its hips, knees, shoulders and elbows, and the feet decide how high the body is, so nobody sinks into the street.",
+  "t": "Seorang manusia adalah model dengan persendian. Mesin menekuk pinggul, lutut, bahu, dan sikunya, dan kakinya menentukan setinggi apa tubuhnya, jadi tidak ada yang terbenam ke jalan."
+ },
+ "290503835f3d": {
+  "en": "Colours sit on the corners of a model",
+  "t": "Warna terletak di sudut-sudut model"
+ },
+ "2d3e177824ec": {
+  "en": "How one model is shown",
+  "t": "Bagaimana satu model ditampilkan"
+ },
+ "323abdcfb1d4": {
+  "en": "A model of the Atlas",
+  "t": "Sebuah model dari Atlas"
+ },
+ "3b47e1054854": {
+  "en": "Packed for the website",
+  "t": "Dikemas untuk situs web"
+ },
+ "49b2cf9ade90": {
+  "en": "Far",
+  "t": "Jauh"
+ },
+ "5853766f797a": {
+  "en": "cut from the model itself",
+  "t": "dipotong dari modelnya sendiri"
+ },
+ "58af05c812cf": {
+  "en": "A model of the Atlas comes before anything this engine would build",
+  "t": "Model dari Atlas didahulukan daripada apa pun yang akan dibuat mesin ini"
+ },
+ "65954ecd9474": {
+  "en": "plain colours, no textures",
+  "t": "warna polos, tanpa tekstur"
+ },
+ "70f71bf8cb3c": {
+  "en": "Its light version",
+  "t": "Versi ringannya"
+ },
+ "78d1efe042f7": {
+  "en": "The rooms of Sanbi Castle and its three towers come from there too, with their walls, windows, doors and every piece of furniture. What the Atlas has no model of yet is drawn by this engine, in the size that the Atlas gives.",
+  "t": "Ruangan-ruangan Kastil Sanbi dan ketiga menaranya juga berasal dari sana, dengan dinding, jendela, pintu, dan setiap perabotnya. Yang modelnya belum ada di Atlas digambar oleh mesin ini, dengan ukuran yang diberikan Atlas."
+ },
+ "7997146b871c": {
+  "en": "<code translate=\"no\">models/made/</code> and <code translate=\"no\">models/places/</code> of the Atlas",
+  "t": "<code translate=\"no\">models/made/</code> dan <code translate=\"no\">models/places/</code> dari Atlas"
+ },
+ "89d7e525a91b": {
+  "en": "The daily copy refuses a model that needs more than plain colours",
+  "t": "Salinan harian menolak model yang butuh lebih dari warna polos"
+ },
+ "a8d4b8fbae2f": {
+  "en": "Painted with the town",
+  "t": "Dilukis bersama kota"
+ },
+ "bd9add876187": {
+  "en": "Far models are made from the near ones",
+  "t": "Model jauh dibuat dari model dekat"
+ },
+ "bdede33e34c8": {
+  "en": "Deovandski, 2026-12-30: “we should allow 3D models or something of the sort for a better pipeline structure”.",
+  "t": "Deovandski, 2026-12-30: “kita sebaiknya mengizinkan model 3D atau semacamnya demi struktur alur kerja yang lebih baik”."
+ },
+ "c1d923c0c1e1": {
+  "en": "A model has more colours than there is room for among the engine’s textures.",
+  "t": "Sebuah model punya lebih banyak warna daripada tempat yang tersedia di antara tekstur mesin."
+ },
+ "c4fcc88e213f": {
+  "en": "The whole model",
+  "t": "Model lengkap"
+ },
+ "c7a5ba000789": {
+  "en": "A new model then needs nothing by hand, and a street with hundreds of lamps still paints fast.",
+  "t": "Dengan begitu model baru tidak perlu dikerjakan dengan tangan, dan jalan dengan ratusan lampu tetap cepat dilukis."
+ },
+ "dd011a3eb44b": {
+  "en": "How far away is it?",
+  "t": "Seberapa jauh letaknya?"
+ },
+ "dff3ff082161": {
+  "en": "The Atlas says where a thing stands, which way it looks and what one bumps into. The engine only reads that.",
+  "t": "Atlas menyebutkan di mana sebuah benda berdiri, ke arah mana ia menghadap, dan bagian mana yang bisa ditabrak orang. Mesin hanya membacanya."
+ },
+ "e5d853e246fc": {
+  "en": "a town fetches only the ones it needs",
+  "t": "sebuah kota hanya mengambil yang diperlukannya"
+ },
+ "ec42b1898270": {
+  "en": "A few blocks",
+  "t": "Beberapa balok"
+ },
+ "fcc451567343": {
+  "en": "Near",
+  "t": "Dekat"
+ },
+ "ff9e40754248": {
+  "en": "Farther",
+  "t": "Lebih jauh"
+ }
+}

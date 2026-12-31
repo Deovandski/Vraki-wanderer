@@ -1,0 +1,98 @@
+{
+ "00ef133ca786": {
+  "en": "Small steps that are always the same",
+  "t": "Kleine Schritte, immer gleich groß"
+ },
+ "18dd76622712": {
+  "en": "Slide along it",
+  "t": "Daran entlanggleiten"
+ },
+ "352c782d8570": {
+  "en": "Steps of 1/120 of a second",
+  "t": "Schritte von 1/120 Sekunde"
+ },
+ "46c1085fe61e": {
+  "en": "A slow phone and a fast computer then walk the same way.",
+  "t": "So geht man auf einem langsamen Handy genauso wie auf einem schnellen Computer."
+ },
+ "49b1d058a258": {
+  "en": "On a phone, the left thumb walks and the right one looks around.",
+  "t": "Auf dem Handy geht man mit dem linken Daumen und sieht sich mit dem rechten um."
+ },
+ "4f9c67404f09": {
+  "en": "Is there something in the way?",
+  "t": "Ist etwas im Weg?"
+ },
+ "5059bcf80cfd": {
+  "en": "Vraki Wanderer · Walking, and riding a Big Winga",
+  "t": "Vraki Wanderer · Gehen und einen Big Winga reiten"
+ },
+ "57508bb6798a": {
+  "en": "The clock moves on",
+  "t": "Die Uhr läuft weiter"
+ },
+ "5b2e217ad84f": {
+  "en": "Every walk begins in Sanbi, by the fountain, in front of the castle. The map in the corner leads to any other place in one press, and the roads lead there on foot.",
+  "t": "Jeder Spaziergang beginnt in Sanbi, am Brunnen, vor der Burg. Die Karte in der Ecke führt mit einem Druck an jeden anderen Ort, und die Straßen führen zu Fuß dorthin."
+ },
+ "76475a6a6b13": {
+  "en": "The walker doesn’t know what a town is",
+  "t": "Der Teil, der geht, weiß nicht, was eine Stadt ist"
+ },
+ "776d449ee1a3": {
+  "en": "The walker only asks three things of the ground: may one stand here, how high is it, and what is in the way?",
+  "t": "Wer geht, fragt den Boden nur drei Dinge: Darf man hier stehen, wie hoch ist es, und was ist im Weg?"
+ },
+ "864e33bbd5af": {
+  "en": "No Big Winga in buildings",
+  "t": "Kein Big Winga in Gebäuden"
+ },
+ "96bdfdf14492": {
+  "en": "Keeps in the browser",
+  "t": "Merkt sich im Browser"
+ },
+ "98912e7f1829": {
+  "en": "What a key press does",
+  "t": "Was ein Tastendruck bewirkt"
+ },
+ "a019864c52d3": {
+  "en": "A key, the mouse or a finger",
+  "t": "Eine Taste, die Maus oder ein Finger"
+ },
+ "a23438791ef3": {
+  "en": "How high a roof is comes from the same triangles that are painted. So a Big Winga can’t fly through anything that one can see, and it can land on any roof.",
+  "t": "Wie hoch ein Dach ist, ergibt sich aus denselben Dreiecken, die gemalt werden. Ein Big Winga kann also durch nichts fliegen, was man sieht, und auf jedem Dach landen."
+ },
+ "b0681a946a11": {
+  "en": "Whether the debug screen and the list of keys are shown",
+  "t": "Ob der Debug-Bildschirm und die Tastenliste angezeigt werden"
+ },
+ "c15236e096d0": {
+  "en": "What one bumps into in the town, and how a Big Winga flies from the Atlas",
+  "t": "Woran man in der Stadt anstößt, und wie ein Big Winga fliegt, aus dem Atlas"
+ },
+ "c1b43d24b7b2": {
+  "en": "Deovandski, 2026-12-27: “setup the engine to allow actually going outside the city and travel by wagon, foot, etc”. The land between the towns came later, and the walker stayed as it was.",
+  "t": "Deovandski, 2026-12-27: „Richte die Engine so ein, dass man wirklich aus der Stadt hinausgehen und mit dem Wagen, zu Fuß usw. reisen kann“. Das Land zwischen den Städten kam später, und dieser Teil blieb, wie er war."
+ },
+ "c64ebd8a5c35": {
+  "en": "Deovandski, 2026-12-30: “make sure to not allow big winga inside of buildings”.",
+  "t": "Deovandski, 2026-12-30: „Achte darauf, dass der Big Winga nicht in Gebäude darf“."
+ },
+ "c754519414ad": {
+  "en": "<code translate=\"no\">cargo test -p walk</code>, and a walk through a few towns with the finished engine",
+  "t": "<code translate=\"no\">cargo test -p walk</code> und ein Spaziergang durch ein paar Städte mit der fertigen Engine"
+ },
+ "cf4d8a25151c": {
+  "en": "Go there",
+  "t": "Dorthin gehen"
+ },
+ "ddf8d236b120": {
+  "en": "as many as the time that went by",
+  "t": "so viele, wie Zeit vergangen ist"
+ },
+ "f4a50d11ae14": {
+  "en": "The next picture",
+  "t": "Das nächste Bild"
+ }
+}

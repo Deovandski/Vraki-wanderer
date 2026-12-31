@@ -1,0 +1,98 @@
+{
+ "00ef133ca786": {
+  "en": "Small steps that are always the same",
+  "t": "छोटे क़दम, हमेशा एक जैसे"
+ },
+ "18dd76622712": {
+  "en": "Slide along it",
+  "t": "उसके साथ-साथ सरकना"
+ },
+ "352c782d8570": {
+  "en": "Steps of 1/120 of a second",
+  "t": "सेकंड के 1/120 के क़दम"
+ },
+ "46c1085fe61e": {
+  "en": "A slow phone and a fast computer then walk the same way.",
+  "t": "तब धीमा फ़ोन और तेज़ कंप्यूटर एक ही तरह चलते हैं।"
+ },
+ "49b1d058a258": {
+  "en": "On a phone, the left thumb walks and the right one looks around.",
+  "t": "फ़ोन पर बायाँ अँगूठा चलाता है और दायाँ चारों ओर दिखाता है।"
+ },
+ "4f9c67404f09": {
+  "en": "Is there something in the way?",
+  "t": "क्या रास्ते में कुछ है?"
+ },
+ "5059bcf80cfd": {
+  "en": "Vraki Wanderer · Walking, and riding a Big Winga",
+  "t": "Vraki Wanderer · चलना, और बिग विंगा की सवारी"
+ },
+ "57508bb6798a": {
+  "en": "The clock moves on",
+  "t": "घड़ी आगे बढ़ती है"
+ },
+ "5b2e217ad84f": {
+  "en": "Every walk begins in Sanbi, by the fountain, in front of the castle. The map in the corner leads to any other place in one press, and the roads lead there on foot.",
+  "t": "हर सैर सनबी में, क़िले के सामने फ़व्वारे के पास शुरू होती है। कोने का नक़्शा एक बार दबाने पर किसी भी दूसरी जगह ले जाता है, और सड़कें वहाँ पैदल ले जाती हैं।"
+ },
+ "76475a6a6b13": {
+  "en": "The walker doesn’t know what a town is",
+  "t": "चलाने वाला हिस्सा नहीं जानता कि शहर क्या होता है"
+ },
+ "776d449ee1a3": {
+  "en": "The walker only asks three things of the ground: may one stand here, how high is it, and what is in the way?",
+  "t": "चलाने वाला हिस्सा ज़मीन से सिर्फ़ तीन बातें पूछता है: क्या यहाँ खड़े हो सकते हैं, यह कितनी ऊँची है, और रास्ते में क्या है?"
+ },
+ "864e33bbd5af": {
+  "en": "No Big Winga in buildings",
+  "t": "इमारतों में बिग विंगा नहीं"
+ },
+ "96bdfdf14492": {
+  "en": "Keeps in the browser",
+  "t": "ब्राउज़र में क्या रखता है"
+ },
+ "98912e7f1829": {
+  "en": "What a key press does",
+  "t": "बटन दबाने पर क्या होता है"
+ },
+ "a019864c52d3": {
+  "en": "A key, the mouse or a finger",
+  "t": "बटन, माउस या उँगली"
+ },
+ "a23438791ef3": {
+  "en": "How high a roof is comes from the same triangles that are painted. So a Big Winga can’t fly through anything that one can see, and it can land on any roof.",
+  "t": "छत कितनी ऊँची है, यह उन्हीं त्रिभुजों से आता है जो बनाए जाते हैं। इसलिए बिग विंगा किसी दिखने वाली चीज़ के आर-पार नहीं उड़ सकता, और किसी भी छत पर उतर सकता है।"
+ },
+ "b0681a946a11": {
+  "en": "Whether the debug screen and the list of keys are shown",
+  "t": "डीबग स्क्रीन और बटनों की सूची दिख रही हैं या नहीं"
+ },
+ "c15236e096d0": {
+  "en": "What one bumps into in the town, and how a Big Winga flies from the Atlas",
+  "t": "शहर में किससे टकराते हैं, और बिग विंगा कैसे उड़ता है, Atlas से"
+ },
+ "c1b43d24b7b2": {
+  "en": "Deovandski, 2026-12-27: “setup the engine to allow actually going outside the city and travel by wagon, foot, etc”. The land between the towns came later, and the walker stayed as it was.",
+  "t": "Deovandski, 2026-12-27: “इंजन को ऐसे तैयार करो कि सचमुच शहर से बाहर जा सकें और गाड़ी से, पैदल वग़ैरह सफ़र कर सकें”। शहरों के बीच की ज़मीन बाद में आई, और यह हिस्सा जैसा था वैसा ही रहा।"
+ },
+ "c64ebd8a5c35": {
+  "en": "Deovandski, 2026-12-30: “make sure to not allow big winga inside of buildings”.",
+  "t": "Deovandski, 2026-12-30: “ध्यान रखना कि इमारतों के अंदर बिग विंगा की इजाज़त न हो”।"
+ },
+ "c754519414ad": {
+  "en": "<code translate=\"no\">cargo test -p walk</code>, and a walk through a few towns with the finished engine",
+  "t": "<code translate=\"no\">cargo test -p walk</code>, और तैयार इंजन के साथ कुछ शहरों की सैर"
+ },
+ "cf4d8a25151c": {
+  "en": "Go there",
+  "t": "वहाँ जाना"
+ },
+ "ddf8d236b120": {
+  "en": "as many as the time that went by",
+  "t": "उतने, जितना समय बीता"
+ },
+ "f4a50d11ae14": {
+  "en": "The next picture",
+  "t": "अगली तस्वीर"
+ }
+}

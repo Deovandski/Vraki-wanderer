@@ -1,0 +1,114 @@
+{
+ "1137a53e74ef": {
+  "en": "the file, the line and the version",
+  "t": "파일, 줄, 버전"
+ },
+ "12863f1cf7bb": {
+  "en": "The engine sends a ray through the middle of the view and takes the first thing that it meets. Everything knows where it came from: a line of a map, or a rule of this engine. The screen says which of the two it is.",
+  "t": "엔진은 시야 한가운데로 광선을 쏘아 처음 만나는 것을 고릅니다. 모든 것은 자기가 어디에서 왔는지 압니다. 지도의 한 줄이거나 이 엔진의 규칙입니다. 화면은 둘 중 어느 쪽인지 알려 줍니다."
+ },
+ "13cb9c24767f": {
+  "en": "The Findings page lists what is odd on the maps: a house in the water, a road that only one of two maps has, a place that nobody can walk to. It is made again at every build, so it is never older than the maps.",
+  "t": "‘발견한 문제’ 페이지에는 지도에서 이상한 점이 나옵니다. 물속의 집, 두 지도 중 한쪽에만 있는 길, 아무도 걸어갈 수 없는 곳 같은 것입니다. 빌드할 때마다 새로 만들므로 지도보다 오래될 일이 없습니다."
+ },
+ "15c4b25f29ad": {
+  "en": "Where is the mistake?",
+  "t": "잘못은 어디에 있나요?"
+ },
+ "167a59b68dfc": {
+  "en": "The findings of this build",
+  "t": "이 빌드에서 발견한 문제"
+ },
+ "1dbbcf19a410": {
+  "en": "A report is filled in, and never sent by itself",
+  "t": "신고서는 채워질 뿐, 저절로 보내지지 않는다"
+ },
+ "1fa5fd2a4a4b": {
+  "en": "From something odd to the line behind it",
+  "t": "이상한 것에서 그 뒤의 줄까지"
+ },
+ "2531b2be2160": {
+  "en": "with the debug screen open",
+  "t": "디버그 화면을 켠 채로"
+ },
+ "26ce47b4c4c2": {
+  "en": "Under the small map are the last 60 pictures, a bar for each: how long it took, and how much of that the engine needed. It is the performance counter of Sinoi the Fisherman.",
+  "t": "작은 지도 아래에는 최근 그림 60장이 막대 하나씩으로 나옵니다. 그리는 데 얼마나 걸렸는지, 그중 엔진이 쓴 시간이 얼마인지 보여 줍니다. Sinoi the Fisherman의 성능 측정기를 가져온 것입니다."
+ },
+ "2d0f6f6e9a41": {
+  "en": "In the map",
+  "t": "지도에"
+ },
+ "30b76f91ef33": {
+  "en": "The source that everything in a town carries with it",
+  "t": "도시의 모든 것이 지니고 다니는 자기 출처"
+ },
+ "355d872ec729": {
+  "en": "People and their profiles",
+  "t": "사람들과 그 프로필"
+ },
+ "365bd3d9962c": {
+  "en": "The screen names its source",
+  "t": "화면이 출처를 알려 준다"
+ },
+ "367a4257e45e": {
+  "en": "The engine looks for mistakes by itself",
+  "t": "엔진은 스스로 잘못을 찾는다"
+ },
+ "4754dcd26b96": {
+  "en": "Report it here",
+  "t": "이곳에 신고"
+ },
+ "4ad365a3a89f": {
+  "en": "Something looks wrong",
+  "t": "무언가 이상해 보인다"
+ },
+ "57f35bddd593": {
+  "en": "It gets fixed at its source",
+  "t": "출처에서 고쳐진다"
+ },
+ "592dcd381553": {
+  "en": "The visitor sees what it says and sends it on GitHub, or doesn’t.",
+  "t": "방문자는 내용을 보고 GitHub에서 보내거나, 보내지 않습니다."
+ },
+ "77be2c1244f4": {
+  "en": "Deovandski, 2026-12-27: “We're going to have something like the debug screen of Minecraft as well.” It is on from the start, as he asked.",
+  "t": "Deovandski, 2026-12-27: “Minecraft의 디버그 화면 같은 것도 넣을 것이다.” Deovandski가 바란 대로 처음부터 켜져 있습니다."
+ },
+ "85fbd4473d0a": {
+  "en": "How anybody can find the line of the map behind the house they look at.",
+  "t": "눈앞의 집 뒤에 있는 지도의 줄을 누구나 찾을 수 있는 방법."
+ },
+ "8af1b0b520a0": {
+  "en": "Vraki Wanderer · The debug screen and the findings",
+  "t": "Vraki Wanderer · 디버그 화면과 발견한 문제"
+ },
+ "9106bb487271": {
+  "en": "In the engine",
+  "t": "엔진에"
+ },
+ "9961db2db380": {
+  "en": "A debug screen for everybody",
+  "t": "모두를 위한 디버그 화면"
+ },
+ "9b7dea3c76b7": {
+  "en": "To raise a town, it has to understand every line of the map. What it stumbles over is worth knowing for whoever draws the maps.",
+  "t": "도시를 세우려면 엔진이 지도의 모든 줄을 이해해야 합니다. 엔진이 어디에 걸려 넘어지는지는 지도를 그리는 사람이 알아 둘 만합니다."
+ },
+ "a538246e5eec": {
+  "en": "Look at it",
+  "t": "그것을 바라본다"
+ },
+ "a91f68c7c2b1": {
+  "en": "<code translate=\"no\">tools/engine-test.ts</code> reads the debug screen of the finished engine",
+  "t": "<code translate=\"no\">tools/engine-test.ts</code>가 완성된 엔진의 디버그 화면을 읽습니다"
+ },
+ "b816afb56bef": {
+  "en": "Report it to Vraki Atlas",
+  "t": "Vraki Atlas에 신고"
+ },
+ "b9bf75df04aa": {
+  "en": "<code translate=\"no\">findings.json</code>, the list for the Findings page, at every build",
+  "t": "<code translate=\"no\">findings.json</code>, ‘발견한 문제’ 페이지의 목록을 빌드할 때마다"
+ }
+}

@@ -1,0 +1,114 @@
+{
+ "0ce985f9299f": {
+  "en": "So that anybody who sees something wrong can find the line of the map that it comes from.",
+  "t": "这样，谁看到不对的地方，都能找到它出自地图的哪一行。"
+ },
+ "155ecf01f0da": {
+  "en": "Everything has a name, and chance comes from the name",
+  "t": "每样东西都有名字，随机来自名字"
+ },
+ "25ced8aeb381": {
+  "en": "What happens when a town opens",
+  "t": "打开一座城镇时发生了什么"
+ },
+ "2ac961576e97": {
+  "en": "Some buildings have a shape of their own, after the World Lore or after a model of the Atlas: Sanbi Castle, Forway’s palace, the Tastyleaf Tree and many more.",
+  "t": "有些建筑有自己的形状，依据的是世界观或 Atlas 的模型：桑比城堡、福威的宫殿、泰斯蒂利夫树，还有许多别的。"
+ },
+ "3bf924aec126": {
+  "en": "Houses between the streets",
+  "t": "街道之间的房屋"
+ },
+ "421645a81aa9": {
+  "en": "The layout of a town",
+  "t": "城镇的布局"
+ },
+ "42293f954c7b": {
+  "en": "from the world map",
+  "t": "来自世界地图"
+ },
+ "4652d3d5b710": {
+  "en": "A town in metres",
+  "t": "一座以米为单位的城镇"
+ },
+ "47b44015b889": {
+  "en": "A house that nobody drew still has a name: its street, its side, its row and its number. That name decides its colour, its windows and its furniture. When its street moves, the house moves with it, and the rest of the city stays as it was.",
+  "t": "没有人画过的房屋也有名字：它的街道、哪一侧、第几排，再加上编号。这个名字决定它的颜色、窗户和家具。街道一移动，房屋就跟着移动，城市的其余部分保持原样。"
+ },
+ "47d8159791b5": {
+  "en": "Raised in the browser, and not stored",
+  "t": "在浏览器里建起，而不存储"
+ },
+ "49fcd11f83cd": {
+  "en": "a few KB",
+  "t": "几 KB"
+ },
+ "5d672277ec87": {
+  "en": "Sundeath lies under its mountain",
+  "t": "桑德斯位于它的山下"
+ },
+ "6c641bb562ab": {
+  "en": "Nothing: the town is only in memory",
+  "t": "什么都不写入：城镇只存在于内存中"
+ },
+ "81f18a05394c": {
+  "en": "What the engine finds wrong on the maps",
+  "t": "引擎在地图上发现的问题"
+ },
+ "8dfa2d294ef5": {
+  "en": "Towns are raised in the browser, not stored",
+  "t": "城镇在浏览器里建起，而不存储"
+ },
+ "a180b3aefbe6": {
+  "en": "Gandew is three rings around its mountain",
+  "t": "甘杜是环绕山体的三道圆环"
+ },
+ "a2ba37d2bc02": {
+  "en": "Everything has a source",
+  "t": "每样东西都有来源"
+ },
+ "ad18fb1c1eea": {
+  "en": "The country around it",
+  "t": "周围的原野"
+ },
+ "b1ccd89e2074": {
+  "en": "A layout, the scenery of the world map, <code translate=\"no\">models/houses.json</code> and the shops",
+  "t": "一份布局、世界地图的地貌、<code translate=\"no\">models/houses.json</code> 和商店"
+ },
+ "b3fef836303f": {
+  "en": "The Atlas draws only the major roads of a city. The engine fills the blocks between them with houses, and the Atlas says how: in Sanbi they stand a little out of line and get lower away from the castle, and in Tolerideme they touch each other, all alike.",
+  "t": "Atlas 只画出城市的主要道路。引擎用房屋填满道路之间的街区，怎么填则由 Atlas 说明：在桑比，房屋排得略微不齐，离城堡越远就越矮；在托勒里德梅，房屋一座挨着一座，全都一样。"
+ },
+ "be6f944a02b7": {
+  "en": "<code translate=\"no\">cargo test -p town</code>, and <code translate=\"no\">inspect check</code>, which walks to every door of every town",
+  "t": "<code translate=\"no\">cargo test -p town</code>，以及 <code translate=\"no\">inspect check</code>，后者会走到每座城镇的每一扇门前"
+ },
+ "c0d3d82a31f9": {
+  "en": "Trees, lamps and what one bumps into",
+  "t": "树木、灯，以及会碰到的东西"
+ },
+ "c507cb89d3c7": {
+  "en": "by the rules for that town",
+  "t": "按照那座城镇的规则"
+ },
+ "c8d36eff7401": {
+  "en": "Water, streets and named buildings",
+  "t": "水域、街道和有名字的建筑"
+ },
+ "ddede80b8ab7": {
+  "en": "Vraki Wanderer · Raising a town",
+  "t": "Vraki Wanderer · 建起一座城镇"
+ },
+ "e21ffd6730d8": {
+  "en": "Chance comes from a name",
+  "t": "随机来自名字"
+ },
+ "f0909fc787f5": {
+  "en": "With one run of dice for the whole town, moving one side street of Sanbi changed about two thirds of its houses. Now every house throws its own dice, by its own name.",
+  "t": "如果整座城镇共用一串骰子，移动桑比的一条小街，就会改变大约三分之二的房屋。现在每座房屋都按自己的名字掷自己的骰子。"
+ },
+ "f6fbe8734343": {
+  "en": "Sanbi as a finished file came to 773 KB zipped, and its layout is about 4 KB. There is also no made file that has to keep up with the rules.",
+  "t": "把桑比做成现成的文件，压缩后有 773 KB，而它的布局大约只有 4 KB。这样也就没有一份生成的文件需要一直跟上规则的变化。"
+ }
+}

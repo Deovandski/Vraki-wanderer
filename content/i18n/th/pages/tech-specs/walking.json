@@ -1,0 +1,98 @@
+{
+ "00ef133ca786": {
+  "en": "Small steps that are always the same",
+  "t": "ก้าวเล็ก ๆ ที่เท่ากันเสมอ"
+ },
+ "18dd76622712": {
+  "en": "Slide along it",
+  "t": "เลื่อนไปตามแนวของสิ่งนั้น"
+ },
+ "352c782d8570": {
+  "en": "Steps of 1/120 of a second",
+  "t": "ก้าวละ 1/120 วินาที"
+ },
+ "46c1085fe61e": {
+  "en": "A slow phone and a fast computer then walk the same way.",
+  "t": "โทรศัพท์ที่ช้ากับคอมพิวเตอร์ที่เร็วจึงเดินเหมือนกัน"
+ },
+ "49b1d058a258": {
+  "en": "On a phone, the left thumb walks and the right one looks around.",
+  "t": "บนโทรศัพท์ นิ้วโป้งซ้ายใช้เดิน นิ้วโป้งขวาใช้มองไปรอบ ๆ"
+ },
+ "4f9c67404f09": {
+  "en": "Is there something in the way?",
+  "t": "มีอะไรขวางทางไหม"
+ },
+ "5059bcf80cfd": {
+  "en": "Vraki Wanderer · Walking, and riding a Big Winga",
+  "t": "Vraki Wanderer · การเดิน และการขี่บิ๊กวิงกา"
+ },
+ "57508bb6798a": {
+  "en": "The clock moves on",
+  "t": "นาฬิกาเดินต่อ"
+ },
+ "5b2e217ad84f": {
+  "en": "Every walk begins in Sanbi, by the fountain, in front of the castle. The map in the corner leads to any other place in one press, and the roads lead there on foot.",
+  "t": "การเดินชมทุกครั้งเริ่มที่ซันบี ข้างน้ำพุหน้าปราสาท แผนที่ที่มุมจอพาไปที่อื่นได้ในการกดครั้งเดียว และถนนก็พาเดินไปถึงได้"
+ },
+ "76475a6a6b13": {
+  "en": "The walker doesn’t know what a town is",
+  "t": "ส่วนที่ควบคุมการเดินไม่รู้ว่าเมืองคืออะไร"
+ },
+ "776d449ee1a3": {
+  "en": "The walker only asks three things of the ground: may one stand here, how high is it, and what is in the way?",
+  "t": "ส่วนที่ควบคุมการเดินถามพื้นเพียงสามอย่าง ยืนตรงนี้ได้ไหม สูงเท่าไร และมีอะไรขวางทาง"
+ },
+ "864e33bbd5af": {
+  "en": "No Big Winga in buildings",
+  "t": "ไม่มีบิ๊กวิงกาในอาคาร"
+ },
+ "96bdfdf14492": {
+  "en": "Keeps in the browser",
+  "t": "เก็บในเบราว์เซอร์"
+ },
+ "98912e7f1829": {
+  "en": "What a key press does",
+  "t": "การกดปุ่มหนึ่งครั้งทำอะไร"
+ },
+ "a019864c52d3": {
+  "en": "A key, the mouse or a finger",
+  "t": "ปุ่ม เมาส์ หรือนิ้ว"
+ },
+ "a23438791ef3": {
+  "en": "How high a roof is comes from the same triangles that are painted. So a Big Winga can’t fly through anything that one can see, and it can land on any roof.",
+  "t": "ความสูงของหลังคามาจากสามเหลี่ยมชุดเดียวกับที่ใช้วาด บิ๊กวิงกาจึงบินทะลุสิ่งที่มองเห็นไม่ได้ และลงจอดบนหลังคาใดก็ได้"
+ },
+ "b0681a946a11": {
+  "en": "Whether the debug screen and the list of keys are shown",
+  "t": "หน้าจอดีบักและรายการปุ่มแสดงอยู่หรือไม่"
+ },
+ "c15236e096d0": {
+  "en": "What one bumps into in the town, and how a Big Winga flies from the Atlas",
+  "t": "สิ่งที่เดินชนในเมือง และวิธีบินของบิ๊กวิงกา จาก Atlas"
+ },
+ "c1b43d24b7b2": {
+  "en": "Deovandski, 2026-12-27: “setup the engine to allow actually going outside the city and travel by wagon, foot, etc”. The land between the towns came later, and the walker stayed as it was.",
+  "t": "Deovandski, 2026-12-27: “เตรียมเอนจินให้ออกไปนอกเมืองได้จริง และเดินทางด้วยเกวียน เดินเท้า และอื่น ๆ” ผืนดินระหว่างเมืองมาทีหลัง และส่วนนี้ยังคงเหมือนเดิม"
+ },
+ "c64ebd8a5c35": {
+  "en": "Deovandski, 2026-12-30: “make sure to not allow big winga inside of buildings”.",
+  "t": "Deovandski, 2026-12-30: “ต้องไม่ให้บิ๊กวิงกาเข้าไปในอาคาร”"
+ },
+ "c754519414ad": {
+  "en": "<code translate=\"no\">cargo test -p walk</code>, and a walk through a few towns with the finished engine",
+  "t": "<code translate=\"no\">cargo test -p walk</code> และการเดินชมไม่กี่เมืองด้วยเอนจินที่เสร็จแล้ว"
+ },
+ "cf4d8a25151c": {
+  "en": "Go there",
+  "t": "ไปที่นั่น"
+ },
+ "ddf8d236b120": {
+  "en": "as many as the time that went by",
+  "t": "มากเท่ากับเวลาที่ผ่านไป"
+ },
+ "f4a50d11ae14": {
+  "en": "The next picture",
+  "t": "ภาพถัดไป"
+ }
+}

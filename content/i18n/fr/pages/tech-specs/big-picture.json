@@ -1,0 +1,142 @@
+{
+ "00b21dd80a27": {
+  "en": "Deovandski, 2026-12-27: “the whole idea of this is more for me to be able to test my technical prowess of architecting, show off skills, and be able to help fix issues.”",
+  "t": "Deovandski, 2026-12-27 : « L’idée, c’est surtout de pouvoir mettre à l’épreuve mes compétences techniques en architecture, montrer ce que je sais faire et pouvoir aider à corriger des problèmes. »"
+ },
+ "0b14a6cee446": {
+  "en": "No graphics library",
+  "t": "Pas de bibliothèque graphique"
+ },
+ "13598b5e337b": {
+  "en": "The walk",
+  "t": "La balade"
+ },
+ "220796a0db47": {
+  "en": "in Vraki Atlas",
+  "t": "dans Vraki Atlas"
+ },
+ "2eae06247aa5": {
+  "en": "with an engine in Rust",
+  "t": "avec un moteur en Rust"
+ },
+ "3305087cffb2": {
+  "en": "Data flows one way: copied, checked, never run",
+  "t": "Les données vont dans un seul sens : copiées, vérifiées, jamais exécutées"
+ },
+ "385ef9cdcc1c": {
+  "en": "<code>town</code> turns them into a town, and <code>land</code> into the country between the towns. Neither knows a colour.",
+  "t": "<code>town</code> en fait une ville, et <code>land</code> les terres entre les villes. Ni l’une ni l’autre ne connaît les couleurs."
+ },
+ "38efd2acf825": {
+  "en": "Saved to: ",
+  "t": "Enregistré dans :"
+ },
+ "39890dec6c23": {
+  "en": "The engine is a set of small Rust crates in one row, and none of them can see the ones after it. That order is what keeps the parts apart:",
+  "t": "Le moteur est une suite de petites crates Rust, et aucune ne voit celles qui viennent après elle. C’est cet ordre qui garde les parties bien séparées :"
+ },
+ "3df2d782e6a3": {
+  "en": "The daily copy",
+  "t": "La copie quotidienne"
+ },
+ "47635798b40a": {
+  "en": "plain files on GitHub Pages",
+  "t": "de simples fichiers sur GitHub Pages"
+ },
+ "4aaac0d71c75": {
+  "en": "The copy in this repository",
+  "t": "La copie dans ce dépôt"
+ },
+ "52cc402d12e4": {
+  "en": "From a map to your screen",
+  "t": "De la carte à votre écran"
+ },
+ "54425c3b81a3": {
+  "en": "<code>soft</code> and <code>web</code> paint: one on the processor, one on the graphics card.",
+  "t": "<code>soft</code> et <code>web</code> peignent : l’une sur le processeur, l’autre sur la carte graphique."
+ },
+ "5fe4a2f627ae": {
+  "en": "Your browser raises the town",
+  "t": "Votre navigateur élève la ville"
+ },
+ "66964266c55b": {
+  "en": "The website",
+  "t": "Le site web"
+ },
+ "7547763bb94d": {
+  "en": "How a map that Deovandski draws becomes a town that one can walk through in a browser.",
+  "t": "Comment une carte dessinée par Deovandski devient une ville où l’on peut se promener dans un navigateur."
+ },
+ "7b0cff38e8bf": {
+  "en": "You walk through it",
+  "t": "Vous vous y promenez"
+ },
+ "8a98d314cbaa": {
+  "en": "The big picture",
+  "t": "Vue d’ensemble"
+ },
+ "91599b5e51b1": {
+  "en": "<code>walk</code> moves a visitor and knows no pictures.",
+  "t": "<code>walk</code> déplace un visiteur et ne connaît pas les images."
+ },
+ "93d2803c3513": {
+  "en": "An engine of its own, in Rust, on WebGL 2",
+  "t": "Un moteur maison, en Rust, sur WebGL 2"
+ },
+ "98fbd43542e6": {
+  "en": "The page around the picture is TypeScript. It has the words, the keys and the menus, because the engine has no words and knows no keys.",
+  "t": "La page autour de l’image est en TypeScript. C’est elle qui a les textes, les touches et les menus, car le moteur n’a pas de mots et ne connaît aucune touche."
+ },
+ "9f203e856a93": {
+  "en": "Deovandski changes a map",
+  "t": "Deovandski modifie une carte"
+ },
+ "bad935a46700": {
+  "en": "Nothing outside this website",
+  "t": "Rien en dehors de ce site"
+ },
+ "c43dd67fcdb5": {
+  "en": "checks the files and opens a pull request",
+  "t": "vérifie les fichiers et ouvre une pull request"
+ },
+ "c881f3666ebe": {
+  "en": "Vraki Wanderer · The big picture",
+  "t": "Vraki Wanderer · Vue d’ensemble"
+ },
+ "cb9f6c7154d8": {
+  "en": "<code>look</code> turns both into triangles and light and doesn’t know how they reach a screen.",
+  "t": "<code>look</code> transforme les deux en triangles et en lumière, sans savoir comment ils arrivent à l’écran."
+ },
+ "cfad2cf0ad95": {
+  "en": "Facts about Vraki stay in Vraki Atlas",
+  "t": "Les faits sur Vraki restent dans Vraki Atlas"
+ },
+ "d2927ca336b5": {
+  "en": "The maps, models, people, weather and seasons of Vraki Atlas",
+  "t": "Les cartes, les modèles, les habitants, la météo et les saisons de Vraki Atlas"
+ },
+ "e281e23e3970": {
+  "en": "<code>inspect</code> does all of it without a browser, for the checks.",
+  "t": "<code>inspect</code> fait tout cela sans navigateur, pour les vérifications."
+ },
+ "e6dd79c28301": {
+  "en": "Every town is raised and walked through before a change is merged",
+  "t": "Chaque ville est élevée et parcourue avant qu’une modification soit fusionnée"
+ },
+ "ebf3bb4305d5": {
+  "en": "<code>atlas</code> reads the files and knows nothing of metres or pictures.",
+  "t": "<code>atlas</code> lit les fichiers et ne sait rien des mètres ni des images."
+ },
+ "f5101de43922": {
+  "en": "An engine of its own, in Rust",
+  "t": "Un moteur maison, en Rust"
+ },
+ "f5783e83532f": {
+  "en": "Deovandski, 2026-12-30: “anything factual is stored on the Atlas, not on other places”.",
+  "t": "Deovandski, 2026-12-30 : « Tout ce qui est factuel est stocké dans l’Atlas, pas ailleurs »."
+ },
+ "fd2d0359047e": {
+  "en": "The usual one for Rust came to 711 KB zipped for browsers with WebGL 2, against 23 KB for calling WebGL 2 directly.",
+  "t": "Celle qu’on utilise d’habitude en Rust pesait 711 Ko compressée pour les navigateurs avec WebGL 2, contre 23 Ko en appelant WebGL 2 directement."
+ }
+}

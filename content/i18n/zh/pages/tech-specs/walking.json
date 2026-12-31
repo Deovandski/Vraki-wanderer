@@ -1,0 +1,98 @@
+{
+ "00ef133ca786": {
+  "en": "Small steps that are always the same",
+  "t": "永远一样的小步"
+ },
+ "18dd76622712": {
+  "en": "Slide along it",
+  "t": "沿着它滑过去"
+ },
+ "352c782d8570": {
+  "en": "Steps of 1/120 of a second",
+  "t": "每步 1/120 秒"
+ },
+ "46c1085fe61e": {
+  "en": "A slow phone and a fast computer then walk the same way.",
+  "t": "这样，慢手机和快电脑走起来就一样。"
+ },
+ "49b1d058a258": {
+  "en": "On a phone, the left thumb walks and the right one looks around.",
+  "t": "在手机上，左手拇指走路，右手拇指环顾四周。"
+ },
+ "4f9c67404f09": {
+  "en": "Is there something in the way?",
+  "t": "前面有东西挡着吗？"
+ },
+ "5059bcf80cfd": {
+  "en": "Vraki Wanderer · Walking, and riding a Big Winga",
+  "t": "Vraki Wanderer · 步行，以及骑大温加"
+ },
+ "57508bb6798a": {
+  "en": "The clock moves on",
+  "t": "时钟向前走"
+ },
+ "5b2e217ad84f": {
+  "en": "Every walk begins in Sanbi, by the fountain, in front of the castle. The map in the corner leads to any other place in one press, and the roads lead there on foot.",
+  "t": "每次漫步都从桑比开始，就在城堡前的喷泉旁。按一下角落里的地图，就能去任何别的地方，沿着道路步行也能到。"
+ },
+ "76475a6a6b13": {
+  "en": "The walker doesn’t know what a town is",
+  "t": "步行者不知道城镇是什么"
+ },
+ "776d449ee1a3": {
+  "en": "The walker only asks three things of the ground: may one stand here, how high is it, and what is in the way?",
+  "t": "步行者只问地面三件事：这里能不能站？有多高？有什么挡着？"
+ },
+ "864e33bbd5af": {
+  "en": "No Big Winga in buildings",
+  "t": "建筑内不能骑大温加"
+ },
+ "96bdfdf14492": {
+  "en": "Keeps in the browser",
+  "t": "保留在浏览器里"
+ },
+ "98912e7f1829": {
+  "en": "What a key press does",
+  "t": "按下一个键会发生什么"
+ },
+ "a019864c52d3": {
+  "en": "A key, the mouse or a finger",
+  "t": "按键、鼠标或手指"
+ },
+ "a23438791ef3": {
+  "en": "How high a roof is comes from the same triangles that are painted. So a Big Winga can’t fly through anything that one can see, and it can land on any roof.",
+  "t": "屋顶有多高，取自画出来的那些三角形。所以大温加穿不过任何看得见的东西，也能落在任何屋顶上。"
+ },
+ "b0681a946a11": {
+  "en": "Whether the debug screen and the list of keys are shown",
+  "t": "是否显示调试界面和按键列表"
+ },
+ "c15236e096d0": {
+  "en": "What one bumps into in the town, and how a Big Winga flies from the Atlas",
+  "t": "城镇里会碰到的东西，以及来自 Atlas 的大温加飞行方式"
+ },
+ "c1b43d24b7b2": {
+  "en": "Deovandski, 2026-12-27: “setup the engine to allow actually going outside the city and travel by wagon, foot, etc”. The land between the towns came later, and the walker stayed as it was.",
+  "t": "Deovandski，2026-12-27：“把引擎设计成允许真正走出城市，坐马车、步行等方式旅行”。城镇之间的原野是后来才有的，而步行者保持原样。"
+ },
+ "c64ebd8a5c35": {
+  "en": "Deovandski, 2026-12-30: “make sure to not allow big winga inside of buildings”.",
+  "t": "Deovandski，2026-12-30：“一定不要让大温加进到建筑里面”。"
+ },
+ "c754519414ad": {
+  "en": "<code translate=\"no\">cargo test -p walk</code>, and a walk through a few towns with the finished engine",
+  "t": "<code translate=\"no\">cargo test -p walk</code>，再用成品引擎在几座城镇里走一走"
+ },
+ "cf4d8a25151c": {
+  "en": "Go there",
+  "t": "走到那里"
+ },
+ "ddf8d236b120": {
+  "en": "as many as the time that went by",
+  "t": "过去了多少时间，就走多少步"
+ },
+ "f4a50d11ae14": {
+  "en": "The next picture",
+  "t": "下一幅画面"
+ }
+}

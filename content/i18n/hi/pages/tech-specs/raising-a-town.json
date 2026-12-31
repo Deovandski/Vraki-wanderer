@@ -1,0 +1,114 @@
+{
+ "0ce985f9299f": {
+  "en": "So that anybody who sees something wrong can find the line of the map that it comes from.",
+  "t": "ताकि जिसे कुछ ग़लत दिखे, वह नक़्शे की वह पंक्ति ढूँढ सके जिससे वह आया है।"
+ },
+ "155ecf01f0da": {
+  "en": "Everything has a name, and chance comes from the name",
+  "t": "हर चीज़ का एक नाम है, और संयोग नाम से आता है"
+ },
+ "25ced8aeb381": {
+  "en": "What happens when a town opens",
+  "t": "शहर खुलने पर क्या होता है"
+ },
+ "2ac961576e97": {
+  "en": "Some buildings have a shape of their own, after the World Lore or after a model of the Atlas: Sanbi Castle, Forway’s palace, the Tastyleaf Tree and many more.",
+  "t": "कुछ इमारतों का अपना अलग आकार है, संसार के हिसाब से या Atlas के किसी मॉडल के हिसाब से: सनबी क़िला, फ़ॉरवे का महल, टेस्टीलीफ़ का पेड़ और बहुत-सी और।"
+ },
+ "3bf924aec126": {
+  "en": "Houses between the streets",
+  "t": "सड़कों के बीच के घर"
+ },
+ "421645a81aa9": {
+  "en": "The layout of a town",
+  "t": "शहर का ख़ाका"
+ },
+ "42293f954c7b": {
+  "en": "from the world map",
+  "t": "दुनिया के नक़्शे से"
+ },
+ "4652d3d5b710": {
+  "en": "A town in metres",
+  "t": "मीटरों में एक शहर"
+ },
+ "47b44015b889": {
+  "en": "A house that nobody drew still has a name: its street, its side, its row and its number. That name decides its colour, its windows and its furniture. When its street moves, the house moves with it, and the rest of the city stays as it was.",
+  "t": "जो घर किसी ने नहीं बनाया, उसका भी नाम होता है: उसकी सड़क, उसकी तरफ़, उसकी कतार और उसकी संख्या। वही नाम उसका रंग, उसकी खिड़कियाँ और उसका फ़र्नीचर तय करता है। जब उसकी सड़क खिसकती है तो घर भी साथ खिसकता है, और बाक़ी शहर जैसा था वैसा रहता है।"
+ },
+ "47d8159791b5": {
+  "en": "Raised in the browser, and not stored",
+  "t": "ब्राउज़र में खड़ा होता है, सहेजा नहीं जाता"
+ },
+ "49fcd11f83cd": {
+  "en": "a few KB",
+  "t": "कुछ KB"
+ },
+ "5d672277ec87": {
+  "en": "Sundeath lies under its mountain",
+  "t": "सनडेथ अपने पहाड़ के नीचे है"
+ },
+ "6c641bb562ab": {
+  "en": "Nothing: the town is only in memory",
+  "t": "कुछ नहीं: शहर सिर्फ़ मेमोरी में है"
+ },
+ "81f18a05394c": {
+  "en": "What the engine finds wrong on the maps",
+  "t": "इंजन को नक़्शों में क्या ग़लत मिलता है"
+ },
+ "8dfa2d294ef5": {
+  "en": "Towns are raised in the browser, not stored",
+  "t": "शहर ब्राउज़र में खड़े होते हैं, सहेजे नहीं जाते"
+ },
+ "a180b3aefbe6": {
+  "en": "Gandew is three rings around its mountain",
+  "t": "गैंड्यू अपने पहाड़ के चारों ओर तीन घेरे है"
+ },
+ "a2ba37d2bc02": {
+  "en": "Everything has a source",
+  "t": "हर चीज़ का एक स्रोत है"
+ },
+ "ad18fb1c1eea": {
+  "en": "The country around it",
+  "t": "उसके आसपास का इलाक़ा"
+ },
+ "b1ccd89e2074": {
+  "en": "A layout, the scenery of the world map, <code translate=\"no\">models/houses.json</code> and the shops",
+  "t": "एक ख़ाका, दुनिया के नक़्शे के प्राकृतिक दृश्य, <code translate=\"no\">models/houses.json</code> और दुकानें"
+ },
+ "b3fef836303f": {
+  "en": "The Atlas draws only the major roads of a city. The engine fills the blocks between them with houses, and the Atlas says how: in Sanbi they stand a little out of line and get lower away from the castle, and in Tolerideme they touch each other, all alike.",
+  "t": "Atlas किसी शहर की सिर्फ़ बड़ी सड़कें बनाता है। उनके बीच की जगह इंजन घरों से भरता है, और कैसे, यह Atlas बताता है: सनबी में घर कतार से थोड़ा हटकर खड़े हैं और क़िले से दूर जाते-जाते नीचे होते जाते हैं, और टॉलरिडीम में एक-दूसरे से सटे हैं, सब एक जैसे।"
+ },
+ "be6f944a02b7": {
+  "en": "<code translate=\"no\">cargo test -p town</code>, and <code translate=\"no\">inspect check</code>, which walks to every door of every town",
+  "t": "<code translate=\"no\">cargo test -p town</code>, और <code translate=\"no\">inspect check</code>, जो हर शहर के हर दरवाज़े तक चलकर जाता है"
+ },
+ "c0d3d82a31f9": {
+  "en": "Trees, lamps and what one bumps into",
+  "t": "पेड़, लैंप और जिनसे टकराते हैं"
+ },
+ "c507cb89d3c7": {
+  "en": "by the rules for that town",
+  "t": "उस शहर के नियमों से"
+ },
+ "c8d36eff7401": {
+  "en": "Water, streets and named buildings",
+  "t": "पानी, सड़कें और नाम वाली इमारतें"
+ },
+ "ddede80b8ab7": {
+  "en": "Vraki Wanderer · Raising a town",
+  "t": "Vraki Wanderer · शहर खड़ा करना"
+ },
+ "e21ffd6730d8": {
+  "en": "Chance comes from a name",
+  "t": "संयोग नाम से आता है"
+ },
+ "f0909fc787f5": {
+  "en": "With one run of dice for the whole town, moving one side street of Sanbi changed about two thirds of its houses. Now every house throws its own dice, by its own name.",
+  "t": "जब पूरे शहर के लिए पासों का एक ही सिलसिला था, तब सनबी की एक छोटी सड़क खिसकाने से उसके क़रीब दो-तिहाई घर बदल जाते थे। अब हर घर अपने नाम से अपना पासा ख़ुद फेंकता है।"
+ },
+ "f6fbe8734343": {
+  "en": "Sanbi as a finished file came to 773 KB zipped, and its layout is about 4 KB. There is also no made file that has to keep up with the rules.",
+  "t": "तैयार फ़ाइल के रूप में सनबी ज़िप होकर 773 KB का निकला, जबकि उसका ख़ाका क़रीब 4 KB का है। साथ ही ऐसी कोई बनी-बनाई फ़ाइल भी नहीं है जिसे नियमों के साथ बदलते रहना पड़े।"
+ }
+}

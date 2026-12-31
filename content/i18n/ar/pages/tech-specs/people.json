@@ -1,0 +1,90 @@
+{
+ "17e6a605cfb7": {
+  "en": "Somebody in the crowd",
+  "t": "شخص من الحشد"
+ },
+ "1964aa3f323a": {
+  "en": "The town and the time",
+  "t": "المدينة والوقت"
+ },
+ "1f55bd940e62": {
+  "en": "Everybody has a name",
+  "t": "لكل شخص اسم"
+ },
+ "205186a5816f": {
+  "en": "Deovandski, 2026-12-30: “Allow the player to see those names and click to interact to see their profile.”",
+  "t": "Deovandski، ‏2026-12-30: «اسمح للاعب برؤية تلك الأسماء والنقر عليها للتفاعل ورؤية ملفهم التعريفي.»"
+ },
+ "20e3507c9ef0": {
+  "en": "Spoilers are closed at first",
+  "t": "كاشفات الأحداث مغلقة في البداية"
+ },
+ "21996df2c6b2": {
+  "en": "Their name, and a profile to open",
+  "t": "اسمه، وملف تعريفي يمكن فتحه"
+ },
+ "2d595ed623df": {
+  "en": "Who is in the street right now",
+  "t": "من في الشارع الآن"
+ },
+ "30afdc0f9a35": {
+  "en": "Names, and a profile on a click",
+  "t": "الأسماء، وملف تعريفي بنقرة"
+ },
+ "312df6edfc37": {
+  "en": "their race, their clothes, their guards",
+  "t": "عِرقهم وملابسهم وحراسهم"
+ },
+ "547a3c615485": {
+  "en": "<code translate=\"no\">models/made/folk.json</code>, <code translate=\"no\">models/made/roster.json</code> and <code translate=\"no\">people/profiles/</code> of the Atlas",
+  "t": "<code translate=\"no\">models/made/folk.json</code> و<code translate=\"no\">models/made/roster.json</code> و<code translate=\"no\">people/profiles/</code> من الأطلس"
+ },
+ "64c3ac8e45a2": {
+  "en": "The people of the World Lore stand where the Atlas has them, at the hours that it gives. The king of Sanbi is in his office by day and in his living room in the evening.",
+  "t": "تقف شخصيات «عالم القصة» حيث يضعها الأطلس، في الساعات التي يحدّدها. ملك سانبي في مكتبه نهارًا وفي غرفة جلوسه مساءً."
+ },
+ "7128735a1752": {
+  "en": "Vraki Wanderer · People and their profiles",
+  "t": "Vraki Wanderer · الناس وملفاتهم التعريفية"
+ },
+ "7450fb61a68f": {
+  "en": "Is it somebody from the World Lore?",
+  "t": "هل هو من شخصيات «عالم القصة»؟"
+ },
+ "7a9f26aea907": {
+  "en": "The name and the time say where they are",
+  "t": "الاسم والوقت يحدّدان مكانه"
+ },
+ "969274a44dd7": {
+  "en": "Tests that meet people at their hours, and one that keeps what isn’t published out",
+  "t": "اختبارات تلتقي بالناس في ساعاتهم، واختبار يُبقي ما لم يُنشر خارجًا"
+ },
+ "9c4a08fe9dd6": {
+  "en": "The profiles are the words of HusbandOutWorld, in every language that it has. What isn’t published yet is left out before the files come here.",
+  "t": "الملفات التعريفية بكلمات HusbandOutWorld، بكل لغة متوفرة فيه. وما لم يُنشر بعد يُستبعد قبل أن تصل الملفات إلى هنا."
+ },
+ "a263785a4a8f": {
+  "en": "Few people are out at night. Guards walk in groups, and each place has its own: the cities without guards of their own have those of Forway.",
+  "t": "قليل من الناس في الخارج ليلًا. يمشي الحراس في مجموعات، ولكل مكان حراسه: والمدن التي ليس لها حراس خاصون بها يحرسها حراس فورواي."
+ },
+ "aecc285547ad": {
+  "en": "their street and a number",
+  "t": "شارعه ورقم"
+ },
+ "c849d3214123": {
+  "en": "What happens in the novels stays shut until somebody opens it.",
+  "t": "ما يحدث في الروايات يبقى مغلقًا حتى يفتحه أحد."
+ },
+ "cb28d08f8167": {
+  "en": "The same second always finds the same people in the same places, and an empty street costs nothing.",
+  "t": "الثانية نفسها تجد دائمًا الناس أنفسهم في الأماكن نفسها، والشارع الخالي لا يكلّف شيئًا."
+ },
+ "df44ffc88309": {
+  "en": "The Atlas says who lives here",
+  "t": "الأطلس يحدّد من يعيش هنا"
+ },
+ "f295775fef69": {
+  "en": "Nobody is stored",
+  "t": "لا أحد يُخزَّن"
+ }
+}

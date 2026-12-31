@@ -43,6 +43,10 @@
   "en": "Sends about 1850 KB when you press it.",
   "t": "Envia cerca de 1850 KB quando você aperta."
  },
+ "5688abf39e89": {
+  "en": "Open it, or shut it",
+  "t": "Abrir ou fechar"
+ },
  "573dd2c2ed95": {
   "en": "Mouse",
   "t": "Mouse"
@@ -74,6 +78,14 @@
  "747bcc37b96a": {
   "en": "Walk through Vraki",
   "t": "Passeie por Vraki"
+ },
+ "7808c17fc12d": {
+  "en": "Open a door, or shut it",
+  "t": "Abrir ou fechar uma porta"
+ },
+ "7ace2505312e": {
+  "en": "Tap a door",
+  "t": "Tocar em uma porta"
  },
  "801c31f12382": {
   "en": "Menu <kbd class=\"with-keys\">Esc</kbd>",
@@ -114,6 +126,10 @@
  "b1e723223f72": {
   "en": "Down, on the Big Winga",
   "t": "Descer, no Big Winga"
+ },
+ "b2c7c0caa10a": {
+  "en": "U",
+  "t": "U"
  },
  "b9a0b9a60e28": {
   "en": "Look around: click the picture first",

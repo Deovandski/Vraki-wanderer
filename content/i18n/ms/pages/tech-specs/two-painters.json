@@ -1,0 +1,98 @@
+{
+ "02c856055c07": {
+  "en": "A picture, 200 lines high",
+  "t": "Sebuah gambar setinggi 200 baris"
+ },
+ "0b178981fd40": {
+  "en": "The town, the time and the weather",
+  "t": "Bandar, masa dan cuacanya"
+ },
+ "0eecd72f5150": {
+  "en": "only the squares near the camera",
+  "t": "hanya petak yang dekat dengan kamera"
+ },
+ "18b93bef5a23": {
+  "en": "Far away, one dot of the picture covers many tiles of a roof or stones of a street. It gets the mean of them all. With only one of them it would flicker when somebody turns around.",
+  "t": "Dari jauh, satu titik gambar meliputi banyak genting bumbung atau batu jalan. Titik itu mendapat purata semuanya. Dengan hanya satu daripadanya, ia akan berkelip apabila seseorang berpusing."
+ },
+ "18dd67894081": {
+  "en": "Vraki Wanderer · One scene, two painters",
+  "t": "Vraki Wanderer · Satu pemandangan, dua pelukis"
+ },
+ "3b2ac0a3a360": {
+  "en": "One key swaps them",
+  "t": "Satu kekunci untuk menukarnya"
+ },
+ "3ce421229ceb": {
+  "en": "The graphics card paints",
+  "t": "Kad grafik melukis"
+ },
+ "5f8b3cd77f95": {
+  "en": "A town is cut into squares of 64 metres. The engine builds the triangles of a square when somebody comes near and forgets them later.",
+  "t": "Sesebuah bandar dipotong menjadi petak 64 meter. Enjin membina segi tiga sesuatu petak apabila seseorang mendekat dan melupakannya kemudian."
+ },
+ "66193fd5a442": {
+  "en": "Pictures that the engine painted itself",
+  "t": "Gambar yang dilukis enjin sendiri"
+ },
+ "7bcc060f29e0": {
+  "en": "The ground has no triangles for its pattern. Both painters work out for each dot of the picture which stone, plank or blade of grass lies there. So that rule is written twice, once in Rust and once for the graphics card, and the two have to give the same picture.",
+  "t": "Corak tanahnya tiada segi tiga. Bagi setiap titik gambar, kedua-dua pelukis mengira batu, papan atau helai rumput mana yang terletak di situ. Jadi peraturan itu ditulis dua kali, sekali dalam Rust dan sekali untuk kad grafik, dan kedua-duanya mesti memberi gambar yang sama."
+ },
+ "7e593022cc60": {
+  "en": "Enlarged with hard pixels",
+  "t": "Dibesarkan dengan piksel tajam"
+ },
+ "905c90fb8861": {
+  "en": "The processor’s painter runs in every check, and paints the pictures for a pull request",
+  "t": "Pelukis pemproses berjalan dalam setiap pemeriksaan, dan melukis gambar untuk pull request"
+ },
+ "a112c8f4302e": {
+  "en": "The processor paints",
+  "t": "Pemproses melukis"
+ },
+ "a17ed7643045": {
+  "en": "A small picture with hard pixels",
+  "t": "Gambar kecil dengan piksel tajam"
+ },
+ "ba0152ae5353": {
+  "en": "Two painters",
+  "t": "Dua pelukis"
+ },
+ "c8c84479c901": {
+  "en": "Does the browser have WebGL 2?",
+  "t": "Adakah pelayar mempunyai WebGL 2?"
+ },
+ "dfc841d31d48": {
+  "en": "It is the pixel art look that Deovandski chose, and it is small enough for the processor to keep up.",
+  "t": "Itulah rupa seni piksel yang dipilih Deovandski, dan ia cukup kecil untuk pemproses mengikutinya."
+ },
+ "e0ee6dfe8b8c": {
+  "en": "With the debug screen open, C paints the same view with both and counts the dots that differ.",
+  "t": "Dengan skrin nyahpepijat terbuka, kekunci C melukis pandangan yang sama dengan kedua-duanya dan mengira titik yang berbeza."
+ },
+ "e2ae667866f0": {
+  "en": "From a town to a picture",
+  "t": "Daripada bandar ke gambar"
+ },
+ "e3a32594a201": {
+  "en": "A town",
+  "t": "Sebuah bandar"
+ },
+ "e623756ab3f1": {
+  "en": "The second one needs no graphics card. It paints pictures where the checks run, and nobody with an old browser meets a black page.",
+  "t": "Yang kedua tidak memerlukan kad grafik. Ia melukis gambar di tempat pemeriksaan dijalankan, dan tiada sesiapa dengan pelayar lama yang mendapat halaman hitam."
+ },
+ "e811b77f519e": {
+  "en": "Triangles, textures and light",
+  "t": "Segi tiga, tekstur dan cahaya"
+ },
+ "f3359043039f": {
+  "en": "If only one of them paints something wrong, the fault is in that painter. If both do, it is in the town.",
+  "t": "Jika hanya satu daripadanya melukis sesuatu dengan salah, kesilapannya ada pada pelukis itu. Jika kedua-duanya, kesilapannya ada pada bandar."
+ },
+ "fc54136e3379": {
+  "en": "Two painters behind one scene",
+  "t": "Dua pelukis di sebalik satu pemandangan"
+ }
+}

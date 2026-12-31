@@ -1,0 +1,110 @@
+{
+ "00297bcf162a": {
+  "en": "Files are read, and scripts are left alone. So a change in one repository can’t do anything in another.",
+  "t": "Les fichiers sont lus, et on ne touche pas aux scripts. Une modification dans un dépôt ne peut donc rien faire dans un autre."
+ },
+ "01ebeb448ce8": {
+  "en": "<code>docs/PIPELINE.md</code> lists what is still only in this engine, so that it can move to the Atlas.",
+  "t": "<code>docs/PIPELINE.md</code> liste ce qui n’existe encore que dans ce moteur, pour que cela puisse passer dans l’Atlas."
+ },
+ "0b049b53465f": {
+  "en": "Nothing to do",
+  "t": "Rien à faire"
+ },
+ "15ce1ae44a41": {
+  "en": "What the engine doesn’t know in a file, it leaves out, and the pull request says so. A file that it can’t understand at all is refused by name, with its line.",
+  "t": "Ce que le moteur ne connaît pas dans un fichier, il le laisse de côté, et la pull request le dit. Un fichier qu’il ne comprend pas du tout est refusé, avec son nom et la ligne en cause."
+ },
+ "25d3c7e39ddd": {
+  "en": "Can the engine read them all?",
+  "t": "Le moteur peut-il tous les lire ?"
+ },
+ "2995582a86cb": {
+  "en": "Vraki Wanderer · The daily copy",
+  "t": "Vraki Wanderer · La copie quotidienne"
+ },
+ "2b7e51f2bb3c": {
+  "en": "Stop, and say which file",
+  "t": "S’arrêter et dire quel fichier"
+ },
+ "2c45aaac25d3": {
+  "en": "Worked out afterwards",
+  "t": "Reconstitué après coup"
+ },
+ "2e0c3d0176ae": {
+  "en": "Every night at 3:39 AM in Chicago",
+  "t": "Chaque nuit à 3 h 39 à Chicago"
+ },
+ "415c630cff00": {
+  "en": "Nothing of the Atlas is ever run here",
+  "t": "Rien de l’Atlas n’est jamais exécuté ici"
+ },
+ "515c18e77fa1": {
+  "en": "Did anything change?",
+  "t": "Quelque chose a-t-il changé ?"
+ },
+ "5c8e261f4842": {
+  "en": "Raising a town",
+  "t": "Élever une ville"
+ },
+ "5f5211112276": {
+  "en": "Read every file with the engine’s own reader",
+  "t": "Lire chaque fichier avec le lecteur du moteur"
+ },
+ "66480e7334d0": {
+  "en": "Fetch Vraki Atlas",
+  "t": "Récupérer Vraki Atlas"
+ },
+ "6a8c29afa915": {
+  "en": "Deovandski, 2026-12-27: “this 3D render does not get in the way of the pipeline, but more like it's just another way to see the world”. A broken walk can’t hold up the Atlas or a game, because none of them reads anything from here.",
+  "t": "Deovandski, 2026-12-27 : « Ce rendu 3D ne gêne pas le pipeline, c’est plutôt juste une autre façon de voir le monde ». Une balade cassée ne peut bloquer ni l’Atlas ni un jeu, car aucun d’eux ne lit quoi que ce soit ici."
+ },
+ "6b6eeeb933e9": {
+  "en": "They all take the same version of the world.",
+  "t": "Ils prennent tous la même version du monde."
+ },
+ "846a7c94ff6f": {
+  "en": "How the newest maps get here every night, and what happens when one of them is broken.",
+  "t": "Comment les dernières cartes arrivent ici chaque nuit, et ce qui se passe quand l’une d’elles est cassée."
+ },
+ "85edac40e15b": {
+  "en": "Deovandski merges it, and the website follows",
+  "t": "Deovandski la fusionne, et le site suit"
+ },
+ "91cb1a09a2ac": {
+  "en": "The engine’s own reader, then every check that a pull request gets",
+  "t": "Le lecteur du moteur, puis toutes les vérifications d’une pull request"
+ },
+ "98ccf501d55e": {
+  "en": "The copy is never edited here. A wrong fact is changed in Vraki Atlas, and the next copy brings it.",
+  "t": "La copie n’est jamais modifiée ici. Un fait inexact est corrigé dans Vraki Atlas, et la copie suivante l’apporte."
+ },
+ "b2edf7f85736": {
+  "en": "Copy them",
+  "t": "Les copier"
+ },
+ "c2a4d35921de": {
+  "en": "Every repository copies at the same minute",
+  "t": "Tous les dépôts copient à la même minute"
+ },
+ "cca171d85f22": {
+  "en": "<code translate=\"no\">atlas/</code>, with the commit that it came from, and one pull request",
+  "t": "<code translate=\"no\">atlas/</code>, avec le commit dont il vient, et une pull request"
+ },
+ "d07e84e69d81": {
+  "en": "The files of Vraki Atlas that the engine knows by name",
+  "t": "Les fichiers de Vraki Atlas que le moteur connaît par leur nom"
+ },
+ "d34ca58336f7": {
+  "en": "Data flows one way",
+  "t": "Les données vont dans un seul sens"
+ },
+ "e826a4a1c92c": {
+  "en": "the website stays as it was",
+  "t": "le site reste comme il était"
+ },
+ "ed8af0c56945": {
+  "en": "One pull request",
+  "t": "Une pull request"
+ }
+}

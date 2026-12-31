@@ -3,6 +3,10 @@
   "en": "Work",
   "t": "काम"
  },
+ "00a5f5989ccf": {
+  "en": "Shut the door",
+  "t": "दरवाज़ा बंद करें"
+ },
  "00b7051632fd": {
   "en": "Share this page",
   "t": "यह पेज शेयर करें"
@@ -71,6 +75,10 @@
   "en": "Third Corner Hostel",
   "t": "तीसरा कोना हॉस्टल"
  },
+ "094090718404": {
+  "en": "Choice: ",
+  "t": "चुनाव:"
+ },
  "09972524c11e": {
   "en": "Previous photo",
   "t": "पिछली फ़ोटो"
@@ -131,6 +139,10 @@
   "en": "Hunter",
   "t": "शिकार"
  },
+ "14a628e6d319": {
+  "en": "Checked by",
+  "t": "जाँच कैसे होती है"
+ },
  "14e766384812": {
   "en": "Raising the town…",
   "t": "शहर खड़ा हो रहा है…"
@@ -163,9 +175,17 @@
   "en": "Stairs up to %",
   "t": "ऊपर की सीढ़ियाँ: %"
  },
+ "1c6674de397a": {
+  "en": "Reads",
+  "t": "क्या पढ़ता है"
+ },
  "1d2679929aeb": {
   "en": "Finger Cake Factory",
   "t": "फ़िंगर केक कारख़ाना"
+ },
+ "1dd6a17cb403": {
+  "en": "How it works",
+  "t": "यह कैसे काम करता है"
  },
  "1e0ecfbb6236": {
   "en": "Toy store",
@@ -178,6 +198,10 @@
  "1f52d275675f": {
   "en": "Glowing Harbor Inn",
   "t": "चमकता बंदरगाह सराय"
+ },
+ "21e2caea4476": {
+  "en": "Why",
+  "t": "क्यों"
  },
  "224dde66bb79": {
   "en": "hardworking",
@@ -258,6 +282,10 @@
  "35a7d3325a57": {
   "en": "Road",
   "t": "सड़क"
+ },
+ "366f8571aa10": {
+  "en": "Open the door",
+  "t": "दरवाज़ा खोलें"
  },
  "369ea1be6998": {
   "en": "Into the mountain: inside %",
@@ -350,6 +378,10 @@
  "53861851a146": {
   "en": "honest",
   "t": "ईमानदारी"
+ },
+ "5397e0583f14": {
+  "en": "Yes",
+  "t": "हाँ"
  },
  "5442e2b64fa0": {
   "en": "GitHub",
@@ -471,6 +503,10 @@
   "en": "loyal",
   "t": "वफ़ादारी"
  },
+ "68e2f22fd3a9": {
+  "en": "Tech Specs",
+  "t": "तकनीकी ब्योरा"
+ },
  "6b1a64839b70": {
   "en": "Halfway Inn",
   "t": "आधे रास्ते की सराय"
@@ -526,6 +562,10 @@
  "74a1104c5c84": {
   "en": "Hive View Hotel",
   "t": "छत्ता दर्शन होटल"
+ },
+ "74f39697ac32": {
+  "en": "Before",
+  "t": "पिछला"
  },
  "769b621b9929": {
   "en": "The 300kg Club",
@@ -594,6 +634,10 @@
  "815a95ad450d": {
   "en": "What you see, with a mark around the thing in the middle",
   "t": "जो आपको दिख रहा है, बीच की चीज़ के चारों ओर निशान के साथ"
+ },
+ "816c52fd2bdd": {
+  "en": "No",
+  "t": "नहीं"
  },
  "81b444533ae8": {
   "en": "Fruit and herb dryer",
@@ -755,9 +799,17 @@
   "en": "Moneylender",
   "t": "पैसा उधार देना"
  },
+ "9ad16284d58d": {
+  "en": "Other specs",
+  "t": "बाक़ी ब्योरे"
+ },
  "9af00c62c396": {
   "en": "OutBalls",
   "t": "आउटबॉल्स"
+ },
+ "9b1ff2c96b99": {
+  "en": "Writes",
+  "t": "क्या लिखता है"
  },
  "9b2c1e90d08f": {
   "en": "Tribe hut",
@@ -782,6 +834,10 @@
  "9fc1aa648fa1": {
   "en": "brave",
   "t": "बहादुरी"
+ },
+ "a0853da24ba2": {
+  "en": "Spec sheet",
+  "t": "ब्योरा-पत्र"
  },
  "a1a357330356": {
   "en": "Tailoring School",
@@ -871,6 +927,10 @@
   "en": "fickle",
   "t": "चंचलता"
  },
+ "ad086cf55b83": {
+  "en": "Read more",
+  "t": "और पढ़ें"
+ },
  "ad5d75607ae2": {
   "en": "One moment…",
   "t": "एक पल…"
@@ -878,6 +938,10 @@
  "ad84bba3aa06": {
   "en": "No Badge Hostel",
   "t": "बिना बैज हॉस्टल"
+ },
+ "adac69379a62": {
+  "en": "Code",
+  "t": "कोड"
  },
  "aeec0cd4350a": {
   "en": "Green Circle Hotel",
@@ -1002,6 +1066,10 @@
  "bc48045d19ea": {
   "en": "Sleepy Jona",
   "t": "ऊँघती जोना"
+ },
+ "bc981983e7f5": {
+  "en": "Next",
+  "t": "अगला"
  },
  "bd1cf21678f6": {
   "en": "Installed! Open it from your home screen or app list.",
@@ -1186,6 +1254,10 @@
  "da56f94abdfd": {
   "en": "Back to the walk <kbd class=\"with-keys\">Esc</kbd>",
   "t": "सैर पर लौटें <kbd class=\"with-keys\">Esc</kbd>"
+ },
+ "dc10b0d3ac89": {
+  "en": "Circle % on the road",
+  "t": "सड़क पर घेरा %"
  },
  "dc8745ba30be": {
   "en": "House",

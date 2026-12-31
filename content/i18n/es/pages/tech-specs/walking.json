@@ -1,0 +1,98 @@
+{
+ "00ef133ca786": {
+  "en": "Small steps that are always the same",
+  "t": "Pasos pequeños, siempre iguales"
+ },
+ "18dd76622712": {
+  "en": "Slide along it",
+  "t": "Deslizarse a lo largo"
+ },
+ "352c782d8570": {
+  "en": "Steps of 1/120 of a second",
+  "t": "Pasos de 1/120 de segundo"
+ },
+ "46c1085fe61e": {
+  "en": "A slow phone and a fast computer then walk the same way.",
+  "t": "Así, un teléfono lento y un ordenador rápido caminan igual."
+ },
+ "49b1d058a258": {
+  "en": "On a phone, the left thumb walks and the right one looks around.",
+  "t": "En un teléfono, el pulgar izquierdo camina y el derecho mira alrededor."
+ },
+ "4f9c67404f09": {
+  "en": "Is there something in the way?",
+  "t": "¿Hay algo en medio?"
+ },
+ "5059bcf80cfd": {
+  "en": "Vraki Wanderer · Walking, and riding a Big Winga",
+  "t": "Vraki Wanderer · Caminar y montar en un Big Winga"
+ },
+ "57508bb6798a": {
+  "en": "The clock moves on",
+  "t": "El reloj avanza"
+ },
+ "5b2e217ad84f": {
+  "en": "Every walk begins in Sanbi, by the fountain, in front of the castle. The map in the corner leads to any other place in one press, and the roads lead there on foot.",
+  "t": "Cada paseo empieza en Sanbi, junto a la fuente, delante del castillo. El mapa de la esquina lleva a cualquier otro lugar con una pulsación, y los caminos llevan allí a pie."
+ },
+ "76475a6a6b13": {
+  "en": "The walker doesn’t know what a town is",
+  "t": "El caminante no sabe qué es una ciudad"
+ },
+ "776d449ee1a3": {
+  "en": "The walker only asks three things of the ground: may one stand here, how high is it, and what is in the way?",
+  "t": "El caminante solo le pregunta tres cosas al suelo: ¿se puede estar aquí?, ¿a qué altura está? y ¿qué hay en medio?"
+ },
+ "864e33bbd5af": {
+  "en": "No Big Winga in buildings",
+  "t": "Ningún Big Winga en los edificios"
+ },
+ "96bdfdf14492": {
+  "en": "Keeps in the browser",
+  "t": "Guarda en el navegador"
+ },
+ "98912e7f1829": {
+  "en": "What a key press does",
+  "t": "Qué hace pulsar una tecla"
+ },
+ "a019864c52d3": {
+  "en": "A key, the mouse or a finger",
+  "t": "Una tecla, el ratón o un dedo"
+ },
+ "a23438791ef3": {
+  "en": "How high a roof is comes from the same triangles that are painted. So a Big Winga can’t fly through anything that one can see, and it can land on any roof.",
+  "t": "La altura de un tejado sale de los mismos triángulos que se pintan. Así, un Big Winga no puede atravesar nada que se vea, y puede posarse en cualquier tejado."
+ },
+ "b0681a946a11": {
+  "en": "Whether the debug screen and the list of keys are shown",
+  "t": "Si se muestran la pantalla de depuración y la lista de teclas"
+ },
+ "c15236e096d0": {
+  "en": "What one bumps into in the town, and how a Big Winga flies from the Atlas",
+  "t": "Con qué se choca en la ciudad, y cómo vuela un Big Winga, del Atlas"
+ },
+ "c1b43d24b7b2": {
+  "en": "Deovandski, 2026-12-27: “setup the engine to allow actually going outside the city and travel by wagon, foot, etc”. The land between the towns came later, and the walker stayed as it was.",
+  "t": "Deovandski, 2026-12-27: «preparar el motor para que se pueda salir de verdad de la ciudad y viajar en carreta, a pie, etc.». El campo entre las ciudades llegó después, y el caminante se quedó como estaba."
+ },
+ "c64ebd8a5c35": {
+  "en": "Deovandski, 2026-12-30: “make sure to not allow big winga inside of buildings”.",
+  "t": "Deovandski, 2026-12-30: «asegúrate de no permitir el Big Winga dentro de los edificios»."
+ },
+ "c754519414ad": {
+  "en": "<code translate=\"no\">cargo test -p walk</code>, and a walk through a few towns with the finished engine",
+  "t": "<code translate=\"no\">cargo test -p walk</code>, y un paseo por unas cuantas ciudades con el motor terminado"
+ },
+ "cf4d8a25151c": {
+  "en": "Go there",
+  "t": "Ir allí"
+ },
+ "ddf8d236b120": {
+  "en": "as many as the time that went by",
+  "t": "tantos como el tiempo que ha pasado"
+ },
+ "f4a50d11ae14": {
+  "en": "The next picture",
+  "t": "La siguiente imagen"
+ }
+}

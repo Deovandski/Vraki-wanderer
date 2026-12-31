@@ -1,0 +1,98 @@
+{
+ "00ef133ca786": {
+  "en": "Small steps that are always the same",
+  "t": "언제나 똑같은 작은 걸음"
+ },
+ "18dd76622712": {
+  "en": "Slide along it",
+  "t": "그것을 따라 미끄러진다"
+ },
+ "352c782d8570": {
+  "en": "Steps of 1/120 of a second",
+  "t": "1/120초씩의 걸음"
+ },
+ "46c1085fe61e": {
+  "en": "A slow phone and a fast computer then walk the same way.",
+  "t": "그러면 느린 휴대폰과 빠른 컴퓨터가 똑같이 걷습니다."
+ },
+ "49b1d058a258": {
+  "en": "On a phone, the left thumb walks and the right one looks around.",
+  "t": "휴대폰에서는 왼쪽 엄지로 걷고 오른쪽 엄지로 둘러봅니다."
+ },
+ "4f9c67404f09": {
+  "en": "Is there something in the way?",
+  "t": "앞을 막는 것이 있나요?"
+ },
+ "5059bcf80cfd": {
+  "en": "Vraki Wanderer · Walking, and riding a Big Winga",
+  "t": "Vraki Wanderer · 걷기, 그리고 빅 윙가 타기"
+ },
+ "57508bb6798a": {
+  "en": "The clock moves on",
+  "t": "시계가 나아간다"
+ },
+ "5b2e217ad84f": {
+  "en": "Every walk begins in Sanbi, by the fountain, in front of the castle. The map in the corner leads to any other place in one press, and the roads lead there on foot.",
+  "t": "모든 산책은 산비의 성 앞 분수 곁에서 시작합니다. 구석의 지도를 쓰면 한 번 눌러 다른 어느 곳으로든 갈 수 있고, 길을 따라 걸어서도 갈 수 있습니다."
+ },
+ "76475a6a6b13": {
+  "en": "The walker doesn’t know what a town is",
+  "t": "걷는 이는 도시가 무엇인지 모른다"
+ },
+ "776d449ee1a3": {
+  "en": "The walker only asks three things of the ground: may one stand here, how high is it, and what is in the way?",
+  "t": "걷는 이는 땅에 세 가지만 묻습니다. 여기 설 수 있는가, 높이는 얼마인가, 앞을 막는 것은 무엇인가."
+ },
+ "864e33bbd5af": {
+  "en": "No Big Winga in buildings",
+  "t": "건물 안에서는 빅 윙가를 탈 수 없다"
+ },
+ "96bdfdf14492": {
+  "en": "Keeps in the browser",
+  "t": "브라우저에 간직하는 것"
+ },
+ "98912e7f1829": {
+  "en": "What a key press does",
+  "t": "키를 누르면 일어나는 일"
+ },
+ "a019864c52d3": {
+  "en": "A key, the mouse or a finger",
+  "t": "키, 마우스 또는 손가락"
+ },
+ "a23438791ef3": {
+  "en": "How high a roof is comes from the same triangles that are painted. So a Big Winga can’t fly through anything that one can see, and it can land on any roof.",
+  "t": "지붕의 높이는 그려지는 것과 같은 삼각형에서 나옵니다. 그래서 빅 윙가는 눈에 보이는 것을 뚫고 날 수 없고, 어느 지붕에나 내려앉을 수 있습니다."
+ },
+ "b0681a946a11": {
+  "en": "Whether the debug screen and the list of keys are shown",
+  "t": "디버그 화면과 키 목록을 보여 줄지 여부"
+ },
+ "c15236e096d0": {
+  "en": "What one bumps into in the town, and how a Big Winga flies from the Atlas",
+  "t": "도시에서 부딪히는 것들, 그리고 Atlas에 있는 빅 윙가의 나는 방식"
+ },
+ "c1b43d24b7b2": {
+  "en": "Deovandski, 2026-12-27: “setup the engine to allow actually going outside the city and travel by wagon, foot, etc”. The land between the towns came later, and the walker stayed as it was.",
+  "t": "Deovandski, 2026-12-27: “실제로 도시 밖으로 나가 마차나 도보 등으로 여행할 수 있도록 엔진을 준비해 두자.” 도시 사이의 땅은 나중에 생겼고, 걷는 이는 그대로 남았습니다."
+ },
+ "c64ebd8a5c35": {
+  "en": "Deovandski, 2026-12-30: “make sure to not allow big winga inside of buildings”.",
+  "t": "Deovandski, 2026-12-30: “건물 안에서는 빅 윙가를 꼭 막아 두자.”"
+ },
+ "c754519414ad": {
+  "en": "<code translate=\"no\">cargo test -p walk</code>, and a walk through a few towns with the finished engine",
+  "t": "<code translate=\"no\">cargo test -p walk</code>, 그리고 완성된 엔진으로 도시 몇 곳을 걷는 산책"
+ },
+ "cf4d8a25151c": {
+  "en": "Go there",
+  "t": "그곳으로 간다"
+ },
+ "ddf8d236b120": {
+  "en": "as many as the time that went by",
+  "t": "흘러간 시간만큼"
+ },
+ "f4a50d11ae14": {
+  "en": "The next picture",
+  "t": "다음 그림"
+ }
+}

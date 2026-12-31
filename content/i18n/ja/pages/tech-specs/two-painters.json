@@ -1,0 +1,98 @@
+{
+ "02c856055c07": {
+  "en": "A picture, 200 lines high",
+  "t": "高さ 200 行の絵"
+ },
+ "0b178981fd40": {
+  "en": "The town, the time and the weather",
+  "t": "町、時刻、天気"
+ },
+ "0eecd72f5150": {
+  "en": "only the squares near the camera",
+  "t": "カメラに近い区画だけ"
+ },
+ "18b93bef5a23": {
+  "en": "Far away, one dot of the picture covers many tiles of a roof or stones of a street. It gets the mean of them all. With only one of them it would flicker when somebody turns around.",
+  "t": "遠くでは、絵の点ひとつが屋根のたくさんの瓦や、通りのたくさんの石に重なります。その点は全部の平均の色になります。ひとつだけを選ぶと、向きを変えたときにちらついてしまいます。"
+ },
+ "18dd67894081": {
+  "en": "Vraki Wanderer · One scene, two painters",
+  "t": "Vraki Wanderer · ひとつの場面、二人の絵描き"
+ },
+ "3b2ac0a3a360": {
+  "en": "One key swaps them",
+  "t": "キーひとつで入れ替わる"
+ },
+ "3ce421229ceb": {
+  "en": "The graphics card paints",
+  "t": "グラフィックカードが描く"
+ },
+ "5f8b3cd77f95": {
+  "en": "A town is cut into squares of 64 metres. The engine builds the triangles of a square when somebody comes near and forgets them later.",
+  "t": "町は 64 メートル四方の区画に分かれています。エンジンは、誰かが近づくとその区画の三角形を作り、あとで忘れます。"
+ },
+ "66193fd5a442": {
+  "en": "Pictures that the engine painted itself",
+  "t": "エンジンが自分で描いた絵"
+ },
+ "7bcc060f29e0": {
+  "en": "The ground has no triangles for its pattern. Both painters work out for each dot of the picture which stone, plank or blade of grass lies there. So that rule is written twice, once in Rust and once for the graphics card, and the two have to give the same picture.",
+  "t": "地面の模様には三角形がありません。絵の点のひとつひとつについて、そこにあるのがどの石か、どの板か、どの草の葉かを、二人の絵描きがそれぞれ計算します。そのため、この規則は Rust とグラフィックカード用に二度書いてあり、どちらも同じ絵にならなければなりません。"
+ },
+ "7e593022cc60": {
+  "en": "Enlarged with hard pixels",
+  "t": "くっきりしたドットのまま拡大"
+ },
+ "905c90fb8861": {
+  "en": "The processor’s painter runs in every check, and paints the pictures for a pull request",
+  "t": "プロセッサーの絵描きはすべての確認で動き、プルリクエスト用の絵を描きます"
+ },
+ "a112c8f4302e": {
+  "en": "The processor paints",
+  "t": "プロセッサーが描く"
+ },
+ "a17ed7643045": {
+  "en": "A small picture with hard pixels",
+  "t": "くっきりしたドットの小さな絵"
+ },
+ "ba0152ae5353": {
+  "en": "Two painters",
+  "t": "二人の絵描き"
+ },
+ "c8c84479c901": {
+  "en": "Does the browser have WebGL 2?",
+  "t": "ブラウザに WebGL 2 はある？"
+ },
+ "dfc841d31d48": {
+  "en": "It is the pixel art look that Deovandski chose, and it is small enough for the processor to keep up.",
+  "t": "Deovandski が選んだドット絵の見た目です。プロセッサーでも追いつける小ささでもあります。"
+ },
+ "e0ee6dfe8b8c": {
+  "en": "With the debug screen open, C paints the same view with both and counts the dots that differ.",
+  "t": "デバッグ画面を開いて C を押すと、同じ眺めを二人の絵描きが描き、違っている点の数を数えます。"
+ },
+ "e2ae667866f0": {
+  "en": "From a town to a picture",
+  "t": "町から絵へ"
+ },
+ "e3a32594a201": {
+  "en": "A town",
+  "t": "町"
+ },
+ "e623756ab3f1": {
+  "en": "The second one needs no graphics card. It paints pictures where the checks run, and nobody with an old browser meets a black page.",
+  "t": "二人目にはグラフィックカードがいりません。確認を行う場所で絵を描き、古いブラウザの人も真っ黒なページを見ずに済みます。"
+ },
+ "e811b77f519e": {
+  "en": "Triangles, textures and light",
+  "t": "三角形、テクスチャ、光"
+ },
+ "f3359043039f": {
+  "en": "If only one of them paints something wrong, the fault is in that painter. If both do, it is in the town.",
+  "t": "一方だけがおかしな絵を描くなら、原因はその絵描きにあります。両方ともおかしければ、原因は町にあります。"
+ },
+ "fc54136e3379": {
+  "en": "Two painters behind one scene",
+  "t": "ひとつの場面の裏に二人の絵描き"
+ }
+}

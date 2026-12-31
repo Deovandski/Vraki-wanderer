@@ -1,0 +1,98 @@
+{
+ "00ef133ca786": {
+  "en": "Small steps that are always the same",
+  "t": "Piccoli passi sempre uguali"
+ },
+ "18dd76622712": {
+  "en": "Slide along it",
+  "t": "Scivolarci accanto"
+ },
+ "352c782d8570": {
+  "en": "Steps of 1/120 of a second",
+  "t": "Passi di 1/120 di secondo"
+ },
+ "46c1085fe61e": {
+  "en": "A slow phone and a fast computer then walk the same way.",
+  "t": "Così un telefono lento e un computer veloce camminano allo stesso modo."
+ },
+ "49b1d058a258": {
+  "en": "On a phone, the left thumb walks and the right one looks around.",
+  "t": "Sul telefono, il pollice sinistro cammina e il destro si guarda intorno."
+ },
+ "4f9c67404f09": {
+  "en": "Is there something in the way?",
+  "t": "C'è qualcosa in mezzo?"
+ },
+ "5059bcf80cfd": {
+  "en": "Vraki Wanderer · Walking, and riding a Big Winga",
+  "t": "Vraki Wanderer · Camminare, e cavalcare un Big Winga"
+ },
+ "57508bb6798a": {
+  "en": "The clock moves on",
+  "t": "L'orologio va avanti"
+ },
+ "5b2e217ad84f": {
+  "en": "Every walk begins in Sanbi, by the fountain, in front of the castle. The map in the corner leads to any other place in one press, and the roads lead there on foot.",
+  "t": "Ogni passeggiata comincia a Sanbi, accanto alla fontana, davanti al castello. La mappa nell'angolo porta in qualsiasi altro luogo con un solo tocco, e le strade ci portano a piedi."
+ },
+ "76475a6a6b13": {
+  "en": "The walker doesn’t know what a town is",
+  "t": "Chi cammina non sa che cosa sia una città"
+ },
+ "776d449ee1a3": {
+  "en": "The walker only asks three things of the ground: may one stand here, how high is it, and what is in the way?",
+  "t": "Chi cammina chiede solo tre cose al terreno: si può stare qui, a che altezza è, e che cosa c'è in mezzo?"
+ },
+ "864e33bbd5af": {
+  "en": "No Big Winga in buildings",
+  "t": "Nessun Big Winga negli edifici"
+ },
+ "96bdfdf14492": {
+  "en": "Keeps in the browser",
+  "t": "Conserva nel browser"
+ },
+ "98912e7f1829": {
+  "en": "What a key press does",
+  "t": "Che cosa fa la pressione di un tasto"
+ },
+ "a019864c52d3": {
+  "en": "A key, the mouse or a finger",
+  "t": "Un tasto, il mouse o un dito"
+ },
+ "a23438791ef3": {
+  "en": "How high a roof is comes from the same triangles that are painted. So a Big Winga can’t fly through anything that one can see, and it can land on any roof.",
+  "t": "L'altezza di un tetto viene dagli stessi triangoli che vengono dipinti. Così un Big Winga non può attraversare nulla che si veda, e può atterrare su qualsiasi tetto."
+ },
+ "b0681a946a11": {
+  "en": "Whether the debug screen and the list of keys are shown",
+  "t": "Se la schermata di debug e l'elenco dei tasti sono visibili"
+ },
+ "c15236e096d0": {
+  "en": "What one bumps into in the town, and how a Big Winga flies from the Atlas",
+  "t": "Che cosa si urta in città, e come vola un Big Winga, dall'Atlas"
+ },
+ "c1b43d24b7b2": {
+  "en": "Deovandski, 2026-12-27: “setup the engine to allow actually going outside the city and travel by wagon, foot, etc”. The land between the towns came later, and the walker stayed as it was.",
+  "t": "Deovandski, 2026-12-27: «preparare il motore in modo da permettere di uscire davvero dalla città e viaggiare con il carro, a piedi, ecc.». La campagna tra le città è arrivata dopo, e chi cammina è rimasto com'era."
+ },
+ "c64ebd8a5c35": {
+  "en": "Deovandski, 2026-12-30: “make sure to not allow big winga inside of buildings”.",
+  "t": "Deovandski, 2026-12-30: «assicurati di non permettere il Big Winga dentro gli edifici»."
+ },
+ "c754519414ad": {
+  "en": "<code translate=\"no\">cargo test -p walk</code>, and a walk through a few towns with the finished engine",
+  "t": "<code translate=\"no\">cargo test -p walk</code>, e una passeggiata in alcune città con il motore finito"
+ },
+ "cf4d8a25151c": {
+  "en": "Go there",
+  "t": "Andare lì"
+ },
+ "ddf8d236b120": {
+  "en": "as many as the time that went by",
+  "t": "tanti quanto il tempo trascorso"
+ },
+ "f4a50d11ae14": {
+  "en": "The next picture",
+  "t": "L'immagine successiva"
+ }
+}

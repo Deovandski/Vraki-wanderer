@@ -1,0 +1,110 @@
+{
+ "0335e2de745a": {
+  "en": "<strong>The towns and the land:</strong> each town is raised, and so is the country around it. A check looks for houses in the water, for doors without a free side, and for places that one can’t walk to.",
+  "t": "<strong>Các thành phố và vùng đất:</strong> từng thành phố được dựng lên, cùng với vùng đất quanh nó. Một bước kiểm tra sẽ tìm những ngôi nhà nằm trong nước, những cánh cửa không có mặt nào thoáng, và những nơi không thể đi bộ đến."
+ },
+ "04f132f276bf": {
+  "en": "A pull request",
+  "t": "Một pull request"
+ },
+ "06a213204f22": {
+  "en": "The checks need no browser",
+  "t": "Việc kiểm tra không cần trình duyệt"
+ },
+ "097230f60a70": {
+  "en": "<strong>No photo with a location</strong> can be merged, and neither can a key or a password.",
+  "t": "<strong>Không ảnh nào có kèm vị trí</strong> được phép hợp nhất, và khóa hay mật khẩu cũng vậy."
+ },
+ "097ed23ecede": {
+  "en": "What happens between a change and the live website.",
+  "t": "Điều gì diễn ra từ lúc có một thay đổi đến khi nó lên trang web."
+ },
+ "0d2ff9e9baf6": {
+  "en": "The engine runs on the command line with the same code as on the website. So a machine without a screen can walk through every town.",
+  "t": "Engine chạy trên dòng lệnh với đúng mã như trên trang web. Nhờ vậy, một máy không có màn hình vẫn đi qua được mọi thành phố."
+ },
+ "12220cd987ab": {
+  "en": "The website is built",
+  "t": "Trang web được tạo ra"
+ },
+ "27f442e579c4": {
+  "en": "Vraki Wanderer · Checking and publishing",
+  "t": "Vraki Wanderer · Kiểm tra và xuất bản"
+ },
+ "2ed6f9ba6df0": {
+  "en": "From a change to the website",
+  "t": "Từ một thay đổi đến trang web"
+ },
+ "36f800782dd2": {
+  "en": "This website",
+  "t": "Trang web này"
+ },
+ "3e31d7ec81ab": {
+  "en": "GitHub Actions, on every pull request",
+  "t": "GitHub Actions, với mỗi pull request"
+ },
+ "432590330f68": {
+  "en": "and the finished engine walks in it",
+  "t": "và engine hoàn chỉnh dạo bước trong đó"
+ },
+ "602c96b70232": {
+  "en": "Checking and publishing",
+  "t": "Kiểm tra và xuất bản"
+ },
+ "65459f9caf4c": {
+  "en": "Every town is raised and walked through",
+  "t": "Mọi thành phố được dựng lên và đi qua một lượt"
+ },
+ "6acdd2356f6d": {
+  "en": "The debug screen and the findings",
+  "t": "Màn hình gỡ lỗi và các phát hiện"
+ },
+ "714d96c1d9f7": {
+  "en": "The compiler then rules out a whole family of faults, and nobody has to look for them.",
+  "t": "Khi đó trình biên dịch loại bỏ cả một họ lỗi, và không ai phải đi tìm chúng."
+ },
+ "880cc36851be": {
+  "en": "<strong>The website:</strong> the types are checked, every page is built in every language, and each page has a budget for what a visitor downloads.",
+  "t": "<strong>Trang web:</strong> các kiểu dữ liệu được kiểm tra, mọi trang được tạo bằng mọi ngôn ngữ, và mỗi trang có một hạn mức cho lượng dữ liệu mà khách phải tải về."
+ },
+ "a68ff2d77fbb": {
+  "en": "<code translate=\"no\">_site/</code>, which goes to GitHub Pages, and pictures of six towns for whoever reviews",
+  "t": "<code translate=\"no\">_site/</code>, được đưa lên GitHub Pages, và hình của sáu thành phố cho người xem xét"
+ },
+ "a8633377a0fc": {
+  "en": "Unsafe Rust is forbidden",
+  "t": "Cấm Rust không an toàn"
+ },
+ "c579377848d2": {
+  "en": "Merged and published",
+  "t": "Hợp nhất và xuất bản"
+ },
+ "e1cb049a8291": {
+  "en": "<strong>The engine:</strong> its layout, the strictest hints of the Rust compiler, and all its tests. The programs for the graphics card are compiled too.",
+  "t": "<strong>Engine:</strong> cách trình bày mã, những gợi ý nghiêm ngặt nhất của trình biên dịch Rust, và mọi bài kiểm thử. Các chương trình cho card đồ họa cũng được biên dịch."
+ },
+ "eeaeb0d7548a": {
+  "en": "Back to work",
+  "t": "Quay lại làm tiếp"
+ },
+ "f365474e5f0b": {
+  "en": "The repository",
+  "t": "Kho mã"
+ },
+ "f8db199dc4fc": {
+  "en": "Every change is a pull request",
+  "t": "Mọi thay đổi đều là một pull request"
+ },
+ "fa00358ca5ca": {
+  "en": "All green, and Deovandski agrees?",
+  "t": "Tất cả đều xanh, và Deovandski đồng ý?"
+ },
+ "fcbc26470444": {
+  "en": "The tests of the engine",
+  "t": "Các bài kiểm thử của engine"
+ },
+ "ff570a0ebec6": {
+  "en": "Deovandski, 2026-12-27: “you should always do pull requests. I can override the pull requests but basically I use them for crosscheck”.",
+  "t": "Deovandski, 2026-12-27: “lúc nào bạn cũng nên tạo pull request. Tôi có thể bỏ qua chúng, nhưng về cơ bản tôi dùng chúng để kiểm tra chéo”."
+ }
+}

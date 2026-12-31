@@ -1,0 +1,90 @@
+{
+ "16d3169e4977": {
+  "en": "The language, the text size, a few choices of the walk, and the pages that were visited, for when there is no connection",
+  "t": "언어, 글자 크기, 산책의 몇 가지 선택, 그리고 연결이 없을 때를 위한 방문했던 페이지들"
+ },
+ "20b0f7844191": {
+  "en": "The walk is a page like any other. Its engine is fetched only when that page opens, so the rest of the website stays light.",
+  "t": "산책도 다른 페이지와 똑같은 페이지입니다. 엔진은 그 페이지를 열 때만 가져오므로 웹사이트의 나머지는 가볍게 남습니다."
+ },
+ "246ea1f9a90a": {
+  "en": "A page in English",
+  "t": "영어 페이지"
+ },
+ "2573cc19b2d5": {
+  "en": "The type check finds a mistake before a page breaks. The whole discussion is in <code translate=\"no\">docs/ARCHITECTURE.md</code>.",
+  "t": "페이지가 망가지기 전에 타입 확인이 잘못을 찾아냅니다. 논의 전체는 <code translate=\"no\">docs/ARCHITECTURE.md</code>에 있습니다."
+ },
+ "2bc966fe99d1": {
+  "en": "Cut into sentences and headings",
+  "t": "문장과 제목으로 자른다"
+ },
+ "2f938f46cdb7": {
+  "en": "A sentence that doesn’t change is never translated twice. When the English changes, only that sentence shows in English until it has a new translation.",
+  "t": "바뀌지 않은 문장은 절대 두 번 번역하지 않습니다. 영어가 바뀌면 새 번역이 나올 때까지 그 문장만 영어로 보입니다."
+ },
+ "377f415dafbf": {
+  "en": "Use it",
+  "t": "번역을 쓴다"
+ },
+ "3b50aad9dd12": {
+  "en": "GitHub Pages",
+  "t": "GitHub Pages"
+ },
+ "3f42a45fbc21": {
+  "en": "A copy of the page for each language",
+  "t": "언어마다 페이지 사본 하나"
+ },
+ "4610fa592653": {
+  "en": "What the site remembers stays in the visitor’s own browser.",
+  "t": "사이트가 기억하는 것은 방문자 자신의 브라우저에 머뭅니다."
+ },
+ "483d1d1a68ab": {
+  "en": "Vraki Wanderer · This website",
+  "t": "Vraki Wanderer · 이 웹사이트"
+ },
+ "49c0dfde4d29": {
+  "en": "There is no server and no database. Whatever a page shows was built beforehand or is worked out in the browser.",
+  "t": "서버도 데이터베이스도 없습니다. 페이지에 보이는 것은 모두 미리 만들어 두었거나 브라우저에서 계산한 것입니다."
+ },
+ "5066a07ecc25": {
+  "en": "A page then opens at once in any language, and nothing that a visitor reads goes to a translation service.",
+  "t": "그러면 페이지가 어떤 언어로든 바로 열리고, 방문자가 읽는 것이 번역 서비스로 가는 일도 없습니다."
+ },
+ "63a9683a91d6": {
+  "en": "From one English page to every language",
+  "t": "영어 페이지 하나에서 모든 언어로"
+ },
+ "7537b8ff0e3f": {
+  "en": "Leave it in English",
+  "t": "영어로 둔다"
+ },
+ "9610eab0364e": {
+  "en": "Translations are written ahead of time",
+  "t": "번역은 미리 써 둔다"
+ },
+ "9c9961994792": {
+  "en": "No cookies, no analytics and no ads",
+  "t": "쿠키도, 분석도, 광고도 없다"
+ },
+ "b67c194d9575": {
+  "en": "Plain files, a Markdown copy of each page, and a list of them for AI tools",
+  "t": "평범한 파일, 페이지마다의 Markdown 사본, 그리고 AI 도구를 위한 그 목록"
+ },
+ "bd33f6d4f40c": {
+  "en": "Astro and TypeScript",
+  "t": "Astro와 TypeScript"
+ },
+ "cdfb6c888f8a": {
+  "en": "<code translate=\"no\">src/</code> and <code translate=\"no\">content/i18n/</code>",
+  "t": "<code translate=\"no\">src/</code>와 <code translate=\"no\">content/i18n/</code>"
+ },
+ "ebbffbd4100d": {
+  "en": "Is there a translation?",
+  "t": "번역이 있나요?"
+ },
+ "fd2ccead310d": {
+  "en": "<code translate=\"no\">npm run check</code>, <code translate=\"no\">npm run build</code> and <code translate=\"no\">npm run perf</code>",
+  "t": "<code translate=\"no\">npm run check</code>, <code translate=\"no\">npm run build</code>, <code translate=\"no\">npm run perf</code>"
+ }
+}

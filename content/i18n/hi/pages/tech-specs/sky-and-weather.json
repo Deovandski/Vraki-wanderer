@@ -1,0 +1,106 @@
+{
+ "096b74e5f3b4": {
+  "en": "The weather is the Atlas's, worked out again here",
+  "t": "मौसम Atlas का है, यहाँ फिर से निकाला हुआ"
+ },
+ "0ad963a13d2e": {
+  "en": "The season, and the snow of the last five days",
+  "t": "ऋतु, और पिछले पाँच दिनों की बर्फ़"
+ },
+ "168ad84e3544": {
+  "en": "The weather of that day",
+  "t": "उस दिन का मौसम"
+ },
+ "31dd1a753ddf": {
+  "en": "Flashes can harm people with photosensitive epilepsy.",
+  "t": "तेज़ चमक प्रकाश-संवेदी मिर्गी वाले लोगों को नुक़सान पहुँचा सकती है।"
+ },
+ "3c8cc08bd6ce": {
+  "en": "A storm in Sanbi",
+  "t": "सनबी में तूफ़ान"
+ },
+ "3f7d3153068c": {
+  "en": "Deovandski, 2026-12-26: “That way the weather is going to be the same for all games on all those days”.",
+  "t": "Deovandski, 2026-12-26: “इस तरह उन सभी दिनों में सभी गेम का मौसम एक जैसा रहेगा”।"
+ },
+ "4f2a16847e28": {
+  "en": "Deovandski, 2026-12-27: “the night color of the sky is not matching the actual moon color in the story”. The moon of Vraki is green.",
+  "t": "Deovandski, 2026-12-27: “रात के आसमान का रंग कहानी के चाँद के असली रंग से मेल नहीं खाता”। व्राकी का चाँद हरा है।"
+ },
+ "533ebcaa81f7": {
+  "en": "Snow lies where the weather of the last days left it. Trees turn one kind after the other, so a wood changes tree by tree.",
+  "t": "बर्फ़ वहीं पड़ी रहती है जहाँ पिछले दिनों के मौसम ने उसे छोड़ा। पेड़ एक-एक क़िस्म करके रंग बदलते हैं, इसलिए जंगल पेड़-दर-पेड़ बदलता है।"
+ },
+ "5df6ca23a1a7": {
+  "en": "Nights are green",
+  "t": "रातें हरी हैं"
+ },
+ "5ffda3c42c48": {
+  "en": "The sky is the Atlas's",
+  "t": "आसमान Atlas का है"
+ },
+ "6aad7135f217": {
+  "en": "What the sky looks like right now",
+  "t": "अभी आसमान कैसा दिखता है"
+ },
+ "7bbecabd04cb": {
+  "en": "Vraki Wanderer · Sky, weather and seasons",
+  "t": "Vraki Wanderer · आसमान, मौसम और ऋतुएँ"
+ },
+ "7f5d20fbf5dd": {
+  "en": "The Atlas’s worked examples: 400 for the weather and the wind, and 180 for the seasons",
+  "t": "Atlas के हल किए हुए उदाहरण: मौसम और हवा के लिए 400, और ऋतुओं के लिए 180"
+ },
+ "808723e82b69": {
+  "en": "The date decides the weather",
+  "t": "मौसम तारीख़ तय करती है"
+ },
+ "84c324d2ffe2": {
+  "en": "The sun rises earlier in the east and later in the west, and a full moon makes a brighter night than none. In a storm the lamps are lit by day.",
+  "t": "सूरज पूरब में पहले और पश्चिम में देर से उगता है, और पूरे चाँद की रात बिना चाँद की रात से ज़्यादा रोशन होती है। तूफ़ान में लैंप दिन में भी जलते हैं।"
+ },
+ "a194895cf12d": {
+  "en": "from the date alone",
+  "t": "सिर्फ़ तारीख़ से"
+ },
+ "a4e953535c0f": {
+  "en": "Where the sun and the moon stand",
+  "t": "सूरज और चाँद कहाँ हैं"
+ },
+ "a88cf5c463b8": {
+  "en": "Storing the weather is what the Atlas avoids, and running the Atlas’s own code here would go against the one way that data flows. The examples prove that both give the same.",
+  "t": "मौसम को सहेजना वही है जिससे Atlas बचता है, और Atlas का अपना कोड यहाँ चलाना डेटा के एक ही दिशा में बहने के ख़िलाफ़ होता। उदाहरण साबित करते हैं कि दोनों का नतीजा एक है।"
+ },
+ "af05f7b29e04": {
+  "en": "A day, an hour and a town",
+  "t": "एक दिन, एक घंटा और एक शहर"
+ },
+ "bd0200a6bd47": {
+  "en": "The steps are written again in Rust",
+  "t": "चरण Rust में फिर से लिखे गए हैं"
+ },
+ "c49349e5ef95": {
+  "en": "The colours of light, haze and lamps",
+  "t": "रोशनी, धुंध और लैंपों के रंग"
+ },
+ "d309d2c17233": {
+  "en": "Both painters use them",
+  "t": "दोनों चित्रकार इन्हें इस्तेमाल करते हैं"
+ },
+ "d8dcab496cee": {
+  "en": "<code translate=\"no\">daylight/</code>, <code translate=\"no\">weather/</code> and <code translate=\"no\">seasons/</code> of the Atlas",
+  "t": "Atlas के <code translate=\"no\">daylight/</code>, <code translate=\"no\">weather/</code> और <code translate=\"no\">seasons/</code>"
+ },
+ "e5e3a3b81c57": {
+  "en": "There is no lightning",
+  "t": "बिजली नहीं चमकती"
+ },
+ "ef41c9cac98a": {
+  "en": "The seasons are the Atlas's, with its days, its snow and its colours",
+  "t": "ऋतुएँ Atlas की हैं, उसके दिनों, उसकी बर्फ़ और उसके रंगों के साथ"
+ },
+ "fd0b340481b5": {
+  "en": "A visit begins on the day of Vraki’s calendar beside today’s, in the year 1039 A.G. The watch in the corner is the Time Keeper of HusbandOutWorld.",
+  "t": "सैर व्राकी के पंचांग के उस दिन शुरू होती है जो आज के दिन के बराबर है, साल 1039 A.G. में। कोने की घड़ी HusbandOutWorld का समयपाल है।"
+ }
+}

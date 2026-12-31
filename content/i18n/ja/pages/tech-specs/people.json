@@ -1,0 +1,90 @@
+{
+ "17e6a605cfb7": {
+  "en": "Somebody in the crowd",
+  "t": "人混みの中のひとり"
+ },
+ "1964aa3f323a": {
+  "en": "The town and the time",
+  "t": "町と時刻"
+ },
+ "1f55bd940e62": {
+  "en": "Everybody has a name",
+  "t": "誰にでも名前がある"
+ },
+ "205186a5816f": {
+  "en": "Deovandski, 2026-12-30: “Allow the player to see those names and click to interact to see their profile.”",
+  "t": "Deovandski、2026-12-30：「プレイヤーにその名前が見えて、クリックしてやり取りするとプロフィールが見られるようにしよう」"
+ },
+ "20e3507c9ef0": {
+  "en": "Spoilers are closed at first",
+  "t": "ネタバレは最初は閉じておく"
+ },
+ "21996df2c6b2": {
+  "en": "Their name, and a profile to open",
+  "t": "名前と、開けるプロフィール"
+ },
+ "2d595ed623df": {
+  "en": "Who is in the street right now",
+  "t": "今、通りにいるのは誰か"
+ },
+ "30afdc0f9a35": {
+  "en": "Names, and a profile on a click",
+  "t": "名前と、クリックで開くプロフィール"
+ },
+ "312df6edfc37": {
+  "en": "their race, their clothes, their guards",
+  "t": "種族、服装、衛兵"
+ },
+ "547a3c615485": {
+  "en": "<code translate=\"no\">models/made/folk.json</code>, <code translate=\"no\">models/made/roster.json</code> and <code translate=\"no\">people/profiles/</code> of the Atlas",
+  "t": "Atlas の <code translate=\"no\">models/made/folk.json</code>、<code translate=\"no\">models/made/roster.json</code>、<code translate=\"no\">people/profiles/</code>"
+ },
+ "64c3ac8e45a2": {
+  "en": "The people of the World Lore stand where the Atlas has them, at the hours that it gives. The king of Sanbi is in his office by day and in his living room in the evening.",
+  "t": "世界観の人々は、Atlas が決めた場所に、Atlas が示す時間に立っています。サンビの王は、昼は執務室に、夕方は居間にいます。"
+ },
+ "7128735a1752": {
+  "en": "Vraki Wanderer · People and their profiles",
+  "t": "Vraki Wanderer · 人々とそのプロフィール"
+ },
+ "7450fb61a68f": {
+  "en": "Is it somebody from the World Lore?",
+  "t": "世界観に出てくる人？"
+ },
+ "7a9f26aea907": {
+  "en": "The name and the time say where they are",
+  "t": "名前と時刻で居場所が決まる"
+ },
+ "969274a44dd7": {
+  "en": "Tests that meet people at their hours, and one that keeps what isn’t published out",
+  "t": "人々にその時間に会うテストと、未発表のものを外に出さないためのテスト"
+ },
+ "9c4a08fe9dd6": {
+  "en": "The profiles are the words of HusbandOutWorld, in every language that it has. What isn’t published yet is left out before the files come here.",
+  "t": "プロフィールは HusbandOutWorld の文章そのもので、HusbandOutWorld にあるすべての言語で読めます。まだ発表されていないものは、ファイルがここへ来る前に外してあります。"
+ },
+ "a263785a4a8f": {
+  "en": "Few people are out at night. Guards walk in groups, and each place has its own: the cities without guards of their own have those of Forway.",
+  "t": "夜は外に出ている人がわずかです。衛兵は組になって歩き、場所ごとに自分たちの衛兵がいます。自前の衛兵がいない都市には、フォーウェイの衛兵がいます。"
+ },
+ "aecc285547ad": {
+  "en": "their street and a number",
+  "t": "通りと番号"
+ },
+ "c849d3214123": {
+  "en": "What happens in the novels stays shut until somebody opens it.",
+  "t": "小説での出来事は、誰かが開くまで閉じたままです。"
+ },
+ "cb28d08f8167": {
+  "en": "The same second always finds the same people in the same places, and an empty street costs nothing.",
+  "t": "同じ秒なら、いつも同じ人が同じ場所にいます。誰もいない通りには何の手間もかかりません。"
+ },
+ "df44ffc88309": {
+  "en": "The Atlas says who lives here",
+  "t": "誰が住んでいるかは Atlas が示す"
+ },
+ "f295775fef69": {
+  "en": "Nobody is stored",
+  "t": "誰も保存されていない"
+ }
+}

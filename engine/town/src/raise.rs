@@ -1699,7 +1699,10 @@ impl Raising<'_> {
                 let at = self.plan.terraces.as_ref().map_or(at, |t| t.edge(at));
                 let (turn, v) = self.facing(at);
                 push(self, Stand::Arch, at, 9.0, 1.8, turn, 7.0);
-                self.ballista(at, turn, source);
+                // Another arch, such as the one of Freeish's Crossroads, has no ballista.
+                if id.contains("cliff") {
+                    self.ballista(at, turn, source);
+                }
                 [at[0] + v[0] * 4.0, at[1] + v[1] * 4.0]
             }
             Place::Mill => {

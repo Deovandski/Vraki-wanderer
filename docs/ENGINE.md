@@ -162,6 +162,8 @@ Aldemeri, Cruro, Endlessboil, Fuhrair and Hifuna are a landmark or two in open c
 
 Some landmarks are in one town or two only: Flatland's geysers, Blood City's fireplaces and quarries, the mines, the Red Winga Statue, a camp, the ballista on Gandew's Goodbye Cliff. `town/src/sights.rs` says how each is laid out, with the words of the World Lore that it goes by, and `look/src/sights.rs` how it is built and what rises from it. Smoke, steam, water and flames are flat pictures that go by the time alone, like the rain, so nothing is kept from one frame to the next. The wind of the day bends them. Sizes are this engine's, unless the World Lore has one.
 
+The Red Winga Statue is the bird that Wingarest has as its symbol on the world map, dot by dot (`look/src/red_winga.rs`). The ballista's slide has a dent for each baby.
+
 ![The Skin Peeler Geyser, Blood City's fireplaces at night, the ballista, the Red Winga Statue, a quarry and a mine](pictures/sights.png)
 
 What a landmark stands up as goes by the Atlas's drawing of it, then its kind, then a word in its id, in the Atlas's own order (`Place::of` in `town/src/raise.rs`). A landmark that none of them knows is a plain house. When the Atlas learns a new word, that list needs it too.

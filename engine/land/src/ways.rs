@@ -6,7 +6,7 @@
 use crate::site::{Gate, Seat};
 use crate::stops::Stop;
 use crate::{SCALE, Spot};
-use atlas::{End, Paths, WorldMap};
+use atlas::{End, Fares, Paths, WorldMap};
 use serde::{Deserialize, Serialize};
 use town::{Drift, Kind};
 
@@ -21,6 +21,8 @@ const STRAIGHT: f64 = 170.0;
 const OFF: f64 = 70.0;
 /// How far apart two spots of a road are.
 const EVERY: f64 = 16.0;
+/// How much a road rises from the end of a bridge at the most, in metres for every metre.
+const TO_A_BRIDGE: f64 = 0.2;
 /// How far before the middle of an inn or a tower the way to it ends.
 const DOOR: f64 = 7.0;
 
@@ -35,20 +37,37 @@ pub struct Link {
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub guess: Vec<Spot>,
     /// A trail, and no road.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub trail: bool,
+    /// Which of the corners in [`Link::over`] a boat's way gets to over land, from 0.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub dry: Vec<usize>,
+    /// A way over the water, for a boat.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub water: bool,
+    /// What a seat on the Shared Wagon or the Shared Boat costs there, in pearls for a circle. Nothing where none goes.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub fare: Option<u32>,
 }
 
 impl Link {
-    /// Every way of the Atlas that one can walk: the roads, and the trails to the villages. Those over water are for
-    /// boats, and the flights for Wingas.
-    pub fn all(map: &WorldMap, paths: &Paths) -> Vec<Link> {
-        let roads = paths.paths.iter();
-        let roads = roads.filter(|p| p.on == "land" || p.on == "swamp");
-        let roads = roads.map(|p| Link {
+    /// Every way of the Atlas: the roads, the trails to the villages, and the lanes of the Shared Boats. Those through the
+    /// air are for wings.
+    pub fn all(map: &WorldMap, paths: &Paths, fares: &Fares) -> Vec<Link> {
+        let on = |p: &&atlas::Path| matches!(p.on.as_str(), "land" | "swamp");
+        let lane = |p: &&atlas::Path| matches!(p.on.as_str(), "sea" | "lake");
+        let shared = |p: &atlas::Path| p.who.iter().any(|w| w == "shared");
+        // A boat that has to go over land all the way is a wagon.
+        let ashore = |p: &atlas::Path| !p.dry.is_empty() && p.dry.len() == p.line.len();
+        let ways = (paths.paths.iter()).filter(|p| on(p) || lane(p) && shared(p));
+        let roads = ways.map(|p| Link {
             ends: [p.a.clone(), p.b.clone()],
             over: p.line.clone(),
             guess: vec![],
             trail: false,
+            dry: if ashore(p) { vec![] } else { p.dry.clone() },
+            water: lane(&p) && !ashore(p),
+            fare: shared(p).then(|| fares.of(p)),
         });
         let trails = map.small_roads.iter().filter(|r| r.kind != "boat");
         let trails = trails.map(|r| {
@@ -65,6 +84,9 @@ impl Link {
                 over,
                 guess: vec![],
                 trail: true,
+                dry: vec![],
+                water: false,
+                fare: None,
             }
         });
         roads.chain(trails).collect()
@@ -91,10 +113,16 @@ pub struct Way {
     pub far: Vec<f64>,
     /// Half as wide as it is.
     pub half: f64,
-    /// What it is made of.
+    /// What it is made of. Water, for the lane of a boat.
     pub kind: Kind,
+    /// See [`Link::fare`].
+    pub fare: Option<u32>,
     /// Where it goes over water: from how far to how far.
     pub bridges: Vec<[f64; 2]>,
+    /// How high it lies at each of its spots, in metres over the sea.
+    pub levels: Vec<f64>,
+    /// Where a boat's way goes over land: from how far to how far.
+    pub dry: Vec<[f64; 2]>,
     /// The corners of the land that it is on.
     low: Spot,
     high: Spot,
@@ -117,7 +145,7 @@ pub(crate) fn gap(a: Spot, b: Spot) -> f64 {
 }
 
 impl Way {
-    fn new(ends: [End; 2], line: Vec<Spot>, trail: bool) -> Way {
+    fn new(ends: [End; 2], line: Vec<Spot>, link: &Link) -> Way {
         let mut far = vec![0.0; line.len()];
         for n in 1..line.len() {
             far[n] = far[n - 1] + gap(line[n - 1], line[n]);
@@ -132,15 +160,59 @@ impl Way {
             ends,
             line,
             far,
-            half: if trail { TRAIL } else { ROAD },
-            kind: if trail { Kind::Lane } else { Kind::Street },
+            half: if link.trail { TRAIL } else { ROAD },
+            kind: match (link.water, link.trail) {
+                (true, _) => Kind::Water,
+                (_, true) => Kind::Lane,
+                _ => Kind::Street,
+            },
+            fare: link.fare,
             bridges: vec![],
+            levels: vec![],
+            dry: vec![],
+        }
+    }
+
+    /// Another way along a piece of this one. Where that isn't its end, it ends at a shore, which has no name.
+    pub(crate) fn cut(&self, line: Vec<Spot>, kind: Kind, ends: [bool; 2]) -> Way {
+        let shore = || End::Place(String::new());
+        let ends = [0, 1].map(|n| {
+            if ends[n] {
+                self.ends[n].clone()
+            } else {
+                shore()
+            }
+        });
+        let link = Link {
+            ends: ends.clone(),
+            over: vec![],
+            guess: vec![],
+            trail: false,
+            dry: vec![],
+            water: false,
+            fare: None,
+        };
+        Way {
+            kind,
+            ..Way::new(ends, line, &link)
         }
     }
 
     /// How long it is.
     pub fn long(&self) -> f64 {
         self.far[self.far.len() - 1]
+    }
+
+    /// How high it is so many metres from its beginning.
+    pub(crate) fn height(&self, far: f64) -> f64 {
+        let n = self.far.partition_point(|f| *f <= far);
+        let n = n.clamp(1, self.line.len() - 1);
+        let t = (far - self.far[n - 1]) / (self.far[n] - self.far[n - 1]).max(1e-9);
+        let [a, b] = [n - 1, n].map(|n| self.levels.get(n).copied().unwrap_or(0.0));
+        // It comes down to a bridge, which lies on the water.
+        let off = |b: &[f64; 2]| (b[0] - far).max(far - b[1]).max(0.0);
+        let down = self.bridges.iter().map(|b| off(b) * TO_A_BRIDGE);
+        down.fold(a + (b - a) * t.clamp(0.0, 1.0), f64::min)
     }
 
     /// The spot so many metres from its beginning, and which way it goes there, one metre long.
@@ -213,6 +285,17 @@ impl<'a> Near<'a> {
             .map(|(_, (w, _))| *w)
     }
 
+    /// Each of the ways that has a piece there, how far from its middle a spot is, and how far from its beginning.
+    pub fn each(&self, at: Spot) -> impl Iterator<Item = (&'a Way, f64, f64)> {
+        // Those of one way follow each other.
+        let ways = self.0.chunk_by(|a, b| std::ptr::eq(a.0, b.0));
+        ways.filter_map(move |pieces| {
+            let on = pieces.iter().map(|(w, n)| w.on(*n, at));
+            let (off, far) = on.min_by(|a, b| a.0.total_cmp(&b.0))?;
+            Some((pieces[0].0, off, far))
+        })
+    }
+
     /// The nearest of them, how far from its middle a spot is, and how far from its beginning.
     pub fn nearest(&self, at: Spot) -> Option<(f64, f64, &'a Way)> {
         let all = self.0.iter().map(|(w, n)| {
@@ -251,8 +334,11 @@ fn bent(course: &Course, drift: &Drift) -> Vec<Spot> {
     }
     line.splice(0..0, whole[..first].iter().copied());
     line.extend(&whole[whole.len() - last..]);
-    let ends = [End::Circle(0), End::Circle(0)];
-    let plain = Way::new(ends, line, false);
+    let plain = Way::new(course.link.ends.clone(), line, &course.link);
+    // Nobody sees the bends of a lane, and one might end on land.
+    if course.link.water {
+        return plain.line;
+    }
     let long = plain.long();
     let many = (long / EVERY).ceil().max(1.0) as usize;
     (0..=many)
@@ -300,6 +386,8 @@ pub(crate) struct Course {
     pub link: Link,
     /// From gate to gate or from circle to circle, with whatever it has to go over in between.
     pub line: Vec<Spot>,
+    /// The two ends of every piece of a boat's way that is on land.
+    pub dry: Vec<[Spot; 2]>,
     /// Does it begin and end at a gate? Then its first piece runs straight out of that.
     pub gates: [bool; 2],
 }
@@ -365,9 +453,9 @@ pub(crate) fn courses(
                 // Which gate it is doesn't go by a guess.
                 let over = if last { l.over.last() } else { l.over.first() };
                 let next = over.map_or_else(|| spot(other), |p| Some(there(*p)))?;
-                let gate = gate(s, other, next, l.trail);
+                let gate = gate(s, other, next, l);
                 let n = if last { line.len() - 1 } else { 0 };
-                line[n] = s.there(gate);
+                line[n] = s.there(gate.at);
                 // Straight out of the gate first.
                 let out = beside(std::slice::from_ref(s), line[n]);
                 let on = [0, 1].map(|i| line[n][i] + (out[i] - line[n][i]) * 1.8);
@@ -376,15 +464,30 @@ pub(crate) fn courses(
                 } else {
                     line.splice(1..1, [out, on]);
                 }
+                // A boat comes from where it lies.
+                if let Some(pier) = gate.pier {
+                    let n = if last { line.len() } else { 0 };
+                    line.insert(n, s.there(pier));
+                }
             }
         }
+        // The Atlas numbers the corners that one gets to over land.
+        let dry = l.dry.iter().filter_map(|n| {
+            let to = there(*l.over.get(*n)?);
+            let from = n.checked_sub(1).map_or(line[0], |n| there(l.over[n]));
+            Some([from, to])
+        });
         Some(Course {
+            dry: dry.collect(),
             link: l.clone(),
             line,
             gates: [0, 1].map(|n| seat(&l.ends[n]).is_some()),
         })
     };
     let mut all: Vec<Course> = links.iter().filter_map(lay).collect();
+    if links.iter().all(|l| l.water) {
+        return all;
+    }
     // A town can have a road to its neighbour that the world map draws from the neighbour's side only, or not at all.
     for s in seats {
         for g in &s.site.gates {
@@ -410,6 +513,9 @@ pub(crate) fn courses(
                 over: vec![],
                 guess: vec![],
                 trail: g.trail,
+                dry: vec![],
+                water: false,
+                fare: None,
             }));
         }
     }
@@ -420,25 +526,36 @@ pub(crate) fn courses(
 pub(crate) fn lay(courses: Vec<Course>) -> Vec<Way> {
     let drift = Drift::new("land/roads");
     let lay = |c: Course| {
-        let line = bent(&c, &drift);
-        Way::new(c.link.ends, line, c.link.trail)
+        let mut way = Way::new(c.link.ends.clone(), bent(&c, &drift), &c.link);
+        way.dry = c
+            .dry
+            .iter()
+            .map(|ends| ends.map(|at| way.nearest(at).1))
+            .collect();
+        way
     };
     courses.into_iter().map(lay).collect()
 }
 
 /// Where a way leaves a town: by the gate that leads there, or else by the one on that side. A town without any has
-/// none, and its trail ends at its ground.
-fn gate(s: &Seat, other: &End, next: Spot, trail: bool) -> Spot {
+/// none, and its trail ends at its ground. A lane goes by the docks.
+fn gate(s: &Seat, other: &End, next: Spot, link: &Link) -> Gate {
     let own = s.own(next);
     let leads = |g: &&Gate| matches!(other, End::Place(id) if g.leads.contains(id));
     let far = |g: &Gate| (g.at[0] - own[0]).hypot(g.at[1] - own[1]);
     let near = |a: &&Gate, b: &&Gate| far(a).total_cmp(&far(b));
-    let gates = &s.site.gates;
+    let gates = if link.water {
+        &s.site.docks
+    } else {
+        &s.site.gates
+    };
     let gate = gates.iter().filter(leads).min_by(near);
-    let gate = gate.or_else(|| gates.iter().filter(|g| g.trail == trail).min_by(near));
+    let gate = gate.or_else(|| gates.iter().filter(|g| g.trail == link.trail).min_by(near));
     let gate = gate.or_else(|| gates.iter().min_by(near));
-    gate.map_or_else(
-        || [0, 1].map(|i| own[i].clamp(s.site.low[i], s.site.high[i])),
-        |g| g.at,
-    )
+    gate.cloned().unwrap_or_else(|| Gate {
+        at: [0, 1].map(|i| own[i].clamp(s.site.low[i], s.site.high[i])),
+        leads: vec![],
+        trail: link.trail,
+        pier: None,
+    })
 }

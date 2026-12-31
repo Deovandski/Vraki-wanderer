@@ -84,6 +84,8 @@ class Walk {
   private seen = new Map<string, ImageBitmap | undefined>();
   /** Something to say for a moment, where the name of a place stands. */
   private notice = { words: '', until: 0 };
+  /** The place that one rides to. */
+  private ridesTo = '';
 
   constructor(world: World, sound?: Sound) {
     this.world = world;
@@ -391,6 +393,10 @@ class Walk {
   /** The button for the door one stands at. */
   private showDoor(): void {
     const does = this.wanderer.door();
+    const to = this.wanderer.rides_to();
+    // The ride ended by itself, in its town.
+    if (this.ridesTo && !to && this.place?.id === this.ridesTo) this.say(t('ride-there'));
+    this.ridesTo = to;
     const b = $('door');
     if ((b.dataset.does ?? '') === does) return;
     b.dataset.does = does;
@@ -519,7 +525,35 @@ class Walk {
     $('to-travel').addEventListener('click', () => { dialog.close(); travel(); });
     press('debug-button', debug);
     press('run', () => { this.controls.running = !this.controls.running; $('run').setAttribute('aria-pressed', String(this.controls.running)); });
-    const door = (): void => { this.wanderer.use_door(); this.showDoor(); };
+    // Where a wagon or a boat goes from here. Whoever picks a place is on the way there.
+    const rides = $<HTMLDialogElement>('rides');
+    const board = (): void => {
+      this.controls.letGo();
+      if (document.pointerLockElement) document.exitPointerLock();
+      $('rides-list').replaceChildren(...this.wanderer.rides().split('\n').filter(Boolean).map((line) => {
+        const [id, days, pearls] = line.split('\t');
+        const [li, button, name, far] = [document.createElement('li'), document.createElement('button'), document.createElement('b'), document.createElement('span')];
+        const place = this.world.places.find((p) => p.id === id);
+        button.type = 'button';
+        name.textContent = place ? nameOf(place) : id;
+        const inDays = days === '1' ? t('one-day') : t('days').replace('%', days);
+        far.textContent = [...(days === '0' ? [] : [inDays]), ...(pearls === '0' ? [] : [t('pearls').replace('%', pearls)])].join(' · ');
+        button.append(name, far);
+        button.addEventListener('click', () => {
+          rides.close();
+          if (this.wanderer.board(id)) this.say(t('ride-to').replace('%', name.textContent!));
+          this.showDoor();
+        });
+        li.append(button);
+        return li;
+      }));
+      rides.showModal();
+    };
+    const door = (): void => {
+      if (this.wanderer.door() === 'board') return board();
+      this.wanderer.use_door();
+      this.showDoor();
+    };
     press('door', door);
     press('winga', () => this.winga());
     // They work as long as a finger, the mouse or a key holds them.

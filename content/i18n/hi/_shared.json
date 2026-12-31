@@ -119,6 +119,10 @@
   "en": "Combat School",
   "t": "युद्ध पाठशाला"
  },
+ "0d5f6bcd6e58": {
+  "en": "Get on a wagon or a boat",
+  "t": "गाड़ी या नाव पर चढ़ें"
+ },
  "0f4d4213d6d9": {
   "en": "proud",
   "t": "गर्व"
@@ -251,6 +255,10 @@
   "en": "Ore smelter",
   "t": "अयस्क गलाना"
  },
+ "2a5e0c0d8ffa": {
+  "en": "On the way to %",
+  "t": "% के रास्ते में"
+ },
  "2c204edc595f": {
   "en": "Camping store",
   "t": "कैंपिंग की दुकान"
@@ -274,6 +282,10 @@
  "32ed08835c99": {
   "en": "Lumberjack",
   "t": "लकड़ी काटना"
+ },
+ "33fe4544b7e5": {
+  "en": "Get off",
+  "t": "उतरें"
  },
  "34987d6f9d5f": {
   "en": "Nari Extraction Coordination Office",
@@ -358,6 +370,10 @@
  "4b003d9bc44c": {
   "en": "Nari gel maker",
   "t": "नरी जेल बनाना"
+ },
+ "4b48996e1f2c": {
+  "en": "You are there",
+  "t": "आप पहुँच गए"
  },
  "4c9c67fc6d7b": {
   "en": "Trail",
@@ -450,6 +466,10 @@
  "5ab6355c0191": {
   "en": "Out to %",
   "t": "बाहर, % की ओर"
+ },
+ "5bd0c2161275": {
+  "en": "Where to?",
+  "t": "कहाँ जाना है?"
  },
  "5d4a9b1c306b": {
   "en": "InBalls",
@@ -686,6 +706,10 @@
  "86009f1efd28": {
   "en": "Glassmaker",
   "t": "काँच बनाना"
+ },
+ "87a7f609bd3a": {
+  "en": "Shared Wagon",
+  "t": "साझा गाड़ी"
  },
  "8857213d8350": {
   "en": "Travel <kbd class=\"with-keys\">F</kbd>",
@@ -1007,6 +1031,10 @@
   "en": "patient",
   "t": "धैर्य"
  },
+ "b1c808890e27": {
+  "en": "The pearls are what a seat costs in Vraki. Here nobody pays.",
+  "t": "पर्ल व्राकी में एक सीट की क़ीमत है। यहाँ कोई पैसे नहीं देता।"
+ },
  "b362225987df": {
   "en": "Old Bert's Bar",
   "t": "बूढ़े बर्ट का बार"
@@ -1207,6 +1235,10 @@
   "en": "Findings",
   "t": "मिली गड़बड़ियाँ"
  },
+ "cb4cf224cf27": {
+  "en": "The Shared Wagon and the Shared Boat go there by themselves, and you look around. Run makes them faster. You can get off anywhere on land.",
+  "t": "साझा गाड़ी और साझा नाव अपने आप वहाँ जाती हैं, और आप आसपास देखते हैं। दौड़ने से वे तेज़ चलती हैं। ज़मीन पर आप कहीं भी उतर सकते हैं।"
+ },
  "cc39950b13a6": {
   "en": "Fisherman",
   "t": "मछली पकड़ना"
@@ -1394,6 +1426,10 @@
  "e9673f79baf0": {
   "en": "Pick a place to go straight to it.",
   "t": "सीधे वहाँ जाने के लिए कोई जगह चुनें।"
+ },
+ "e9dec8b873ea": {
+  "en": "% pearls",
+  "t": "% पर्ल"
  },
  "ea231d86c4ad": {
   "en": "Two Pearl Hostel",

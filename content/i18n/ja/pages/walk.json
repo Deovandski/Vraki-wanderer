@@ -83,10 +83,6 @@
   "en": "Walk through Vraki",
   "t": "ヴラキを歩く"
  },
- "7808c17fc12d": {
-  "en": "Open a door, or shut it",
-  "t": "扉を開ける、または閉める"
- },
  "7ace2505312e": {
   "en": "Tap a door",
   "t": "扉をタップ"
@@ -122,6 +118,10 @@
  "a4d12eebaca9": {
   "en": "Sends about 2050 KB when you press it.",
   "t": "押すと約 2050 KB を受信します。"
+ },
+ "a6aa2eb5a06b": {
+  "en": "Open or shut a door, get on or off a wagon",
+  "t": "ドアを開け閉めする、馬車に乗り降りする"
  },
  "ab478f3efc84": {
   "en": "Map",

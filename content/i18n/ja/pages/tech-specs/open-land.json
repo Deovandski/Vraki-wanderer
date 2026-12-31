@@ -1,4 +1,8 @@
 {
+ "042f3b8e2d69": {
+  "en": "Some boats of the Atlas go where its map shows dry ground. The walk has a river there.",
+  "t": "Atlas の船には、その地図では陸になっているところを通るものがあります。この散歩では、そこに川があります。"
+ },
  "0643a9af15cc": {
   "en": "Somebody leaves a town",
   "t": "誰かが町を出る"
@@ -27,6 +31,10 @@
   "en": "One large file of the land would be tens of megabytes. A piece takes about a thousandth of a second, so it can be made when somebody comes near and forgotten afterwards.",
   "t": "土地をひとつの大きなファイルにすると、数十 MB になります。ひとかけらは約千分の一秒で作れるので、誰かが近づいたときに作り、あとは忘れてしまえます。"
  },
+ "573bd0479746": {
+  "en": "A test over the whole map: no step between two pieces, all water level, a way out of every gate, every road open from end to end and none of them steep, and every ride on a road or on water",
+  "t": "地図全体にわたるテスト：かけらの境目に段差がなく、水面はすべて水平で、どの門からも外へ出られ、どの道も端から端まで歩けて急な坂がなく、どの乗り物も道か水の上を進むこと"
+ },
  "582fed7c3e37": {
   "en": "a little in every picture",
   "t": "絵を一枚描くたびに少しずつ"
@@ -50,6 +58,10 @@
  "6a4c37ffabd5": {
   "en": "The scenery, the heights and the roads of the world map",
   "t": "世界地図の地形、高さ、道"
+ },
+ "78c3e1d98f8a": {
+  "en": "One ride goes over land and water",
+  "t": "ひとつの旅が陸も水も越えていく"
  },
  "844eb99f10d4": {
   "en": "Room to leave the town later",
@@ -91,6 +103,10 @@
   "en": "On the way to the next town",
   "t": "次の町へ向かう途中"
  },
+ "d92d5921d6b3": {
+  "en": "A Shared Wagon waits before the gates and at the circles, and a Shared Boat lies at the docks. One picks a place, and the ride goes there by itself over roads and water. The roads, the days and the fares are the Atlas’s. Here nobody pays.",
+  "t": "乗合馬車は門の前とサークルで待ち、乗合船は船着き場にいます。場所を選ぶと、道と水の上をひとりでにそこへ向かいます。道と日数と運賃は Atlas のものです。ここではだれも払いません。"
+ },
  "de169f528b22": {
   "en": "A piece of land is 256 metres wide. Its place on the map alone decides how it looks, so the same hill is there on every visit.",
   "t": "土地のひとかけらは幅 256 メートルです。見た目は地図の上の位置だけで決まるので、いつ来ても同じ丘がそこにあります。"
@@ -98,10 +114,6 @@
  "e9d44e1b8ff1": {
   "en": "What stands on the road goes by the Atlas's circles",
   "t": "道に立つものは Atlas の丸印に従う"
- },
- "efaa9ad0c86a": {
-  "en": "A test over the whole map: no step between two pieces, all water level, a way out of every gate, and every road open from end to end",
-  "t": "地図全体にわたるテスト：かけらの境目に段差がなく、水面はすべて水平で、どの門からも外へ出られ、どの道も端から端まで歩けること"
  },
  "f25fcfbfc6b7": {
   "en": "<code translate=\"no\">land.json</code>, where each town lies and ends, at every build",

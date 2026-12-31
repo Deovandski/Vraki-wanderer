@@ -1,4 +1,8 @@
 {
+ "042f3b8e2d69": {
+  "en": "Some boats of the Atlas go where its map shows dry ground. The walk has a river there.",
+  "t": "Sesetengah bot Atlas melalui tempat yang petanya tunjukkan tanah kering. Dalam jelajah ini ada sungai di situ."
+ },
  "0643a9af15cc": {
   "en": "Somebody leaves a town",
   "t": "Seseorang meninggalkan bandar"
@@ -27,6 +31,10 @@
   "en": "One large file of the land would be tens of megabytes. A piece takes about a thousandth of a second, so it can be made when somebody comes near and forgotten afterwards.",
   "t": "Satu fail besar bagi seluruh tanah itu akan mencecah berpuluh-puluh megabait. Sekeping hanya mengambil kira-kira seperseribu saat, jadi ia boleh dibuat apabila seseorang mendekat dan dilupakan selepas itu."
  },
+ "573bd0479746": {
+  "en": "A test over the whole map: no step between two pieces, all water level, a way out of every gate, every road open from end to end and none of them steep, and every ride on a road or on water",
+  "t": "Satu ujian ke atas seluruh peta: tiada aras yang terputus antara dua keping tanah, semua permukaan air rata, ada jalan keluar dari setiap pintu gerbang, setiap jalan boleh dilalui dari hujung ke hujung dan tiada yang curam, dan setiap perjalanan melalui jalan atau air"
+ },
  "582fed7c3e37": {
   "en": "a little in every picture",
   "t": "sedikit demi sedikit dalam setiap gambar"
@@ -50,6 +58,10 @@
  "6a4c37ffabd5": {
   "en": "The scenery, the heights and the roads of the world map",
   "t": "Pemandangan, ketinggian dan jalan daripada peta dunia"
+ },
+ "78c3e1d98f8a": {
+  "en": "One ride goes over land and water",
+  "t": "Satu perjalanan merentas darat dan air"
  },
  "844eb99f10d4": {
   "en": "Room to leave the town later",
@@ -91,6 +103,10 @@
   "en": "On the way to the next town",
   "t": "Dalam perjalanan ke bandar seterusnya"
  },
+ "d92d5921d6b3": {
+  "en": "A Shared Wagon waits before the gates and at the circles, and a Shared Boat lies at the docks. One picks a place, and the ride goes there by itself over roads and water. The roads, the days and the fares are the Atlas’s. Here nobody pays.",
+  "t": "Kereta Kongsi menunggu di hadapan pintu gerbang dan di bulatan, dan Bot Kongsi berada di jeti. Orang memilih satu tempat, lalu perjalanan berjalan sendiri ke sana melalui jalan dan air. Jalan, hari dan tambangnya daripada Atlas. Di sini tiada sesiapa membayar."
+ },
  "de169f528b22": {
   "en": "A piece of land is 256 metres wide. Its place on the map alone decides how it looks, so the same hill is there on every visit.",
   "t": "Sekeping tanah lebarnya 256 meter. Hanya tempatnya pada peta yang menentukan rupanya, jadi bukit yang sama ada di situ pada setiap lawatan."
@@ -98,10 +114,6 @@
  "e9d44e1b8ff1": {
   "en": "What stands on the road goes by the Atlas's circles",
   "t": "Apa yang berdiri di jalan mengikut bulatan Atlas"
- },
- "efaa9ad0c86a": {
-  "en": "A test over the whole map: no step between two pieces, all water level, a way out of every gate, and every road open from end to end",
-  "t": "Satu ujian ke atas seluruh peta: tiada aras yang terputus antara dua keping tanah, semua permukaan air rata, ada jalan keluar dari setiap pintu gerbang, dan setiap jalan boleh dilalui dari hujung ke hujung"
  },
  "f25fcfbfc6b7": {
   "en": "<code translate=\"no\">land.json</code>, where each town lies and ends, at every build",

@@ -31,10 +31,6 @@
   "en": "Sources",
   "t": "Sumber"
  },
- "3db83b3e089c": {
-  "en": "How one walks out of a town and into the next one, with no loading in between.",
-  "t": "Bagaimana seseorang berjalan keluar dari satu bandar dan masuk ke bandar seterusnya, tanpa menunggu pemuatan."
- },
  "3e75f31584d7": {
   "en": "This build",
   "t": "Binaan ini"
@@ -94,6 +90,10 @@
  "87b6d1c312e1": {
   "en": "places one can walk in",
   "t": "tempat yang boleh dijelajahi"
+ },
+ "8c4c3a4bc624": {
+  "en": "How one walks or rides out of a town and into the next one, with no loading in between.",
+  "t": "Cara berjalan atau menaiki kereta keluar dari sebuah bandar dan masuk ke bandar seterusnya, tanpa pemuatan di antaranya."
  },
  "8db786b84342": {
   "en": "Checks, and this website",

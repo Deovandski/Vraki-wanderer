@@ -31,10 +31,6 @@
   "en": "Sources",
   "t": "Nguồn"
  },
- "3db83b3e089c": {
-  "en": "How one walks out of a town and into the next one, with no loading in between.",
-  "t": "Cách đi bộ ra khỏi một thành phố và vào thành phố kế tiếp mà không phải chờ tải."
- },
  "3e75f31584d7": {
   "en": "This build",
   "t": "Bản dựng này"
@@ -94,6 +90,10 @@
  "87b6d1c312e1": {
   "en": "places one can walk in",
   "t": "nơi có thể dạo bước"
+ },
+ "8c4c3a4bc624": {
+  "en": "How one walks or rides out of a town and into the next one, with no loading in between.",
+  "t": "Cách đi bộ hoặc đi xe ra khỏi một thị trấn và vào thị trấn kế tiếp mà không phải chờ tải ở giữa."
  },
  "8db786b84342": {
   "en": "Checks, and this website",

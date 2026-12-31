@@ -5,6 +5,7 @@
 //! until the Atlas has it: that a signpost stands there too, what all of it looks like, and on which side of the road it
 //! is.
 
+use crate::trips::Station;
 use crate::ways::{Link, Near, Way, beside, gap};
 use crate::{Land, SCALE, Spot};
 use atlas::{End, Scenery};
@@ -74,6 +75,8 @@ pub struct Built {
     pub level: f64,
     /// How high that ground is over the sea.
     pub high: f64,
+    /// Where one goes from here, for a Shared Wagon.
+    pub station: Option<Station>,
 }
 
 /// How far beyond that the ground turns into what it was.
@@ -270,9 +273,36 @@ impl Land {
                 at,
                 things,
                 boards: vec![],
+                station: None,
                 level: if s.tower { 8.0 } else { 13.0 },
             });
         }
+        for (station, at, along) in self.stations() {
+            let about: Vec<_> = self.about(at, 0.0).collect();
+            // Not in a lake, nor in the way of another road.
+            let near = Near::new(&self.ways, at, 12.0);
+            let clear = (near.all()).all(|w| w.nearest(at).0 > w.half + 1.5);
+            if !clear || self.wild(scenery, &about, at).wet() {
+                continue;
+            }
+            all.push(Built {
+                high: self.bare(scenery, at),
+                at,
+                things: vec![Thing {
+                    stand: Stand::Sight(Sight::SharedWagon),
+                    w: 2.3,
+                    d: 11.4,
+                    high: 3.3,
+                    turn: along[0].atan2(-along[1]) as f32,
+                    ..signpost()
+                }],
+                boards: vec![],
+                station: Some(station),
+                level: 7.0,
+            });
+        }
+        let waiting: Vec<Spot> = all.iter().map(|b| b.at).collect();
+        let waits = |at: Spot, room: f64| waiting.iter().any(|w| gap(*w, at) < room);
         for c in &self.circles {
             let ways: Vec<(&Way, bool)> = self
                 .ways
@@ -311,7 +341,7 @@ impl Land {
                 let far = (0..8).map(|n| from + f64::from(n) * 2.0);
                 far.flat_map(ring).find(|at| free(*at, room) && fits(*at))
             };
-            let post = find(BY, 1.5, &|_| true);
+            let post = find(BY, 1.5, &|q| !waits(q, 7.0));
             // On a pier there is only the edge of the planks.
             let edge = || {
                 let spots = (0..12).flat_map(|n| {
@@ -351,10 +381,11 @@ impl Land {
                     at,
                     things: vec![signpost()],
                     boards,
+                    station: None,
                     level: 2.0,
                 });
             }
-            let fire = find(BY, 4.0, &|q| gap(q, at) > FIRE);
+            let fire = find(BY, 4.0, &|q| gap(q, at) > FIRE && !waits(q, 11.0));
             if let Some(at) = fire {
                 all.push(Built {
                     high: self.bare(scenery, at),
@@ -367,6 +398,7 @@ impl Land {
                         ..signpost()
                     }],
                     boards: vec![],
+                    station: None,
                     level: 5.0,
                 });
             }

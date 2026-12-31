@@ -1,4 +1,8 @@
 {
+ "042f3b8e2d69": {
+  "en": "Some boats of the Atlas go where its map shows dry ground. The walk has a river there.",
+  "t": "Einige Boote des Atlas fahren dort, wo seine Karte trockenen Boden zeigt. Der Spaziergang hat da einen Fluss."
+ },
  "0643a9af15cc": {
   "en": "Somebody leaves a town",
   "t": "Jemand verlässt eine Stadt"
@@ -27,6 +31,10 @@
   "en": "One large file of the land would be tens of megabytes. A piece takes about a thousandth of a second, so it can be made when somebody comes near and forgotten afterwards.",
   "t": "Eine große Datei mit dem ganzen Land wäre Dutzende Megabyte groß. Ein Stück braucht etwa eine Tausendstelsekunde, deshalb kann es entstehen, wenn jemand näher kommt, und danach vergessen werden."
  },
+ "573bd0479746": {
+  "en": "A test over the whole map: no step between two pieces, all water level, a way out of every gate, every road open from end to end and none of them steep, and every ride on a road or on water",
+  "t": "Ein Test über die ganze Karte: keine Stufe zwischen zwei Stücken, alles Wasser eben, ein Weg aus jedem Tor hinaus, jede Straße von einem Ende zum anderen begehbar und keine davon steil, und jede Fahrt auf einer Straße oder auf Wasser"
+ },
  "582fed7c3e37": {
   "en": "a little in every picture",
   "t": "mit jedem Bild ein wenig"
@@ -50,6 +58,10 @@
  "6a4c37ffabd5": {
   "en": "The scenery, the heights and the roads of the world map",
   "t": "Die Landschaft, die Höhen und die Straßen der Weltkarte"
+ },
+ "78c3e1d98f8a": {
+  "en": "One ride goes over land and water",
+  "t": "Eine Fahrt geht über Land und Wasser"
  },
  "844eb99f10d4": {
   "en": "Room to leave the town later",
@@ -91,6 +103,10 @@
   "en": "On the way to the next town",
   "t": "Unterwegs zur nächsten Stadt"
  },
+ "d92d5921d6b3": {
+  "en": "A Shared Wagon waits before the gates and at the circles, and a Shared Boat lies at the docks. One picks a place, and the ride goes there by itself over roads and water. The roads, the days and the fares are the Atlas’s. Here nobody pays.",
+  "t": "Ein Sammelwagen wartet vor den Toren und an den Kreisen, und ein Sammelboot liegt an den Anlegestellen. Man sucht sich einen Ort aus, und die Fahrt geht von selbst über Straßen und Wasser dorthin. Die Straßen, die Tage und die Fahrpreise stammen aus dem Atlas. Hier zahlt niemand."
+ },
  "de169f528b22": {
   "en": "A piece of land is 256 metres wide. Its place on the map alone decides how it looks, so the same hill is there on every visit.",
   "t": "Ein Stück Land ist 256 Meter breit. Allein sein Platz auf der Karte bestimmt, wie es aussieht, deshalb ist derselbe Hügel bei jedem Besuch da."
@@ -98,10 +114,6 @@
  "e9d44e1b8ff1": {
   "en": "What stands on the road goes by the Atlas's circles",
   "t": "Was an der Straße steht, richtet sich nach den Kreisen des Atlas"
- },
- "efaa9ad0c86a": {
-  "en": "A test over the whole map: no step between two pieces, all water level, a way out of every gate, and every road open from end to end",
-  "t": "Ein Test über die ganze Karte: keine Stufe zwischen zwei Stücken, alles Wasser eben, ein Weg aus jedem Tor hinaus und jede Straße von einem Ende zum anderen begehbar"
  },
  "f25fcfbfc6b7": {
   "en": "<code translate=\"no\">land.json</code>, where each town lies and ends, at every build",

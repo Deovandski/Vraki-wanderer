@@ -83,10 +83,6 @@
   "en": "Walk through Vraki",
   "t": "Promenez-vous dans Vraki"
  },
- "7808c17fc12d": {
-  "en": "Open a door, or shut it",
-  "t": "Ouvrir ou fermer une porte"
- },
  "7ace2505312e": {
   "en": "Tap a door",
   "t": "Toucher une porte"
@@ -122,6 +118,10 @@
  "a4d12eebaca9": {
   "en": "Sends about 2050 KB when you press it.",
   "t": "Envoie environ 2050 Ko quand vous appuyez dessus."
+ },
+ "a6aa2eb5a06b": {
+  "en": "Open or shut a door, get on or off a wagon",
+  "t": "Ouvrir ou fermer une porte, monter dans un chariot ou en descendre"
  },
  "ab478f3efc84": {
   "en": "Map",

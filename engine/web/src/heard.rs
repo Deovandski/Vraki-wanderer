@@ -2,7 +2,7 @@
 
 use crate::{Wanderer, words};
 use atlas::Sounds;
-use hear::{Heard, Listener, Moment};
+use hear::{Heard, Listener, Moment, Ride};
 use land::Built;
 use town::{Kind, Sight, Stand, V2};
 use wasm_bindgen::prelude::*;
@@ -42,7 +42,7 @@ impl Wanderer {
             Some(_) => scene.beyond_the_doors(&camera).0,
         };
         let gait = self.walker.gait;
-        let afoot = self.walker.flight.is_none() && self.ride.is_none();
+        let afoot = self.walker.flight.is_none() && self.ride.is_none() && self.drive.is_none();
         /// How fast one goes on the zip line, as far as it has to sound like it.
         const ZIP: f32 = 24.0;
         let flight = self.walker.flight;
@@ -51,6 +51,12 @@ impl Wanderer {
             yaw: camera.yaw,
             steps: afoot.then(|| (self.walker.steps() * 2.0, self.walker.pace() / gait.stride)),
             beats: flight.map(|f| (f.beat, (f.effort * f.spread) as f32)),
+            rides: self.coach().map(|c| Ride {
+                at: [c.at[0], c.at[2]],
+                way: c.way,
+                pace: self.drives_at(),
+                afloat: c.afloat,
+            }),
             flies: match (flight, self.ride) {
                 (Some(f), _) => self.walker.pace().hypot(f.rise()) as f32,
                 (_, Some(_)) => ZIP,

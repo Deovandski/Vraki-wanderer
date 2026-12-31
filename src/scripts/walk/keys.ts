@@ -21,7 +21,7 @@ export const LINES: Line[] = [
   { keys: [['←', 'ArrowLeft', 'turnLeft'], ['→', 'ArrowRight', 'turnRight']], says: 'Turn' },
   { keys: [['Q', 'KeyQ', 'turnLeft'], ['E', 'KeyE', 'turnRight']], says: 'Turn' },
   { keys: [['Shift', 'ShiftLeft', 'run']], says: 'Hold to run' },
-  { keys: [['U', 'KeyU', 'door']], says: 'Open a door, or shut it' },
+  { keys: [['U', 'KeyU', 'door']], says: 'Open or shut a door, get on or off a wagon' },
   { keys: [['B', 'KeyB', 'winga']], says: 'Get on a Big Winga, or off it' },
   { keys: [['Space', 'Space', 'up']], says: 'Up, on the Big Winga' },
   { keys: [['X', 'KeyX', 'down']], says: 'Down, on the Big Winga' },

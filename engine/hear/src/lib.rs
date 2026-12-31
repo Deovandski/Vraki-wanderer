@@ -10,10 +10,12 @@
 mod around;
 mod moving;
 mod places;
+mod ride;
 
 pub use around::{Around, Shore, tread};
 use atlas::{GROUNDS, Sounds};
 use places::Places;
+pub use ride::Ride;
 use std::collections::HashMap;
 use town::{Dice, Kind, Town, V2};
 
@@ -31,6 +33,8 @@ pub struct Listener {
     pub steps: Option<(f64, f64)>,
     /// How often the wings of what they ride have beaten, and how hard those beat.
     pub beats: Option<(f64, f32)>,
+    /// The wagon or the boat that they ride on.
+    pub rides: Option<Ride>,
     /// How fast they go through the air, in metres a second. 0 on the ground.
     pub flies: f32,
     /// The room they are in.
@@ -125,6 +129,8 @@ pub struct Ears {
     trod: f64,
     /// How often the wings under them had beaten.
     beats: f64,
+    /// How many hooves have come down before the wagon under them.
+    trot: f64,
     /// Which doors near them were open.
     doors: HashMap<usize, bool>,
 }
@@ -292,6 +298,7 @@ impl Ears {
         };
         self.feet(&mut l, &ground);
         self.wings(&mut l);
+        self.ride(&mut l, &ground);
         self.doors(&mut l);
         self.places.sound(&mut l, fires);
         l.moving(&ground);

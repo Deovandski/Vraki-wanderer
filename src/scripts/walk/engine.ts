@@ -30,6 +30,12 @@ export interface Wanderer {
   winga(): string;
   /** What the door before the walker would do: `open` or `shut`, or nothing when none is in reach. */
   door(): string;
+  /** Where one can ride to from here, the nearest first, a line each: the place's id, days, and pearls for a seat, by tabs. */
+  rides(): string;
+  /** Gets on to one of those places. */
+  board(to: string): boolean;
+  /** Where the ride goes: a place's id, or nothing on one's own feet. */
+  rides_to(): string;
   /** Uses the door at a spot of the picture (0 to 1 from the left and from the top), or the one before the walker. */
   use_door(x?: number, y?: number): boolean;
   knows_winga(): boolean;

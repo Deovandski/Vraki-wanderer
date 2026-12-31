@@ -35,6 +35,7 @@ fn standing(at: V2) -> Listener {
         yaw: 0.0,
         steps: None,
         beats: None,
+        rides: None,
         flies: 0.0,
         room: None,
         street: Some(at),
@@ -254,4 +255,34 @@ fn every_sound_is_heard_somewhere() {
         .filter(|s| !all.contains_key(*s))
         .collect();
     assert!(silent.is_empty(), "nobody ever hears {silent:?}");
+}
+
+#[test]
+fn who_rides_hears_hooves_and_wheels_on_land_and_water_in_a_boat() {
+    let town = files().raise("sanbi").unwrap();
+    let on = |pace: f32, afloat: bool| Listener {
+        rides: Some(hear::Ride {
+            at: town.start.0,
+            way: [0.0, -1.0],
+            pace,
+            afloat,
+        }),
+        ..standing(town.start.0)
+    };
+    let count = |who: &Listener| {
+        let heard = listen(&town, who, &NOON, 10.0);
+        let hooves = |on: &str| heard.get(on).copied().unwrap_or(0.0);
+        hooves("hoof-stone") + hooves("hoof-earth")
+    };
+    let still = count(&on(0.0, false));
+    let slow = count(&on(3.0, false)) - still;
+    let fast = count(&on(28.0, false)) - still;
+    assert!((45.0..56.0).contains(&slow), "{slow} hooves in ten seconds");
+    assert!(
+        (100.0..115.0).contains(&fast),
+        "{fast} hooves in ten seconds"
+    );
+    assert_eq!(count(&on(7.0, true)), still);
+    let boat = listen(&town, &on(7.0, true), &NOON, 2.0);
+    assert!(boat["river"] > 0.1, "{boat:?}");
 }

@@ -217,7 +217,8 @@ for (const id of ['cocona-island', 'cliffbay', 'sanbi', 'unnamed-16']) {
     for (let turn = 0; turn < 12; turn++) {
       w.stand(x, z, (turn * Math.PI) / 6);
       w.paint();
-      for (const line of w.sign().split('\n').filter(Boolean)) read.add(line);
+      // A wagon that waits there has its name on it too.
+      for (const line of w.sign().split('\n').filter((l) => l.includes('\t'))) read.add(line);
     }
   }
   assert.ok(read.has('sanbi\t3') && read.has('blocked-road-inn\t0'), `the signposts: ${[...read].join(', ')}`);
@@ -226,6 +227,49 @@ for (const id of ['cocona-island', 'cliffbay', 'sanbi', 'unnamed-16']) {
     assert.ok(index.places.some((p) => p.id === to) || page.includes(`data-k="sign-${to.replace(/-\d+$/, '')}"`), `the page has a name for ${to}`);
     assert.match(days, /^\d+$/);
   }
+}
+
+// One gets on a wagon beside the road or a boat at a dock, looks around while it goes, and gets off in the next town.
+{
+  const files = (id: string): [string, string | undefined] => [world(`drafts/layouts/${id}.json`), index.places.find((p) => p.id === id)?.picture ? world(`views/${id}.json`) : undefined];
+  const page = fs.readFileSync(path.join(PUBLIC, '../src/pages/walk.astro'), 'utf8');
+  const w = make(false);
+  w.spread(world('land.json'));
+  w.open(...files('forway'), undefined, () => performance.now());
+  w.stand(2723, -3460, 0);
+  assert.equal(w.door(), 'board', 'a wagon waits north of Forway');
+  const goes = w.rides().split('\n').map((l) => l.split('\t'));
+  assert.equal(goes[0].join(), 'bahyum,9,45', `it goes to ${goes[0].join()} first`);
+  assert.ok(goes.every(([id]) => index.places.some((p) => p.id === id)), 'the page has a name for each of them');
+  assert.ok(!w.board('sanbi'), 'it goes nowhere else');
+  assert.ok(w.board('bahyum') && w.rides_to() === 'bahyum');
+  for (let i = 0; i < 60 * 25; i++) w.go(1 / 60, 1, 1, 0, false);
+  const before = w.at();
+  assert.ok(Math.hypot(before[0] - 2723, before[1] + 3460) > 100, 'it drives by itself');
+  assert.equal(w.winga(), 'no sky', 'nobody gets on a Big Winga while they sit on a wagon');
+  assert.equal(w.door(), 'leave');
+  assert.ok(w.use_door() && !w.rides_to(), 'one gets off');
+  w.go(1 / 60, 0, 0, 0, false);
+  assert.ok(Math.hypot(w.at()[0] - before[0], w.at()[1] - before[1]) < 12, 'right beside it');
+  for (const k of ['door-board', 'door-leave', 'ride-to', 'ride-there', 'pearls']) assert.ok(page.includes(`data-k="${k}"`), k);
+
+  w.open(...files('deltacross'), undefined, () => performance.now());
+  w.stand(-125, -1262, 0);
+  assert.equal(w.door(), 'board', 'a boat lies at Deltacross');
+  assert.ok(w.board('minala'));
+  const day = w.day();
+  let [step, slow] = [0, 0];
+  for (; step < 60 * 400 && w.rides_to(); step++) {
+    const started = performance.now();
+    w.go(1 / 60, 0, 0, 0, true);
+    slow = Math.max(slow, performance.now() - started);
+    const next = step % 30 ? '' : w.wants();
+    if (next) w.prepare(...files(next), () => performance.now());
+  }
+  assert.equal(w.place(), 'minala', `one is at ${w.place()} after ${(step / 60).toFixed(0)} seconds`);
+  assert.equal(w.day() - day, 3, 'a day for every circle');
+  assert.ok(!w.outside(), 'one stands on its shore');
+  console.log(`deltacross to minala: ${(step / 60).toFixed(0)} seconds by boat, the slowest frame took ${slow.toFixed(1)} ms`);
 }
 
 assert.throws(() => w.open('{"format": 99}', undefined, undefined, () => 0), /format 99/, 'a file in a new format is refused in words');

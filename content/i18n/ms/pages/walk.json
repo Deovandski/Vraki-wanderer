@@ -83,10 +83,6 @@
   "en": "Walk through Vraki",
   "t": "Berjalan di Vraki"
  },
- "7808c17fc12d": {
-  "en": "Open a door, or shut it",
-  "t": "Buka atau tutup pintu"
- },
  "7ace2505312e": {
   "en": "Tap a door",
   "t": "Ketik pintu"
@@ -122,6 +118,10 @@
  "a4d12eebaca9": {
   "en": "Sends about 2050 KB when you press it.",
   "t": "Menghantar kira-kira 2050 KB apabila ditekan."
+ },
+ "a6aa2eb5a06b": {
+  "en": "Open or shut a door, get on or off a wagon",
+  "t": "Buka atau tutup pintu, naik atau turun kereta"
  },
  "ab478f3efc84": {
   "en": "Map",

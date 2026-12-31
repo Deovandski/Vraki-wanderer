@@ -1,4 +1,8 @@
 {
+ "042f3b8e2d69": {
+  "en": "Some boats of the Atlas go where its map shows dry ground. The walk has a river there.",
+  "t": "Atlas 的一些船会经过其地图上显示为陆地的地方。漫游中那里有一条河。"
+ },
  "0643a9af15cc": {
   "en": "Somebody leaves a town",
   "t": "有人离开一座城镇"
@@ -27,6 +31,10 @@
   "en": "One large file of the land would be tens of megabytes. A piece takes about a thousandth of a second, so it can be made when somebody comes near and forgotten afterwards.",
   "t": "把原野存成一个大文件，会有几十 MB。一块大约只需要千分之一秒，所以可以在有人靠近时生成，之后再忘掉。"
  },
+ "573bd0479746": {
+  "en": "A test over the whole map: no step between two pieces, all water level, a way out of every gate, every road open from end to end and none of them steep, and every ride on a road or on water",
+  "t": "一项覆盖整张地图的测试：两块之间没有台阶，所有水面都是平的，每座大门外都有路可走，每条道路从头到尾都能走通且都不陡，每趟行程都在道路或水面上"
+ },
  "582fed7c3e37": {
   "en": "a little in every picture",
   "t": "每幅画面建一点"
@@ -50,6 +58,10 @@
  "6a4c37ffabd5": {
   "en": "The scenery, the heights and the roads of the world map",
   "t": "世界地图上的地貌、高度和道路"
+ },
+ "78c3e1d98f8a": {
+  "en": "One ride goes over land and water",
+  "t": "一趟行程，陆地与水面都走"
  },
  "844eb99f10d4": {
   "en": "Room to leave the town later",
@@ -91,6 +103,10 @@
   "en": "On the way to the next town",
   "t": "去往下一座城镇的路上"
  },
+ "d92d5921d6b3": {
+  "en": "A Shared Wagon waits before the gates and at the circles, and a Shared Boat lies at the docks. One picks a place, and the ride goes there by itself over roads and water. The roads, the days and the fares are the Atlas’s. Here nobody pays.",
+  "t": "共享马车在城门前和圆圈处等候，共享船停在码头。选一个地方，马车或船就会沿着道路和水面自己前往。道路、天数和车费都来自 Atlas。在这里没有人付钱。"
+ },
  "de169f528b22": {
   "en": "A piece of land is 256 metres wide. Its place on the map alone decides how it looks, so the same hill is there on every visit.",
   "t": "一块原野宽 256 米。它的样子只由它在地图上的位置决定，所以每次来都是同一座山丘。"
@@ -98,10 +114,6 @@
  "e9d44e1b8ff1": {
   "en": "What stands on the road goes by the Atlas's circles",
   "t": "路上立着什么，由 Atlas 的圆圈决定"
- },
- "efaa9ad0c86a": {
-  "en": "A test over the whole map: no step between two pieces, all water level, a way out of every gate, and every road open from end to end",
-  "t": "一项覆盖整张地图的测试：两块之间没有台阶，所有水面都是平的，每座大门外都有路可走，每条道路从头到尾都能走通"
  },
  "f25fcfbfc6b7": {
   "en": "<code translate=\"no\">land.json</code>, where each town lies and ends, at every build",

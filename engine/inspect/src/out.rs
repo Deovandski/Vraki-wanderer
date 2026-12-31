@@ -1,7 +1,7 @@
 //! What has to hold on the land between the towns, for all of the Atlas.
 
 use crate::files::Files;
-use land::{Around, GRID, KINDS, Land, PIECE, Seat};
+use land::{Around, GRID, KINDS, Land, PIECE, Seat, Station};
 use std::path::Path;
 use std::sync::OnceLock;
 use town::Kind;
@@ -469,4 +469,173 @@ fn one_bumps_into_a_road_inn() {
         let far = (walker.at[0] - own[0]).hypot(walker.at[1] - own[1]);
         assert!(far > 4.5, "one stands {far:.1} m from its middle");
     }
+}
+
+/// The wagons that wait, with their stations.
+fn waiting(land: &Land) -> Vec<(Station, [f64; 2])> {
+    let all = open(land).flat_map(|s| land.built(s.at, f64::INFINITY));
+    let mut found: Vec<(Station, [f64; 2])> = vec![];
+    for b in all {
+        if let Some(s) = &b.station
+            && !found.iter().any(|(had, _)| had == s)
+        {
+            found.push((s.clone(), b.at));
+        }
+    }
+    let boats = land.moored([0.0; 2], f64::INFINITY);
+    found.extend(boats.map(|(s, at, _)| (s.clone(), *at)));
+    found
+}
+
+/// "allow people to travel between places" (Deovandski, 2026-12-30): by the Shared Wagon and the Shared Boat, along every
+/// road and lane that has public travel on the Atlas.
+#[test]
+fn a_ride_keeps_to_the_roads_and_the_water() {
+    let (files, land) = world();
+    let scenery = files.scenery();
+    let all = waiting(land);
+    assert!(all.len() > 120, "only {} wagons wait", all.len());
+    let mut wrong = vec![];
+    let mut seen = std::collections::HashSet::new();
+    let mut boats = 0;
+    for (from, at) in &all {
+        let trips = land.trips(from);
+        assert!(!trips.is_empty(), "a wagon waits at {at:?} for nothing");
+        for t in &trips {
+            assert!(
+                !["aldemeri", "cruro", "hifuna"].contains(&&*t.to),
+                "no public travel goes to {}",
+                t.to
+            );
+            assert!(
+                t.fare >= t.days * 3 && t.fare <= t.days * 5,
+                "{} pearls for {} days",
+                t.fare,
+                t.days
+            );
+            let mut before = t.at(land, 0.0).0;
+            let mut far = 0.0;
+            while far < t.long {
+                far += 10.0;
+                let (at, way) = t.at(land, far);
+                let step = (at[0] - before[0]).hypot(at[1] - before[1]);
+                assert!(step < 10.5, "it jumps {step} m at {at:?}");
+                assert!(
+                    (way[0].hypot(way[1]) - 1.0).abs() < 1e-3,
+                    "no way at {at:?}"
+                );
+                before = at;
+                if !seen.insert(at.map(|v| (v / 5.0) as i64)) {
+                    continue;
+                }
+                // A town has its own water.
+                if land.nearest(at).is_some_and(|(_, off)| off <= 0.0) {
+                    continue;
+                }
+                let kind = land.kind(scenery, at);
+                boats += usize::from(kind.wet());
+                let fits = if t.afloat(land, far) {
+                    kind.wet() || kind == Kind::Planks
+                } else {
+                    road(kind)
+                };
+                if !fits {
+                    wrong.push((at.map(f64::round), kind));
+                }
+            }
+        }
+    }
+    println!(
+        "{} wagons wait, {} spots, {boats} of them on water",
+        all.len(),
+        seen.len()
+    );
+    assert!(
+        wrong.is_empty(),
+        "{} spots are neither: {:?}",
+        wrong.len(),
+        &wrong[..wrong.len().min(20)]
+    );
+}
+/// The Atlas has boats on rivers that its picture of the ground is too coarse for.
+#[test]
+fn a_river_lies_as_low_as_the_sea() {
+    let (files, land) = world();
+    let long: f64 = land.rivers_found().iter().map(land::Way::long).sum();
+    assert!(long > 5000.0, "only {long} m of rivers");
+    let mut steep = 0.0_f64;
+    for r in land.rivers_found() {
+        let mut far = 0.0;
+        while far < r.long() {
+            let (at, along) = r.at(far);
+            let kind = land.kind(files.scenery(), at);
+            assert!(
+                kind.wet() || kind == Kind::Planks,
+                "{kind:?} in a river at {at:?}"
+            );
+            let high = |side: f64| {
+                land.height(
+                    files.scenery(),
+                    [at[0] - along[1] * side, at[1] + along[0] * side],
+                )
+            };
+            assert!(high(0.0) < 0.3, "{} m high at {at:?}", high(0.0));
+            for side in [-1.0, 1.0] {
+                let mut n = 10.0;
+                while n < 60.0 {
+                    steep = steep.max((high(side * (n + 1.0)) - high(side * n)).abs());
+                    n += 5.0;
+                }
+            }
+            far += 20.0;
+        }
+    }
+    println!(
+        "{} rivers, {long:.0} m, their banks rise {steep:.2} m a metre at the most",
+        land.rivers_found().len()
+    );
+    assert!(steep < 1.4, "a bank rises {steep} m in one");
+}
+/// No wagon goes up a cliff.
+#[test]
+fn no_road_is_steep() {
+    let (files, land) = world();
+    for way in land.ways() {
+        let high = |far: f64| land.height(files.scenery(), way.at(far).0);
+        let mut far = 0.0;
+        while far + 10.0 < way.long() {
+            let rise = (high(far + 10.0) - high(far)).abs() / 10.0;
+            assert!(
+                rise < 0.45,
+                "{:?} rises {rise} m a metre after {far} m",
+                way.ends
+            );
+            far += 10.0;
+        }
+    }
+}
+
+/// What `inspect pack` finds out once has to be what the walk would find out.
+#[test]
+fn an_outline_brings_the_roads_along() {
+    let (files, land) = world();
+    let mut outline = files.outline().expect("the outline");
+    assert_eq!(outline.laid, Some(land.laid(files.scenery())));
+    outline.laid = None;
+    let anew = Land::new(
+        outline,
+        &files.ground().expect("the heights"),
+        files.scenery(),
+    );
+    assert_eq!(anew.ways().len(), land.ways().len());
+    // It has a height for every other spot only.
+    let (mut far, mut all) = (0, 0);
+    for (a, b) in anew.ways().iter().zip(land.ways()) {
+        assert_eq!(a.bridges, b.bridges);
+        far += (a.levels.iter().zip(&b.levels))
+            .filter(|(a, b)| (**a - **b).abs() > 2.2)
+            .count();
+        all += a.levels.len();
+    }
+    assert!(far * 200 < all, "{far} of {all} spots lie elsewhere");
 }

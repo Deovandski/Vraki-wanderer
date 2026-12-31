@@ -13,16 +13,22 @@
 
 mod around;
 mod course;
+mod grades;
 mod piece;
 mod relief;
+mod rivers;
 mod site;
 mod stops;
+mod trips;
 mod ways;
 
 pub use around::Around;
+pub use grades::Laid;
 pub use piece::{GRID, KINDS, PIECE, Piece};
+pub use rivers::River;
 pub use site::{Edge, Gate, Seat, Site};
 pub use stops::{Board, Built, Goal, Stop, goals};
+pub use trips::{Station, Trip};
 pub use ways::{Circle, Link, Way};
 
 use atlas::{Ground, Scenery};
@@ -51,15 +57,24 @@ pub struct Outline {
     /// Where the roads that leave each circle lead.
     #[serde(default)]
     pub goals: std::collections::BTreeMap<u32, Vec<Goal>>,
+    /// What was found out about the roads and the rivers before.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub laid: Option<Laid>,
 }
 
 /// All of the land, ready to be raised.
 pub struct Land {
     seats: Vec<Seat>,
     ways: Vec<Way>,
+    /// The lanes of the Shared Boats.
+    lanes: Vec<Way>,
+    /// The rivers that those go by and the map doesn't show.
+    rivers: Vec<Way>,
     circles: Vec<Circle>,
     stops: Vec<Stop>,
     built: Vec<Built>,
+    /// The Shared Boats at the docks.
+    moored: Vec<(Station, Spot, Spot)>,
     relief: Relief,
     /// How wide and how high the map is.
     size: Spot,
@@ -79,18 +94,35 @@ impl Land {
         let mut land = Land {
             seats,
             ways: vec![],
+            lanes: vec![],
+            rivers: vec![],
             circles,
             stops: vec![],
             built: vec![],
+            moored: vec![],
             relief,
             size: scenery.reach().map(|v| v * SCALE),
             edges: Drift::new("land/edges"),
         };
+        let (lanes, roads): (Vec<Link>, Vec<Link>) =
+            outline.links.into_iter().partition(|l| l.water);
+        let lay = |land: &Land, l: &[Link]| {
+            let courses = ways::courses(&land.seats, l, &land.circles, &land.stops);
+            ways::lay(courses)
+        };
+        land.lanes = lay(&land, &lanes);
+        let laid = outline.laid.as_ref();
+        let found = laid.map_or_else(|| land.find_rivers(scenery), |l| l.rivers.clone());
+        land.rivers = land.flow(&found);
         land.stops = land.settle(scenery, outline.stops);
-        let courses = ways::courses(&land.seats, &outline.links, &land.circles, &land.stops);
-        land.ways = ways::lay(courses);
-        land.bridge(scenery);
+        land.ways = lay(&land, &roads);
+        land.ways.extend(land.ashore());
+        if !laid.is_some_and(|l| land.lay_as(l)) {
+            land.bridge(scenery);
+            land.grade(scenery);
+        }
         land.built = land.build(scenery, outline.goals);
+        land.moored = land.moor();
         land
     }
 
@@ -107,6 +139,16 @@ impl Land {
     /// Every road and trail.
     pub fn ways(&self) -> &[Way] {
         &self.ways
+    }
+
+    /// Every lane of the Shared Boats.
+    pub fn lanes(&self) -> &[Way] {
+        &self.lanes
+    }
+
+    /// Every river that the map doesn't show.
+    pub fn rivers_found(&self) -> &[Way] {
+        &self.rivers
     }
 
     /// The circles on the roads.
@@ -134,6 +176,16 @@ impl Land {
 
     /// What one walks on at a spot, without the roads.
     fn wild(&self, scenery: &Scenery, about: &[&Seat], at: Spot) -> Kind {
+        let rivers = Near::new(&self.rivers, at, 24.0);
+        let kind = self.watered(self.plain(scenery, about, at), &rivers, at);
+        if !kind.wet() {
+            return kind;
+        }
+        self.heaped(kind, &Near::new(&self.ways, at, grades::HEAP), at)
+    }
+
+    /// The same without the rivers.
+    fn plain(&self, scenery: &Scenery, about: &[&Seat], at: Spot) -> Kind {
         /// How far the borders of the map's cells wander, and how far apart the bends are, in metres.
         const FAR: f64 = 30.0;
         const BENDS: f32 = 51.0;
@@ -166,7 +218,8 @@ impl Land {
                 let near = |(x, y)| atlas::is_wet(scenery.cell(map[0] + x, map[1] + y));
                 let seats: Vec<&Seat> = self.about(way.line[n], 0.0).collect();
                 let mut cells = (-2..=2).flat_map(|x| (-2..=2).map(move |y| (x, y)));
-                if seats.is_empty() && !cells.any(near) {
+                let river = || self.rivers.iter().any(|r| r.near(way.line[n], 40.0));
+                if seats.is_empty() && !cells.any(near) && !river() {
                     continue;
                 }
                 let many = ((way.far[n] - from) / LOOK).ceil() as usize;
@@ -187,7 +240,9 @@ impl Land {
                     }
                 }
             }
-            way.bridges = found;
+            // In whole decimetres they take less room in an outline.
+            let short = |v: f64| (v * 10.0).round() / 10.0;
+            way.bridges = found.into_iter().map(|b| b.map(short)).collect();
         }
         self.ways = ways;
     }
@@ -228,8 +283,20 @@ impl Land {
     }
 
     fn high(&self, scenery: &Scenery, about: &[&Seat], at: Spot) -> f64 {
+        let ways = Near::new(&self.ways, at, grades::REACH);
+        self.levelled(self.uncut(scenery, about, at), &ways, at)
+    }
+
+    /// How high it would be without any road.
+    fn unpaved(&self, scenery: &Scenery, at: Spot) -> f64 {
+        let about: Vec<&Seat> = self.about(at, 0.0).collect();
+        self.uncut(scenery, &about, at)
+    }
+
+    fn uncut(&self, scenery: &Scenery, about: &[&Seat], at: Spot) -> f64 {
         let natural = self.relief.at(scenery, at);
         let seat = about.iter().min_by(|a, b| a.off(at).total_cmp(&b.off(at)));
-        seat.map_or(natural, |s| s.level_with(at, natural, &self.relief))
+        let high = seat.map_or(natural, |s| s.level_with(at, natural, &self.relief));
+        self.valley(high, &Near::new(&self.rivers, at, rivers::REACH), at)
     }
 }

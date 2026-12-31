@@ -31,10 +31,6 @@
   "en": "Sources",
   "t": "المصادر"
  },
- "3db83b3e089c": {
-  "en": "How one walks out of a town and into the next one, with no loading in between.",
-  "t": "كيف تخرج من مدينة مشيًا وتدخل المدينة التالية، دون أي تحميل بينهما."
- },
  "3e75f31584d7": {
   "en": "This build",
   "t": "هذه النسخة"
@@ -94,6 +90,10 @@
  "87b6d1c312e1": {
   "en": "places one can walk in",
   "t": "أماكن يمكن التجوّل فيها"
+ },
+ "8c4c3a4bc624": {
+  "en": "How one walks or rides out of a town and into the next one, with no loading in between.",
+  "t": "كيف يخرج المرء من مدينة سيرًا أو راكبًا ويدخل التالية، بلا تحميل بينهما."
  },
  "8db786b84342": {
   "en": "Checks, and this website",

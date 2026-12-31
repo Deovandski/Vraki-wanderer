@@ -119,6 +119,10 @@
   "en": "Combat School",
   "t": "战斗学校"
  },
+ "0d5f6bcd6e58": {
+  "en": "Get on a wagon or a boat",
+  "t": "上马车或上船"
+ },
  "0f4d4213d6d9": {
   "en": "proud",
   "t": "骄傲"
@@ -251,6 +255,10 @@
   "en": "Ore smelter",
   "t": "冶炼工"
  },
+ "2a5e0c0d8ffa": {
+  "en": "On the way to %",
+  "t": "前往 %"
+ },
  "2c204edc595f": {
   "en": "Camping store",
   "t": "露营用品店"
@@ -274,6 +282,10 @@
  "32ed08835c99": {
   "en": "Lumberjack",
   "t": "伐木工"
+ },
+ "33fe4544b7e5": {
+  "en": "Get off",
+  "t": "下来"
  },
  "34987d6f9d5f": {
   "en": "Nari Extraction Coordination Office",
@@ -358,6 +370,10 @@
  "4b003d9bc44c": {
   "en": "Nari gel maker",
   "t": "纳里凝胶匠"
+ },
+ "4b48996e1f2c": {
+  "en": "You are there",
+  "t": "你到了"
  },
  "4c9c67fc6d7b": {
   "en": "Trail",
@@ -450,6 +466,10 @@
  "5ab6355c0191": {
   "en": "Out to %",
   "t": "出去：%"
+ },
+ "5bd0c2161275": {
+  "en": "Where to?",
+  "t": "去哪里？"
  },
  "5d4a9b1c306b": {
   "en": "InBalls",
@@ -686,6 +706,10 @@
  "86009f1efd28": {
   "en": "Glassmaker",
   "t": "玻璃匠"
+ },
+ "87a7f609bd3a": {
+  "en": "Shared Wagon",
+  "t": "共享马车"
  },
  "8857213d8350": {
   "en": "Travel <kbd class=\"with-keys\">F</kbd>",
@@ -1007,6 +1031,10 @@
   "en": "patient",
   "t": "有耐心"
  },
+ "b1c808890e27": {
+  "en": "The pearls are what a seat costs in Vraki. Here nobody pays.",
+  "t": "珀尔是在弗拉基坐一个位子的价钱。在这里没有人付钱。"
+ },
  "b362225987df": {
   "en": "Old Bert's Bar",
   "t": "老伯特酒吧"
@@ -1207,6 +1235,10 @@
   "en": "Findings",
   "t": "发现的问题"
  },
+ "cb4cf224cf27": {
+  "en": "The Shared Wagon and the Shared Boat go there by themselves, and you look around. Run makes them faster. You can get off anywhere on land.",
+  "t": "共享马车和共享船会自己前往，你可以四处观看。奔跑会让它们更快。在陆地上，你可以随时下车。"
+ },
  "cc39950b13a6": {
   "en": "Fisherman",
   "t": "渔民"
@@ -1394,6 +1426,10 @@
  "e9673f79baf0": {
   "en": "Pick a place to go straight to it.",
   "t": "选一个地点，直接前往。"
+ },
+ "e9dec8b873ea": {
+  "en": "% pearls",
+  "t": "% 珀尔"
  },
  "ea231d86c4ad": {
   "en": "Two Pearl Hostel",

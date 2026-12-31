@@ -8,9 +8,9 @@ Deovandski, 2026-12-30: "anything factual is stored on the Atlas, not on other p
 
 | File | What is in it |
 |---|---|
-| [`atlas/rules.json`](atlas/rules.json) | 74 rules and sizes, each with whether the World Lore says so, the file it is in, and where the Atlas could keep it. At its end is what isn't about Vraki and stays here. |
-| [`atlas/kinds.json`](atlas/kinds.json) | 137 kinds of things. 20 look as they do in a picture, 35 go by the World Lore's words, and 82 are this engine's idea. 51 are one of a kind and need a model. For 67 it is enough to say that one stands there. The other 19 stand in Sanbi Castle where the Atlas has them, and only their shape is a pick. |
-| [`atlas/placed.json`](atlas/placed.json) | What stands at 273 named places and in 18 rooms, with the Atlas's own ids, in metres. Made by `inspect facts`, never by hand. |
+| [`atlas/rules.json`](atlas/rules.json) | 76 rules and sizes, each with whether the World Lore says so, the file it is in, and where the Atlas could keep it. At its end is what isn't about Vraki and stays here. |
+| [`atlas/kinds.json`](atlas/kinds.json) | 141 kinds of things. 20 look as they do in a picture, 35 go by the World Lore's words, and 86 are this engine's idea. 51 are one of a kind and need a model. For 67 it is enough to say that one stands there. The other 23 stand in Sanbi Castle where the Atlas has them, and only their shape is a pick. |
+| [`atlas/placed.json`](atlas/placed.json) | What stands at 273 named places and in 26 rooms, with the Atlas's own ids, in metres. Made by `inspect facts`, never by hand. |
 
 `at` in `placed.json` is metres to the right and to the back of the first thing of that place, for somebody who looks at its front. `turn` is degrees clockwise from the first thing's own direction.
 
@@ -26,7 +26,7 @@ As everything of the Atlas: the daily copy takes it, reads it, and never runs it
 | `models/houses.json` | 2026-12-30 | Fills a city's blocks by it: `strict` puts a block's houses in one line, all alike, `loose` leaves them a little out of line, `none` stands them wall to wall, `storeys` gives their floors, and `wide`, `deep` and `storey` their size. `walls`, `roofs` and `doors` give the nearest of this engine's own, before the colours of `pixel.json`. A `street-light` that is redder than blue is fire, so torches stand there. A town's own line comes first, then its kingdom's, then what is true everywhere | One rule for every city, for those that are in it. The list of Sanbi's villages, and the two towns with torches |
 | `models/made/street-lamps.json` | 2026-12-30 | Stands the model at every spot, and keeps walkers and wagons beside the row. A town that isn't in it keeps this engine's own lamps | The lamps along Sanbi's streets |
 | `models/places/<town>.json` | 2026-12-30, for things with a `point` and a `model` | Stands a thing at its `point`, in place of this engine's own. In a room that is `told`, nothing of this engine's own is left | A line of `placed.json` for each |
-| `models/places/<view>.json`, `surfaces`, `openings`, `posts`, `holes` | 2026-12-31, for Sanbi Castle's two floors | Builds the rooms by them: see [Inside the castle](#inside-the-castle) | This engine's own walls, windows, doors and stairs there |
+| `models/places/<view>.json`, `surfaces`, `openings`, `posts`, `holes` | 2026-12-31, for Sanbi Castle's two floors and its towers | Builds the rooms by them: see [Inside the castle](#inside-the-castle) | This engine's own walls, windows, doors and stairs there |
 | `models/made/<model>.glb` | 2026-12-30, for files made from a shape | Reads its triangles and colours, and turns it by `faces`. From 60 m on it shows the light model |
 | `models/made/index.json`, `solid` | 2026-12-30 | Stops the walker at those bodies, and at the whole box of a model without them | A drawing in `engine/look/` for each |
 | `models/creatures.json` | 2026-12-30, for the creature that one rides | How fast and how high it flies, where its rider's eyes are and where its wings turn. How the wings beat is this engine's | This engine's own bird and its numbers |
@@ -89,7 +89,7 @@ Deovandski, 2026-12-30, about the house: "Yes, 40 metres". The Atlas has that le
 
 Since its pull request 100 the Atlas has a list for each of the castle's two floors, `models/places/sanbi-castle-1.json` and `sanbi-castle-2.json`: more than 110 things, each in its room of the plan, with its size in metres and often its colour. The walk stands every one of them where the list has it (`town/src/insides.rs`), and has nothing of its own there but people. A chair that moves on the Atlas moves in the castle.
 
-What a word means is in `models/kinds.json`. This engine knows 32 of those kinds and has a shape for each (`town/src/furniture.rs`, `look/src/pieces.rs`). A kind that it doesn't know is a plain block of the right size and colour, so a new word there can't break the walk.
+What a word means is in `models/kinds.json`. This engine knows 36 of those kinds and has a shape for each (`town/src/furniture.rs`, `look/src/pieces.rs`). A kind that it doesn't know is a plain block of the right size and colour, so a new word there can't break the walk.
 
 The illustrations of volumes 1 to 3, by Mitsukiven and Feiourm, show some of these things closely, and the Atlas has no words for that yet. Until it has, `Look` in `town/src/furniture.rs` picks a drawing by the thing's id on the Atlas, and `look/src/novels.rs` draws it: the contract cabinet's drawers, the bottles behind the bar, the golden chairs with red seats, the royal couch, the round fost lamps, the king-maids' portraits and old uniforms, the royal family, the world map, the dart game, the kitchen's brick hood and Eiri's binders. Every one names its picture. Where a thing stands and how large it is stays the Atlas's.
 
@@ -102,15 +102,21 @@ What the same illustrations show of the rooms themselves is on the Atlas since i
 | The list | What the walk does with it |
 |---|---|
 | `surfaces` | Builds every side of a room's outline as a wall, with its skirting, a floor and a ceiling, each in the Atlas's colour. `planks`, `tiles`, `stone` and `plaster` each have a texture that is nearly white and takes that colour, and `flowers` and `fish` are painted over it. A view without this list keeps the walls that this engine drew before |
-| `openings` | Cuts a hole of the model's size and arch into the wall and puts the window or the door in it. Where there is none, a wall is closed. A door between two rooms swings open for whoever comes near it, around the edge that its handle is far from, and the kitchen's opens away from them. A door to the street stays shut: one is outside as soon as one walks through |
+| `openings` | Cuts a hole of the model's size and arch into the wall and puts the window or the door in it. Where there is none, a wall is closed. A door between two rooms swings open for whoever comes near it, around the edge that its handle is far from, and the kitchen's opens away from them. One that is `shut` stays so. A door to the street stays shut: one is outside as soon as one walks through |
 | `posts` | Stands a guard there, dressed as the Atlas says |
 | `holes` | Leaves the floor and the ceiling under it open, and shows the other floor through it |
 | A thing with a `model` | Stands that model there, in place of this engine's own drawing |
-| A thing of the kind `stairs` | Makes every body of its model a step. One goes up those that are no more than 35 cm higher than one's feet, and walks under those that begin higher than one's head (`town/src/wells.rs`) |
+| A thing of the kind `stairs` | Makes every body of its model a step. One goes up those that are no more than 42 cm higher than one's feet, and walks under those that begin higher than one's head (`town/src/wells.rs`) |
 
 ![Eight corners of the castle's rooms, each before on the left and now on the right](pictures/castle-walls.png)
 
-The towers' rooms are still to come: that belongs on the Atlas first.
+**The three towers** have four floors each since the Atlas's pull request 119, read in the same way. Their walls are round: 24 straight pieces, with one more in the place of a bend wherever a window or a door is wider than a piece. The winding stairs are three models, one for each floor that they begin on, and the floors have a hole over each other, so from the ground one sees up through the stairwell to the fourth floor. The landings that no picture shows have two doors that stay shut (Deovandski, 2026-12-31).
+
+![Eight views of the towers: the south tower's stairs, the southeast tower's from a step, the monarchy's living room, the laboratory, the bedroom on the south tower's third floor, Harry's room, the laboratory on the fourth floor, and the southeast tower's living room](pictures/castle-towers.png)
+
+The same pull request dresses the maids after the illustrations. They are models of the Atlas, so nothing had to change here.
+
+![Four maids of Sanbi Castle, each before on the left and now on the right](pictures/castle-maids.png)
 
 ### The fountain
 

@@ -139,6 +139,7 @@ pub(crate) fn bodies(t: &Thing, shape: &Shape) -> Vec<Step> {
         Step {
             solid,
             up: [b.up, b.up + b.size[1]],
+            thin: b.size[0].min(b.size[2]) < 0.2,
         }
     })
     .collect()

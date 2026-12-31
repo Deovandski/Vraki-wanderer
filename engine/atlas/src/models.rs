@@ -118,6 +118,9 @@ pub struct Opening {
     /// The way out that a door is, as `drafts/sides.json` calls it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub door: Option<String>,
+    /// Does nobody open it, because nothing tells what is behind it?
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub shut: bool,
     /// Which way its front looks: into its room, or the first of the two.
     #[serde(default)]
     pub faces: f32,

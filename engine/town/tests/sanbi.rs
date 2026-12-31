@@ -31,11 +31,19 @@ fn country() -> Country {
         folk: atlas::Folk::read("folk", &read("models/made/folk.json")).unwrap(),
         roster: atlas::Roster::read("roster", &read("models/made/roster.json")).unwrap(),
         creatures: Creatures::read("creatures", &read("models/creatures.json")).unwrap(),
-        things: ["sanbi", "sanbi-castle-1", "sanbi-castle-2"]
-            .map(things)
-            .into(),
+        things: views().iter().map(|v| things(v)).collect(),
         models: models(),
     }
+}
+
+/// The views that the Atlas has a list of things for.
+fn views() -> Vec<String> {
+    let folder = concat!(env!("CARGO_MANIFEST_DIR"), "/../../atlas/models/places");
+    let files = std::fs::read_dir(folder).unwrap();
+    let names = files.map(|f| f.unwrap().file_name().into_string().unwrap());
+    names
+        .filter_map(|n| n.strip_suffix(".json").map(String::from))
+        .collect()
 }
 
 /// What the Atlas says stands in a view.

@@ -243,7 +243,7 @@ pub(crate) fn open(r: &mut Raising<'_>, taken: usize) -> Option<Room> {
         chart: None,
         inner: crate::Inner::default(),
         steps: vec![],
-        well: None,
+        wells: vec![],
         up: Some(SPUR[2]),
         round: true,
         solids: Solids::new(&[]),

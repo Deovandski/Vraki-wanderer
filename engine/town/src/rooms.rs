@@ -55,7 +55,7 @@ pub struct Room {
     /// The steps in it that one walks up, with their railings.
     pub steps: Vec<Step>,
     /// The hole over them, or in this room's own floor.
-    pub well: Option<Well>,
+    pub wells: Vec<Well>,
     /// How high over the street it is, when one looks out from it over the town (`lookouts.rs`).
     pub up: Option<f32>,
     /// Is it round, like a tower?
@@ -418,7 +418,7 @@ pub(crate) fn open(r: &mut Raising<'_>, spots: &[Mark]) -> Vec<Room> {
             chart: None,
             inner: Inner::default(),
             steps: vec![],
-            well: None,
+            wells: vec![],
             up: None,
             round: false,
             house,
@@ -583,8 +583,9 @@ impl Room {
         }
     }
 
-    /// Where somebody has to stand who would be in its walls or its furniture.
-    pub(crate) fn push_out(&self, p: V2, body: f32) -> Option<V2> {
+    /// Where somebody has to stand who would be in its walls or its furniture. Whoever is up on the stairs passes over what
+    /// stands under them.
+    pub(crate) fn push_out(&self, p: V2, up: f32, body: f32) -> Option<V2> {
         let t = &self.house;
         let (s, c) = t.turn.sin_cos();
         let d = [p[0] - t.x, p[1] - t.z];
@@ -603,6 +604,9 @@ impl Room {
                 t.x + near[0] * c - near[1] * s,
                 t.z + near[0] * s + near[1] * c,
             ]);
+        }
+        if up > crate::wells::OVER {
+            return None;
         }
         let near = self.solids.near(p, body);
         near.into_iter().find_map(|s: &Solid| s.push_out(p, body))

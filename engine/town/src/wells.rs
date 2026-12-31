@@ -9,8 +9,15 @@ use crate::geometry::{V2, inside, nearest_on};
 use crate::solid::Solid;
 use crate::{Room, Town};
 
-/// How high a step one takes without thinking of it, in metres.
-const STRIDE: f32 = 0.35;
+/// How high a step one takes without thinking of it, in metres: two steps of a tower's stairs.
+const STRIDE: f32 = 0.42;
+/// From this high on one is on the stairs, and not beside something on the floor.
+pub(crate) const OVER: f32 = 2.0 * STRIDE;
+/// How much of somebody's width a step keeps away: a tread is 20 centimetres long, and the one after the next is too high.
+const FOOT: f32 = 0.4;
+/// The same for a railing, past which one turns one's shoulders: half a metre lies between the end of one and the wall of a
+/// tower's landing.
+const SHOULDER: f32 = 0.25;
 /// How much room somebody needs over their feet.
 const HEAD: f32 = 1.75;
 
@@ -21,6 +28,8 @@ pub struct Step {
     pub solid: Solid,
     /// How high over the floor it begins and ends.
     pub up: [f32; 2],
+    /// Is it too thin to stand on? A railing is.
+    pub thin: bool,
 }
 
 /// A hole between two floors, as one of them has it.
@@ -39,7 +48,7 @@ pub struct Well {
 impl Room {
     /// How high over its floor the feet of somebody are who comes to this spot from this high.
     fn step(&self, p: V2, from: f32) -> f32 {
-        let under = self.steps.iter().filter(|s| s.solid.holds(p));
+        let under = self.steps.iter().filter(|s| !s.thin && s.solid.holds(p));
         let tops = under.map(|s| s.up[1]).filter(|top| *top <= from + STRIDE);
         let top = tops.fold(0.0, f32::max);
         // Nobody falls: between the last step and the floor over it is a hand's breadth of nothing.
@@ -50,9 +59,20 @@ impl Room {
     pub(crate) fn push_off(&self, p: V2, from: f32, body: f32) -> Option<V2> {
         let high = |s: &&Step| s.up[1] > from + STRIDE && s.up[0] < from + HEAD;
         let in_the_way = self.steps.iter().filter(high);
-        in_the_way
-            .into_iter()
-            .find_map(|s| s.solid.push_out(p, body))
+        in_the_way.into_iter().find_map(|s| {
+            // On a step one's shoulders are over the next ones, and past a railing one turns them: the stairs in a tower
+            // leave 70 centimetres between two railings.
+            s.solid
+                .push_out(p, body * if s.thin { SHOULDER } else { FOOT })
+        })
+    }
+
+    /// Is there a step under somebody at this spot, or right beside them, that they can stand on from this high?
+    fn on_a_step(&self, p: V2, from: f32) -> bool {
+        const BESIDE: f32 = 0.12;
+        let steps = self.steps.iter().filter(|s| !s.thin);
+        let mut low = steps.filter(|s| s.up[1] <= from + STRIDE && s.up[1] > from - 2.0 * STRIDE);
+        low.any(|s| s.solid.push_out(p, BESIDE).is_some())
     }
 }
 
@@ -61,7 +81,7 @@ impl Town {
     pub(crate) fn head_of_the_stairs(&self, n: usize) -> Option<(V2, f32)> {
         /// How far from the hole.
         const ON: f32 = 0.8;
-        let well = self.rooms[n].well.as_ref().filter(|w| w.rise < 0.0)?;
+        let well = self.rooms[n].wells.iter().find(|w| w.rise < 0.0)?;
         let below = &self.rooms[well.other];
         let top = below.steps.iter().filter(|s| s.up[1] < -well.rise);
         let top = top.max_by(|a, b| a.up[1].total_cmp(&b.up[1]))?;
@@ -94,7 +114,7 @@ impl Town {
         let room = self.room_at(p).map(|n| &self.rooms[n]);
         let steps = room.into_iter().flat_map(|r| &r.steps);
         // Those that go down to the floor. Under the others one stands on the floor itself.
-        let here = steps.filter(|s| s.up[0] < HEAD && s.solid.holds(p));
+        let here = steps.filter(|s| !s.thin && s.up[0] < HEAD && s.solid.holds(p));
         here.map(|s| s.up[1]).fold(0.0, f32::max)
     }
 
@@ -104,7 +124,7 @@ impl Town {
             Some(n) => {
                 let room = &self.rooms[n];
                 let off = room.push_off(p, up, body);
-                off.or_else(|| room.push_out(p, body))
+                off.or_else(|| room.push_out(p, up, body))
             }
             None => self.solids.near(p, body).find_map(|s| s.push_out(p, body)),
         }
@@ -118,14 +138,18 @@ impl Town {
     /// The other floor, for whoever has just come through the hole between two: where the same spot is there, and how
     /// high.
     pub fn climbs(&self, p: V2, up: f32) -> Option<(V2, f32)> {
-        let well = self.rooms[self.room_at(p)?].well.as_ref()?;
-        let within = inside(&well.hole, p);
-        let through = if well.rise > 0.0 {
-            !within && up > well.rise - 2.0 * STRIDE
-        } else {
-            within
+        let room = &self.rooms[self.room_at(p)?];
+        let through = |well: &&Well| {
+            let within = inside(&well.hole, p);
+            if well.rise > 0.0 {
+                !within && up > well.rise - 2.0 * STRIDE
+            } else {
+                // The next flight up can lie right over the hole that the last one came through.
+                within && up < 2.0 * STRIDE && !room.on_a_step(p, up)
+            }
         };
+        let well = room.wells.iter().find(through)?;
         let there = [p[0] + well.shift[0], p[1] + well.shift[1]];
-        through.then_some((there, (up - well.rise).max(0.0)))
+        Some((there, (up - well.rise).max(0.0)))
     }
 }

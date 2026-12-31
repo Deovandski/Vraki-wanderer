@@ -109,7 +109,7 @@ fn room(town: &Town, room: &Room) -> Option<Value> {
                 | Stand::Wall(_)
                 | Stand::Face(_)
                 | Stand::Fitting { .. }
-        );
+        ) || matches!(t.stand, Stand::Piece(p) if p.look == town::Look::Rod);
         !shell && !matches!(t.stand, Stand::Room { .. })
     });
     Some(json!({

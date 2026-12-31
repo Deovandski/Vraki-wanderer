@@ -18,8 +18,6 @@ fn covers(made: Made) -> f32 {
 
 /// How far a picture lies before the surface that it is on, so that neither shines through the other.
 const BEFORE: f32 = 0.006;
-/// How thick the floor between two storeys is, where one sees its edge. Its other side is the floor over it.
-const RIM: f32 = 0.33;
 /// How many pieces the round top of a hole has.
 const ROUND: usize = 12;
 /// The light on a wall that looks to the north, the east, the south and the west.
@@ -29,10 +27,10 @@ impl Mesh {
     /// One piece of a room's shell.
     pub(crate) fn face(&mut self, t: &Thing, f: &Face) {
         match f.part {
-            Part::Floor => self.level(t, f.coat, 0.03, 0.92),
-            Part::Ceiling => self.level(t, f.coat, t.high, 0.86),
+            Part::Floor => self.level(t, f, 0.03, 0.92),
+            Part::Ceiling => self.level(t, f, t.high, 0.86),
             Part::Wall => self.told_wall(t, f, 0.0),
-            Part::Rim => self.told_wall(t, f, t.high),
+            Part::Rim => self.told_wall(t, f, t.high - 0.01),
         }
     }
 
@@ -66,13 +64,13 @@ impl Mesh {
     }
 
     /// A floor or a ceiling. The boards go to the right, and go on from one piece to the next.
-    fn level(&mut self, t: &Thing, coat: Coat, y: f32, shade: f32) {
+    fn level(&mut self, t: &Thing, f: &Face, y: f32, shade: f32) {
         let own = Own::of(t);
         let (w, d) = (t.w / 2.0, t.d / 2.0);
-        let corners = [[-w, -d], [w, -d], [w, d], [-w, d]];
+        let corners = f.corners.unwrap_or([[-w, -d], [w, -d], [w, d], [-w, d]]);
         let q = corners.map(|[u, v]| own.spot(u, y, v));
         let up = if y > 1.0 { -1.0 } else { 1.0 };
-        self.coat(q, q.map(|p| [p[0], p[2]]), coat, [0.0, up, 0.0], shade);
+        self.coat(q, q.map(|p| [p[0], p[2]]), f.coat, [0.0, up, 0.0], shade);
     }
 
     /// A wall, from the right end of its front to the left, and what is in it.
@@ -80,15 +78,21 @@ impl Mesh {
         let own = Own::of(t);
         let front = -t.d / 2.0;
         let half = t.w / 2.0;
-        let quarter = (t.turn / FRAC_PI_2).round().rem_euclid(4.0) as usize;
-        let shade = LIGHTS[quarter % 4];
+        let turned = (t.turn / FRAC_PI_2).rem_euclid(4.0);
+        let quarter = turned.round() as usize % 4;
+        // A wall between two of them gets some of the light of both.
+        let (one, part) = (turned.floor() as usize, turned.fract());
+        let shade = LIGHTS[one % 4] * (1.0 - part) + LIGHTS[(one + 1) % 4] * part;
+        let slanted = (turned - turned.round()).abs() > 0.01;
         let way = {
             let (a, b) = (own.at(0.0, 0.0), own.at(0.0, -1.0));
             [b[0] - a[0], 0.0, b[1] - a[1]]
         };
         // How far along the wall a spot is, so that its plaster goes on from piece to piece.
         let along = |p: [f32; 3]| {
-            if quarter.is_multiple_of(2) {
+            if slanted {
+                p[0] * way[2] - p[2] * way[0]
+            } else if quarter.is_multiple_of(2) {
                 p[0]
             } else {
                 p[2]
@@ -109,7 +113,12 @@ impl Mesh {
             }
             self.reveal(&own, front, half, &hole, f.coat, shade);
         } else {
-            let top = if low > 0.0 { low + RIM } else { t.high };
+            // A little over the ceiling, so that no light comes through between them.
+            let top = if low > 0.0 {
+                low + 0.01 + town::BETWEEN
+            } else {
+                t.high + 0.01
+            };
             piece(self, [[-half, low], [half, low], [half, top], [-half, top]]);
         }
         // The skirting goes on under a window and stops at a door.

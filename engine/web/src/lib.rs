@@ -485,8 +485,7 @@ impl Wanderer {
         scene.rising(&mut moving, &camera, air.wind, self.lived);
         moving.doors(scene);
         let hour = self.clock.hour as f32;
-        if let Some((people, up)) = scene.beyond_the_well(camera.eye, PEOPLE_FAR, self.lived, hour)
-        {
+        for (people, up) in scene.beyond_the_well(camera.eye, PEOPLE_FAR, self.lived, hour) {
             moving.higher(Mesh::of_people(&people, &see), up);
         }
         moving.falling(&air, camera.eye, self.lived);

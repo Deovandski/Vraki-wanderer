@@ -19,6 +19,8 @@ pub enum From<'a> {
     Door(&'a str),
     /// Metres east and south, and degrees.
     Spot([f32; 3]),
+    /// A view of the Atlas, a spot in its own units, and degrees.
+    View(&'a str, [f32; 3]),
 }
 
 fn env_or(name: &str, usual: f32) -> f32 {
@@ -47,6 +49,15 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
             .or_else(|| town.enter(door.strip_suffix("/inside")?))
             .ok_or(format!("{id} has no way in by {door}"))?,
         From::Spot([x, z, yaw]) => ([x, z], yaw.to_radians()),
+        From::View(view, [x, y, yaw]) => {
+            let pin = town::Pin {
+                view: view.into(),
+                room: None,
+                at: [x, y].map(f64::from),
+            };
+            let at = town.unpin(&pin).ok_or(format!("{id} has no {view}"))?;
+            (at, yaw.to_radians())
+        }
     };
     let env = env_or;
     // On a step, whoever comes from as high as UP says.
@@ -153,8 +164,7 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
         moving.zip_line(line, &riders, camera.eye, camera.far);
     }
     scene.rising(&mut moving, &camera, air.wind, seconds);
-    if let Some((people, up)) = scene.beyond_the_well(camera.eye, 160.0, seconds, env("HOUR", 12.0))
-    {
+    for (people, up) in scene.beyond_the_well(camera.eye, 160.0, seconds, env("HOUR", 12.0)) {
         moving.higher(Mesh::of_people(&people, &see), up);
     }
     scene.swing(camera.eye, 1.0);

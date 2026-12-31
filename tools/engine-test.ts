@@ -78,6 +78,16 @@ for (const id of ['cocona-island', 'cliffbay', 'sanbi', 'unnamed-16']) {
   assert.ok(Math.abs(Number(x) - 0.5) < 0.4 && Number(top) < 0.55 && Number(feet) > 0.5 && Number(far) < 12, `she is ahead: ${known}`);
   w.look(Math.PI, 0);
   assert.ok(!w.known().includes(id), 'and not behind one\'s back');
+  // An address can name somebody, as the front page's does.
+  const { pictures } = JSON.parse(fs.readFileSync(path.join(PUBLIC, '../src/data/pictures.json'), 'utf8')) as { pictures: { town: string; spot?: (string | number)[] }[] };
+  const met = pictures.filter((p) => typeof p.spot?.[0] === 'string').map((p) => { assert.equal(p.town, 'sanbi'); return String(p.spot![0]).replace(/^who\//, ''); });
+  assert.ok(met.includes(id));
+  for (const one of met) {
+    assert.ok(w.stand_before(one), `${one} is in town`);
+    const near = w.known().split('\n').find((l) => l.startsWith(`${one}\t`))?.split('\t') ?? [];
+    assert.ok(Math.abs(Number(near[2]) - 0.5) < 0.1 && Number(near[5]) < 2.5, `one looks at ${one}: ${near}`);
+  }
+  assert.ok(!w.stand_before('nobody'));
 
   const { document } = parseHTML('<html lang="en"><body><div id="tags"></div><div id="view"></div><dialog><h2></h2><section></section></dialog><div id="ui-strings"></div></body></html>');
   Object.assign(globalThis, { document, CSS: { escape: (v: string) => v } });

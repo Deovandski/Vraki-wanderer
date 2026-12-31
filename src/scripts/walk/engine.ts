@@ -38,6 +38,8 @@ export interface Wanderer {
   pass(hours: number): void;
   at(): Float64Array;
   stand(x: number, z: number, yaw: number): void;
+  /** Before somebody with a name, by their id on the Atlas. False when they aren't in town. */
+  stand_before(who: string): boolean;
   shot(): string;
   stand_at(view: string, room: string, x: number, y: number, bearing: number, up: number): boolean;
   enter_view(view: string, room: string): boolean;

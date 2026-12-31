@@ -31,7 +31,7 @@ const asked = (p: (typeof shown)[number]): string => {
       {shown.map((p) => (
         <li>
           <img src={p.file.src} width={p.file.width} height={p.file.height} alt={p.alt} loading="lazy" decoding="async" />
-          <a href={`${url('walk/')}${asked(p)}#${[p.town, ...(p.spot ? [p.spot.join(',')] : [])].join('@')}`}>{p.title}</a>
+          <a href={`${url('walk/')}${asked(p)}#${[p.town, ...(p.spot ? [p.spot.join(',').replace(/^who\//, '')] : [])].join('@')}`}>{p.title}</a>
         </li>
       ))}
     </ul>

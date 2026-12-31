@@ -320,4 +320,14 @@ impl Town {
             all.find(|p| p.build.who == who).map(|p| (p, room))
         })
     }
+
+    /// Where one stands before somebody, to look at their face: a spot this far away, or nearer when something is in the
+    /// way, and the way to look.
+    pub fn face_to_face(&self, id: &str, seconds: f64, hour: f32, near: f32) -> Option<(V2, f32)> {
+        let (p, _) = self.find(id, seconds, hour)?;
+        let far = |far: f32| [0, 1].map(|k| p.at[k] + p.way[k] * far);
+        let mut clear = [near, 1.0].into_iter().map(far);
+        let clear = clear.find(|q| self.push_out(*q, 0.2).is_none());
+        Some((clear.unwrap_or(far(1.0)), (-p.way[0]).atan2(p.way[1])))
+    }
 }

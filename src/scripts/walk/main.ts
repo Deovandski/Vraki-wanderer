@@ -28,12 +28,15 @@ const NARROWEST = 0.8;
 const world = library.world();
 world.catch(() => tell('failed'));
 
-/** `#sanbi` or `#sanbi@12.5,-40,90`: a place, and where one stands in it: metres east and south, and degrees. */
-interface Address { id: string; spot?: [number, number, number] }
+/** `#sanbi` or `#sanbi@12.5,-40,90`: a place, and where one stands in it: metres east and south, and degrees.
+ *  `#sanbi@neferteri-sanbi-royal` is before somebody with a name, by their id on the Atlas. */
+interface Address { id: string; spot?: [number, number, number] | string }
 function address(): Address {
   const [id, at] = decodeURIComponent(location.hash.slice(1)).split('@');
   const spot = at?.split(',').map(Number);
-  return { id: /^[a-z0-9-]+$/.test(id) ? id : FIRST, spot: spot?.length === 3 && spot.every(Number.isFinite) ? (spot as [number, number, number]) : undefined };
+  const place = /^[a-z0-9-]+$/.test(id) ? id : FIRST;
+  if (at && /^[a-z][a-z0-9-]+$/.test(at)) return { id: place, spot: at };
+  return { id: place, spot: spot?.length === 3 && spot.every(Number.isFinite) ? (spot as [number, number, number]) : undefined };
 }
 
 const nameOf = (p: Place): string => p.name || t('unnamed');
@@ -159,7 +162,8 @@ class Walk {
     for (const shape of files.models) this.wanderer.bring(...shape);
     this.wanderer.know(files.people);
     this.wanderer.open(files.layout, files.view, from, () => performance.now());
-    if (spot) this.wanderer.stand(spot[0], spot[1], (spot[2] * Math.PI) / 180);
+    if (typeof spot === 'string') this.wanderer.stand_before(spot);
+    else if (spot) this.wanderer.stand(spot[0], spot[1], (spot[2] * Math.PI) / 180);
     this.map.open(files.picture);
     this.place = place;
     $('name').textContent = nameOf(place);

@@ -42,7 +42,10 @@ const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
 
     <div class="walk-debug" data-walk="debug" translate="no" hidden>
       <div data-walk="debug-left"></div>
-      <div data-walk="debug-right"></div>
+      <div>
+        <div class="walk-frames" data-walk="frames" aria-hidden="true"><p><span></span><b></b></p><canvas width="60" height="16"></canvas></div>
+        <div data-walk="debug-right"></div>
+      </div>
     </div>
     <div class="walk-watch">
       <div data-walk="time-keeper" data-here={watch ? '' : undefined} data-place="inline" data-panel="above" data-glow></div>

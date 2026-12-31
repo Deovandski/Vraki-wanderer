@@ -1,12 +1,15 @@
 // The debug screen, in the manner of Minecraft's F3. The engine writes the lines (engine/web/src/debug.rs), and this puts
 // them on the screen, with the frame rate and a link to the very line of the Atlas's file that made what one looks at.
 import type { Wanderer, World } from './engine';
+import { FrameGraph, type Frame } from './frames';
 
-interface Parts { left: HTMLElement; right: HTMLElement; whole: HTMLElement }
+interface Parts { left: HTMLElement; right: HTMLElement; whole: HTMLElement; graph: HTMLElement }
 
 export class DebugScreen {
   /** More lines, for what the page itself knows. */
   readonly notes = new Map<string, string>();
+  /** The last second of frames, as bars. */
+  private graph: FrameGraph;
   private el: Parts;
   private atlas: World['atlas'];
   private wanderer: Wanderer;
@@ -17,6 +20,7 @@ export class DebugScreen {
 
   constructor(el: Parts, atlas: World['atlas'], wanderer: Wanderer) {
     [this.el, this.atlas, this.wanderer] = [el, atlas, wanderer];
+    this.graph = new FrameGraph(el.graph);
   }
 
   get on(): boolean { return !this.el.whole.hidden; }
@@ -24,13 +28,20 @@ export class DebugScreen {
     this.el.whole.hidden = !on;
     this.told = '';
     this.since = 0; // now
+    this.graph.reset();
   }
 
-  /** Once a frame: `spent` is how long the engine took for it, in milliseconds. */
-  frame(now: number, spent: number): void {
+  /** One is at another place: its frames are counted from the start. */
+  arrived(): void { this.graph.reset(); }
+
+  /** Once a frame: how long it was since the last one, and what the engine took of that, in milliseconds. */
+  frame(now: number, frame: Frame): void {
     this.frames++;
-    this.slowest = Math.max(this.slowest, spent);
-    if (!this.on || now - this.since < 250) return;
+    this.slowest = Math.max(this.slowest, frame.steps + frame.paint);
+    if (!this.on) return;
+    if (frame.ms > 0) this.graph.add(frame);
+    if (now - this.since < 250) return;
+    this.graph.say();
     const rate = this.since ? `${Math.round((this.frames * 1000) / (now - this.since))} a second, ${this.slowest.toFixed(1)} ms of work at most` : '…';
     [this.frames, this.slowest, this.since] = [0, 0, now];
     const notes = [...this.notes].map(([name, words]) => `left\t${name}\t${words}\n`).join('');

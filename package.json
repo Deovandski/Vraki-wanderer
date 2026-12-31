@@ -14,7 +14,7 @@
     "time-keeper": "node tools/time-keeper.ts",
     "pictures": "node tools/pictures.ts",
     "icon": "node tools/icon.ts",
-    "engine:test": "node tools/engine-test.ts",
+    "engine:test": "node tools/engine-test.ts && node tools/frames-test.ts",
     "build": "npm run engine && npm run time-keeper && astro build && node tools/prune-originals.ts && node tools/i18n.ts build && node tools/llms.ts && node tools/stats.ts",
     "preview": "node tools/i18n.ts serve",
     "perf": "node tools/perf-budget.ts",

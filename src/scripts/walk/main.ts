@@ -101,7 +101,7 @@ class Walk {
     const hour = Number(asked.get('hour') ?? NaN);
     if (hour >= 0 && hour < 24) this.wanderer.pass((hour - BEGINS + 24) % 24);
     this.map = new Minimap(this.wanderer);
-    this.debug = new DebugScreen({ whole: $('debug'), left: $('debug-left'), right: $('debug-right') }, this.world.atlas, this.wanderer);
+    this.debug = new DebugScreen({ whole: $('debug'), left: $('debug-left'), right: $('debug-right'), graph: $('frames') }, this.world.atlas, this.wanderer);
     if (made.why !== undefined) this.debug.notes.set('no WebGL 2', String(made.why));
     this.travel = new Travel({
       world: this.world, days: library.days, wanderer: this.wanderer, nameOf,
@@ -172,6 +172,7 @@ class Walk {
     stage.dataset.state = 'walking';
     this.walking = true;
     this.last = 0;
+    this.debug.arrived();
     this.fit();
     stage.focus({ preventScroll: true });
     requestAnimationFrame((now) => this.frame(now));
@@ -284,9 +285,11 @@ class Walk {
     const started = performance.now();
     // The world stands still behind the menu and the maps.
     if (!document.querySelector('dialog[open]')) this.wanderer.go(seconds, i.ahead, i.aside, i.turn, i.run, i.climb);
+    const stepped = performance.now();
     this.wanderer.paint();
+    const painted = performance.now();
     this.names.show(this.wanderer.known());
-    this.debug.frame(now, performance.now() - started);
+    this.debug.frame(now, { ms: seconds * 1000, steps: stepped - started, paint: painted - stepped });
     if (now - this.slow > 120) {
       this.slow = now;
       this.map.paint($<HTMLCanvasElement>('minimap'));

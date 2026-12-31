@@ -100,14 +100,14 @@ pub fn read<'a>(town: &'a Town, camera: &Camera, textures: &[u8]) -> Option<(&'a
 }
 
 /// Where a spot is in the picture, x and y from -1 to 1 with y up, and how far ahead it is. Nothing for what is behind.
-fn on_picture(camera: &Camera, p: [f32; 3]) -> Option<([f32; 2], f32)> {
+pub(crate) fn on_picture(camera: &Camera, p: [f32; 3]) -> Option<([f32; 2], f32)> {
     let (ahead, right) = camera.ways();
     let d = [p[0] - camera.eye[0], p[2] - camera.eye[2]];
     let deep = d[0] * ahead[0] + d[1] * ahead[1];
     let side = d[0] * right[0] + d[1] * right[1];
     let wide = Camera::HALF * camera.shape;
     let up = (p[1] - camera.eye[1]) / deep / Camera::HALF - camera.pitch;
-    (deep > 0.5).then_some(([side / deep / wide, up], deep))
+    (deep > 0.2).then_some(([side / deep / wide, up], deep))
 }
 
 /// Somebody whom one can know by name, in the picture.

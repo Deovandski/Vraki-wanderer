@@ -6,6 +6,7 @@ import { DebugScreen } from './debug';
 import { KEYS, type Pressed } from './keys';
 import { Library, type Place, type Wanderer, type World } from './engine';
 import { Minimap } from './minimap';
+import { Doorways } from './doorways';
 import { Names } from './names';
 import { Pictures } from './pictures';
 import { Report } from './report';
@@ -64,6 +65,7 @@ class Walk {
   private report!: Report;
   private pictures!: Pictures;
   private names!: Names;
+  private doorways = new Doorways($('doorways'));
   private keeper?: TimeKeeper;
   private controls: Controls;
   private place?: Place;
@@ -230,7 +232,7 @@ class Walk {
     const { width, height } = stage.getBoundingClientRect();
     const shape = Math.max(NARROWEST, Math.min(2.6, width / Math.max(1, height)));
     const high = Math.min(height, width / shape);
-    view.style.height = $('over').style.height = $('names').style.height = `${high}px`;
+    view.style.height = $('over').style.height = $('names').style.height = $('doorways').style.height = `${high}px`;
     $('cross').style.top = `${high / 2}px`;
     return Math.round(LINES * shape);
   }
@@ -289,6 +291,7 @@ class Walk {
     this.wanderer.paint();
     const painted = performance.now();
     this.names.show(this.wanderer.known());
+    this.doorways.show(this.wanderer.doorways());
     this.debug.frame(now, { ms: seconds * 1000, steps: stepped - started, paint: painted - stepped });
     if (now - this.slow > 120) {
       this.slow = now;

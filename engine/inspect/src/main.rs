@@ -21,6 +21,8 @@ use std::process::ExitCode;
 mod bands;
 mod check;
 mod copy;
+#[cfg(test)]
+mod doorways;
 mod facts;
 mod files;
 mod findings;

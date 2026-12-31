@@ -52,6 +52,8 @@ pub struct Wanderer {
     steady: bool,
     /// Seconds since the visit began, which the people in the street go by.
     lived: f64,
+    /// When the doors around the walker last moved.
+    swung: f64,
     /// Where the town is on the world map, and its climate.
     climate: Option<([f64; 2], Climate)>,
     /// A weather to look at instead of the day's.
@@ -176,6 +178,7 @@ impl Wanderer {
             far: FAR,
             steady: false,
             lived: 0.0,
+            swung: 0.0,
             climate: None,
             asked: None,
             asked_season: None,
@@ -322,7 +325,9 @@ impl Wanderer {
     }
 
     /// Gets on a Big Winga, or asks it to go down and let one off. Says what became of it: `rides`, `lands`, or `no sky`
-    /// where there is none to fly in.
+    /// where there is none to fly in: in a house, in a mountain and under a roof. "Make sure to not allow big winga inside
+    /// of buildings" (Deovandski, 2026-12-30). Once in the air it goes over whatever stands there, and through no door:
+    /// [`Wanderer::go`] looks for passages only for whoever walks.
     pub fn winga(&mut self) -> String {
         let Some(scene) = &self.scene else {
             return String::new();
@@ -336,6 +341,7 @@ impl Wanderer {
         } else if self.ride.is_none()
             && !self.indoors()
             && over.open(self.walker.at)
+            && !Roofs::covered(scene, self.walker.at.map(|v| v as f32))
             && let Some(wings) = self.steed().as_ref().and_then(Wings::of)
         {
             self.walker.mount(wings);
@@ -455,6 +461,8 @@ impl Wanderer {
             return Ok(());
         };
         scene.dark = dark;
+        scene.swing(camera.eye, (self.lived - self.swung) as f32);
+        self.swung = self.lived;
         let see = Watching {
             camera: &camera,
             bodies: &scene.bodies,
@@ -475,6 +483,12 @@ impl Wanderer {
             moving.zip_line(line, &riders, camera.eye, camera.far);
         }
         scene.rising(&mut moving, &camera, air.wind, self.lived);
+        moving.doors(scene);
+        let hour = self.clock.hour as f32;
+        if let Some((people, up)) = scene.beyond_the_well(camera.eye, PEOPLE_FAR, self.lived, hour)
+        {
+            moving.higher(Mesh::of_people(&people, &see), up);
+        }
         moving.falling(&air, camera.eye, self.lived);
         // On the zip line one holds on to it, over one's head.
         if self.ride.is_none() {
@@ -723,7 +737,8 @@ impl Wanderer {
         if let Some(scene) = &self.scene
             && scene.town.holds([x as f32, z as f32])
         {
-            self.walker = Walker::new([x, z], yaw);
+            let up = scene.town.feet([x as f32, z as f32]);
+            self.walker = Walker::new([x, z], yaw).on(up.into());
             self.ride = None;
         }
     }

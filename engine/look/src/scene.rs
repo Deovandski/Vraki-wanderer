@@ -12,9 +12,11 @@ pub const SQUARE: f32 = 64.0;
 /// The address of a square: how many squares east and south of the town's middle.
 pub type Square = (i32, i32);
 
-/// The first half of the address of a room, and the second is its number: twice, and one more in the
-/// night. No square lies there.
+/// The first half of the address of a room, and the second is its number: [`PARTS`] times, with the
+/// part of the floor that the eye is in, all of that twice, and one more in the night. No square lies there.
 const ROOM: i32 = i32::MIN;
+/// How many parts of a floor a room's number leaves space for.
+const PARTS: i32 = 64;
 
 /// The first half of the address of a model of the Atlas, and the second is the number of its thing: four times, and one
 /// more for the light model, two for its blocks, or three for the whole model without the light around it. No square lies there either.
@@ -26,6 +28,10 @@ const CLOSE: i32 = 3;
 /// The first half of the address of whatever stands in rows in one square, all of it in blocks, and the second is its place
 /// in the list of them: twice, and one more for as few blocks as can be.
 const ROWS: i32 = i32::MIN + 2;
+
+/// The first half of the address of the floor that one sees through a hole in this one, or in its ceiling. The second is
+/// the number of the room that one is in: twice, and one more in the night.
+const WELL: i32 = i32::MIN + 3;
 
 /// From this far on one sees the light model of something in a row, and from here on its blocks, in metres.
 const ROW_LIGHT_FROM: f32 = 6.0;
@@ -62,6 +68,8 @@ pub struct Scene {
     blocks: BTreeMap<u16, [atlas::Model; 2]>,
     /// The things that something rises from.
     rising: Vec<Thing>,
+    /// The number of the room around the eye, and how far each of its doors is open.
+    pub(crate) doors: Option<(usize, Vec<f32>)>,
 }
 
 impl Scene {
@@ -107,6 +115,7 @@ impl Scene {
             models,
             rows: rows.into_iter().collect(),
             blocks: few_blocks,
+            doors: None,
         }
     }
 
@@ -114,7 +123,16 @@ impl Scene {
     pub fn in_sight(&self, camera: &Camera) -> Vec<Square> {
         // Inside a room one sees nothing else, and from outside never a room.
         if let Some(room) = self.town.room_around(camera.eye) {
-            return vec![(ROOM, room as i32 * 2 + i32::from(self.dark))];
+            // One part of a floor has its models with all of their corners: the one that the eye is in.
+            let inside = &self.town.rooms[room];
+            let part = inside.chamber_at([camera.eye[0], camera.eye[2]]);
+            let part = part.map_or(0, |n| (n as i32 + 1).min(PARTS - 1));
+            let square = (room as i32 * PARTS + part) * 2 + i32::from(self.dark);
+            let mut seen = vec![(ROOM, square)];
+            if inside.well.is_some() {
+                seen.push((WELL, room as i32 * 2 + i32::from(self.dark)));
+            }
+            return seen;
         }
         // A little more than half a square's diagonal: a house stands over its square's border.
         const REACH: f32 = SQUARE * 0.71 + 30.0;
@@ -203,10 +221,17 @@ impl Scene {
     pub fn mesh(&self, square: Square) -> Mesh {
         let mut mesh = Mesh::default();
         if square.0 == ROOM {
-            let room = self.town.rooms.get(square.1 as usize / 2);
-            room.into_iter()
-                .flat_map(|r| &r.things)
-                .for_each(|t| mesh.stand(t));
+            let (n, part) = (square.1 / (2 * PARTS), square.1 / 2 % PARTS);
+            if let Some(room) = self.town.rooms.get(n as usize) {
+                self.room(&mut mesh, room, (part as usize).checked_sub(1), |_| true);
+            }
+            if square.1 % 2 == 1 {
+                mesh.night_falls();
+            }
+            return mesh;
+        }
+        if square.0 == WELL {
+            self.through_the_well(&mut mesh, square.1 as usize / 2);
             if square.1 % 2 == 1 {
                 mesh.night_falls();
             }
@@ -248,6 +273,94 @@ impl Scene {
             }
         }
         mesh
+    }
+
+    /// What is in a room, seen from one part of it.
+    fn room(
+        &self,
+        mesh: &mut Mesh,
+        room: &town::Room,
+        part: Option<usize>,
+        shows: impl Fn(&Thing) -> bool,
+    ) {
+        for t in room.things.iter().filter(|t| shows(t)) {
+            match t.stand {
+                Stand::Wall(n) | Stand::Face(n) => mesh.face(t, &room.inner.faces[usize::from(n)]),
+                Stand::Fitting { model, up, fit } => {
+                    let shape = &self.town.models[usize::from(model)].shape;
+                    let near = part.is_some_and(|n| room.in_chamber(n, [t.x, t.z]));
+                    let model = if near { &shape.model } else { shape.light() };
+                    mesh.fitting(t, model, up, fit);
+                }
+                _ => mesh.stand(t),
+            }
+        }
+    }
+
+    /// The part of the other floor that a hole leads to, where it really is. Its doors stay shut.
+    fn through_the_well(&self, mesh: &mut Mesh, n: usize) {
+        let Some(well) = self.town.rooms.get(n).and_then(|r| r.well.as_ref()) else {
+            return;
+        };
+        let other = &self.town.rooms[well.other];
+        let there = |at: [f32; 2]| [at[0] + well.shift[0], at[1] + well.shift[1]];
+        let part = other.chamber_at(there(town::middle(&well.hole)));
+        self.room(mesh, other, part, |t| {
+            part.is_none_or(|n| other.in_chamber(n, [t.x, t.z]))
+        });
+        for leaf in &other.inner.leaves {
+            if part.is_none_or(|n| other.in_chamber(n, [leaf.door.x, leaf.door.z])) {
+                mesh.leaf(self, leaf, 0.0);
+            }
+        }
+        for v in &mut mesh.corners {
+            v.at[0] -= well.shift[0];
+            v.at[1] += well.rise;
+            v.at[2] -= well.shift[1];
+        }
+    }
+
+    /// How high the ground lies for this eye, in metres: over a hole in the floor it is one floor lower.
+    pub fn ground(&self, camera: &Camera) -> f32 {
+        let room = self.town.room_around(camera.eye);
+        let well = room.and_then(|n| self.town.rooms[n].well.as_ref());
+        well.map_or(0.0, |w| w.rise.min(0.0))
+    }
+
+    /// Who is on the other side of a hole between two floors, as they are seen from this one, and how much higher they
+    /// are.
+    pub fn beyond_the_well(
+        &self,
+        eye: [f32; 3],
+        far: f32,
+        seconds: f64,
+        hour: f32,
+    ) -> Option<(Vec<town::Person>, f32)> {
+        let room = &self.town.rooms[self.town.room_around(eye)?];
+        let well = room.well.as_ref()?;
+        let there = [eye[0] + well.shift[0], eye[2] + well.shift[1]];
+        let mut people = self.town.people(there, far, seconds, hour);
+        for p in &mut people {
+            p.at = [p.at[0] - well.shift[0], p.at[1] - well.shift[1]];
+        }
+        Some((people, well.rise))
+    }
+
+    /// Lets the doors of the room around the eye open or shut for some seconds.
+    pub fn swing(&mut self, eye: [f32; 3], seconds: f32) {
+        let room = self.town.room_around(eye);
+        let room = room.filter(|n| !self.town.rooms[*n].inner.leaves.is_empty());
+        let Some(n) = room else {
+            self.doors = None;
+            return;
+        };
+        let mut open = match self.doors.take() {
+            Some((last, open)) if last == n => open,
+            _ => vec![],
+        };
+        let leaves = &self.town.rooms[n].inner.leaves;
+        crate::told::swing(leaves, &mut open, [eye[0], eye[2]], seconds);
+        self.doors = Some((n, open));
     }
 
     /// The models that stand in the town, by the numbers of their things.

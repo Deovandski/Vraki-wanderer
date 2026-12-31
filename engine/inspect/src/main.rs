@@ -19,8 +19,12 @@ mod copy;
 mod facts;
 mod files;
 mod findings;
+#[cfg(test)]
+mod indoors;
 mod pack;
 mod picture;
+#[cfg(test)]
+mod stairs;
 mod unread;
 
 fn main() -> ExitCode {

@@ -95,9 +95,21 @@ fn room(town: &Town, room: &Room) -> Option<Value> {
     if floor == "upstairs" || (house.ends_with("-embassy") && town.id != "sanbi") {
         return None;
     }
-    let first = room.things.first()?;
+    // A roof that one steps out on has nothing on it.
+    if room.things.is_empty() {
+        return None;
+    }
+    let first = &room.floor();
     let inside = room.things.iter().filter(|t| {
-        let shell = matches!(t.stand, Stand::Panel(..) | Stand::Slab { .. });
+        // What the Atlas has a model of it knows already.
+        let shell = matches!(
+            t.stand,
+            Stand::Panel(..)
+                | Stand::Slab { .. }
+                | Stand::Wall(_)
+                | Stand::Face(_)
+                | Stand::Fitting { .. }
+        );
         !shell && !matches!(t.stand, Stand::Room { .. })
     });
     Some(json!({

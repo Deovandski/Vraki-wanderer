@@ -38,7 +38,7 @@ pub struct Pin {
 
 impl Chart {
     /// A spot of the town, in the view's units.
-    fn pin(&self, p: V2) -> Pin {
+    pub(crate) fn pin(&self, p: V2) -> Pin {
         let (s, c) = self.turn.sin_cos();
         let d = [p[0] - self.middle[1][0], p[1] - self.middle[1][1]];
         let own = [d[0] * c + d[1] * s, d[1] * c - d[0] * s];

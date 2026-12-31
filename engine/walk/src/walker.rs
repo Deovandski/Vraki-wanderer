@@ -31,6 +31,10 @@ pub struct Walker {
     pub gait: Gait,
     /// How it is up in the air, when it is.
     pub flight: Option<Flight>,
+    /// How high its feet are over the ground of its place, on stairs.
+    pub up: f64,
+    /// The same as its eyes have it, which don't jump from step to step.
+    eased: f64,
     pub(crate) speed: Spot,
     /// How far it has walked, for the rise and fall of the view.
     walked: f64,
@@ -43,6 +47,8 @@ const MOST_PITCH: f64 = 1.6;
 const LEAST_PITCH: f64 = -2.4;
 /// How much the view rises and falls with every step.
 const BOB: f32 = 0.035;
+/// How long the eyes take to follow the feet up a step, in seconds.
+const EASE: f64 = 0.09;
 
 impl Walker {
     /// Somebody standing still.
@@ -53,9 +59,20 @@ impl Walker {
             pitch: 0.0,
             gait: Gait::WALK,
             flight: None,
+            up: 0.0,
+            eased: 0.0,
             speed: [0.0, 0.0],
             walked: 0.0,
             left_over: 0.0,
+        }
+    }
+
+    /// The same one with its feet this high over the ground of its place.
+    pub fn on(self, up: f64) -> Walker {
+        Walker {
+            up,
+            eased: up,
+            ..self
         }
     }
 
@@ -96,6 +113,13 @@ impl Walker {
         self.slide(land);
         let went = [self.at[0] - before[0], self.at[1] - before[1]];
         self.walked += went[0].hypot(went[1]);
+        self.up = land.step(self.at, self.up);
+        if let Some((there, up)) = land.climbs(self.at, self.up) {
+            let up = land.step(there, up);
+            self.eased += up - self.up;
+            (self.at, self.up) = (there, up);
+        }
+        self.eased += (self.up - self.eased) * (1.0 - (-STEP / EASE).exp());
         // Whoever runs into a wall loses the speed that went into it.
         self.speed = went.map(|v| v / STEP);
     }
@@ -106,7 +130,7 @@ impl Walker {
         for part in [go, [go[0], 0.0], [0.0, go[1]]] {
             let mut to = [self.at[0] + part[0], self.at[1] + part[1]];
             let mut pushes = 0;
-            while let Some(out) = land.push_out(to, self.gait.body) {
+            while let Some(out) = land.push_out(to, self.up, self.gait.body) {
                 to = out;
                 pushes += 1;
                 if pushes > 4 {
@@ -124,7 +148,7 @@ impl Walker {
     pub fn eyes(&self, land: &impl Land, bob: bool) -> [f64; 3] {
         let sway = (self.walked / self.gait.stride * TAU).cos() as f32;
         let dip = if bob { BOB * (1.0 - sway) / 2.0 } else { 0.0 };
-        let up = land.height(self.at) + self.gait.eyes - dip;
+        let up = land.height(self.at) + self.eased as f32 + self.gait.eyes - dip;
         [self.at[0], f64::from(up), self.at[1]]
     }
 
@@ -153,7 +177,7 @@ mod tests {
         fn height(&self, _: Spot) -> f32 {
             0.0
         }
-        fn push_out(&self, at: Spot, body: f64) -> Option<Spot> {
+        fn push_out(&self, at: Spot, _: f64, body: f64) -> Option<Spot> {
             let (far, need) = (at[0].hypot(at[1]), 1.0 + body);
             (far < need).then(|| [at[0] / far * need, at[1] / far * need])
         }

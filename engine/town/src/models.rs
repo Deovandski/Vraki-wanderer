@@ -4,6 +4,7 @@ use crate::geometry::V2;
 use crate::raise::Raising;
 use crate::solid::Solid;
 use crate::thing::{SourceId, Stand, Thing};
+use crate::wells::Step;
 use atlas::{Body, Model, Placed};
 use std::sync::Arc;
 
@@ -103,15 +104,28 @@ fn put(
         source,
         lot: None,
     };
+    // One walks under what is higher than one's head.
+    let low = |s: &Step| s.up[0] < crate::furniture::HEAD;
+    r.bodies
+        .extend(bodies(&t, shape).into_iter().filter(low).map(|s| s.solid));
+    r.things.push(t);
+    size[2]
+}
+
+/// What one bumps into where a model stands, with its bottom and its top.
+pub(crate) fn bodies(t: &Thing, shape: &Shape) -> Vec<Step> {
+    let [low, high] = shape.model.bounds();
     let whole = [Body {
         form: "box".into(),
         at: [(low[0] + high[0]) / 2.0, (low[2] + high[2]) / 2.0],
-        size,
+        size: [0, 1, 2].map(|k| high[k] - low[k]),
         turn: 0.0,
+        up: 0.0,
     }];
-    for b in shape.solid.as_deref().unwrap_or(&whole) {
-        let at = turned(&t, b.at);
-        r.bodies.push(match b.form.as_str() {
+    let all = shape.solid.as_deref().unwrap_or(&whole).iter();
+    all.map(|b| {
+        let at = turned(t, b.at);
+        let solid = match b.form.as_str() {
             "round" => Solid::Round {
                 at,
                 r: b.size[0].max(b.size[2]) / 2.0,
@@ -121,8 +135,11 @@ fn put(
                 half: [b.size[0] / 2.0, b.size[2] / 2.0],
                 turn: (t.turn + b.turn.to_radians()).sin_cos().into(),
             },
-        });
-    }
-    r.things.push(t);
-    size[2]
+        };
+        Step {
+            solid,
+            up: [b.up, b.up + b.size[1]],
+        }
+    })
+    .collect()
 }

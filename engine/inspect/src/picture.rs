@@ -49,7 +49,8 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
         From::Spot([x, z, yaw]) => ([x, z], yaw.to_radians()),
     };
     let env = env_or;
-    let up = town.height([x, z]);
+    // On a step, whoever comes from as high as UP says.
+    let up = town.height([x, z]) + town.step([x, z], env("UP", 0.0));
     let here = [x, z];
     let [x, z] = town.sees_from([x, z].map(f64::from)).map(|v| v as f32);
     let mut camera = Camera {
@@ -152,6 +153,12 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
         moving.zip_line(line, &riders, camera.eye, camera.far);
     }
     scene.rising(&mut moving, &camera, air.wind, seconds);
+    if let Some((people, up)) = scene.beyond_the_well(camera.eye, 160.0, seconds, env("HOUR", 12.0))
+    {
+        moving.higher(Mesh::of_people(&people, &see), up);
+    }
+    scene.swing(camera.eye, 1.0);
+    moving.doors(&scene);
     moving.falling(&air, camera.eye, seconds);
     if let Some(me) = &me {
         moving.myself(me, Some(&steed), &camera);

@@ -22,6 +22,24 @@ fn cell(v: f32) -> i32 {
     (v / CELL).floor() as i32
 }
 
+/// How high a triangle is over a spot. Nothing where it isn't over it, stands upright or is part of a flat picture.
+fn over(t: &[crate::Vertex; 3], [x, z]: [f32; 2]) -> Option<f32> {
+    if t.iter().any(|v| v.side != 0.0) {
+        return None;
+    }
+    let [a, b, c] = t.map(|v| v.at);
+    let (u, v) = ([b[0] - a[0], b[2] - a[2]], [c[0] - a[0], c[2] - a[2]]);
+    let whole = u[0] * v[1] - u[1] * v[0];
+    if whole.abs() < 1e-4 {
+        return None;
+    }
+    let p = [x - a[0], z - a[2]];
+    let m = (p[0] * v[1] - p[1] * v[0]) / whole;
+    let n = (u[0] * p[1] - u[1] * p[0]) / whole;
+    let within = m >= 0.0 && n >= 0.0 && m + n <= 1.0;
+    within.then(|| a[1] + (b[1] - a[1]) * m + (c[1] - a[1]) * n)
+}
+
 impl Roofs {
     /// Measures what is around a spot, where it isn't yet.
     pub fn measure(&mut self, scene: &Scene, [x, z]: [f32; 2]) {
@@ -41,6 +59,24 @@ impl Roofs {
                 self.add(&mesh.corners);
             }
         }
+    }
+
+    /// Is something over somebody's head here: a roof that one walks under without a door, a gate or an awning? A tree
+    /// with its flat pictures isn't.
+    pub fn covered(scene: &Scene, p: [f32; 2]) -> bool {
+        /// Lower than this it is something that one stands beside, or on.
+        const HEAD: f32 = 1.5;
+        let (cx, cz) = (
+            (p[0] / SQUARE).floor() as i32,
+            (p[1] / SQUARE).floor() as i32,
+        );
+        let near = (-AROUND..=AROUND).flat_map(|j| (-AROUND..=AROUND).map(move |i| (i, j)));
+        let squares = near.map(|(i, j)| scene.mesh((cx + i, cz + j)));
+        let mut all = squares.chain(scene.models().map(|(_, mesh)| mesh));
+        all.any(|mesh| {
+            let mut triangles = mesh.corners.as_chunks::<3>().0.iter();
+            triangles.any(|t| over(t, p).is_some_and(|y| y > HEAD))
+        })
     }
 
     fn add(&mut self, corners: &[crate::Vertex]) {
@@ -70,5 +106,38 @@ impl Roofs {
             .flat_map(|j| (cell(x - r)..=cell(x + r)).map(move |i| (i, j)))
             .filter_map(|c| self.cells.get(&c))
             .fold(0.0, |a, b| a.max(*b))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::Vertex;
+
+    fn corner(x: f32, y: f32, z: f32) -> Vertex {
+        Vertex {
+            at: [x, y, z],
+            ..Vertex::default()
+        }
+    }
+
+    #[test]
+    fn a_roof_is_over_whoever_stands_under_it() {
+        let roof = [
+            corner(0.0, 4.0, 0.0),
+            corner(4.0, 6.0, 0.0),
+            corner(0.0, 4.0, 4.0),
+        ];
+        assert_eq!(over(&roof, [1.0, 1.0]), Some(4.5));
+        assert_eq!(over(&roof, [3.0, 3.0]), None, "beside it");
+        let wall = [
+            corner(0.0, 0.0, 0.0),
+            corner(4.0, 0.0, 0.0),
+            corner(4.0, 3.0, 0.0),
+        ];
+        assert_eq!(over(&wall, [1.0, 0.0]), None, "a wall is over nobody");
+        let mut leaf = roof;
+        leaf[1].side = 1.0;
+        assert_eq!(over(&leaf, [1.0, 1.0]), None, "nor is a flat picture");
     }
 }

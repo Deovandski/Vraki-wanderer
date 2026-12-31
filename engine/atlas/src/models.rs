@@ -18,8 +18,130 @@ pub struct Things {
     /// The rooms that are finished: whatever isn't in the list isn't in them.
     #[serde(default)]
     pub told: Vec<String>,
+    /// What the walls, the floors and the ceilings of its rooms look like. A view without any says nothing about them.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub surfaces: Vec<Skin>,
+    /// The windows and the doors in those walls. Where there is none, a wall is closed.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub openings: Vec<Opening>,
+    /// The guards who stand in its rooms.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub posts: Vec<Stood>,
+    /// Where its rooms have no floor.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub holes: Vec<Gap>,
     /// The things.
     pub things: Vec<Placed>,
+}
+
+/// Where a room has no floor, and the ceiling of the room under it is open.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Gap {
+    /// The room that it is in.
+    pub room: String,
+    /// Its corners, in the units of the view.
+    pub area: Vec<[f32; 2]>,
+    /// The room under it.
+    pub below: Below,
+}
+
+/// A room of another view, which has the same frame: a spot has the same numbers in both.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Below {
+    /// The view.
+    pub view: String,
+    /// The room.
+    pub room: String,
+}
+
+/// What one part of the rooms of a view looks like.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Skin {
+    /// Its id in its view.
+    pub id: String,
+    /// The room, or every room that has no line of its own.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub room: Option<String>,
+    /// `walls`, `skirting`, `floor` or `ceiling`.
+    pub part: String,
+    /// What it is made of: `plaster`, `planks`, `tiles`, `stone`, `wood` or `painted`.
+    pub look: String,
+    /// Its colour.
+    pub colour: Colour,
+    /// What is painted on it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pattern: Option<Pattern>,
+    /// How high a skirting is, or how far over the floor a ceiling, in metres.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub high: Option<f32>,
+    /// Its line in the file.
+    #[serde(default)]
+    pub line: u32,
+    /// How sure the Atlas is of it.
+    #[serde(default)]
+    pub basis: String,
+    /// Where the Atlas took it from, in its own words.
+    #[serde(default)]
+    pub source: String,
+}
+
+/// Small pictures all over a surface.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Pattern {
+    /// Of what: `flowers` or `fish`.
+    pub what: String,
+    /// In which colour.
+    pub colour: Colour,
+}
+
+/// A window or a door in a wall.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Opening {
+    /// Its id in its view.
+    pub id: String,
+    /// `window` or `door`.
+    pub kind: String,
+    /// Its model.
+    pub model: String,
+    /// The room whose outer wall it is in, or the two rooms that it is between.
+    pub rooms: Vec<String>,
+    /// Where, in the units of the view: on the inside of an outer wall, or in the middle of the wall between two rooms.
+    pub at: [f64; 2],
+    /// How far over the floor it begins, in metres.
+    #[serde(default)]
+    pub up: f32,
+    /// How wide, how high and how deep it is, in metres.
+    pub size: [f32; 3],
+    /// How much of its height is a round top.
+    #[serde(default)]
+    pub arch: f32,
+    /// The way out that a door is, as `drafts/sides.json` calls it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub door: Option<String>,
+    /// Which way its front looks: into its room, or the first of the two.
+    #[serde(default)]
+    pub faces: f32,
+    /// Its line in the file.
+    #[serde(default)]
+    pub line: u32,
+    /// How sure the Atlas is of it.
+    #[serde(default)]
+    pub basis: String,
+    /// Where the Atlas took it from, in its own words.
+    #[serde(default)]
+    pub source: String,
+}
+
+/// A guard who stands in a room.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Stood {
+    /// Which guard, as `folk.json` calls them.
+    pub guard: String,
+    /// Where, in the units of the view.
+    pub at: [f64; 2],
+    /// Which way they look: 0 is north, 90 east.
+    #[serde(default)]
+    pub faces: f32,
 }
 
 /// A word for what a thing is: a line of `kinds.json`.
@@ -27,7 +149,7 @@ pub struct Things {
 pub struct Word {
     /// The word.
     pub id: String,
-    /// `over` for something one walks over.
+    /// `over` for something one walks over, `up` for stairs.
     #[serde(default)]
     pub walk: Option<String>,
 }
@@ -66,6 +188,9 @@ pub struct Placed {
     /// Does one walk over it? Its kind says so ([`Things::learn`]).
     #[serde(default)]
     pub over: bool,
+    /// Does one walk up it, step by step? The same.
+    #[serde(default)]
+    pub climbs: bool,
     /// Its line in the file.
     #[serde(default)]
     pub line: u32,
@@ -82,23 +207,39 @@ impl Things {
     pub fn read(file: &str, text: &str) -> Result<Things, Refused> {
         let mut all: Things = read_format(file, text, 1)?;
         // One thing to a line, from the line below the list's key.
-        let key = text.lines().position(|l| l == " \"things\": [");
-        if let Some(first) = key {
-            for (n, t) in all.things.iter_mut().enumerate() {
-                t.line = (first + n) as u32 + 2;
-            }
+        let first = |list: &str| {
+            let key = format!(" \"{list}\": [");
+            text.lines().position(|l| l == key).map(|n| n as u32 + 2)
+        };
+        fn number<'a>(from: Option<u32>, lines: impl Iterator<Item = &'a mut u32>) {
+            let Some(from) = from else { return };
+            lines.zip(from..).for_each(|(line, n)| *line = n);
         }
+        number(first("things"), all.things.iter_mut().map(|t| &mut t.line));
+        number(
+            first("surfaces"),
+            all.surfaces.iter_mut().map(|t| &mut t.line),
+        );
+        number(
+            first("openings"),
+            all.openings.iter_mut().map(|t| &mut t.line),
+        );
         Ok(all)
     }
 
-    /// Takes from `kinds.json` which things one walks over.
+    /// What one part of a room looks like: by the room's own line, or else by the line about all of them.
+    pub fn surface(&self, room: &str, part: &str) -> Option<&Skin> {
+        let mut own = self.surfaces.iter().filter(|s| s.part == part);
+        let all = own.clone().find(|s| s.room.is_none());
+        own.find(|s| s.room.as_deref() == Some(room)).or(all)
+    }
+
+    /// Takes from `kinds.json` which things one walks over, or up.
     pub fn learn(&mut self, words: &[Word]) {
-        let over = |kind: &str| {
-            let word = words.iter().find(|w| w.id == kind);
-            word.is_some_and(|w| w.walk.as_deref() == Some("over"))
-        };
         for t in &mut self.things {
-            t.over = over(&t.kind);
+            let word = words.iter().find(|w| w.id == t.kind);
+            let walk = word.and_then(|w| w.walk.as_deref());
+            (t.over, t.climbs) = (walk == Some("over"), walk == Some("up"));
         }
     }
 
@@ -186,6 +327,9 @@ pub struct Body {
     /// Degrees clockwise, seen from above.
     #[serde(default)]
     pub turn: f32,
+    /// How far over the model's foot it begins.
+    #[serde(default)]
+    pub up: f32,
 }
 
 impl Index {
@@ -243,6 +387,23 @@ impl Model {
         let parts = self.parts.iter().zip(ends);
         let these = parts.filter(move |((name, _), _)| name.starts_with(id));
         these.flat_map(|((_, from), to)| &self.corners[*from..to])
+    }
+
+    /// The same without the parts whose ids begin like this.
+    pub fn without(&self, id: &str) -> Model {
+        let ends = self.parts.iter().skip(1).map(|(_, n)| *n);
+        let ends = ends.chain([self.corners.len()]);
+        let mut left = Model {
+            paints: self.paints.clone(),
+            ..Model::default()
+        };
+        for ((name, from), to) in self.parts.iter().zip(ends) {
+            if !name.starts_with(id) {
+                left.parts.push((name.clone(), left.corners.len()));
+                left.corners.extend(&self.corners[*from..to]);
+            }
+        }
+        left
     }
 
     /// The lowest and the highest corner.

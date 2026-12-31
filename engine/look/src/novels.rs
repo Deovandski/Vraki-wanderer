@@ -150,37 +150,6 @@ const WORLD: &[&str] = &[
     "....................................",
     "....................................",
 ];
-const PLAN: &[&str] = &[
-    "......................",
-    "..k...................",
-    "..kcccc...............",
-    "..kkccccccc...........",
-    "..k.kkcccccccc........",
-    "..k..kkkccccccck......",
-    "..k..k..kkkccccck.....",
-    "..kk.k..k..kkkcckk....",
-    "...k.k..k..k..kkkkk...",
-    "kkkkkkkkkkkkkkk..k....",
-    "...k..k.k..k...kk.....",
-    "...k..k.kbbk...k......",
-    "...kk..kbbbbk..k......",
-    "....k..kbbbbk.k.......",
-    "....k...bbbb..k.......",
-    "kk..kk..kbb..k........",
-    ".kkkkkkkkkkkkk........",
-    "...k...kk....kk.......",
-    "..kk....kk....kkk.....",
-    ".kk......kk.....kk....",
-    "kk........kkk.....k...",
-    "............kkk...kk..",
-    "......................",
-    "..kkk.kk.....k.kkk....",
-    "......................",
-    "..kk.kkkk....kk.k.....",
-    "......................",
-    "......................",
-];
-
 const HAIR: [u8; 3] = [0xe8, 0xcf, 0x7a];
 const SKIN: [u8; 3] = [0xf0, 0xc8, 0xa4];
 const PORTRAIT: &[(char, [u8; 3])] = &[
@@ -231,14 +200,6 @@ fn art(look: Look) -> Option<(Art<'static>, [u8; 3], f32)> {
                 ('r', [0x7c, 0x70, 0x5c]),
             ];
             (WORLD, [0x2c, 0x40, 0x60], paints, DARK, 0.03)
-        }
-        Look::CityPlan => {
-            let paints = &[
-                ('k', DARK),
-                ('c', [0x30, 0xa8, 0xdc]),
-                ('b', [0x38, 0x78, 0xc8]),
-            ];
-            (PLAN, [0xf4, 0xf4, 0xf4], paints, [0xe0, 0xe2, 0xe6], 0.03)
         }
         _ => return None,
     };
@@ -579,12 +540,12 @@ fn hood(b: &mut Bench<'_>, [w, d]: [f32; 2], high: f32, c: [u8; 3]) {
 }
 
 /// A round fost lamp: a ring of pale blue glass on a rod, with the light in its middle (Vol1/4_2.png).
-pub(crate) fn round_lamp(b: &mut Bench<'_>, w: f32, high: f32) {
+pub(crate) fn round_lamp(b: &mut Bench<'_>, w: f32, high: f32, rod: f32) {
     let glass = [0x9c, 0xdc, 0xe6];
     b.block(
         [0.0; 2],
         [0.025, 0.025],
-        [high, high + 0.6],
+        [high, high + rod],
         [0x8a, 0x8c, 0x98],
     );
     b.disc(w, [0.0, high], glass);
@@ -686,7 +647,6 @@ mod tests {
             Look::OldKingMaid,
             Look::Family,
             Look::WorldMap,
-            Look::CityPlan,
         ] {
             let (art, ..) = art(look).expect("it is a picture");
             for row in art.rows {

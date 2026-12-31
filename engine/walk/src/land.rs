@@ -10,6 +10,18 @@ pub trait Land {
     /// How high the ground is, in metres.
     fn height(&self, at: Spot) -> f32;
 
-    /// Where a walker this wide is pushed to by what stands here, or nothing when nothing is in the way.
-    fn push_out(&self, at: Spot, body: f64) -> Option<Spot>;
+    /// How high over that the feet of somebody are who comes to a spot from this high: on a step, say.
+    fn step(&self, _at: Spot, _from: f64) -> f64 {
+        0.0
+    }
+
+    /// Where a walker this wide is pushed to by what stands here, or nothing when nothing is in the way. `up` is how high
+    /// over the ground their feet are.
+    fn push_out(&self, at: Spot, up: f64, body: f64) -> Option<Spot>;
+
+    /// Where whoever comes to this spot this high goes on, and how high there, when that is somewhere else: the next
+    /// floor of a house.
+    fn climbs(&self, _at: Spot, _up: f64) -> Option<(Spot, f64)> {
+        None
+    }
 }

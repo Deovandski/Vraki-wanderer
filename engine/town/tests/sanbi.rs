@@ -492,15 +492,17 @@ fn a_spot_in_the_atlas_s_numbers_is_the_same_spot() {
 fn the_castle_has_the_furniture_of_the_atlas() {
     let (country, sides) = (country(), country().sides);
     let town = sanbi(&read("drafts/layouts/sanbi.json"), &country);
-    for (view, count) in [("sanbi-castle-1", 44), ("sanbi-castle-2", 63)] {
+    for (view, least) in [("sanbi-castle-1", 44), ("sanbi-castle-2", 63)] {
         let id = format!("sanbi-sanbi-castle/{view}");
         let room = town.rooms.iter().find(|r| r.id == id).unwrap();
-        let pieces: Vec<&Thing> = room
-            .things
-            .iter()
-            .filter(|t| matches!(t.stand, Stand::Piece(_)))
-            .collect();
-        assert_eq!(pieces.len(), count, "{view}");
+        // Its windows and its doors are models too, but no things of the list.
+        let told = &country.things[view].things;
+        assert!(told.len() >= least, "{view}: {}", told.len());
+        let listed = |t: &&Thing| told.iter().any(|p| p.id == town.source(t.source).item);
+        let pieces: Vec<&Thing> = room.things.iter().filter(listed).collect();
+        assert_eq!(pieces.len(), told.len(), "{view}");
+        let drawn = |t: &&Thing| matches!(t.stand, Stand::Piece(_) | Stand::Fitting { .. });
+        assert!(pieces.iter().all(drawn));
         assert!(
             !room
                 .things
@@ -650,7 +652,6 @@ fn what_the_novels_show_is_in_the_castle() {
         Look::OldKingMaid,
         Look::Family,
         Look::WorldMap,
-        Look::CityPlan,
     ] {
         assert_eq!(count(look), 1, "{look:?}");
     }
@@ -661,4 +662,53 @@ fn what_the_novels_show_is_in_the_castle() {
     let x = |look| looks.iter().find(|l| l.0 == look).unwrap().1;
     let [old, cap, coema] = [Look::OldKingMaid, Look::CappedKingMaid, Look::Coema].map(x);
     assert!((old < cap) == (cap < coema));
+}
+
+/// The castle's rooms have the walls that the Atlas has told, with every window and every door where it says, and no other.
+#[test]
+fn the_castle_has_the_walls_of_the_atlas() {
+    let country = country();
+    let town = sanbi(&read("drafts/layouts/sanbi.json"), &country);
+    for view in ["sanbi-castle-1", "sanbi-castle-2"] {
+        let id = format!("sanbi-sanbi-castle/{view}");
+        let room = town.rooms.iter().find(|r| r.id == id).unwrap();
+        let told = &country.things[view];
+        let old = |t: &Thing| matches!(t.stand, Stand::Panel(..) | Stand::Slab { .. });
+        assert!(!room.things.iter().any(old), "{view} has no other walls");
+        let holes: Vec<town::Hole> = room.inner.faces.iter().filter_map(|f| f.hole).collect();
+        // A door between two rooms is a hole in the wall of each.
+        let inner = told.openings.iter().filter(|o| o.rooms.len() == 2).count();
+        assert_eq!(holes.len(), told.openings.len() + inner, "{view}");
+        assert_eq!(room.inner.leaves.len(), inner, "{view}");
+        for o in &told.openings {
+            let fits = |t: &&Thing| town.source(t.source).item == o.id;
+            let t = room.things.iter().find(fits).expect(&o.id);
+            assert!(town.source(t.source).origin.line > 5, "{}", o.id);
+            let Stand::Fitting { model, up, .. } = t.stand else {
+                panic!("{} is no model", o.id);
+            };
+            let shape = &town.models[usize::from(model)].shape;
+            assert_eq!((&shape.id, up), (&o.model, o.up), "{}", o.id);
+            // One walks through a door between two rooms, and through no window and no wall beside it.
+            let (s, c) = t.turn.sin_cos();
+            let across = |on: f32, side: f32| {
+                let at = [t.x + s * on + c * side, t.z - c * on + s * side];
+                town.push_out(at, 0.3).is_none() && town.room_at(at) == town.room_at([t.x, t.z])
+            };
+            let way = |side: f32| (-5..=5i8).all(|k| across(f32::from(k) * 0.1, side));
+            assert_eq!(way(0.0), o.rooms.len() == 2, "{}", o.id);
+            assert!(!way(1.5), "beside {}", o.id);
+        }
+        let colours: Vec<[u8; 3]> = room.inner.faces.iter().map(|f| f.coat.colour).collect();
+        for s in &told.surfaces {
+            let foot = |f: &town::Face| f.skirting.is_some_and(|k| k.1 == s.colour.0);
+            let there = colours.contains(&s.colour.0) || room.inner.faces.iter().any(foot);
+            assert!(there, "{}, {view}", s.id);
+        }
+        // The guards stand at their posts, and are guards.
+        let posts = &room.inner.posts;
+        assert_eq!(posts.len(), told.posts.len());
+        let own = |p: &town::Person| p.build.guise.is_some_and(|g| g.guard);
+        assert!(posts.iter().all(|p| own(&p.1)), "they wear what guards do");
+    }
 }

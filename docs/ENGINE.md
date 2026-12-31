@@ -382,6 +382,10 @@ The embassies, Forway's palace, Sanbi Castle with its three towers and Toleridem
 
 The ground floor lies in its building. The floors over it lie beside the town, out of sight, and the stairs are passages. `Town::really_at` says where somebody on such a floor really is, for the map and the debug screen. A floor that the Atlas keeps for staff has no stairs to it.
 
+**Sanbi Castle's staircase is a real one.** One walks up it step by step, and sees the gallery from the atrium and the atrium from the gallery. The two floors still lie side by side on the flat ground. `town::Well` joins them: who comes up through the hole goes on at the same spot of the other floor, and nothing on the screen moves (`Town::climbs`, `Walker::step`). `Scene` paints the part of the other floor that one can see through the hole where it really is, four metres higher or lower, with whoever is in it. `Walker::up` is how high one's feet are, and `Land::step` which step they come to, so one can be on the stairs or walk under them at the same spot. `inspect/src/stairs.rs` walks up and down them as a visitor does. To paint from a step: `UP=2.6 inspect picture atlas sanbi step.png 306 238 20`.
+
+![The atrium from below, the stairs, and the atrium from the gallery](pictures/castle-stairs.png)
+
 ![Inside](pictures/insides.png)
 
 To paint one of them: `inspect picture atlas sanbi hall.png sanbi-sanbi-embassy/1/inside`. The number is the floor, and Sanbi Castle has the ids of its views there, like `sanbi-sanbi-castle/sanbi-castle-2/inside`.
@@ -456,6 +460,8 @@ Where the Atlas says that fire lights the streets, in Gandew and Sundeath, torch
 
 Deovandski, 2026-12-30: "big winga" mode "puts the viewer on top of a big winga and allows them to float go up down", with "a bird flap animation", and "the player is seeing the world through me". B gets on and off, Space goes up and X down. On a touch screen three buttons do the same.
 
+It comes to nobody in a building: "make sure to not allow big winga inside of buildings" (Deovandski, 2026-12-30). `Wanderer::winga` refuses it in a room, in a mountain and under a roof that one walks under without a door (`Roofs::covered`), and the walk says "A Big Winga needs the open sky". Nor does it get in later: it flies over whatever stands there, and only somebody on foot goes through a door.
+
 - **Flying** is `walk/src/flight.rs`. A `Walker` with a `Flight` goes over a `Sky`, a trait like `Land`: whether there is air to fly in, how high what stands there is, and where one can get off. Whoever gets on goes up 4 metres at once and floats there. While it floats the bird keeps its way, so one can look around on its back, and it turns after its rider once it goes somewhere. It beats its wings hard to float and to climb, and hardly at all when it sinks or goes fast.
 - **How high everything is** comes from the triangles that are painted (`look/src/roofs.rs`), a square of the town at a time when one comes near. So nothing that one sees can be flown through, a new kind of thing needs no height of its own, and one can land on a roof.
 - **Getting off** takes one down to the nearest spot where one can stand, around whatever is in the way.
@@ -483,7 +489,7 @@ With the debug screen open, **P** swaps the painter and **C** paints the same pi
 
 ## What it finds wrong
 
-`town::check` looks at every raised town: does a house stand in the water or on a street, does a named house have a side for its door, and can one walk to everything? `inspect/src/findings.rs` adds what only shows when the towns are laid side by side: a road that one map has and the other doesn't, or that leads to a place without a map. `inspect pack` writes it all to `findings.json`, and the [Findings page](https://deovandski.github.io/Vraki-wanderer/findings/) shows it with a link to each spot in the walk and to its line in the Atlas. The website is built again whenever the maps change, so the list is never older than they are.
+`town::check` looks at every raised town: does a house stand in the water or on a street, does a named house have a side for its door, and can one walk to everything? `inspect/src/findings.rs` adds what only shows when the towns are laid side by side: a road that one map has and the other doesn't, or that leads to a place without a map. `inspect pack` writes it all to `findings.json`, and the [Findings page](https://wanderer.husbandoutworld.com/findings/) shows it with a link to each spot in the walk and to its line in the Atlas. The website is built again whenever the maps change, so the list is never older than they are.
 
 The world map draws cliffs with a broad brush, and nobody can walk on one. Where a house stands on a cliff, `Raising::level_yards` makes the rock around it level. If that doesn't reach the walkable ground, it lays a path and the house goes on the list.
 

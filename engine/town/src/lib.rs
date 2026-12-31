@@ -64,7 +64,9 @@ mod style;
 mod taverns;
 mod terraces;
 mod thing;
+mod told;
 mod trades;
+mod wells;
 mod works;
 
 pub use animals::{Animal, Beast};
@@ -78,7 +80,7 @@ pub use dice::Dice;
 pub use falls::PIECE as CLIFF_PIECE;
 pub use folk::{Build, Dye, Garment, Guise, Outfit, PAINTS};
 pub use furniture::{Kind as FurnitureKind, Look, Piece};
-pub use geometry::V2;
+pub use geometry::{V2, middle};
 pub use ground::{Ground, Kind};
 pub use insides::{STONES, TERRACE, TOWER_WALK};
 pub use line::{Line, Rider, SPUR};
@@ -101,3 +103,5 @@ pub use stings::Sting;
 pub use thing::{
     Bay, Building, Finish, Furniture, Lot, Roof, Source, SourceId, Sprite, Stand, Thing, Wall,
 };
+pub use told::{Coat, Face, Fit, Hole, Inner, Leaf, Made, Part, Print};
+pub use wells::{Step, Well};

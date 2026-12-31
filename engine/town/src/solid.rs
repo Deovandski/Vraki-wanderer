@@ -53,6 +53,8 @@ impl Solid {
             // Its front is narrower than its back.
             Stand::Seats => oblong(t.w * 0.77, t.d),
             Stand::Slab { .. } | Stand::Flight { .. } => None,
+            // The bodies of a fitting are its room's: `told::stand`.
+            Stand::Face(_) | Stand::Fitting { .. } => None,
             Stand::Panel(_, Bay::Lintel) | Stand::Furniture(Furniture::Rug) => None,
             Stand::Piece(p) if !p.blocks() => None,
             Stand::Furniture(Furniture::Barrel) => round(t.w / 2.0),
@@ -75,6 +77,7 @@ impl Solid {
             | Stand::Furniture(_)
             | Stand::Piece(_)
             | Stand::Panel(..)
+            | Stand::Wall(_)
             | Stand::Stairs { .. }
             | Stand::Rampart
             | Stand::Pyramid
@@ -122,6 +125,35 @@ impl Solid {
             Stand::Sprite(Sprite::Bush | Sprite::Flowers) => None,
             Stand::Sprite(Sprite::SoulTree) => round(0.8),
             Stand::Sprite(_) => round(0.35),
+        }
+    }
+
+    /// Is a spot in it?
+    pub fn holds(&self, p: V2) -> bool {
+        match *self {
+            Solid::Round { at, r } => (p[0] - at[0]).hypot(p[1] - at[1]) < r,
+            Solid::Box {
+                at,
+                half,
+                turn: [s, c],
+            } => {
+                let d = [p[0] - at[0], p[1] - at[1]];
+                let own = [d[0] * c + d[1] * s, d[1] * c - d[0] * s];
+                own[0].abs() <= half[0] && own[1].abs() <= half[1]
+            }
+        }
+    }
+
+    /// The same one, somewhere else.
+    pub(crate) fn moved(self, by: V2) -> Solid {
+        let to = |at: V2| [at[0] + by[0], at[1] + by[1]];
+        match self {
+            Solid::Round { at, r } => Solid::Round { at: to(at), r },
+            Solid::Box { at, half, turn } => Solid::Box {
+                at: to(at),
+                half,
+                turn,
+            },
         }
     }
 
@@ -174,7 +206,7 @@ impl Solid {
         }
     }
 
-    fn reach(&self) -> (V2, f32) {
+    pub(crate) fn reach(&self) -> (V2, f32) {
         match *self {
             Solid::Round { at, r } => (at, r),
             Solid::Box { at, half, .. } => (at, half[0].hypot(half[1])),

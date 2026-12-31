@@ -341,6 +341,19 @@ pub enum Stand {
     Piece(Piece),
     /// A piece of a wall inside of a great building. Its front looks into the room.
     Panel(Finish, Bay),
+    /// A piece of a wall that the Atlas has told, by its number in [`crate::Room::inner`]. Its front looks into the room.
+    Wall(u16),
+    /// The same for what isn't in anybody's way: a floor, a ceiling, or the wall around an open door.
+    Face(u16),
+    /// A model of the Atlas in a room.
+    Fitting {
+        /// Its number in [`crate::Town::models`].
+        model: u16,
+        /// How far over the floor it is.
+        up: f32,
+        /// How much of it there is.
+        fit: crate::Fit,
+    },
     /// The floor and the ceiling of one storey of it.
     Slab {
         /// What the floor is made of.

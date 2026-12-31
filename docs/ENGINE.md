@@ -440,7 +440,7 @@ Only the models that a place needs are fetched, after the town itself. Until the
 
 **The profiles** are the words of husbandoutworld.com, in every language that it has, out of `people/profiles/` of the Atlas. Volume 4 isn't out, so `inspect/src/unread.rs` leaves out what they say about it, in every language, before the files come to this repository. When it is out, the number there is the one thing to change.
 
-The walk goes by today's day and the year 1100, and the Atlas has its people as they are in 1039. So only the month and the day count for who is where.
+"Yes, use 1039" (Deovandski, 2026-12-31): the walk's year is the one that the Atlas has its people in (`year` in `roster.json`), and its day is the one beside today's. So who is where follows the novels' days, and an age in a profile fits the clock. The Atlas's own map is at today's year, 1100, so its moon and weather are others.
 
 ### Lamps
 

@@ -28,7 +28,6 @@ pub struct Named {
     pub lore: bool,
     /// Where they are, and when: the first of these that is so.
     haunts: Vec<(Haunt, Whereabouts)>,
-    year: i32,
     build: Build,
     look: u8,
 }
@@ -86,7 +85,6 @@ impl Town {
                 name: one.name.clone(),
                 lore: true,
                 haunts: haunts.collect(),
-                year: roster.year,
                 build,
                 look: 0,
             });
@@ -103,7 +101,6 @@ impl Town {
                     name: one.name.clone(),
                     lore: false,
                     haunts: vec![(Haunt::default(), street)],
-                    year: roster.year,
                     build,
                     look: (dice.roll() * f32::from(LOOKS)) as u8,
                     id,
@@ -274,7 +271,7 @@ impl Town {
     ) -> impl Iterator<Item = Person> {
         self.named.iter().filter_map(move |one| {
             let mut haunts = one.haunts.iter();
-            let (haunt, place) = haunts.find(|(h, _)| h.holds(one.year, self.date, hour))?;
+            let (haunt, place) = haunts.find(|(h, _)| h.holds(self.date, hour))?;
             let person = match place {
                 Whereabouts::Away => return None,
                 Whereabouts::Stands(at, inside, way) => {

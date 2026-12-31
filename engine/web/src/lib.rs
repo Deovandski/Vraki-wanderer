@@ -87,6 +87,8 @@ impl Above for Open<'_> {
 struct Heavens {
     sky: Sky,
     calendar: Calendar,
+    /// The year that its people are in, which is the walk's own.
+    year: i32,
     names: HashMap<String, String>,
     sides: Sides,
     houses: Houses,
@@ -125,7 +127,7 @@ fn words(e: atlas::Refused) -> JsValue {
 #[wasm_bindgen]
 impl Wanderer {
     /// Reads what the Atlas says about the whole world. `webgl` picks the painter for this canvas. The visit begins on the
-    /// Vraki day beside today's: its year on Earth, and how many days of that went by.
+    /// Vraki day beside today's (its year on Earth, and how many days of that went by), in the year of the Atlas's people.
     #[wasm_bindgen(constructor)]
     pub fn new(
         canvas: HtmlCanvasElement,
@@ -138,7 +140,8 @@ impl Wanderer {
     ) -> Result<Wanderer, JsValue> {
         let mut heavens: Heavens = serde_json::from_str(country)
             .map_err(|e| JsValue::from_str(&format!("country.json: {e}")))?;
-        heavens.first = heavens.calendar.beside(year, of).floor();
+        let today = heavens.calendar.beside(year, of).floor();
+        heavens.first = heavens.calendar.in_year(heavens.year, today);
         let width = canvas.width() as usize;
         canvas.set_height(LINES as u32);
         Ok(Wanderer {
@@ -437,7 +440,7 @@ impl Wanderer {
         let steed = me.ridden.and_then(|_| self.steed());
         let from = self.sees_from();
         let today = self.date().floor() as i64;
-        let date = self.heavens.calendar.month(self.date());
+        let date = self.heavens.calendar.date(self.date());
         if let Some(scene) = &mut self.scene {
             scene.town.today = today;
             scene.town.date = date;

@@ -175,9 +175,8 @@ impl Resident {
 }
 
 impl Haunt {
-    /// Is it so at an hour, on the day of the year that is a month from 0 and a date?
-    pub fn holds(&self, year: i32, [month, date]: [i32; 2], hour: f32) -> bool {
-        let day = [year, month, date];
+    /// Is it so at an hour of a day: its year, its month from 0, and its date?
+    pub fn holds(&self, day: [i32; 3], hour: f32) -> bool {
         let part = hour / 24.0;
         self.from.is_none_or(|from| from <= day)
             && self.until.is_none_or(|until| day < until)
@@ -242,7 +241,8 @@ mod tests {
 
     #[test]
     fn somebody_is_there_at_their_hours_and_on_their_days() {
-        let there = |haunt: &Haunt, day, hour| haunt.holds(1039, day, hour);
+        let there =
+            |haunt: &Haunt, [month, date]: [i32; 2], hour| haunt.holds([1039, month, date], hour);
         let night = Haunt {
             hours: Some([0.75, 0.25]),
             ..Haunt::default()

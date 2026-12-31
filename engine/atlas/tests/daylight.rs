@@ -45,6 +45,13 @@ fn the_calendar_has_its_words() {
     assert_eq!(c.words(0.0), "Asa 1st, 0 A.G.");
     assert_eq!(c.words(1039.0 * 365.0 + 156.5), "Paulin 72nd, 1039 A.G.");
     assert_eq!(c.words(c.beside(2026.0, 360.0)), "Adrian 81st, 1100 A.G.");
+    // The walk is in the year of the Atlas's people, on the day beside today's.
+    let there = c.in_year(1039, c.beside(2026.0, 360.0));
+    assert_eq!(c.words(there), "Adrian 81st, 1039 A.G.");
+    assert_eq!(
+        (c.date(there), c.date(there + 5.0)),
+        ([1039, 3, 81], [1040, 0, 1])
+    );
     // February 29 is February 28's day.
     assert_eq!(c.beside(2028.0, 59.0), c.beside(2028.0, 58.0));
 }

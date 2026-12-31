@@ -31,7 +31,7 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
     let files = Files::open(folder)?;
     let mut town = files.raise(id)?;
     // MONTH, from 0, is for those who are somewhere only for some days.
-    town.date = [env_or("MONTH", 0.0) as i32, 1];
+    town.date = [files.roster().year, env_or("MONTH", 0.0) as i32, 1];
     let ([x, z], yaw) = match from {
         From::Start => town.start,
         // `who/<id>`: before somebody with a name, a few steps away.

@@ -193,8 +193,13 @@ impl Calendar {
         (self.earth.vraki + year - self.earth.year) * YEAR + of
     }
 
-    /// The month of a day, from 0, and its date.
-    pub fn month(&self, day: f64) -> [i32; 2] {
+    /// The same day of another year.
+    pub fn in_year(&self, year: i32, day: f64) -> f64 {
+        f64::from(year) * YEAR + day.rem_euclid(YEAR)
+    }
+
+    /// The year of a day, its month from 0, and its date.
+    pub fn date(&self, day: f64) -> [i32; 3] {
         let mut left = day.rem_euclid(YEAR) as u32;
         let mut month = 0;
         for (n, m) in self.months.iter().enumerate() {
@@ -204,12 +209,12 @@ impl Calendar {
             }
             left -= m.days;
         }
-        [month as i32, left as i32 + 1]
+        [(day / YEAR).floor() as i32, month as i32, left as i32 + 1]
     }
 
-    /// A date in words: "Adrian 80th, 1100 A.G."
+    /// A date in words: "Adrian 80th, 1039 A.G."
     pub fn words(&self, day: f64) -> String {
-        let [n, date] = self.month(day);
+        let [year, n, date] = self.date(day);
         let month = &self.months[n as usize];
         let end = match (date % 100, date % 10) {
             (11..=13, _) => "th",
@@ -218,7 +223,6 @@ impl Calendar {
             (_, 3) => "rd",
             _ => "th",
         };
-        let year = (day / YEAR).floor();
         format!("{} {date}{end}, {year} A.G.", month.name)
     }
 }

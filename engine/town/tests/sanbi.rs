@@ -583,7 +583,7 @@ fn one_finds_somebody_by_name() {
         at("sanbi-castle-southwest", "main")
     );
     assert_eq!(room(&town, "harry-sanbi", 12.0), None);
-    town.date = [1, 14];
+    town.date = [1039, 1, 14];
     assert_eq!(room(&town, "gabiro-sanbi-royal", 12.0), None);
     assert_eq!(
         room(&town, "harry-sanbi", 12.0),

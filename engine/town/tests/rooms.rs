@@ -417,7 +417,7 @@ fn nobody_is_lost() {
         let named = roster.named.iter().filter(|s| s.looks.model.is_some());
         for one in named {
             let mut haunts = one.haunts.iter();
-            let holds = |h: &&atlas::Haunt| h.holds(roster.year, town.date, 12.0);
+            let holds = |h: &&atlas::Haunt| h.holds(town.date, 12.0);
             // Whoever is in two places at noon is where the hours say.
             let timed = haunts.clone().find(|h| h.hours.is_some() && holds(h));
             let now = timed.or_else(|| haunts.find(|h| h.point.is_some() && holds(h)));

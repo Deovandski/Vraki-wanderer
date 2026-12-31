@@ -11,6 +11,7 @@ import { Doorways } from '../src/scripts/walk/doorways.ts';
 import { Names } from '../src/scripts/walk/names.ts';
 import { made, read, type Fact, type Profile, type Resident } from '../src/scripts/walk/profiles.ts';
 import { seen, toAtlas, toWalk } from '../src/scripts/walk/issue.ts';
+import { read as readHeard, type Heard, type SoundList } from '../src/scripts/walk/sound.ts';
 import { lines, pictureOf, toAtlasList, words as told, type Shot, type Spots, type Waypoint } from '../src/scripts/walk/waypoints.ts';
 
 const PUBLIC = path.join(path.dirname(path.dirname(fileURLToPath(import.meta.url))), 'public');
@@ -291,6 +292,27 @@ const took = performance.now() - started;
 assert.match(w.debug(), /\titem\tsanbi-sanbi-fountain\n/);
 assert.match(w.debug(), /\tclock\t1\d:\d\d, day 1, Adrian 81st, 1039 A\.G\.\n/);
 assert.match(w.debug(), /\tweather\t(clear|cloudy|rain|storm|fog|snow)( and fog)?, -?\d+ °C, \d+% humid\n/);
+// One hears the fountain, and every sound that the engine names is one that the page can play.
+{
+  const all = world('sounds/sounds.json');
+  const list = JSON.parse(all) as SoundList;
+  assert.equal(w.heard(), '', 'without its sounds the engine is silent');
+  w.hears(all);
+  const heard: Heard[] = [];
+  for (let n = 0; n < 60 * 20; n++) {
+    w.go(1 / 60, n % 600 < 300 ? 1 : 0, 0, 0.3, false);
+    if (n % 4 === 0) heard.push(...w.heard().split('\n').filter(Boolean).map((l) => readHeard(l)!));
+  }
+  assert.ok(heard.some((h) => h.on === 'fountain-0') && heard.some((h) => h.sound === 'step-stone'), 'the fountain, and steps on cobblestones');
+  for (const h of heard) {
+    const listed = list.sounds.find((s) => s.id === h.sound);
+    assert.ok(listed && (h.on === undefined ? listed.takes![h.take] : listed.loop) && h.gain > 0 && h.gain <= 1 && Math.abs(h.side) <= 1, JSON.stringify(h));
+    assert.ok(fs.existsSync(path.join(PUBLIC, 'world/sounds', listed.file)), listed.file);
+  }
+  console.log(`one hears ${new Set(heard.map((h) => h.sound)).size} different sounds in 20 seconds at Sanbi's fountain`);
+  w.open(world('drafts/layouts/sanbi.json'), world('views/sanbi.json'), 'sanbi-sanbi-castle', () => performance.now());
+  w.paint();
+}
 // A report about the fountain: the Atlas's form with its fields filled in, and this repository's own.
 const here = 'https://example.com/walk/#sanbi@378.0,173.5,0';
 const form = new URL(toAtlas(seen(w.debug()), index.atlas, here)).searchParams;

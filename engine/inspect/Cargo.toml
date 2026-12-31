@@ -8,6 +8,7 @@ publish = false
 
 [dependencies]
 atlas = { workspace = true }
+hear = { workspace = true }
 land = { workspace = true }
 look = { workspace = true }
 walk = { workspace = true }

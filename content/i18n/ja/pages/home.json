@@ -31,6 +31,10 @@
   "en": "A long house with cogs of wood on its front, and people at a table full of cakes that are shaped like fingers",
   "t": "正面に木の歯車がついた長い建物。指の形のケーキがいっぱい並ぶ台のまわりに人々がいる"
  },
+ "15cb35cd7938": {
+  "en": "Your Language and Text size choices, whether you turned off the walk's debug screen, its list of keys or its sound, how loud that is, and the spots you keep for the novels' pictures are saved in this browser only, so the site remembers them next time. None of it leaves your device, unless you send the spots to GitHub yourself.",
+  "t": "言語と文字サイズの設定、散歩のデバッグ画面やキー一覧、音を消したかどうか、音の大きさ、そして小説の絵のために残した地点は、次回も覚えておけるように、このブラウザにだけ保存されます。ご自身で地点を GitHub に送らないかぎり、お使いの端末の外に出ることはありません。"
+ },
  "198def4d787e": {
   "en": "<strong>Checked before it ships.</strong> The tests open every door, walk through it and back out again, and climb the stairs of every castle, palace and embassy.",
   "t": "<strong>公開の前に確かめています。</strong>テストがすべての扉を開け、中へ入ってまた出て、すべての城、宮殿、大使館の階段を上ります。"
@@ -86,10 +90,6 @@
  "37f3cfb19e9d": {
   "en": "<strong>Two painters, one picture.</strong> One uses the graphics card through WebGL 2. The other is plain Rust, for a computer without one, and it paints every picture on this page.",
   "t": "<strong>二人の絵描き、一枚の絵。</strong>一方は WebGL 2 でグラフィックカードを使います。もう一方は純粋な Rust で、カードのないコンピューターのためのもの。このページの絵はすべてこちらが描きました。"
- },
- "3a3d82e41755": {
-  "en": "Your Language and Text size choices, whether you turned off the walk's debug screen or its list of keys, and the spots you keep for the novels' pictures are saved in this browser only, so the site remembers them next time. None of it leaves your device, unless you send the spots to GitHub yourself.",
-  "t": "言語と文字サイズの設定、散歩のデバッグ画面やキー一覧を消したかどうか、そして小説の絵のために残した地点は、次回も覚えておけるように、このブラウザにだけ保存されます。ご自身で地点を GitHub に送らないかぎり、お使いの端末の外に出ることはありません。"
  },
  "3dfd8a5e3026": {
   "en": "The lower city of Waterfall",

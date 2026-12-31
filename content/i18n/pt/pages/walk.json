@@ -1,4 +1,8 @@
 {
+ "06060f11d117": {
+  "en": "Sound on or off",
+  "t": "Ligar ou desligar o som"
+ },
  "1aa4195c263c": {
   "en": "Swap the painter",
   "t": "Trocar de pintor"
@@ -38,6 +42,10 @@
  "50e7c5ba7a57": {
   "en": "Up <kbd class=\"with-keys\">Space</kbd>",
   "t": "Subir <kbd class=\"with-keys\">Space</kbd>"
+ },
+ "545c6016fa73": {
+  "en": "Who made the sounds, and under which license: <a href=\"/sounds/\">the sounds of the walk</a>.",
+  "t": "Quem fez os sons, e sob qual licença: <a href=\"/sounds/\">os sons do passeio</a>."
  },
  "5688abf39e89": {
   "en": "Open it, or shut it",

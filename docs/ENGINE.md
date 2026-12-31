@@ -12,6 +12,7 @@ atlas ──▶ town ──▶ land ──▶ look ──▶ soft
                      └▶ walk ─┼────────┼──▶ web      (the browser)
                               └────────┴──▶ inspect  (the command line and CI)
 
+hear   sees `atlas` and `town`, and tells `web` what somebody hears
 roads  sees only `atlas`, and tells `inspect` how many days it is between places
 bind   makes the browser's file out of `web`
 ```
@@ -25,6 +26,7 @@ bind   makes the browser's file out of `web`
 | `soft` | Paints a scene on the processor | Browsers |
 | `walk` | Moves a walker over any `Land`, bumps into things, keeps the clock. `town.rs` makes a town one, and `open.rs` a town with the land around it | Pictures |
 | `roads` | Joins the Atlas's roads and lanes, and counts the days between any two places | Towns, pictures |
+| `hear` | Says what somebody hears at a spot: which sound, from which side, how loud and when | Colours, triangles, browsers |
 | `web` | WebGL 2, and what the page calls | |
 | `inspect` | Raises and checks every town, paints pictures of them, brings the Atlas's files in, packs them for the website | |
 | `bind` | Makes the JavaScript around the WebAssembly, with the very version of wasm-bindgen that `web` uses | |
@@ -458,6 +460,21 @@ N goes to the middle of the next season. To look at one season whatever the day 
 [Decision 14](decisions/14-the-seasons-are-the-atlass.md) says what is the Atlas's and what is this engine's own.
 
 ![Spring, fall, winter and snow](pictures/seasons.png)
+
+## What one hears
+
+`hear::Ears` is asked about 14 times a second and answers in two kinds of lines. `on` is what goes on and on: the fountain, the sea, a wagon, the rain. `once` is what sounds within the next 160 ms: a step, a hoof, a bird. The page (`src/scripts/walk/sound.ts`) fetches a file when it is first heard, and mixes with the browser's own Web Audio. The crate knows no browser, so `inspect` tests it without one.
+
+- **From where it happens.** Each sound has a spot. It gets quieter with the distance (`near` and `far` in `sounds/sounds.json`), comes from its side, and loses its high notes far away and behind a shut door.
+- **Feet and hooves** go by the ground under them: stone, earth, grass, sand, snow, boards or shallow water (`around.rs`). One's own steps are those that `walk` counts, so they follow the pace. Hooves go by the speed of the wagon.
+- **Whoever rides** hears the Egua and the wheels of their own wagon, or the water along their boat (`ride.rs`), and no steps.
+- **Wingas** beat their wings where one sees them, and call "Quil!" as in volume 1.
+- **Birds that nobody sees** are the lines in `wild`: near which ground, from when to when, and how often. The bem-te-vi is one of them. Rain and snow silence them, and at night there are crickets.
+- **Nothing is thrown by the clock.** Which bird calls in which second goes by the name of the town and that second, as everything that moves here ([decision 4](decisions/04-names-not-dice.md)).
+
+All 32 files are 738 KB, and nobody loads one before hearing it. `npm run sounds` makes them again. L turns the sound off, and the menu has the volume.
+
+[Decision 19](decisions/19-what-one-hears.md) says why most of it is made in code.
 
 ## People and lamps
 

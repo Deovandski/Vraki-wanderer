@@ -68,6 +68,7 @@ Only what the walk would otherwise make up. The Atlas decides whether, where and
 | **Where the Shared Wagon and the Shared Boat stop,** and when | The Atlas has their roads, days and fares. Here a wagon waits at every gate and circle of theirs, and a boat at every dock, at any hour |
 | **What the Shared Boat looks like** | That it has a bunk is in the World Lore. The wagon is described in Vol 2 |
 | **What stands at a circle** | The walk has a signpost and a campfire there. That there is a fire along every road is the World Lore's, and the rest is this engine's own |
+| **What is heard where** | Which birds call near which ground and at which hours, how far a sound carries, and the 32 sounds with their authors and licenses: all of it is in `sounds/sounds.json`, for the Atlas to take over. Its own library was being written on 2026-12-31. `plays` in that file has the Atlas's names for what a sound fits. Once the daily copy brings the library, the walk reads that and the folder `sounds/` goes. One thing differs: there the call of the bem-te-vi is a Winga's, here it is a small bird's |
 | **What the road inns and the Sunpathing Towers look like** | The map has where they are. Their looks, and whatever is inside of them, are missing |
 | **Where three roads lead** | Two exits of Sanbi (`road-1`, `road-3`) and one of Midridge have no `leads`, so they end at the edge of the town |
 | **What moves** | Water that falls, a cog that turns. The walk can go by the material `water`, and has no word for the rest |

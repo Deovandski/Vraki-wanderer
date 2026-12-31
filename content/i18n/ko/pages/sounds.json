@@ -1,0 +1,162 @@
+{
+ "00e27819f116": {
+  "en": "A great waterfall",
+  "t": "큰 폭포"
+ },
+ "0a858c95bc97": {
+  "en": "Rain",
+  "t": "비"
+ },
+ "134b79c9a70a": {
+  "en": "A Winga squawks like a macaw",
+  "t": "금강앵무처럼 꽥꽥거리는 윙가"
+ },
+ "134e9305305a": {
+  "en": "Thunder",
+  "t": "천둥"
+ },
+ "197b4efb244b": {
+  "en": "Sounds · Vraki Wanderer",
+  "t": "소리 · Vraki Wanderer"
+ },
+ "2359b2b9b966": {
+  "en": "A blacksmith's hammer on an anvil",
+  "t": "모루를 치는 대장장이의 망치"
+ },
+ "25baff01fed7": {
+  "en": "A door falls shut",
+  "t": "쿵 닫히는 문"
+ },
+ "27ee1cddf493": {
+  "en": "A step in shallow water",
+  "t": "얕은 물을 밟는 소리"
+ },
+ "2d99f0961246": {
+  "en": "A step on boards",
+  "t": "널빤지를 밟는 소리"
+ },
+ "38adb0a14125": {
+  "en": "Recordings",
+  "t": "녹음"
+ },
+ "3d216c3e3b1a": {
+  "en": "The wheels of a wagon",
+  "t": "마차 바퀴"
+ },
+ "4423c59328b9": {
+  "en": "A fire that crackles",
+  "t": "타닥타닥 타는 불"
+ },
+ "4bf453987024": {
+  "en": "A bird that sings in a tree",
+  "t": "나무에서 노래하는 새"
+ },
+ "4caa0944a69e": {
+  "en": "A step in grass",
+  "t": "풀을 밟는 소리"
+ },
+ "4db681bbdfc8": {
+  "en": "An Egua's hoof on stone",
+  "t": "돌을 밟는 에구아의 발굽"
+ },
+ "53afd9181016": {
+  "en": "Crickets at night",
+  "t": "밤의 귀뚜라미"
+ },
+ "5a94d55a8a66": {
+  "en": "A door creaks open",
+  "t": "삐걱 열리는 문"
+ },
+ "6857ea529d8c": {
+  "en": "A fountain",
+  "t": "분수"
+ },
+ "808bd5917e11": {
+  "en": "Every sound that one hears in Vraki, one by one. All of them may be used for free, also in something that is sold.",
+  "t": "브라키에서 들리는 모든 소리를 하나씩 모았습니다. 모두 무료로 쓸 수 있고, 판매하는 것에 써도 됩니다."
+ },
+ "82fdc54eaab6": {
+  "en": "A river, or a lake at its shore",
+  "t": "강, 또는 호숫가"
+ },
+ "83112fc101cf": {
+  "en": "Sweet Stings around their nest",
+  "t": "둥지 주위의 스위트 스팅"
+ },
+ "9b11eb0d254b": {
+  "en": "A bird that calls like a bem-te-vi, the great kiskadee",
+  "t": "벵치비(큰키스카디)처럼 우는 새"
+ },
+ "9d28f2651d5e": {
+  "en": "A step in snow",
+  "t": "눈을 밟는 소리"
+ },
+ "a16c6574a256": {
+  "en": "Waves of the sea on a beach",
+  "t": "바닷가에 밀려오는 파도"
+ },
+ "a1aeacb3251a": {
+  "en": "An Egua's hoof on earth",
+  "t": "흙을 밟는 에구아의 발굽"
+ },
+ "ae9c445649e3": {
+  "en": "These were recorded outdoors or by a fire. Here they are cut to pieces that go round, in one channel and evenly loud.",
+  "t": "야외나 불가에서 녹음한 소리입니다. 여기서는 되풀이되는 조각으로 자르고, 한 채널에 고른 크기로 맞췄습니다."
+ },
+ "b09882d7d293": {
+  "en": "A mallet on wood",
+  "t": "나무를 치는 나무망치"
+ },
+ "b193c7d0e4d5": {
+  "en": "Wind, also the one on the back of a Big Winga",
+  "t": "바람, 빅 윙가의 등에서 맞는 바람도"
+ },
+ "b2964e5c9997": {
+  "en": "The wings of a Big Winga",
+  "t": "빅 윙가의 날갯짓"
+ },
+ "b37a875064ed": {
+  "en": "A small bird that chirps",
+  "t": "짹짹거리는 작은 새"
+ },
+ "b3f6d930ae85": {
+  "en": "Every sound of the walk through Vraki, to listen to, with who made it and under which license.",
+  "t": "브라키 산책의 모든 소리를 들어 볼 수 있습니다. 누가 만들었고 어떤 라이선스인지도 함께 있습니다."
+ },
+ "cd3a0d10c179": {
+  "en": "A step in sand",
+  "t": "모래를 밟는 소리"
+ },
+ "d2245fb8e63c": {
+  "en": "A step on bare earth",
+  "t": "맨땅을 밟는 소리"
+ },
+ "d5d2d003a841": {
+  "en": "Claude wrote these as code: hits, tones and noise, and no recording behind them. What a Winga says is from volume 1 of the novels. The code is <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/tools/sounds.ts\">tools/sounds.ts</a>, under the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT license</a>.",
+  "t": "Claude가 코드로 쓴 소리입니다. 두드리는 소리와 음과 잡음뿐이고, 바탕이 된 녹음은 없습니다. 윙가가 외치는 말은 소설 1권에서 왔습니다. 코드는 <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/tools/sounds.ts\">tools/sounds.ts</a>이고, <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT 라이선스</a>입니다."
+ },
+ "defb47ff9c22": {
+  "en": "The wings of a Winga",
+  "t": "윙가의 날갯짓"
+ },
+ "e10e09788537": {
+  "en": "Made in code",
+  "t": "코드로 만든 소리"
+ },
+ "eedeed40b5ac": {
+  "en": "The sounds of the walk",
+  "t": "산책의 소리"
+ },
+ "f7afedb474e9": {
+  "en": "The wood of a wagon creaks",
+  "t": "마차의 나무가 삐걱거리는 소리"
+ },
+ "f8355966793f": {
+  "en": "A Winga calls “Quil!”, as in volume 1",
+  "t": "1권에서처럼 “Quil!” 하고 외치는 윙가"
+ },
+ "fef30b8a807e": {
+  "en": "A step on stone or cobblestones",
+  "t": "돌이나 자갈길을 밟는 소리"
+ }
+}

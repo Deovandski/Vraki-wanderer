@@ -1,0 +1,106 @@
+{
+ "06c2ed316b12": {
+  "en": "Steps go by the ground: stone, earth, grass, sand, snow, boards or shallow water. They follow one’s own pace, and hooves follow the speed of their wagon.",
+  "t": "क़दमों की आवाज़ ज़मीन के हिसाब से होती है: पत्थर, मिट्टी, घास, रेत, बर्फ़, तख़्ते या उथला पानी। वे अपनी चाल के साथ चलते हैं, और खुर अपनी गाड़ी की रफ़्तार के साथ।"
+ },
+ "091b00988257": {
+  "en": "Footsteps, Wingas, eguas and water",
+  "t": "क़दम, विंगा, एगुआ और पानी"
+ },
+ "0a682c8023bb": {
+  "en": "The page asks the engine what one hears",
+  "t": "पेज इंजन से पूछता है कि क्या सुनाई देता है"
+ },
+ "2a1163272b97": {
+  "en": "Farther away is quieter and duller",
+  "t": "जितना दूर, उतना धीमा और दबा हुआ"
+ },
+ "2dc18c4990d1": {
+  "en": "Vraki Wanderer · Sound",
+  "t": "Vraki Wanderer · आवाज़"
+ },
+ "2e0e4871bdb8": {
+  "en": "crickets at night, no birds in the rain",
+  "t": "रात में झींगुर, बारिश में कोई पक्षी नहीं"
+ },
+ "38ab324b5772": {
+  "en": "The page fetches a sound when it is first heard",
+  "t": "पेज कोई आवाज़ तब लाता है जब वह पहली बार सुनाई देती है"
+ },
+ "4773d5517e7c": {
+  "en": "Deovandski, 2026-12-31: “ensure I can get free commercial license. If we need to display license it's okay for me.”",
+  "t": "Deovandski, 2026-12-31: “पक्का करो कि मुझे मुफ़्त व्यावसायिक लाइसेंस मिल सके। अगर लाइसेंस दिखाना पड़े, तो मुझे कोई दिक़्क़त नहीं।”"
+ },
+ "4ab13745d434": {
+  "en": "<code translate=\"no\">sounds/sounds.json</code>, until Vraki Atlas has a library of sounds",
+  "t": "<code translate=\"no\">sounds/sounds.json</code>, जब तक Vraki Atlas के पास आवाज़ों का संग्रह नहीं होता"
+ },
+ "4e42c813d59b": {
+  "en": "Birds that nobody sees call from the trees by day, and crickets chirp at night. Inside a house the street is quieter, and louder again while the door is open.",
+  "t": "दिन में पेड़ों से ऐसे पक्षी बोलते हैं जो दिखते नहीं, और रात में झींगुर बोलते हैं। घर के अंदर सड़क की आवाज़ धीमी होती है, और दरवाज़ा खुला रहने तक फिर तेज़।"
+ },
+ "5a48965ada19": {
+  "en": "The engine looks at what is near",
+  "t": "इंजन देखता है कि पास में क्या है"
+ },
+ "604475dfefde": {
+  "en": "Most of them are made in code",
+  "t": "ज़्यादातर कोड से बनी हैं"
+ },
+ "647c7933eae0": {
+  "en": "Whether the sound is on, and how loud",
+  "t": "आवाज़ चालू है या नहीं, और कितनी तेज़"
+ },
+ "65f479a605e1": {
+  "en": "It comes from its side",
+  "t": "वह अपनी ओर से आती है"
+ },
+ "75a826b18a58": {
+  "en": "From a step to your ears",
+  "t": "एक क़दम से आपके कानों तक"
+ },
+ "7cd1c9a64095": {
+  "en": "Every sound, with its author",
+  "t": "हर आवाज़, उसे बनाने वाले के नाम के साथ"
+ },
+ "7f34b24ae4f6": {
+  "en": "The engine says what one hears, and most sounds are made in code",
+  "t": "इंजन बताता है कि क्या सुनाई देता है, और ज़्यादातर आवाज़ें कोड से बनी हैं"
+ },
+ "837870b1d1d0": {
+  "en": "Deovandski asked for them on 2026-12-31, with “Brazilian Amazon birds chirps like Bentivi”.",
+  "t": "Deovandski ने 2026-12-31 को इनकी माँग की, “बेंतेवी जैसे ब्राज़ील के अमेज़न के पक्षियों की चहचहाहट” के साथ।"
+ },
+ "9f8e8c9fa247": {
+  "en": "Only sounds that are free to use, also commercially",
+  "t": "सिर्फ़ ऐसी आवाज़ें जो मुफ़्त में इस्तेमाल हो सकें, व्यावसायिक रूप से भी"
+ },
+ "a682bd2e02b4": {
+  "en": "feet, wagons, Wingas, water, fires, doors",
+  "t": "क़दम, गाड़ियाँ, विंगा, पानी, आग, दरवाज़े"
+ },
+ "c2c2e0a09174": {
+  "en": "The hour and the weather change it",
+  "t": "समय और मौसम इसे बदलते हैं"
+ },
+ "c50c4fc0ff35": {
+  "en": "Tests that walk over each ground, stand at the fountain, and wait for night and rain",
+  "t": "ऐसे टेस्ट जो हर तरह की ज़मीन पर चलते हैं, फ़व्वारे के पास खड़े होते हैं, और रात और बारिश का इंतज़ार करते हैं"
+ },
+ "c663ee2abc77": {
+  "en": "A browser plays nothing before somebody presses something. The press on “Walk” is enough.",
+  "t": "जब तक कोई कुछ दबाता नहीं, ब्राउज़र कुछ नहीं बजाता। “चलें” दबाना काफ़ी है।"
+ },
+ "d02de8b29aa8": {
+  "en": "about 14 times a second",
+  "t": "एक सेकंड में क़रीब 14 बार"
+ },
+ "d708a121f11c": {
+  "en": "Many bird recordings may not be used commercially. Rain, waves and fire are hard to make in code, so those three are recordings.",
+  "t": "पक्षियों की कई रिकॉर्डिंग का व्यावसायिक इस्तेमाल नहीं हो सकता। बारिश, लहरें और आग कोड में बनाना मुश्किल है, इसलिए ये तीनों रिकॉर्डिंग हैं।"
+ },
+ "e606a7a01c5c": {
+  "en": "The key L turns the sound off, and the menu has the volume.",
+  "t": "L बटन आवाज़ बंद करता है, और वॉल्यूम मेन्यू में है।"
+ }
+}

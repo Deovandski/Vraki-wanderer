@@ -29,6 +29,7 @@ The engine is a set of small Rust crates in one row, and none of them can see th
 
 - `atlas` reads the files and knows nothing of metres or pictures.
 - `town` turns them into a town, and `land` into the country between the towns. Neither knows a colour.
+- `hear` says what one hears in a town, and plays nothing.
 - `look` turns both into triangles and light and doesn't know how they reach a screen.
 - `soft` and `web` paint: one on the processor, one on the graphics card.
 - `walk` moves a visitor and knows no pictures.

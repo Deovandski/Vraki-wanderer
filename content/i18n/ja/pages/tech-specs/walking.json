@@ -7,6 +7,10 @@
   "en": "Slide along it",
   "t": "それに沿って滑る"
  },
+ "1a9bedcd7e1d": {
+  "en": "Whether the debug screen and the list of keys are shown, and how loud the sound is",
+  "t": "デバッグ画面とキー一覧を表示するかどうかと、音の大きさ"
+ },
  "352c782d8570": {
   "en": "Steps of 1/120 of a second",
   "t": "1/120 秒ずつの歩み"
@@ -62,10 +66,6 @@
  "a23438791ef3": {
   "en": "How high a roof is comes from the same triangles that are painted. So a Big Winga can’t fly through anything that one can see, and it can land on any roof.",
   "t": "屋根の高さは、絵に描かれるのと同じ三角形から取ります。だから、ビッグウィンガは目に見えるものを通り抜けられず、どの屋根にも降りられます。"
- },
- "b0681a946a11": {
-  "en": "Whether the debug screen and the list of keys are shown",
-  "t": "デバッグ画面とキー一覧を表示するかどうか"
  },
  "c15236e096d0": {
   "en": "What one bumps into in the town, and how a Big Winga flies from the Atlas",

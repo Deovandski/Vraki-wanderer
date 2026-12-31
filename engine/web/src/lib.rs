@@ -4,6 +4,7 @@
 mod coming;
 mod debug;
 mod gl;
+mod heard;
 mod out;
 mod rides;
 
@@ -82,6 +83,9 @@ pub struct Wanderer {
     dress: Option<Dress>,
     /// When it last looked which one that is, in steps of a quarter of an hour.
     dressed_at: Option<i64>,
+    /// Every sound there is, once the page has given them, and the ears of whoever walks.
+    sounds: Option<atlas::Sounds>,
+    ears: hear::Ears,
 }
 
 /// What `inspect pack` wrote about the whole world, `country.json`.
@@ -200,6 +204,8 @@ impl Wanderer {
             asked_season: None,
             dress: None,
             dressed_at: None,
+            sounds: None,
+            ears: hear::Ears::default(),
         })
     }
 
@@ -1170,6 +1176,11 @@ impl Wanderer {
         if !out || self.under_the_mountain() {
             return Air::CLEAR;
         }
+        self.air_outside()
+    }
+
+    /// The same for whoever is outside, and for whoever only hears it.
+    fn air_outside(&self) -> Air {
         if let Some(sort) = self.asked {
             return Air::of(sort, false).blown(self.wind(self.date()).unwrap_or_default());
         }

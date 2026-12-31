@@ -3,6 +3,7 @@
 
 import { known } from '../i18n';
 import { made, read, type English, type Profile, type Resident, type Told } from './profiles';
+import type { SoundList } from './sound';
 import type { Waypoint } from './waypoints';
 
 export interface Wanderer {
@@ -68,6 +69,10 @@ export interface Wanderer {
   stand_at(view: string, room: string, x: number, y: number, bearing: number, up: number): boolean;
   enter_view(view: string, room: string): boolean;
   tilt(up: number): void;
+  /** Takes what there is to hear, `sounds/sounds.json`. */
+  hears(sounds: string): void;
+  /** What one hears now, a line each: src/scripts/walk/sound.ts reads them. */
+  heard(): string;
 }
 interface Module {
   default(options: { module_or_path: string }): Promise<unknown>;
@@ -131,6 +136,11 @@ export class Library {
   private text = async (file: string): Promise<string> => (await this.get(file)).text();
 
   world = async (): Promise<World> => (await this.get('places.json')).json() as Promise<World>;
+
+  /** What there is to hear: for the page, and as it is for the engine. */
+  sounds = async (): Promise<[SoundList, string]> => { const all = await this.text('sounds/sounds.json'); return [JSON.parse(all) as SoundList, all]; };
+  /** The file of a sound. */
+  sound = async (file: string): Promise<ArrayBuffer> => (await this.get(`sounds/${file}`)).arrayBuffer();
 
   /** Where the novels' pictures were taken, as the Atlas has them. */
   waypoints = async (): Promise<Waypoint[]> => ((await (await this.get('world/waypoints.json')).json()) as { waypoints: Waypoint[] }).waypoints;

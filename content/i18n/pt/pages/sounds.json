@@ -1,0 +1,162 @@
+{
+ "00e27819f116": {
+  "en": "A great waterfall",
+  "t": "Uma grande cachoeira"
+ },
+ "0a858c95bc97": {
+  "en": "Rain",
+  "t": "Chuva"
+ },
+ "134b79c9a70a": {
+  "en": "A Winga squawks like a macaw",
+  "t": "Um Winga grasna como uma arara"
+ },
+ "134e9305305a": {
+  "en": "Thunder",
+  "t": "Trovão"
+ },
+ "197b4efb244b": {
+  "en": "Sounds · Vraki Wanderer",
+  "t": "Sons · Vraki Wanderer"
+ },
+ "2359b2b9b966": {
+  "en": "A blacksmith's hammer on an anvil",
+  "t": "O martelo de um ferreiro na bigorna"
+ },
+ "25baff01fed7": {
+  "en": "A door falls shut",
+  "t": "Uma porta se fecha"
+ },
+ "27ee1cddf493": {
+  "en": "A step in shallow water",
+  "t": "Um passo em água rasa"
+ },
+ "2d99f0961246": {
+  "en": "A step on boards",
+  "t": "Um passo em tábuas"
+ },
+ "38adb0a14125": {
+  "en": "Recordings",
+  "t": "Gravações"
+ },
+ "3d216c3e3b1a": {
+  "en": "The wheels of a wagon",
+  "t": "As rodas de uma carroça"
+ },
+ "4423c59328b9": {
+  "en": "A fire that crackles",
+  "t": "Um fogo que crepita"
+ },
+ "4bf453987024": {
+  "en": "A bird that sings in a tree",
+  "t": "Um pássaro que canta em uma árvore"
+ },
+ "4caa0944a69e": {
+  "en": "A step in grass",
+  "t": "Um passo na grama"
+ },
+ "4db681bbdfc8": {
+  "en": "An Egua's hoof on stone",
+  "t": "O casco de uma Egua na pedra"
+ },
+ "53afd9181016": {
+  "en": "Crickets at night",
+  "t": "Grilos à noite"
+ },
+ "5a94d55a8a66": {
+  "en": "A door creaks open",
+  "t": "Uma porta se abre rangendo"
+ },
+ "6857ea529d8c": {
+  "en": "A fountain",
+  "t": "Uma fonte"
+ },
+ "808bd5917e11": {
+  "en": "Every sound that one hears in Vraki, one by one. All of them may be used for free, also in something that is sold.",
+  "t": "Todos os sons que se ouvem em Vraki, um por um. Todos podem ser usados de graça, até em algo que é vendido."
+ },
+ "82fdc54eaab6": {
+  "en": "A river, or a lake at its shore",
+  "t": "Um rio, ou a margem de um lago"
+ },
+ "83112fc101cf": {
+  "en": "Sweet Stings around their nest",
+  "t": "Sweet Stings em volta do ninho"
+ },
+ "9b11eb0d254b": {
+  "en": "A bird that calls like a bem-te-vi, the great kiskadee",
+  "t": "Um pássaro que canta como um bem-te-vi"
+ },
+ "9d28f2651d5e": {
+  "en": "A step in snow",
+  "t": "Um passo na neve"
+ },
+ "a16c6574a256": {
+  "en": "Waves of the sea on a beach",
+  "t": "Ondas do mar em uma praia"
+ },
+ "a1aeacb3251a": {
+  "en": "An Egua's hoof on earth",
+  "t": "O casco de uma Egua na terra"
+ },
+ "ae9c445649e3": {
+  "en": "These were recorded outdoors or by a fire. Here they are cut to pieces that go round, in one channel and evenly loud.",
+  "t": "Foram gravadas ao ar livre ou perto de uma fogueira. Aqui estão cortadas em trechos que se repetem, em um só canal e com volume uniforme."
+ },
+ "b09882d7d293": {
+  "en": "A mallet on wood",
+  "t": "Um malho na madeira"
+ },
+ "b193c7d0e4d5": {
+  "en": "Wind, also the one on the back of a Big Winga",
+  "t": "Vento, também o que se ouve nas costas de um Big Winga"
+ },
+ "b2964e5c9997": {
+  "en": "The wings of a Big Winga",
+  "t": "As asas de um Big Winga"
+ },
+ "b37a875064ed": {
+  "en": "A small bird that chirps",
+  "t": "Um passarinho que pia"
+ },
+ "b3f6d930ae85": {
+  "en": "Every sound of the walk through Vraki, to listen to, with who made it and under which license.",
+  "t": "Todos os sons do passeio por Vraki, para ouvir, com quem os fez e sob qual licença."
+ },
+ "cd3a0d10c179": {
+  "en": "A step in sand",
+  "t": "Um passo na areia"
+ },
+ "d2245fb8e63c": {
+  "en": "A step on bare earth",
+  "t": "Um passo em terra batida"
+ },
+ "d5d2d003a841": {
+  "en": "Claude wrote these as code: hits, tones and noise, and no recording behind them. What a Winga says is from volume 1 of the novels. The code is <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/tools/sounds.ts\">tools/sounds.ts</a>, under the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT license</a>.",
+  "t": "Claude escreveu estes em código: batidas, tons e ruído, sem nenhuma gravação por trás. O que um Winga diz vem do volume 1 dos romances. O código é <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/tools/sounds.ts\">tools/sounds.ts</a>, sob a <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">licença MIT</a>."
+ },
+ "defb47ff9c22": {
+  "en": "The wings of a Winga",
+  "t": "As asas de um Winga"
+ },
+ "e10e09788537": {
+  "en": "Made in code",
+  "t": "Feitos em código"
+ },
+ "eedeed40b5ac": {
+  "en": "The sounds of the walk",
+  "t": "Os sons do passeio"
+ },
+ "f7afedb474e9": {
+  "en": "The wood of a wagon creaks",
+  "t": "A madeira de uma carroça range"
+ },
+ "f8355966793f": {
+  "en": "A Winga calls “Quil!”, as in volume 1",
+  "t": "Um Winga grita “Quil!”, como no volume 1"
+ },
+ "fef30b8a807e": {
+  "en": "A step on stone or cobblestones",
+  "t": "Um passo em pedra ou paralelepípedo"
+ }
+}

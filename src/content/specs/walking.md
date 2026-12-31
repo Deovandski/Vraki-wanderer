@@ -15,7 +15,7 @@ chart:
     - { kind: end, icon: "🖼️", title: "The next picture" }
 sheet:
   reads: "What one bumps into in the town, and how a Big Winga flies from the Atlas"
-  keeps: "Whether the debug screen and the list of keys are shown"
+  keeps: "Whether the debug screen and the list of keys are shown, and how loud the sound is"
   checked: "`cargo test -p walk`, and a walk through a few towns with the finished engine"
   code: ["engine/walk/src/walker.rs", "engine/walk/src/flight.rs", "engine/walk/src/land.rs", "src/scripts/walk/controls.ts", "src/scripts/walk/keys.ts"]
 why:

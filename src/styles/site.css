@@ -258,6 +258,10 @@ html[dir="rtl"] .walk-frames { margin-inline: 0 auto; }
 .walk-map p { margin-top: 12px; }
 .walk-map .btn.small { background: #f2fbfb; color: #0b1012; }
 .walk-map .btn.small.ghost { background: transparent; color: #f2fbfb; }
+.heard { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px 24px; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
+.heard p { margin: 0 0 6px; }
+.heard audio { width: 100%; height: 40px; }
+.heard .walk-note { font-size: calc(13.5px * var(--scale)); opacity: .8; overflow-wrap: anywhere; }
 .walk-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
 .walk-choice { margin: 12px 0; }
 .walk-choice p { margin: 0; font-weight: 700; }
@@ -317,6 +321,8 @@ html[dir="rtl"] .walk-frames { margin-inline: 0 auto; }
 .walk-menu { width: min(420px, calc(100vw - 24px)); }
 .walk-map .walk-choices { display: grid; justify-content: stretch; align-items: stretch; gap: 8px; margin: 0 0 14px; }
 .walk-map .walk-choices button { gap: 10px; width: 100%; height: auto; min-height: 46px; display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; border: 1px solid #2a3236; border-radius: 10px; background: #161c1f; font-size: calc(16px * var(--scale)); }
+.walk-volume { display: flex; align-items: center; gap: 12px; padding: 4px 16px; font-size: calc(16px * var(--scale)); }
+.walk-volume input { flex: 1; min-width: 0; min-height: 32px; accent-color: #f2fbfb; }
 .walk-map .walk-choices button[autofocus] { background: #f2fbfb; color: #0b1012; }
 .walk-map .walk-choices button[aria-pressed="true"]::before { content: "✓"; order: 1; margin-inline-start: 0; }
 /* On a small screen the debug screen keeps to what one needs to report a mistake, so that the walk stays in sight. */

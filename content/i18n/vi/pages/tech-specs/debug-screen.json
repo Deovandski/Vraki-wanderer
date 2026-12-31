@@ -103,6 +103,10 @@
   "en": "<code translate=\"no\">tools/engine-test.ts</code> reads the debug screen of the finished engine",
   "t": "<code translate=\"no\">tools/engine-test.ts</code> đọc màn hình gỡ lỗi của engine hoàn chỉnh"
  },
+ "b4e3efeba10e": {
+  "en": "Sound",
+  "t": "Âm thanh"
+ },
  "b816afb56bef": {
   "en": "Report it to Vraki Atlas",
   "t": "Báo cho Vraki Atlas"

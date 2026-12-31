@@ -1,0 +1,162 @@
+{
+ "00e27819f116": {
+  "en": "A great waterfall",
+  "t": "Ein großer Wasserfall"
+ },
+ "0a858c95bc97": {
+  "en": "Rain",
+  "t": "Regen"
+ },
+ "134b79c9a70a": {
+  "en": "A Winga squawks like a macaw",
+  "t": "Ein Winga kreischt wie ein Ara"
+ },
+ "134e9305305a": {
+  "en": "Thunder",
+  "t": "Donner"
+ },
+ "197b4efb244b": {
+  "en": "Sounds · Vraki Wanderer",
+  "t": "Geräusche · Vraki Wanderer"
+ },
+ "2359b2b9b966": {
+  "en": "A blacksmith's hammer on an anvil",
+  "t": "Der Hammer eines Schmieds auf dem Amboss"
+ },
+ "25baff01fed7": {
+  "en": "A door falls shut",
+  "t": "Eine Tür fällt zu"
+ },
+ "27ee1cddf493": {
+  "en": "A step in shallow water",
+  "t": "Ein Schritt in flachem Wasser"
+ },
+ "2d99f0961246": {
+  "en": "A step on boards",
+  "t": "Ein Schritt auf Brettern"
+ },
+ "38adb0a14125": {
+  "en": "Recordings",
+  "t": "Aufnahmen"
+ },
+ "3d216c3e3b1a": {
+  "en": "The wheels of a wagon",
+  "t": "Die Räder eines Wagens"
+ },
+ "4423c59328b9": {
+  "en": "A fire that crackles",
+  "t": "Ein knisterndes Feuer"
+ },
+ "4bf453987024": {
+  "en": "A bird that sings in a tree",
+  "t": "Ein Vogel, der in einem Baum singt"
+ },
+ "4caa0944a69e": {
+  "en": "A step in grass",
+  "t": "Ein Schritt im Gras"
+ },
+ "4db681bbdfc8": {
+  "en": "An Egua's hoof on stone",
+  "t": "Der Huf einer Egua auf Stein"
+ },
+ "53afd9181016": {
+  "en": "Crickets at night",
+  "t": "Grillen in der Nacht"
+ },
+ "5a94d55a8a66": {
+  "en": "A door creaks open",
+  "t": "Eine Tür geht knarrend auf"
+ },
+ "6857ea529d8c": {
+  "en": "A fountain",
+  "t": "Ein Brunnen"
+ },
+ "808bd5917e11": {
+  "en": "Every sound that one hears in Vraki, one by one. All of them may be used for free, also in something that is sold.",
+  "t": "Alles, was man in Vraki hört, Geräusch für Geräusch. Alle darf man kostenlos verwenden, auch in etwas, das verkauft wird."
+ },
+ "82fdc54eaab6": {
+  "en": "A river, or a lake at its shore",
+  "t": "Ein Fluss, oder ein See am Ufer"
+ },
+ "83112fc101cf": {
+  "en": "Sweet Stings around their nest",
+  "t": "Sweet Stings um ihr Nest"
+ },
+ "9b11eb0d254b": {
+  "en": "A bird that calls like a bem-te-vi, the great kiskadee",
+  "t": "Ein Vogel, der wie ein Bem-te-vi ruft, der Schwefelmaskentyrann"
+ },
+ "9d28f2651d5e": {
+  "en": "A step in snow",
+  "t": "Ein Schritt im Schnee"
+ },
+ "a16c6574a256": {
+  "en": "Waves of the sea on a beach",
+  "t": "Wellen des Meeres an einem Strand"
+ },
+ "a1aeacb3251a": {
+  "en": "An Egua's hoof on earth",
+  "t": "Der Huf einer Egua auf Erde"
+ },
+ "ae9c445649e3": {
+  "en": "These were recorded outdoors or by a fire. Here they are cut to pieces that go round, in one channel and evenly loud.",
+  "t": "Sie wurden im Freien oder an einem Feuer aufgenommen. Hier sind sie zu Stücken geschnitten, die im Kreis laufen, in einem Kanal und gleichmäßig laut."
+ },
+ "b09882d7d293": {
+  "en": "A mallet on wood",
+  "t": "Ein Holzhammer auf Holz"
+ },
+ "b193c7d0e4d5": {
+  "en": "Wind, also the one on the back of a Big Winga",
+  "t": "Wind, auch der auf dem Rücken eines Big Wingas"
+ },
+ "b2964e5c9997": {
+  "en": "The wings of a Big Winga",
+  "t": "Die Flügel eines Big Wingas"
+ },
+ "b37a875064ed": {
+  "en": "A small bird that chirps",
+  "t": "Ein kleiner Vogel, der zwitschert"
+ },
+ "b3f6d930ae85": {
+  "en": "Every sound of the walk through Vraki, to listen to, with who made it and under which license.",
+  "t": "Alle Geräusche des Spaziergangs durch Vraki zum Anhören, und wer sie unter welcher Lizenz gemacht hat."
+ },
+ "cd3a0d10c179": {
+  "en": "A step in sand",
+  "t": "Ein Schritt im Sand"
+ },
+ "d2245fb8e63c": {
+  "en": "A step on bare earth",
+  "t": "Ein Schritt auf blanker Erde"
+ },
+ "d5d2d003a841": {
+  "en": "Claude wrote these as code: hits, tones and noise, and no recording behind them. What a Winga says is from volume 1 of the novels. The code is <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/tools/sounds.ts\">tools/sounds.ts</a>, under the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT license</a>.",
+  "t": "Claude hat sie als Code geschrieben: Schläge, Töne und Rauschen, ohne eine Aufnahme dahinter. Was ein Winga ruft, stammt aus Band 1 der Romane. Der Code ist <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/tools/sounds.ts\">tools/sounds.ts</a>, unter der <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT-Lizenz</a>."
+ },
+ "defb47ff9c22": {
+  "en": "The wings of a Winga",
+  "t": "Die Flügel eines Wingas"
+ },
+ "e10e09788537": {
+  "en": "Made in code",
+  "t": "Aus Code gemacht"
+ },
+ "eedeed40b5ac": {
+  "en": "The sounds of the walk",
+  "t": "Die Geräusche des Spaziergangs"
+ },
+ "f7afedb474e9": {
+  "en": "The wood of a wagon creaks",
+  "t": "Das Holz eines Wagens knarrt"
+ },
+ "f8355966793f": {
+  "en": "A Winga calls “Quil!”, as in volume 1",
+  "t": "Ein Winga ruft „Quil!“, wie in Band 1"
+ },
+ "fef30b8a807e": {
+  "en": "A step on stone or cobblestones",
+  "t": "Ein Schritt auf Stein oder Kopfsteinpflaster"
+ }
+}

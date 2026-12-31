@@ -7,6 +7,10 @@
   "en": "Slide along it",
   "t": "Daran entlanggleiten"
  },
+ "1a9bedcd7e1d": {
+  "en": "Whether the debug screen and the list of keys are shown, and how loud the sound is",
+  "t": "Ob der Debug-Bildschirm und die Tastenliste angezeigt werden, und wie laut der Ton ist"
+ },
  "352c782d8570": {
   "en": "Steps of 1/120 of a second",
   "t": "Schritte von 1/120 Sekunde"
@@ -62,10 +66,6 @@
  "a23438791ef3": {
   "en": "How high a roof is comes from the same triangles that are painted. So a Big Winga can’t fly through anything that one can see, and it can land on any roof.",
   "t": "Wie hoch ein Dach ist, ergibt sich aus denselben Dreiecken, die gemalt werden. Ein Big Winga kann also durch nichts fliegen, was man sieht, und auf jedem Dach landen."
- },
- "b0681a946a11": {
-  "en": "Whether the debug screen and the list of keys are shown",
-  "t": "Ob der Debug-Bildschirm und die Tastenliste angezeigt werden"
  },
  "c15236e096d0": {
   "en": "What one bumps into in the town, and how a Big Winga flies from the Atlas",

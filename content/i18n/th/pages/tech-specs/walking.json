@@ -7,6 +7,10 @@
   "en": "Slide along it",
   "t": "เลื่อนไปตามแนวของสิ่งนั้น"
  },
+ "1a9bedcd7e1d": {
+  "en": "Whether the debug screen and the list of keys are shown, and how loud the sound is",
+  "t": "หน้าจอดีบักและรายการปุ่มแสดงอยู่หรือไม่ และเสียงดังแค่ไหน"
+ },
  "352c782d8570": {
   "en": "Steps of 1/120 of a second",
   "t": "ก้าวละ 1/120 วินาที"
@@ -62,10 +66,6 @@
  "a23438791ef3": {
   "en": "How high a roof is comes from the same triangles that are painted. So a Big Winga can’t fly through anything that one can see, and it can land on any roof.",
   "t": "ความสูงของหลังคามาจากสามเหลี่ยมชุดเดียวกับที่ใช้วาด บิ๊กวิงกาจึงบินทะลุสิ่งที่มองเห็นไม่ได้ และลงจอดบนหลังคาใดก็ได้"
- },
- "b0681a946a11": {
-  "en": "Whether the debug screen and the list of keys are shown",
-  "t": "หน้าจอดีบักและรายการปุ่มแสดงอยู่หรือไม่"
  },
  "c15236e096d0": {
   "en": "What one bumps into in the town, and how a Big Winga flies from the Atlas",

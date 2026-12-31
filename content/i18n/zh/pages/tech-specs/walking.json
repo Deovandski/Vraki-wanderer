@@ -7,6 +7,10 @@
   "en": "Slide along it",
   "t": "沿着它滑过去"
  },
+ "1a9bedcd7e1d": {
+  "en": "Whether the debug screen and the list of keys are shown, and how loud the sound is",
+  "t": "是否显示调试界面和按键列表，以及声音有多大"
+ },
  "352c782d8570": {
   "en": "Steps of 1/120 of a second",
   "t": "每步 1/120 秒"
@@ -62,10 +66,6 @@
  "a23438791ef3": {
   "en": "How high a roof is comes from the same triangles that are painted. So a Big Winga can’t fly through anything that one can see, and it can land on any roof.",
   "t": "屋顶有多高，取自画出来的那些三角形。所以大温加穿不过任何看得见的东西，也能落在任何屋顶上。"
- },
- "b0681a946a11": {
-  "en": "Whether the debug screen and the list of keys are shown",
-  "t": "是否显示调试界面和按键列表"
  },
  "c15236e096d0": {
   "en": "What one bumps into in the town, and how a Big Winga flies from the Atlas",

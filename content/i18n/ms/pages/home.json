@@ -31,6 +31,10 @@
   "en": "A long house with cogs of wood on its front, and people at a table full of cakes that are shaped like fingers",
   "t": "Sebuah rumah panjang dengan gear kayu di bahagian hadapannya, dan orang di sebuah meja yang penuh dengan kek berbentuk jari"
  },
+ "15cb35cd7938": {
+  "en": "Your Language and Text size choices, whether you turned off the walk's debug screen, its list of keys or its sound, how loud that is, and the spots you keep for the novels' pictures are saved in this browser only, so the site remembers them next time. None of it leaves your device, unless you send the spots to GitHub yourself.",
+  "t": "Pilihan Bahasa dan Saiz teks anda, sama ada anda telah menutup skrin nyahpepijat, senarai kekunci atau bunyinya, kelantangannya, dan titik yang anda simpan untuk gambar-gambar novel disimpan dalam pelayar ini sahaja, supaya laman ini mengingatinya lain kali. Semuanya tidak meninggalkan peranti anda, kecuali anda sendiri menghantar titik itu ke GitHub."
+ },
  "198def4d787e": {
   "en": "<strong>Checked before it ships.</strong> The tests open every door, walk through it and back out again, and climb the stairs of every castle, palace and embassy.",
   "t": "<strong>Diperiksa sebelum diterbitkan.</strong> Ujiannya membuka setiap pintu, masuk dan keluar semula, dan menaiki tangga setiap istana dan kedutaan."
@@ -86,10 +90,6 @@
  "37f3cfb19e9d": {
   "en": "<strong>Two painters, one picture.</strong> One uses the graphics card through WebGL 2. The other is plain Rust, for a computer without one, and it paints every picture on this page.",
   "t": "<strong>Dua pelukis, satu gambar.</strong> Satu menggunakan kad grafik melalui WebGL 2. Satu lagi Rust semata-mata, untuk komputer tanpa kad grafik, dan ia melukis setiap gambar di halaman ini."
- },
- "3a3d82e41755": {
-  "en": "Your Language and Text size choices, whether you turned off the walk's debug screen or its list of keys, and the spots you keep for the novels' pictures are saved in this browser only, so the site remembers them next time. None of it leaves your device, unless you send the spots to GitHub yourself.",
-  "t": "Pilihan Bahasa dan Saiz teks anda, sama ada anda telah menutup skrin nyahpepijat atau senarai kekunci, dan titik yang anda simpan untuk gambar-gambar novel disimpan dalam pelayar ini sahaja, supaya laman ini mengingatinya lain kali. Semuanya tidak meninggalkan peranti anda, kecuali anda sendiri menghantar titik itu ke GitHub."
  },
  "3dfd8a5e3026": {
   "en": "The lower city of Waterfall",

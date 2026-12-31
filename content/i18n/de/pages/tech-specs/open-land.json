@@ -3,6 +3,10 @@
   "en": "Some boats of the Atlas go where its map shows dry ground. The walk has a river there.",
   "t": "Einige Boote des Atlas fahren dort, wo seine Karte trockenen Boden zeigt. Der Spaziergang hat da einen Fluss."
  },
+ "046668973a02": {
+  "en": "The Atlas's dice say who is on the road",
+  "t": "Die Würfel des Atlas sagen, wer unterwegs ist"
+ },
  "0643a9af15cc": {
   "en": "Somebody leaves a town",
   "t": "Jemand verlässt eine Stadt"
@@ -19,6 +23,14 @@
   "en": "Fork-point, with a road out of town",
   "t": "Fork-point, mit einer Straße aus der Stadt hinaus"
  },
+ "33ea985d9a31": {
+  "en": "A test over the whole map: no step between two pieces, all water level, a way out of every gate, every road open from end to end and none of them steep, every ride on a road or on water, and nobody who jumps",
+  "t": "Ein Test über die ganze Karte: keine Stufe zwischen zwei Stücken, alles Wasser eben, ein Weg aus jedem Tor hinaus, jede Straße von einem Ende zum anderen begehbar und keine davon steil, und jede Fahrt auf einer Straße oder auf Wasser, und niemand, der springt"
+ },
+ "3ca30b3a29d9": {
+  "en": "Traders are on the way with their wagons and boats, and guards patrol the roads. The walk throws the same dice as the Atlas, so they are the same traders on the same days as on its map.",
+  "t": "Händler sind mit ihren Wagen und Booten unterwegs, und Wachen gehen auf den Straßen Streife. Der Spaziergang wirft dieselben Würfel wie der Atlas, also sind es an denselben Tagen dieselben Händler wie auf seiner Karte."
+ },
  "414b3ff2b601": {
   "en": "An open world",
   "t": "Eine offene Welt"
@@ -30,10 +42,6 @@
  "54cc5ac285b0": {
   "en": "One large file of the land would be tens of megabytes. A piece takes about a thousandth of a second, so it can be made when somebody comes near and forgotten afterwards.",
   "t": "Eine große Datei mit dem ganzen Land wäre Dutzende Megabyte groß. Ein Stück braucht etwa eine Tausendstelsekunde, deshalb kann es entstehen, wenn jemand näher kommt, und danach vergessen werden."
- },
- "573bd0479746": {
-  "en": "A test over the whole map: no step between two pieces, all water level, a way out of every gate, every road open from end to end and none of them steep, and every ride on a road or on water",
-  "t": "Ein Test über die ganze Karte: keine Stufe zwischen zwei Stücken, alles Wasser eben, ein Weg aus jedem Tor hinaus, jede Straße von einem Ende zum anderen begehbar und keine davon steil, und jede Fahrt auf einer Straße oder auf Wasser"
  },
  "582fed7c3e37": {
   "en": "a little in every picture",

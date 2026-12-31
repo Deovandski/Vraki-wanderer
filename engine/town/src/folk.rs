@@ -160,6 +160,8 @@ pub(crate) struct Populace {
     pub watches: Vec<Watch>,
     /// Those whose patrols come by now and then, and how rare that is: one time in so many.
     pub rounds: Vec<(Watch, f32)>,
+    /// Those whom one can meet on the roads around it.
+    pub roads: Vec<Watch>,
     /// How many guards live here.
     pub guards: u32,
     /// Does the Atlas know of anybody here?
@@ -248,6 +250,12 @@ impl Populace {
                 kind.fat = residents.map_or(0.0, |r| r.fat / 100.0);
                 kind.locals = locals;
                 all.kinds.push(kind);
+            }
+        }
+        for id in folk.roads.get(id).into_iter().flatten() {
+            if let Some((watch, Some(rounds))) = all.watch(folk, id) {
+                let many = rounds.many;
+                all.roads.push(Watch { many, ..watch });
             }
         }
         let Some(home) = home else {

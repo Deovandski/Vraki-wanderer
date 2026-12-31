@@ -137,14 +137,11 @@ pub(crate) fn posted(
 }
 
 impl Town {
-    /// A group of guards out on the road, by the name of its patrol: those who come by here on their rounds, or else the
-    /// town's own.
-    pub fn on_patrol(&self, name: &str) -> Vec<Build> {
-        let own = || self.folk.watches.iter().find(|w| !only_embassy(w));
-        let Some(watch) = self.folk.rounds.first().map(|(w, _)| w).or_else(own) else {
-            return vec![];
-        };
-        group(&self.folk, watch, &mut Dice::new(name))
+    /// A group of guards of this kind who are out on a road near here, by the name of their patrol.
+    pub fn on_patrol(&self, kind: &str, name: &str) -> Vec<Build> {
+        let watch = self.folk.roads.iter().find(|w| w.id == kind);
+        let group = watch.map(|w| group(&self.folk, w, &mut Dice::new(name)));
+        group.unwrap_or_default()
     }
 
     /// Where each of them goes, when their first row is at a spot and has gone so far.

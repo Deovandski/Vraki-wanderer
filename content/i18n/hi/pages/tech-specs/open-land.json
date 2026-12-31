@@ -3,6 +3,10 @@
   "en": "Some boats of the Atlas go where its map shows dry ground. The walk has a river there.",
   "t": "Atlas की कुछ नावें वहाँ से जाती हैं जहाँ उसका नक़्शा सूखी ज़मीन दिखाता है। इस सैर में वहाँ एक नदी है।"
  },
+ "046668973a02": {
+  "en": "The Atlas's dice say who is on the road",
+  "t": "सड़क पर कौन है, यह Atlas के पासे बताते हैं"
+ },
  "0643a9af15cc": {
   "en": "Somebody leaves a town",
   "t": "कोई शहर से निकलता है"
@@ -19,6 +23,14 @@
   "en": "Fork-point, with a road out of town",
   "t": "फ़ोर्क-पॉइंट, जहाँ से सड़क शहर के बाहर जाती है"
  },
+ "33ea985d9a31": {
+  "en": "A test over the whole map: no step between two pieces, all water level, a way out of every gate, every road open from end to end and none of them steep, every ride on a road or on water, and nobody who jumps",
+  "t": "पूरे नक़्शे पर एक टेस्ट: दो टुकड़ों के बीच कोई सीढ़ी नहीं, सारा पानी समतल, हर फाटक से बाहर जाने का रास्ता, हर सड़क एक सिरे से दूसरे सिरे तक चलने लायक और कोई भी खड़ी नहीं, और हर सवारी सड़क या पानी पर, और कोई भी अचानक उछलकर दूसरी जगह नहीं पहुँचता"
+ },
+ "3ca30b3a29d9": {
+  "en": "Traders are on the way with their wagons and boats, and guards patrol the roads. The walk throws the same dice as the Atlas, so they are the same traders on the same days as on its map.",
+  "t": "व्यापारी अपनी गाड़ियों और नावों के साथ रास्ते में हैं, और पहरेदार सड़कों पर गश्त लगाते हैं। यह सैर Atlas वाले ही पासे फेंकती है, इसलिए उन्हीं दिनों में वही व्यापारी मिलते हैं जो उसके नक़्शे पर हैं।"
+ },
  "414b3ff2b601": {
   "en": "An open world",
   "t": "एक खुली दुनिया"
@@ -30,10 +42,6 @@
  "54cc5ac285b0": {
   "en": "One large file of the land would be tens of megabytes. A piece takes about a thousandth of a second, so it can be made when somebody comes near and forgotten afterwards.",
   "t": "ज़मीन की एक बड़ी फ़ाइल दसियों मेगाबाइट की होती। एक टुकड़े में सेकंड का लगभग हज़ारवाँ हिस्सा लगता है, इसलिए कोई पास आए तो उसे बनाया और बाद में भुलाया जा सकता है।"
- },
- "573bd0479746": {
-  "en": "A test over the whole map: no step between two pieces, all water level, a way out of every gate, every road open from end to end and none of them steep, and every ride on a road or on water",
-  "t": "पूरे नक़्शे पर एक टेस्ट: दो टुकड़ों के बीच कोई सीढ़ी नहीं, सारा पानी समतल, हर फाटक से बाहर जाने का रास्ता, हर सड़क एक सिरे से दूसरे सिरे तक चलने लायक और कोई भी खड़ी नहीं, और हर सवारी सड़क या पानी पर"
  },
  "582fed7c3e37": {
   "en": "a little in every picture",

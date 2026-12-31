@@ -7,12 +7,14 @@
 use crate::Wanderer;
 use land::{Going, Land, Seen};
 use look::{Coach, Mesh, Watching};
-use town::{Build, Person};
+use town::Person;
 use walk::Spot;
 
-/// From how far one sees them, and how far away whoever is new begins at least, in metres.
+/// From how far one sees them, and how far away whoever is new begins at least, before one and behind one's back, in
+/// metres.
 const SEEN: f64 = 800.0;
 const NEW: f64 = 300.0;
+const UNSEEN: f64 = 40.0;
 /// How long a leap of the clock is, in days, that isn't just the next moment.
 const LEAP: f64 = 0.02;
 
@@ -21,8 +23,6 @@ struct Met {
     going: Going,
     /// How many days behind the date they are.
     behind: f64,
-    /// The guards of a patrol.
-    all: Vec<Build>,
 }
 
 /// Everybody who is near.
@@ -45,14 +45,14 @@ impl Company {
         self.date += days;
     }
 
-    /// Goes on to a date, for somebody at a spot of the land. `names` gives the guards of a patrol by its name.
+    /// Goes on to a date, for somebody at a spot of the land who looks `ahead`.
     fn go_on(
         &mut self,
         land: &Land,
         date: f64,
         light: impl Fn(i64) -> [f64; 2],
         at: Spot,
-        guards: impl Fn(&str) -> Vec<Build>,
+        ahead: Spot,
     ) {
         let day = date.floor() as i64;
         let leaps = (date - self.date).abs() > LEAP;
@@ -65,20 +65,24 @@ impl Company {
             self.near.clear();
         }
         let far = |s: &Seen| (s.at[0] - at[0]).hypot(s.at[1] - at[1]);
-        self.near
-            .retain(|m| far(&land.seen(&m.going, date - m.behind)) < SEEN * 1.2);
+        // Whoever has arrived stays before the gate until one goes away.
+        self.near.retain(|m| {
+            let s = land.seen(&m.going, date - m.behind);
+            far(&s) < if s.there { NEW } else { SEEN * 1.2 }
+        });
         for going in self.today.iter().filter(|g| g.on_the_way(date)) {
-            let away = far(&land.seen(going, date));
+            let s = land.seen(going, date);
+            let away = far(&s);
+            let to = [s.at[0] - at[0], s.at[1] - at[1]];
+            let behind = to[0] * ahead[0] + to[1] * ahead[1] < 0.0;
+            let new = if behind { UNSEEN } else { NEW };
             if away > SEEN
-                || !leaps && away < NEW
+                || !leaps && away < new
                 || self.near.iter().any(|m| m.going.key == going.key)
             {
                 continue;
             }
-            let route = land.route(going);
-            let name = format!("{} {}", route.name, going.key.1);
             self.near.push(Met {
-                all: if route.patrol { guards(&name) } else { vec![] },
                 going: going.clone(),
                 behind: 0.0,
             });
@@ -112,17 +116,14 @@ impl Wanderer {
     /// Lets those on the road go on.
     pub(crate) fn pass_by(&mut self) {
         let mut company = std::mem::take(&mut self.company);
-        if let Some((land, at)) = self.land.as_ref().zip(self.on_the_land())
-            && let Some(scene) = &self.scene
-        {
+        if let Some((land, at)) = self.land.as_ref().zip(self.on_the_land()) {
             let light = |day: i64| {
                 self.heavens
                     .sky
                     .light(day as f64, at.map(|v| v / land::SCALE))
             };
-            company.go_on(land, self.date(), light, at, |name| {
-                scene.town.on_patrol(name)
-            });
+            let (east, south) = (self.walker.yaw.sin(), -self.walker.yaw.cos());
+            company.go_on(land, self.date(), light, at, [east, south]);
         }
         self.company = company;
     }
@@ -164,15 +165,18 @@ impl Wanderer {
             let high = if s.afloat { 0.0 } else { field.height(own) } as f32;
             let [x, z] = own.map(|v| v as f32);
             let way = s.way.map(|v| v as f32);
-            if s.patrol {
+            let route = land.route(&met.going);
+            if let Some(kind) = &route.patrol {
                 // One only sees them from as far as anybody else.
                 let far = (own[0] - eye[0]).hypot(own[1] - eye[1]);
-                let near = far < f64::from(crate::PEOPLE_FAR);
-                let all = || {
-                    let town = &scene.town;
-                    town.group(&met.all, [x, z], way, s.gone as f32, s.rests)
-                };
-                return near.then(|| Other::Patrol(all(), high));
+                if far > f64::from(crate::PEOPLE_FAR) {
+                    return None;
+                }
+                let town = &scene.town;
+                // Each town has the models that are loaded for it, so they are found anew.
+                let all = town.on_patrol(kind, &format!("{} {}", route.name, met.going.key.1));
+                let all = town.group(&all, [x, z], way, s.gone as f32, s.rests);
+                return Some(Other::Patrol(all, high));
             }
             let step = if s.rests { 0.0 } else { (s.gone / 1.8).fract() };
             Some(Other::Trader(Coach {

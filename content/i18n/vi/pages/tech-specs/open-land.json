@@ -3,6 +3,10 @@
   "en": "Some boats of the Atlas go where its map shows dry ground. The walk has a river there.",
   "t": "Một số thuyền của Atlas đi qua chỗ mà bản đồ của nó là đất khô. Ở đó cuộc dạo chơi có một con sông."
  },
+ "046668973a02": {
+  "en": "The Atlas's dice say who is on the road",
+  "t": "Xúc xắc của Atlas cho biết ai đang ở trên đường"
+ },
  "0643a9af15cc": {
   "en": "Somebody leaves a town",
   "t": "Có người rời thành phố"
@@ -19,6 +23,14 @@
   "en": "Fork-point, with a road out of town",
   "t": "Fork-point, có con đường ra khỏi thành phố"
  },
+ "33ea985d9a31": {
+  "en": "A test over the whole map: no step between two pieces, all water level, a way out of every gate, every road open from end to end and none of them steep, every ride on a road or on water, and nobody who jumps",
+  "t": "Một bài kiểm thử trên toàn bản đồ: không có bậc hẫng giữa hai mảnh, mặt nước nào cũng phẳng, cổng nào cũng có lối ra, con đường nào cũng đi được từ đầu đến cuối và không đường nào dốc đứng, và chuyến đi nào cũng ở trên đường hoặc trên nước, và không ai bị nhảy vị trí"
+ },
+ "3ca30b3a29d9": {
+  "en": "Traders are on the way with their wagons and boats, and guards patrol the roads. The walk throws the same dice as the Atlas, so they are the same traders on the same days as on its map.",
+  "t": "Các thương nhân đi trên đường với xe ngựa và thuyền của họ, còn lính gác thì tuần tra các con đường. Cuộc dạo chơi gieo cùng những viên xúc xắc với Atlas, nên đó là cùng những thương nhân vào cùng những ngày như trên bản đồ của nó."
+ },
  "414b3ff2b601": {
   "en": "An open world",
   "t": "Một thế giới mở"
@@ -30,10 +42,6 @@
  "54cc5ac285b0": {
   "en": "One large file of the land would be tens of megabytes. A piece takes about a thousandth of a second, so it can be made when somebody comes near and forgotten afterwards.",
   "t": "Một tệp lớn chứa cả vùng đất sẽ nặng hàng chục megabyte. Một mảnh chỉ mất khoảng một phần nghìn giây, nên có thể làm ra khi có người đến gần và quên đi sau đó."
- },
- "573bd0479746": {
-  "en": "A test over the whole map: no step between two pieces, all water level, a way out of every gate, every road open from end to end and none of them steep, and every ride on a road or on water",
-  "t": "Một bài kiểm thử trên toàn bản đồ: không có bậc hẫng giữa hai mảnh, mặt nước nào cũng phẳng, cổng nào cũng có lối ra, con đường nào cũng đi được từ đầu đến cuối và không đường nào dốc đứng, và chuyến đi nào cũng ở trên đường hoặc trên nước"
  },
  "582fed7c3e37": {
   "en": "a little in every picture",

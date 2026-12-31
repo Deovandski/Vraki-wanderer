@@ -36,6 +36,9 @@ pub struct Path {
     /// The roads that it is a part of, by their two ends: `forway~sanbi`.
     #[serde(default)]
     pub roads: Vec<String>,
+    /// The zones of the map that it goes through.
+    #[serde(default)]
+    pub zones: Vec<String>,
 }
 
 /// Every stretch there is.

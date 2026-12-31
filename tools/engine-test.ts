@@ -252,6 +252,34 @@ for (const id of ['cocona-island', 'cliffbay', 'sanbi', 'unnamed-16']) {
   assert.ok(Math.hypot(w.at()[0] - before[0], w.at()[1] - before[1]) < 12, 'right beside it');
   for (const k of ['door-board', 'door-leave', 'ride-to', 'ride-there', 'pearls']) assert.ok(page.includes(`data-k="${k}"`), k);
 
+  // Whom one meets: a trader comes to rest beside the circle before evening, without a jump on the way.
+  const near = () => {
+    const line = w.debug().split('\n').find((l) => l.includes('on the road')) ?? '';
+    const told = /near, (trader|patrol) .* (\d+) m away/.exec(line);
+    return told ? { who: told[1], far: Number(told[2]) } : undefined;
+  };
+  const hour = () => {
+    const [h, m] = w.time().split(':').map(Number);
+    return h + m / 60;
+  };
+  w.stand(4570, 1842, 0);
+  w.pass((17.5 - hour() + 24) % 24);
+  w.go(1 / 60, 0, 0, 0, false);
+  // One leaves on three days in ten.
+  let nights = 0;
+  for (; nights < 20 && !(near()?.who === 'trader' && near()!.far < 40); nights++) {
+    w.pass(24);
+    w.go(1 / 60, 0, 0, 0, false);
+  }
+  assert.ok(nights < 20, 'a trader rests at the circle on one of twenty evenings');
+  let last = near()!.far;
+  for (let i = 0; i < 60 * 20; i++) {
+    w.go(1 / 60, 0, 0, 0, false);
+    const now = near()?.far ?? 999;
+    assert.ok(Math.abs(now - last) < 3, `somebody jumps from ${last} to ${now} m`);
+    last = now;
+  }
+
   w.open(...files('deltacross'), undefined, () => performance.now());
   w.stand(-125, -1262, 0);
   assert.equal(w.door(), 'board', 'a boat lies at Deltacross');

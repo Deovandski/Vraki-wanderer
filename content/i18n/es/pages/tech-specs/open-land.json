@@ -3,6 +3,10 @@
   "en": "Some boats of the Atlas go where its map shows dry ground. The walk has a river there.",
   "t": "Algunos barcos del Atlas van por donde su mapa muestra tierra seca. El paseo tiene allí un río."
  },
+ "046668973a02": {
+  "en": "The Atlas's dice say who is on the road",
+  "t": "Los dados del Atlas dicen quién está en el camino"
+ },
  "0643a9af15cc": {
   "en": "Somebody leaves a town",
   "t": "Alguien sale de una ciudad"
@@ -19,6 +23,14 @@
   "en": "Fork-point, with a road out of town",
   "t": "Fork-point, con un camino que sale de la ciudad"
  },
+ "33ea985d9a31": {
+  "en": "A test over the whole map: no step between two pieces, all water level, a way out of every gate, every road open from end to end and none of them steep, every ride on a road or on water, and nobody who jumps",
+  "t": "Una prueba sobre todo el mapa: ningún escalón entre dos piezas, toda el agua a nivel, una salida por cada puerta, cada camino transitable de punta a punta y ninguno empinado, y cada viaje por un camino o por el agua, y nadie que dé saltos"
+ },
+ "3ca30b3a29d9": {
+  "en": "Traders are on the way with their wagons and boats, and guards patrol the roads. The walk throws the same dice as the Atlas, so they are the same traders on the same days as on its map.",
+  "t": "Los comerciantes van de camino con sus carretas y barcos, y los guardias patrullan los caminos. El paseo tira los mismos dados que el Atlas, así que son los mismos comerciantes en los mismos días que en su mapa."
+ },
  "414b3ff2b601": {
   "en": "An open world",
   "t": "Un mundo abierto"
@@ -30,10 +42,6 @@
  "54cc5ac285b0": {
   "en": "One large file of the land would be tens of megabytes. A piece takes about a thousandth of a second, so it can be made when somebody comes near and forgotten afterwards.",
   "t": "Un solo archivo grande con todo el campo ocuparía decenas de megabytes. Una pieza tarda alrededor de una milésima de segundo, así que se puede hacer cuando alguien se acerca y olvidarla después."
- },
- "573bd0479746": {
-  "en": "A test over the whole map: no step between two pieces, all water level, a way out of every gate, every road open from end to end and none of them steep, and every ride on a road or on water",
-  "t": "Una prueba sobre todo el mapa: ningún escalón entre dos piezas, toda el agua a nivel, una salida por cada puerta, cada camino transitable de punta a punta y ninguno empinado, y cada viaje por un camino o por el agua"
  },
  "582fed7c3e37": {
   "en": "a little in every picture",

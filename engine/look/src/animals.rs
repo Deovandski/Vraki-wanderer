@@ -145,6 +145,42 @@ impl Mesh {
         );
     }
 
+    /// Half a round of cloth over goods, from the front to the back.
+    pub(crate) fn cover(&mut self, own: &Own, [front, back]: [f32; 2], half: f32, low: f32) {
+        let cloth = Layer::Sight(Stuff::Cover);
+        let arc: Vec<(f32, f32)> = (0..=6u8)
+            .map(|k| (f32::from(k) / 6.0 * std::f32::consts::PI).sin_cos())
+            .map(|(s, c)| (c * half, low + 1.35 * s.max(0.0).powf(0.7)))
+            .collect();
+        for (k, two) in arc.windows(2).enumerate() {
+            let ((u0, y0), (u1, y1)) = (two[0], two[1]);
+            let shade = [0.82, 0.92, 1.0, 1.0, 0.86, 0.72][k];
+            self.quad(
+                [
+                    (own.spot(u0, y0, front), [0.0, 1.0]),
+                    (own.spot(u0, y0, back), [2.0, 1.0]),
+                    (own.spot(u1, y1, back), [2.0, 0.0]),
+                    (own.spot(u1, y1, front), [0.0, 0.0]),
+                ],
+                cloth,
+                shade,
+            );
+            // Its ends: open and dark in front, closed at the back.
+            for (v, layer) in [(front + 0.05, Layer::Beam), (back - 0.02, cloth)] {
+                self.quad(
+                    [
+                        (own.spot(u0, low, v), [0.0, 1.0]),
+                        (own.spot(u1, low, v), [0.2, 1.0]),
+                        (own.spot(u1, y1, v), [0.2, 0.0]),
+                        (own.spot(u0, y0, v), [0.0, 0.0]),
+                    ],
+                    layer,
+                    0.8,
+                );
+            }
+        }
+    }
+
     /// A covered wagon with a trader on its bench, as the Atlas draws them on its map.
     pub(crate) fn wagon(&mut self, own: &Own, step: f32) {
         const FRONT: f32 = 0.2;
@@ -160,39 +196,7 @@ impl Mesh {
             Layer::Boards,
             1.4,
         );
-        // The cover: half a round of cloth, from the front to the back.
-        let cloth = Layer::Sight(Stuff::Cover);
-        let arc: Vec<(f32, f32)> = (0..=6u8)
-            .map(|k| (f32::from(k) / 6.0 * std::f32::consts::PI).sin_cos())
-            .map(|(s, c)| (c * (HALF + 0.05), 1.3 + 1.35 * s.max(0.0).powf(0.7)))
-            .collect();
-        for (k, two) in arc.windows(2).enumerate() {
-            let ((u0, y0), (u1, y1)) = (two[0], two[1]);
-            let shade = [0.82, 0.92, 1.0, 1.0, 0.86, 0.72][k];
-            self.quad(
-                [
-                    (own.spot(u0, y0, FRONT + 0.5), [0.0, 1.0]),
-                    (own.spot(u0, y0, BACK), [2.0, 1.0]),
-                    (own.spot(u1, y1, BACK), [2.0, 0.0]),
-                    (own.spot(u1, y1, FRONT + 0.5), [0.0, 0.0]),
-                ],
-                cloth,
-                shade,
-            );
-            // Its ends: open and dark in front, closed at the back.
-            for (v, layer) in [(FRONT + 0.55, Layer::Beam), (BACK - 0.02, cloth)] {
-                self.quad(
-                    [
-                        (own.spot(u0, 1.3, v), [0.0, 1.0]),
-                        (own.spot(u1, 1.3, v), [0.2, 1.0]),
-                        (own.spot(u1, y1, v), [0.2, 0.0]),
-                        (own.spot(u0, y0, v), [0.0, 0.0]),
-                    ],
-                    layer,
-                    0.8,
-                );
-            }
-        }
+        self.cover(own, [FRONT + 0.5, BACK], HALF + 0.05, 1.3);
         // Wheels that turn.
         let r = 0.55;
         // The step is 1.8 metres of the way.

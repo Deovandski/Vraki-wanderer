@@ -3,6 +3,10 @@
   "en": "Some boats of the Atlas go where its map shows dry ground. The walk has a river there.",
   "t": "Atlas의 배 가운데 일부는 지도에 마른 땅으로 나온 곳을 지나갑니다. 이 산책에서는 그곳에 강이 있습니다."
  },
+ "046668973a02": {
+  "en": "The Atlas's dice say who is on the road",
+  "t": "누가 길 위에 있는지는 Atlas의 주사위가 정한다"
+ },
  "0643a9af15cc": {
   "en": "Somebody leaves a town",
   "t": "누군가 도시를 떠난다"
@@ -19,6 +23,14 @@
   "en": "Fork-point, with a road out of town",
   "t": "도시 밖으로 길이 난 포크포인트"
  },
+ "33ea985d9a31": {
+  "en": "A test over the whole map: no step between two pieces, all water level, a way out of every gate, every road open from end to end and none of them steep, every ride on a road or on water, and nobody who jumps",
+  "t": "지도 전체에 대한 테스트: 조각 사이에 턱이 없고, 물은 모두 수평이며, 모든 성문에서 나가는 길이 있고, 모든 길을 끝에서 끝까지 걸을 수 있으며 가파른 길이 없고, 모든 탈것이 길이나 물 위로 갈 것, 그리고 아무도 갑자기 건너뛰지 않을 것"
+ },
+ "3ca30b3a29d9": {
+  "en": "Traders are on the way with their wagons and boats, and guards patrol the roads. The walk throws the same dice as the Atlas, so they are the same traders on the same days as on its map.",
+  "t": "상인들이 마차와 배를 타고 길을 가고, 경비병들이 길을 순찰합니다. 이 산책은 Atlas와 같은 주사위를 던지므로, 같은 날에는 그 지도와 같은 상인들이 있습니다."
+ },
  "414b3ff2b601": {
   "en": "An open world",
   "t": "오픈 월드"
@@ -30,10 +42,6 @@
  "54cc5ac285b0": {
   "en": "One large file of the land would be tens of megabytes. A piece takes about a thousandth of a second, so it can be made when somebody comes near and forgotten afterwards.",
   "t": "땅을 큰 파일 하나로 만들면 수십 MB가 됩니다. 한 조각은 천분의 일 초쯤이면 만들 수 있어서, 누군가 가까이 오면 만들고 나중에 잊어도 됩니다."
- },
- "573bd0479746": {
-  "en": "A test over the whole map: no step between two pieces, all water level, a way out of every gate, every road open from end to end and none of them steep, and every ride on a road or on water",
-  "t": "지도 전체에 대한 테스트: 조각 사이에 턱이 없고, 물은 모두 수평이며, 모든 성문에서 나가는 길이 있고, 모든 길을 끝에서 끝까지 걸을 수 있으며 가파른 길이 없고, 모든 탈것이 길이나 물 위로 갈 것"
  },
  "582fed7c3e37": {
   "en": "a little in every picture",

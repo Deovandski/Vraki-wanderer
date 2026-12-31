@@ -37,6 +37,10 @@ bind   makes the browser's file out of `web`
 3. `look` turns the town into triangles, in squares of 64 m, and only the squares near the camera.
 4. A painter draws it 200 lines high. The page enlarges it with hard pixels.
 
+**A dot takes the mean of what it covers.** From the fountain, one dot of the picture covers several rows of tiles on Sanbi Castle's roof. Until 2026-12-31 it showed just one of them, and wide bands crawled over the roof as one turned. Now `Cover` (`look/src/sizes.rs`) says how many texels a dot covers and in which direction, and the painter takes the mean along that way, from a smaller size of the texture if need be. The ground has no texture, so `Spread` (`look/src/light.rs`) does the same with its pattern. Near by, a dot covers less than one texel and stays as hard as it was. What is see-through keeps its hard edge, and what shines at night keeps its own colour.
+
+![Sanbi Castle from the fountain in four directions on a phone, before above and now below](pictures/bands.png)
+
 `walk` runs between frames, in fixed steps of 1/120 of a second, so a slow phone and a fast computer walk the same way.
 
 ## Tracing a picture back to the Atlas

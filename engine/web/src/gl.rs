@@ -2,7 +2,7 @@
 
 use look::{
     Camera, Dress, LAYERS, LINES, Light, Lights, MOON_SIZE, Mesh, Moving, SUN_SIZE, Scene, Square,
-    TEXELS, palette, textures,
+    TEXELS, palette, sizes, textures,
 };
 use std::collections::{HashMap, hash_map::Entry};
 use town::Kind;
@@ -121,18 +121,21 @@ impl GlPainter {
         gl.uniform3fv_with_f32_array(self.ground.at.get("tones"), &tones);
         gl.active_texture(Gl::TEXTURE1);
         gl.bind_texture(Gl::TEXTURE_2D_ARRAY, Some(&self.textures));
-        gl.tex_image_3d_with_opt_u8_array(
-            Gl::TEXTURE_2D_ARRAY,
-            0,
-            Gl::RGBA8 as i32,
-            TEXELS as i32,
-            TEXELS as i32,
-            LAYERS as i32,
-            0,
-            Gl::RGBA,
-            Gl::UNSIGNED_BYTE,
-            Some(textures),
-        )
+        for (n, size) in sizes(textures).iter().enumerate() {
+            gl.tex_image_3d_with_opt_u8_array(
+                Gl::TEXTURE_2D_ARRAY,
+                n as i32,
+                Gl::RGBA8 as i32,
+                (TEXELS >> n) as i32,
+                (TEXELS >> n) as i32,
+                LAYERS as i32,
+                0,
+                Gl::RGBA,
+                Gl::UNSIGNED_BYTE,
+                Some(size),
+            )?;
+        }
+        Ok(())
     }
 
     /// The textures of walls, roofs and sprites, as one array.
@@ -141,6 +144,9 @@ impl GlPainter {
         gl.active_texture(Gl::TEXTURE1);
         gl.bind_texture(Gl::TEXTURE_2D_ARRAY, Some(&t));
         hard_pixels(gl, Gl::TEXTURE_2D_ARRAY, Gl::REPEAT);
+        // The smaller sizes are for what is far away or at a slant: `mean` in `things.frag`.
+        let soft = Gl::LINEAR_MIPMAP_LINEAR as i32;
+        gl.tex_parameteri(Gl::TEXTURE_2D_ARRAY, Gl::TEXTURE_MIN_FILTER, soft);
         Ok(t)
     }
 

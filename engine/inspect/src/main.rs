@@ -16,6 +16,8 @@ use files::Files;
 use std::path::Path;
 use std::process::ExitCode;
 
+#[cfg(test)]
+mod bands;
 mod check;
 mod copy;
 mod facts;

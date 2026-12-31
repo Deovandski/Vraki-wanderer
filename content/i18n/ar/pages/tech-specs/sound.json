@@ -79,6 +79,10 @@
   "en": "feet, wagons, Wingas, water, fires, doors",
   "t": "الأقدام والعربات والوينغا والماء والنيران والأبواب"
  },
+ "b42224d0a626": {
+  "en": "Many bird recordings may not be used commercially. Water, rain and fire sound wrong when code makes them, so those are recordings.",
+  "t": "لا يجوز استخدام كثير من تسجيلات الطيور تجاريًا. والماء والمطر والنار لا تبدو طبيعية حين تُصنع بالشيفرة، لذلك فهي تسجيلات."
+ },
  "c2c2e0a09174": {
   "en": "The hour and the weather change it",
   "t": "الساعة والطقس يغيّران ذلك"
@@ -94,10 +98,6 @@
  "d02de8b29aa8": {
   "en": "about 14 times a second",
   "t": "نحو 14 مرة في الثانية"
- },
- "d708a121f11c": {
-  "en": "Many bird recordings may not be used commercially. Rain, waves and fire are hard to make in code, so those three are recordings.",
-  "t": "لا يجوز استخدام كثير من تسجيلات الطيور تجاريًا. والمطر والأمواج والنار يصعب صنعها بالشيفرة، لذلك فهذه الثلاثة تسجيلات."
  },
  "e606a7a01c5c": {
   "en": "The key L turns the sound off, and the menu has the volume.",

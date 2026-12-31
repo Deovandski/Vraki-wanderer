@@ -79,6 +79,10 @@
   "en": "feet, wagons, Wingas, water, fires, doors",
   "t": "bước chân, xe kéo, Winga, nước, lửa, cửa"
  },
+ "b42224d0a626": {
+  "en": "Many bird recordings may not be used commercially. Water, rain and fire sound wrong when code makes them, so those are recordings.",
+  "t": "Nhiều bản thu tiếng chim không được dùng cho mục đích thương mại. Nước, mưa và lửa nghe không tự nhiên khi làm bằng mã, nên những âm thanh đó là bản thu."
+ },
  "c2c2e0a09174": {
   "en": "The hour and the weather change it",
   "t": "Giờ giấc và thời tiết làm nó thay đổi"
@@ -94,10 +98,6 @@
  "d02de8b29aa8": {
   "en": "about 14 times a second",
   "t": "khoảng 14 lần mỗi giây"
- },
- "d708a121f11c": {
-  "en": "Many bird recordings may not be used commercially. Rain, waves and fire are hard to make in code, so those three are recordings.",
-  "t": "Nhiều bản thu tiếng chim không được dùng cho mục đích thương mại. Mưa, sóng và lửa khó làm bằng mã, nên ba âm thanh đó là bản thu."
  },
  "e606a7a01c5c": {
   "en": "The key L turns the sound off, and the menu has the volume.",

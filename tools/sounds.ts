@@ -122,19 +122,7 @@ const STEPS: Record<string, (d: Dice) => Wave> = {
   sand: (d) => both(d, (m, r) => mix(times(thud(r, 80, 0.03), 0.14 * m), times(band(times(noise(0.22, r), (t) => strike(t, 0.03, 0.05)), r.between(1100, 1600), 0.7), 1.1 * m), times(grit(0.2, r, 420, [1500, 5000], hill), 0.3 * m))),
   snow: (d) => mix(times(grit(0.3, d, 700, [900, 3200], (x) => hill(x ** 0.7)), 0.7), times(band(times(noise(0.3, d), (t) => hill(t / 0.3) * (0.4 + 0.6 * Math.abs(Math.sin(TAU * 34 * t + 5 * t * t)))), 1500, 1), 0.7), times(thud(d, 90, 0.04), 0.12)),
   wood: (d) => both(d, (m, r) => { const f = r.between(0.92, 1.1); return mix(times(ring(0.2, 118 * f, 0.045), 0.8 * m), times(ring(0.2, 212 * f, 0.03), 0.55 * m), times(ring(0.15, 385 * f, 0.016), 0.35 * m), times(band(times(noise(0.03, r), (t) => strike(t, 0.0006, 0.005)), 1500, 1), 1.1 * m)); }),
-  water: (d) => mix(times(band(times(noise(0.34, d), (t) => strike(t, 0.02, 0.08)), (t) => 900 + 2600 * Math.exp(-t / 0.05), 0.7), 1.1), bubbles(0.34, d, 60, [350, 1500], (x) => 1 - x, 0.5)),
 };
-/** Drops and bubbles: each is a short tone that goes up a little, as air under water does. */
-function bubbles(seconds: number, d: Dice, rate: number, hz: [number, number], shape: (x: number) => number, much: number, round = false): Wave {
-  const out = wave(seconds);
-  for (let n = 0; n < rate * seconds; n++) {
-    const f = hz[0] * (hz[1] / hz[0]) ** d.roll(), fades = 0.012 + 6 / f, up = d.between(0.5, 3);
-    const one = fill(Math.min(0.12, fades * 5), (t) => Math.sin(TAU * f * t * (1 + up * t)) * strike(t, 0.0015, fades));
-    const at = d.roll();
-    put(out, one, at * seconds, much * shape(at) * d.between(0.15, 1) ** 2, round);
-  }
-  return out;
-}
 const HOOVES: Record<string, (d: Dice) => Wave> = {
   // A hoof is a hollow cup: it gives two tones, and no iron rings.
   stone: (d) => { const f = d.between(0.88, 1.14); return mix(times(ring(0.16, 610 * f, 0.014), 0.8), times(ring(0.16, 1190 * f, 0.011, 1), 0.65), times(ring(0.1, 2150 * f, 0.005), 0.35), times(thud(d, 125, 0.02), 0.5), times(band(times(noise(0.04, d), (t) => strike(t, 0.0004, 0.004)), 2600, 0.9), 1.1)); },
@@ -217,8 +205,6 @@ const slow = (seconds: number, d: Dice, times_: number[]): ((t: number) => numbe
 };
 const LOOPS: Record<string, [seconds: number, make: (s: number, d: Dice) => Wave]> = {
   wind: [9, (s, d) => { const w = slow(s, d, [1, 2, 5]), n = loop(noise(s + 1, d), s); return mix(times(band(n, (t) => 330 + 150 * w(t), 1.1), (t) => 0.7 + 0.4 * w(t)), times(band(n, (t) => 820 + 260 * w(t), 5), (t) => 0.16 * Math.max(0, w(t)))); }],
-  river: [8, (s, d) => mix(bubbles(s, d, 210, [320, 2100], () => 1, 0.5, true), times(loop(band(noise(s + 1, d), 750, 0.5), s), 0.16), times(loop(over(noise(s + 1, d), 2600), s), 0.018))],
-  fountain: [6, (s, d) => mix(bubbles(s, d, 430, [900, 4600], () => 1, 0.42, true), times(loop(band(noise(s + 1, d), 3300, 0.5), s), 0.2), bubbles(s, d, 45, [380, 900], () => 1, 0.35, true))],
   falls: [7, (s, d) => { const w = slow(s, d, [2, 3, 7]); return mix(times(loop(under(noise(s + 1, d), 420), s), (t) => 3 + 0.5 * w(t)), times(loop(band(noise(s + 1, d), 1500, 0.35), s), (t) => 0.8 + 0.12 * w(t))); }],
   crickets: [8, (s, d) => { const out = wave(s); for (let one = 0; one < 5; one++) { const f = d.between(3900, 4900), every = s / Math.round(s / d.between(0.45, 0.8)), much = d.between(0.25, 1); for (let at = d.roll() * every; at < s; at += every) { for (let k = 0; k < 3; k++) put(out, fill(0.02, (t) => Math.sin(TAU * f * t) * hill(t / 0.02)), at + k * 0.034 + d.roll() * 0.004, much, true); } } return out; }],
   wagon: [6, (s, d) => { const out = times(loop(under(noise(s + 1, d), 260), s), 1.7); for (let n = 0; n < s * 15; n++) { const f = d.between(0.8, 1.3); put(out, mix(times(ring(0.12, 105 * f, 0.03), 0.6), times(ring(0.09, 290 * f, 0.016), 0.7), times(ring(0.05, 760 * f, 0.008), 0.5)), d.roll() * s, d.between(0.1, 0.8) ** 1.5, true); } return out; }],
@@ -280,6 +266,27 @@ function recording(file: string): Wave {
   if (done.status) throw new Error(`ffmpeg could not read ${file}: ${done.stderr}`);
   return Float64Array.from({ length: done.stdout.length / 2 }, (_, i) => done.stdout.readInt16LE(i * 2) / 32768);
 }
+/** A recording that comes and goes, as loud all the way through, without its quiet ends. */
+function steady(x: Wave): Wave {
+  const n = Math.round(0.5 * RATE), edge = Math.round(0.8 * RATE);
+  let sum = 0;
+  const power = x.map((v, i) => { sum += v * v - (i >= n ? x[i - n] ** 2 : 0); return sum / Math.min(i + 1, n); });
+  return x.map((v, i) => v / Math.sqrt(power[Math.min(x.length - 1, i + n / 2)] + 1e-7)).slice(edge, -edge);
+}
+/** The same a little faster and higher, as less water sounds. */
+const faster = (x: Wave, by: number): Wave => new Float64Array(Math.floor((x.length - 1) / by)).map((_, i) => { const at = i * by, k = Math.floor(at); return x[k] + (x[k + 1] - x[k]) * (at - k); });
+/** Water is never made here: drops made of tones sounded alien to Deovandski (2026-12-31). All of it is recorded. */
+const CUTS: Record<string, (all: Wave[]) => Wave | Wave[]> = {
+  river: (all) => joined(all.map(steady)),
+  // The jets of a fountain are many small streams: three times the same one, each from somewhere else on.
+  fountain: (all) => {
+    const one = over(joined(all.map((x) => faster(steady(x), 1.3))), 350), n = one.length;
+    return one.map((v, i) => v + 0.8 * one[(i + Math.round(n * 0.31)) % n] + 0.7 * one[(i + Math.round(n * 0.67)) % n]);
+  },
+  // A foot goes in: a piece of a splash that begins at once and dies away.
+  'step-water': ([a, b]) => ([[a, 0.42], [b, 0.36], [a, 0.92], [b, 0.98], [a, 1.56]] as const).map(([x, from]) =>
+    times(x.slice(Math.round(from * RATE), Math.round((from + 0.46) * RATE)), (t) => strike(t, 0.018, 0.12) * Math.min(1, (0.46 - t) / 0.05))),
+};
 /** Recordings one after the other, each going over into the next, and the last into the first. */
 function joined(all: Wave[]): Wave {
   const OVER = 0.9, n = Math.round(OVER * RATE);
@@ -304,9 +311,11 @@ for (const s of sounds) {
   };
   if (s.from) {
     if (!originals) continue;
-    const { x, at } = rounds(even(joined(s.from.map((f) => recording(path.join(originals, f))))));
-    write(s.file, x, 48);
-    tell('loop', at);
+    const cut = (CUTS[s.id] ?? joined)(s.from.map((f) => recording(path.join(originals, f))));
+    const key = Array.isArray(cut) ? 'takes' : 'loop';
+    const { x, at } = Array.isArray(cut) ? takes(cut.map((one) => loud(one))) : rounds(even(cut));
+    write(s.file, x, s.id === 'river' || s.id === 'fountain' ? 40 : 48);
+    tell(key, at);
   } else if (LOOPS[s.id]) {
     const [seconds, make] = LOOPS[s.id];
     const { x, at } = rounds(even(make(seconds, new Dice(s.id))));

@@ -119,6 +119,10 @@
   "en": "The engine painted these itself. Press one to see it bigger, or its name to stand there.",
   "t": "Enjin ini sendiri yang melukis gambar-gambar ini. Tekan gambar untuk membesarkannya, atau namanya untuk berdiri di sana."
  },
+ "4d83c2092f88": {
+  "en": "<strong>It keeps Vraki's time.</strong> The date, the weather, the moon and the season are the ones that Vraki Atlas shows for today. Press N in the walk for the next season.",
+  "t": "<strong>Mengikut masa Vraki.</strong> Tarikh, cuaca, bulan dan musimnya sama seperti yang ditunjukkan oleh Vraki Atlas untuk hari ini. Tekan N semasa berjalan untuk musim seterusnya."
+ },
  "4db7664f85bb": {
   "en": "Two guards in blue, with helmets and bows, at the gate of Sanbi Castle",
   "t": "Dua pengawal berbaju biru, dengan topi keledar dan busur, di pintu gerbang Istana Sanbi"
@@ -150,10 +154,6 @@
  "5faccb69ac03": {
   "en": "A pasture with a fence in front of a barn, where big Woolies with brown fleece and long horns graze",
   "t": "Padang ragut berpagar di hadapan bangsal, tempat Wooly besar berbulu perang dan bertanduk panjang meragut rumput"
- },
- "60c80c35db8f": {
-  "en": "<strong>It keeps Vraki's time.</strong> A walk begins on the day beside today's in Vraki's calendar, in the year that its people live in. That day's weather, moon and season come from Vraki Atlas. Press N in the walk for the next season.",
-  "t": "<strong>Mengikut masa Vraki.</strong> Jalan-jalan bermula pada hari yang sejajar dengan hari ini dalam kalendar Vraki, pada tahun orang-orangnya hidup. Cuaca, bulan dan musim hari itu datang daripada Vraki Atlas. Tekan N semasa berjalan-jalan untuk musim seterusnya."
  },
  "621aeee3bb59": {
   "en": "The Finger Cake Factory of Waterfall",

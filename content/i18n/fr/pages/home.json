@@ -119,6 +119,10 @@
   "en": "The engine painted these itself. Press one to see it bigger, or its name to stand there.",
   "t": "C’est le moteur lui-même qui a peint ces images. Appuyez sur une image pour l’agrandir, ou sur son nom pour vous y retrouver."
  },
+ "4d83c2092f88": {
+  "en": "<strong>It keeps Vraki's time.</strong> The date, the weather, the moon and the season are the ones that Vraki Atlas shows for today. Press N in the walk for the next season.",
+  "t": "<strong>Elle suit le temps de Vraki.</strong> La date, la météo, la lune et la saison sont celles que Vraki Atlas montre pour aujourd’hui. Appuyez sur N pendant la balade pour passer à la saison suivante."
+ },
  "4db7664f85bb": {
   "en": "Two guards in blue, with helmets and bows, at the gate of Sanbi Castle",
   "t": "Deux gardes en bleu, avec casques et arcs, à la porte du château de Sanbi"
@@ -150,10 +154,6 @@
  "5faccb69ac03": {
   "en": "A pasture with a fence in front of a barn, where big Woolies with brown fleece and long horns graze",
   "t": "Un pâturage clôturé devant une grange, où broutent de grands Woolies à la toison brune et aux longues cornes"
- },
- "60c80c35db8f": {
-  "en": "<strong>It keeps Vraki's time.</strong> A walk begins on the day beside today's in Vraki's calendar, in the year that its people live in. That day's weather, moon and season come from Vraki Atlas. Press N in the walk for the next season.",
-  "t": "<strong>Elle suit le temps de Vraki.</strong> Une promenade commence le jour qui correspond à aujourd’hui dans le calendrier de Vraki, l’année où vivent ses habitants. La météo, la lune et la saison de ce jour viennent de Vraki Atlas. Appuyez sur N pendant la promenade pour passer à la saison suivante."
  },
  "621aeee3bb59": {
   "en": "The Finger Cake Factory of Waterfall",

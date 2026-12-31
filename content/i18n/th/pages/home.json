@@ -119,6 +119,10 @@
   "en": "The engine painted these itself. Press one to see it bigger, or its name to stand there.",
   "t": "เอนจินวาดภาพเหล่านี้เอง กดที่ภาพเพื่อดูขนาดใหญ่ หรือกดที่ชื่อเพื่อไปยืนตรงนั้น"
  },
+ "4d83c2092f88": {
+  "en": "<strong>It keeps Vraki's time.</strong> The date, the weather, the moon and the season are the ones that Vraki Atlas shows for today. Press N in the walk for the next season.",
+  "t": "<strong>เดินตามเวลาของวรากี</strong> วันที่ อากาศ ดวงจันทร์ และฤดูกาล ตรงกับที่ Vraki Atlas แสดงสำหรับวันนี้ กด N ระหว่างเดินเพื่อไปยังฤดูถัดไป"
+ },
  "4db7664f85bb": {
   "en": "Two guards in blue, with helmets and bows, at the gate of Sanbi Castle",
   "t": "ทหารยามชุดสีน้ำเงินสองคน สวมหมวกเกราะและสะพายธนู ที่ประตูปราสาทซันบี"
@@ -150,10 +154,6 @@
  "5faccb69ac03": {
   "en": "A pasture with a fence in front of a barn, where big Woolies with brown fleece and long horns graze",
   "t": "ทุ่งหญ้าล้อมรั้วหน้าโรงนา มีวูลลีตัวใหญ่ขนสีน้ำตาลเขายาวกำลังเล็มหญ้า"
- },
- "60c80c35db8f": {
-  "en": "<strong>It keeps Vraki's time.</strong> A walk begins on the day beside today's in Vraki's calendar, in the year that its people live in. That day's weather, moon and season come from Vraki Atlas. Press N in the walk for the next season.",
-  "t": "<strong>เดินตามเวลาของวรากี</strong> การเดินเล่นเริ่มในวันที่ตรงกับวันนี้ตามปฏิทินของวรากี ในปีที่ผู้คนที่นั่นใช้ชีวิตอยู่ สภาพอากาศ ดวงจันทร์ และฤดูของวันนั้นมาจาก Vraki Atlas กด N ระหว่างเดินเล่นเพื่อไปยังฤดูถัดไป"
  },
  "621aeee3bb59": {
   "en": "The Finger Cake Factory of Waterfall",

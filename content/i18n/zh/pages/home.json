@@ -119,6 +119,10 @@
   "en": "The engine painted these itself. Press one to see it bigger, or its name to stand there.",
   "t": "这些图都是引擎自己画的。点图可放大，点名称可站到那里。"
  },
+ "4d83c2092f88": {
+  "en": "<strong>It keeps Vraki's time.</strong> The date, the weather, the moon and the season are the ones that Vraki Atlas shows for today. Press N in the walk for the next season.",
+  "t": "<strong>它遵循弗拉基的时间。</strong>日期、天气、月亮和季节，都与 Vraki Atlas 今天显示的一致。在漫步中按 N 可切换到下一个季节。"
+ },
  "4db7664f85bb": {
   "en": "Two guards in blue, with helmets and bows, at the gate of Sanbi Castle",
   "t": "桑比城堡大门前的两名蓝衣卫兵，戴着头盔，背着弓"
@@ -150,10 +154,6 @@
  "5faccb69ac03": {
   "en": "A pasture with a fence in front of a barn, where big Woolies with brown fleece and long horns graze",
   "t": "谷仓前一片围着栅栏的牧场，长着棕色长毛和长角的大伍利在吃草"
- },
- "60c80c35db8f": {
-  "en": "<strong>It keeps Vraki's time.</strong> A walk begins on the day beside today's in Vraki's calendar, in the year that its people live in. That day's weather, moon and season come from Vraki Atlas. Press N in the walk for the next season.",
-  "t": "<strong>它遵循弗拉基的时间。</strong>漫步从弗拉基历法中与今天对应的那一天开始，年份则是当地人们生活的那一年。那天的天气、月亮和季节都来自 Vraki Atlas。漫步时按 N 键可进入下一个季节。"
  },
  "621aeee3bb59": {
   "en": "The Finger Cake Factory of Waterfall",

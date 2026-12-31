@@ -119,6 +119,10 @@
   "en": "The engine painted these itself. Press one to see it bigger, or its name to stand there.",
   "t": "Chính engine đã vẽ những bức hình này. Nhấn vào hình để xem lớn hơn, hoặc vào tên để đến đứng ngay chỗ đó."
  },
+ "4d83c2092f88": {
+  "en": "<strong>It keeps Vraki's time.</strong> The date, the weather, the moon and the season are the ones that Vraki Atlas shows for today. Press N in the walk for the next season.",
+  "t": "<strong>Theo đúng thời gian của Vraki.</strong> Ngày tháng, thời tiết, mặt trăng và mùa đều giống như Vraki Atlas hiển thị cho hôm nay. Nhấn N khi đang dạo bước để sang mùa tiếp theo."
+ },
  "4db7664f85bb": {
   "en": "Two guards in blue, with helmets and bows, at the gate of Sanbi Castle",
   "t": "Hai lính gác mặc đồ xanh dương, đội mũ giáp và mang cung, ở cổng lâu đài Sanbi"
@@ -150,10 +154,6 @@
  "5faccb69ac03": {
   "en": "A pasture with a fence in front of a barn, where big Woolies with brown fleece and long horns graze",
   "t": "Một đồng cỏ có hàng rào trước nhà kho, nơi những con Wooly to lông nâu, sừng dài đang gặm cỏ"
- },
- "60c80c35db8f": {
-  "en": "<strong>It keeps Vraki's time.</strong> A walk begins on the day beside today's in Vraki's calendar, in the year that its people live in. That day's weather, moon and season come from Vraki Atlas. Press N in the walk for the next season.",
-  "t": "<strong>Theo đúng thời gian của Vraki.</strong> Chuyến dạo bắt đầu vào ngày tương ứng với hôm nay trong lịch Vraki, vào năm mà người dân ở đó đang sống. Thời tiết, mặt trăng và mùa của ngày đó lấy từ Vraki Atlas. Nhấn N khi đang dạo để sang mùa tiếp theo."
  },
  "621aeee3bb59": {
   "en": "The Finger Cake Factory of Waterfall",

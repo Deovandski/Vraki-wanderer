@@ -119,6 +119,10 @@
   "en": "The engine painted these itself. Press one to see it bigger, or its name to stand there.",
   "t": "ये तस्वीरें ख़ुद इंजन ने बनाई हैं। बड़ा देखने के लिए तस्वीर दबाएँ, या वहाँ पहुँचने के लिए उसका नाम।"
  },
+ "4d83c2092f88": {
+  "en": "<strong>It keeps Vraki's time.</strong> The date, the weather, the moon and the season are the ones that Vraki Atlas shows for today. Press N in the walk for the next season.",
+  "t": "<strong>यह व्राकी के समय पर चलता है।</strong> तारीख़, मौसम, चाँद और ऋतु वही हैं जो Vraki Atlas आज के लिए दिखाता है। अगली ऋतु के लिए सैर में N दबाएँ।"
+ },
  "4db7664f85bb": {
   "en": "Two guards in blue, with helmets and bows, at the gate of Sanbi Castle",
   "t": "सनबी क़िले के फाटक पर नीले कपड़ों में दो पहरेदार, हेलमेट और धनुष के साथ"
@@ -150,10 +154,6 @@
  "5faccb69ac03": {
   "en": "A pasture with a fence in front of a barn, where big Woolies with brown fleece and long horns graze",
   "t": "खलिहान के सामने बाड़ से घिरा चरागाह, जहाँ भूरे ऊन और लंबे सींगों वाले बड़े वूली चर रहे हैं"
- },
- "60c80c35db8f": {
-  "en": "<strong>It keeps Vraki's time.</strong> A walk begins on the day beside today's in Vraki's calendar, in the year that its people live in. That day's weather, moon and season come from Vraki Atlas. Press N in the walk for the next season.",
-  "t": "<strong>यह व्राकी के समय पर चलता है।</strong> सैर व्राकी के कैलेंडर में आज के बराबर वाले दिन से शुरू होती है, उस साल में जिसमें वहाँ के लोग रहते हैं। उस दिन का मौसम, चाँद और ऋतु Vraki Atlas से आते हैं। अगली ऋतु के लिए सैर में N दबाएँ।"
  },
  "621aeee3bb59": {
   "en": "The Finger Cake Factory of Waterfall",

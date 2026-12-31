@@ -483,6 +483,16 @@ The kept spots stay in the browser. "Copy the spots for the Atlas" gives them as
 
 `town/src/chart.rs` turns a spot of the town into the Atlas's own numbers and back (`Town::pin`, `Town::unpin`). In the streets those are the layout's units, inside Sanbi Castle's walls and in its rooms the units of those plans. An embassy is cut open there, so the Atlas has the floor and how far to the right one stands, and no depth. A floor without a plan, like the upper ones of an inn, has no numbers, and the walk says so. The camera slides its picture instead of tilting it, so `pitch` is the angle of the middle of the picture.
 
+## When the walk is slow
+
+Under the small map the debug screen has the last 60 frames, a bar for each (`src/scripts/walk/frames.ts`). It is the performance counter of Sinoi the Fisherman, with the same colours and limits, because Deovandski asked on 2026-12-31 to "add a performance counter (steal the one from sinoi) that shows fps over time".
+
+- **How high a bar is** says how long its frame took. Green is up to 17 ms, which is 60 frames a second, yellow is up to 33 ms, and red is a hitch. Two thin lines mark 60 and 30 frames a second.
+- **What a bar is made of** says where the time went: blue at the bottom is the engine's own steps, purple is its painting, and the rest is outside the engine, so the graphics card, the browser, or waiting for the screen. With WebGL 2 the purple part is only how long it takes to tell the graphics card what to paint.
+- **The numbers** are the frame rate of those frames, the longest frame, and how many hitches there were since one came to this place. The loading of a place doesn't count, and neither does the time when the page is out of sight.
+
+It writes one bar a frame into a picture of 60 by 16 dots, which takes less than a thousandth of a millisecond, and changes the numbers four times a second. `tools/frames-test.ts` holds it to the cases of Sinoi's own test.
+
 ## When a picture looks wrong
 
 The whole map (**M**) has a dot for every place the Atlas names in a town. `Town::visit` picks where one stands to look at it: before its door, as far back as the way is free, up to where all of it is in sight. A place that stands in the water is looked at from the nearest dry ground.

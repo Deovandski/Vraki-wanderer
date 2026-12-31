@@ -29,6 +29,8 @@ mod findings;
 #[cfg(test)]
 mod hearing;
 #[cfg(test)]
+mod homes;
+#[cfg(test)]
 mod indoors;
 mod land_map;
 #[cfg(test)]

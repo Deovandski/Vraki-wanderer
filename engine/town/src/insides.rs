@@ -113,7 +113,7 @@ pub(crate) struct Storey {
     /// How large it is inside, where it lies and how it is turned.
     pub base: Thing,
     round: bool,
-    away: V2,
+    pub away: V2,
     pub finish: Finish,
     source: SourceId,
     things: Vec<Thing>,
@@ -235,7 +235,7 @@ impl Storey {
     }
 
     /// Is there room for something here?
-    fn fits(&self, m: V2, half: V2) -> bool {
+    pub fn fits(&self, m: V2, half: V2) -> bool {
         let (w, d) = (self.base.w / 2.0 + 0.01, self.base.d / 2.0 + 0.01);
         let within = if self.round {
             (m[0].abs() + half[0]).hypot(m[1].abs() + half[1]) < w
@@ -448,6 +448,7 @@ impl Storey {
             chart: self.chart,
             up: None,
             round: self.round,
+            outside: None,
             house: Thing {
                 w: base.w + 2.0 * WALL,
                 d: base.d + 2.0 * WALL,
@@ -593,6 +594,7 @@ impl Roof {
             wells: vec![],
             round,
             solids: Solids::new(&[beside(self.core)]),
+            outside: None,
             house: beside(self.wide),
         }
     }

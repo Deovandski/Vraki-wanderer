@@ -401,6 +401,9 @@ impl Wanderer {
     /// Where one can ride somewhere it is `board`, and on the way there `leave`.
     pub fn door(&self) -> String {
         let door = self.door_at(None);
+        if door.is_none() && self.home_at(None).is_some() {
+            return "open".into();
+        }
         let door = door.and_then(|n| self.scene.as_ref()?.town.doors.get(n));
         door.map_or_else(|| self.hop(), |d| if d.opens() { "shut" } else { "open" })
             .into()
@@ -415,7 +418,18 @@ impl Wanderer {
             }
             return x.is_none();
         }
-        let Some(n) = self.door_at(x.zip(y)) else {
+        let spot = x.zip(y);
+        let door = self.door_at(spot).or_else(|| {
+            // Behind it there is nothing before this moment.
+            let house = self.home_at(spot)?;
+            let (door, square) = self.scene.as_mut()?.open_home(house)?;
+            match &mut self.painter {
+                Painter::Gl(p) => p.unmake(square),
+                Painter::Soft(p, _) => p.unmake(square),
+            }
+            Some(door)
+        });
+        let Some(n) = door else {
             return false;
         };
         let who = self.walker.at.map(|v| v as f32);
@@ -1022,6 +1036,20 @@ impl Wanderer {
             Some(_) => None,
             None => town.door_before(at, self.walker.yaw as f32),
         })
+    }
+
+    /// The home that has no rooms yet and whose door is there, as in [`Wanderer::door_at`]: the number of its house.
+    fn home_at(&self, spot: Option<(f64, f64)>) -> Option<usize> {
+        if self.walker.flight.is_some() || self.ride.is_some() || self.drive.is_some() {
+            return None;
+        }
+        let town = &self.scene.as_ref()?.town;
+        let (at, camera) = (self.walker.at.map(|v| v as f32), self.camera());
+        let sight = spot.map(|(x, y)| {
+            let way = camera.ray((x * 2.0 - 1.0) as f32, (1.0 - y * 2.0) as f32);
+            (camera.eye, way)
+        });
+        town.home_before(at, self.walker.yaw as f32, sight)
     }
 
     fn put(&mut self, at: town::V2, yaw: f64) {

@@ -150,6 +150,7 @@ pub(crate) fn open(r: &mut Raising<'_>, spots: &mut Vec<Mark>) -> Vec<Room> {
             });
         }
         rooms.push(Room {
+            outside: None,
             id,
             name,
             kind: "lookout".into(),

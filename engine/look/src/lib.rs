@@ -18,6 +18,7 @@ mod end_lake;
 mod falls;
 mod farms;
 mod harbour;
+mod homes;
 mod light;
 mod line;
 mod mesh;

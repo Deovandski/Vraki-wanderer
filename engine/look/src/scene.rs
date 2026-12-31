@@ -105,6 +105,15 @@ impl Scene {
         }
     }
 
+    /// Makes the rooms of a home whose door somebody opens, by the number of its house among the town's things. Says which
+    /// door that is, and which square of the street has its house: it has a hole in its wall now, so whoever keeps the
+    /// triangles of that has to make them anew.
+    pub fn open_home(&mut self, house: usize) -> Option<(usize, Square)> {
+        let door = self.town.open_home(house)?;
+        self.houses.insert(house as u32, door);
+        Some((door, square_of(&self.town.things[house])))
+    }
+
     /// Sorts a town's things into squares.
     pub fn new(town: Town) -> Scene {
         let mut squares: BTreeMap<Square, Vec<u32>> = BTreeMap::new();
@@ -397,6 +406,11 @@ impl Scene {
                     let mut doors = self.town.doors.iter();
                     let own = doors.find(|d| d.way == Way::House && d.room == n);
                     mesh.room(t, finish, door, own);
+                }
+                Stand::Storey(floor) => {
+                    let mut doors = self.town.doors.iter();
+                    let own = doors.find(|d| d.way == Way::House && d.room == n);
+                    mesh.storey(t, &floor, own);
                 }
                 _ => mesh.stand(t),
             }

@@ -163,6 +163,7 @@ impl Scene {
         let mut things = self.town.rooms[room].things.iter();
         let shell = things.find_map(|t| match t.stand {
             Stand::Room { finish, .. } => Some(finish),
+            Stand::Storey(f) => Some(f.finish),
             _ => None,
         });
         shell.unwrap_or(Finish::Cream)

@@ -97,6 +97,39 @@ impl Door {
         ]
     }
 
+    /// How far somebody is from one side of it.
+    pub(crate) fn away(&self, side: usize, p: V2) -> f32 {
+        let at = self.sides[side].at;
+        (at[0] - p[0]).hypot(at[1] - p[1])
+    }
+
+    /// Could somebody here open it from this side?
+    pub(crate) fn reaches(&self, side: usize, p: V2) -> bool {
+        self.away(side, p) < REACH
+    }
+
+    /// Is it before somebody who looks this way, or right next to them?
+    pub(crate) fn before(&self, side: usize, p: V2, yaw: f32) -> bool {
+        let (at, far) = (self.sides[side].at, self.away(side, p));
+        let ahead = (at[0] - p[0]) * yaw.sin() - (at[1] - p[1]) * yaw.cos();
+        far < 0.8 || ahead > far * 0.6
+    }
+
+    /// How far away a line of sight from somebody's eyes meets it.
+    pub(crate) fn met_by(&self, side: usize, eye: [f32; 3], way: [f32; 3]) -> Option<f32> {
+        /// A finger is wider than a door that is a few pixels wide.
+        const EASY: f32 = 0.15;
+        let on = way[0] * self.into[0] + way[2] * self.into[1];
+        let far = -self.own(side, [eye[0], eye[2]])[1] / on;
+        let [x, y, z] = [0, 1, 2].map(|i| eye[i] + way[i] * far);
+        let aside = self.own(side, [x, z])[0].abs();
+        let meets = far.is_finite()
+            && far > 0.0
+            && aside < self.sides[side].half + EASY
+            && (-EASY..self.high + EASY).contains(&y);
+        meets.then_some(far)
+    }
+
     /// The side of it that whoever is in this room sees, or whoever is in the street.
     pub fn side_of(&self, room: Option<usize>) -> Option<usize> {
         match (room, self.way) {
@@ -172,44 +205,27 @@ pub(crate) fn between(rooms: &[Room]) -> Vec<Door> {
 }
 
 impl Town {
-    /// The doors that somebody here could open, with the side of each that they are on and how far away it is.
-    fn doors_near(&self, p: V2) -> impl Iterator<Item = (usize, usize, f32)> {
+    /// The doors that somebody here could open, with the side of each that they are on.
+    fn doors_near(&self, p: V2) -> impl Iterator<Item = (usize, usize)> {
         let room = self.room_at(p);
         self.doors.iter().enumerate().filter_map(move |(n, d)| {
             let side = d.side_of(room)?;
-            let at = d.sides[side].at;
-            let far = (at[0] - p[0]).hypot(at[1] - p[1]);
-            (far < REACH).then_some((n, side, far))
+            d.reaches(side, p).then_some((n, side))
         })
     }
 
     /// The door before somebody who looks this way, or right next to them.
     pub fn door_before(&self, p: V2, yaw: f32) -> Option<usize> {
-        let way = [yaw.sin(), -yaw.cos()];
-        let near = self.doors_near(p).filter(|(n, side, far)| {
-            let at = self.doors[*n].sides[*side].at;
-            let ahead = (at[0] - p[0]) * way[0] + (at[1] - p[1]) * way[1];
-            *far < 0.8 || ahead > far * 0.6
-        });
-        near.min_by(|a, b| a.2.total_cmp(&b.2)).map(|d| d.0)
+        let near = self.doors_near(p);
+        let near = near.filter(|(n, side)| self.doors[*n].before(*side, p, yaw));
+        let far = |(n, side): &(usize, usize)| self.doors[*n].away(*side, p);
+        near.min_by(|a, b| far(a).total_cmp(&far(b))).map(|d| d.0)
     }
 
     /// The door within reach of somebody that a line of sight from their eyes meets.
     pub fn door_on(&self, p: V2, eye: [f32; 3], way: [f32; 3]) -> Option<usize> {
-        /// A finger is wider than a door that is a few pixels wide.
-        const EASY: f32 = 0.15;
-        let met = self.doors_near(p).filter_map(|(n, side, _)| {
-            let d = &self.doors[n];
-            let on = way[0] * d.into[0] + way[2] * d.into[1];
-            let far = -d.own(side, [eye[0], eye[2]])[1] / on;
-            let [x, y, z] = [0, 1, 2].map(|i| eye[i] + way[i] * far);
-            let aside = d.own(side, [x, z])[0].abs();
-            let meets = far.is_finite()
-                && far > 0.0
-                && aside < d.sides[side].half + EASY
-                && (-EASY..d.high + EASY).contains(&y);
-            meets.then_some((n, far))
-        });
+        let met = self.doors_near(p);
+        let met = met.filter_map(|(n, side)| Some((n, self.doors[n].met_by(side, eye, way)?)));
         met.min_by(|a, b| a.1.total_cmp(&b.1)).map(|d| d.0)
     }
 
@@ -281,7 +297,7 @@ impl Town {
     /// Where a walker is pushed to in the street, by whatever stands there but an open door.
     pub(crate) fn push_out_of_the_street(&self, p: V2, body: f32) -> Option<V2> {
         let door = self.around(p, body);
-        let house = door.and_then(|d| Solid::of(&self.rooms[d.room].house));
+        let house = door.and_then(|d| Solid::of(self.rooms[d.room].house()));
         let near = self.solids.near(p, body).filter(|s| Some(**s) != house);
         door.and_then(|d| d.narrow(p, body))
             .or_else(|| near.into_iter().find_map(|s| s.push_out(p, body)))

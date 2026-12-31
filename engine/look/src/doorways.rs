@@ -119,7 +119,9 @@ fn near(town: &Town, [x, y, z]: [f32; 3]) -> Vec<(Painted, Option<Thing>)> {
                 continue;
             }
             // One that has a model of its own opens, or the Atlas says that it is shut.
-            let goes = !matches!(t.stand, Stand::Fitting { .. }) && leads_on(town, room, &d);
+            let home = room.is_none() && town.home_at(t);
+            let goes =
+                home || !matches!(t.stand, Stand::Fitting { .. }) && leads_on(town, room, &d);
             all.push((Painted { goes, ..d }, Some(*t)));
         }
     }
@@ -234,6 +236,7 @@ fn has_doors(stand: &Stand) -> bool {
             | Stand::Lift
             | Stand::HallWall
             | Stand::Room { .. }
+            | Stand::Storey(_)
             | Stand::Panel(_, Bay::Door)
             | Stand::Sight(Sight::Tent | Sight::Barn)
     )
@@ -247,6 +250,7 @@ fn turned_away(t: &Thing, door: V2, eye: V2) -> bool {
             | Stand::GreatDoor
             | Stand::Lift
             | Stand::Room { .. }
+            | Stand::Storey(_)
             | Stand::Panel(..)
             | Stand::Fitting { .. }
     );

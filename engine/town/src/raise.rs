@@ -131,7 +131,7 @@ pub struct Town {
     pub grounds: Option<Chart>,
     /// Where a visitor starts, and which way they look (0 is north, clockwise, in radians).
     pub start: (V2, f32),
-    sources: Vec<Source>,
+    pub(crate) sources: Vec<Source>,
     laid: Vec<Laid>,
     country: SourceId,
     /// Where its people walk.

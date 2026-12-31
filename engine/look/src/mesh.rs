@@ -264,6 +264,9 @@ impl Mesh {
             Stand::HallWall => self.hall_wall(t),
             Stand::LiftShaft => self.lift_shaft(t),
             Stand::Room { finish, door } => self.room(t, finish, door, None),
+            Stand::Storey(f) => self.storey(t, &f, None),
+            Stand::Steps { right } => self.home_steps(t, right),
+            Stand::Railing { right, front } => self.home_railing(t, right, front),
             Stand::Panel(finish, bay) => self.panel(t, finish, bay),
             Stand::Slab {
                 finish,
@@ -420,7 +423,7 @@ impl Mesh {
     }
 
     /// A fost lamp that hangs from the ceiling of a room.
-    fn hanging_lamp(&mut self, m: [f32; 2], high: f32) {
+    pub(crate) fn hanging_lamp(&mut self, m: [f32; 2], high: f32) {
         const HALF: f32 = 0.2;
         let up = [high - 1.0, high - 0.4];
         let p = [[-HALF, -HALF], [HALF, -HALF], [HALF, HALF], [-HALF, HALF]];

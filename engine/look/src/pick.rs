@@ -209,7 +209,10 @@ impl Ray {
             Stand::CaveRoof | Stand::CaveSpike => return None,
             // One sees the house that it hangs on.
             Stand::Shop(_) => return None,
-            Stand::Atrium | Stand::Room { .. } | Stand::Slab { .. } => return None,
+            Stand::Atrium | Stand::Room { .. } | Stand::Storey(_) | Stand::Slab { .. } => {
+                return None;
+            }
+            Stand::Steps { .. } | Stand::Railing { .. } => return None,
             // One looks through a door that is open, and a floor or a ceiling is behind everything.
             Stand::Face(_) => return None,
             Stand::Fitting { up, .. } => {

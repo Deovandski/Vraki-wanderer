@@ -95,6 +95,10 @@
   "en": "The castles, the palace and the embassies are larger inside than a hole in a wall can show. Whoever opens one of their front doors stands behind it at once.",
   "t": "Los castillos, el palacio y las embajadas son más grandes por dentro de lo que puede mostrar un hueco en una pared. Quien abre una de sus puertas principales aparece al instante al otro lado."
  },
+ "db16453a90aa": {
+  "en": "What stands in a home is a list of facts for each town or kingdom, in the format of the Atlas. The engine builds from that list, so new furniture needs no new code.",
+  "t": "Lo que hay en un hogar es una lista de datos para cada ciudad o reino, en el formato del Atlas. El motor construye a partir de esa lista, así que los muebles nuevos no necesitan código nuevo."
+ },
  "e0e48e8d67d0": {
   "en": "Which houses the Atlas names, how many floors each house has, and the inside views of the great buildings",
   "t": "Qué casas nombra el Atlas, cuántas plantas tiene cada casa y las vistas interiores de los grandes edificios"
@@ -110,6 +114,10 @@
  "f17772e6ab8b": {
   "en": "A real hole in the wall",
   "t": "Un hueco de verdad en la pared"
+ },
+ "f4813c8386b8": {
+  "en": "What the Atlas lacks is proposed in its own format",
+  "t": "Lo que le falta al Atlas se propone en su propio formato"
  },
  "fb523cfbab2b": {
   "en": "The ground of the engine is flat, and that keeps both painters fast. Stairs lead there, and nobody sees the jump.",

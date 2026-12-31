@@ -7,6 +7,7 @@ use town::{Animal, Beast, Kind, Person, V2};
 /// How far one looks for them, in metres: no cue of theirs carries farther, but for the call of a Winga.
 const EGUAS: f32 = 70.0;
 const WINGAS: f32 = 150.0;
+const BENTIS: f32 = 90.0;
 const PEOPLE: f32 = 13.0;
 /// How many of each one tells apart.
 const MOST: usize = 3;
@@ -58,8 +59,7 @@ impl Listening<'_> {
             self.flap(b, &later);
         }
         self.others(at, ground);
-        // Bentis go here as soon as they live in the towns: `near(&now, benti, 90.0)`.
-        let bentis = vec![];
+        let bentis = near(&now, |a| matches!(a, Animal::Benti), BENTIS);
         Callers { wingas, bentis }
     }
 

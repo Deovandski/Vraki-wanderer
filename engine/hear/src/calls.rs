@@ -17,13 +17,13 @@ const BEGINS: f64 = 1.0;
 pub(crate) struct Callers {
     /// The Wingas in the air.
     pub wingas: Vec<Beast>,
-    /// The Bentis, whose call is the bem-te-vi's (Deovandski, 2026-12-31). None lives here yet: as long as there is none in
-    /// hearing, the line of [`BENTI`] in `wild` lets one call from a tree that nobody sees.
+    /// The Bentis, whose call is the bem-te-vi's: "when you hear the bem-te-vi call it's from an actual bird" (Deovandski,
+    /// 2026-12-31). So where none is, none calls.
     pub bentis: Vec<Beast>,
 }
 
 /// The cue of a Benti.
-pub(crate) const BENTI: &str = "benti/call";
+const BENTI: &str = "benti/call";
 
 /// How likely one of so many is to call in a turn.
 fn one_of(all: &[Beast]) -> f32 {
@@ -57,9 +57,12 @@ impl Listening<'_> {
                 continue;
             }
             // How likely each of them is to call in this turn: first the birds, then the Bentis and the Wingas.
-            let mut likely = about.map_or(vec![], |about| self.birds(about, callers));
+            let mut likely = about.map_or(vec![], |about| self.birds(about));
             let birds = likely.len();
-            likely.extend([one_of(&callers.bentis), one_of(&callers.wingas)]);
+            likely.extend([
+                one_of(&callers.bentis) * self.quiet(),
+                one_of(&callers.wingas),
+            ]);
             // Where there are more than one turn has room for, all of them wait longer.
             let all = likely.iter().sum::<f32>().max(1.0);
             let mut roll = dice.roll() * all;
@@ -76,16 +79,16 @@ impl Listening<'_> {
         }
     }
 
+    /// How much less birds call in bad weather. Winter is mild by the sea of Sanbi: it is the snow that silences them.
+    fn quiet(&self) -> f32 {
+        (1.0 - 0.8 * self.now.rain) * (1.0 - 0.7 * self.now.snow)
+    }
+
     /// How likely each bird that nobody sees is to call in a turn.
-    fn birds(&self, about: &Around, callers: &Callers) -> Vec<f32> {
+    fn birds(&self, about: &Around) -> Vec<f32> {
         let now = self.now;
-        // Winter is mild by the sea of Sanbi: it is the snow that silences them.
-        let quiet = (1.0 - 0.8 * now.rain) * (1.0 - 0.7 * now.snow);
+        let quiet = self.quiet();
         let wild = self.sounds.wild.iter().map(|w| {
-            // Where one sees Bentis, it is one of them that calls.
-            if w.cue == BENTI && !callers.bentis.is_empty() {
-                return 0.0;
-            }
             // There are more of them the more green there is, and none in a desert.
             let on = w.on.iter().filter_map(|on| {
                 let n = GROUNDS.iter().position(|g| g == on)?;
@@ -117,13 +120,17 @@ impl Listening<'_> {
         }
     }
 
-    /// A Benti calls from where it is, and sometimes once more.
+    /// A Benti calls from where it is, and sometimes once more, unless it flew away in between.
     fn benti(&mut self, b: &Beast, when: f64, dice: &mut Dice) {
-        let at = [b.at[0], b.high, b.at[1]];
-        self.outside(BENTI, when, at, 1.0, dice);
+        const STAYS: f32 = 1.0;
+        self.outside(BENTI, when, [b.at[0], b.high, b.at[1]], 1.0, dice);
         if dice.chance(0.4) {
             let again = when + f64::from(dice.between(1.9, 2.1));
-            self.outside(BENTI, again, at, 1.0, dice);
+            let then = self.town.animals_now(b.at, STAYS, self.now.at(again));
+            let same = then.iter().find(|o| o.animal == b.animal);
+            if let Some(b) = same.filter(|o| (o.high - b.high).abs() < STAYS) {
+                self.outside(BENTI, again, [b.at[0], b.high, b.at[1]], 1.0, dice);
+            }
         }
     }
 

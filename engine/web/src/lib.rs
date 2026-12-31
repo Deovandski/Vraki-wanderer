@@ -668,18 +668,20 @@ impl Wanderer {
 
     /// Goes to one of the town's own spots and looks at it. The time it takes to walk there goes by.
     pub fn visit(&mut self, id: &str) -> bool {
-        const METRES_AN_HOUR: f64 = 4500.0;
-        let Some((at, yaw)) = self.scene.as_ref().and_then(|s| s.town.visit(id)) else {
-            return false;
-        };
-        let at = at.map(f64::from);
-        let here = self.scene.as_ref();
-        let here = here.map_or(self.walker.at, |s| s.town.really_at(self.walker.at));
-        let far = (at[0] - here[0]).hypot(at[1] - here[1]);
-        self.clock.pass(far / METRES_AN_HOUR);
-        self.walker = Walker::new(at, f64::from(yaw));
-        self.ride = None;
-        true
+        self.find_in_town(|walk| {
+            const METRES_AN_HOUR: f64 = 4500.0;
+            let Some((at, yaw)) = walk.scene.as_ref().and_then(|s| s.town.visit(id)) else {
+                return false;
+            };
+            let at = at.map(f64::from);
+            let here = walk.scene.as_ref();
+            let here = here.map_or(walk.walker.at, |s| s.town.really_at(walk.walker.at));
+            let far = (at[0] - here[0]).hypot(at[1] - here[1]);
+            walk.clock.pass(far / METRES_AN_HOUR);
+            walk.walker = Walker::new(at, f64::from(yaw));
+            walk.ride = None;
+            true
+        })
     }
 
     /// The town from above, as the engine has it: width and height in the first eight bytes, then four bytes a cell.
@@ -825,9 +827,12 @@ impl Wanderer {
 
     /// Stands the walker somewhere, if one can stand there.
     pub fn stand(&mut self, x: f64, z: f64, yaw: f64) {
+        let before = self.set_out(false);
+        self.is_put([x, z]);
         let Some(scene) = &self.scene else { return };
         let open = self.open_country(scene);
         if !walk::Land::holds(&open, [x, z]) {
+            self.set_out(before);
             return;
         }
         let up = match open.out([x, z]) {
@@ -841,18 +846,20 @@ impl Wanderer {
 
     /// Stands the walker before somebody with a name, if they are in this town now.
     pub fn stand_before(&mut self, who: &str) -> bool {
-        let date = self.heavens.calendar.date(self.date());
-        let Some(scene) = &mut self.scene else {
-            return false;
-        };
-        scene.town.date = date;
-        let hour = self.clock.hour as f32;
-        let Some((at, yaw)) = scene.town.face_to_face(who, self.lived, hour, NEAR) else {
-            return false;
-        };
-        self.walker = Walker::new(at.map(f64::from), yaw.into());
-        self.ride = None;
-        true
+        self.find_in_town(|walk| {
+            let date = walk.heavens.calendar.date(walk.date());
+            let Some(scene) = &mut walk.scene else {
+                return false;
+            };
+            scene.town.date = date;
+            let hour = walk.clock.hour as f32;
+            let Some((at, yaw)) = scene.town.face_to_face(who, walk.lived, hour, NEAR) else {
+                return false;
+            };
+            walk.walker = Walker::new(at.map(f64::from), yaw.into());
+            walk.ride = None;
+            true
+        })
     }
 
     /// The picture as somebody sees it now, in the Atlas's own numbers, as its `world/waypoints.json` has them. Without a
@@ -894,27 +901,31 @@ impl Wanderer {
         bearing: f64,
         up: f64,
     ) -> bool {
-        let Some(scene) = &self.scene else {
-            return false;
-        };
-        let pin = pin(view, room, [x, y]);
-        let Some(at) = scene.town.unpin(&pin).filter(|p| scene.town.holds(*p)) else {
-            return false;
-        };
-        self.put(at, bearing.to_radians());
-        self.tilt(up);
-        true
+        self.find_in_town(|walk| {
+            let Some(scene) = &walk.scene else {
+                return false;
+            };
+            let pin = pin(view, room, [x, y]);
+            let Some(at) = scene.town.unpin(&pin).filter(|p| scene.town.holds(*p)) else {
+                return false;
+            };
+            walk.put(at, bearing.to_radians());
+            walk.tilt(up);
+            true
+        })
     }
 
     /// Goes in to a room of a view of the Atlas, by its door or its stairs.
     pub fn enter_view(&mut self, view: &str, room: &str) -> bool {
-        let scene = self.scene.as_ref();
-        let Some((at, yaw)) = scene.and_then(|s| s.town.enter_view(&pin(view, room, [0.0; 2])))
-        else {
-            return false;
-        };
-        self.put(at, yaw.into());
-        true
+        self.find_in_town(|walk| {
+            let scene = walk.scene.as_ref();
+            let Some((at, yaw)) = scene.and_then(|s| s.town.enter_view(&pin(view, room, [0.0; 2])))
+            else {
+                return false;
+            };
+            walk.put(at, yaw.into());
+            true
+        })
     }
 
     /// Looks so many degrees up.

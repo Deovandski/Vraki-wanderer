@@ -125,6 +125,8 @@ pub struct Town {
     pub led: Vec<SourceId>,
     /// What is behind the doors of the named houses.
     pub rooms: Vec<Room>,
+    /// Is whoever walks here out on the land around it? Whoever moves them says so.
+    pub out: bool,
     /// How the Atlas's plan of a castle's grounds lies in it.
     pub grounds: Option<Chart>,
     /// Where a visitor starts, and which way they look (0 is north, clockwise, in radians).
@@ -2189,6 +2191,7 @@ impl Raising<'_> {
             doors: self.doors,
             led: self.led,
             rooms,
+            out: false,
             grounds,
             start,
             sources: self.sources,

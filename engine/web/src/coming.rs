@@ -93,7 +93,8 @@ impl Wanderer {
                 Some(town) => Stage::Raised(Box::new(town.ok()?)),
             },
             Stage::Raised(town) => {
-                let next = self.settle(*town, coming.view.clone()).ok()?;
+                let mut next = self.settle(*town, coming.view.clone()).ok()?;
+                next.scene.town.out = true;
                 Stage::Laid(Box::new(next), 0)
             }
             Stage::Laid(next, rows) => {

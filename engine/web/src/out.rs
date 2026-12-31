@@ -5,7 +5,7 @@ use atlas::{Climate, View};
 use land::{Around, Land, Outline, PIECE};
 use look::{Roofs, Scene};
 use town::{Kind, Town};
-use walk::{Field, Open, Sky, Spot};
+use walk::{Field, NEAR_THE_EDGE, Open, Sky, Spot};
 use wasm_bindgen::prelude::*;
 
 /// How far one sees with a graphics card, in metres: "We can definitely do 3x distance view" (Deovandski, 2026-12-31, by
@@ -203,6 +203,7 @@ impl Wanderer {
                 scenery: &self.country.scenery,
                 around: &self.around,
                 seat,
+                out: scene.town.out,
             }),
         }
     }
@@ -257,10 +258,49 @@ impl Wanderer {
 
     /// What comes of having gone on: more land, a day for every circle, and the next town.
     pub(crate) fn get_on(&mut self) {
+        self.went();
         self.spread_out(false);
         self.count_circles();
         self.cross_over();
         self.come_on();
+    }
+
+    /// Tells the town whether one is out on the land, after a step.
+    pub(crate) fn went(&mut self) {
+        let Some(scene) = &self.scene else { return };
+        let field = self.open_country(scene).field;
+        let off = field.map_or(0.0, |f| f.off(self.walker.at));
+        // Farther out nobody comes from one to the other on their feet.
+        if off < NEAR_THE_EDGE {
+            self.set_out(off > 0.0);
+        }
+    }
+
+    /// The same for somebody who is put at a spot.
+    pub(crate) fn is_put(&mut self, at: Spot) {
+        self.set_out(false);
+        let Some(scene) = &self.scene else { return };
+        let off = self.open_country(scene).field.map_or(0.0, |f| f.off(at));
+        let room = scene.town.room_at(at.map(|v| v as f32));
+        self.set_out(off > 0.0 && room.is_none());
+    }
+
+    /// Takes somebody to a spot of the town. Out on the land its rooms have to be found too.
+    pub(crate) fn find_in_town<T>(&mut self, go: impl FnOnce(&mut Wanderer) -> T) -> T {
+        let was = (self.walker.at, self.set_out(false));
+        let found = go(self);
+        if self.walker.at == was.0 {
+            self.set_out(was.1);
+        } else {
+            self.is_put(self.walker.at);
+        }
+        found
+    }
+
+    /// Changes whether one is out there, and says what it was.
+    pub(crate) fn set_out(&mut self, out: bool) -> bool {
+        let town = self.scene.as_mut().map(|s| &mut s.town.out);
+        town.is_some_and(|before| std::mem::replace(before, out))
     }
 
     fn count_circles(&mut self) {

@@ -8,7 +8,7 @@ use crate::geometry::V2;
 use crate::insides::{CLIMB, Flight, Storey, THIN, To, wall};
 use crate::passage::Passage;
 use crate::raise::{Mark, Raising};
-use crate::rooms::{BESIDE, HIGH, Room, WALL};
+use crate::rooms::{HIGH, Room, WALL};
 use crate::thing::{Bay, Finish, Furniture, Stand, Thing};
 use std::f32::consts::TAU;
 
@@ -50,7 +50,7 @@ pub(crate) fn upstairs(r: &mut Raising<'_>, b: &Below<'_>, n: usize) -> Room {
         (b.house.w, b.house.d)
     };
     // West of the town, where no other floor lies.
-    let far = r.ground.w as f32 * r.ground.cell + BESIDE;
+    let far = r.ground.w as f32 * r.ground.cell + 400.0;
     let [x, z] = [-far, n as f32 * APART];
     let base = Thing {
         x,

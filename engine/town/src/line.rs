@@ -12,7 +12,7 @@ use crate::geometry::{V2, gap};
 use crate::passage::Passage;
 use crate::people::LOOKS;
 use crate::raise::{BODY, Raising, Town};
-use crate::rooms::{BESIDE, Room};
+use crate::rooms::Room;
 use crate::sights::Sight;
 use crate::solid::Solids;
 use crate::thing::{SourceId, Stand, Thing};
@@ -255,7 +255,7 @@ pub(crate) fn open(r: &mut Raising<'_>, taken: usize) -> Option<Room> {
 pub(crate) fn beside_town(r: &Raising<'_>, taken: usize) -> V2 {
     [
         0.0,
-        r.ground.h as f32 * r.ground.cell + BESIDE + taken as f32 * 50.0,
+        r.ground.h as f32 * r.ground.cell + 400.0 + taken as f32 * 50.0,
     ]
 }
 

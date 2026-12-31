@@ -2,7 +2,7 @@
 
 use crate::{Land, Spot};
 use land::{Around, Piece, Seat};
-use town::{BESIDE, Kind, Solid, Town};
+use town::{Kind, Solid, Town};
 
 /// The land around a town, in the metres of that town. Its height is counted from the town's.
 #[derive(Clone, Copy)]
@@ -15,15 +15,24 @@ pub struct Field<'a> {
     pub around: &'a Around,
     /// Where the town lies on it.
     pub seat: &'a Seat,
+    /// Is somebody out there ([`Town::out`])?
+    pub out: bool,
 }
 
-/// How far away from a town the land goes, in metres: one is at another town long before.
-const FARTHEST: f64 = BESIDE as f64 * 0.7;
+/// So near a town, in metres, there is only land beyond its edge. Farther out its floors over the ground lie in the same
+/// place, and which of the two it is depends on where one came from.
+pub const NEAR_THE_EDGE: f64 = 300.0;
 
 impl Field<'_> {
     /// Is a spot outside the ground of the town, and not in a room that lies beside it?
     pub fn outside(&self, at: Spot) -> bool {
-        self.seat.off(self.seat.there(at)) > 0.0 && at.iter().all(|v| v.abs() < FARTHEST)
+        let off = self.off(at);
+        off > 0.0 && (self.out || off < NEAR_THE_EDGE)
+    }
+
+    /// How far a spot is from the ground of the town: less than nothing on it.
+    pub fn off(&self, at: Spot) -> f64 {
+        self.seat.off(self.seat.there(at))
     }
 
     fn piece(&self, at: Spot) -> Option<(&Piece, Spot)> {

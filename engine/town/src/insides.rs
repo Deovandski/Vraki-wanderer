@@ -19,7 +19,7 @@ use crate::geometry::{V2, inside};
 use crate::passage::Passage;
 use crate::people::{LOOKS, Person};
 use crate::raise::{BODY, Mark, Raising};
-use crate::rooms::{BESIDE, Room, WALL};
+use crate::rooms::{Room, WALL};
 use crate::solid::{Solid, Solids};
 use crate::thing::{Bay, Finish, Furniture, Source, SourceId, Stand, Thing};
 use crate::told::{self, Face, Inner};
@@ -762,7 +762,7 @@ fn raise(
         let away = if n == 0 {
             [0.0; 2]
         } else {
-            [BESIDE + (first + n) as f32 * far, 0.0]
+            [(first + n) as f32 * far, 0.0]
         };
         let base = Thing {
             x: b.base.x + away[0],
@@ -836,7 +836,7 @@ fn raise(
         }
         if let Some(roof) = roof {
             // Beside the town, on the other side than the floors.
-            let away = [-(BESIDE + far + (first + n) as f32 * 60.0), 0.0];
+            let away = [-(far + (first + n) as f32 * 60.0), 0.0];
             roofs.push(roof.open(r, b, &storey, away));
         }
         // Only the ground floor has doors to the street.

@@ -96,7 +96,7 @@ pub use people::{LOOKS, Person};
 pub use plan::Plan;
 pub use plants::{grows, tree};
 pub use raise::{Country, Mark, Town, raise};
-pub use rooms::{BESIDE, Room};
+pub use rooms::Room;
 pub use sights::{Crop, Sight};
 /// The sizes of a shop's awning and board.
 pub mod shops;

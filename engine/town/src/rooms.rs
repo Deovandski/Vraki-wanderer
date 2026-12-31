@@ -23,9 +23,6 @@ use crate::wells::{Step, Well};
 
 /// How thick a house's walls are, and how high its ground floor is.
 pub(crate) const WALL: f32 = 0.2;
-/// How far from a town its floors over the ground lie, in metres. One walks on the land around a town, and nobody comes
-/// that far before another town is nearer. A power of two, so that no fine step gets lost.
-pub const BESIDE: f32 = 65_536.0;
 pub(crate) const HIGH: f32 = 3.0;
 /// How wide a bay of a wall is: the door fills one.
 const BAY: f32 = 3.0;
@@ -636,8 +633,12 @@ impl Town {
         through.or_else(|| self.head_of_the_stairs(room))
     }
 
-    /// The number of the room a spot is in.
+    /// The number of the room a spot is in. The floors over the ground lie beside the town, where the land around it is
+    /// too: for somebody who is out there, there are none ([`Town::out`]).
     pub fn room_at(&self, p: V2) -> Option<usize> {
+        if self.out && self.ground.index(p[0], p[1]).is_none() {
+            return None;
+        }
         self.rooms.iter().position(|r| r.holds(p))
     }
 

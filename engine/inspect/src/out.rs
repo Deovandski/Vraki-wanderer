@@ -227,6 +227,7 @@ fn one_walks_out_of_every_town_by_its_roads() {
                     scenery: files.scenery(),
                     around: &near,
                     seat,
+                    out: false,
                 }),
             };
             let mut walker = Walker::new(at, yaw);
@@ -251,4 +252,39 @@ fn one_walks_out_of_every_town_by_its_roads() {
     // Three roads of the Atlas lead nowhere (two at Sanbi, one at Midridge), and one of Sweetlake's to Woodland, which is
     // no town.
     assert!(lost <= 4, "every other gate has a road: {lost}");
+}
+
+/// The floors over the ground lie beside their town, where the land is too. Whoever is on one of the two never sees the
+/// other.
+#[test]
+fn the_land_and_the_rooms_beside_a_town_keep_apart() {
+    let (files, land) = world();
+    let mut beside = 0;
+    for seat in open(land) {
+        let mut town = files.raise(&seat.site.id).unwrap();
+        let spots: Vec<_> = (town.rooms.iter())
+            .map(|r| [r.house().x, r.house().z].map(f64::from))
+            .filter(|at| seat.off(seat.there(*at)) > 0.0)
+            .collect();
+        beside += spots.len();
+        for at in spots {
+            let off = seat.off(seat.there(at));
+            let id = &seat.site.id;
+            assert!(off > walk::NEAR_THE_EDGE + 40.0, "{id}: {off:.0} m");
+            for out in [false, true] {
+                town.out = out;
+                let field = Field {
+                    land,
+                    scenery: files.scenery(),
+                    around: &Around::default(),
+                    seat,
+                    out,
+                };
+                assert_eq!(field.outside(at), out, "{id}");
+                let room = town.room_at(at.map(|v| v as f32));
+                assert_eq!(room.is_none(), out, "{id}");
+            }
+        }
+    }
+    assert!(beside > 20, "only {beside}");
 }

@@ -10,7 +10,10 @@ fn a_big_winga_comes_to_no_room_and_under_no_roof() {
     let folder = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../atlas");
     let files = Files::open(&folder).unwrap();
     for id in ["sanbi", "tolerideme", "gandew", "forway"] {
-        let scene = Scene::new(files.raise(id).unwrap());
+        // Not through an open door either.
+        let mut town = files.raise(id).unwrap();
+        town.open_all();
+        let scene = Scene::new(town);
         let town = &scene.town;
         // What `Wanderer::winga` of the web crate asks.
         let comes =
@@ -19,9 +22,12 @@ fn a_big_winga_comes_to_no_room_and_under_no_roof() {
         for room in town.rooms.iter().filter(|r| r.up.is_none()) {
             let at = room.floor();
             assert!(!comes([at.x, at.z]), "{id}: {}", room.id);
-            let ways = town.passages.iter().filter(|p| p.kind == "indoors");
-            for way in ways.filter(|p| town.room_at(p.to.0) == town.room_at([at.x, at.z])) {
-                assert!(!comes(way.to.0), "{id}: behind the door of {}", room.id);
+            let doors = town
+                .doors
+                .iter()
+                .filter(|d| town.rooms[d.room].id == room.id);
+            for side in doors.map(|d| d.sides[1]) {
+                assert!(!comes(side.stand.0), "{id}: behind the door of {}", room.id);
             }
             rooms += 1;
         }

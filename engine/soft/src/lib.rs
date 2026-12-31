@@ -5,8 +5,8 @@
 //! Rust and in `web/src/shaders/` in GLSL. Change both.
 
 use look::{
-    Camera, Dress, GLOWS, HALO, LINES, Light, Mesh, RAINLIT, Scene, Square, TEXELS, Vertex, chance,
-    cobble, colour_of, palette, textures,
+    Camera, Dress, GLOWS, HALO, LINES, Light, Lights, Mesh, Moving, RAINLIT, Scene, Square, TEXELS,
+    Vertex, chance, cobble, colour_of, palette, textures,
 };
 use std::collections::HashMap;
 use town::Kind;
@@ -59,24 +59,36 @@ impl Soft {
     }
 
     /// Paints a scene, with what moves in it.
-    pub fn paint(&mut self, scene: &Scene, moving: &Mesh, camera: &Camera, light: &Light) {
-        self.sky_and_ground(scene, camera, light);
+    pub fn paint(&mut self, scene: &Scene, moving: &Moving, camera: &Camera, lights: &Lights) {
         let seen = scene.in_sight(camera);
-        if self.squares.len() + seen.len() > KEPT {
+        let behind = match seen.street {
+            Some(_) => &lights.street,
+            None => &lights.rooms,
+        };
+        self.sky_and_ground(scene, camera, behind);
+        let street = seen.street.unwrap_or_default();
+        if self.squares.len() + street.len() + seen.rooms.len() > KEPT {
             self.squares.clear();
         }
         let mut squares = std::mem::take(&mut self.squares);
         self.triangles = 0;
-        for s in seen {
-            let mesh = squares.entry(s).or_insert_with(|| scene.mesh(s));
-            self.triangles += mesh.triangles();
-            for t in mesh.corners.as_chunks::<3>().0 {
-                self.triangle(t, camera, light);
+        // Each side of a door in its own light.
+        for (seen, moving, light) in [
+            (seen.rooms, &moving.rooms, &lights.rooms),
+            (street, &moving.street, &lights.street),
+        ] {
+            for s in seen {
+                let mesh = squares.entry(s).or_insert_with(|| scene.mesh(s));
+                self.mesh(mesh, camera, light);
             }
+            self.mesh(moving, camera, light);
         }
         self.squares = squares;
-        self.triangles += moving.triangles();
-        for t in moving.corners.as_chunks::<3>().0 {
+    }
+
+    fn mesh(&mut self, mesh: &Mesh, camera: &Camera, light: &Light) {
+        self.triangles += mesh.triangles();
+        for t in mesh.corners.as_chunks::<3>().0 {
             self.triangle(t, camera, light);
         }
     }

@@ -1,8 +1,8 @@
 //! The WebGL 2 painter: one draw for the sky and the ground, and one for each square of the town in sight.
 
 use look::{
-    Camera, Dress, LAYERS, LINES, Light, MOON_SIZE, Mesh, SUN_SIZE, Scene, Square, TEXELS, palette,
-    textures,
+    Camera, Dress, LAYERS, LINES, Light, Lights, MOON_SIZE, Mesh, Moving, SUN_SIZE, Scene, Square,
+    TEXELS, palette, textures,
 };
 use std::collections::{HashMap, hash_map::Entry};
 use town::Kind;
@@ -39,7 +39,8 @@ pub struct GlPainter {
     kinds: Option<WebGlTexture>,
     pieces: HashMap<Square, Piece>,
     /// What moves: filled anew for every picture.
-    moving: Piece,
+    /// What moves in the rooms, and in the street.
+    moving: [Piece; 2],
     /// How many triangles the last picture had in sight.
     pub triangles: usize,
     /// How many draws it took.
@@ -78,7 +79,8 @@ impl GlPainter {
         )?;
         let empty = gl.create_vertex_array().ok_or("no vertex array")?;
         let textures = Self::skins(&gl)?;
-        let moving = Piece::new(&gl, &Mesh::default())?;
+        let nothing = || Piece::new(&gl, &Mesh::default());
+        let moving = [nothing()?, nothing()?];
         gl.use_program(Some(&ground.program));
         gl.uniform1i(ground.at.get("kinds"), 0);
         gl.use_program(Some(&things.program));
@@ -179,11 +181,17 @@ impl GlPainter {
     pub fn paint(
         &mut self,
         scene: &Scene,
-        moving: &Mesh,
+        moving: &Moving,
         camera: &Camera,
-        light: &Light,
+        lights: &Lights,
     ) -> Result<(), JsValue> {
         let gl = self.gl.clone();
+        let seen = scene.in_sight(camera);
+        // One sees the sky only with the street.
+        let light = match seen.street {
+            Some(_) => &lights.street,
+            None => &lights.rooms,
+        };
         gl.viewport(0, 0, self.canvas.width() as i32, LINES as i32);
         gl.clear_depth(1.0);
         gl.clear(Gl::DEPTH_BUFFER_BIT);
@@ -213,12 +221,10 @@ impl GlPainter {
         gl.draw_arrays(Gl::TRIANGLES, 0, 3);
 
         gl.enable(Gl::DEPTH_TEST);
-        self.things.look_through(&gl, camera, light);
-        gl.uniform2f(self.things.at.get("lamps"), light.lamps, light.wet);
         gl.active_texture(Gl::TEXTURE1);
         gl.bind_texture(Gl::TEXTURE_2D_ARRAY, Some(&self.textures));
-        let seen = scene.in_sight(camera);
-        if self.pieces.len() + seen.len() > KEPT {
+        let street = seen.street.unwrap_or_default();
+        if self.pieces.len() + street.len() + seen.rooms.len() > KEPT {
             let kinds = self.kinds.take();
             self.forget();
             self.kinds = kinds;
@@ -231,28 +237,37 @@ impl GlPainter {
             MADE_A_FRAME
         };
         (self.triangles, self.draws) = (0, 1);
-        for s in seen {
-            let piece = match self.pieces.entry(s) {
-                Entry::Occupied(p) => p.into_mut(),
-                Entry::Vacant(_) if may_make == 0 && !Scene::small(s) => continue,
-                Entry::Vacant(place) => {
-                    if !Scene::small(s) {
-                        may_make -= 1;
+        // Each side of a door in its own light.
+        for (seen, moving, light, n) in [
+            (seen.rooms, &moving.rooms, &lights.rooms, 0),
+            (street, &moving.street, &lights.street, 1),
+        ] {
+            self.things.look_through(&gl, camera, light);
+            gl.uniform2f(self.things.at.get("lamps"), light.lamps, light.wet);
+            for s in seen {
+                let piece = match self.pieces.entry(s) {
+                    Entry::Occupied(p) => p.into_mut(),
+                    Entry::Vacant(_) if may_make == 0 && !Scene::small(s) => continue,
+                    Entry::Vacant(place) => {
+                        if !Scene::small(s) {
+                            may_make -= 1;
+                        }
+                        place.insert(Piece::new(&gl, &scene.mesh(s))?)
                     }
-                    place.insert(Piece::new(&gl, &scene.mesh(s))?)
-                }
-            };
-            gl.bind_vertex_array(Some(&piece.list));
-            gl.draw_arrays(Gl::TRIANGLES, 0, piece.count);
-            self.triangles += piece.count as usize / 3;
-            self.draws += 1;
-        }
-        if !moving.corners.is_empty() {
-            self.moving.fill(&gl, moving, Gl::DYNAMIC_DRAW);
-            gl.bind_vertex_array(Some(&self.moving.list));
-            gl.draw_arrays(Gl::TRIANGLES, 0, self.moving.count);
-            self.triangles += moving.triangles();
-            self.draws += 1;
+                };
+                gl.bind_vertex_array(Some(&piece.list));
+                gl.draw_arrays(Gl::TRIANGLES, 0, piece.count);
+                self.triangles += piece.count as usize / 3;
+                self.draws += 1;
+            }
+            if !moving.corners.is_empty() {
+                let piece = &mut self.moving[n];
+                piece.fill(&gl, moving, Gl::DYNAMIC_DRAW);
+                gl.bind_vertex_array(Some(&piece.list));
+                gl.draw_arrays(Gl::TRIANGLES, 0, piece.count);
+                self.triangles += moving.triangles();
+                self.draws += 1;
+            }
         }
         gl.bind_vertex_array(None);
         Ok(())

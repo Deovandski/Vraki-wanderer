@@ -123,8 +123,20 @@ pub fn screen(w: &Wanderer) -> String {
             format!("{season}, {:.0}% white", snow * 100.0)
         }),
         ("things", format!("{}", town.things.len())),
-        ("people", format!("{} within 160 m", w.people().len())),
-        ("animals", format!("{} within 160 m", w.animals().len())),
+        (
+            "people",
+            format!(
+                "{} within 160 m",
+                w.people(w.walker.at.map(|v| v as f32)).len()
+            ),
+        ),
+        (
+            "animals",
+            format!(
+                "{} within 160 m",
+                w.animals(w.walker.at.map(|v| v as f32)).len()
+            ),
+        ),
     ];
     let mut out = String::new();
     let mut tell = |side: &str, lines: Vec<Line>| {

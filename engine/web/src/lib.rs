@@ -11,7 +11,7 @@ use atlas::{
 };
 use gl::GlPainter;
 use look::{
-    Air, Bodies, Camera, Dress, LINES, Light, Mesh, Myself, Ridden, Roofs, Scene, Watching,
+    Air, Bodies, Camera, Dress, LINES, Light, Mesh, Moving, Myself, Ridden, Roofs, Scene, Watching,
     textures,
 };
 use serde_json::json;
@@ -52,8 +52,6 @@ pub struct Wanderer {
     steady: bool,
     /// Seconds since the visit began, which the people in the street go by.
     lived: f64,
-    /// When the doors around the walker last moved.
-    swung: f64,
     /// Where the town is on the world map, and its climate.
     climate: Option<([f64; 2], Climate)>,
     /// A weather to look at instead of the day's.
@@ -178,7 +176,6 @@ impl Wanderer {
             far: FAR,
             steady: false,
             lived: 0.0,
-            swung: 0.0,
             climate: None,
             asked: None,
             asked_season: None,
@@ -327,7 +324,7 @@ impl Wanderer {
     /// Gets on a Big Winga, or asks it to go down and let one off. Says what became of it: `rides`, `lands`, or `no sky`
     /// where there is none to fly in: in a house, in a mountain and under a roof. "Make sure to not allow big winga inside
     /// of buildings" (Deovandski, 2026-12-30). Once in the air it goes over whatever stands there, and through no door:
-    /// [`Wanderer::go`] looks for passages only for whoever walks.
+    /// [`Wanderer::go`] looks for passages only for whoever walks, and [`Wanderer::use_door`] opens none for it.
     pub fn winga(&mut self) -> String {
         let Some(scene) = &self.scene else {
             return String::new();
@@ -362,6 +359,28 @@ impl Wanderer {
         self.walker.flight.is_some()
     }
 
+    /// What happens to the door before the walker when somebody uses it: `open`, `shut`, or nothing when none is in reach.
+    pub fn door(&self) -> String {
+        let door = self.door_at(None);
+        let door = door.and_then(|n| self.scene.as_ref()?.town.doors.get(n));
+        door.map_or("", |d| if d.opens() { "shut" } else { "open" })
+            .into()
+    }
+
+    /// Opens a door, or shuts it: the one at a spot of the picture, from the left and from the top, from 0 to 1, or without
+    /// a spot the one before the walker. Says whether there is one in reach.
+    pub fn use_door(&mut self, x: Option<f64>, y: Option<f64>) -> bool {
+        let Some(n) = self.door_at(x.zip(y)) else {
+            return false;
+        };
+        let who = self.walker.at.map(|v| v as f32);
+        let through = self.scene.as_mut().and_then(|s| s.town.use_door(n, who));
+        if let Some((at, yaw)) = through {
+            self.put(at, yaw.into());
+        }
+        true
+    }
+
     /// Lets some seconds go by. `climb` is up or down, for somebody who flies.
     pub fn go(
         &mut self,
@@ -372,6 +391,11 @@ impl Wanderer {
         run: bool,
         climb: Option<f64>,
     ) {
+        let who = self.walker.at.map(|v| v as f32);
+        if let Some(scene) = &mut self.scene {
+            // A slow frame lets a door swing as far as somebody walks in it.
+            scene.town.swing(who, seconds.min(0.25) as f32);
+        }
         let Some(scene) = &self.scene else { return };
         self.lived += seconds.min(1.0);
         if let (Some(since), Some(line)) = (self.ride, scene.town.line()) {
@@ -431,19 +455,13 @@ impl Wanderer {
         let air = self.air();
         let mut camera = self.camera();
         camera.far *= air.far;
-        let mut light = Light::of(&self.heavens.sky, &self.over(), &air, self.date());
+        let light = Light::of(&self.heavens.sky, &self.over(), &air, self.date());
         let dark = light.night > 0.5;
-        if self.indoors() {
-            let room = self
-                .scene
-                .as_ref()
-                .and_then(|s| s.town.room_around(camera.eye));
-            light = if room.is_some() {
-                Light::indoors()
-            } else {
-                Light::cave()
-            };
-        }
+        let lights = if self.under_the_mountain() {
+            Light::cave().with_rooms()
+        } else {
+            light.with_rooms()
+        };
         let me = self.myself();
         let steed = me.ridden.and_then(|_| self.steed());
         let from = self.sees_from();
@@ -453,51 +471,65 @@ impl Wanderer {
             scene.town.today = today;
             scene.town.date = date;
         }
-        let people = self.people();
-        let stings = self.stings();
-        let beasts = self.animals();
+        let at = self.walker.at.map(|v| v as f32);
+        let own = self.scene.as_ref();
+        let own = own.is_some_and(|s| s.town.room_around(camera.eye).is_some());
+        let beyond = self.scene.as_ref();
+        let (out, rooms) = beyond.map_or((None, vec![]), |s| s.beyond_the_doors(&camera));
+        // Where one stands to see who is in the street: somebody in a room looks out of its door.
+        let out = if own { out } else { Some(at) };
+        let stings = out.map_or(vec![], |at| self.stings(at));
+        let beasts = out.map_or(vec![], |at| self.animals(at));
+        let abroad = out.map_or(vec![], |at| self.people(at));
+        let rooms = rooms.into_iter().chain(own.then_some(at));
+        let inside: Vec<town::Person> = rooms.flat_map(|at| self.people(at)).collect();
         let summer = self.in_season() == Season::Summer;
         let Some(scene) = &mut self.scene else {
             return Ok(());
         };
         scene.dark = dark;
-        scene.swing(camera.eye, (self.lived - self.swung) as f32);
-        self.swung = self.lived;
         let see = Watching {
             camera: &camera,
             bodies: &scene.bodies,
         };
-        let mut moving = Mesh::of_people(&people, &see);
-        moving.swarming(&stings, from);
-        moving.beasts(&beasts, from);
-        let at = self.walker.at.map(|v| v as f32);
-        moving.boats(&scene.town.boats(at, BOATS_FAR, self.lived), from);
-        let bathers = scene
-            .town
-            .bathers(at, PEOPLE_FAR, self.clock.hour as f32, summer);
-        moving.bathing(&bathers, &see);
-        let crowd = scene.town.crowd(at, PEOPLE_FAR, self.clock.hour as f32);
-        moving.watching(&crowd, &see);
-        if let Some(line) = scene.town.line() {
-            let riders = scene.town.riders(self.lived, self.clock.hour as f32);
-            moving.zip_line(line, &riders, camera.eye, camera.far);
-        }
-        scene.rising(&mut moving, &camera, air.wind, self.lived);
-        moving.doors(scene);
+        let mut moving = Moving {
+            street: Mesh::of_people(&abroad, &see),
+            rooms: Mesh::of_people(&inside, &see),
+        };
         let hour = self.clock.hour as f32;
+        if let Some(at) = out {
+            let street = &mut moving.street;
+            street.swarming(&stings, from);
+            street.beasts(&beasts, from);
+            street.boats(&scene.town.boats(at, BOATS_FAR, self.lived), from);
+            let bathers = scene.town.bathers(at, PEOPLE_FAR, hour, summer);
+            street.bathing(&bathers, &see);
+            street.watching(&scene.town.crowd(at, PEOPLE_FAR, hour), &see);
+            if let Some(line) = scene.town.line() {
+                let riders = scene.town.riders(self.lived, hour);
+                street.zip_line(line, &riders, camera.eye, camera.far);
+            }
+            scene.rising(street, &camera, air.wind, self.lived);
+            scene.falling(street, &air, &camera, self.lived);
+        }
+        scene.doors(&mut moving, &camera);
         if let Some((people, up)) = scene.beyond_the_well(camera.eye, PEOPLE_FAR, self.lived, hour)
         {
-            moving.higher(Mesh::of_people(&people, &see), up);
+            moving.rooms.higher(Mesh::of_people(&people, &see), up);
         }
-        moving.falling(&air, camera.eye, self.lived);
         // On the zip line one holds on to it, over one's head.
         if self.ride.is_none() {
-            moving.myself(&me, steed.as_ref(), &camera);
+            let mine = if own {
+                &mut moving.rooms
+            } else {
+                &mut moving.street
+            };
+            mine.myself(&me, steed.as_ref(), &camera);
         }
         match &mut self.painter {
-            Painter::Gl(gl) => gl.paint(scene, &moving, &camera, &light),
+            Painter::Gl(gl) => gl.paint(scene, &moving, &camera, &lights),
             Painter::Soft(soft, canvas) => {
-                soft.paint(scene, &moving, &camera, &light);
+                soft.paint(scene, &moving, &camera, &lights);
                 let picture = wasm_bindgen::Clamped(&soft.picture[..]);
                 let image = ImageData::new_with_u8_clamped_array(picture, soft.width as u32)?;
                 canvas.put_image_data(&image, 0.0, 0.0)
@@ -525,7 +557,12 @@ impl Wanderer {
         let Some(scene) = self.scene.as_ref().filter(|s| !s.town.named.is_empty()) else {
             return String::new();
         };
-        let all = look::known(&scene.town, &self.people(), &self.camera(), &self.textures);
+        let camera = self.camera();
+        let (out, rooms) = scene.beyond_the_doors(&camera);
+        let spots = out.into_iter().chain(rooms);
+        let spots = spots.chain([self.walker.at.map(|v| v as f32)]);
+        let people: Vec<town::Person> = spots.flat_map(|at| self.people(at)).collect();
+        let all = look::known(&scene.town, &people, &camera, &self.textures);
         let line = |k: look::Known| {
             let named = &scene.town.named[usize::from(k.who)];
             let (x, y) = ((k.head[0] + 1.0) / 2.0, (1.0 - k.head[1]) / 2.0);
@@ -698,6 +735,19 @@ impl Wanderer {
             let words = || format!("\t{}\t{}\t", p.name, p.kind);
             (far(p.at), Box::new(words) as Box<dyn Fn() -> String>)
         });
+        let doors = scene.town.doors.iter().filter_map(|d| {
+            let (kind, side) = match (here, d.way) {
+                (_, town::Way::Leaf(_)) => return None,
+                (None, _) => ("indoors", 0),
+                (Some(n), _) if n == d.room => ("outdoors", 1),
+                _ => return None,
+            };
+            let words = move || format!("\t{}\t{kind}\t", d.name);
+            Some((
+                far(d.sides[side].at),
+                Box::new(words) as Box<dyn Fn() -> String>,
+            ))
+        });
         // What has a name inside of a great building.
         let inside = here.iter().flat_map(|n| &scene.town.rooms[*n].marks);
         let inside = inside.map(|(name, at)| {
@@ -706,6 +756,7 @@ impl Wanderer {
         });
         marks
             .chain(ways)
+            .chain(doors)
             .chain(inside)
             .filter(|m| m.0 < REACH)
             .min_by(|a, b| a.0.total_cmp(&b.0))
@@ -827,6 +878,22 @@ impl Wanderer {
         self.walker.look(0.0, to - self.walker.pitch);
     }
 
+    /// The number of the door at a spot of the picture, or before the walker. Nobody opens one from the back of a Big Winga.
+    fn door_at(&self, spot: Option<(f64, f64)>) -> Option<usize> {
+        if self.ride.is_some() || self.flies() {
+            return None;
+        }
+        let town = &self.scene.as_ref()?.town;
+        let (at, camera) = (self.walker.at.map(|v| v as f32), self.camera());
+        let (x, y) = spot.unwrap_or((0.5, 0.5));
+        let way = camera.ray((x * 2.0 - 1.0) as f32, (1.0 - y * 2.0) as f32);
+        let on = town.door_on(at, camera.eye, way);
+        on.or_else(|| match spot {
+            Some(_) => None,
+            None => town.door_before(at, self.walker.yaw as f32),
+        })
+    }
+
     fn put(&mut self, at: town::V2, yaw: f64) {
         self.walker = Walker::new(at.map(f64::from), yaw);
         self.ride = None;
@@ -889,9 +956,8 @@ impl Wanderer {
         Ok(())
     }
 
-    /// Everybody near enough to be seen.
-    fn people(&self) -> Vec<town::Person> {
-        let at = self.walker.at.map(|v| v as f32);
+    /// Everybody near enough to be seen from a spot, on its side of the doors.
+    fn people(&self, at: town::V2) -> Vec<town::Person> {
         self.scene.as_ref().map_or_else(Vec::new, |s| {
             let hour = self.clock.hour as f32;
             let mut all = s.town.people(at, PEOPLE_FAR, self.lived, hour);
@@ -903,8 +969,7 @@ impl Wanderer {
     }
 
     /// Every Sweet Sting near enough to be seen.
-    fn stings(&self) -> Vec<town::Sting> {
-        let at = self.walker.at.map(|v| v as f32);
+    fn stings(&self, at: town::V2) -> Vec<town::Sting> {
         self.scene.as_ref().map_or_else(Vec::new, |s| {
             s.town
                 .stings(at, PEOPLE_FAR, self.lived, self.clock.hour as f32)
@@ -912,8 +977,7 @@ impl Wanderer {
     }
 
     /// Every animal near enough to be seen.
-    fn animals(&self) -> Vec<town::Beast> {
-        let at = self.walker.at.map(|v| v as f32);
+    fn animals(&self, at: town::V2) -> Vec<town::Beast> {
         self.scene.as_ref().map_or_else(Vec::new, |s| {
             let hour = self.clock.hour as f32;
             let mut all = s.town.animals(at, PEOPLE_FAR, self.lived, hour);
@@ -944,6 +1008,13 @@ impl Wanderer {
         self.walker.flight.is_none() && self.scene.as_ref().is_some_and(|s| s.town.indoors(at))
     }
 
+    /// The same, without the rooms of its houses.
+    fn under_the_mountain(&self) -> bool {
+        let at = self.walker.at.map(|v| v as f32);
+        let scene = self.scene.as_ref();
+        self.walker.flight.is_none() && scene.is_some_and(|s| s.town.under_the_mountain(at))
+    }
+
     /// What day it is, on the Atlas's count.
     fn date(&self) -> f64 {
         self.heavens.first + f64::from(self.clock.day) + self.clock.hour / 24.0
@@ -967,7 +1038,11 @@ impl Wanderer {
 
     /// What the weather does to the picture now.
     fn air(&self) -> Air {
-        if self.indoors() {
+        // Whoever looks out of an open door sees the weather.
+        let camera = self.camera();
+        let scene = self.scene.as_ref();
+        let out = scene.is_some_and(|s| s.shows_the_street(&camera));
+        if !out || self.under_the_mountain() {
             return Air::CLEAR;
         }
         if let Some(sort) = self.asked {

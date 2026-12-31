@@ -9,6 +9,7 @@ const lines = LINES.filter((l) => !l.bar && (debug || !l.debug));
 ---
 <li class="with-thumbs"><kbd>Left thumb</kbd> <span>Walk</span></li>
 <li class="with-thumbs"><kbd>Right thumb</kbd> <span>Look around</span></li>
+<li class="with-thumbs"><kbd>Tap a door</kbd> <span>Open it, or shut it</span></li>
 <li class="with-keys"><kbd>Mouse</kbd> <span>Look around: click the picture first</span></li>
 {lines.map((l) => (
   <li class="with-keys" data-debug-key={l.debug ? '' : undefined}><bdi dir="ltr">{l.keys.map(([cap]) => <kbd translate="no">{cap}</kbd>)}</bdi> <span>{l.says}</span></li>

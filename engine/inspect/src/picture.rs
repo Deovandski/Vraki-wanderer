@@ -2,7 +2,7 @@
 
 use crate::files::Files;
 use atlas::{Season, Sort, Turn, Wind};
-use look::{Air, Camera, Dress, LINES, Light, Mesh, Myself, Ridden, Scene, Watching};
+use look::{Air, Camera, Dress, LINES, Light, Mesh, Moving, Myself, Ridden, Scene, Watching};
 use soft::Soft;
 use std::fs::File;
 use std::io::BufWriter;
@@ -26,6 +26,13 @@ fn env_or(name: &str, usual: f32) -> f32 {
     said.and_then(|v| v.parse().ok()).unwrap_or(usual)
 }
 
+/// Before the door of a house, in the street or in its room, looking at it.
+fn at_the_door(town: &town::Town, id: &str, side: usize) -> Option<([f32; 2], f32)> {
+    let door = town.doors.iter().find(|d| town.rooms[d.room].id == id)?;
+    let (at, yaw) = door.sides[side].stand;
+    Some((at, yaw + std::f32::consts::PI))
+}
+
 /// Paints one town into a file.
 pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), String> {
     let files = Files::open(folder)?;
@@ -45,6 +52,8 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
             .visit(door)
             .or_else(|| town.arrive(door))
             .or_else(|| town.enter(door.strip_suffix("/inside")?))
+            .or_else(|| at_the_door(&town, door.strip_suffix("/door")?, 0))
+            .or_else(|| at_the_door(&town, door.strip_suffix("/way-out")?, 1))
             .ok_or(format!("{id} has no way in by {door}"))?,
         From::Spot([x, z, yaw]) => ([x, z], yaw.to_radians()),
     };
@@ -87,6 +96,12 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
     });
     let [x, _, z] = camera.eye;
     let plan = town.plan;
+    // OPEN says how much of a second ago somebody opened the door that one looks at.
+    if let Ok(Ok(ago)) = std::env::var("OPEN").map(|v| v.parse::<f32>()) {
+        let door = town.door_before(here, yaw).ok_or("no door is there")?;
+        town.use_door(door, here);
+        town.swing(here, ago);
+    }
     let mut scene = Scene::new(town);
     scene.town.today = env("DAY", 0.0) as i64;
     scene.meet(&files.bodies());
@@ -111,16 +126,13 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
     });
     camera.far *= air.far;
     let over = sky.over(day, plan.on_map(f64::from(x), f64::from(z), per_pixel));
-    let mut light = Light::of(&sky, &over, &air, day);
+    let light = Light::of(&sky, &over, &air, day);
     scene.dark = light.night > 0.5;
-    if ridden.is_none() && scene.town.indoors(here) {
-        let room = scene.town.room_around(camera.eye).is_some();
-        light = if room {
-            Light::indoors()
-        } else {
-            Light::cave()
-        };
-    }
+    let lights = if ridden.is_none() && scene.town.under_the_mountain(here) {
+        Light::cave().with_rooms()
+    } else {
+        light.with_rooms()
+    };
     // Summer, as the Atlas's own pictures, unless SEASON names another one. SNOW says how white it is.
     let name = std::env::var("SEASON").unwrap_or("summer".into());
     let season = Season::ALL.into_iter().find(|s| s.name() == name);
@@ -129,43 +141,58 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
     let dress = Dress::of(Turn::whole(season), snow, &files.look(id));
     soft.wear(&dress, &dress.textures());
     let seconds = f64::from(env("SECONDS", 0.0));
-    let mut people = scene.town.people(here, 160.0, seconds, env("HOUR", 12.0));
-    let mut beasts = scene.town.animals(here, 160.0, seconds, env("HOUR", 12.0));
-    if season == Season::Winter {
-        people.extend(scene.town.with_roundies(here, 160.0, env("HOUR", 12.0)));
-        beasts.extend(scene.town.roundies(here, 160.0, seconds));
-    }
+    let hour = env("HOUR", 12.0);
+    let own = scene.town.room_around(camera.eye).is_some();
+    let (out, mut rooms) = scene.beyond_the_doors(&camera);
+    let out = if own { out } else { Some(here) };
+    rooms.extend(own.then_some(here));
     let see = Watching {
         camera: &camera,
         bodies: &scene.bodies,
     };
-    let mut moving = Mesh::of_people(&people, &see);
-    let stings = scene.town.stings(here, 160.0, seconds, env("HOUR", 12.0));
-    moving.swarming(&stings, [x, z]);
-    moving.beasts(&beasts, [x, z]);
-    moving.boats(&scene.town.boats(here, 400.0, seconds), [x, z]);
-    let summer = season == Season::Summer;
-    let bathers = scene.town.bathers(here, 160.0, env("HOUR", 12.0), summer);
-    moving.bathing(&bathers, &see);
-    moving.watching(&scene.town.crowd(here, 160.0, env("HOUR", 12.0)), &see);
-    if let Some(line) = scene.town.line() {
-        let riders = scene.town.riders(seconds, env("HOUR", 12.0));
-        moving.zip_line(line, &riders, camera.eye, camera.far);
+    let within = |at: town::V2| scene.town.people(at, 160.0, seconds, hour);
+    let inside: Vec<town::Person> = rooms.into_iter().flat_map(within).collect();
+    let mut moving = Moving {
+        street: Mesh::default(),
+        rooms: Mesh::of_people(&inside, &see),
+    };
+    if let Some(at) = out {
+        let mut people = scene.town.people(at, 160.0, seconds, hour);
+        let mut beasts = scene.town.animals(at, 160.0, seconds, hour);
+        if season == Season::Winter {
+            people.extend(scene.town.with_roundies(at, 160.0, hour));
+            beasts.extend(scene.town.roundies(at, 160.0, seconds));
+        }
+        moving.street = Mesh::of_people(&people, &see);
+        let street = &mut moving.street;
+        street.swarming(&scene.town.stings(at, 160.0, seconds, hour), [x, z]);
+        street.beasts(&beasts, [x, z]);
+        street.boats(&scene.town.boats(at, 400.0, seconds), [x, z]);
+        let summer = season == Season::Summer;
+        street.bathing(&scene.town.bathers(at, 160.0, hour, summer), &see);
+        street.watching(&scene.town.crowd(at, 160.0, hour), &see);
+        if let Some(line) = scene.town.line() {
+            let riders = scene.town.riders(seconds, hour);
+            street.zip_line(line, &riders, camera.eye, camera.far);
+        }
+        scene.rising(street, &camera, air.wind, seconds);
+        scene.falling(street, &air, &camera, seconds);
     }
-    scene.rising(&mut moving, &camera, air.wind, seconds);
-    if let Some((people, up)) = scene.beyond_the_well(camera.eye, 160.0, seconds, env("HOUR", 12.0))
-    {
-        moving.higher(Mesh::of_people(&people, &see), up);
+    if let Some((people, up)) = scene.beyond_the_well(camera.eye, 160.0, seconds, hour) {
+        moving.rooms.higher(Mesh::of_people(&people, &see), up);
     }
-    scene.swing(camera.eye, 1.0);
-    moving.doors(&scene);
-    moving.falling(&air, camera.eye, seconds);
+    scene.doors(&mut moving, &camera);
     if let Some(me) = &me {
-        moving.myself(me, Some(&steed), &camera);
+        let mine = if own {
+            &mut moving.rooms
+        } else {
+            &mut moving.street
+        };
+        mine.myself(me, Some(&steed), &camera);
     }
-    soft.paint(&scene, &moving, &camera, &light);
+    soft.paint(&scene, &moving, &camera, &lights);
     let started = Instant::now();
-    soft.paint(&scene, &moving, &camera, &light);
+    soft.paint(&scene, &moving, &camera, &lights);
     println!(
         "{file}: {id} from {x:.0}, {z:.0}, {:.0} degrees, {} triangles in sight, painted in {:.1} ms",
         yaw.to_degrees(),

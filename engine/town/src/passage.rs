@@ -1,4 +1,5 @@
-//! Ways that take one somewhere else at once: a door into a mountain, an elevator, stairs.
+//! Ways that take one somewhere else at once: a way into a mountain, an elevator, stairs. The doors of houses aren't among
+//! them: one opens those by hand (`doors.rs`).
 //!
 //! The ground of a town is flat, so whatever lies above or below it lies beside it here, and a passage joins the two.
 //! Whoever walks over its line stands at its other end, and the time the way takes has gone by.
@@ -10,7 +11,7 @@ use crate::thing::SourceId;
 /// One way through, in one direction. The way back is another one.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Passage {
-    /// What it is: `into`, `out`, `elevator`, `stairs-up`, `stairs-down`, `ferry`, `indoors`, `outdoors`, `upstairs`,
+    /// What it is: `into`, `out`, `elevator`, `stairs-up`, `stairs-down`, `ferry`, `upstairs`,
     /// `downstairs`, `lookout`, `lookout-down`, `terrace`, `terrace-in`, or
     /// `outside` for the way out of a mountain that a whole town lies in.
     pub kind: &'static str,

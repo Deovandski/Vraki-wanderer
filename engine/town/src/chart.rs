@@ -78,9 +78,15 @@ impl Chart {
     }
 }
 
-/// The chart of a floor seen from above.
-pub(crate) fn of_plan(view: &str, base: &Thing, rooms: Vec<(String, Vec<V2>)>) -> Option<Chart> {
-    let corners = || rooms.iter().flat_map(|r| r.1.iter());
+/// The chart of a floor seen from above. `all` are the outlines on every floor of its building: one floor can have fewer
+/// rooms than the next.
+pub(crate) fn of_plan(
+    view: &str,
+    base: &Thing,
+    rooms: Vec<(String, Vec<V2>)>,
+    all: &[&Vec<V2>],
+) -> Option<Chart> {
+    let corners = || all.iter().flat_map(|r| r.iter());
     let low = corners().fold([f32::MAX; 2], |a, p| [a[0].min(p[0]), a[1].min(p[1])]);
     let high = corners().fold([f32::MIN; 2], |a, p| [a[0].max(p[0]), a[1].max(p[1])]);
     let half = [0, 1].map(|i| (high[i] - low[i]) / 2.0);
@@ -174,26 +180,29 @@ impl Town {
         let spot = |p: V2| chart.spot(p.map(f64::from));
         let middle = spot([u, v].map(|e| (e[0] + e[1]) / 2.0));
         let far = |p: &V2| (p[0] - middle[0]).hypot(p[1] - middle[1]);
-        let best = (0..STEPS)
-            .flat_map(|i| (0..STEPS).map(move |j| (i, j)))
-            .map(|(i, j)| [on(u, i), on(v, j)])
-            .filter(|p| inside(area, *p))
-            .map(spot)
-            // And not where a step to any side leads up the stairs or out of the door.
-            .filter(|p| {
-                let step = |n: u8| (f32::from(n) * std::f32::consts::FRAC_PI_4).sin_cos();
-                let around = |far: f32, n: u8| [p[0] + step(n).0 * far, p[1] + step(n).1 * far];
-                let mut steps = (0..8).flat_map(|n| [0.0, 0.7, 1.4].map(|far| around(far, n)));
-                room.holds(*p) && steps.all(|q| self.through(q).is_none() && !self.at_a_door(q))
-            })
-            // With nothing right before one's eyes.
-            .filter(|p| {
-                let way = [0, 1].map(|i| (middle[i] - p[i]) / far(p).max(0.1));
-                let ahead = |n: u8| [0, 1].map(|i| p[i] + way[i] * f32::from(n) * 0.5);
-                let clear = (1..8).all(|n| self.push_out(ahead(n), 0.1).is_none());
-                self.push_out(*p, 0.35).is_none() && clear
-            })
-            .max_by(|a, b| far(a).total_cmp(&far(b)))?;
+        let free = |steps: u8| {
+            (0..STEPS)
+                .flat_map(|i| (0..STEPS).map(move |j| (i, j)))
+                .map(|(i, j)| [on(u, i), on(v, j)])
+                .filter(|p| inside(area, *p))
+                .map(spot)
+                // And not where a step to any side leads up the stairs or out of the door.
+                .filter(|p| {
+                    let step = |n: u8| (f32::from(n) * std::f32::consts::FRAC_PI_4).sin_cos();
+                    let around = |far: f32, n: u8| [p[0] + step(n).0 * far, p[1] + step(n).1 * far];
+                    let mut steps = (0..8).flat_map(|n| [0.0, 0.7, 1.4].map(|far| around(far, n)));
+                    room.holds(*p) && steps.all(|q| self.through(q).is_none() && !self.at_a_door(q))
+                })
+                // With nothing right before one's eyes: 3.5 metres, and less in a small room.
+                .filter(|p| {
+                    let way = [0, 1].map(|i| (middle[i] - p[i]) / far(p).max(0.1));
+                    let ahead = |n: u8| [0, 1].map(|i| p[i] + way[i] * f32::from(n) * 0.5);
+                    let clear = (1..steps).all(|n| self.push_out(ahead(n), 0.1).is_none());
+                    self.push_out(*p, 0.35).is_none() && clear
+                })
+                .max_by(|a, b| far(a).total_cmp(&far(b)))
+        };
+        let best = [8, 5, 3, 1].into_iter().find_map(free)?;
         Some((best, (middle[0] - best[0]).atan2(best[1] - middle[1])))
     }
 }

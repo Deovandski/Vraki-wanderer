@@ -36,12 +36,14 @@ macro_rules! kinds {
 
 kinds! {
     Barrel "barrel" 0x8a5a34,
+    Basket "basket" 0xb98a4a,
     Bathtub "bathtub" 0xe8ecec,
     Bed "bed" 0x8f2436,
     Bench "bench" 0x7a4a2c,
     Blackboard "blackboard" 0x27382f,
     Bookshelf "bookshelf" 0x6b4028,
     Cabinet "cabinet" 0x7a4a2c,
+    Cauldron "cauldron" 0x3a3d44,
     Chair "chair" 0x7a4a2c,
     Chandelier "chandelier" 0xc9a15a,
     Chest "chest" 0x7a4a2c,
@@ -51,11 +53,13 @@ kinds! {
     Dartboard "dartboard" 0x27382f,
     Desk "desk" 0x7a4a2c,
     Door "door" 0x6b4028,
+    Easel "easel" 0x8a5a34,
     Fireplace "fireplace" 0x9aa0a8,
     Lamp "lamp" 0x5a4632,
     Mannequin "mannequin" 0x3a5fa8,
     Oven "oven" 0xb98a76,
     Painting "painting" 0xb98a4a,
+    Paper "paper" 0xf2eee2,
     Platform "platform" 0x7a4a2c,
     Rack "rack" 0x5a5f66,
     Rug "rug" 0xa8443f,
@@ -102,6 +106,8 @@ pub enum Look {
     Family,
     /// The mainland, in a dark sea (Vol2/3_1.png).
     WorldMap,
+    /// The rod that something hangs on, and nothing else.
+    Rod,
     /// A lamp on a longer rod: through a hole in the floor over it, up to the ceiling there. How long, in decimetres.
     LongRod(u8),
 }
@@ -207,7 +213,11 @@ pub(crate) fn piece(
         stand: Stand::Piece(Piece {
             kind,
             colour: p.colour.map_or([own[1], own[2], own[3]], |c| c.0),
-            look: Look::of(p, all),
+            // The pictures that these looks come from are of the castle's two floors.
+            look: match chart.view.as_str() {
+                "sanbi-castle-1" | "sanbi-castle-2" => Look::of(p, all),
+                _ => Look::Plain,
+            },
             up: p.up,
             over: p.over,
         }),

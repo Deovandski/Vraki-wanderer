@@ -18,7 +18,7 @@ fn walk(town: &Town, w: &mut Walker, way: &[(&str, [f64; 2])]) -> Result<(), Str
         loop {
             // Coming up, the next floor lies somewhere else.
             let here = town.pin(w.at).ok_or("it is nowhere")?;
-            let gone = here.view == *view && gap(w.at, to) < 0.12;
+            let gone = here.view == *view && gap(w.at, to) < 0.25;
             if gone {
                 break;
             }
@@ -161,4 +161,96 @@ fn whoever_asks_for_the_upper_floor_stands_at_the_head_of_the_stairs() {
         yaw.abs() < 0.1,
         "and looks away from them, to the north: {yaw}"
     );
+}
+
+/// The floors of a tower, from the ground up.
+const TOWERS: [[&str; 4]; 3] = [
+    [
+        "sanbi-castle-southwest",
+        "sanbi-castle-southwest-2",
+        "sanbi-castle-southwest-3",
+        "sanbi-castle-southwest-4",
+    ],
+    [
+        "sanbi-castle-south",
+        "sanbi-castle-south-2",
+        "sanbi-castle-south-3",
+        "sanbi-castle-south-4",
+    ],
+    [
+        "sanbi-castle-southeast",
+        "sanbi-castle-southeast-2",
+        "sanbi-castle-southeast-3",
+        "sanbi-castle-southeast-4",
+    ],
+];
+
+/// On the middle of the winding stairs, this many degrees from the east to the north around the tower.
+fn on_the_way(degrees: f64) -> [f64; 2] {
+    let (s, c) = degrees.to_radians().sin_cos();
+    [320.0 + 142.0 * c, 204.0 - 142.0 * s]
+}
+
+#[test]
+fn one_walks_up_the_winding_stairs_of_every_tower_and_down_again() {
+    let town = sanbi();
+    for floors in TOWERS {
+        let mut w = begin(&town, floors[0], [404.0, 300.0]);
+        let mut up: Vec<(&str, [f64; 2])> = vec![(floors[0], [424.0, 304.0])];
+        for n in 0..3 {
+            let first = if n == 0 { -34 } else { 16 };
+            if n > 0 {
+                up.extend([[300.0, 110.0], [400.0, 160.0], [432.0, 171.0]].map(|p| (floors[n], p)));
+            }
+            up.extend((first / 8..12).map(|k| (floors[n], on_the_way(f64::from(k * 8)))));
+            up.push((floors[n + 1], [286.0, 66.0]));
+        }
+        walk(&town, &mut w, &up).unwrap();
+        assert_eq!(w.up, 0.0, "{} at the top", floors[3]);
+        up.reverse();
+        up.push((floors[0], [404.0, 300.0]));
+        walk(&town, &mut w, &up).unwrap();
+        assert_eq!(w.up, 0.0, "{} on the ground", floors[0]);
+        assert_eq!(town.pin(w.at).unwrap().view, floors[0]);
+    }
+}
+
+#[test]
+fn one_climbs_out_to_the_walk_around_a_tower_only_beside_its_window() {
+    let town = sanbi();
+    for floors in TOWERS {
+        let spot = |at| {
+            let pin = town::Pin {
+                view: floors[3].into(),
+                room: None,
+                at,
+            };
+            town.unpin(&pin).unwrap()
+        };
+        let way = town.through(spot([283.0, 60.0])).unwrap();
+        assert_eq!(way.kind, "lookout");
+        assert!(town.height(way.to.0) > 9.0);
+        for free in [[286.0, 66.0], [300.0, 62.0], [283.0, 90.0]] {
+            assert_eq!(town.through(spot(free)), None, "{free:?}");
+        }
+    }
+}
+
+#[test]
+fn nobody_falls_down_a_tower() {
+    let town = sanbi();
+    for floors in TOWERS {
+        for view in floors.iter().skip(1) {
+            // Over the railing around the hole from the landing, and beside the foot of the next flight.
+            for (from, to) in [
+                ([380.0, 150.0], [430.0, 110.0]),
+                ([300.0, 110.0], [330.0, 60.0]),
+                ([400.0, 165.0], [440.0, 130.0]),
+            ] {
+                let mut w = begin(&town, view, from);
+                assert!(walk(&town, &mut w, &[(view, to)]).is_err(), "{view} {to:?}");
+                assert_eq!(town.pin(w.at).unwrap().view, *view, "{from:?} to {to:?}");
+            }
+        }
+    }
 }

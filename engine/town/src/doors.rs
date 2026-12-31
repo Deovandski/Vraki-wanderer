@@ -288,16 +288,16 @@ impl Town {
     }
 
     /// The same in a room, whose doors are in the way while they are shut.
-    pub(crate) fn push_out_of_a_room(&self, n: usize, p: V2, body: f32) -> Option<V2> {
+    pub(crate) fn push_out_of_a_room(&self, n: usize, p: V2, up: f32, body: f32) -> Option<V2> {
         let room: &Room = &self.rooms[n];
         if let Some(door) = self.around(p, body).filter(|d| d.room == n) {
             return door
                 .narrow(p, body)
-                .or_else(|| room.push_out_of_things(p, body));
+                .or_else(|| room.push_out_of_things(p, up, body));
         }
         let shut = |d: &&Door| d.room == n && matches!(d.way, Way::Leaf(_)) && !d.passable();
         let shut = self.doors.iter().filter(shut);
-        room.push_out(p, body)
+        room.push_out(p, up, body)
             .or_else(|| shut.into_iter().find_map(|d| d.solid().push_out(p, body)))
     }
 }

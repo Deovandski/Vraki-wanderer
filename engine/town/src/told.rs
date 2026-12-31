@@ -8,7 +8,7 @@
 
 use crate::chart::Chart;
 use crate::furniture::Look;
-use crate::geometry::{V2, inside, nearest_on};
+use crate::geometry::{V2, along as between, dot, gap, inside, length, middle, nearest_on, sub};
 use crate::insides::{Storey, To};
 use crate::models::{self, Shape, Standing};
 use crate::people::Person;
@@ -23,6 +23,8 @@ use std::sync::Arc;
 const OUTER: f32 = 0.3;
 /// How thick a wall is where no room is on its other side.
 const THICK: f32 = 0.28;
+/// From a ceiling up to the floor over it.
+pub const BETWEEN: f32 = 0.33;
 /// How far a frame stands out of its wall.
 const PROUD: f32 = 0.02;
 
@@ -123,6 +125,9 @@ pub struct Face {
     pub skirting: Option<(f32, [u8; 3])>,
     /// The hole in a wall.
     pub hole: Option<Hole>,
+    /// The corners of a piece of a floor or a ceiling that isn't an oblong, from its middle: the two in front from left to
+    /// right, and the two behind them from right to left.
+    pub corners: Option<[V2; 4]>,
 }
 
 /// How much of a model stands in a room.
@@ -160,46 +165,34 @@ pub struct Inner {
 
 /// One side of a room's outline, in metres on its floor.
 struct Edge {
-    /// Does it go to the back? Else it goes to the right.
-    deep: bool,
-    /// Where it lies across that, and from where to where it goes.
-    across: f32,
-    from: f32,
-    to: f32,
-    /// Which way its wall looks.
-    looks: To,
+    /// Where it begins, which way it goes, one metre long, and how long it is.
+    from: V2,
+    way: V2,
+    long: f32,
+    /// Which way its wall looks: into the room.
+    looks: V2,
 }
 
 impl Edge {
     fn all(area: &[V2]) -> Vec<Edge> {
         let sides = area.iter().zip(area.iter().cycle().skip(1));
         let edges = sides.filter_map(|(p, q)| {
-            let deep = (p[0] - q[0]).abs() < 0.05;
-            if !deep && (p[1] - q[1]).abs() > 0.05 {
+            let long = gap(*p, *q);
+            if long < 0.02 {
                 return None;
             }
-            let (across, a, b) = if deep {
-                (p[0], p[1], q[1])
+            let way = sub(*q, *p).map(|v| v / long);
+            let looks = [-way[1], way[0]];
+            let beside = [0, 1].map(|i| (p[i] + q[i]) / 2.0 + looks[i] * 0.02);
+            let looks = if inside(area, beside) {
+                looks
             } else {
-                (p[1], p[0], q[0])
-            };
-            let m = (a + b) / 2.0;
-            let beyond = if deep {
-                [across + 0.05, m]
-            } else {
-                [m, across + 0.05]
-            };
-            let looks = match (deep, inside(area, beyond)) {
-                (true, true) => To::Right,
-                (true, false) => To::Left,
-                (false, true) => To::Back,
-                (false, false) => To::Front,
+                looks.map(|v| -v)
             };
             Some(Edge {
-                deep,
-                across,
-                from: a.min(b),
-                to: a.max(b),
+                from: *p,
+                way,
+                long,
                 looks,
             })
         });
@@ -208,50 +201,151 @@ impl Edge {
 
     /// A spot this far along it and this far behind its wall's face.
     fn spot(&self, along: f32, behind: f32) -> V2 {
-        let [u, v] = self.looks.way();
-        if self.deep {
-            [self.across - u * behind, along]
-        } else {
-            [along, self.across - v * behind]
-        }
+        [0, 1].map(|i| self.from[i] + self.way[i] * along - self.looks[i] * behind)
     }
 
     /// How far along it something is, and how far behind its face.
     fn place(&self, m: V2) -> (f32, f32) {
-        let [u, v] = self.looks.way();
-        if self.deep {
-            (m[1], (self.across - m[0]) * u)
-        } else {
-            (m[0], (self.across - m[1]) * v)
-        }
+        let d = sub(m, self.from);
+        (dot(d, self.way), -dot(d, self.looks))
+    }
+
+    /// How far something along it reaches to the right and to the back, that is this wide and this deep.
+    fn reach(&self, wide: f32, deep: f32) -> V2 {
+        [0, 1].map(|i| (self.way[i].abs() * wide + self.looks[i].abs() * deep) / 2.0)
     }
 }
 
-/// An outline without the holes in it, in rectangles: the middle and the size of each.
-fn rectangles(area: &[V2], holes: &[Vec<V2>]) -> Vec<(V2, V2)> {
+/// Where a window or a door is in a round wall: its middle, and which way it looks.
+#[derive(Clone, Copy)]
+struct Niche {
+    at: V2,
+    looks: V2,
+}
+
+/// An outline with a straight piece in it for every window and every door that lies over a bend of a round wall. `wide`
+/// has where each of them is and how wide. One that lies in a straight wall changes nothing, and has no niche.
+fn straightened(area: &[V2], wide: &[(V2, f32)]) -> (Vec<V2>, Vec<Option<Niche>>) {
+    /// A bend this sharp is a corner, by how much of a metre one still goes on in the same way.
+    const SHARP: f32 = 0.85;
+    let mut area = area.to_vec();
+    let niches = wide.iter().map(|(at, wide)| {
+        let half = wide / 2.0;
+        let edges = Edge::all(&area);
+        let near = |e: &Edge| {
+            let (along, _) = e.place(*at);
+            gap(e.spot(along.clamp(0.0, e.long), 0.0), *at)
+        };
+        let k = (0..edges.len()).min_by(|a, b| near(&edges[*a]).total_cmp(&near(&edges[*b])))?;
+        let along = edges[k].place(*at).0;
+        if along >= half - 0.01 && along <= edges[k].long - half + 0.01 {
+            return None;
+        }
+        // The whole piece of round wall between two corners, or all around from the other side.
+        let count = edges.len();
+        let edge = |n: usize| &edges[n % count];
+        let goes_on = |n: usize| dot(edge(n).way, edge(n + 1).way) > SHARP;
+        let mut first = k + count;
+        while first > k + count.div_ceil(2) && goes_on(first - 1) {
+            first -= 1;
+        }
+        let mut last = k + count;
+        while last + 1 < first + count && goes_on(last) {
+            last += 1;
+        }
+        let mut wall: Vec<V2> = (first..=last).map(|n| edge(n).from).collect();
+        wall.push(edge(last).spot(edge(last).long, 0.0));
+        let before: f32 = (first..k + count).map(|n| edge(n).long).sum();
+        let long = length(&wall);
+        let on = |far: f32| {
+            let mut left = far.clamp(0.0, long);
+            for s in wall.windows(2) {
+                let piece = gap(s[0], s[1]);
+                if left <= piece {
+                    return between(s[0], s[1], left / piece);
+                }
+                left -= piece;
+            }
+            wall[wall.len() - 1]
+        };
+        // A little farther along the bends than straight across.
+        let mut ends = [0.0; 2];
+        let mut reach = half;
+        for _ in 0..8 {
+            let room = (long - 2.0 * reach).max(0.0);
+            let from = (before + along - reach).clamp(0.0, room);
+            ends = [from, from + 2.0 * reach];
+            reach *= 2.0 * half / gap(on(ends[0]), on(ends[1])).max(0.1);
+        }
+        // What lies before the straight piece, it, and what lies behind it.
+        let far: Vec<f32> = (1..=wall.len()).map(|n| length(&wall[..n])).collect();
+        let these = |holds: &dyn Fn(f32) -> bool| -> Vec<V2> {
+            let all = wall.iter().zip(&far).filter(|(_, far)| holds(**far));
+            all.map(|(p, _)| *p).collect()
+        };
+        let mut next = these(&|v| v < ends[0] - 0.01);
+        next.extend(ends.map(on));
+        next.extend(these(&|v| v > ends[1] + 0.01));
+        // The rest of the outline, after this wall.
+        next.extend((last + 2..first + count).map(|n| edge(n).from));
+        area = next;
+        let middle = between(on(ends[0]), on(ends[1]), 0.5);
+        let flat = Edge::all(&area).into_iter();
+        let flat = flat.min_by(|a, b| {
+            let far = |e: &Edge| gap(e.spot(e.long / 2.0, 0.0), middle);
+            far(a).total_cmp(&far(b))
+        })?;
+        Some(Niche {
+            at: middle,
+            looks: flat.looks,
+        })
+    });
+    let niches = niches.collect();
+    (area, niches)
+}
+
+/// An outline without the holes in it, in pieces with four corners. Each has its near and its far side across, from left
+/// to right and back.
+fn pieces(area: &[V2], holes: &[Vec<V2>]) -> Vec<[V2; 4]> {
     let holds = |p: V2| inside(area, p) && !holes.iter().any(|h| inside(h, p));
-    let lines = |i: usize| {
-        let mut all: Vec<f32> = area
-            .iter()
-            .chain(holes.iter().flatten())
-            .map(|p| p[i])
-            .collect();
-        all.sort_by(f32::total_cmp);
-        all.dedup_by(|a, b| (*a - *b).abs() < 0.01);
-        all
+    let sides = |a: &[V2]| -> Vec<[V2; 2]> {
+        let next = a.iter().cycle().skip(1);
+        a.iter().zip(next).map(|(p, q)| [*p, *q]).collect()
     };
-    let (xs, zs) = (lines(0), lines(1));
-    let mut found: Vec<(V2, V2)> = vec![];
-    for z in zs.windows(2) {
+    let outer = sides(area);
+    let inner: Vec<[V2; 2]> = holes.iter().flat_map(|h| sides(h)).collect();
+    let mut lines: Vec<f32> = outer.iter().chain(&inner).map(|s| s[0][1]).collect();
+    // And where the edge of a hole meets the wall.
+    for (a, b) in outer.iter().flat_map(|a| inner.iter().map(move |b| (a, b))) {
+        let (d, e) = (sub(a[1], a[0]), sub(b[1], b[0]));
+        let cross = d[0] * e[1] - d[1] * e[0];
+        let from = sub(b[0], a[0]);
+        let t = (from[0] * e[1] - from[1] * e[0]) / cross;
+        let u = (from[0] * d[1] - from[1] * d[0]) / cross;
+        if cross.abs() > 1e-6 && (0.0..=1.0).contains(&t) && (0.0..=1.0).contains(&u) {
+            lines.push(a[0][1] + d[1] * t);
+        }
+    }
+    lines.sort_by(f32::total_cmp);
+    lines.dedup_by(|a, b| (*a - *b).abs() < 0.01);
+    let mut found = vec![];
+    for z in lines.windows(2) {
         let v = (z[0] + z[1]) / 2.0;
-        let mut begin = None;
-        for (k, x) in xs.iter().enumerate() {
-            let next = xs.get(k + 1);
-            let within = next.is_some_and(|n| holds([(x + n) / 2.0, v]));
-            if within {
-                begin.get_or_insert(*x);
-            } else if let Some(from) = begin.take() {
-                found.push(([(from + x) / 2.0, v], [x - from, z[1] - z[0]]));
+        let all = outer.iter().chain(&inner);
+        let over = all.filter(|s| (s[0][1] > v) != (s[1][1] > v));
+        let at = |s: &[V2; 2], z: f32| {
+            let t = (z - s[0][1]) / (s[1][1] - s[0][1]);
+            s[0][0] + (s[1][0] - s[0][0]) * t.clamp(0.0, 1.0)
+        };
+        let mut across: Vec<[f32; 3]> = over.map(|s| [v, z[0], z[1]].map(|z| at(s, z))).collect();
+        across.sort_by(|a, b| a[0].total_cmp(&b[0]));
+        let mut begin: Option<[f32; 3]> = None;
+        for (k, a) in across.iter().enumerate() {
+            let next = across.get(k + 1);
+            if next.is_some_and(|n| holds([(a[0] + n[0]) / 2.0, v])) {
+                begin.get_or_insert(*a);
+            } else if let Some(b) = begin.take() {
+                found.push([[b[1], z[0]], [a[1], z[0]], [a[2], z[1]], [b[2], z[1]]]);
             }
         }
     }
@@ -323,9 +417,21 @@ pub(crate) fn shell(
             chart.unit[i].map_or(0.0, |unit| far * unit)
         })
     };
+    let mut niches: Vec<(&str, Niche)> = vec![];
     let areas: Vec<Vec<V2>> = rooms
         .iter()
-        .map(|c| c.area.iter().map(|p| place(*p)).collect())
+        .map(|c| {
+            let area: Vec<V2> = c.area.iter().map(|p| place(*p)).collect();
+            let outer = |o: &&Opening| o.rooms.len() == 1 && o.rooms[0] == c.id;
+            let own: Vec<&Opening> = things.openings.iter().filter(outer).collect();
+            let wide = own
+                .iter()
+                .map(|o| (place(o.at.map(|v| v as f32)), o.size[0]));
+            let (area, found) = straightened(&area, &wide.collect::<Vec<_>>());
+            let found = own.iter().zip(found);
+            niches.extend(found.filter_map(|(o, n)| Some((o.id.as_str(), n?))));
+            area
+        })
         .collect();
     let mut sources: Vec<(String, SourceId)> = vec![];
     for skin in &things.surfaces {
@@ -346,15 +452,30 @@ pub(crate) fn shell(
         let high = of("ceiling").and_then(|s| s.high).unwrap_or(s.base.high);
         let mut level = |part: Part, skin: Option<&Skin>| {
             let Some(skin) = skin else { return };
-            let n = s.face(Face {
+            let face = Face {
                 part,
                 coat: Coat::of(skin),
                 skirting: None,
                 hole: None,
-            });
+                corners: None,
+            };
+            let n = s.face(face);
             let own = lies(skin).unwrap_or(s.base.source);
             let holes = if part == Part::Floor { &open } else { &above };
-            for (m, [w, d]) in rectangles(area, holes) {
+            for q in pieces(area, holes) {
+                let m = middle(&q);
+                let far = |i: usize| {
+                    let all = q.iter().map(|p| p[i]);
+                    all.fold([f32::MAX, f32::MIN], |a, v| [a[0].min(v), a[1].max(v)])
+                };
+                let [w, d] = [far(0), far(1)].map(|e| e[1] - e[0]);
+                let straight = (q[0][0] - q[3][0]).abs().max((q[1][0] - q[2][0]).abs()) < 0.005;
+                let n = if straight {
+                    n
+                } else {
+                    let corners = Some(q.map(|p| sub(p, m)));
+                    s.face(Face { corners, ..face })
+                };
                 s.stand_of(Stand::Face(n), m, [w, d, high], To::Front, own);
             }
         };
@@ -367,18 +488,18 @@ pub(crate) fn shell(
             coat: Coat::of(walls),
             skirting: of("skirting").map(|k| (k.high.unwrap_or(0.1), k.colour.0)),
             hole: None,
+            corners: None,
         };
         let closed = s.face(plain);
-        let rim = above.iter().filter(|h| inside(area, h[0]));
+        let rim = above.iter().filter(|h| inside(area, middle(h)));
         for e in rim.flat_map(|h| Edge::all(h)) {
             let n = s.face(Face {
                 part: Part::Rim,
                 skirting: None,
                 ..plain
             });
-            let m = e.spot((e.from + e.to) / 2.0, 0.0);
-            let size = [e.to - e.from, 0.0, high];
-            s.stand_of(Stand::Face(n), m, size, e.looks, own);
+            let m = e.spot(e.long / 2.0, 0.0);
+            s.stand_to(Stand::Face(n), m, [e.long, 0.0, high], e.looks, own);
         }
         for e in Edge::all(area) {
             // The wall is as thick as the way to the next room, half of it for each.
@@ -387,23 +508,37 @@ pub(crate) fn shell(
                 .filter(|a| *a != area)
                 .flat_map(|a| Edge::all(a));
             let far = next
-                .filter(|o| o.deep == e.deep && o.from < e.to - 0.05 && o.to > e.from + 0.05)
-                .map(|o| e.place(o.spot(o.from, 0.0)).1)
+                .filter(|o| dot(o.looks, e.looks) < -0.99)
+                .filter(|o| {
+                    let ends = [0.0, o.long].map(|v| e.place(o.spot(v, 0.0)).0);
+                    ends[0].min(ends[1]) < e.long - 0.05 && ends[0].max(ends[1]) > 0.05
+                })
+                .map(|o| e.place(o.from).1)
                 .filter(|far| (0.05..2.0).contains(far))
                 .fold(f32::MAX, f32::min);
             let thick = (far / 2.0).min(THICK);
+            // Under a hole that reaches over the wall it goes on up to the floor there.
+            let over = e.spot(e.long / 2.0, -0.01);
+            let high = if above.iter().any(|h| inside(h, over)) {
+                high + BETWEEN
+            } else {
+                high
+            };
             let mut holes: Vec<(f32, f32, &Opening)> = things
                 .openings
                 .iter()
                 .filter(|o| o.rooms.contains(&c.id))
                 .filter_map(|o| {
-                    let (along, behind) = e.place(place(o.at.map(|v| v as f32)));
-                    let here = along > e.from && along < e.to && (-0.1..1.0).contains(&behind);
-                    here.then_some((along, behind, o))
+                    let niche = niches.iter().find(|(id, _)| *id == o.id).map(|n| n.1);
+                    let at = niche.map_or_else(|| place(o.at.map(|v| v as f32)), |n| n.at);
+                    let (along, behind) = e.place(at);
+                    let here = along > 0.0 && along < e.long && (-0.1..1.0).contains(&behind);
+                    let its = niche.is_none_or(|n| dot(n.looks, e.looks) > 0.999);
+                    (here && its).then_some((along, behind, o))
                 })
                 .collect();
             holes.sort_by(|a, b| a.0.total_cmp(&b.0));
-            let mut at = e.from;
+            let mut at = 0.0;
             for (along, behind, o) in holes {
                 let half = o.size[0] / 2.0;
                 let outer = o.rooms.len() < 2;
@@ -428,20 +563,21 @@ pub(crate) fn shell(
                 } else {
                     Stand::Wall(n)
                 };
-                s.stand_of(stand, m, [2.0 * half, thick, high], e.looks, own);
+                s.stand_to(stand, m, [2.0 * half, thick, high], e.looks, own);
                 if door {
-                    let reach = e.looks.reach(2.0 * half, 2.6);
+                    let reach = e.reach(2.0 * half, 2.6);
                     s.keep_free(e.spot(along, -1.3), reach);
                 }
                 if door && outer && o.door.is_some() {
-                    out.push((e.looks.back(), e.spot(along, 0.0)));
+                    out.push((To::nearest(e.looks.map(|v| -v)), e.spot(along, 0.0)));
                 }
             }
-            s.closed(&e, [at, e.to], [thick, high], closed, own);
+            s.closed(&e, [at, e.long], [thick, high], closed, own);
         }
     }
     for o in &things.openings {
-        fit(r, s, o, view, chart, floor);
+        let niche = niches.iter().find(|(id, _)| *id == o.id).map(|n| n.1);
+        fit(r, s, o, view, (chart, niche), floor);
     }
     for p in &things.posts {
         let turn = s.base.turn + p.faces.to_radians();
@@ -468,17 +604,24 @@ impl Storey {
         face: u16,
         source: SourceId,
     ) {
-        if to - from > 0.01 {
+        if to - from > 0.001 {
             let m = e.spot((from + to) / 2.0, thick / 2.0);
             let size = [to - from, thick, high];
-            self.stand_of(Stand::Wall(face), m, size, e.looks, source);
-            self.keep_free(m, e.looks.reach(to - from, thick));
+            self.stand_to(Stand::Wall(face), m, size, e.looks, source);
+            self.keep_free(m, e.reach(to - from, thick));
         }
     }
 }
 
 /// Puts the model of a window or a door into its hole.
-fn fit(r: &mut Raising<'_>, s: &mut Storey, o: &Opening, view: &str, chart: &Chart, floor: &str) {
+fn fit(
+    r: &mut Raising<'_>,
+    s: &mut Storey,
+    o: &Opening,
+    view: &str,
+    (chart, niche): (&Chart, Option<Niche>),
+    floor: &str,
+) {
     let Some((n, _)) = model(r, &o.kind, &o.model) else {
         return;
     };
@@ -486,8 +629,10 @@ fn fit(r: &mut Raising<'_>, s: &mut Storey, o: &Opening, view: &str, chart: &Cha
     let label = (o.id.as_str(), format!("{}, {floor}", o.kind));
     let rule = "how far it stands out of its wall, and that one opens it by hand";
     let own = source(r, label, origin, view, rule);
-    let turn = chart.turn + o.faces.to_radians();
-    let [x, z] = chart.spot(o.at);
+    let (turn, [x, z]) = match niche {
+        Some(n) => (s.yaw(n.looks), s.at(n.at)),
+        None => (chart.turn + o.faces.to_radians(), chart.spot(o.at)),
+    };
     let (inner, door) = (o.rooms.len() > 1, o.kind == "door");
     // On the inside of an outer wall its front is flush with the wall.
     let back = if inner { 0.0 } else { o.size[2] / 2.0 - PROUD };
@@ -539,7 +684,13 @@ pub(crate) fn hang(r: &Raising<'_>, t: &mut Thing, placed: &Placed, view: &str) 
 }
 
 /// Stands up a thing of the Atlas that has a model, as it is. Says whether there is one.
-pub(crate) fn stand(r: &mut Raising<'_>, s: &mut Storey, placed: &Placed, piece: &Thing) -> bool {
+pub(crate) fn stand(
+    r: &mut Raising<'_>,
+    s: &mut Storey,
+    placed: &Placed,
+    piece: &Thing,
+    view: &str,
+) -> bool {
     let id = placed.model.as_deref();
     let Some((n, shape)) = id.and_then(|id| model(r, &placed.kind, id)) else {
         return false;
@@ -557,6 +708,29 @@ pub(crate) fn stand(r: &mut Raising<'_>, s: &mut Storey, placed: &Placed, piece:
         s.lay(t, &[]);
         s.steps.extend(bodies);
         return true;
+    }
+    // A lamp over one's head hangs from the ceiling. The Atlas has the lamp alone.
+    let hangs = placed.kind == "lamp" && placed.up > 1.8;
+    if let (true, Some(size), Stand::Piece(lamp)) = (hangs, placed.size, piece.stand) {
+        let room = placed.room.as_deref().unwrap_or_default();
+        let things = r.country.things.get(view);
+        let ceiling = things.and_then(|t| t.surface(room, "ceiling")?.high);
+        let foot = placed.up + size[1];
+        s.lay(
+            Thing {
+                stand: Stand::Piece(crate::Piece {
+                    look: Look::Rod,
+                    up: foot,
+                    colour: [0x4a, 0x38, 0x30],
+                    ..lamp
+                }),
+                w: 0.03,
+                d: 0.03,
+                high: (ceiling.unwrap_or(s.base.high) - foot).max(0.0),
+                ..*piece
+            },
+            &[],
+        );
     }
     let low = |b: &Step| placed.up + b.up[0] < crate::furniture::HEAD;
     let bodies = bodies.iter().filter(|b| !placed.over && low(b));

@@ -105,5 +105,5 @@ pub use stings::Sting;
 pub use thing::{
     Bay, Building, Finish, Furniture, Lot, Roof, Source, SourceId, Sprite, Stand, Thing, Wall,
 };
-pub use told::{Coat, Face, Fit, Hole, Inner, Leaf, Made, Part, Print};
+pub use told::{BETWEEN, Coat, Face, Fit, Hole, Inner, Leaf, Made, Part, Print};
 pub use wells::{Step, Well};

@@ -151,26 +151,36 @@
   {
    "id": "winga-quil",
    "file": "made/winga-quil.mp3",
-   "says": "A Winga calls \u201cQuil!\u201d, as in volume 1",
+   "says": "A Winga calls “Quil!”, as in volume 1",
    "plays": ["voices/winga/shriek"],
-   "made": "code",
-   "by": "Claude, in code (tools/sounds.ts)",
-   "source": "https://github.com/Deovandski/Vraki-wanderer/blob/main/tools/sounds.ts",
-   "license": "MIT",
-   "license_url": "https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE",
-   "takes": [[0.08, 0.293], [0.453, 0.287], [0.821, 0.308], [1.209, 0.327]]
+   "made": "recording",
+   "name": "Macaw Parrot screaming in a park",
+   "by": "felix.blume",
+   "source": "https://freesound.org/s/504988/",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "through": "starcup, sounds of its parrot (CC0 1.0)",
+   "through_url": "https://github.com/teamstarcup/starcup/tree/main/Resources/Audio/_starcup/Animals/Parrot",
+   "changes": "Five short cries, slower, deeper and shaped to say “Quil!”",
+   "from": ["parrot_ask1.ogg", "parrot_ask2.ogg", "parrot_exclaim1.ogg", "parrot_exclaim2.ogg", "parrot_say1.ogg"],
+   "takes": [[0.08, 0.344], [0.504, 0.303], [0.887, 0.295], [1.262, 0.341], [1.683, 0.389]]
   },
   {
    "id": "winga-squawk",
    "file": "made/winga-squawk.mp3",
    "says": "A Winga squawks like a macaw",
    "plays": ["voices/winga/shriek"],
-   "made": "code",
-   "by": "Claude, in code (tools/sounds.ts)",
-   "source": "https://github.com/Deovandski/Vraki-wanderer/blob/main/tools/sounds.ts",
-   "license": "MIT",
-   "license_url": "https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE",
-   "takes": [[0.08, 0.486], [0.646, 0.538], [1.263, 0.561]]
+   "made": "recording",
+   "name": "Parrot crying, wings flapping close to microphone, a voice and a circulating murmur",
+   "by": "felix.blume",
+   "source": "https://freesound.org/s/638707/",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "through": "starcup, sounds of its parrot (CC0 1.0)",
+   "through_url": "https://github.com/teamstarcup/starcup/tree/main/Resources/Audio/_starcup/Animals/Parrot",
+   "changes": "Three hoarse cries, slower, deeper and with softer ends",
+   "from": ["parrot_scream1.ogg", "parrot_scream2.ogg", "parrot_scream3.ogg"],
+   "takes": [[0.08, 0.89], [1.05, 0.587], [1.717, 0.802]]
   },
   {
    "id": "winga-flap",
@@ -199,14 +209,19 @@
   {
    "id": "bem-te-vi",
    "file": "made/bem-te-vi.mp3",
-   "says": "A bird that calls like a bem-te-vi, the great kiskadee",
-   "plays": ["voices/winga/chirp"],
-   "made": "code",
-   "by": "Claude, in code (tools/sounds.ts)",
-   "source": "https://github.com/Deovandski/Vraki-wanderer/blob/main/tools/sounds.ts",
-   "license": "MIT",
-   "license_url": "https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE",
-   "takes": [[0.08, 0.681], [0.841, 0.709], [1.63, 0.692]]
+   "says": "The call of a Benti: a bem-te-vi, the great kiskadee",
+   "plays": [],
+   "made": "recording",
+   "name": "Great Kiskadee (Pitangus sulphuratus), sound 1842923",
+   "by": "German Leonel Sarmiento Cruz",
+   "source": "https://www.inaturalist.org/observations/347695472",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "through": "OpenRCsimulator, field recordings",
+   "through_url": "https://github.com/bultodepapas/OpenRCsimulator/tree/main/app/assets/audio/field-recordings",
+   "changes": "Cut to two calls, without the insects and the low hum",
+   "from": ["great-kiskadee-inat-1842923.ogg"],
+   "takes": [[0.08, 1.08], [1.24, 1.06]]
   },
   {
    "id": "bird-song",
@@ -433,7 +448,7 @@
   {"cue": "winga/flap", "sounds": ["winga-flap"], "gain": 0.3, "near": 6, "far": 45},
   {"cue": "big-winga/flap", "sounds": ["big-winga-flap"], "gain": 0.6, "near": 8, "far": 60},
   {"cue": "rush", "sounds": ["wind"], "gain": 0.8, "near": 1, "far": 1},
-  {"cue": "bem-te-vi", "sounds": ["bem-te-vi"], "gain": 0.36, "near": 18, "far": 90},
+  {"cue": "benti/call", "sounds": ["bem-te-vi"], "gain": 0.42, "near": 18, "far": 90},
   {"cue": "bird/song", "sounds": ["bird-song"], "gain": 0.26, "near": 16, "far": 80},
   {"cue": "bird/chirp", "sounds": ["bird-chirp"], "gain": 0.2, "near": 12, "far": 60},
   {"cue": "crickets", "sounds": ["crickets"], "gain": 0.12, "near": 1, "far": 1},
@@ -452,7 +467,7 @@
   {"cue": "door/shut", "sounds": ["door-shut"], "gain": 0.45, "near": 4, "far": 30}
  ],
  "wild": [
-  {"cue": "bem-te-vi", "on": ["woods", "green", "town"], "hours": [5, 19], "every": 22},
+  {"cue": "benti/call", "on": ["woods", "green", "town"], "hours": [5, 19], "every": 22},
   {"cue": "bird/song", "on": ["woods", "green"], "hours": [4.5, 20], "every": 11},
   {"cue": "bird/chirp", "on": ["woods", "green", "town"], "hours": [5, 19.5], "every": 30}
  ]

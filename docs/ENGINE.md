@@ -486,12 +486,12 @@ N goes to the middle of the next season. To look at one season whatever the day 
 - **Behind a building** a sound is quieter and duller (`behind.rs`). It takes the shortest way around the houses or over their roofs, and the longer that is than the straight one, the more is lost. So nothing jumps at a corner, houses that stand wall to wall are one wall, and from high up nothing is between. `town/src/covers.rs` says what is as high and as thick as a house. Rain, wind and the birds that nobody sees come from all around, and stay as they are. A sound takes some millionths of a second.
 - **Feet and hooves** go by the ground under them: stone, earth, grass, sand, snow, boards or shallow water (`around.rs`). One's own steps are those that `walk` counts, so they follow the pace. Hooves go by the speed of the wagon.
 - **Whoever rides** hears the Egua and the wheels of their own wagon, or the water along their boat (`ride.rs`), and no steps.
-- **Wingas** beat their wings where one sees them, and call "Quil!" as in volume 1.
-- **Birds that nobody sees** are the lines in `wild`: near which ground, from when to when, and how often. The bem-te-vi is one of them. Rain and snow silence them, and at night there are crickets.
+- **Wingas** beat their wings where one sees them, and call "Quil!" as in volume 1, with the voices of real parrots.
+- **Birds that nobody sees** are the lines in `wild`: near which ground, from when to when, and how often. A Benti's call, the bem-te-vi, is one of them for as long as no Benti is in hearing: `Callers` in `calls.rs` takes those whom one can see, and then one of them calls from its own spot. Rain and snow silence them, and at night there are crickets.
 - **Calls take turns** (`calls.rs`): in every five seconds one Winga or one bird calls, or nobody. So two never call at once, and there is quiet between them. In a street of Sanbi that makes about 9 calls a minute, and more in the woods. Before, it was 55, which was too much for Deovandski.
 - **Nothing is thrown by the clock.** Which bird calls in which second goes by the name of the town and that second, as everything that moves here ([decision 4](decisions/04-names-not-dice.md)).
 
-All 32 files are 791 KB, and nobody loads one before hearing it. `npm run sounds` makes them again. L turns the sound off, and the menu has the volume.
+All 32 files are 798 KB, and nobody loads one before hearing it. `npm run sounds` makes them again. L turns the sound off, and the menu has the volume.
 
 [Decision 19](decisions/19-what-one-hears.md) says why most of it is made in code.
 

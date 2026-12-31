@@ -1,5 +1,6 @@
 //! What moves through a town: Eguas and their wagons, Wingas, and other people's feet.
 
+use crate::calls::Callers;
 use crate::{Listening, tread};
 use town::{Animal, Beast, Kind, Person, V2};
 
@@ -28,10 +29,10 @@ fn passed(a: f32, b: f32, beats: f32) -> Option<(f32, i64)> {
 }
 
 impl Listening<'_> {
-    /// Everybody in the street who is near. Gives the Wingas in the air, who may call.
-    pub(crate) fn moving(&mut self, ground: &impl Fn(V2) -> Kind) -> Vec<Beast> {
+    /// Everybody in the street who is near. Gives those who may call.
+    pub(crate) fn moving(&mut self, ground: &impl Fn(V2) -> Kind) -> Callers {
         let Some(at) = self.who.street else {
-            return vec![];
+            return Callers::default();
         };
         let (moment, town) = (self.now, self.town);
         let beasts = |t: f64| town.animals_now(at, WINGAS, moment.at(t));
@@ -57,7 +58,9 @@ impl Listening<'_> {
             self.flap(b, &later);
         }
         self.others(at, ground);
-        wingas
+        // Bentis go here as soon as they live in the towns: `near(&now, benti, 90.0)`.
+        let bentis = vec![];
+        Callers { wingas, bentis }
     }
 
     /// The same one a moment later, and how much of the time between its beat needs.

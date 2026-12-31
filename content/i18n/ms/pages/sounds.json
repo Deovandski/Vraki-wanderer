@@ -3,6 +3,10 @@
   "en": "A great waterfall",
   "t": "Air terjun yang besar"
  },
+ "0a840cd75eed": {
+  "en": "The call of a Benti: a bem-te-vi, the great kiskadee",
+  "t": "Bunyi seekor Benti: bem-te-vi, iaitu kiskadee besar"
+ },
  "0a858c95bc97": {
   "en": "Rain",
   "t": "Hujan"
@@ -75,6 +79,10 @@
   "en": "A fountain",
   "t": "Air pancut"
  },
+ "76eccb5b8ac1": {
+  "en": "Claude wrote these as code: hits, tones and noise, and no recording behind them. The code is <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/tools/sounds.ts\">tools/sounds.ts</a>, under the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT license</a>.",
+  "t": "Claude menulis semua ini sebagai kod: ketukan, nada dan hingar, tanpa sebarang rakaman di belakangnya. Kodnya ialah <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/tools/sounds.ts\">tools/sounds.ts</a>, di bawah <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">lesen MIT</a>."
+ },
  "808bd5917e11": {
   "en": "Every sound that one hears in Vraki, one by one. All of them may be used for free, also in something that is sold.",
   "t": "Setiap bunyi yang kedengaran di Vraki, satu demi satu. Semuanya boleh digunakan secara percuma, termasuk dalam sesuatu yang dijual."
@@ -86,10 +94,6 @@
  "83112fc101cf": {
   "en": "Sweet Stings around their nest",
   "t": "Sweet Sting di sekeliling sarangnya"
- },
- "9b11eb0d254b": {
-  "en": "A bird that calls like a bem-te-vi, the great kiskadee",
-  "t": "Burung yang berbunyi seperti bem-te-vi, iaitu kiskadee besar"
  },
  "9d28f2651d5e": {
   "en": "A step in snow",
@@ -130,10 +134,6 @@
  "d2245fb8e63c": {
   "en": "A step on bare earth",
   "t": "Langkah di atas tanah"
- },
- "d5d2d003a841": {
-  "en": "Claude wrote these as code: hits, tones and noise, and no recording behind them. What a Winga says is from volume 1 of the novels. The code is <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/tools/sounds.ts\">tools/sounds.ts</a>, under the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT license</a>.",
-  "t": "Claude menulis semua ini sebagai kod: ketukan, nada dan hingar, tanpa sebarang rakaman di belakangnya. Apa yang dilaungkan Winga datang daripada jilid 1 novel. Kodnya ialah <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/tools/sounds.ts\">tools/sounds.ts</a>, di bawah <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">lesen MIT</a>."
  },
  "defb47ff9c22": {
   "en": "The wings of a Winga",

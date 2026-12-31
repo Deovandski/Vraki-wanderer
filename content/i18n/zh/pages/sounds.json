@@ -3,6 +3,10 @@
   "en": "A great waterfall",
   "t": "大瀑布"
  },
+ "0a840cd75eed": {
+  "en": "The call of a Benti: a bem-te-vi, the great kiskadee",
+  "t": "本蒂的叫声：bem-te-vi（大食蝇霸鹟）"
+ },
  "0a858c95bc97": {
   "en": "Rain",
   "t": "雨声"
@@ -75,6 +79,10 @@
   "en": "A fountain",
   "t": "喷泉"
  },
+ "76eccb5b8ac1": {
+  "en": "Claude wrote these as code: hits, tones and noise, and no recording behind them. The code is <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/tools/sounds.ts\">tools/sounds.ts</a>, under the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT license</a>.",
+  "t": "这些是 Claude 用代码写成的：敲击声、音调和噪声，背后没有任何录音。代码是 <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/tools/sounds.ts\">tools/sounds.ts</a>，采用 <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT 许可证</a>。"
+ },
  "808bd5917e11": {
   "en": "Every sound that one hears in Vraki, one by one. All of them may be used for free, also in something that is sold.",
   "t": "在弗拉基能听到的每一个声音，逐个列出。全部可以免费使用，用在出售的作品里也可以。"
@@ -86,10 +94,6 @@
  "83112fc101cf": {
   "en": "Sweet Stings around their nest",
   "t": "斯威特斯廷绕着巢飞"
- },
- "9b11eb0d254b": {
-  "en": "A bird that calls like a bem-te-vi, the great kiskadee",
-  "t": "一只叫声像 bem-te-vi（大食蝇霸鹟）的鸟"
  },
  "9d28f2651d5e": {
   "en": "A step in snow",
@@ -130,10 +134,6 @@
  "d2245fb8e63c": {
   "en": "A step on bare earth",
   "t": "踩在泥土上的脚步"
- },
- "d5d2d003a841": {
-  "en": "Claude wrote these as code: hits, tones and noise, and no recording behind them. What a Winga says is from volume 1 of the novels. The code is <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/tools/sounds.ts\">tools/sounds.ts</a>, under the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT license</a>.",
-  "t": "这些是 Claude 用代码写成的：敲击声、音调和噪声，背后没有任何录音。温加的叫声出自小说第1卷。代码是 <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/tools/sounds.ts\">tools/sounds.ts</a>，采用 <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT 许可证</a>。"
  },
  "defb47ff9c22": {
   "en": "The wings of a Winga",

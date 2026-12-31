@@ -3,6 +3,10 @@
   "en": "A great waterfall",
   "t": "น้ำตกใหญ่"
  },
+ "0a840cd75eed": {
+  "en": "The call of a Benti: a bem-te-vi, the great kiskadee",
+  "t": "เสียงร้องของเบนติ: เบงเตวี หรือนกคิสคาดีใหญ่"
+ },
  "0a858c95bc97": {
   "en": "Rain",
   "t": "ฝน"
@@ -75,6 +79,10 @@
   "en": "A fountain",
   "t": "น้ำพุ"
  },
+ "76eccb5b8ac1": {
+  "en": "Claude wrote these as code: hits, tones and noise, and no recording behind them. The code is <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/tools/sounds.ts\">tools/sounds.ts</a>, under the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT license</a>.",
+  "t": "Claude เขียนเสียงเหล่านี้เป็นโค้ด คือเสียงกระทบ เสียงโทน และเสียงซ่า โดยไม่มีเสียงบันทึกอยู่เบื้องหลัง โค้ดคือ <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/tools/sounds.ts\">tools/sounds.ts</a> ภายใต้ <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">สัญญาอนุญาต MIT</a>"
+ },
  "808bd5917e11": {
   "en": "Every sound that one hears in Vraki, one by one. All of them may be used for free, also in something that is sold.",
   "t": "ทุกเสียงที่ได้ยินในวรากี ทีละเสียง ทั้งหมดใช้ได้ฟรี แม้ในสิ่งที่นำไปขาย"
@@ -86,10 +94,6 @@
  "83112fc101cf": {
   "en": "Sweet Stings around their nest",
   "t": "สวีตสติงรอบรังของมัน"
- },
- "9b11eb0d254b": {
-  "en": "A bird that calls like a bem-te-vi, the great kiskadee",
-  "t": "นกที่ร้องเหมือนเบงเตวี หรือนกคิสคาดีใหญ่"
  },
  "9d28f2651d5e": {
   "en": "A step in snow",
@@ -130,10 +134,6 @@
  "d2245fb8e63c": {
   "en": "A step on bare earth",
   "t": "ก้าวบนดิน"
- },
- "d5d2d003a841": {
-  "en": "Claude wrote these as code: hits, tones and noise, and no recording behind them. What a Winga says is from volume 1 of the novels. The code is <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/tools/sounds.ts\">tools/sounds.ts</a>, under the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT license</a>.",
-  "t": "Claude เขียนเสียงเหล่านี้เป็นโค้ด คือเสียงกระทบ เสียงโทน และเสียงซ่า โดยไม่มีเสียงบันทึกอยู่เบื้องหลัง เสียงร้องของวิงกามาจากนิยายเล่ม 1 โค้ดคือ <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/tools/sounds.ts\">tools/sounds.ts</a> ภายใต้ <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">สัญญาอนุญาต MIT</a>"
  },
  "defb47ff9c22": {
   "en": "The wings of a Winga",

@@ -84,6 +84,7 @@ impl Soft {
     fn sky_and_ground(&mut self, scene: &Scene, camera: &Camera, light: &Light) {
         let (ahead, right) = camera.ways();
         let ground = &scene.town.ground;
+        let over = camera.eye[1] - scene.ground(camera);
         let half = Camera::HALF;
         for line in 0..LINES {
             let y = 1.0 - (line as f32 + 0.5) / LINES as f32 * 2.0;
@@ -105,7 +106,7 @@ impl Soft {
                 }
                 continue;
             }
-            let deep = camera.eye[1] / down;
+            let deep = over / down;
             let faded = fade(deep, camera.far);
             for x in 0..self.width {
                 let side =

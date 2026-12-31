@@ -335,7 +335,13 @@ fn build(mut b: Bench<'_>, t: &Thing, p: Piece) {
             );
             b.block([0.0, d - 0.08], [w, 0.08], [0.0, high + 0.35], c);
         }
-        Kind::Chandelier => novels::round_lamp(&mut b, w.min(d), high),
+        Kind::Chandelier => {
+            let rod = match p.look {
+                town::Look::LongRod(long) => f32::from(long) / 10.0,
+                _ => 0.6,
+            };
+            novels::round_lamp(&mut b, w.min(d), high, rod);
+        }
         Kind::Lamp => {
             b.block([0.0; 2], [w, d], [0.0, 0.06], c);
             b.block([0.0; 2], [0.035, 0.035], [0.06, high * 0.72], c);

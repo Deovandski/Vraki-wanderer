@@ -36,6 +36,7 @@ mod shops;
 mod sights;
 mod taverns;
 mod textures;
+mod told;
 mod trades;
 mod vraki;
 mod works;

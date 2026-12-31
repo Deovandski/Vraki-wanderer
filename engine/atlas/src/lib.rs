@@ -34,7 +34,10 @@ pub use folk::{
 pub use houses::{Habits, Houses, Where};
 pub use layout::{Exit, Frame, Layout, Origin, Part, Roads, Shape, Space, Spot, Surface, Told};
 pub use looks::{Look, Looks, Quarters};
-pub use models::{Body, Corner, Index, Light, Listed, Model, Placed, Row, Rows, Things, Word};
+pub use models::{
+    Below, Body, Corner, Gap, Index, Light, Listed, Model, Opening, Pattern, Placed, Row, Rows,
+    Skin, Stood, Things, Word,
+};
 pub use roads::{End, OffRoad, Path, Paths, Stage, TravelRules};
 pub use roster::{
     Haunt, Looks as Appearance, On, Resident, Residents, Roster, Someone, Wear, Worn,

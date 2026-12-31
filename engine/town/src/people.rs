@@ -175,6 +175,7 @@ impl Town {
         let (from, room) = self.eyes(at);
         if let Some(room) = room {
             let people = self.rooms[room].people.iter().map(|p| self.known(*p));
+            let people = people.chain(self.rooms[room].inner.posts.iter().map(|p| p.1));
             let named = self.acquaintances(Some(room), from, far, seconds, hour);
             return people
                 .chain(named)

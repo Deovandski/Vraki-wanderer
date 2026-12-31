@@ -35,9 +35,10 @@ pub fn screen(w: &Wanderer) -> String {
                 .map_or_else(|| town.id.clone(), |n| format!("{n} ({})", town.id)),
         ),
         ("position", {
-            let up = w
-                .riding()
-                .map_or_else(|| town.height(w.walker.at.map(|v| v as f32)), |on| on[1]);
+            let up = w.riding().map_or_else(
+                || town.height(w.walker.at.map(|v| v as f32)) + w.walker.up as f32,
+                |on| on[1],
+            );
             let up = w.walker.flight.map_or(up, |f| f.height as f32);
             let up = if up > 0.0 {
                 format!(", {up:.0} up")
@@ -172,7 +173,12 @@ fn looked_at(town: &Town, hit: Hit) -> Vec<Line> {
                 Stand::Lift => "an elevator".into(),
                 Stand::Ferry => "a boat".into(),
                 Stand::Room { .. } => "a room".into(),
-                Stand::Slab { .. } => "a floor".into(),
+                Stand::Slab { .. } | Stand::Face(_) => "a floor".into(),
+                Stand::Wall(_) => "a wall".into(),
+                Stand::Fitting { model, .. } => format!(
+                    "a model of the Atlas, {}",
+                    town.models[usize::from(model)].shape.id
+                ),
                 Stand::Panel(_, Bay::Door) => "a door".into(),
                 Stand::Panel(..) => "a wall".into(),
                 Stand::Flight { .. } => "stairs".into(),

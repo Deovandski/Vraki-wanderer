@@ -13,7 +13,17 @@ impl Land for Town {
         Town::height(self, at.map(|v| v as f32))
     }
 
-    fn push_out(&self, at: Spot, body: f64) -> Option<Spot> {
-        Town::push_out(self, at.map(|v| v as f32), body as f32).map(|q| q.map(f64::from))
+    fn step(&self, at: Spot, from: f64) -> f64 {
+        Town::step(self, at.map(|v| v as f32), from as f32).into()
+    }
+
+    fn push_out(&self, at: Spot, up: f64, body: f64) -> Option<Spot> {
+        let out = self.push_out_at(at.map(|v| v as f32), up as f32, body as f32);
+        out.map(|q| q.map(f64::from))
+    }
+
+    fn climbs(&self, at: Spot, up: f64) -> Option<(Spot, f64)> {
+        let (to, up) = Town::climbs(self, at.map(|v| v as f32), up as f32)?;
+        Some((to.map(f64::from), up.into()))
     }
 }

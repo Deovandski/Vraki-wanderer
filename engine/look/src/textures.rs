@@ -150,6 +150,18 @@ pub enum Layer {
     Shelf,
     /// A fire in a stone hearth.
     Hearth,
+    /// Smooth plaster, nearly white, for a room's own colour.
+    Plaster,
+    /// Boards of a floor, the same.
+    Planks,
+    /// Small tiles, the same.
+    SmallTiles,
+    /// Slabs of stone, the same.
+    Slabs,
+    /// A flower on every one of the small tiles. One sees through it.
+    FlowerPrint,
+    /// Fish all over a ceiling. One sees through it.
+    FishPrint,
     /// Somebody in the street: which look they have, which foot is in front, and whether one sees their back.
     Person(u8, bool, bool),
     /// A Sweet Sting in the air: does it fly to the left, and are its wings up?
@@ -174,7 +186,7 @@ pub(crate) const TREES: u8 = 4;
 
 /// How many textures there are.
 pub const LAYERS: usize =
-    PLAIN + 69 + PEOPLE + STINGS + TREES as usize + Stuff::COUNT + Sprite::ALL.len();
+    PLAIN + 75 + PEOPLE + STINGS + TREES as usize + Stuff::COUNT + Sprite::ALL.len();
 
 /// A corner has one byte for it.
 const _: () = assert!(LAYERS <= 256);
@@ -253,14 +265,20 @@ impl Layer {
             Layer::Grain => PLAIN + 66,
             Layer::Glow => PLAIN + 67,
             Layer::HaloQuarter => PLAIN + 68,
+            Layer::Plaster => PLAIN + 69,
+            Layer::Planks => PLAIN + 70,
+            Layer::SmallTiles => PLAIN + 71,
+            Layer::Slabs => PLAIN + 72,
+            Layer::FlowerPrint => PLAIN + 73,
+            Layer::FishPrint => PLAIN + 74,
             Layer::Person(look, step, back) => {
-                PLAIN + 69 + 4 * (look % LOOKS) as usize + 2 * back as usize + step as usize
+                PLAIN + 75 + 4 * (look % LOOKS) as usize + 2 * back as usize + step as usize
             }
-            Layer::Sting(left, up) => PLAIN + 69 + PEOPLE + 2 * left as usize + up as usize,
-            Layer::Tree(n) => PLAIN + 69 + PEOPLE + STINGS + (n % TREES) as usize,
-            Layer::Sight(s) => PLAIN + 69 + PEOPLE + STINGS + TREES as usize + s as usize,
+            Layer::Sting(left, up) => PLAIN + 75 + PEOPLE + 2 * left as usize + up as usize,
+            Layer::Tree(n) => PLAIN + 75 + PEOPLE + STINGS + (n % TREES) as usize,
+            Layer::Sight(s) => PLAIN + 75 + PEOPLE + STINGS + TREES as usize + s as usize,
             Layer::Sprite(s) => {
-                PLAIN + 69 + PEOPLE + STINGS + TREES as usize + Stuff::COUNT + s as usize
+                PLAIN + 75 + PEOPLE + STINGS + TREES as usize + Stuff::COUNT + s as usize
             }
         }
     }
@@ -332,6 +350,7 @@ pub fn textures() -> Vec<u8> {
         draw(&mut Page(&mut all[at..at + page]));
     };
     stone_house(&mut on);
+    crate::told::textures(&mut on);
     for w in Wall::ALL.into_iter().filter(|w| *w != Wall::Village) {
         on(Layer::Window(w), &|p| {
             plaster(p, wall(w));

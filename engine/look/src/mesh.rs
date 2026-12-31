@@ -205,6 +205,15 @@ impl Mesh {
         mesh
     }
 
+    /// Adds what is this much higher than where it was made.
+    pub fn higher(&mut self, other: Mesh, up: f32) {
+        let raised = other.corners.into_iter().map(|mut v| {
+            v.at[1] += up;
+            v
+        });
+        self.corners.extend(raised);
+    }
+
     /// Adds the Sweet Stings in the air, seen from one spot.
     pub fn swarming(&mut self, stings: &[Sting], eye: [f32; 2]) {
         /// How long a sting is, in metres.
@@ -280,6 +289,7 @@ impl Mesh {
             // `Scene::mesh` has the models.
             // They are more than a thing knows: `Scene` has them.
             Stand::Model(_) | Stand::Shop(_) | Stand::Stall(_) => {}
+            Stand::Wall(_) | Stand::Face(_) | Stand::Fitting { .. } => {}
             Stand::Sight(s) => self.sight(t, s),
             Stand::Sprite(s) => self.sprite(t, s),
         }

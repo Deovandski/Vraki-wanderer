@@ -102,8 +102,8 @@ pub enum Look {
     Family,
     /// The mainland, in a dark sea (Vol2/3_1.png).
     WorldMap,
-    /// How Sanbi is built: black lines on white, with something blue at the sea (Vol3/2_1.png).
-    CityPlan,
+    /// A lamp on a longer rod: through a hole in the floor over it, up to the ceiling there. How long, in decimetres.
+    LongRod(u8),
 }
 
 impl Look {
@@ -119,7 +119,6 @@ impl Look {
             "kitchen-hearth" => Look::Hood,
             "family-painting" => Look::Family,
             "world-map" => Look::WorldMap,
-            "sanbi-map" => Look::CityPlan,
             id if id.starts_with("table-") && id.contains("-chair-") => Look::RedSeat,
             id if id.starts_with("portrait-") => Look::above(p, all),
             _ => Look::Plain,

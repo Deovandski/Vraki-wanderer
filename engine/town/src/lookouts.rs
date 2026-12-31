@@ -158,6 +158,9 @@ pub(crate) fn open(r: &mut Raising<'_>, spots: &mut Vec<Mark>) -> Vec<Room> {
             marks: vec![],
             away,
             chart: None,
+            inner: crate::Inner::default(),
+            steps: vec![],
+            well: None,
             up: Some(up),
             round: true,
             // One walks around the lamp.
@@ -180,7 +183,11 @@ impl Town {
     pub fn room_around(&self, [x, y, z]: [f32; 3]) -> Option<usize> {
         /// Higher than the eyes of anybody in a room, and lower than every lookout.
         const OVER: f32 = 5.0;
-        (y < OVER).then(|| self.room_at([x, z])).flatten()
+        let n = self.room_at([x, z])?;
+        // Up on the stairs one's eyes are over the next floor.
+        let well = self.rooms[n].well.as_ref();
+        let higher = well.map_or(0.0, |w| w.rise.max(0.0));
+        (y < OVER + higher).then_some(n)
     }
 
     /// Where somebody's eyes are on the map who stands here, and in which room.

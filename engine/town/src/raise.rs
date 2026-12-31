@@ -1910,7 +1910,12 @@ impl Raising<'_> {
     fn finish(mut self, mut spots: Vec<Mark>, country: SourceId) -> Town {
         let layout = self.layout;
         let mut rooms = rooms::open(&mut self, &spots);
-        rooms.extend(insides::open(&mut self, &spots));
+        let before = rooms.len();
+        let mut inside = insides::open(&mut self, &spots);
+        // The floors know each other by their number among these.
+        let wells = inside.iter_mut().filter_map(|r| r.well.as_mut());
+        wells.for_each(|w| w.other += before);
+        rooms.extend(inside);
         let lookouts = lookouts::open(&mut self, &mut spots);
         rooms.extend(line::open(&mut self, lookouts.len()));
         rooms.extend(lookouts);
@@ -2004,6 +2009,12 @@ impl Raising<'_> {
             let mut dice = self.dice("guards/end-lake");
             for p in &mut posts {
                 p.build = folk.guard(watch, &mut dice);
+            }
+        }
+        for (who, p) in rooms.iter_mut().flat_map(|r| &mut r.inner.posts) {
+            if let Some(watch) = folk.watches.iter().find(|w| w.id == *who) {
+                let [x, z] = p.at.map(|v| (v * 10.0) as i64);
+                p.build = folk.guard(watch, &mut self.dice("guards/rooms").numbered([x, z, 0]));
             }
         }
         posts.extend(guards::posted(&self, &folk, &spots, &exits, &solids));

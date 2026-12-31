@@ -19,8 +19,10 @@ use crate::passage::Passage;
 use crate::people::{LOOKS, Person};
 use crate::raise::{BODY, Mark, Raising};
 use crate::rooms::{Room, WALL};
-use crate::solid::Solids;
+use crate::solid::{Solid, Solids};
 use crate::thing::{Bay, Finish, Furniture, Source, SourceId, Stand, Thing};
+use crate::told::{self, Face, Inner};
+use crate::wells::{Step, Well};
 use atlas::{Chamber, Floor, Side};
 use std::f32::consts::TAU;
 
@@ -50,7 +52,7 @@ pub(crate) enum To {
 }
 
 impl To {
-    fn way(self) -> V2 {
+    pub fn way(self) -> V2 {
         match self {
             To::Front => [0.0, -1.0],
             To::Right => [1.0, 0.0],
@@ -59,12 +61,21 @@ impl To {
         }
     }
 
+    pub fn back(self) -> To {
+        match self {
+            To::Front => To::Back,
+            To::Back => To::Front,
+            To::Right => To::Left,
+            To::Left => To::Right,
+        }
+    }
+
     fn turn(self) -> f32 {
         self as u8 as f32 * TAU / 4.0
     }
 
     /// How far something this wide and deep reaches to the right and to the back.
-    fn reach(self, w: f32, d: f32) -> V2 {
+    pub fn reach(self, w: f32, d: f32) -> V2 {
         match self {
             To::Front | To::Back => [w / 2.0, d / 2.0],
             To::Right | To::Left => [d / 2.0, w / 2.0],
@@ -99,6 +110,13 @@ pub(crate) struct Storey {
     up: Vec<Flight>,
     pub down: Vec<Flight>,
     chart: Option<Chart>,
+    /// What the Atlas has told of its walls.
+    pub inner: Inner,
+    /// What one bumps into beside its things: the bodies of the Atlas's models.
+    bodies: Vec<Solid>,
+    /// The steps that one walks up, and the hole between this floor and another one.
+    pub steps: Vec<Step>,
+    pub well: Option<Well>,
     pub dice: Dice,
 }
 
@@ -118,6 +136,10 @@ impl Storey {
             up: vec![],
             down: vec![],
             chart: None,
+            inner: Inner::default(),
+            bodies: vec![],
+            steps: vec![],
+            well: None,
             dice,
         }
     }
@@ -138,7 +160,19 @@ impl Storey {
     }
 
     /// Stands something up without asking whether there is room.
-    pub fn stand(&mut self, stand: Stand, m: V2, [w, d, high]: [f32; 3], to: To) {
+    pub fn stand(&mut self, stand: Stand, m: V2, size: [f32; 3], to: To) {
+        self.stand_of(stand, m, size, to, self.source);
+    }
+
+    /// The same for something that has a line of its own in the Atlas.
+    pub fn stand_of(
+        &mut self,
+        stand: Stand,
+        m: V2,
+        [w, d, high]: [f32; 3],
+        to: To,
+        source: SourceId,
+    ) {
         let [x, z] = self.at(m);
         self.things.push(Thing {
             stand,
@@ -148,9 +182,21 @@ impl Storey {
             d,
             turn: self.base.turn + to.turn(),
             high,
-            source: self.source,
+            source,
             lot: None,
         });
+    }
+
+    /// Takes something that already knows where it stands, with what one bumps into.
+    pub fn lay(&mut self, t: Thing, bodies: &[Solid]) {
+        self.things.push(t);
+        self.bodies.extend(bodies);
+    }
+
+    /// Keeps what a piece of a room's shell looks like, and says its number.
+    pub fn face(&mut self, face: Face) -> u16 {
+        self.inner.faces.push(face);
+        self.inner.faces.len() as u16 - 1
     }
 
     /// Takes this engine's own lamps away.
@@ -327,12 +373,7 @@ impl Storey {
                 let door = doors.iter().find(here).is_some();
                 let bay = if door { Bay::Door } else { Bay::Window };
                 // Its front looks into the room.
-                let inward = match side {
-                    To::Front => To::Back,
-                    To::Back => To::Front,
-                    To::Right => To::Left,
-                    To::Left => To::Right,
-                };
+                let inward = side.back();
                 let panel = Stand::Panel(finish, bay);
                 self.stand(panel, m(out + 0.05), [wide, 0.1, high], inward);
                 if door {
@@ -375,7 +416,10 @@ impl Storey {
             id,
             name,
             kind,
-            solids: Solids::new(&self.things),
+            solids: Solids::with(&self.things, &self.bodies),
+            inner: self.inner,
+            steps: self.steps,
+            well: self.well,
             people: self.people,
             marks: self.marks,
             away: self.away,
@@ -499,6 +543,9 @@ impl Roof {
             away,
             up: Some(self.up),
             chart: None,
+            inner: Inner::default(),
+            steps: vec![],
+            well: None,
             round,
             solids: Solids::new(&[beside(self.core)]),
             house: beside(self.wide),
@@ -738,7 +785,17 @@ fn raise(
             (_, Some(Roof { floor: Some(_), .. })) => vec![(To::Front, 0.0)],
             _ => vec![],
         };
-        let found = storey.shell(&doors);
+        let country = r.country;
+        let told = match level {
+            Level::Plan(s) => country.things.get(&s.id).filter(|t| told::has(Some(t))),
+            Level::Cut(..) => None,
+        };
+        let told_things = told;
+        let mut found = match told {
+            // Its walls come with its plan.
+            Some(_) => vec![],
+            None => storey.shell(&doors),
+        };
         let (up, down) = (!last || roof.is_some(), n > 0);
         match level {
             Level::Cut(f, wide) => {
@@ -746,17 +803,31 @@ fn raise(
                 cut(&mut storey, sides, f, *wide, up, down);
             }
             Level::Plan(s) => {
-                let rooms = sides.rooms.iter().filter(|c| c.view == s.id);
-                let rooms = rooms.map(|c| (c.id.clone(), c.area.clone())).collect();
-                storey.chart = chart::of_plan(&s.id, &base, rooms);
-                let country = r.country;
+                let rooms: Vec<&Chamber> = sides.rooms.iter().filter(|c| c.view == s.id).collect();
+                let areas = rooms.iter().map(|c| (c.id.clone(), c.area.clone()));
+                storey.chart = chart::of_plan(&s.id, &base, areas.collect());
+                if let (Some(told), Some(chart)) = (told, storey.chart.clone()) {
+                    found = told::shell(r, &mut storey, told, &chart, &rooms, &name);
+                }
                 let things = country.things.get(&s.id);
                 let told = things.map_or(&[][..], |t| &t.told);
+                // Where the Atlas has stairs of its own, this engine's stay away.
+                let stairs = |view: &str| {
+                    let all = country.things.get(view).map_or(&[][..], |t| &t.things);
+                    all.iter().any(|t| t.climbs && t.model.is_some())
+                };
+                let own = |view: Option<&str>| view.is_none_or(|v| !stairs(v));
+                let up = up && own(Some(&s.id));
+                let under = told_things.and_then(|t| t.holes.first());
+                let down = down && own(under.map(|g| g.below.view.as_str()));
                 plan(&mut storey, sides, s, up, down, told);
                 let all = furniture::on(things, &s.id);
                 for p in &all {
                     let chart = storey.chart.as_ref();
-                    if let Some(t) = chart.and_then(|c| furniture::piece(r, p, &all, c, &name)) {
+                    if let Some(mut t) = chart.and_then(|c| furniture::piece(r, p, &all, c, &name))
+                        && !told::stand(r, &mut storey, p, &t)
+                    {
+                        told::hang(r, &mut t, p, &s.id);
                         storey.things.push(t);
                     }
                 }
@@ -779,6 +850,13 @@ fn raise(
         storeys.push((storey, name));
     }
     for n in 1..storeys.len() {
+        if let (Level::Plan(under), Level::Plan(over)) = (&levels[n - 1], &levels[n])
+            && told::above(r, &under.id).is_some_and(|(view, _)| view == over.id)
+        {
+            let rise = sides.storey(&under.id).unwrap_or(b.base.high + 0.2);
+            let (low, high) = storeys.split_at_mut(n);
+            join(&mut low[n - 1].0, &mut high[0].0, r, first + n, rise);
+        }
         let (low, high) = (&storeys[n - 1], &storeys[n]);
         for (from, to, kind, name) in [
             (&low.0.up, &high.0.down, "stairs-up", &high.1),
@@ -814,6 +892,38 @@ fn raise(
         storey.done(id, name, "inside".into())
     });
     rooms.chain(roofs).collect()
+}
+
+/// Joins two floors where the upper one has a hole, over stairs that one walks up. `n` is the upper one's number.
+fn join(low: &mut Storey, high: &mut Storey, r: &Raising<'_>, n: usize, rise: f32) {
+    let (Some(chart), Some(above)) = (&low.chart, &high.chart) else {
+        return;
+    };
+    let Some((_, gap)) = told::above(r, &chart.view) else {
+        return;
+    };
+    let hole = |c: &Chart| -> Vec<V2> {
+        let corners = gap.area.iter();
+        corners.map(|p| c.spot(p.map(f64::from))).collect()
+    };
+    let shift = [0, 1].map(|i| high.away[i] - low.away[i]);
+    let back = shift.map(|v| -v);
+    let (under, over) = (hole(chart), hole(above));
+    // The railing around the hole belongs to the stairs, and stands on the floor over them.
+    let railing = low.steps.iter().filter(|s| s.up[0] > rise - 0.05);
+    high.bodies.extend(railing.map(|s| s.solid.moved(shift)));
+    low.well = Some(Well {
+        hole: under,
+        other: n,
+        shift,
+        rise,
+    });
+    high.well = Some(Well {
+        hole: over,
+        other: n - 1,
+        shift: back,
+        rise: -rise,
+    });
 }
 
 fn along_of(to: To, m: V2) -> f32 {
@@ -1114,7 +1224,10 @@ fn plan(s: &mut Storey, sides: &atlas::Sides, side: &Side, up: bool, down: bool,
         .filter(|j| j.view == side.id)
         .map(|j| place(j.at))
         .collect();
-    partitions(s, &rooms, &place, &ways);
+    // Where the Atlas has told the walls, they stand already.
+    if s.inner.faces.is_empty() {
+        partitions(s, &rooms, &place, &ways);
+    }
     for m in &ways {
         s.keep_free(*m, [1.3, 1.3]);
     }

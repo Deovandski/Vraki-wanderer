@@ -192,6 +192,8 @@ impl GlPainter {
         self.ground.look_through(&gl, camera, light);
         let field = &scene.town.ground;
         let at = &self.ground.at;
+        let [x, y, z] = camera.eye;
+        gl.uniform3f(at.get("eye"), x, y - scene.ground(camera), z);
         gl.uniform4f(at.get("field"), field.x0, field.z0, field.cell, 0.0);
         let (sun_at, moon_at) = (light.sun_at, light.moon_at);
         for (name, [x, y, z]) in SKY

@@ -65,6 +65,8 @@ impl Wings {
 const HOVER: f64 = 4.0;
 /// How much higher than its feet something may be that it still gets over.
 const STEP_UP: f64 = 0.4;
+/// How fast it goes up beside a wall, in metres a second.
+const UP_A_WALL: f64 = 9.0;
 /// How much the back rises and falls with the wings.
 const HEAVE: f64 = 0.09;
 /// Nobody has to wait longer than this for the ground, in seconds.
@@ -230,7 +232,9 @@ impl Walker {
         f.rise = ease(f.rise, climb * wings.climb * hurry, wings.start * 0.6);
         let low = sky.top(self.at, wings.body).min(wings.most);
         let to = f.height + f.rise * STEP;
-        f.height = to.clamp(low, wings.most.max(low));
+        // Whoever gets on beside a wall has its top over them. They go up along it, and aren't on the roof at once.
+        let low_now = low.min(f.height + UP_A_WALL * STEP);
+        f.height = to.clamp(low_now, wings.most.max(low));
         if f.height != to {
             f.rise = 0.0;
         }
@@ -381,6 +385,24 @@ mod tests {
         // The land ends somewhere.
         go(&mut w, AHEAD, 60.0);
         assert!(w.at[0] < 200.0 && w.at[0] > 199.0, "{:?}", w.at);
+    }
+
+    #[test]
+    fn whoever_gets_on_beside_a_wall_goes_up_along_it() {
+        let mut w = Walker::new([0.0, 10.5], 0.0);
+        w.mount(BIRD);
+        let mut last = 0.0;
+        for _ in 0..200 {
+            w.fly(&Yard, &AHEAD, 0.02);
+            let now = height(&w);
+            assert!(
+                now - last < 0.3,
+                "it isn't on the roof at once: {last}, {now}"
+            );
+            assert!(now > 5.5 || w.at[1] > 10.0, "nor in the house: {:?}", w.at);
+            last = now;
+        }
+        assert!(last > 5.9, "{last}");
     }
 
     #[test]

@@ -22,7 +22,7 @@ pub(crate) fn along(a: V2, b: V2, t: f32) -> V2 {
 }
 
 /// The middle of some corners.
-pub(crate) fn middle(points: &[V2]) -> V2 {
+pub fn middle(points: &[V2]) -> V2 {
     let n = points.len().max(1) as f32;
     let sum = points
         .iter()

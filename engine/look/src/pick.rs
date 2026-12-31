@@ -178,6 +178,12 @@ impl Ray {
             // One sees the house that it hangs on.
             Stand::Shop(_) => return None,
             Stand::Atrium | Stand::Room { .. } | Stand::Slab { .. } => return None,
+            // One looks through a door that is open, and a floor or a ceiling is behind everything.
+            Stand::Face(_) => return None,
+            Stand::Fitting { up, .. } => {
+                let up = [up, up + t.high];
+                return self.within(&box_planes(t, [t.w / 2.0, t.d / 2.0], up));
+            }
             Stand::Panel(_, Bay::Lintel) | Stand::Furniture(Furniture::Rug) => return None,
             Stand::Piece(p) => {
                 let up = [p.up, p.up + t.high];
@@ -213,6 +219,7 @@ impl Ray {
             | Stand::Ferry
             | Stand::Furniture(_)
             | Stand::Panel(..)
+            | Stand::Wall(_)
             | Stand::Flight { .. }
             | Stand::Stairs { .. }
             | Stand::GrandHall => {

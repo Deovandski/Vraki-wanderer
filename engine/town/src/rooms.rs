@@ -18,6 +18,8 @@ use crate::people::{LOOKS, Person};
 use crate::raise::{BODY, Mark, Raising, Town};
 use crate::solid::{Solid, Solids};
 use crate::thing::{Building, Finish, Furniture, SourceId, Stand, Thing};
+use crate::told::Inner;
+use crate::wells::{Step, Well};
 
 /// How thick a house's walls are, and how high its ground floor is.
 pub(crate) const WALL: f32 = 0.2;
@@ -48,6 +50,12 @@ pub struct Room {
     pub away: V2,
     /// How the Atlas's plan of it lies in it.
     pub chart: Option<Chart>,
+    /// What it has when the Atlas has told its walls.
+    pub inner: Inner,
+    /// The steps in it that one walks up, with their railings.
+    pub steps: Vec<Step>,
+    /// The hole over them, or in this room's own floor.
+    pub well: Option<Well>,
     /// How high over the street it is, when one looks out from it over the town (`lookouts.rs`).
     pub up: Option<f32>,
     /// Is it round, like a tower?
@@ -408,6 +416,9 @@ pub(crate) fn open(r: &mut Raising<'_>, spots: &[Mark]) -> Vec<Room> {
             marks: vec![],
             away: [0.0; 2],
             chart: None,
+            inner: Inner::default(),
+            steps: vec![],
+            well: None,
             up: None,
             round: false,
             house,
@@ -563,8 +574,17 @@ impl Room {
         own[0].abs() < t.w / 2.0 && own[1].abs() < t.d / 2.0
     }
 
+    /// Its floor inside of the walls: where it is, how large, and how high its ceiling.
+    pub fn floor(&self) -> Thing {
+        Thing {
+            w: self.house.w - 2.0 * WALL,
+            d: self.house.d - 2.0 * WALL,
+            ..self.house
+        }
+    }
+
     /// Where somebody has to stand who would be in its walls or its furniture.
-    fn push_out(&self, p: V2, body: f32) -> Option<V2> {
+    pub(crate) fn push_out(&self, p: V2, body: f32) -> Option<V2> {
         let t = &self.house;
         let (s, c) = t.turn.sin_cos();
         let d = [p[0] - t.x, p[1] - t.z];
@@ -584,9 +604,8 @@ impl Room {
                 t.z + near[0] * s + near[1] * c,
             ]);
         }
-        self.solids
-            .near(p, body)
-            .find_map(|s: &Solid| s.push_out(p, body))
+        let near = self.solids.near(p, body);
+        near.into_iter().find_map(|s: &Solid| s.push_out(p, body))
     }
 }
 
@@ -595,20 +614,13 @@ impl Town {
     pub fn enter(&self, id: &str) -> Option<(V2, f32)> {
         let room = self.rooms.iter().position(|r| r.id == id)?;
         let ways = self.passages.iter().map(|p| p.to);
-        ways.into_iter().find(|to| self.room_at(to.0) == Some(room))
+        let through = ways.into_iter().find(|to| self.room_at(to.0) == Some(room));
+        through.or_else(|| self.head_of_the_stairs(room))
     }
 
     /// The number of the room a spot is in.
     pub fn room_at(&self, p: V2) -> Option<usize> {
         self.rooms.iter().position(|r| r.holds(p))
-    }
-
-    /// Where a walker this wide is pushed to by what stands here, in the street or in a room.
-    pub fn push_out(&self, p: V2, body: f32) -> Option<V2> {
-        match self.room_at(p) {
-            Some(n) => self.rooms[n].push_out(p, body),
-            None => self.solids.near(p, body).find_map(|s| s.push_out(p, body)),
-        }
     }
 
     /// Where somebody really is: a floor over the ground lies beside the town, and its building doesn't.

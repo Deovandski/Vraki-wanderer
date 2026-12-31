@@ -174,7 +174,7 @@ What a landmark stands up as goes by the Atlas's drawing of it, then its kind, t
 - **Wingas** fly over the roofs. Wingarest has the most, and Tolerideme's are pink and bigger.
 - **Woolies** graze at Gandew's Central Herd, a pasture with a fence and a barn. Beside the Central Farm's barn grow rows of Rakuja. No house of the city takes that ground (`Raising::kept`).
 
-- **Bentis** are small, round, puffy birds, black and blue, that hop beside the streets, sit on lamps and in trees, and fly from one to the other by day. Deovandski made them up on 2026-12-31. A family has a few perches with free air between them, which are found while a town is raised, and the time says on which one each bird is. Everything but their look is a guess, and `town/src/bentis.rs` has all of its numbers at its top. To see one near, `NEAR=0.62 EYE=0.22 AROUND=22 inspect picture atlas sanbi out.png benti/0`.
+- **Bentis** are small, round, puffy birds, black and blue, that hop beside the streets, sit on lamps and in trees, and fly from one to the other by day. Deovandski made them up on 2026-12-31. A family has a few perches with free air between them, which are found while a town is raised, and the time says on which one each bird is. Everything but their look is a guess, and `town/src/bentis.rs` has all of its numbers at its top. To see one near, `NEAR=0.6 EYE=0.18 AROUND=22 inspect picture atlas sanbi out.png benti/0`.
 
 ![An Egua with its wagon, a Winga over Wingarest, the Rakuja vines of Gandew's Central Farm, and the Woolies of its Central Herd](pictures/animals.png)
 

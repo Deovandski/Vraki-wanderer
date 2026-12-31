@@ -19,8 +19,8 @@ use crate::thing::{Sprite, Stand};
 use crate::watched::{Going, Moment};
 use std::collections::HashMap;
 
-/// From its feet to the top of its wool, and as wide, in metres: about as large as a melon.
-pub const SIZE: f32 = 0.3;
+/// From its feet to the top of its wool, and as wide, in metres: as long as a great kiskadee.
+pub const SIZE: f32 = 0.24;
 /// A family has a stretch of street this long to itself, and lives in this part of them.
 const APART: f32 = 60.0;
 const LIVES: f32 = 0.7;

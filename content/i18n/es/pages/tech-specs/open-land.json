@@ -1,15 +1,11 @@
 {
- "047a94ce99bf": {
-  "en": "A test over the whole map: no step between two pieces, all water level, and a way out of every gate",
-  "t": "Una prueba sobre todo el mapa: ningún escalón entre dos piezas, toda el agua a nivel y una salida por cada puerta"
- },
  "0643a9af15cc": {
   "en": "Somebody leaves a town",
   "t": "Alguien sale de una ciudad"
  },
- "0fcb925a0f8d": {
-  "en": "The Atlas has a height only here and there. The hills in between are this engine’s own, and so are the bends of a road.",
-  "t": "El Atlas solo da la altura aquí y allá. Las colinas que hay entre medias son propias de este motor, y también las curvas de un camino."
+ "2799e66d99e5": {
+  "en": "The Atlas has a height only here and there. The hills in between are this engine’s own.",
+  "t": "El Atlas solo da la altura aquí y allá. Las colinas que hay entre medias son propias de este motor."
  },
  "2c18fb2c3217": {
   "en": "The land between the towns is raised piece by piece",
@@ -67,6 +63,10 @@
   "en": "Halfway there, metres are counted from it",
   "t": "A mitad de camino, los metros se cuentan desde ella"
  },
+ "a9212ecc1733": {
+  "en": "The Atlas says which places a road joins, and not where it runs. So the build looks for the easiest way over the Atlas’s own ground, around lakes and mountains, and puts a bridge where a road still comes to water. At each circle of the world map stand a signpost and a campfire.",
+  "t": "El Atlas dice qué lugares une un camino, pero no por dónde va. Así que, al construir el sitio, se busca el paso más fácil sobre el terreno del Atlas, rodeando lagos y montañas, y se pone un puente donde un camino llega aun así al agua. En cada círculo del mapa del mundo hay un poste indicador y una hoguera."
+ },
  "aab170f48242": {
   "en": "Deovandski chose the scale of Sanbi’s streets for the land. From Forway to Sanbi it is two hours on foot. The clock still counts the days of the Atlas.",
   "t": "Deovandski eligió para el campo la escala de las calles de Sanbi. De Forway a Sanbi hay dos horas a pie. El reloj sigue contando los días del Atlas."
@@ -94,6 +94,14 @@
  "de169f528b22": {
   "en": "A piece of land is 256 metres wide. Its place on the map alone decides how it looks, so the same hill is there on every visit.",
   "t": "Una pieza de campo mide 256 metros de ancho. Su aspecto depende solo de su lugar en el mapa, así que la misma colina está allí en cada visita."
+ },
+ "e9d44e1b8ff1": {
+  "en": "What stands on the road goes by the Atlas's circles",
+  "t": "Lo que hay en el camino sigue los círculos del Atlas"
+ },
+ "efaa9ad0c86a": {
+  "en": "A test over the whole map: no step between two pieces, all water level, a way out of every gate, and every road open from end to end",
+  "t": "Una prueba sobre todo el mapa: ningún escalón entre dos piezas, toda el agua a nivel, una salida por cada puerta y cada camino transitable de punta a punta"
  },
  "f25fcfbfc6b7": {
   "en": "<code translate=\"no\">land.json</code>, where each town lies and ends, at every build",

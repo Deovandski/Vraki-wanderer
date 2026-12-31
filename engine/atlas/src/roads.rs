@@ -1,6 +1,6 @@
 //! `world/paths.json` and `world/travel.json`: which ways there are between the places, and how fast one goes.
 
-use crate::{Refused, read_format};
+use crate::{Point, Refused, read_format};
 use serde::{Deserialize, Serialize};
 
 const FORMAT: u32 = 1;
@@ -24,6 +24,9 @@ pub struct Path {
     pub b: End,
     /// `land`, `sea`, `lake`, `swamp` or `air`.
     pub on: String,
+    /// What it goes over in between, in map pixels, where the Atlas has that.
+    #[serde(default)]
+    pub line: Vec<Point>,
 }
 
 /// Every stretch there is.
@@ -56,6 +59,25 @@ pub struct OffRoad {
     pub join_km: f64,
 }
 
+/// Somewhere on the way where a Winga of the mail rests.
+#[derive(Debug, Clone, Deserialize)]
+pub struct RestStop {
+    /// The id of its place on the world map.
+    pub id: String,
+    /// `inn`, `tower`, `village`, `lighthouse`, `landmark` or `winga-rest`.
+    pub kind: String,
+    /// The circles it stands beside, or the place that it is itself.
+    pub by: Vec<End>,
+}
+
+/// The part of the rules of the Winga mail that this engine reads.
+#[derive(Debug, Clone, Default, Deserialize)]
+pub struct WingaMail {
+    /// Where its Wingas rest.
+    #[serde(default)]
+    pub rest_stops: Vec<RestStop>,
+}
+
 /// The part of the travel rules that this engine reads.
 #[derive(Debug, Clone, Deserialize)]
 pub struct TravelRules {
@@ -63,6 +85,9 @@ pub struct TravelRules {
     pub stage: Stage,
     /// Off them.
     pub off_road: OffRoad,
+    /// The Winga mail.
+    #[serde(default)]
+    pub winga_mail: WingaMail,
 }
 
 impl TravelRules {

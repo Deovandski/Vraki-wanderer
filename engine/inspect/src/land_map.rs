@@ -30,9 +30,11 @@ fn draw(files: &Files, file: &str, from: [f64; 2], step: f64, high: usize) -> Re
     let land = files.land()?;
     let scenery = files.scenery();
     println!(
-        "{} towns, {} ways, ready in {} ms",
+        "{} towns, {} ways, {} bridges, the longest of {:.0} m, ready in {} ms",
         land.seats().len(),
         land.ways().len(),
+        land.ways().iter().map(|w| w.bridges.len()).sum::<usize>(),
+        (land.ways().iter().flat_map(|w| &w.bridges)).fold(0.0, |m: f64, b| m.max(b[1] - b[0])),
         started.elapsed().as_millis()
     );
     let started = Instant::now();

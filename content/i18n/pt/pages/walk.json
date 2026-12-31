@@ -39,10 +39,6 @@
   "en": "Up <kbd class=\"with-keys\">Space</kbd>",
   "t": "Subir <kbd class=\"with-keys\">Space</kbd>"
  },
- "53f4e21d4782": {
-  "en": "Sends about 1850 KB when you press it.",
-  "t": "Envia cerca de 1850 KB quando você aperta."
- },
  "5688abf39e89": {
   "en": "Open it, or shut it",
   "t": "Abrir ou fechar"
@@ -114,6 +110,10 @@
  "9fdff9cca26f": {
   "en": "Debug screen",
   "t": "Tela de depuração"
+ },
+ "a4d12eebaca9": {
+  "en": "Sends about 2050 KB when you press it.",
+  "t": "Envia cerca de 2050 KB quando você aperta."
  },
  "ab478f3efc84": {
   "en": "Map",

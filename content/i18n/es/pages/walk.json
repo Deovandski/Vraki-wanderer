@@ -39,10 +39,6 @@
   "en": "Up <kbd class=\"with-keys\">Space</kbd>",
   "t": "Arriba <kbd class=\"with-keys\">Space</kbd>"
  },
- "53f4e21d4782": {
-  "en": "Sends about 1850 KB when you press it.",
-  "t": "Envía unos 1850 KB al pulsarlo."
- },
  "5688abf39e89": {
   "en": "Open it, or shut it",
   "t": "Abrirla o cerrarla"
@@ -114,6 +110,10 @@
  "9fdff9cca26f": {
   "en": "Debug screen",
   "t": "Pantalla de depuración"
+ },
+ "a4d12eebaca9": {
+  "en": "Sends about 2050 KB when you press it.",
+  "t": "Envía unos 2050 KB al pulsarlo."
  },
  "ab478f3efc84": {
   "en": "Map",

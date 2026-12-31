@@ -39,10 +39,6 @@
   "en": "Up <kbd class=\"with-keys\">Space</kbd>",
   "t": "Atas <kbd class=\"with-keys\">Space</kbd>"
  },
- "53f4e21d4782": {
-  "en": "Sends about 1850 KB when you press it.",
-  "t": "Menghantar kira-kira 1850 KB apabila ditekan."
- },
  "5688abf39e89": {
   "en": "Open it, or shut it",
   "t": "Membuka atau menutupnya"
@@ -114,6 +110,10 @@
  "9fdff9cca26f": {
   "en": "Debug screen",
   "t": "Skrin nyahpepijat"
+ },
+ "a4d12eebaca9": {
+  "en": "Sends about 2050 KB when you press it.",
+  "t": "Menghantar kira-kira 2050 KB apabila ditekan."
  },
  "ab478f3efc84": {
   "en": "Map",

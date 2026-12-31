@@ -158,7 +158,7 @@ fn light(rise: [f32; 2], long: f32) -> f32 {
     ((bright.clamp(0.6, 1.25) * 24.0).round()) / 24.0
 }
 
-/// The trees of a piece, counted from its north west corner.
+/// The trees of a piece and what people have built there, counted from its north west corner.
 pub fn growth(piece: &Piece) -> Mesh {
     let mut mesh = Mesh::default();
     for (thing, high) in &piece.things {
@@ -168,6 +168,7 @@ pub fn growth(piece: &Piece) -> Mesh {
             v.at[1] += high;
         }
     }
+    mesh.built(piece);
     mesh
 }
 
@@ -183,6 +184,8 @@ mod tests {
             heights: heights.collect(),
             kinds: vec![Kind::Grass; land::KINDS * land::KINDS],
             things: vec![],
+            built: vec![],
+            rails: vec![],
         }
     }
 

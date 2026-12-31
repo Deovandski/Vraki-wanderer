@@ -562,6 +562,14 @@ impl Wanderer {
             ),
             _ => Beyond::default(),
         };
+        if let Some((vista, land)) = beyond
+            .land
+            .zip(self.land.as_ref())
+            .filter(|_| out.is_some())
+        {
+            let street = &mut moving.street;
+            vista.rising(street, land, &camera, air.wind, self.lived, dark);
+        }
         match &mut self.painter {
             Painter::Gl(gl) => gl.paint(scene, &moving, &camera, &lights, &beyond),
             Painter::Soft(soft, canvas) => {
@@ -584,7 +592,7 @@ impl Wanderer {
             return String::new();
         };
         let read = look::read(&scene.town, &self.camera(), &self.textures);
-        read.map_or_else(String::new, |(_, says)| says)
+        read.map_or_else(|| self.signpost(), |(_, says)| says)
     }
 
     /// Those in the picture whom one can know by name, the nearest first, a line each: id, name, where the top of their

@@ -367,6 +367,19 @@ impl Wanderer {
         }
     }
 
+    /// What one reads out on the land.
+    pub(crate) fn signpost(&self) -> String {
+        let field = |s| self.open_country(s).field;
+        let Some(field) = self.scene.as_ref().and_then(field) else {
+            return String::new();
+        };
+        let vista = look::Vista {
+            around: &self.around,
+            seat: field.seat,
+        };
+        look::read_beside_the_road(&vista, &self.camera()).unwrap_or_default()
+    }
+
     /// What one stands at, out on the land: a circle on a road.
     pub(crate) fn near_out_there(&self) -> String {
         const REACH: f64 = 25.0;

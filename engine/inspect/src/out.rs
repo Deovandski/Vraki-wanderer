@@ -288,3 +288,185 @@ fn the_land_and_the_rooms_beside_a_town_keep_apart() {
     }
     assert!(beside > 20, "only {beside}");
 }
+
+/// Every spot of a road can be walked on, over all water, and its bridges are where the planks are.
+#[test]
+fn one_walks_every_road_from_end_to_end() {
+    let (files, land) = world();
+    let mut bridges = 0;
+    for way in land.ways() {
+        bridges += way.bridges.len();
+        for n in 0..(way.long() / 9.0) as usize {
+            let far = n as f64 * 9.0;
+            let (at, _) = way.at(far);
+            let kind = land.kind(files.scenery(), at);
+            assert!(road(kind), "{:?} at {far} m: {kind:?}", way.ends);
+            // Where two of them meet on the shore, it is the other one's ground.
+            let other = |w: &&land::Way| *w != way && w.nearest(at).0 < w.half;
+            let alone = || !land.ways().iter().any(|w| other(&w));
+            if way.bridges.iter().any(|b| b[0] < far && far < b[1]) && alone() {
+                assert_eq!(kind, Kind::Planks, "{:?} at {far} m", way.ends);
+            }
+        }
+    }
+    assert!(bridges > 200, "{bridges}");
+}
+
+/// A road goes around a lake where that is easier than a bridge over it, and doesn't wander.
+#[test]
+fn a_road_takes_the_easy_way() {
+    let (_, land) = world();
+    let far = |a: [f64; 2], b: [f64; 2]| (a[0] - b[0]).hypot(a[1] - b[1]);
+    let mut longer: Vec<f64> = (land.ways().iter())
+        .map(|w| (w, far(w.line[0], w.line[w.line.len() - 1])))
+        .filter(|(_, straight)| *straight > 1500.0)
+        .map(|(w, straight)| {
+            let part = w.long() / straight;
+            assert!(
+                part < 3.0,
+                "{:?}: {:.0} m instead of {straight:.0}",
+                w.ends,
+                w.long()
+            );
+            part
+        })
+        .collect();
+    longer.sort_by(f64::total_cmp);
+    let half = longer[longer.len() / 2];
+    assert!(half < 1.15, "half of them are longer than {half}");
+}
+
+#[test]
+fn every_circle_on_land_has_its_signpost() {
+    let (files, land) = world();
+    let far = |a: [f64; 2], b: [f64; 2]| (a[0] - b[0]).hypot(a[1] - b[1]);
+    let (mut posts, mut fires) = (0, 0);
+    for c in land.circles() {
+        let here = atlas::End::Circle(c.id);
+        let ways: Vec<_> = (land.ways().iter())
+            .filter(|w| w.ends.contains(&here))
+            .collect();
+        if ways.is_empty() {
+            continue;
+        }
+        let near = |b: &&land::Built| far(b.at, c.at) < 40.0;
+        let post = land.all_built().iter().filter(near);
+        let post = post.filter(|b| !b.boards.is_empty()).min_by(|a, b| {
+            let off = |b: &land::Built| far(b.at, c.at);
+            off(a).total_cmp(&off(b))
+        });
+        // A trail between two villages without a name has nothing to write on a board.
+        let Some(post) = post else { continue };
+        posts += 1;
+        for b in &post.boards {
+            let to = |w: &&&land::Way| w.ends.contains(&b.goal.by);
+            assert!(ways.iter().any(|w| to(&w)), "circle {}: {:?}", c.id, b.goal);
+        }
+        let fire = land
+            .all_built()
+            .iter()
+            .filter(near)
+            .find(|b| b.things[0].stand == town::Stand::Sight(town::Sight::Campfire));
+        if let Some(fire) = fire {
+            fires += 1;
+            let kind = land.kind(files.scenery(), fire.at);
+            assert!(
+                !kind.wet() && kind != Kind::Planks,
+                "circle {}: {kind:?}",
+                c.id
+            );
+        }
+    }
+    assert!(posts > 140, "{posts} signposts");
+    // The others are in a swamp or on a pier.
+    assert!(fires > 120, "{fires} campfires");
+}
+
+#[test]
+fn nothing_stands_on_a_road() {
+    let (_, land) = world();
+    for b in land.all_built() {
+        let camp = b.boards.is_empty();
+        for way in land.ways() {
+            let (off, _) = way.nearest(b.at);
+            // A signpost on a pier stands at the edge of its planks.
+            let least = if camp { way.half + 1.5 } else { 0.9 };
+            assert!(
+                off > least,
+                "{:?} is {off:.1} m from {:?}",
+                b.things,
+                way.ends
+            );
+        }
+        for s in open(land) {
+            assert!(s.off(b.at) > 0.0, "{:?} in {}", b.things, s.site.id);
+        }
+    }
+}
+
+/// The days on a signpost are the ones that one travels by.
+#[test]
+fn a_signpost_says_how_many_days_it_is() {
+    let (files, land) = world();
+    let post = |n: u32| {
+        let all = land.all_built().iter();
+        let c = land.circles().iter().find(|c| c.id == n).expect("a circle");
+        let posts = all.filter(|b| !b.boards.is_empty());
+        let near = posts.min_by(|a, b| {
+            let off = |b: &land::Built| (b.at[0] - c.at[0]).hypot(b.at[1] - c.at[1]);
+            off(a).total_cmp(&off(b))
+        });
+        let boards = &near.expect("a signpost").boards;
+        let line = |b: &land::Board| (b.goal.to.clone(), b.goal.days);
+        boards.iter().map(line).collect::<Vec<_>>()
+    };
+    let has = |n: u32, to: &str, days: u32| {
+        let post = post(n);
+        assert!(post.contains(&(to.to_string(), days)), "{n}: {post:?}");
+    };
+    has(78, "forway", 3);
+    has(78, "bahyum", 5);
+    // It is right beside its circle.
+    has(34, "sunpathing-tower-1", 0);
+    has(69, "shore-cast-inn", 0);
+    // Every road inn that no town has, and every tower.
+    let stops = (files.outline_stops()).expect("the stops");
+    assert_eq!(stops.iter().filter(|s| s.tower).count(), 7);
+    assert_eq!(stops.len(), 14, "{stops:?}");
+}
+
+#[test]
+fn one_bumps_into_a_road_inn() {
+    let (files, land) = world();
+    let inn = |b: &&land::Built| b.things.len() > 1;
+    for b in land.all_built().iter().filter(inn) {
+        let seat = land.seat("forway").expect("Forway");
+        let town = files.raise("fork-point").unwrap();
+        let mut near = Around::default();
+        near.keep(land, files.scenery(), b.at, 60.0, usize::MAX);
+        let field = Field {
+            land,
+            scenery: files.scenery(),
+            around: &near,
+            seat,
+            out: true,
+        };
+        let open = Open {
+            town: &town,
+            field: Some(field),
+        };
+        let turn = f64::from(b.things[0].turn);
+        let own = seat.own(b.at);
+        let from = [own[0] + turn.sin() * 18.0, own[1] - turn.cos() * 18.0];
+        let mut walker = Walker::new(from, turn + std::f64::consts::PI);
+        let ahead = Intent {
+            ahead: 1.0,
+            ..Intent::default()
+        };
+        for _ in 0..60 * 20 {
+            walker.go(&open, &ahead, 1.0 / 60.0);
+        }
+        let far = (walker.at[0] - own[0]).hypot(walker.at[1] - own[1]);
+        assert!(far > 4.5, "one stands {far:.1} m from its middle");
+    }
+}

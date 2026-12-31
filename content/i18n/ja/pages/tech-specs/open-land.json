@@ -1,15 +1,11 @@
 {
- "047a94ce99bf": {
-  "en": "A test over the whole map: no step between two pieces, all water level, and a way out of every gate",
-  "t": "地図全体にわたるテスト：かけらの境目に段差がなく、水面はすべて水平で、どの門からも外へ出られること"
- },
  "0643a9af15cc": {
   "en": "Somebody leaves a town",
   "t": "誰かが町を出る"
  },
- "0fcb925a0f8d": {
-  "en": "The Atlas has a height only here and there. The hills in between are this engine’s own, and so are the bends of a road.",
-  "t": "Atlas に高さが書かれているのは、ところどころだけです。その間の丘はこのエンジンが作ったもので、道の曲がり方もそうです。"
+ "2799e66d99e5": {
+  "en": "The Atlas has a height only here and there. The hills in between are this engine’s own.",
+  "t": "Atlas に高さが書かれているのは、ところどころだけです。その間の丘はこのエンジンが作ったものです。"
  },
  "2c18fb2c3217": {
   "en": "The land between the towns is raised piece by piece",
@@ -67,6 +63,10 @@
   "en": "Halfway there, metres are counted from it",
   "t": "途中で、メートルの基準が次の町に移る"
  },
+ "a9212ecc1733": {
+  "en": "The Atlas says which places a road joins, and not where it runs. So the build looks for the easiest way over the Atlas’s own ground, around lakes and mountains, and puts a bridge where a road still comes to water. At each circle of the world map stand a signpost and a campfire.",
+  "t": "Atlas には、道がどの場所を結ぶかは書かれていますが、どこを通るかは書かれていません。そこでビルドのときに、Atlas の地面の上で湖や山をよけるいちばん楽な道筋を探し、それでも水に出るところには橋を架けます。世界地図の丸印のところには、道しるべとたき火があります。"
+ },
  "aab170f48242": {
   "en": "Deovandski chose the scale of Sanbi’s streets for the land. From Forway to Sanbi it is two hours on foot. The clock still counts the days of the Atlas.",
   "t": "Deovandski は、土地にもサンビの通りと同じ縮尺を選びました。フォーウェイからサンビまでは歩いて二時間です。時計は今も Atlas の日数で数えます。"
@@ -94,6 +94,14 @@
  "de169f528b22": {
   "en": "A piece of land is 256 metres wide. Its place on the map alone decides how it looks, so the same hill is there on every visit.",
   "t": "土地のひとかけらは幅 256 メートルです。見た目は地図の上の位置だけで決まるので、いつ来ても同じ丘がそこにあります。"
+ },
+ "e9d44e1b8ff1": {
+  "en": "What stands on the road goes by the Atlas's circles",
+  "t": "道に立つものは Atlas の丸印に従う"
+ },
+ "efaa9ad0c86a": {
+  "en": "A test over the whole map: no step between two pieces, all water level, a way out of every gate, and every road open from end to end",
+  "t": "地図全体にわたるテスト：かけらの境目に段差がなく、水面はすべて水平で、どの門からも外へ出られ、どの道も端から端まで歩けること"
  },
  "f25fcfbfc6b7": {
   "en": "<code translate=\"no\">land.json</code>, where each town lies and ends, at every build",

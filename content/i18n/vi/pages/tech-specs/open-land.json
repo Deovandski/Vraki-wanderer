@@ -1,15 +1,11 @@
 {
- "047a94ce99bf": {
-  "en": "A test over the whole map: no step between two pieces, all water level, and a way out of every gate",
-  "t": "Một bài kiểm thử trên toàn bản đồ: không có bậc hẫng giữa hai mảnh, mặt nước nào cũng phẳng, và cổng nào cũng có lối ra"
- },
  "0643a9af15cc": {
   "en": "Somebody leaves a town",
   "t": "Có người rời thành phố"
  },
- "0fcb925a0f8d": {
-  "en": "The Atlas has a height only here and there. The hills in between are this engine’s own, and so are the bends of a road.",
-  "t": "Atlas chỉ có độ cao ở vài nơi. Những ngọn đồi ở giữa là của riêng engine này, và những khúc quanh của con đường cũng vậy."
+ "2799e66d99e5": {
+  "en": "The Atlas has a height only here and there. The hills in between are this engine’s own.",
+  "t": "Atlas chỉ có độ cao ở vài nơi. Những ngọn đồi ở giữa là của riêng engine này."
  },
  "2c18fb2c3217": {
   "en": "The land between the towns is raised piece by piece",
@@ -67,6 +63,10 @@
   "en": "Halfway there, metres are counted from it",
   "t": "Đến nửa đường, số mét được tính từ thành phố ấy"
  },
+ "a9212ecc1733": {
+  "en": "The Atlas says which places a road joins, and not where it runs. So the build looks for the easiest way over the Atlas’s own ground, around lakes and mountains, and puts a bridge where a road still comes to water. At each circle of the world map stand a signpost and a campfire.",
+  "t": "Atlas cho biết một con đường nối những nơi nào, chứ không cho biết nó chạy qua đâu. Vì vậy khi dựng trang, hệ thống tìm lối đi dễ nhất trên mặt đất của Atlas, vòng qua hồ và núi, và đặt một cây cầu ở chỗ con đường vẫn gặp nước. Ở mỗi vòng tròn trên bản đồ thế giới có một cột chỉ đường và một đống lửa trại."
+ },
  "aab170f48242": {
   "en": "Deovandski chose the scale of Sanbi’s streets for the land. From Forway to Sanbi it is two hours on foot. The clock still counts the days of the Atlas.",
   "t": "Deovandski chọn tỷ lệ của đường phố Sanbi cho vùng đất. Từ Forway đến Sanbi mất hai giờ đi bộ. Đồng hồ vẫn tính số ngày theo Atlas."
@@ -94,6 +94,14 @@
  "de169f528b22": {
   "en": "A piece of land is 256 metres wide. Its place on the map alone decides how it looks, so the same hill is there on every visit.",
   "t": "Mỗi mảnh đất rộng 256 mét. Chỉ riêng vị trí của nó trên bản đồ quyết định hình dạng, nên lần nào ghé lại cũng gặp đúng ngọn đồi ấy."
+ },
+ "e9d44e1b8ff1": {
+  "en": "What stands on the road goes by the Atlas's circles",
+  "t": "Những gì đứng trên đường đi theo các vòng tròn của Atlas"
+ },
+ "efaa9ad0c86a": {
+  "en": "A test over the whole map: no step between two pieces, all water level, a way out of every gate, and every road open from end to end",
+  "t": "Một bài kiểm thử trên toàn bản đồ: không có bậc hẫng giữa hai mảnh, mặt nước nào cũng phẳng, cổng nào cũng có lối ra, và con đường nào cũng đi được từ đầu đến cuối"
  },
  "f25fcfbfc6b7": {
   "en": "<code translate=\"no\">land.json</code>, where each town lies and ends, at every build",

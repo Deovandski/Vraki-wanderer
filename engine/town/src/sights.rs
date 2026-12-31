@@ -247,6 +247,10 @@ pub enum Sight {
     Boulder,
     /// Ganyrami's Central Hut: a roof on posts, open all around.
     CentralHut,
+    /// On the land between the towns: a post with a board for every road that leaves a circle.
+    Signpost,
+    /// One of the seven towers that show the way through the desert, with its fire and its mirror.
+    SignalTower,
     /// A name over a door.
     Board {
         /// Whose.
@@ -270,6 +274,8 @@ impl Sight {
             Sight::Sunshade => "a sunshade",
             Sight::Tent => "a tent",
             Sight::Campfire => "a campfire",
+            Sight::Signpost => "a signpost",
+            Sight::SignalTower => "a Sunpathing Tower",
             Sight::Barn => "a barn",
             Sight::HallRoof | Sight::HallSide => "a crossing building",
             Sight::BarStand => "a stand of the Delta Bar",
@@ -454,6 +460,7 @@ impl Sight {
                 | Sight::Smokestack
                 | Sight::Cog { .. }
                 | Sight::Cauldron
+                | Sight::SignalTower
         )
     }
 }

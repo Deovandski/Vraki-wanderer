@@ -351,6 +351,10 @@
   "en": "Trail",
   "t": "小径"
  },
+ "4cdfe54765d5": {
+  "en": "North Light Inn",
+  "t": "北光旅馆"
+ },
  "4d41730456f2": {
   "en": "down-to-earth",
   "t": "踏实"
@@ -579,6 +583,10 @@
   "en": "List of keys <kbd class=\"with-keys\">H</kbd>",
   "t": "按键列表 <kbd class=\"with-keys\">H</kbd>"
  },
+ "78f34ff9bd59": {
+  "en": "Dry Wagon Inn",
+  "t": "干车旅馆"
+ },
  "79cbf6e1eaf6": {
   "en": "Copy the picture",
   "t": "复制图片"
@@ -614,6 +622,10 @@
  "7ef6c8883562": {
   "en": "Finger cake baker",
   "t": "手指蛋糕师"
+ },
+ "800035a85b00": {
+  "en": "Sunpathing Tower",
+  "t": "桑帕辛塔"
  },
  "804dc8bcd04a": {
   "en": "Write to the walk",
@@ -787,6 +799,10 @@
   "en": "Two-Handed Bowl Inn",
   "t": "双耳碗旅馆"
  },
+ "974224a9e1a2": {
+  "en": "Blocked Road Inn",
+  "t": "断路旅馆"
+ },
  "975d0a4654ff": {
   "en": "Stable hand manager",
   "t": "马厩主管"
@@ -806,6 +822,10 @@
  "9af00c62c396": {
   "en": "OutBalls",
   "t": "奥特鲍尔斯"
+ },
+ "9b10ac14f99a": {
+  "en": "Banhia Traveler's Inn",
+  "t": "巴尼亚旅人旅馆"
  },
  "9b1ff2c96b99": {
   "en": "Writes",
@@ -1111,6 +1131,10 @@
   "en": "Cooking School",
   "t": "烹饪学校"
  },
+ "c35a78a592e2": {
+  "en": "First Steam Inn",
+  "t": "初蒸旅馆"
+ },
  "c4ec7b295f32": {
   "en": "Carbeyland",
   "t": "卡贝兰"
@@ -1223,6 +1247,10 @@
   "en": "Travel to another place",
   "t": "前往另一个地方"
  },
+ "d5491a6beab9": {
+  "en": "To Bed Inn",
+  "t": "上床旅馆"
+ },
  "d5636c56abfd": {
   "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
   "t": "在 iPhone 或 iPad 上：点“共享”，然后“添加到主屏幕”。"
@@ -1314,6 +1342,10 @@
  "e3a579ba2c5e": {
   "en": "Lighthouse",
   "t": "灯塔"
+ },
+ "e49aa068acd7": {
+  "en": "Shore Cast Inn",
+  "t": "岸钓旅馆"
  },
  "e5ab230fc8e9": {
   "en": "Nobody has written anything about them yet.",

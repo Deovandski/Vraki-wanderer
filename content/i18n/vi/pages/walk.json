@@ -39,10 +39,6 @@
   "en": "Up <kbd class=\"with-keys\">Space</kbd>",
   "t": "Lên <kbd class=\"with-keys\">Space</kbd>"
  },
- "53f4e21d4782": {
-  "en": "Sends about 1850 KB when you press it.",
-  "t": "Gửi khoảng 1850 KB khi bạn nhấn."
- },
  "5688abf39e89": {
   "en": "Open it, or shut it",
   "t": "Mở hoặc đóng cửa"
@@ -114,6 +110,10 @@
  "9fdff9cca26f": {
   "en": "Debug screen",
   "t": "Màn hình gỡ lỗi"
+ },
+ "a4d12eebaca9": {
+  "en": "Sends about 2050 KB when you press it.",
+  "t": "Gửi khoảng 2050 KB khi bạn nhấn."
  },
  "ab478f3efc84": {
   "en": "Map",

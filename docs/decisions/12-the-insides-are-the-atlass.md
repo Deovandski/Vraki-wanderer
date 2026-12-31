@@ -17,7 +17,7 @@ The Atlas's file. Sanbi Castle is a plan from above, and its rooms, doorways and
 
 ## What is this engine's own
 
-- How far to the back something stands, and what each piece of furniture is.
+- How far to the back something stands, and what each piece of furniture is. In Sanbi Castle both are the Atlas's since 2026-12-30: it lists every piece, with its spot and size.
 - That the floors which the Atlas marks `staff` stay shut, and everybody else may go to the ones for guests and for people with a badge. The walk has no badge to ask for.
 - The two straight flights of Sanbi Castle's atrium. The plan has them around an open middle.
 - The pillars in the palace's halls, which are 34 metres wide.

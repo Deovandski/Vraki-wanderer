@@ -106,7 +106,11 @@ fn shell(s: &mut Storey, corridor: bool) -> i32 {
     let finish = s.finish;
     let round = false;
     s.stand(
-        Stand::Slab { finish, round },
+        Stand::Slab {
+            finish,
+            round,
+            lamps: true,
+        },
         [0.0; 2],
         [w, d, high],
         To::Front,
@@ -157,16 +161,16 @@ fn rooms(s: &mut Storey, cols: i32, right: bool) {
     let front: Vec<f32> = (0..cols).map(middle).collect();
     let back: Vec<f32> = (0..cols).filter(|k| *k != hall).map(middle).collect();
     let far = CORRIDOR + THIN / 2.0;
-    wall(s, false, -far, [-w, w], &front, DOORWAY);
+    wall(s, false, [-far, THIN], [-w, w], &front, DOORWAY);
     let open = if right {
         [-w, edge(hall)]
     } else {
         [edge(1), w]
     };
-    wall(s, false, far, open, &back, DOORWAY);
+    wall(s, false, [far, THIN], open, &back, DOORWAY);
     for k in 1..cols {
-        wall(s, true, edge(k), [-d, -far], &[], DOORWAY);
-        wall(s, true, edge(k), [far, d], &[], DOORWAY);
+        wall(s, true, [edge(k), THIN], [-d, -far], &[], DOORWAY);
+        wall(s, true, [edge(k), THIN], [far, d], &[], DOORWAY);
     }
     let long = [2.0 * w - 2.0, 1.1, 0.02];
     s.stand(Stand::Furniture(Furniture::Rug), [0.0; 2], long, To::Front);

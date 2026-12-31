@@ -86,7 +86,7 @@ pub(crate) fn pave(r: &mut Raising<'_>) {
             label: kind.name().into(),
             origin: Origin::default(),
             rule: Some("paved wherever no house and no street is"),
-            file: Some("drafts/pixel.json"),
+            file: Some("drafts/pixel.json".into()),
         });
         let open = |k: Kind| k == Kind::Floor || (k.country() && k.walkable());
         r.lay_area(source, &part(&q.ring, q.at, n), kind, &open);

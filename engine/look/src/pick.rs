@@ -128,6 +128,10 @@ impl Ray {
             Stand::Shop(_) => return None,
             Stand::Atrium | Stand::Room { .. } | Stand::Slab { .. } => return None,
             Stand::Panel(_, Bay::Lintel) | Stand::Furniture(Furniture::Rug) => return None,
+            Stand::Piece(p) => {
+                let up = [p.up, p.up + t.high];
+                return self.within(&box_planes(t, [t.w / 2.0, t.d / 2.0], up));
+            }
             Stand::Sprite(s) => return self.meets_picture(t, Layer::Sprite(s), camera, textures),
             Stand::Building(b) => {
                 let foot = if b.stilts { 1.6 } else { 0.0 };

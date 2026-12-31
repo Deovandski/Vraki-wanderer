@@ -8,8 +8,8 @@ Deovandski, 2026-12-30: "anything factual is stored on the Atlas, not on other p
 
 | File | What is in it |
 |---|---|
-| [`atlas/rules.json`](atlas/rules.json) | 63 rules and sizes, each with whether the World Lore says so, the file it is in, and where the Atlas could keep it. At its end is what isn't about Vraki and stays here. |
-| [`atlas/kinds.json`](atlas/kinds.json) | 119 kinds of things. 20 look as they do in a picture, 35 go by the World Lore's words, and 64 are this engine's idea. 51 are one of a kind and need a model. For the other 68 it is enough to say that one stands there. |
+| [`atlas/rules.json`](atlas/rules.json) | 68 rules and sizes, each with whether the World Lore says so, the file it is in, and where the Atlas could keep it. At its end is what isn't about Vraki and stays here. |
+| [`atlas/kinds.json`](atlas/kinds.json) | 137 kinds of things. 20 look as they do in a picture, 35 go by the World Lore's words, and 82 are this engine's idea. 51 are one of a kind and need a model. For 67 it is enough to say that one stands there. The other 19 stand in Sanbi Castle where the Atlas has them, and only their shape is a pick. |
 | [`atlas/placed.json`](atlas/placed.json) | What stands at 248 named places and in 18 rooms, with the Atlas's own ids, in metres. Made by `inspect facts`, never by hand. |
 
 `at` in `placed.json` is metres to the right and to the back of the first thing of that place, for somebody who looks at its front. `turn` is degrees clockwise from the first thing's own direction.
@@ -84,7 +84,15 @@ Deovandski, 2026-12-30, about the house: "Yes, 40 metres". The Atlas has that le
 - **The spot is right,** and so is the scale of the town.
 - **The minimap isn't to scale there.** The Atlas's picture draws landmarks as symbols, several times larger than life. That is why somebody who stands before the wall in the walk seems to stand inside the castle on the minimap. Whether the picture should draw it smaller is the Atlas's to decide.
 
-The inside of the castle comes later, as Deovandski asked.
+### Inside the castle
+
+Since its pull request 100 the Atlas has a list for each of the castle's two floors, `models/places/sanbi-castle-1.json` and `sanbi-castle-2.json`: 44 and 63 things, each in its room of the plan, with its size in metres and often its colour. The walk stands every one of them where the list has it (`town/src/insides.rs`), and has nothing of its own there but people. A chair that moves on the Atlas moves in the castle.
+
+What a word means is in `models/kinds.json`. This engine knows 32 of those kinds and has a shape for each (`town/src/furniture.rs`, `look/src/pieces.rs`). A kind that it doesn't know is a plain block of the right size and colour, so a new word there can't break the walk.
+
+![Six rooms of Sanbi Castle: the parlor, the kitchen, the store room, the dining room, Eiri's office and the monarchy's office](pictures/castle-rooms.png)
+
+Deovandski said that some things inside the castle are wrong, and that he'll say which. Both lists are where to put them right.
 
 ### The fountain
 
@@ -123,6 +131,6 @@ A house that a layout draws keeps its size from there. In Tolerideme's villages 
 
 1. The castle's size and the houses of Sanbi and Tolerideme: done on 2026-12-30.
 2. Colours on the corners of a triangle, in both painters, the Atlas's fountain, and Sanbi's orange roofs: done on 2026-12-30.
-3. How wide, deep and high a house is: done on 2026-12-30. The castle's furniture, which the Atlas has since pull request 100, is next.
+3. How wide, deep and high a house is: done on 2026-12-30. The furniture of Sanbi Castle's two floors, 107 pieces: done on 2026-12-30.
 4. The shops, and Sanbi's roads: done on 2026-12-30. The roads of other towns follow by themselves as soon as the Atlas says what they are made of.
-5. The other 51 things that are one of a kind, by how wrong they are, and what stands at each place, a town at a time. As the Atlas takes one over, its code leaves this engine, and its line leaves the lists here.
+5. The 51 things that are one of a kind, by how wrong they are, and what stands at each place, a town at a time. As the Atlas takes one over, its code leaves this engine, and its line leaves the lists here.

@@ -54,6 +54,7 @@ impl Solid {
             Stand::Seats => oblong(t.w * 0.77, t.d),
             Stand::Slab { .. } | Stand::Flight { .. } => None,
             Stand::Panel(_, Bay::Lintel) | Stand::Furniture(Furniture::Rug) => None,
+            Stand::Piece(p) if !p.blocks() => None,
             Stand::Furniture(Furniture::Barrel) => round(t.w / 2.0),
             // One walks through the gate, between its two towers.
             Stand::Gatehouse | Stand::Arch => None,
@@ -72,6 +73,7 @@ impl Solid {
             | Stand::Lift
             | Stand::Ferry
             | Stand::Furniture(_)
+            | Stand::Piece(_)
             | Stand::Panel(..)
             | Stand::Stairs { .. }
             | Stand::Rampart

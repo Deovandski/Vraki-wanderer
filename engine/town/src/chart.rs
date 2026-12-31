@@ -58,7 +58,7 @@ impl Chart {
     }
 
     /// Where a spot of the view is in the town.
-    fn spot(&self, at: [f64; 2]) -> V2 {
+    pub(crate) fn spot(&self, at: [f64; 2]) -> V2 {
         let own = [0, 1].map(|i| {
             let far = at[i] as f32 - self.middle[0][i];
             self.unit[i].map_or(0.0, |unit| far * unit)

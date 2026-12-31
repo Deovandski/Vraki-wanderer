@@ -4,7 +4,7 @@
 //! them all. `places/<view>.json` says what stands where. The Atlas asks its readers to leave out what they don't know,
 //! so a new word or a new key changes nothing here. A new `format` is refused.
 
-use crate::{Refused, read_format, refuse};
+use crate::{Colour, Refused, read_format, refuse};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
@@ -15,8 +15,21 @@ pub struct Things {
     format: u32,
     /// Where: the id of a layout or of a side.
     pub view: String,
+    /// The rooms that are finished: whatever isn't in the list isn't in them.
+    #[serde(default)]
+    pub told: Vec<String>,
     /// The things.
     pub things: Vec<Placed>,
+}
+
+/// A word for what a thing is: a line of `kinds.json`.
+#[derive(Debug, Clone, Deserialize)]
+pub struct Word {
+    /// The word.
+    pub id: String,
+    /// `over` for something one walks over.
+    #[serde(default)]
+    pub walk: Option<String>,
 }
 
 /// One thing, as far as this engine reads it.
@@ -35,12 +48,58 @@ pub struct Placed {
     /// Where its front looks: 0 is north, 90 east.
     #[serde(default)]
     pub faces: f32,
+    /// Or the room that it stands in, and where, in the units of the view.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub room: Option<String>,
+    /// The middle of its foot.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub at: Option<[f64; 2]>,
+    /// How far over the floor that is, in metres.
+    #[serde(default)]
+    pub up: f32,
+    /// How wide, how high and how deep it is, in metres.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub size: Option<[f32; 3]>,
+    /// The colour that it mostly has.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub colour: Option<Colour>,
+    /// Does one walk over it? Its kind says so ([`Things::learn`]).
+    #[serde(default)]
+    pub over: bool,
+    /// Its line in the file.
+    #[serde(default)]
+    pub line: u32,
+    /// How sure the Atlas is of it.
+    #[serde(default)]
+    pub basis: String,
+    /// Where the Atlas took it from, in its own words.
+    #[serde(default)]
+    pub source: String,
 }
 
 impl Things {
     /// Reads the file.
     pub fn read(file: &str, text: &str) -> Result<Things, Refused> {
-        read_format(file, text, 1)
+        let mut all: Things = read_format(file, text, 1)?;
+        // One thing to a line, from the line below the list's key.
+        let key = text.lines().position(|l| l == " \"things\": [");
+        if let Some(first) = key {
+            for (n, t) in all.things.iter_mut().enumerate() {
+                t.line = (first + n) as u32 + 2;
+            }
+        }
+        Ok(all)
+    }
+
+    /// Takes from `kinds.json` which things one walks over.
+    pub fn learn(&mut self, words: &[Word]) {
+        let over = |kind: &str| {
+            let word = words.iter().find(|w| w.id == kind);
+            word.is_some_and(|w| w.walk.as_deref() == Some("over"))
+        };
+        for t in &mut self.things {
+            t.over = over(&t.kind);
+        }
     }
 
     /// The thing with a model that stands at a spot of the view.

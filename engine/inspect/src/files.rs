@@ -2,7 +2,7 @@
 
 use atlas::{
     Calendar, Creatures, Folk, Ground, Houses, Index, Layout, Listed, Look, Looks, Model, Paths,
-    Rows, Scenery, Seasons, Shops, Sides, Sky, Things, TravelRules, View, Weathers, WorldMap,
+    Rows, Scenery, Seasons, Shops, Sides, Sky, Things, TravelRules, View, Weathers, Word, WorldMap,
     Zones,
 };
 use look::{Bodies, Body};
@@ -225,12 +225,19 @@ pub const MADE: &str = "models/made";
 /// `models/places/`, by the id of each view. The Atlas had none of it until 2026-12-30.
 fn things(folder: &Path) -> Result<HashMap<String, Things>, String> {
     let mut all = HashMap::new();
+    let words = folder.join("models/kinds.json");
+    let words: Vec<Word> = if words.exists() {
+        serde_json::from_str(&read(&words)?).map_err(|e| format!("kinds.json: {e}"))?
+    } else {
+        vec![]
+    };
     let list = fs::read_dir(folder.join("models/places"));
     for file in list.into_iter().flatten().filter_map(Result::ok) {
         let path = file.path();
         if path.extension().is_some_and(|e| e == "json") {
             let name = path.display().to_string();
-            let things = Things::read(&name, &read(&path)?).map_err(|e| e.0)?;
+            let mut things = Things::read(&name, &read(&path)?).map_err(|e| e.0)?;
+            things.learn(&words);
             all.insert(things.view.clone(), things);
         }
     }

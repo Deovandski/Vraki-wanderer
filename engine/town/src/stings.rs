@@ -76,7 +76,7 @@ pub(crate) fn grow(r: &mut Raising<'_>) {
         label: "a flower of the Sweet Stings".into(),
         origin: Origin::default(),
         rule: Some("around every nest, by how many the Atlas's picture has"),
-        file: Some("drafts/pixel.json"),
+        file: Some("drafts/pixel.json".into()),
     });
     let family = r.dice("flowers");
     let solids = r.solids();

@@ -90,9 +90,13 @@ Since its pull request 100 the Atlas has a list for each of the castle's two flo
 
 What a word means is in `models/kinds.json`. This engine knows 32 of those kinds and has a shape for each (`town/src/furniture.rs`, `look/src/pieces.rs`). A kind that it doesn't know is a plain block of the right size and colour, so a new word there can't break the walk.
 
+The illustrations of volumes 1 to 3, by Mitsukiven and Feiourm, show some of these things closely, and the Atlas has no words for that yet. Until it has, `Look` in `town/src/furniture.rs` picks a drawing by the thing's id on the Atlas, and `look/src/novels.rs` draws it: the contract cabinet's drawers, the bottles behind the bar, the golden chairs with red seats, the royal couch, the round fost lamps, the king-maids' portraits and old uniforms, the royal family, the two maps, the dart game, the kitchen's brick hood and Eiri's binders. Every one names its picture. Where a thing stands and how large it is stays the Atlas's.
+
+![Eight corners of Sanbi Castle, each before on the left and now on the right: the contract cabinet, the bar, the family's painting, the dining room, the kitchen's hood, the king-maids, the binders and the two maps](pictures/castle-looks.png)
+
 ![Six rooms of Sanbi Castle: the parlor, the kitchen, the store room, the dining room, Eiri's office and the monarchy's office](pictures/castle-rooms.png)
 
-Deovandski said that some things inside the castle are wrong, and that he'll say which. Both lists are where to put them right.
+What the same illustrations show of the walls, floors, ceilings, windows and doors, and of the towers' rooms, is still to come: that belongs on the Atlas first, and the walk reads it from there.
 
 ### The fountain
 

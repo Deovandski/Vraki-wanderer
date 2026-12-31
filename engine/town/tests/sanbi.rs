@@ -8,7 +8,7 @@ use atlas::{
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::Arc;
-use town::{Country, Kind, Pin, Shape, Stand, Thing, Town, V2, raise};
+use town::{Country, Kind, Look, Pin, Shape, Stand, Thing, Town, V2, raise};
 
 fn read(file: &str) -> String {
     let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
@@ -624,4 +624,41 @@ fn one_finds_somebody_by_name() {
         "{bare} of {} have no clothes",
         crowd.len()
     );
+}
+
+/// The things that the novels' pictures show are found by their id on the Atlas. One that is called something else there
+/// one day would lose its look without a word.
+#[test]
+fn what_the_novels_show_is_in_the_castle() {
+    let country = country();
+    let town = sanbi(&read("drafts/layouts/sanbi.json"), &country);
+    let mut looks: Vec<(Look, f32)> = Vec::new();
+    for t in town.rooms.iter().flat_map(|r| &r.things) {
+        if let Stand::Piece(p) = t.stand {
+            looks.push((p.look, t.x));
+        }
+    }
+    let count = |look| looks.iter().filter(|l| l.0 == look).count();
+    for look in [
+        Look::Drawers,
+        Look::Bottles,
+        Look::GoldRim,
+        Look::DartBags,
+        Look::Hood,
+        Look::Coema,
+        Look::CappedKingMaid,
+        Look::OldKingMaid,
+        Look::Family,
+        Look::WorldMap,
+        Look::CityPlan,
+    ] {
+        assert_eq!(count(look), 1, "{look:?}");
+    }
+    assert_eq!(count(Look::Tufted), 2);
+    assert_eq!(count(Look::Binders), 3);
+    assert!(count(Look::RedSeat) > 8);
+    // The king-maid with the cap hangs between the other two.
+    let x = |look| looks.iter().find(|l| l.0 == look).unwrap().1;
+    let [old, cap, coema] = [Look::OldKingMaid, Look::CappedKingMaid, Look::Coema].map(x);
+    assert!((old < cap) == (cap < coema));
 }

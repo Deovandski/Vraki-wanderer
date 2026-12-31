@@ -46,6 +46,8 @@ export interface Wanderer {
   sign(): string;
   /** Those in sight whom one can know by name, a line each: id, name, x, top, feet (0 to 1) and metres, by tabs. */
   known(): string;
+  /** The doors that are near, the nearest first, a line each: x, y (0 to 1), metres, and 1 where one can go in, by tabs. */
+  doorways(): string;
   spots(): string;
   visit(id: string): boolean;
   time(): string;

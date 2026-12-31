@@ -7,6 +7,7 @@ import { gunzipSync, gzipSync } from 'node:zlib';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseHTML } from 'linkedom';
 import type { Days, Wanderer, World } from '../src/scripts/walk/engine.ts';
+import { Doorways } from '../src/scripts/walk/doorways.ts';
 import { Names } from '../src/scripts/walk/names.ts';
 import { made, read, type Fact, type Profile, type Resident } from '../src/scripts/walk/profiles.ts';
 import { seen, toAtlas, toWalk } from '../src/scripts/walk/issue.ts';
@@ -139,6 +140,17 @@ for (const id of ['cocona-island', 'cliffbay', 'sanbi', 'unnamed-16']) {
   }
   names.show('');
   assert.equal($('#tags').childElementCount, 0);
+
+  // Every door that is near has an icon before it, with an X where one can't go in.
+  const layer = $('#tags');
+  const doorways = new Doorways(layer);
+  const icons = (): string[] => [...layer.querySelectorAll('i')].map((i) => `${i.style.left} ${i.style.opacity} ${['data-goes', 'data-near'].filter((a) => i.hasAttribute(a)).join(' ')}`);
+  doorways.show('0.5\t0.4\t2\t1\n0.25\t0.4\t12\t0');
+  assert.deepEqual(icons(), ['50.00% 1.00 data-goes data-near', '25.00% 0.50 ']);
+  doorways.show(Array(9).fill('0.5\t0.4\t5\t0').join('\n'));
+  assert.deepEqual(icons(), Array(4).fill('50.00% 1.00 '), 'four at once are enough');
+  doorways.show('');
+  assert.deepEqual(icons(), []);
   console.log(`sanbi: met ${who} in the castle, ${far} m away, and read the profile`);
 }
 
@@ -428,10 +440,13 @@ const indoors = () => w.near().split('\t')[2] === 'outdoors';
 for (let n = 0; n < 200; n++) w.go(0.1, 1, 0, 0, false);
 assert.ok(!indoors(), 'a shut door is in the way');
 assert.equal(w.door(), 'open');
+const goesIn = (): string[] => w.doorways().split('\n').filter((l) => l.endsWith('\t1'));
+assert.equal(goesIn().length, 1, `its icon says that one can go in: ${w.doorways()}`);
 w.paint();
 const shutDoor = colours();
 assert.ok(w.use_door(0.5, 0.5), 'one opens the door that one looks at');
 assert.equal(w.door(), 'shut');
+assert.equal(goesIn().length, 0, 'and an open one needs none');
 for (let n = 0; n < 10; n++) w.go(0.1, 0, 0, 0, false);
 w.paint();
 assert.ok(colours() > shutDoor, 'one sees the room from the street');

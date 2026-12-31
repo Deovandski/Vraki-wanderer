@@ -266,6 +266,13 @@ html[dir="rtl"] .walk-debug > div + div { text-align: left; }
 .walk-sign button { margin-top: 8px; min-height: 40px; padding: 8px 14px; border: 0; border-radius: 999px; background: #ffd23f; color: #0b1012; pointer-events: auto; cursor: pointer; }
 .walk-after { max-width: 52rem; margin: 18px 0 0; color: var(--ink-soft); font-size: calc(15px * var(--scale)); }
 .walk-buttons kbd, .walk-choices kbd, .walk-sign kbd { font: 700 .85em ui-monospace, Consolas, monospace; border: 1px solid currentColor; border-radius: 4px; padding: 0 5px; opacity: .8; }
+/* The icon before a door that is near: can one go in? Its picture is 16 dots wide, and each is two to four pixels. */
+.walk-doorways { position: absolute; inset: 0 0 auto; overflow: hidden; pointer-events: none; }
+.stage:not([data-state="walking"]) .walk-doorways { display: none; }
+.walk-doorways i { position: absolute; width: 32px; height: 32px; transform: translate(-50%, -50%); background: url('../assets/door-shut.png') center / 100% 100% no-repeat; image-rendering: pixelated; }
+.walk-doorways i[data-goes] { background-image: url('../assets/door-open.png'); }
+.walk-doorways i[data-near] { width: 48px; height: 48px; }
+@media (min-width: 900px) { .walk-doorways i { width: 48px; height: 48px; } .walk-doorways i[data-near] { width: 64px; height: 64px; } }
 /* The names over those whom one knows, and what is known about them. */
 .walk-names { position: absolute; inset: 0 0 auto; overflow: hidden; pointer-events: none; }
 .stage:not([data-state="walking"]) .walk-names { display: none; }

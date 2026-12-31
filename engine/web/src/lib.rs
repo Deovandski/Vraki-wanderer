@@ -614,6 +614,24 @@ impl Wanderer {
         all.into_iter().map(line).collect::<Vec<_>>().join("\n")
     }
 
+    /// The doors in the picture that are near, the nearest first, a line each: where its icon is from the left and from
+    /// the top, from 0 to 1, how far away it is in metres, and 1 for one that one can go in by or 0 for one that is only
+    /// painted there. None while one flies or rides.
+    pub fn doorways(&self) -> String {
+        let Some(scene) = self.scene.as_ref() else {
+            return String::new();
+        };
+        if self.ride.is_some() || self.flies() {
+            return String::new();
+        }
+        let all = look::doorways(&scene.town, &self.camera(), &self.textures);
+        let line = |d: look::Doorway| {
+            let (x, y) = ((d.at[0] + 1.0) / 2.0, (1.0 - d.at[1]) / 2.0);
+            format!("{x:.4}\t{y:.4}\t{:.2}\t{}", d.far, u8::from(d.goes))
+        };
+        all.into_iter().map(line).collect::<Vec<_>>().join("\n")
+    }
+
     /// Where the walker is on the Atlas's picture of the town, in the picture's units, and which way it looks. Empty when
     /// there is no picture, or when the walker is before the mountain that hides the town: there the engine's own map
     /// has more to show.

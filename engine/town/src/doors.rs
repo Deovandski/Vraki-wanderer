@@ -98,7 +98,7 @@ impl Door {
     }
 
     /// The side of it that whoever is in this room sees, or whoever is in the street.
-    fn side_of(&self, room: Option<usize>) -> Option<usize> {
+    pub fn side_of(&self, room: Option<usize>) -> Option<usize> {
         match (room, self.way) {
             (None, Way::House | Way::Front) => Some(0),
             (Some(n), _) if n == self.room => Some(1),

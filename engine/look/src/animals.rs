@@ -26,14 +26,22 @@ impl Mesh {
             let far = (b.at[0] - eye[0]).hypot(b.at[1] - eye[1]);
             // One can step up to a Sayna: it is no higher than an ankle or two.
             let small = matches!(b.animal, Animal::Sayna { .. });
-            if far < if small { 0.35 * NEAR } else { NEAR } {
+            let near = match b.animal {
+                Animal::Egua => 0.0,
+                _ if small => 0.35 * NEAR,
+                _ => NEAR,
+            };
+            if far < near {
                 continue;
             }
             let own = Own::facing(b.at, b.way);
             match b.animal {
                 Animal::Egua => {
-                    // From within the wagon one would see nothing but cloth.
-                    if far > 2.0 * NEAR {
+                    // From within the wagon one would see nothing but cloth. Beside it one sees it to the end.
+                    let to = [eye[0] - b.at[0], eye[1] - b.at[1]];
+                    let ahead = to[0] * b.way[0] + to[1] * b.way[1];
+                    let aside = to[0] * b.way[1] - to[1] * b.way[0];
+                    if ahead.abs() > 3.4 || aside.abs() > 1.25 {
                         self.wagon(&own, b.step.unwrap_or(0.0));
                         self.egua(&own, b.step, far < LEGS_FAR);
                     }

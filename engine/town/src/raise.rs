@@ -2175,7 +2175,7 @@ impl Raising<'_> {
             .collect();
         let grounds = crate::castle::chart(&self.things, self.sides);
         self.doors.extend(doors::between(&rooms));
-        Town {
+        let town = Town {
             id: layout.id.clone(),
             name: layout.name.clone(),
             plan: self.plan,
@@ -2218,7 +2218,13 @@ impl Raising<'_> {
             wood: None,
             outside: self.outside,
             line: self.line,
+        };
+        // Where everybody walks is worked out while there is time for it, and not when somebody comes near a street.
+        for path in &town.paths {
+            town.work_out(path);
+            pause().await;
         }
+        town
     }
 }
 

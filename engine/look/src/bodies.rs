@@ -450,7 +450,7 @@ impl Mesh {
         let ahead = to[0] * c.yaw.sin() - to[1] * c.yaw.cos();
         // Whoever is behind the eye isn't in the picture.
         // Nearer than this, their coat would fill the picture.
-        let near = if p.stays { 0.6 } else { 0.9 } * p.build.high.max(1.2);
+        let near = 0.5 * p.build.high.max(1.2);
         if gone > near && ahead > -2.0 {
             let pieces = match gone {
                 g if g < WHOLE => &body.whole,

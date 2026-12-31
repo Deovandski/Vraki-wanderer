@@ -1,4 +1,8 @@
 {
+ "0059806b8d1a": {
+  "en": "A market of Tolerideme",
+  "t": "托勒里德梅的集市"
+ },
  "00a7cfeb4cd7": {
   "en": "Rows of seats full of people around a stage, under flags in the colors of Forway's quarters",
   "t": "一排排坐满了人的座位围着舞台，上方飘着福威各城区颜色的旗帜"
@@ -14,10 +18,6 @@
  "0a4470d64e9d": {
   "en": "Skip to content",
   "t": "跳到正文"
- },
- "0dc203272c23": {
-  "en": "A big dark seal with an orange collar and a pale belly on a beach, others in the sea behind it, and two people",
-  "t": "海滩上一头深色的大海豹，戴着橙色颈毛，肚皮浅白，身后的海里还有几头，旁边有两个人"
  },
  "0ee5e11fcf07": {
   "en": "The Skin Peeler Geyser",
@@ -59,9 +59,17 @@
   "en": "Walk through Sanbi",
   "t": "漫步桑比"
  },
+ "2a7aea642e0c": {
+  "en": "Neferteri, with long dark hair and a blue dress with gold trim, in her office in Sanbi Castle",
+  "t": "奈菲尔特丽在桑比城堡的办公室里，深色长发，身穿镶金边的蓝色长裙"
+ },
  "2c3083f4e11e": {
   "en": "Sanbi's guards",
   "t": "桑比的卫兵"
+ },
+ "2d8521b47b13": {
+  "en": "The queen of Sanbi",
+  "t": "桑比的王后"
  },
  "34757c4b6f38": {
   "en": "What you can see",
@@ -98,6 +106,10 @@
  "45dae83b71c7": {
   "en": "Being built",
   "t": "建设中"
+ },
+ "46b51d99dc2e": {
+  "en": "Two Wozefaries with gray and violet hair on a street of Flatland, between white houses with straw-colored roofs",
+  "t": "弗拉特兰的一条街上，两名灰发和紫发的沃泽法里斯走在草黄色屋顶的白色房屋之间"
  },
  "49cfb66c9588": {
   "en": "Sundeath, under its mountain",
@@ -163,6 +175,10 @@
   "en": "The Triangle Hall",
   "t": "特赖安格尔大厅"
  },
+ "69cb34322dd7": {
+  "en": "Big dark seals with orange collars and pale bellies on a beach, with people beside them and white towers behind",
+  "t": "海滩上几头深色的大海豹，戴着橙色颈毛，肚皮浅白，旁边有人，身后是白色的塔楼"
+ },
  "6c60825cd864": {
   "en": "A small striped fox with enormous ears on a sandy street, in a cavern with lit windows",
   "t": "一只有条纹、耳朵巨大的小狐狸站在沙土街道上，周围是洞窟里亮着灯的窗户"
@@ -222,10 +238,6 @@
  "9ba3ae53f81e": {
   "en": "Fall in Freeish",
   "t": "弗里伊什之秋"
- },
- "9d0d1028d043": {
-  "en": "Two Wozefaries with yellow and violet hair on a street of Flatland, between white houses with straw-colored roofs",
-  "t": "弗拉特兰的一条街上，两名黄发和紫发的沃泽法里斯走在草黄色屋顶的白色房屋之间"
  },
  "9fa57b8c77d2": {
   "en": "A gate with a banner that shows a tub between two balls. Behind it people sit in a steaming hot spring",
@@ -306,6 +318,10 @@
  "e173187c5ad7": {
   "en": "Inside Sanbi Castle",
   "t": "桑比城堡内部"
+ },
+ "e9cce28cde11": {
+  "en": "People in striped skirts and dark trousers between two stalls, one with a shovel and one with a hammer, in front of tall white houses",
+  "t": "高高的白色房屋前，两个摊位之间走着穿条纹裙和深色长裤的人，一人拿着铲子，一人拿着锤子"
  },
  "f215535a1c7f": {
   "en": "The tall castle of red brick in Tolerideme, at the end of a street with white houses",

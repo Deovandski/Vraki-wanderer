@@ -1,4 +1,8 @@
 {
+ "0059806b8d1a": {
+  "en": "A market of Tolerideme",
+  "t": "Sebuah pasar di Tolerideme"
+ },
  "00a7cfeb4cd7": {
   "en": "Rows of seats full of people around a stage, under flags in the colors of Forway's quarters",
   "t": "Deretan kursi penuh orang mengelilingi sebuah panggung, di bawah bendera dengan warna distrik-distrik Forway"
@@ -14,10 +18,6 @@
  "0a4470d64e9d": {
   "en": "Skip to content",
   "t": "Langsung ke konten"
- },
- "0dc203272c23": {
-  "en": "A big dark seal with an orange collar and a pale belly on a beach, others in the sea behind it, and two people",
-  "t": "Seekor anjing laut besar berwarna gelap dengan bulu leher jingga dan perut pucat di pantai, yang lain di laut di belakangnya, dan dua orang"
  },
  "0ee5e11fcf07": {
   "en": "The Skin Peeler Geyser",
@@ -59,9 +59,17 @@
   "en": "Walk through Sanbi",
   "t": "Berjalan-jalan di Sanbi"
  },
+ "2a7aea642e0c": {
+  "en": "Neferteri, with long dark hair and a blue dress with gold trim, in her office in Sanbi Castle",
+  "t": "Neferteri, berambut panjang gelap dan bergaun biru berhias emas, di kantornya di Kastil Sanbi"
+ },
  "2c3083f4e11e": {
   "en": "Sanbi's guards",
   "t": "Para penjaga Sanbi"
+ },
+ "2d8521b47b13": {
+  "en": "The queen of Sanbi",
+  "t": "Ratu Sanbi"
  },
  "34757c4b6f38": {
   "en": "What you can see",
@@ -98,6 +106,10 @@
  "45dae83b71c7": {
   "en": "Being built",
   "t": "Sedang dibangun"
+ },
+ "46b51d99dc2e": {
+  "en": "Two Wozefaries with gray and violet hair on a street of Flatland, between white houses with straw-colored roofs",
+  "t": "Dua Wozefaries berambut abu-abu dan ungu di sebuah jalan di Flatland, di antara rumah-rumah putih beratap warna jerami"
  },
  "49cfb66c9588": {
   "en": "Sundeath, under its mountain",
@@ -163,6 +175,10 @@
   "en": "The Triangle Hall",
   "t": "Aula Triangle"
  },
+ "69cb34322dd7": {
+  "en": "Big dark seals with orange collars and pale bellies on a beach, with people beside them and white towers behind",
+  "t": "Anjing laut besar berwarna gelap dengan bulu leher jingga dan perut pucat di pantai, dengan orang-orang di sampingnya dan menara-menara putih di belakang"
+ },
  "6c60825cd864": {
   "en": "A small striped fox with enormous ears on a sandy street, in a cavern with lit windows",
   "t": "Seekor rubah kecil belang dengan telinga yang sangat besar di jalan berpasir, di dalam gua dengan jendela-jendela yang menyala"
@@ -222,10 +238,6 @@
  "9ba3ae53f81e": {
   "en": "Fall in Freeish",
   "t": "Musim gugur di Freeish"
- },
- "9d0d1028d043": {
-  "en": "Two Wozefaries with yellow and violet hair on a street of Flatland, between white houses with straw-colored roofs",
-  "t": "Dua Wozefaries berambut kuning dan ungu di sebuah jalan di Flatland, di antara rumah-rumah putih beratap warna jerami"
  },
  "9fa57b8c77d2": {
   "en": "A gate with a banner that shows a tub between two balls. Behind it people sit in a steaming hot spring",
@@ -306,6 +318,10 @@
  "e173187c5ad7": {
   "en": "Inside Sanbi Castle",
   "t": "Di dalam Kastil Sanbi"
+ },
+ "e9cce28cde11": {
+  "en": "People in striped skirts and dark trousers between two stalls, one with a shovel and one with a hammer, in front of tall white houses",
+  "t": "Orang-orang dengan rok bergaris dan celana gelap di antara dua kios, satu membawa sekop dan satu membawa palu, di depan rumah-rumah putih yang tinggi"
  },
  "f215535a1c7f": {
   "en": "The tall castle of red brick in Tolerideme, at the end of a street with white houses",

@@ -1,4 +1,8 @@
 {
+ "0059806b8d1a": {
+  "en": "A market of Tolerideme",
+  "t": "Một khu chợ ở Tolerideme"
+ },
  "00a7cfeb4cd7": {
   "en": "Rows of seats full of people around a stage, under flags in the colors of Forway's quarters",
   "t": "Những hàng ghế đông kín người quanh một sân khấu, dưới những lá cờ mang màu các khu của Forway"
@@ -14,10 +18,6 @@
  "0a4470d64e9d": {
   "en": "Skip to content",
   "t": "Chuyển đến nội dung"
- },
- "0dc203272c23": {
-  "en": "A big dark seal with an orange collar and a pale belly on a beach, others in the sea behind it, and two people",
-  "t": "Một con hải cẩu lớn sẫm màu với vòng lông cổ màu cam và bụng nhạt trên bãi biển, những con khác ở dưới biển phía sau, và hai người"
  },
  "0ee5e11fcf07": {
   "en": "The Skin Peeler Geyser",
@@ -59,9 +59,17 @@
   "en": "Walk through Sanbi",
   "t": "Dạo quanh Sanbi"
  },
+ "2a7aea642e0c": {
+  "en": "Neferteri, with long dark hair and a blue dress with gold trim, in her office in Sanbi Castle",
+  "t": "Neferteri, với mái tóc dài sẫm màu và chiếc váy xanh dương viền vàng, trong văn phòng của mình ở lâu đài Sanbi"
+ },
  "2c3083f4e11e": {
   "en": "Sanbi's guards",
   "t": "Lính gác của Sanbi"
+ },
+ "2d8521b47b13": {
+  "en": "The queen of Sanbi",
+  "t": "Hoàng hậu của Sanbi"
  },
  "34757c4b6f38": {
   "en": "What you can see",
@@ -98,6 +106,10 @@
  "45dae83b71c7": {
   "en": "Being built",
   "t": "Đang xây dựng"
+ },
+ "46b51d99dc2e": {
+  "en": "Two Wozefaries with gray and violet hair on a street of Flatland, between white houses with straw-colored roofs",
+  "t": "Hai người Wozefaries tóc xám và tóc tím trên một con phố ở Flatland, giữa những ngôi nhà trắng mái màu rơm"
  },
  "49cfb66c9588": {
   "en": "Sundeath, under its mountain",
@@ -163,6 +175,10 @@
   "en": "The Triangle Hall",
   "t": "Đại sảnh Triangle"
  },
+ "69cb34322dd7": {
+  "en": "Big dark seals with orange collars and pale bellies on a beach, with people beside them and white towers behind",
+  "t": "Những con hải cẩu lớn sẫm màu với vòng lông cổ màu cam và bụng nhạt trên bãi biển, có người đứng bên cạnh và những tòa tháp trắng phía sau"
+ },
  "6c60825cd864": {
   "en": "A small striped fox with enormous ears on a sandy street, in a cavern with lit windows",
   "t": "Một con cáo nhỏ có sọc với đôi tai khổng lồ trên con đường cát, trong một hang động có những ô cửa sổ sáng đèn"
@@ -222,10 +238,6 @@
  "9ba3ae53f81e": {
   "en": "Fall in Freeish",
   "t": "Mùa thu ở Freeish"
- },
- "9d0d1028d043": {
-  "en": "Two Wozefaries with yellow and violet hair on a street of Flatland, between white houses with straw-colored roofs",
-  "t": "Hai người Wozefaries tóc vàng và tóc tím trên một con phố ở Flatland, giữa những ngôi nhà trắng mái màu rơm"
  },
  "9fa57b8c77d2": {
   "en": "A gate with a banner that shows a tub between two balls. Behind it people sit in a steaming hot spring",
@@ -306,6 +318,10 @@
  "e173187c5ad7": {
   "en": "Inside Sanbi Castle",
   "t": "Bên trong lâu đài Sanbi"
+ },
+ "e9cce28cde11": {
+  "en": "People in striped skirts and dark trousers between two stalls, one with a shovel and one with a hammer, in front of tall white houses",
+  "t": "Những người mặc váy kẻ sọc và quần sẫm màu giữa hai quầy hàng, một người cầm xẻng và một người cầm búa, trước những ngôi nhà trắng cao"
  },
  "f215535a1c7f": {
   "en": "The tall castle of red brick in Tolerideme, at the end of a street with white houses",

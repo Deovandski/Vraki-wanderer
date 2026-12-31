@@ -1,4 +1,8 @@
 {
+ "0059806b8d1a": {
+  "en": "A market of Tolerideme",
+  "t": "टॉलरिडीम का एक बाज़ार"
+ },
  "00a7cfeb4cd7": {
   "en": "Rows of seats full of people around a stage, under flags in the colors of Forway's quarters",
   "t": "एक मंच के चारों ओर लोगों से भरी सीटों की कतारें, ऊपर फ़ॉरवे के इलाकों के रंगों वाले झंडे"
@@ -14,10 +18,6 @@
  "0a4470d64e9d": {
   "en": "Skip to content",
   "t": "सामग्री पर जाएँ"
- },
- "0dc203272c23": {
-  "en": "A big dark seal with an orange collar and a pale belly on a beach, others in the sea behind it, and two people",
-  "t": "समुद्र तट पर नारंगी गर्दन और हल्के पेट वाली एक बड़ी गहरे रंग की सील, उसके पीछे समुद्र में कुछ और, और दो लोग"
  },
  "0ee5e11fcf07": {
   "en": "The Skin Peeler Geyser",
@@ -59,9 +59,17 @@
   "en": "Walk through Sanbi",
   "t": "सनबी में घूमें"
  },
+ "2a7aea642e0c": {
+  "en": "Neferteri, with long dark hair and a blue dress with gold trim, in her office in Sanbi Castle",
+  "t": "सनबी क़िले के अपने दफ़्तर में नेफ़रटेरी, लंबे गहरे बाल और सुनहरी किनारी वाली नीली पोशाक"
+ },
  "2c3083f4e11e": {
   "en": "Sanbi's guards",
   "t": "सनबी के पहरेदार"
+ },
+ "2d8521b47b13": {
+  "en": "The queen of Sanbi",
+  "t": "सनबी की रानी"
  },
  "34757c4b6f38": {
   "en": "What you can see",
@@ -98,6 +106,10 @@
  "45dae83b71c7": {
   "en": "Being built",
   "t": "बन रहा है"
+ },
+ "46b51d99dc2e": {
+  "en": "Two Wozefaries with gray and violet hair on a street of Flatland, between white houses with straw-colored roofs",
+  "t": "फ़्लैटलैंड की एक सड़क पर स्लेटी और बैंगनी बालों वाले दो वोज़फ़ेरीज़, भूसे के रंग की छतों वाले सफ़ेद घरों के बीच"
  },
  "49cfb66c9588": {
   "en": "Sundeath, under its mountain",
@@ -163,6 +175,10 @@
   "en": "The Triangle Hall",
   "t": "त्रिकोण हॉल"
  },
+ "69cb34322dd7": {
+  "en": "Big dark seals with orange collars and pale bellies on a beach, with people beside them and white towers behind",
+  "t": "समुद्र तट पर नारंगी गर्दन और हल्के पेट वाली बड़ी गहरे रंग की सीलें, उनके पास लोग और पीछे सफ़ेद मीनारें"
+ },
  "6c60825cd864": {
   "en": "A small striped fox with enormous ears on a sandy street, in a cavern with lit windows",
   "t": "रेतीली सड़क पर बहुत बड़े कानों वाली एक छोटी धारीदार लोमड़ी, एक गुफा में जहाँ खिड़कियों में रोशनी है"
@@ -222,10 +238,6 @@
  "9ba3ae53f81e": {
   "en": "Fall in Freeish",
   "t": "फ़्रीइश में पतझड़"
- },
- "9d0d1028d043": {
-  "en": "Two Wozefaries with yellow and violet hair on a street of Flatland, between white houses with straw-colored roofs",
-  "t": "फ़्लैटलैंड की एक सड़क पर पीले और बैंगनी बालों वाले दो वोज़फ़ेरीज़, भूसे के रंग की छतों वाले सफ़ेद घरों के बीच"
  },
  "9fa57b8c77d2": {
   "en": "A gate with a banner that shows a tub between two balls. Behind it people sit in a steaming hot spring",
@@ -306,6 +318,10 @@
  "e173187c5ad7": {
   "en": "Inside Sanbi Castle",
   "t": "सनबी क़िले के अंदर"
+ },
+ "e9cce28cde11": {
+  "en": "People in striped skirts and dark trousers between two stalls, one with a shovel and one with a hammer, in front of tall white houses",
+  "t": "ऊँचे सफ़ेद घरों के सामने दो दुकानों के बीच धारीदार घाघरों और गहरे रंग की पतलूनों में लोग, एक के पास फावड़ा और एक के पास हथौड़ा"
  },
  "f215535a1c7f": {
   "en": "The tall castle of red brick in Tolerideme, at the end of a street with white houses",

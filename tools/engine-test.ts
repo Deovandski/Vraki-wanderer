@@ -92,10 +92,12 @@ for (const id of ['cocona-island', 'cliffbay', 'sanbi', 'unnamed-16']) {
   assert.ok(all(en).length > 8 && all(en).length === all(de).length, 'every line is there in both languages');
   assert.ok(all(de).some((f) => f.lang === 'de') && all(en).every((f) => f.lang === 'en'));
   for (const p of english.people) {
-    const spoilers = p.lines.filter((l: { spoiler?: true }) => l.spoiler).length;
+    const spoilers = new Set(p.lines.filter((l: { spoiler?: true }) => l.spoiler).map((l: { name?: string; text: string }) => `${l.name}: ${l.text}`)).size;
     const profile = read(p.id, english)!;
     assert.equal(profile.sections.find((s) => s.spoils)?.facts.length ?? 0, spoilers, `${p.id}: what gives the story away is apart`);
     assert.ok(!/\bvol(ume)?s?\.? ?4\b/i.test(JSON.stringify(profile)), `${p.id}: volume 4 isn't out`);
+    const lines = all(profile).map((f) => `${f.name}: ${f.says}`);
+    assert.equal(new Set(lines).size, lines.length, `${p.id}: nothing is said twice`);
   }
   let stopped = 0;
   const names = new Names({ tags: $('#tags'), view: $('#view'), dialog, title: $('h2'), about: $('section') }, { fetch: async () => en, before: () => stopped++ });

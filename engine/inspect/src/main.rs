@@ -6,6 +6,7 @@
 //! inspect picture <atlas> <town> <file.png> <view> [x y yaw]   from a spot of a plan, such as sanbi-castle-1, in its units
 //! inspect picture <atlas> <town> <file.png> <door>       from a road, by the place it leads to, or from a building's door;
 //!                                                        with `/inside` after the building's id, from inside it
+//!                                                        with `/door` or `/way-out`, right before its door
 //! inspect copy <clone> <atlas>                           bring this repository's copy of the Atlas up to date
 //! inspect facts <atlas> <file.json>                      what this engine adds to the Atlas at its named places
 //! inspect pack <atlas> <folder>                          the files the website needs, with a list of the places

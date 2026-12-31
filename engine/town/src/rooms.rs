@@ -1,19 +1,19 @@
 //! Behind the doors: one room in every house that the Atlas names.
 //!
-//! A room lies right where its house stands and is as large as the house, so the map and the scale stay true. From the
-//! street one sees the house and never the room, and inside the other way round. The door is a [`Passage`] in each
-//! direction.
+//! A room lies right where its house stands and is as large as the house, so the map and the scale stay true. Its door is a
+//! hole in the wall that one opens by hand (`doors.rs`): while it stands open, one sees the room from the street and the
+//! street from the room.
 //!
 //! What is in a room goes by the name and the kind of the place: an inn has a hearth and tables, a hostel beds, a
 //! workshop a bench. Inns and hostels have stairs up to their guests (`guests.rs`). The Atlas and the World Lore don't say, so all of it is this engine's own rule.
 
 use crate::chart::Chart;
 use crate::dice::Dice;
+use crate::doors::{Door, DoorSide, Way};
 use crate::folk::Build;
 use crate::geometry::V2;
 use crate::guests::{Below, STAIRS, upstairs};
 use crate::insides::Flight;
-use crate::passage::Passage;
 use crate::people::{LOOKS, Person};
 use crate::raise::{BODY, Mark, Raising, Town};
 use crate::solid::{Solid, Solids};
@@ -26,7 +26,9 @@ pub(crate) const WALL: f32 = 0.2;
 pub(crate) const HIGH: f32 = 3.0;
 /// How wide a bay of a wall is: the door fills one.
 const BAY: f32 = 3.0;
-/// How far from the middle of the wall the line of a door is, on either side.
+/// How much of its bay a door is, across and up. The textures of the walls have the frame around it.
+const HOLE: [f32; 2] = [12.0 / 32.0, 24.0 / 32.0];
+/// How near to the wall one comes before a door, with room to spare.
 const LINE: f32 = 0.75;
 /// How wide a way to the door stays free.
 const FREE: f32 = 0.9;
@@ -132,6 +134,8 @@ struct Frame {
     deep: f32,
     /// Where the door is along the front wall.
     door: f32,
+    /// How wide the bay is that it is in.
+    bay: f32,
 }
 
 impl Frame {
@@ -156,6 +160,7 @@ impl Frame {
             half,
             deep: 2.0 * deep,
             door,
+            bay: 2.0 * half / bays,
         }
     }
 
@@ -385,25 +390,23 @@ pub(crate) fn open(r: &mut Raising<'_>, spots: &[Mark]) -> Vec<Room> {
             furnish(&frame, &house, (finish, door), what, source, &mut dice);
         let before = |a: f32| frame.at(frame.door, a);
         let yaw = frame.yaw();
-        let half = 0.8;
-        r.passages.push(Passage {
-            kind: "indoors",
+        let side = |deep: f32, stand: f32, yaw: f32| DoorSide {
+            at: before(deep),
+            half: frame.bay * HOLE[0] / 2.0,
+            stand: (before(stand), yaw),
+        };
+        r.doors.push(Door {
+            way: Way::House,
             name: spot.name.clone(),
-            at: before(-LINE),
-            way: frame.into,
-            half,
-            to: (before(LINE + 0.9), yaw),
-            hours: 0.0,
-            source,
-        });
-        r.passages.push(Passage {
-            kind: "outdoors",
-            name: spot.name.clone(),
-            at: before(LINE),
-            way: frame.into.map(|v| -v),
-            half,
-            to: (before(-LINE - 1.0), yaw + std::f32::consts::PI),
-            hours: 0.0,
+            room: rooms.len(),
+            sides: [
+                side(0.0, -LINE - 1.0, yaw + std::f32::consts::PI),
+                side(WALL, LINE + 0.9, yaw),
+            ],
+            into: frame.into,
+            high: BAY * HOLE[1],
+            open: 0.0,
+            to: 0.0,
             source,
         });
         rooms.push(Room {
@@ -563,7 +566,7 @@ fn furnish(
 
 impl Room {
     /// Is a spot within the walls of its house?
-    pub(crate) fn holds(&self, p: V2) -> bool {
+    pub fn holds(&self, p: V2) -> bool {
         let t = &self.house;
         let (s, c) = t.turn.sin_cos();
         let d = [p[0] - t.x, p[1] - t.z];
@@ -605,11 +608,21 @@ impl Room {
                 t.z + near[0] * s + near[1] * c,
             ]);
         }
+        self.push_out_of_things(p, up, body)
+    }
+
+    /// The same for its furniture alone. It isn't in the way of whoever is up on the stairs.
+    pub(crate) fn push_out_of_things(&self, p: V2, up: f32, body: f32) -> Option<V2> {
         if up > crate::wells::OVER {
             return None;
         }
         let near = self.solids.near(p, body);
         near.into_iter().find_map(|s: &Solid| s.push_out(p, body))
+    }
+
+    /// The house or the tower that it is in, as it stands in the street.
+    pub fn house(&self) -> &Thing {
+        &self.house
     }
 }
 
@@ -617,7 +630,9 @@ impl Town {
     /// Where one stands who has just come in to a named house, and which way one looks.
     pub fn enter(&self, id: &str) -> Option<(V2, f32)> {
         let room = self.rooms.iter().position(|r| r.id == id)?;
-        let ways = self.passages.iter().map(|p| p.to);
+        let doors = self.doors.iter().filter(|d| !matches!(d.way, Way::Leaf(_)));
+        let doors = doors.map(|d| d.sides[1].stand);
+        let ways = doors.chain(self.passages.iter().map(|p| p.to));
         let through = ways.into_iter().find(|to| self.room_at(to.0) == Some(room));
         through.or_else(|| self.head_of_the_stairs(room))
     }
@@ -658,8 +673,11 @@ impl Town {
     /// Is there neither sky nor weather here?
     pub fn indoors(&self, p: V2) -> bool {
         let room = self.room_at(p).map(|n| &self.rooms[n]);
-        (self.cave && !self.before_the_mountain(p))
-            || self.plan.indoors(p)
-            || room.is_some_and(|r| r.up.is_none())
+        self.under_the_mountain(p) || room.is_some_and(|r| r.up.is_none())
+    }
+
+    /// Does this spot lie inside a mountain, also when a house stands around it?
+    pub fn under_the_mountain(&self, p: V2) -> bool {
+        (self.cave && !self.before_the_mountain(p)) || self.plan.indoors(p)
     }
 }

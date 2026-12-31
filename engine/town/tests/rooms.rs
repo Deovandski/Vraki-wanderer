@@ -6,7 +6,7 @@ use atlas::{
 };
 use std::collections::{HashMap, VecDeque};
 use std::sync::{Arc, LazyLock};
-use town::{Country, Flaw, Furniture, Room, Shape, Stand, Town, V2, raise};
+use town::{Country, Flaw, Furniture, Room, Shape, Stand, Town, V2, Way, raise};
 
 const BODY: f32 = 0.35;
 
@@ -87,7 +87,10 @@ fn raise_all() -> Vec<Town> {
     let raised = ids.iter().filter_map(|id| {
         let layout = Layout::read(id, &text(&format!("drafts/layouts/{id}.json"))).ok()?;
         let view = read(&format!("views/{id}.json")).map(|v| View::read(id, &v).unwrap());
-        raise(&layout, view.as_ref(), &country).ok()
+        let mut town = raise(&layout, view.as_ref(), &country).ok()?;
+        // These tests are about the ways through a town. Those about its doors are in `doors.rs`.
+        town.open_all();
+        Some(town)
     });
     raised.collect()
 }
@@ -130,14 +133,21 @@ fn every_door_leads_in_and_out_again() {
             assert_eq!(town.push_out(inside, BODY), None, "{what}");
             assert!(town.through(inside).is_none(), "{what}");
             assert!(town.indoors(inside), "{what}");
-            // The way out begins in the room, and one can walk onto its line.
-            let mut out = town.passages.iter().filter(|p| p.kind == "outdoors");
-            let out = out.find(|p| town.room_at(p.at) == Some(n)).expect(&what);
-            let line = [0, 1].map(|i| out.at[i] + out.way[i] * 0.1);
-            assert_eq!(town.push_out(line, BODY), None, "{what}");
-            assert_eq!(town.through(line), Some(out), "{what}");
-            // In front of the house one stands free, and isn't taken in again at once.
-            let street = out.to.0;
+            // Through its open door one walks out to the street, step by step.
+            let mut doors = town.doors.iter();
+            let door = doors.find(|d| d.room == n && d.way == Way::House);
+            let [out, own] = door.expect(&what).sides;
+            for k in 0..=20u8 {
+                let part = f32::from(k) / 20.0;
+                let p = [0, 1].map(|i| {
+                    let (a, b) = (own.at[i], out.at[i]);
+                    a + (b - a) * (part * 8.0 - 3.0)
+                });
+                assert_eq!(town.push_out(p, BODY), None, "{what}, step {k}");
+                assert!(town.holds(p), "{what}, step {k}");
+            }
+            // In front of the house one stands free.
+            let street = out.stand.0;
             assert_eq!(town.room_at(street), None, "{what}");
             assert!(town.solids.clear(street, BODY), "{what}");
             assert!(town.holds(street), "{what}");
@@ -269,9 +279,7 @@ fn all_the_stairs_of_the_great_buildings_lead_somewhere() {
                         way.name
                     );
                     assert!(town.through(line).is_some(), "{what}: {}", way.name);
-                    if way.kind != "outdoors" {
-                        spots.push(way.to);
-                    }
+                    spots.push(way.to);
                 }
                 // A floor over the ground lies where nothing else is, and still says where it really is.
                 let really = town.really_at(at.map(f64::from)).map(|v| v as f32);

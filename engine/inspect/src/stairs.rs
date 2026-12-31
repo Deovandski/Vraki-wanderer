@@ -54,7 +54,9 @@ fn gap(a: Spot, b: Spot) -> f64 {
 fn sanbi() -> Town {
     let folder = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../atlas");
     let files = Files::open(&folder).unwrap();
-    files.raise("sanbi").unwrap()
+    let mut town = files.raise("sanbi").unwrap();
+    town.open_all();
+    town
 }
 
 fn begin(town: &Town, view: &str, at: [f64; 2]) -> Walker {

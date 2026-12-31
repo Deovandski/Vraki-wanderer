@@ -194,16 +194,6 @@ impl Mesh {
         self.corners[from..].iter_mut().for_each(|v| v.at[1] += up);
     }
 
-    /// The doors of the room around the eye, as far open as they are now.
-    pub fn doors(&mut self, scene: &Scene) {
-        let Some((room, open)) = &scene.doors else {
-            return;
-        };
-        for (leaf, open) in scene.town.rooms[*room].inner.leaves.iter().zip(open) {
-            self.leaf(scene, leaf, *open);
-        }
-    }
-
     /// One that has turned this far around its edge.
     pub(crate) fn leaf(&mut self, scene: &Scene, l: &Leaf, open: f32) {
         let shape = &scene.town.models[usize::from(l.model)].shape;
@@ -245,31 +235,6 @@ fn hinge(door: &atlas::Model) -> f32 {
     let sum: f32 = handle.iter().sum();
     let most = door.part("leaf").map(|c| c.at[0].abs()).fold(0.0, f32::max);
     if sum > 0.0 { -most } else { most }
-}
-
-/// How far every door of a room is open, a moment later. One opens for whoever comes near, and shuts behind them.
-pub(crate) fn swing(leaves: &[Leaf], open: &mut Vec<f32>, eye: [f32; 2], seconds: f32) {
-    /// Whoever is nearer than this opens it, in metres.
-    const NEAR: f32 = 1.9;
-    /// How long it takes, in seconds, and how far it opens.
-    const TAKES: f32 = 0.45;
-    const MOST: f32 = 1.5;
-    open.resize(leaves.len(), 0.0);
-    for (l, open) in leaves.iter().zip(open) {
-        let d = [eye[0] - l.door.x, eye[1] - l.door.z];
-        let near = d[0].hypot(d[1]) < NEAR;
-        let (s, c) = l.door.turn.sin_cos();
-        // In front of the door this is more than 0. A door that swings both ways opens away from whoever comes.
-        let front = d[0] * s - d[1] * c;
-        let way = match (l.both, open.abs() > 0.02) {
-            (true, true) => open.signum(),
-            (true, false) if front > 0.0 => -1.0,
-            _ => 1.0,
-        };
-        let to = if near { MOST * way } else { 0.0 };
-        let step = MOST / TAKES * seconds;
-        *open += (to - *open).clamp(-step, step);
-    }
 }
 
 /// Nearly white, for what brings its own colour, and pictures that one paints over it.
@@ -369,52 +334,4 @@ pub(crate) fn textures(on: &mut Draw<'_>) {
             }
         }
     });
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    fn door(both: bool) -> Leaf {
-        Leaf {
-            door: Thing {
-                stand: town::Stand::Face(0),
-                x: 0.0,
-                z: 0.0,
-                w: 1.1,
-                d: 0.1,
-                turn: 0.0,
-                high: 2.2,
-                source: 0,
-                lot: None,
-            },
-            model: 0,
-            both,
-        }
-    }
-
-    #[test]
-    fn a_door_opens_for_whoever_comes_and_shuts_behind_them() {
-        let (leaves, mut open) = ([door(false)], vec![]);
-        swing(&leaves, &mut open, [0.0, 5.0], 1.0);
-        assert_eq!(open, [0.0], "nobody is there");
-        swing(&leaves, &mut open, [0.0, 1.2], 0.1);
-        assert!(open[0] > 0.1 && open[0] < 1.0, "it takes a moment");
-        swing(&leaves, &mut open, [0.0, -1.2], 1.0);
-        assert_eq!(open, [1.5]);
-        swing(&leaves, &mut open, [0.0, -4.0], 1.0);
-        assert_eq!(open, [0.0]);
-    }
-
-    #[test]
-    fn a_swinging_door_opens_away_from_whoever_comes() {
-        // It looks to the north, so its front is there.
-        for (from, way) in [(-1.0, -1.5), (1.0, 1.5)] {
-            let mut open = vec![];
-            swing(&[door(true)], &mut open, [0.0, from], 1.0);
-            assert_eq!(open, [way], "from {from}");
-            swing(&[door(true)], &mut open, [0.0, -from], 1.0);
-            assert_eq!(open, [way], "it stays open while one walks through");
-        }
-    }
 }

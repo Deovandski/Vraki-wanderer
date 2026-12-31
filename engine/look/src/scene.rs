@@ -1,10 +1,10 @@
 //! A town cut into squares, so that only what is near the eye is ever drawn.
 
 use crate::blocks::{self, FEW_SLICES, SLICES};
-use crate::{Bodies, Body, Camera, Mesh};
+use crate::{Air, Bodies, Body, Camera, Mesh};
 use std::collections::BTreeMap;
 use std::sync::Arc;
-use town::{Shape, Stand, Thing, Town, Well};
+use town::{Door, Shape, Stand, Thing, Town, V2, Way, Well};
 
 /// How wide a square is, in metres.
 pub const SQUARE: f32 = 64.0;
@@ -71,8 +71,27 @@ pub struct Scene {
     blocks: BTreeMap<u16, [atlas::Model; 2]>,
     /// The things that something rises from.
     rising: Vec<Thing>,
-    /// The number of the room around the eye, and how far each of its doors is open.
-    pub(crate) doors: Option<(usize, Vec<f32>)>,
+    /// The houses with a door that opens, by the number of the house's thing, and the number of the door.
+    houses: BTreeMap<u32, usize>,
+}
+
+/// What moves in a picture, on both sides of the doors: each has its own light.
+#[derive(Debug, Clone, Default)]
+pub struct Moving {
+    /// In the street.
+    pub street: Mesh,
+    /// In the rooms.
+    pub rooms: Mesh,
+}
+
+/// What an eye could see.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Seen {
+    /// The squares of the street, near ones first. Nothing for somebody in a room whose door is shut, who doesn't see the
+    /// sky either.
+    pub street: Option<Vec<Square>>,
+    /// The rooms: the one around the eye, and those behind doors that stand open.
+    pub rooms: Vec<Square>,
 }
 
 impl Scene {
@@ -109,7 +128,15 @@ impl Scene {
             squares.entry(at).or_default().push(n as u32);
         }
         let moves = |t: &&Thing| matches!(t.stand, Stand::Sight(s) if s.moves());
+        let doors = town.doors.iter().enumerate();
+        let houses = doors
+            .filter(|(_, d)| d.way == Way::House)
+            .filter_map(|(n, d)| {
+                let house = town.rooms[d.room].house();
+                Some((town.things.iter().position(|t| t == house)? as u32, n))
+            });
         Scene {
+            houses: houses.collect(),
             rising: town.things.iter().filter(moves).copied().collect(),
             town,
             dark: false,
@@ -118,26 +145,75 @@ impl Scene {
             models,
             rows: rows.into_iter().collect(),
             blocks: few_blocks,
-            doors: None,
         }
     }
 
-    /// The squares with something in them that the eye could see, near ones first.
-    pub fn in_sight(&self, camera: &Camera) -> Vec<Square> {
-        // Inside a room one sees nothing else, and from outside never a room.
-        if let Some(room) = self.town.room_around(camera.eye) {
-            // One part of a floor has its models with all of their corners: the one that the eye is in.
-            let inside = &self.town.rooms[room];
-            let part = inside.chamber_at([camera.eye[0], camera.eye[2]]);
-            let part = part.map_or(0, |n| (n as i32 + 1).min(PARTS - 1));
-            let square = (room as i32 * PARTS + part) * 2 + i32::from(self.dark);
-            let mut seen = vec![(ROOM, square)];
-            for k in 0..self.shaft(room).len() {
-                let floor = (room * SHAFT + k) as i32;
-                seen.push((WELL, floor * 2 + i32::from(self.dark)));
-            }
-            return seen;
+    /// What the eye could see. From a room one sees the street only through its open door, and from the street a room only
+    /// through that too.
+    pub fn in_sight(&self, camera: &Camera) -> Seen {
+        let own = self.town.room_around(camera.eye);
+        let street = self.shows_the_street(camera);
+        let mut rooms = own.map_or(vec![], |n| self.around(n, camera));
+        if street {
+            let open = self.open_doors(camera).map(|d| d.room);
+            let open = open.filter(|n| Some(*n) != own);
+            rooms.extend(open.map(|n| (ROOM, n as i32 * PARTS * 2 + i32::from(self.dark))));
         }
+        Seen {
+            street: street.then(|| self.street(camera)),
+            rooms,
+        }
+    }
+
+    /// Does one see the street from here: from the street itself, or from a room whose door to it isn't shut?
+    pub fn shows_the_street(&self, camera: &Camera) -> bool {
+        let room = self.town.room_around(camera.eye);
+        room.is_none_or(|n| self.open_doors(camera).any(|d| d.room == n))
+    }
+
+    /// The doors of houses that aren't shut and aren't far away.
+    pub(crate) fn open_doors(&self, camera: &Camera) -> impl Iterator<Item = &Door> {
+        const FAR: f32 = 80.0;
+        let [x, _, z] = camera.eye;
+        let doors = self.houses.values().map(|n| &self.town.doors[*n]);
+        doors.filter(move |d| {
+            let at = d.sides[0].at;
+            d.open != 0.0 && (at[0] - x).hypot(at[1] - z) < FAR
+        })
+    }
+
+    /// Where one would stand on the other side of the open doors in sight: in the street, for an eye in a room, and in each
+    /// of the rooms. The eye's own side is left out.
+    pub fn beyond_the_doors(&self, camera: &Camera) -> (Option<V2>, Vec<V2>) {
+        if !self.shows_the_street(camera) {
+            return (None, vec![]);
+        }
+        let own = self.town.room_around(camera.eye);
+        let out = self.open_doors(camera).find(|d| Some(d.room) == own);
+        let others = self.open_doors(camera).filter(|d| Some(d.room) != own);
+        (
+            out.map(|d| d.sides[0].stand.0),
+            others.map(|d| d.sides[1].stand.0).collect(),
+        )
+    }
+
+    /// The room around the eye, and the floor that one sees from it through a hole.
+    fn around(&self, room: usize, camera: &Camera) -> Vec<Square> {
+        // One part of a floor has its models with all of their corners: the one that the eye is in.
+        let inside = &self.town.rooms[room];
+        let part = inside.chamber_at([camera.eye[0], camera.eye[2]]);
+        let part = part.map_or(0, |n| (n as i32 + 1).min(PARTS - 1));
+        let square = (room as i32 * PARTS + part) * 2 + i32::from(self.dark);
+        let mut seen = vec![(ROOM, square)];
+        for k in 0..self.shaft(room).len() {
+            let floor = (room * SHAFT + k) as i32;
+            seen.push((WELL, floor * 2 + i32::from(self.dark)));
+        }
+        seen
+    }
+
+    /// The squares of the street with something in them, near ones first.
+    fn street(&self, camera: &Camera) -> Vec<Square> {
         // A little more than half a square's diagonal: a house stands over its square's border.
         const REACH: f32 = SQUARE * 0.71 + 30.0;
         let reach = ((camera.far + REACH) / SQUARE).ceil() as i32;
@@ -226,8 +302,13 @@ impl Scene {
         let mut mesh = Mesh::default();
         if square.0 == ROOM {
             let (n, part) = (square.1 / (2 * PARTS), square.1 / 2 % PARTS);
-            if let Some(room) = self.town.rooms.get(n as usize) {
-                self.room(&mut mesh, room, (part as usize).checked_sub(1), |_| true);
+            if (n as usize) < self.town.rooms.len() {
+                self.room(
+                    &mut mesh,
+                    n as usize,
+                    (part as usize).checked_sub(1),
+                    |_| true,
+                );
             }
             if square.1 % 2 == 1 {
                 mesh.night_falls();
@@ -273,7 +354,11 @@ impl Scene {
             let t = &self.town.things[*n as usize];
             match t.stand {
                 Stand::Shop(n) => mesh.shop(t, &self.town.fronts[usize::from(n)].1),
-                Stand::Stall(n) => mesh.stall(t, &self.town.fronts[usize::from(n)].1),
+                Stand::Stall(k) => mesh.stall(t, &self.town.fronts[usize::from(k)].1),
+                Stand::Building(b) => {
+                    let door = self.houses.get(n).map(|d| &self.town.doors[*d]);
+                    mesh.building(t, b, door);
+                }
                 _ => mesh.stand(t),
             }
         }
@@ -281,13 +366,8 @@ impl Scene {
     }
 
     /// What is in a room, seen from one part of it.
-    fn room(
-        &self,
-        mesh: &mut Mesh,
-        room: &town::Room,
-        part: Option<usize>,
-        shows: impl Fn(&Thing) -> bool,
-    ) {
+    fn room(&self, mesh: &mut Mesh, n: usize, part: Option<usize>, shows: impl Fn(&Thing) -> bool) {
+        let room = &self.town.rooms[n];
         for t in room.things.iter().filter(|t| shows(t)) {
             match t.stand {
                 Stand::Wall(n) | Stand::Face(n) => mesh.face(t, &room.inner.faces[usize::from(n)]),
@@ -296,6 +376,11 @@ impl Scene {
                     let near = part.is_some_and(|n| room.in_chamber(n, [t.x, t.z]));
                     let model = if near { &shape.model } else { shape.light() };
                     mesh.fitting(t, model, up, fit);
+                }
+                Stand::Room { finish, door } => {
+                    let mut doors = self.town.doors.iter();
+                    let own = doors.find(|d| d.way == Way::House && d.room == n);
+                    mesh.room(t, finish, door, own);
                 }
                 _ => mesh.stand(t),
             }
@@ -336,7 +421,7 @@ impl Scene {
         let other = &self.town.rooms[well.other];
         let there = |at: [f32; 2]| [at[0] + well.shift[0], at[1] + well.shift[1]];
         let part = other.chamber_at(there(town::middle(&well.hole)));
-        self.room(mesh, other, part, |t| {
+        self.room(mesh, well.other, part, |t| {
             part.is_none_or(|n| other.in_chamber(n, [t.x, t.z]))
         });
         for leaf in &other.inner.leaves {
@@ -380,23 +465,6 @@ impl Scene {
         shaft.into_iter().map(floor).collect()
     }
 
-    /// Lets the doors of the room around the eye open or shut for some seconds.
-    pub fn swing(&mut self, eye: [f32; 3], seconds: f32) {
-        let room = self.town.room_around(eye);
-        let room = room.filter(|n| !self.town.rooms[*n].inner.leaves.is_empty());
-        let Some(n) = room else {
-            self.doors = None;
-            return;
-        };
-        let mut open = match self.doors.take() {
-            Some((last, open)) if last == n => open,
-            _ => vec![],
-        };
-        let leaves = &self.town.rooms[n].inner.leaves;
-        crate::told::swing(leaves, &mut open, [eye[0], eye[2]], seconds);
-        self.doors = Some((n, open));
-    }
-
     /// The models that stand in the town, by the numbers of their things.
     pub(crate) fn models(&self) -> impl Iterator<Item = (i32, Mesh)> {
         self.models.iter().map(|n| {
@@ -435,13 +503,33 @@ impl Scene {
         }
     }
 
-    /// Adds the smoke, the steam and the flames of the town at one moment, for an eye at one spot and in
+    /// Adds the smoke, the steam and the flames of the street at one moment, for an eye at one spot and in
     /// a wind. And what one still sees beyond where everything else ends.
     pub fn rising(&self, moving: &mut Mesh, camera: &Camera, wind: [f32; 2], seconds: f64) {
-        if self.town.room_around(camera.eye).is_none() {
+        if self.shows_the_street(camera) {
             let eye = [camera.eye[0], camera.eye[2]];
             moving.rising(&self.rising, eye, wind, seconds);
             moving.beyond(&self.rising, eye, camera.far);
+        }
+    }
+
+    /// Adds the rain or the snow around the eye. It falls in the street and in no house, also where one sees into one, and
+    /// from a room one sees it fall before the door.
+    pub fn falling(&self, street: &mut Mesh, air: &Air, camera: &Camera, seconds: f64) {
+        let own = self.town.room_around(camera.eye);
+        let mut eye = camera.eye;
+        if let Some(d) = self.open_doors(camera).find(|d| Some(d.room) == own) {
+            [eye[0], eye[2]] = d.sides[0].stand.0;
+        }
+        let mut falls = Mesh::default();
+        falls.falling(air, eye, seconds);
+        let open = self.open_doors(camera).map(|d| &self.town.rooms[d.room]);
+        let open: Vec<&town::Room> = open.collect();
+        for drop in falls.corners.as_chunks::<3>().0 {
+            let [x, _, z] = drop[0].at;
+            if !open.iter().any(|r| r.holds([x, z])) {
+                street.corners.extend(drop);
+            }
         }
     }
 

@@ -12,6 +12,7 @@
 use crate::castle::{DOORS, Scale};
 use crate::chart::{self, Chart};
 use crate::dice::Dice;
+use crate::doors::{Door, DoorSide, Way};
 use crate::folk::Build;
 use crate::furniture;
 use crate::geometry::{V2, inside};
@@ -924,7 +925,7 @@ fn raise(
             let Some((_, _, door)) = outside.min_by(|a, b| near(a).total_cmp(&near(b))) else {
                 continue;
             };
-            join_street(r, solids, &storey, to, m, *door, &b.name);
+            join_street(r, solids, &storey, to, m, *door, (&b.name, first));
         }
         storeys.push((storey, name));
     }
@@ -1018,7 +1019,7 @@ fn along_of(to: To, m: V2) -> f32 {
     }
 }
 
-/// The two passages of a front door.
+/// The front door, from the street and from inside.
 fn join_street(
     r: &mut Raising<'_>,
     solids: &Solids,
@@ -1026,7 +1027,7 @@ fn join_street(
     to: To,
     m: V2,
     (door, out): Doorway,
-    name: &str,
+    (name, room): (&str, usize),
 ) {
     let step = |far: f32| [door[0] + out[0] * far, door[1] + out[1] * far];
     // Where one stands outside: past whatever the walls have in front of them.
@@ -1044,30 +1045,32 @@ fn join_street(
     let inner = |far: f32| s.at([m[0] + inward[0] * far, m[1] + inward[1] * far]);
     // As far in as nothing stands in the way.
     let furniture = Solids::with(&s.things, &s.bodies);
-    let room = |far: &f32| furniture.clear(inner(*far), BODY);
-    let stand = [1.6, 1.4, 1.2, 1.0].into_iter().find(room).unwrap_or(1.6);
-    r.passages.push(Passage {
-        kind: "indoors",
-        name: name.into(),
-        at: step(line + 0.25),
-        way: out.map(|v| -v),
+    let free = |far: &f32| furniture.clear(inner(*far), BODY);
+    let stand = [1.6, 1.4, 1.2, 1.0].into_iter().find(free).unwrap_or(1.6);
+    // Outside, what the walls have in front of them is a part of the way to it.
+    let street = DoorSide {
+        at: step((line - BODY).max(0.0)),
         half: match s.finish {
             Finish::Black => 2.1,
             Finish::Brick => 1.8,
             _ => 1.3,
         },
-        to: (inner(stand), s.yaw(inward)),
-        hours: 0.0,
-        source: s.source,
-    });
-    r.passages.push(Passage {
-        kind: "outdoors",
-        name: name.into(),
-        at: inner(0.6),
-        way: s.way(to.way()),
+        stand: (step(line + 1.2), out[0].atan2(-out[1])),
+    };
+    let within = DoorSide {
+        at: inner(0.0),
         half: 1.0,
-        to: (step(line + 1.2), out[0].atan2(-out[1])),
-        hours: 0.0,
+        stand: (inner(stand), s.yaw(inward)),
+    };
+    r.doors.push(Door {
+        way: Way::Front,
+        name: name.into(),
+        room,
+        sides: [street, within],
+        into: out.map(|v| -v),
+        high: 3.0,
+        open: 0.0,
+        to: 0.0,
         source: s.source,
     });
 }

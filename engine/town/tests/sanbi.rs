@@ -8,7 +8,7 @@ use atlas::{
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::Arc;
-use town::{Country, Kind, Look, Pin, Shape, Stand, Thing, Town, V2, raise};
+use town::{Country, Kind, Look, Pin, Shape, Stand, Thing, Town, V2, Way, raise};
 
 fn read(file: &str) -> String {
     let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
@@ -499,7 +499,8 @@ fn a_spot_in_the_atlas_s_numbers_is_the_same_spot() {
 #[test]
 fn the_castle_has_the_furniture_of_the_atlas() {
     let (country, sides) = (country(), country().sides);
-    let town = sanbi(&read("drafts/layouts/sanbi.json"), &country);
+    let mut town = sanbi(&read("drafts/layouts/sanbi.json"), &country);
+    town.open_all();
     for (view, least) in [("sanbi-castle-1", 44), ("sanbi-castle-2", 63)] {
         let id = format!("sanbi-sanbi-castle/{view}");
         let room = town.rooms.iter().find(|r| r.id == id).unwrap();
@@ -676,7 +677,9 @@ fn what_the_novels_show_is_in_the_castle() {
 #[test]
 fn the_castle_has_the_walls_of_the_atlas() {
     let country = country();
-    let town = sanbi(&read("drafts/layouts/sanbi.json"), &country);
+    let mut town = sanbi(&read("drafts/layouts/sanbi.json"), &country);
+    // Shut, a door is in the way (`doors.rs`).
+    town.open_all();
     for view in ["sanbi-castle-1", "sanbi-castle-2"] {
         let id = format!("sanbi-sanbi-castle/{view}");
         let room = town.rooms.iter().find(|r| r.id == id).unwrap();
@@ -718,5 +721,42 @@ fn the_castle_has_the_walls_of_the_atlas() {
         assert_eq!(posts.len(), told.posts.len());
         let own = |p: &town::Person| p.build.guise.is_some_and(|g| g.guard);
         assert!(posts.iter().all(|p| own(&p.1)), "they wear what guards do");
+    }
+}
+
+/// The doors between the castle's rooms are opened by hand too: shut, they are in the way, and the one that swings both
+/// ways opens away from whoever comes.
+#[test]
+fn the_castle_s_doors_are_opened_by_hand() {
+    let country = country();
+    let mut town = sanbi(&read("drafts/layouts/sanbi.json"), &country);
+    let leaves = |town: &Town| -> Vec<(usize, usize)> {
+        let doors = town.doors.iter().enumerate();
+        let doors = doors.filter_map(|(n, d)| match d.way {
+            Way::Leaf(k) => Some((n, k)),
+            _ => None,
+        });
+        doors.collect()
+    };
+    let all = leaves(&town);
+    assert!(all.len() >= 8, "{}", all.len());
+    for (n, k) in all {
+        let d = town.doors[n].clone();
+        let what = &town.source(d.source).item.clone();
+        let both = town.rooms[d.room].inner.leaves[k].both;
+        let mid = d.sides[0].at;
+        let spot = |on: f32| [0, 1].map(|i| mid[i] + d.into[i] * on);
+        let free = |town: &Town| {
+            (-3..=3i8).all(|k| town.push_out(spot(f32::from(k) * 0.1), 0.3).is_none())
+        };
+        for from in [-0.9, 0.9] {
+            assert!(!free(&town), "{what} is shut");
+            assert_eq!(town.use_door(n, spot(from)), None, "{what}");
+            town.swing(spot(from), 1.0);
+            assert!(free(&town), "{what} is open");
+            let away = both && from < 0.0;
+            assert_eq!(town.doors[n].open < 0.0, away, "{what} from {from}");
+            town.swing([0.0, 1e5], 1.0);
+        }
     }
 }

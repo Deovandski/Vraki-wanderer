@@ -191,7 +191,7 @@ impl Town {
                     let step = |n: u8| (f32::from(n) * std::f32::consts::FRAC_PI_4).sin_cos();
                     let around = |far: f32, n: u8| [p[0] + step(n).0 * far, p[1] + step(n).1 * far];
                     let mut steps = (0..8).flat_map(|n| [0.0, 0.7, 1.4].map(|far| around(far, n)));
-                    room.holds(*p) && steps.all(|q| self.through(q).is_none())
+                    room.holds(*p) && steps.all(|q| self.through(q).is_none() && !self.at_a_door(q))
                 })
                 // With nothing right before one's eyes: 3.5 metres, and less in a small room.
                 .filter(|p| {

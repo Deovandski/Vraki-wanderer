@@ -34,6 +34,7 @@ const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
       <p><b data-walk="name" translate="no"></b></p>
       <p data-walk="near" role="status" translate="no"></p>
       <button type="button" data-walk="leave" hidden>Leave this way</button>
+      <button type="button" data-walk="door" hidden><span data-walk="door-says"></span> <kbd class="with-keys">U</kbd></button>
     </div>
     <button class="walk-minimap" type="button" data-walk="minimap-button" aria-label="Open the map">
       <canvas data-walk="minimap" width="170" height="120" aria-hidden="true"></canvas>
@@ -145,6 +146,8 @@ const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
     <span data-k="failed">This place could not be opened. Try again, or go to another one.</span>
     <span data-k="copied">The picture is copied. Paste it into the issue.</span>
     <span data-k="saved">The picture is saved as a file. Drag it into the issue.</span>
+    <span data-k="door-open">Open the door</span>
+    <span data-k="door-shut">Shut the door</span>
     <span data-k="winga-no-sky">A Big Winga needs the open sky</span>
     <span data-k="winga-lands">The Big Winga flies down to let you off</span>
     <span data-k="volume">Volume %</span>

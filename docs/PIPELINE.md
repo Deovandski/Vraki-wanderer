@@ -8,7 +8,7 @@ Deovandski, 2026-12-30: "anything factual is stored on the Atlas, not on other p
 
 | File | What is in it |
 |---|---|
-| [`atlas/rules.json`](atlas/rules.json) | 76 rules and sizes, each with whether the World Lore says so, the file it is in, and where the Atlas could keep it. At its end is what isn't about Vraki and stays here. |
+| [`atlas/rules.json`](atlas/rules.json) | 77 rules and sizes, each with whether the World Lore says so, the file it is in, and where the Atlas could keep it. At its end is what isn't about Vraki and stays here. |
 | [`atlas/kinds.json`](atlas/kinds.json) | 141 kinds of things. 20 look as they do in a picture, 35 go by the World Lore's words, and 86 are this engine's idea. 51 are one of a kind and need a model. For 67 it is enough to say that one stands there. The other 23 stand in Sanbi Castle where the Atlas has them, and only their shape is a pick. |
 | [`atlas/placed.json`](atlas/placed.json) | What stands at 273 named places and in 26 rooms, with the Atlas's own ids, in metres. Made by `inspect facts`, never by hand. |
 
@@ -102,7 +102,7 @@ What the same illustrations show of the rooms themselves is on the Atlas since i
 | The list | What the walk does with it |
 |---|---|
 | `surfaces` | Builds every side of a room's outline as a wall, with its skirting, a floor and a ceiling, each in the Atlas's colour. `planks`, `tiles`, `stone` and `plaster` each have a texture that is nearly white and takes that colour, and `flowers` and `fish` are painted over it. A view without this list keeps the walls that this engine drew before |
-| `openings` | Cuts a hole of the model's size and arch into the wall and puts the window or the door in it. Where there is none, a wall is closed. A door between two rooms swings open for whoever comes near it, around the edge that its handle is far from, and the kitchen's opens away from them. One that is `shut` stays so. A door to the street stays shut: one is outside as soon as one walks through |
+| `openings` | Cuts a hole of the model's size and arch into the wall and puts the window or the door in it. Where there is none, a wall is closed. One opens a door between two rooms by hand. It turns around the edge that its handle is far from, and the kitchen's opens away from whoever opens it. One that is `shut` can't be opened. A door to the street is opened by hand too, and one is outside at once |
 | `posts` | Stands a guard there, dressed as the Atlas says |
 | `holes` | Leaves the floor and the ceiling under it open, and shows the other floor through it |
 | A thing with a `model` | Stands that model there, in place of this engine's own drawing |

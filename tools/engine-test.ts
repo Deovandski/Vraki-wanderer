@@ -470,7 +470,7 @@ console.log('sanbi: climbed the stairs of the embassy');
 // Up in a tower of the castle a report says which floor that is and how high, although all floors lie on the same ground.
 {
   w.open(world('drafts/layouts/sanbi.json'), world('views/sanbi.json'), undefined, () => 0);
-  assert.ok(w.enter_view('sanbi-castle-southeast-3', ''));
+  assert.ok(w.stand_at('sanbi-castle-southeast-3', 'common', 300, 110, 145, 0));
   const up = new URL(toWalk(seen(w.debug()), index.atlas, here, 'https://github.com/Deovandski/Vraki-wanderer'));
   const body = up.searchParams.get('body')!;
   assert.match(body, /\*\*Position:\*\* .*, 8 up\n- \*\*Floor:\*\* \S+southeast-3 \(.+\), 8\.0 m up, feet 0\.00 m over it\n- \*\*On the plan:\*\* [\d.]+, [\d.]+ of sanbi-castle-southeast-3\n/);

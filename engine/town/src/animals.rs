@@ -41,6 +41,8 @@ pub enum Animal {
         /// Is it one of the males, which have spots? The females have stripes.
         male: bool,
     },
+    /// A small bird, round and puffy, that calls like a bem-te-vi (`bentis.rs`).
+    Benti,
 }
 
 /// An animal at one moment.
@@ -103,6 +105,7 @@ impl Town {
         let mut found = self.wagons(from, far, now);
         if !self.indoors(at) {
             self.wingas(&mut found, from, far, now);
+            found.extend(self.flock(from, far, now));
         }
         found.extend(self.companions(from, far, now));
         for h in self.herds.iter().filter(|h| gap(h.at, from) < far + h.r) {

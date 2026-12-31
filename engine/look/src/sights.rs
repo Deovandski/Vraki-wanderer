@@ -188,11 +188,19 @@ pub enum Stuff {
     Paper,
     /// `ways.rs`: the sun in a mirror far away.
     Flash,
+    /// `bentis.rs`, from here on: a Benti's own feathers.
+    BentiFeathers,
+    /// The wool that comes out between them. One sees through its gaps.
+    BentiWool,
+    /// A lock of it.
+    BentiLock,
+    /// One of its eyes.
+    BentiEye,
 }
 
 impl Stuff {
     /// How many there are.
-    pub const COUNT: usize = Stuff::Flash as usize + 1;
+    pub const COUNT: usize = Stuff::BentiEye as usize + 1;
 }
 
 /// How far from the eye something still rises.

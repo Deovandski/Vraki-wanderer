@@ -140,6 +140,8 @@ pub struct Town {
     pub(crate) swarms: Vec<stings::Swarm>,
     /// The Woolies in its pastures.
     pub(crate) herds: Vec<Herd>,
+    /// Its families of Bentis.
+    pub(crate) bentis: Vec<crate::bentis::Family>,
     /// Where its big boats go.
     pub(crate) routes: Vec<Route>,
     /// Who stands in the water at its bar.
@@ -2194,7 +2196,7 @@ impl Raising<'_> {
             .collect();
         let grounds = crate::castle::chart(&self.things, self.sides);
         self.doors.extend(doors::between(&rooms));
-        let town = Town {
+        let mut town = Town {
             id: layout.id.clone(),
             name: layout.name.clone(),
             plan: self.plan,
@@ -2219,6 +2221,7 @@ impl Raising<'_> {
             paths,
             swarms,
             herds: self.herds,
+            bentis: vec![],
             routes: self.routes,
             bathers: self.bathers,
             visitors: self.visitors,
@@ -2243,6 +2246,7 @@ impl Raising<'_> {
             town.work_out(path);
             pause().await;
         }
+        town.settle_bentis().await;
         town
     }
 }

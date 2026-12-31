@@ -165,3 +165,27 @@ fn nobody_goes_home_before_ones_eyes() {
     let left = at(1202, yaw).len();
     assert!(left * 2 < first, "{left} of {first}");
 }
+
+#[test]
+fn bentis_live_along_the_streets_by_day() {
+    let bentis = |town: &Town, at: town::V2, seconds: f64, hour: f32| {
+        let mut all = town.animals(at, 60.0, seconds, hour);
+        all.retain(|b| b.animal == town::Animal::Benti);
+        all
+    };
+    for id in ["sanbi", "tolerideme", "forway", "long-bridge"] {
+        let town = town(id);
+        let begin = town.start.0;
+        assert!(!bentis(&town, begin, 0.0, 12.0).is_empty(), "{id}");
+        assert!(bentis(&town, begin, 0.0, 23.0).is_empty(), "{id}");
+        assert!(bentis(&town, begin, 0.0, 4.0).is_empty(), "{id}");
+        for k in 0..600 {
+            let all = bentis(&town, begin, f64::from(k) * 0.31, 12.0);
+            // A few, and not a flock.
+            assert!(all.len() < 16, "{id}: {}", all.len());
+            for b in all.iter().filter(|b| b.high < 0.01) {
+                assert!(town.push_out(b.at, 0.1).is_none(), "{id}: {b:?}");
+            }
+        }
+    }
+}

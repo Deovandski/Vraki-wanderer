@@ -7,6 +7,7 @@ mod air;
 mod animals;
 mod arena;
 mod baths;
+mod bentis;
 mod blocks;
 mod boats;
 mod bodies;

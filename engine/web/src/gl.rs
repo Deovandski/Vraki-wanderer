@@ -4,7 +4,7 @@
 use land::{KINDS, PIECE, Piece as LandPiece};
 use look::{
     Beyond, Camera, Dress, Key, LAYERS, LINES, Light, Lights, MOON_SIZE, Mesh, Moving, SUN_SIZE,
-    Scene, Spread, Square, TEXELS, growth, palette, relief, textures,
+    Scene, Square, TEXELS, Vista, growth, palette, relief, textures,
 };
 use std::collections::{HashMap, hash_map::Entry};
 use town::{Ground, Kind};
@@ -391,7 +391,7 @@ impl GlPainter {
     /// The land around the towns: its ground first, and then its trees.
     fn spread(
         &mut self,
-        land: &Spread,
+        land: &Vista,
         towns: &[[f32; 4]],
         camera: &Camera,
         light: &Light,

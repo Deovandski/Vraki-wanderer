@@ -25,7 +25,7 @@ pub struct Patch {
 
 /// The land around a town, as somebody near it sees it.
 #[derive(Clone, Copy)]
-pub struct Spread<'a> {
+pub struct Vista<'a> {
     /// The pieces that are there.
     pub around: &'a Around,
     /// The town that one is at. All metres of a picture are counted from it.
@@ -36,7 +36,7 @@ pub struct Spread<'a> {
 #[derive(Clone, Copy, Default)]
 pub struct Beyond<'a> {
     /// The land. Nothing for a town inside a mountain.
-    pub land: Option<Spread<'a>>,
+    pub land: Option<Vista<'a>>,
     /// Another town, and where the middle of its metres is in the metres of this one: east, up and south.
     pub other: Option<(&'a Scene, [f32; 3])>,
 }
@@ -66,13 +66,13 @@ impl<'a> Beyond<'a> {
             Some((scene, [off[0] as f32, up as f32, off[1] as f32]))
         });
         Beyond {
-            land: Some(Spread { around, seat }),
+            land: Some(Vista { around, seat }),
             other,
         }
     }
 }
 
-impl Spread<'_> {
+impl Vista<'_> {
     /// The pieces that the eye could see, near ones first.
     pub fn in_sight(&self, camera: &Camera) -> Vec<Patch> {
         const HALF: f32 = PIECE as f32 / 2.0;

@@ -35,11 +35,11 @@ mod schools;
 mod seasons;
 mod shops;
 mod sights;
-mod spread;
 mod taverns;
 mod textures;
 mod told;
 mod trades;
+mod vista;
 mod vraki;
 mod works;
 
@@ -54,8 +54,8 @@ pub use roofs::Roofs;
 pub use scene::{Moving, SQUARE, Scene, Seen, Square};
 pub use seasons::Dress;
 pub use sights::Stuff;
-pub use spread::{Beyond, Corner, Key, Patch, Spread, growth, relief};
 pub use textures::{GLOWS, HALO, LAYERS, Layer, RAINLIT, TEXELS, textures};
+pub use vista::{Beyond, Corner, Key, Patch, Vista, growth, relief};
 
 /// How many lines high a picture is. The page enlarges it with hard pixels.
 pub const LINES: usize = 200;

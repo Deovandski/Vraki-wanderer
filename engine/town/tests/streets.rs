@@ -189,3 +189,13 @@ fn bentis_live_along_the_streets_by_day() {
         }
     }
 }
+
+/// "Forway is busier on the main roads by the way" (Deovandski, 2026-12-31): its rings, and the streets to its gates. With
+/// somebody for every 16 metres of all of its streets, 3766 people walk there.
+#[test]
+fn the_main_roads_of_forway_are_busier() {
+    let town = town("forway");
+    let people = town.people(town.start.0, 5000.0, 0.0, 12.0);
+    let walking = people.iter().filter(|p| !p.stays).count();
+    assert!((5000..7000).contains(&walking), "{walking}");
+}

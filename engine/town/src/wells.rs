@@ -5,7 +5,7 @@
 //! comes up through the hole goes on at the same spot of the next floor, and sees nothing of it: from both floors one
 //! sees the other one through the hole, where it really is.
 
-use crate::geometry::{V2, inside, nearest_on};
+use crate::geometry::{V2, gap, inside, nearest_on};
 use crate::solid::Solid;
 use crate::{Room, Town};
 
@@ -128,14 +128,17 @@ impl Town {
 
     /// Where a walker this wide is pushed to whose feet are this high.
     pub fn push_out_at(&self, p: V2, up: f32, body: f32) -> Option<V2> {
-        match self.room_at(p) {
-            Some(n) => {
-                let room = &self.rooms[n];
-                let off = room.push_off(p, up, body);
-                off.or_else(|| self.push_out_of_a_room(n, p, up, body))
-            }
-            None => self.push_out_of_the_street(p, body),
-        }
+        /// Every floor lies thousands of metres beside the town, where a coordinate has steps of half a millimetre. So who
+        /// is pushed just out of a wall there can still be in it, and is pushed on and on, and never gets away: that held
+        /// somebody at the head of a tower's stairs (issue 126). A hair farther they are out.
+        const HAIR: f32 = 0.001;
+        let Some(n) = self.room_at(p) else {
+            return self.push_out_of_the_street(p, body);
+        };
+        let off = self.rooms[n].push_off(p, up, body);
+        let to = off.or_else(|| self.push_out_of_a_room(n, p, up, body))?;
+        let far = gap(to, p);
+        (far > 0.0).then(|| [0, 1].map(|i| to[i] + (to[i] - p[i]) / far * HAIR))
     }
 
     /// Where a walker on the ground this wide is pushed to by what stands here, in the street or in a room.

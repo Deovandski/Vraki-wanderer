@@ -1046,6 +1046,14 @@ impl Raising<'_> {
         self.pave_streets().await;
     }
 
+    /// "Forway is busier on the main roads" (Deovandski, 2026-12-31): its three rings, and the streets that lead to a gate.
+    /// Twice as many people as in other streets is a guess.
+    fn busy(&self, s: &Street) -> bool {
+        let mut gates = self.layout.gates.iter();
+        self.layout.id == "forway"
+            && (s.kind == "ring-road" || gates.any(|g| g.way.as_deref() == Some(s.id.as_str())))
+    }
+
     async fn pave_streets(&mut self) {
         // Edges first, then the lanes, then the streets, so the wider road always runs through.
         let mut streets = self.streets.clone();
@@ -2114,6 +2122,7 @@ impl Raising<'_> {
                 // No wagon fills the first thing that somebody sees whose walk begins on a street.
                 carts: s.is_street() && nearest_on(&s.line, start.0).is_none_or(|n| n.1 > 8.0),
                 middle: s.middle,
+                apart: if self.busy(s) { 8.0 } else { 16.0 },
                 ..Path::street(s.line.clone(), s.half, family)
             }
         });

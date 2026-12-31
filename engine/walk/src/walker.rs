@@ -126,22 +126,49 @@ impl Walker {
 
     /// Goes as far as the land allows: along the shore instead of into the water, along a wall instead of through it.
     fn slide(&mut self, land: &impl Land) {
+        /// How often one is pushed out of what one walked into, before that way counts as none.
+        const PUSHES: u8 = 4;
         let go = self.speed.map(|v| v * STEP);
+        if self.slide_by(land, go, PUSHES, 0.0) {
+            return;
+        }
+        /// Between two walls that are nearly parallel one gets out only a little at a time, and not at all with the first
+        /// step from a stand, which is a millimetre long. So there one tries harder, as long as that leads anywhere: before
+        /// a shut door it doesn't, and one stands still.
+        const HARDER: (f64, u8, f64) = (0.02, 24, 0.008);
+        let (long, pushes, least) = HARDER;
+        let pace = go[0].hypot(go[1]);
+        if pace > 0.0 {
+            self.slide_by(land, go.map(|v| v / pace * long), pushes, least);
+        }
+    }
+
+    /// One step this way, or beside it. False when that leads nowhere, or less far than `least`.
+    fn slide_by(&mut self, land: &impl Land, go: Spot, pushes: u8, least: f64) -> bool {
+        let push = |to: Spot| land.push_out(to, self.up, self.gait.body);
+        // Whoever stands free is pushed about as far as they went, and in the frame of a door a little farther. Without that
+        // one was pushed from the side of a table over the next chair, into a gap that is too narrow to leave it again.
+        let most = if push(self.at).is_none() {
+            2.0 * go[0].hypot(go[1]) + 0.05
+        } else {
+            f64::MAX
+        };
         for part in [go, [go[0], 0.0], [0.0, go[1]]] {
             let mut to = [self.at[0] + part[0], self.at[1] + part[1]];
-            let mut pushes = 0;
-            while let Some(out) = land.push_out(to, self.up, self.gait.body) {
-                to = out;
-                pushes += 1;
-                if pushes > 4 {
-                    break;
+            let free = (0..=pushes).any(|_| match push(to) {
+                Some(out) => {
+                    to = out;
+                    false
                 }
-            }
-            if pushes <= 4 && land.holds(to) {
+                None => true,
+            });
+            let far = (to[0] - self.at[0]).hypot(to[1] - self.at[1]);
+            if free && (least..=most).contains(&far) && land.holds(to) {
                 self.at = to;
-                return;
+                return true;
             }
         }
+        false
     }
 
     /// Where its eyes are: east, up and south. With `bob` they rise and fall with every step.

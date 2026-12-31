@@ -2,6 +2,7 @@
 // What the walk finds wrong on the Atlas's maps. The engine writes the list while it packs the towns
 // (engine/inspect/src/findings.rs, into public/world/findings.json), so every build has today's. This page has the words
 // for each kind. A kind with nothing in it is hidden and not left out, so that its words stay translated.
+// It is for whoever works on the maps, so it stays out of search engines (issue 117). Links to it go on working.
 // The names, ids and files in the lists are the Atlas's own: translate="no".
 import fs from 'node:fs';
 import Base from '../layouts/Base.astro';
@@ -29,7 +30,7 @@ const words = (f: Finding): string => (f.to ? `${name(f.place)} → ${f.to_name 
 const short = (f: Finding): string => `${f.file.split('/').at(-1)}${f.line ? `#L${f.line}` : ''}`;
 const total = Object.values(found).reduce((n, list) => n + list.length, 0);
 ---
-<Base title="Findings" section={SITE_NAME} description="What the 3D walk finds wrong on the maps of Vraki Atlas: houses in the water, places without a scale, and roads that only one map has.">
+<Base noindex title="Findings" section={SITE_NAME} description="What the 3D walk finds wrong on the maps of Vraki Atlas: houses in the water, places without a scale, and roads that only one map has.">
   <div class="hero">
     <h1>Findings</h1>
     <p class="lead">To raise a town, the engine has to understand every line of its map. This is what it stumbled over, checked again each time the maps change.</p>

@@ -8,12 +8,14 @@
 //! goes by the name of the town and the number of that second.
 
 mod around;
+mod behind;
 mod moving;
 mod places;
 mod ride;
 
 pub use around::{Around, Shore, tread};
 use atlas::{GROUNDS, Sounds};
+pub use behind::Behind;
 use places::Places;
 pub use ride::Ride;
 use std::collections::HashMap;
@@ -135,6 +137,8 @@ pub struct Ears {
     trot: [f64; 2],
     /// Which doors near them were open.
     doors: HashMap<usize, bool>,
+    /// The buildings that sounds go around.
+    behind: behind::Behind,
 }
 
 /// One time that somebody listens.
@@ -150,6 +154,8 @@ pub(crate) struct Listening<'a> {
     pub through: f32,
     pub family: Dice,
     pub heard: Vec<Heard<'a>>,
+    /// The buildings around them.
+    pub behind: behind::Behind,
 }
 
 impl<'a> Listening<'a> {
@@ -188,6 +194,11 @@ impl<'a> Listening<'a> {
         let mut how = self.how(c.near, c.far, at, c.gain * much);
         if outside {
             how = self.walls(how);
+            if how.gain > FAINT {
+                let shade = self.behind.shade(self.who.at, at);
+                let shade = self.behind.eased(cue, n, shade, self.now.seconds);
+                how = shaded(how, shade);
+            }
         }
         self.push_on(c, n, how);
     }
@@ -230,7 +241,10 @@ impl<'a> Listening<'a> {
     /// The same for something in the street.
     pub fn outside(&mut self, cue: &str, when: f64, at: [f32; 3], much: f32, dice: &mut Dice) {
         if let Some(c) = self.sounds.cue(cue) {
-            let how = self.walls(self.how(c.near, c.far, at, c.gain * much));
+            let mut how = self.walls(self.how(c.near, c.far, at, c.gain * much));
+            if how.gain > FAINT {
+                how = shaded(how, self.behind.shade(self.who.at, at));
+            }
             self.play(c, when, how, dice);
         }
     }
@@ -258,6 +272,16 @@ impl<'a> Listening<'a> {
     pub fn slots(&self, long: f64) -> std::ops::RangeInclusive<i64> {
         let first = (self.from / long).floor() as i64 + 1;
         first..=(self.to / long).floor() as i64
+    }
+}
+
+/// What a building leaves of a sound behind it, by how much it covers.
+fn shaded(how: How, shade: f32) -> How {
+    let left = 1.0 - 0.7 * shade;
+    How {
+        gain: how.gain * left,
+        under: how.under * left.powf(2.2),
+        ..how
     }
 }
 
@@ -297,7 +321,9 @@ impl Ears {
             through,
             family: Dice::new(&format!("{}/heard", town.id)),
             heard: vec![],
+            behind: std::mem::take(&mut self.behind),
         };
+        l.behind.look(town, [who.at[0], who.at[2]]);
         self.feet(&mut l, &ground);
         self.wings(&mut l);
         self.ride(&mut l, &ground);
@@ -310,6 +336,7 @@ impl Ears {
             weather(&mut l, &about);
             wild(&mut l, &about);
         }
+        self.behind = l.behind;
         l.heard
     }
 
@@ -501,7 +528,11 @@ fn wild(l: &mut Listening<'_>, about: &Around) {
             // The same bird calls again.
             for k in 0..1 + (dice.roll() * 2.5) as i64 {
                 let again = when + k as f64 * f64::from(dice.between(1.5, 2.2));
-                l.outside(&w.cue, again, at, 1.0, &mut dice);
+                // Nobody sees where it sits, so nothing is between.
+                if let Some(c) = l.sounds.cue(&w.cue) {
+                    let how = l.walls(l.how(c.near, c.far, at, c.gain));
+                    l.play(c, again, how, &mut dice);
+                }
             }
         }
     }

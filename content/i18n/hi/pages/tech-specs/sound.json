@@ -35,10 +35,6 @@
   "en": "<code translate=\"no\">sounds/sounds.json</code>, until Vraki Atlas has a library of sounds",
   "t": "<code translate=\"no\">sounds/sounds.json</code>, जब तक Vraki Atlas के पास आवाज़ों का संग्रह नहीं होता"
  },
- "4e42c813d59b": {
-  "en": "Birds that nobody sees call from the trees by day, and crickets chirp at night. Inside a house the street is quieter, and louder again while the door is open.",
-  "t": "दिन में पेड़ों से ऐसे पक्षी बोलते हैं जो दिखते नहीं, और रात में झींगुर बोलते हैं। घर के अंदर सड़क की आवाज़ धीमी होती है, और दरवाज़ा खुला रहने तक फिर तेज़।"
- },
  "5a48965ada19": {
   "en": "The engine looks at what is near",
   "t": "इंजन देखता है कि पास में क्या है"
@@ -82,6 +78,10 @@
  "b42224d0a626": {
   "en": "Many bird recordings may not be used commercially. Water, rain and fire sound wrong when code makes them, so those are recordings.",
   "t": "पक्षियों की कई रिकॉर्डिंग का व्यावसायिक इस्तेमाल नहीं हो सकता। पानी, बारिश और आग कोड से बनाने पर असली नहीं लगते, इसलिए ये रिकॉर्डिंग हैं।"
+ },
+ "c1ea5711addd": {
+  "en": "Birds that nobody sees call from the trees by day, and crickets chirp at night. Birds and Wingas take turns, so there is quiet between two calls. Inside a house the street is quieter, and louder again while the door is open.",
+  "t": "दिन में पेड़ों से ऐसे पक्षी बोलते हैं जो दिखते नहीं, और रात में झींगुर बोलते हैं। पक्षी और विंगा बारी-बारी से बोलते हैं, इसलिए दो आवाज़ों के बीच शांति रहती है। घर के अंदर सड़क की आवाज़ धीमी होती है, और दरवाज़ा खुला रहने तक फिर तेज़।"
  },
  "c2c2e0a09174": {
   "en": "The hour and the weather change it",

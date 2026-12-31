@@ -137,7 +137,7 @@ fn a_street_of_sanbi_has_eguas_and_wingas_by_day_and_crickets_by_night() {
     assert!(hooves > 20.0, "{hooves} hooves");
     let birds = ["winga-quil", "bem-te-vi", "bird-song", "bird-chirp"];
     let calls: f32 = birds.iter().filter_map(|b| day.get(*b)).sum();
-    assert!((4.0..90.0).contains(&calls), "{calls} calls in a minute");
+    assert!((3.0..25.0).contains(&calls), "{calls} calls in a minute");
 
     let night = Moment { hour: 1.0, ..NOON };
     let night = listen(&town, &who, &night, 60.0);
@@ -233,6 +233,8 @@ fn every_sound_is_heard_somewhere() {
             add(listen_on(&sanbi, &who, &now, 5.0, ground, &[fire]));
         }
     }
+    // Wingas and birds take turns, so it takes a while to hear every one of them.
+    add(listen(&sanbi, &standing(sanbi.start.0), &NOON, 300.0));
     // Its streets are of earth.
     let tolerideme = files.raise("tolerideme").unwrap();
     let beasts = tolerideme.animals(tolerideme.start.0, 300.0, NOON.seconds, NOON.hour);
@@ -345,4 +347,70 @@ fn the_castle_covers_the_fountain_behind_it() {
         assert!(jump < 0.08, "{jump} at step {n}: {pair:?}");
     }
     assert!(heard[0].1 > 3.0 * heard[110].1, "{heard:?}");
+}
+
+/// Everybody who calls.
+const CALLS: [&str; 5] = [
+    "winga-quil",
+    "winga-squawk",
+    "bem-te-vi",
+    "bird-song",
+    "bird-chirp",
+];
+
+/// When every call of a bird or a Winga begins and ends, and whose it is, over ten minutes from noon on.
+fn calls(town: &Town, at: V2, ground: impl Fn(V2) -> Kind) -> Vec<(f64, f64, String)> {
+    let (sounds, mut ears, mut all) = (sounds(), Ears::default(), vec![]);
+    let who = standing(at);
+    for n in 0..6000 {
+        let seconds = NOON.seconds + f64::from(n) * 0.1;
+        let now = Moment { seconds, ..NOON };
+        for heard in ears.listen(&sounds, town, &who, &now, &ground, &[]) {
+            if let Heard::Once {
+                sound,
+                take,
+                after,
+                rate,
+                ..
+            } = heard
+                && CALLS.contains(&sound)
+            {
+                let from = seconds + f64::from(after);
+                let long = sounds.sound(sound).unwrap().takes[take][1] / rate;
+                all.push((from, from + f64::from(long), sound.to_string()));
+            }
+        }
+    }
+    all.sort_by(|a, b| a.0.total_cmp(&b.0));
+    all
+}
+
+/// "Can you reduce the number of high pitched winga calls, or people whistling?" (Deovandski, 2026-12-31). There were 55 a
+/// minute by the fountain of Sanbi, and 58 to 66 in the other three.
+#[test]
+fn the_calls_in_a_street_are_few_and_never_two_at_once() {
+    for id in ["sanbi", "tolerideme", "freeish", "forway"] {
+        let town = files().raise(id).unwrap();
+        let all = calls(&town, town.start.0, |p| town.ground.at(p[0], p[1]));
+        let minute = all.len() as f32 / 10.0;
+        println!("{id}: {minute} calls a minute");
+        assert!((5.0..18.0).contains(&minute), "{id}: {minute} a minute");
+        for pair in all.windows(2) {
+            let other = pair[0].2 != pair[1].2;
+            assert!(!other || pair[0].1 <= pair[1].0, "{id}: {pair:?}");
+        }
+    }
+}
+
+#[test]
+fn the_woods_are_livelier_than_a_street() {
+    let town = files().raise("sanbi").unwrap();
+    // Wingas fly over everything, so only the birds count.
+    let on = |kind: Kind| {
+        let all = calls(&town, NOWHERE, |_| kind);
+        all.iter().filter(|c| !c.2.starts_with("winga")).count()
+    };
+    let (woods, street, sand) = (on(Kind::Forest), on(Kind::Cobble), on(Kind::Desert));
+    println!("in ten minutes: {woods} in the woods, {street} in a street, {sand} on sand");
+    assert!(woods * 2 > street * 3 && street > 0 && sand == 0);
 }

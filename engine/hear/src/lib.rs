@@ -9,12 +9,13 @@
 
 mod around;
 mod behind;
+mod calls;
 mod moving;
 mod places;
 mod ride;
 
 pub use around::{Around, Shore, tread};
-use atlas::{GROUNDS, Sounds};
+use atlas::Sounds;
 pub use behind::Behind;
 use places::Places;
 pub use ride::Ride;
@@ -329,13 +330,13 @@ impl Ears {
         self.ride(&mut l, &ground);
         self.doors(&mut l);
         self.places.sound(&mut l, fires);
-        l.moving(&ground);
-        if !who.under {
-            let [x, _, z] = who.at;
-            let about = Around::look([x, z], &ground);
-            weather(&mut l, &about);
-            wild(&mut l, &about);
+        let wingas = l.moving(&ground);
+        let about = (!who.under).then(|| Around::look([who.at[0], who.at[2]], &ground));
+        if let Some(about) = &about {
+            weather(&mut l, about);
+            l.crickets(about);
         }
+        l.calls(about.as_ref(), &wingas);
         self.behind = l.behind;
         l.heard
     }
@@ -486,54 +487,6 @@ fn weather(l: &mut Listening<'_>, about: &Around) {
                 under: ALL * (1.0 - 0.9 * far),
             });
             l.play(c, l.now.seconds, how, &mut dice);
-        }
-    }
-}
-
-/// How much an hour is within others, with half an hour to come and to go.
-fn within([from, to]: [f32; 2], hour: f32) -> f32 {
-    ((hour - from) * 2.0).min((to - hour) * 2.0).clamp(0.0, 1.0)
-}
-
-/// Those whom nobody sees: the birds in the trees by day, and the crickets by night.
-fn wild(l: &mut Listening<'_>, about: &Around) {
-    let now = *l.now;
-    // Winter is mild by the sea of Sanbi: it is the snow that silences them.
-    let quiet = (1.0 - 0.8 * now.rain) * (1.0 - 0.7 * now.snow);
-    // There are more of them the more green there is, and none in a desert.
-    let night = 1.0 - within([5.5, 20.0], now.hour);
-    let green = about.homes[0] + about.homes[1] + 0.25 * about.homes[3];
-    let warm = (1.0 - 2.0 * now.snow).max(0.0);
-    let crickets = night * green.min(1.0) * (1.0 - now.rain) * warm;
-    l.all_around("crickets", crickets, true);
-    for (i, w) in l.sounds.wild.iter().enumerate() {
-        let on = w.on.iter().filter_map(|on| {
-            let n = GROUNDS.iter().position(|g| g == on)?;
-            // A street has a tree here and there.
-            Some(about.homes[n] * if n == 3 { 0.7 } else { 1.0 })
-        });
-        // At dawn all of them sing.
-        let dawn = 1.0 + 0.8 * within([w.hours[0], 8.0], now.hour);
-        let part = on.sum::<f32>() / w.every * within(w.hours, now.hour) * quiet * dawn;
-        for n in l.slots(1.0) {
-            let mut dice = l.family.numbered([n, i as i64, 5]);
-            if !dice.chance(part) {
-                continue;
-            }
-            let (s, c) = (dice.roll() * std::f32::consts::TAU).sin_cos();
-            let (far, high) = (dice.between(12.0, 60.0), dice.between(4.0, 9.0));
-            let [x, _, z] = l.who.at;
-            let at = [x + c * far, high, z + s * far];
-            let when = n as f64 + f64::from(dice.roll()) * 0.9;
-            // The same bird calls again.
-            for k in 0..1 + (dice.roll() * 2.5) as i64 {
-                let again = when + k as f64 * f64::from(dice.between(1.5, 2.2));
-                // Nobody sees where it sits, so nothing is between.
-                if let Some(c) = l.sounds.cue(&w.cue) {
-                    let how = l.walls(l.how(c.near, c.far, at, c.gain));
-                    l.play(c, again, how, &mut dice);
-                }
-            }
         }
     }
 }

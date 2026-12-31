@@ -531,6 +531,62 @@ fn the_castle_has_the_furniture_of_the_atlas() {
             .collect();
         for c in sides.rooms.iter().filter(|c| c.view == view) {
             assert!(reached.contains(&c.id), "one can walk to {}, {view}", c.id);
+            // Whoever asks for the room stands in it.
+            let pin = Pin {
+                view: view.into(),
+                room: Some(c.id.clone()),
+                at: [0.0; 2],
+            };
+            let (at, _) = town.enter_view(&pin).unwrap();
+            let there = town.pin(at.map(f64::from)).and_then(|p| p.room);
+            assert_eq!(there.as_ref(), Some(&c.id));
         }
     }
+}
+
+/// Somebody with a name stands where the Atlas has them, looks as it says, and is there when it says. Nobody of it is on
+/// the Atlas: these four are made up for this test.
+#[test]
+fn one_finds_somebody_by_name() {
+    let mut country = country();
+    country.folk.named = serde_json::from_value(serde_json::json!([
+        {"id": "ann", "name": "Ann Example", "place": "sanbi", "view": "sanbi-castle-1", "room": "parlor",
+         "at": [540, 240], "faces": 90, "race": "darfaries", "man": false, "tall": 1.5, "colours": {"hair": "ff0000"}},
+        {"id": "bob", "name": "Bob Example", "place": "sanbi", "near": "sanbi-sanbi-embassy", "hours": [22, 4]},
+        {"id": "cid", "name": "Cid Example", "place": "sanbi"},
+        {"id": "dee", "name": "Dee Example", "place": "forway"}
+    ]))
+    .unwrap();
+    let town = sanbi(&read("drafts/layouts/sanbi.json"), &country);
+    let names: Vec<&str> = town.named.iter().map(|n| n.name.as_str()).collect();
+    assert_eq!(names, ["Ann Example", "Bob Example", "Cid Example"]);
+    let find = |at: V2, far: f32, seconds: f64, hour: f32, who: u16| {
+        let all = town.people(at, far, seconds, hour);
+        all.into_iter().find(|p| p.build.who == Some(who))
+    };
+    let pin = Pin {
+        view: "sanbi-castle-1".into(),
+        room: Some("parlor".into()),
+        at: [540.0, 240.0],
+    };
+    let parlor = town.unpin(&pin).unwrap();
+    let ann = find(parlor, 20.0, 0.0, 12.0, 0).expect("she is in the parlor");
+    assert_eq!((ann.at, ann.build.high), (parlor, 1.5));
+    assert!((ann.way[0] - 1.0).abs() < 1e-6, "she looks east");
+    let guise = ann.build.guise.expect("her race has a model");
+    assert_eq!(guise.colours[1], Some([255, 0, 0]));
+    assert!(town.bodies[usize::from(guise.body)].contains("darfari"));
+    let (door, _) = town.arrive("sanbi-sanbi-embassy").unwrap();
+    assert!(find(door, 5.0, 0.0, 23.0, 1).is_some() && find(door, 5.0, 0.0, 2.0, 1).is_some());
+    assert!(
+        find(door, 5.0, 0.0, 12.0, 1).is_none(),
+        "he is there at night"
+    );
+    // Nobody wrote down where Cid is, so Cid walks, and always in the same street.
+    let (one, later) = (
+        find([0.0; 2], 9e9, 0.0, 12.0, 2).unwrap(),
+        find([0.0; 2], 9e9, 10.0, 12.0, 2).unwrap(),
+    );
+    let gone = (one.at[0] - later.at[0]).hypot(one.at[1] - later.at[1]);
+    assert!(gone > 5.0 && gone < 16.0, "ten seconds on foot: {gone}");
 }

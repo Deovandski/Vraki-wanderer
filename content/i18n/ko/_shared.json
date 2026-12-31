@@ -307,6 +307,10 @@
   "en": "Day %",
   "t": "%일째"
  },
+ "657ebf4e2f89": {
+  "en": "There is nobody here whom one knows by name",
+  "t": "여기에는 이름을 아는 사람이 없습니다"
+ },
  "663740d5f0c8": {
   "en": "Report what you see <kbd class=\"with-keys\">R</kbd>",
   "t": "보이는 것 신고하기 <kbd class=\"with-keys\">R</kbd>"
@@ -595,6 +599,10 @@
   "en": "Baker",
   "t": "빵집"
  },
+ "ad5d75607ae2": {
+  "en": "One moment…",
+  "t": "잠시만요…"
+ },
  "ad84bba3aa06": {
   "en": "No Badge Hostel",
   "t": "배지 없는 호스텔"
@@ -674,6 +682,10 @@
  "bad034722d1e": {
   "en": "Butcher",
   "t": "정육점"
+ },
+ "bbbde31d1b8b": {
+  "en": "What happens in the novels: this gives the story away",
+  "t": "소설에서 일어나는 일: 줄거리가 드러납니다"
  },
  "bbc2672cb6a0": {
   "en": "Copy the spots for the Atlas",
@@ -770,6 +782,10 @@
  "ccd62e5d37a0": {
   "en": "To install it, open this page in Chrome, Edge or Samsung Internet. On iPhone or iPad: Share, then Add to Home Screen.",
   "t": "설치하려면 이 페이지를 Chrome, Edge 또는 Samsung Internet에서 여세요. iPhone이나 iPad에서는: 공유 → 홈 화면에 추가."
+ },
+ "ce3d012dd1d4": {
+  "en": "Who is that?",
+  "t": "저 사람은 누구?"
  },
  "cf01481f626d": {
   "en": "Privacy",
@@ -874,6 +890,10 @@
  "e3a579ba2c5e": {
   "en": "Lighthouse",
   "t": "등대"
+ },
+ "e5ab230fc8e9": {
+  "en": "Nobody has written anything about them yet.",
+  "t": "이 인물에 대해 아직 아무도 쓰지 않았습니다."
  },
  "e5f79aa13bd5": {
   "en": "Install app",

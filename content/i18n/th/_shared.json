@@ -307,6 +307,10 @@
   "en": "Day %",
   "t": "วันที่ %"
  },
+ "657ebf4e2f89": {
+  "en": "There is nobody here whom one knows by name",
+  "t": "ที่นี่ไม่มีใครที่รู้จักชื่อ"
+ },
  "663740d5f0c8": {
   "en": "Report what you see <kbd class=\"with-keys\">R</kbd>",
   "t": "รายงานสิ่งที่คุณเห็น <kbd class=\"with-keys\">R</kbd>"
@@ -595,6 +599,10 @@
   "en": "Baker",
   "t": "ร้านขนมปัง"
  },
+ "ad5d75607ae2": {
+  "en": "One moment…",
+  "t": "สักครู่…"
+ },
  "ad84bba3aa06": {
   "en": "No Badge Hostel",
   "t": "โฮสเทลไร้บัตร"
@@ -674,6 +682,10 @@
  "bad034722d1e": {
   "en": "Butcher",
   "t": "ร้านขายเนื้อ"
+ },
+ "bbbde31d1b8b": {
+  "en": "What happens in the novels: this gives the story away",
+  "t": "เหตุการณ์ในนิยาย: ส่วนนี้เปิดเผยเนื้อเรื่อง"
  },
  "bbc2672cb6a0": {
   "en": "Copy the spots for the Atlas",
@@ -770,6 +782,10 @@
  "ccd62e5d37a0": {
   "en": "To install it, open this page in Chrome, Edge or Samsung Internet. On iPhone or iPad: Share, then Add to Home Screen.",
   "t": "หากต้องการติดตั้ง ให้เปิดหน้านี้ใน Chrome, Edge หรือ Samsung Internet บน iPhone หรือ iPad: แชร์ → เพิ่มไปยังหน้าจอโฮม"
+ },
+ "ce3d012dd1d4": {
+  "en": "Who is that?",
+  "t": "นั่นใคร"
  },
  "cf01481f626d": {
   "en": "Privacy",
@@ -874,6 +890,10 @@
  "e3a579ba2c5e": {
   "en": "Lighthouse",
   "t": "ประภาคาร"
+ },
+ "e5ab230fc8e9": {
+  "en": "Nobody has written anything about them yet.",
+  "t": "ยังไม่มีใครเขียนอะไรเกี่ยวกับคนนี้"
  },
  "e5f79aa13bd5": {
   "en": "Install app",

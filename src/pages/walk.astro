@@ -20,6 +20,8 @@ const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
     <div class="walk-view" data-walk="view"></div>
     <img class="walk-over" data-walk="over" alt="The picture from the novel, over the walk" hidden>
 
+    <div class="walk-names" data-walk="names"></div>
+
     <div class="walk-panel">
       <p class="walk-town" data-walk="first" translate="no">Sanbi</p>
       <button class="btn" type="button" data-walk="start" disabled={!engine.name}>Walk</button>
@@ -119,6 +121,11 @@ const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
       <p class="walk-note">Your spots stay in this browser until you hand them over. A picture is a few MB, and comes from GitHub when you press "Show the picture".</p>
     </dialog>
 
+    <dialog class="walk-map walk-profile" data-walk="profile" aria-labelledby="walk-profile-title">
+      <form method="dialog"><h2 id="walk-profile-title" data-walk="profile-title" translate="no"></h2><button aria-label="Close" autofocus>✕</button></form>
+      <div data-walk="profile-about" tabindex="0" role="region" aria-labelledby="walk-profile-title"></div>
+    </dialog>
+
     <dialog class="walk-map walk-travel" data-walk="travel" aria-labelledby="walk-travel-title">
       <form method="dialog"><h2 id="walk-travel-title">Travel</h2><button aria-label="Close">✕</button></form>
       <canvas data-walk="world-map" width="1000" height="500" role="img" aria-label="The world, with a dot for every place. The list below has them all."></canvas>
@@ -149,6 +156,9 @@ const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
     <span data-k="spot-nowhere">The Atlas doesn't know yet where this is. Travel to the place you think it is.</span>
     <span data-k="spots-copied">The spots are copied. Paste them into the issue.</span><span data-k="spots-saved">The spots are saved as a file.</span>
     <span data-k="not-fetched">It could not be fetched. Is there a connection?</span>
+    <span data-k="who">Who is that?</span><span data-k="nobody">There is nobody here whom one knows by name</span>
+    <span data-k="fetching">One moment…</span><span data-k="nothing-known">Nobody has written anything about them yet.</span>
+    <span data-k="spoils">What happens in the novels: this gives the story away</span>
     <span data-k="day">Day %</span>
     <span data-k="here">You are here</span><span data-k="one-day">1 day</span><span data-k="days">% days</span>
     <span data-k="choose">Choose a place on the map or in the list.</span>

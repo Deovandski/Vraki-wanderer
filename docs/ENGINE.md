@@ -430,6 +430,10 @@ Who lives where is the Atlas's, in `models/made/folk.json`: how many of a hundre
 
 Only the models that a place needs are fetched, after the town itself. Until they are there, everybody is a human.
 
+**Whom one knows by name.** Deovandski, 2026-12-30: "Allow the player to see those names and click to interact to see their profile." The Atlas says who they are, and `town/src/named.rs` stands them where it has them: at a spot of a room, beside the door of an inn or a guild, or, when nobody wrote that down, in a street of their town that is always the same. `look::known` says who of them is in sight from 22 metres on, and `src/scripts/walk/names.ts` writes their names over their heads. A click, a tap or the I key opens what is known about them. What happens in the novels stays closed until somebody opens it.
+
+The Atlas has none of them yet. `Someone` in `atlas/src/folk.rs` and `src/scripts/walk/profiles.ts` are the words that this engine would read them by, and the two places to change when the Atlas has its own.
+
 ### Lamps
 
 ![A village of Sanbi by day and by night, a street of Forway, and a room, all with fost stone lamps](pictures/lamps.png)

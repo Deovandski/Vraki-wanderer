@@ -266,6 +266,23 @@ html[dir="rtl"] .walk-debug > div + div { text-align: left; }
 .walk-sign button { margin-top: 8px; min-height: 40px; padding: 8px 14px; border: 0; border-radius: 999px; background: #ffd23f; color: #0b1012; pointer-events: auto; cursor: pointer; }
 .walk-after { max-width: 52rem; margin: 18px 0 0; color: var(--ink-soft); font-size: calc(15px * var(--scale)); }
 .walk-buttons kbd, .walk-choices kbd { font: 700 .85em ui-monospace, Consolas, monospace; border: 1px solid currentColor; border-radius: 4px; padding: 0 5px; opacity: .8; }
+/* The names over those whom one knows, and what is known about them. */
+.walk-names { position: absolute; inset: 0 0 auto; overflow: hidden; pointer-events: none; }
+.stage:not([data-state="walking"]) .walk-names { display: none; }
+.walk-names button { position: absolute; transform: translate(-50%, -100%); min-height: 32px; padding: 4px 10px; border: 0; border-radius: 999px; background: rgba(7, 9, 10, .6); color: #f2fbfb; font: inherit; font-size: calc(14px * var(--scale)); font-weight: 600; line-height: 1.2; white-space: nowrap; pointer-events: auto; cursor: pointer; }
+.walk-names button[data-looked] { z-index: 1; background: rgba(7, 9, 10, .88); outline: 2px solid #ffd23f; }
+.walk-names button:not([data-looked]) kbd { display: none; }
+.walk-names kbd { margin-inline-start: 8px; padding: 0 5px; border: 1px solid currentColor; border-radius: 4px; font: 700 .85em ui-monospace, Consolas, monospace; }
+.walk-profile { width: min(680px, calc(100vw - 24px)); }
+.walk-profile [data-walk="profile-about"] { max-height: 66vh; overflow: auto; overflow-wrap: anywhere; }
+.walk-profile h3 { margin: 16px 0 4px; font-size: calc(16px * var(--scale)); }
+.walk-profile dl { display: grid; grid-template-columns: minmax(90px, max-content) 1fr; gap: 4px 14px; margin: 0; }
+.walk-profile dt { font-weight: 700; }
+.walk-profile dd { margin: 0; }
+.walk-profile ul { margin: 4px 0; padding-inline-start: 20px; }
+.walk-profile summary { margin-top: 16px; min-height: 40px; display: flex; align-items: center; font-weight: 700; cursor: pointer; }
+.walk-profile summary::before { content: "▸"; margin-inline-end: 8px; }
+.walk-profile details[open] summary::before { content: "▾"; }
 /* A picture of the novels over the walk, and the bar to find its spot with. */
 .walk-over { position: absolute; inset: 0 0 auto; width: 100%; object-fit: contain; pointer-events: none; }
 .walk-over[hidden], .walk-bar[hidden], .stage:not([data-state="walking"]) :is(.walk-over, .walk-bar) { display: none; }

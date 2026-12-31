@@ -6,7 +6,7 @@
 
 use crate::Country;
 use crate::dice::Dice;
-use atlas::{Both, Colours, Folk, Race, Rounds, colour};
+use atlas::{Both, Colours, Folk, Race, Rounds, Someone, colour};
 
 /// How tall somebody is while the Atlas says nothing about it, in metres.
 const TALL: f32 = 1.75;
@@ -28,6 +28,8 @@ pub struct Build {
     pub lift: f32,
     /// What they look like, unless they are one of this engine's own humans.
     pub guise: Option<Guise>,
+    /// Their number in [`crate::Town::named`], for somebody whom one can know by name.
+    pub who: Option<u16>,
 }
 
 impl Default for Build {
@@ -37,6 +39,7 @@ impl Default for Build {
             steps: None,
             lift: 0.0,
             guise: None,
+            who: None,
         }
     }
 }
@@ -208,6 +211,34 @@ impl Populace {
         }
     }
 
+    /// Somebody whom the Atlas knows by name, with whatever it says about them. The rest is as with everybody who lives
+    /// here. It may need a model more, so this comes before anybody asks for [`Populace::bodies`].
+    pub fn someone(&mut self, folk: &Folk, one: &Someone, dice: &mut Dice) -> Build {
+        let race = one.race.as_deref().unwrap_or("human");
+        let Some(race) = folk.race(race) else {
+            return Build::default();
+        };
+        let usual = [&race.models.female, &race.models.male];
+        let models = usual.map(|m| one.model.as_deref().or(m.as_deref()));
+        let mut kind = self.kind(folk, race, 100.0, models);
+        if let Some(man) = one.man {
+            let n = usize::from(man);
+            kind.bodies = [kind.bodies[n]; 2];
+            kind.hair = [kind.hair[n].clone(), kind.hair[n].clone()];
+        }
+        if let Some(tall) = one.tall {
+            kind.tall = [tall; 2];
+        }
+        let mut build = self.one(&kind, dice, false);
+        if let Some(guise) = &mut build.guise {
+            for (paint, own) in PAINTS.iter().zip(&mut guise.colours) {
+                let said = one.colours.get(*paint).and_then(|c| colour(c));
+                *own = said.or(*own);
+            }
+        }
+        build
+    }
+
     /// One of the guards of this kind.
     pub fn guard(&self, watch: &Watch, dice: &mut Dice) -> Build {
         self.one(&watch.kind, dice, true)
@@ -239,6 +270,7 @@ impl Populace {
                 colours: [skin, hair, eyes, clothes, trim],
                 guard,
             }),
+            who: None,
         }
     }
 }

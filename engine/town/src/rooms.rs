@@ -552,7 +552,7 @@ fn furnish(
 
 impl Room {
     /// Is a spot within the walls of its house?
-    fn holds(&self, p: V2) -> bool {
+    pub(crate) fn holds(&self, p: V2) -> bool {
         let t = &self.house;
         let (s, c) = t.turn.sin_cos();
         let d = [p[0] - t.x, p[1] - t.z];

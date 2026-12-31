@@ -44,7 +44,7 @@ pub use bodies::{Bodies, Body, Watching};
 pub use camera::{Camera, far};
 pub use light::{Light, MOON_SIZE, SUN_SIZE, chance, cobble};
 pub use mesh::{Mesh, Vertex, colour_of};
-pub use pick::{Hit, pick, read};
+pub use pick::{Hit, Known, known, pick, read};
 pub use rider::{Myself, Ridden};
 pub use roofs::Roofs;
 pub use scene::{SQUARE, Scene, Square};

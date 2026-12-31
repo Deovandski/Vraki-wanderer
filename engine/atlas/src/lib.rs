@@ -25,7 +25,9 @@ mod world;
 
 pub use creatures::{Creature, Creatures, Hinge, Pose};
 pub use daylight::{Calendar, Heavens, Seen, Sky};
-pub use folk::{Both, Colours, Duty, Figure, Folk, Guard, Home, Post, Race, Rounds, Stock, colour};
+pub use folk::{
+    Both, Colours, Duty, Figure, Folk, Guard, Home, Post, Race, Rounds, Someone, Stock, colour,
+};
 pub use houses::{Habits, Houses, Where};
 pub use layout::{Exit, Frame, Layout, Origin, Part, Roads, Shape, Space, Spot, Surface, Told};
 pub use looks::{Look, Looks, Quarters};

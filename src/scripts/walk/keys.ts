@@ -3,7 +3,7 @@
 // it is translated with everything else.
 
 export type Held = 'ahead' | 'back' | 'left' | 'right' | 'turnLeft' | 'turnRight' | 'run' | 'up' | 'down';
-export type Pressed = 'winga' | 'menu' | 'map' | 'travel' | 'later' | 'season' | 'who' | 'report' | 'pictures' | 'keep' | 'over' | 'full' | 'debug' | 'keys' | 'ground' | 'painter' | 'compare';
+export type Pressed = 'door' | 'winga' | 'menu' | 'map' | 'travel' | 'later' | 'season' | 'who' | 'report' | 'pictures' | 'keep' | 'over' | 'full' | 'debug' | 'keys' | 'ground' | 'painter' | 'compare';
 
 export interface Line {
   /** The keys, as they are written on a keyboard, by the code a browser has for them. */
@@ -21,6 +21,7 @@ export const LINES: Line[] = [
   { keys: [['←', 'ArrowLeft', 'turnLeft'], ['→', 'ArrowRight', 'turnRight']], says: 'Turn' },
   { keys: [['Q', 'KeyQ', 'turnLeft'], ['E', 'KeyE', 'turnRight']], says: 'Turn' },
   { keys: [['Shift', 'ShiftLeft', 'run']], says: 'Hold to run' },
+  { keys: [['U', 'KeyU', 'door']], says: 'Open a door, or shut it' },
   { keys: [['B', 'KeyB', 'winga']], says: 'Get on a Big Winga, or off it' },
   { keys: [['Space', 'Space', 'up']], says: 'Up, on the Big Winga' },
   { keys: [['X', 'KeyX', 'down']], says: 'Down, on the Big Winga' },

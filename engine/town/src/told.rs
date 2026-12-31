@@ -3,7 +3,7 @@
 //!
 //! The outlines of the rooms are in `drafts/sides.json`. Every side of an outline becomes a wall that looks into its room,
 //! and what lies between two rooms is how thick the wall is. A window or a door is a hole in it with a model of the Atlas
-//! in it. Where the Atlas has none, a wall is closed. A door between two rooms opens for whoever comes near ([`Leaf`]);
+//! in it. Where the Atlas has none, a wall is closed. One opens a door between two rooms by hand ([`Leaf`]);
 //! those to the street stay shut, because one is outside as soon as one walks through.
 
 use crate::chart::Chart;
@@ -484,7 +484,7 @@ fn fit(r: &mut Raising<'_>, s: &mut Storey, o: &Opening, view: &str, chart: &Cha
     };
     let origin = (o.line, o.basis.as_str(), o.source.as_str());
     let label = (o.id.as_str(), format!("{}, {floor}", o.kind));
-    let rule = "how far it stands out of its wall, and that it opens for whoever comes near";
+    let rule = "how far it stands out of its wall, and that one opens it by hand";
     let own = source(r, label, origin, view, rule);
     let turn = chart.turn + o.faces.to_radians();
     let [x, z] = chart.spot(o.at);

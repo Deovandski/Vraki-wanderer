@@ -265,7 +265,7 @@ html[dir="rtl"] .walk-debug > div + div { text-align: left; }
 .walk-map .walk-note { color: #9fabb0; font-size: calc(13.5px * var(--scale)); }
 .walk-sign button { margin-top: 8px; min-height: 40px; padding: 8px 14px; border: 0; border-radius: 999px; background: #ffd23f; color: #0b1012; pointer-events: auto; cursor: pointer; }
 .walk-after { max-width: 52rem; margin: 18px 0 0; color: var(--ink-soft); font-size: calc(15px * var(--scale)); }
-.walk-buttons kbd, .walk-choices kbd { font: 700 .85em ui-monospace, Consolas, monospace; border: 1px solid currentColor; border-radius: 4px; padding: 0 5px; opacity: .8; }
+.walk-buttons kbd, .walk-choices kbd, .walk-sign kbd { font: 700 .85em ui-monospace, Consolas, monospace; border: 1px solid currentColor; border-radius: 4px; padding: 0 5px; opacity: .8; }
 /* The names over those whom one knows, and what is known about them. */
 .walk-names { position: absolute; inset: 0 0 auto; overflow: hidden; pointer-events: none; }
 .stage:not([data-state="walking"]) .walk-names { display: none; }

@@ -37,6 +37,15 @@ pub struct Light {
     pub wet: f32,
 }
 
+/// The light on both sides of a door. While it stands open, one sees both.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Lights {
+    /// The light in the street, or in the mountain that a town lies in.
+    pub street: Light,
+    /// The light in the rooms of its houses.
+    pub rooms: Light,
+}
+
 /// How large the sun and the moon look, as the sine of half their width. Larger than ours, because the picture has only
 /// 200 lines.
 pub const MOON_SIZE: f32 = 0.055;
@@ -91,6 +100,14 @@ impl Light {
         Light {
             sun: [0.96, 0.98, 1.0],
             ..Light::cave()
+        }
+    }
+
+    /// The light in this town, and in its rooms.
+    pub fn with_rooms(self) -> Lights {
+        Lights {
+            street: self,
+            rooms: Light::indoors(),
         }
     }
 

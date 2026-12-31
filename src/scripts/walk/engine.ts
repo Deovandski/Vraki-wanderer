@@ -15,6 +15,10 @@ export interface Wanderer {
   look(clockwise: number, up: number): void;
   go(seconds: number, ahead: number, aside: number, turn: number, run: boolean, climb?: number): void;
   winga(): string;
+  /** What the door before the walker would do: `open` or `shut`, or nothing when none is in reach. */
+  door(): string;
+  /** Uses the door at a spot of the picture (0 to 1 from the left and from the top), or the one before the walker. */
+  use_door(x?: number, y?: number): boolean;
   knows_winga(): boolean;
   flies(): boolean;
   steady(steady: boolean): void;

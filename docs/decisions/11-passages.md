@@ -19,7 +19,7 @@ The gallery of a lighthouse is reached by one as well. It is the one place where
 
 The boats of the five cities that water parts, and the four elevators of Waterfall, are passages too.
 
-The door of every house that the Atlas names is a passage too, into one room that lies where the house stands.
+The door of every house that the Atlas names was a passage too, into one room that lies where the house stands. Since 2026-12-31 one opens those doors by hand and walks through them: [decision 15](15-doors-are-opened-by-hand.md).
 
 Gandew has a round hall behind the doors of each step, with the elevators in the middle, stairs at the wall, sellers, and galleries above.
 

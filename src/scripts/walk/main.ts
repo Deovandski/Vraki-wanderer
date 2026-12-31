@@ -81,7 +81,7 @@ class Walk {
     this.controls = new Controls({
       stage, stick: $('stick'),
       look: (x, y) => this.wanderer?.look(x, y),
-      press: (at) => this.names.hit(at),
+      press: (at) => this.names.hit(at) || this.knock(at),
       on: () => this.walking && !document.querySelector('dialog[open]'),
     });
   }
@@ -274,6 +274,7 @@ class Walk {
     if (performance.now() < this.notice.until) words = this.notice.words;
     if ($('near').textContent !== words) $('near').textContent = words;
     this.showWinga(this.wanderer.flies());
+    this.showDoor();
     // What is written on a sign is in the Vraki script. Here it is in the page's language.
     const key = this.wanderer.sign();
     const says = key && t(key).replace(/^(kind|sign)-(.*)/, (_, _of, id: string) => id.replaceAll('-', ' '));
@@ -308,6 +309,23 @@ class Walk {
       .then((shapes) => shapes.forEach((shape) => this.wanderer.bring(...shape)))
       .catch((why: unknown) => { this.debug.notes.set('no Big Winga', String(why)); })
       .finally(() => { this.saddling = undefined; }));
+  }
+
+  /** Uses the door at a spot of the page, or the one in the middle while the mouse is held. Says whether there is one. */
+  private knock(at?: [x: number, y: number]): boolean {
+    if (!at) return this.wanderer.use_door(0.5, 0.5);
+    const box = view.getBoundingClientRect();
+    return this.wanderer.use_door((at[0] - box.left) / box.width, (at[1] - box.top) / box.height);
+  }
+
+  /** The button for the door one stands at. */
+  private showDoor(): void {
+    const does = this.wanderer.door();
+    const b = $('door');
+    if ((b.dataset.does ?? '') === does) return;
+    b.dataset.does = does;
+    b.hidden = !does;
+    if (does) $('door-says').textContent = t(`door-${does}`);
   }
 
   /** On the back of a Big Winga, or off it again. */
@@ -421,6 +439,8 @@ class Walk {
     $('to-travel').addEventListener('click', () => { dialog.close(); travel(); });
     press('debug-button', debug);
     press('run', () => { this.controls.running = !this.controls.running; $('run').setAttribute('aria-pressed', String(this.controls.running)); });
+    const door = (): void => { this.wanderer.use_door(); this.showDoor(); };
+    press('door', door);
     press('winga', () => this.winga());
     // They work as long as a finger, the mouse or a key holds them.
     for (const [what, way] of [['up', 1], ['down', -1]] as const) {
@@ -439,7 +459,7 @@ class Walk {
     $('full').hidden = $('menu-full').hidden = !stage.requestFullscreen;
     const list = (): void => { this.showKeys(!!$('keys').hidden); save({ keys: !$('keys').hidden }); };
     const does: Record<Pressed, () => void> = {
-      winga: () => this.winga(), menu: pause, map, travel, report, debug, full, keys: list, later: () => this.wanderer.pass(1), season,
+      door, winga: () => this.winga(), menu: pause, map, travel, report, debug, full, keys: list, later: () => this.wanderer.pass(1), season,
       who: () => { if (!this.names.ask()) this.say(t('nobody')); }, pictures, keep: () => this.pictures.keep(), over: () => this.pictures.over(),
       ground: compare, painter: () => this.swap(!this.webgl), compare: () => this.compare(),
     };

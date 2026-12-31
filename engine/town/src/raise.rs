@@ -5,6 +5,7 @@ use crate::arena::{Guest, STADIUM, TRIAL_CENTER};
 use crate::chart::Chart;
 use crate::crossings::Route;
 use crate::dice::Drift;
+use crate::doors::{self, Door};
 use crate::falls;
 use crate::folk::{Outfit, Populace};
 use crate::geometry::{V2, gap, inside, middle, nearest_on, walk};
@@ -117,6 +118,8 @@ pub struct Town {
     pub exits: Vec<Mark>,
     /// The ways between parts of the town that no street joins.
     pub passages: Vec<Passage>,
+    /// The doors that one opens by hand.
+    pub doors: Vec<Door>,
     /// The houses on a cliff that no way leads to on the map: the path to them is this engine's.
     pub led: Vec<SourceId>,
     /// What is behind the doors of the named houses.
@@ -340,6 +343,7 @@ pub(crate) struct Raising<'a> {
     /// Every street, dock and lane: its id, its line and half its width.
     pub streets: Vec<Street>,
     pub passages: Vec<Passage>,
+    pub doors: Vec<Door>,
     pub(crate) led: Vec<SourceId>,
     /// The Woolies in its pastures.
     pub(crate) herds: Vec<Herd>,
@@ -439,6 +443,7 @@ pub fn raise(layout: &Layout, view: Option<&View>, country: &Country) -> Result<
         laid: Vec::new(),
         streets: Vec::new(),
         passages: Vec::new(),
+        doors: Vec::new(),
         led: Vec::new(),
         herds: Vec::new(),
         kept: Vec::new(),
@@ -1911,7 +1916,11 @@ impl Raising<'_> {
         let layout = self.layout;
         let mut rooms = rooms::open(&mut self, &spots);
         let before = rooms.len();
+        let houses = self.doors.len();
         let mut inside = insides::open(&mut self, &spots);
+        self.doors[houses..]
+            .iter_mut()
+            .for_each(|d| d.room += before);
         // The floors know each other by their number among these.
         let wells = inside.iter_mut().filter_map(|r| r.well.as_mut());
         wells.for_each(|w| w.other += before);
@@ -2038,6 +2047,7 @@ impl Raising<'_> {
             })
             .collect();
         let grounds = crate::castle::chart(&self.things, self.sides);
+        self.doors.extend(doors::between(&rooms));
         Town {
             id: layout.id.clone(),
             name: layout.name.clone(),
@@ -2051,6 +2061,7 @@ impl Raising<'_> {
             spots,
             exits,
             passages: self.passages,
+            doors: self.doors,
             led: self.led,
             rooms,
             grounds,

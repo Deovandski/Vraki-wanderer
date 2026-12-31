@@ -102,7 +102,7 @@ What the same illustrations show of the rooms themselves is on the Atlas since i
 | The list | What the walk does with it |
 |---|---|
 | `surfaces` | Builds every side of a room's outline as a wall, with its skirting, a floor and a ceiling, each in the Atlas's colour. `planks`, `tiles`, `stone` and `plaster` each have a texture that is nearly white and takes that colour, and `flowers` and `fish` are painted over it. A view without this list keeps the walls that this engine drew before |
-| `openings` | Cuts a hole of the model's size and arch into the wall and puts the window or the door in it. Where there is none, a wall is closed. A door between two rooms swings open for whoever comes near it, around the edge that its handle is far from, and the kitchen's opens away from them. A door to the street stays shut: one is outside as soon as one walks through |
+| `openings` | Cuts a hole of the model's size and arch into the wall and puts the window or the door in it. Where there is none, a wall is closed. One opens a door between two rooms by hand. It turns around the edge that its handle is far from, and the kitchen's opens away from whoever opens it. A door to the street is opened by hand too, and one is outside at once |
 | `posts` | Stands a guard there, dressed as the Atlas says |
 | `holes` | Leaves the floor and the ceiling under it open, and shows the other floor through it |
 | A thing with a `model` | Stands that model there, in place of this engine's own drawing |

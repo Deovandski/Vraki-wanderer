@@ -4,8 +4,8 @@ use crate::chance;
 use crate::{Layer, Watching};
 use std::f32::consts::TAU;
 use town::{
-    Bay, Building, CAVE_RISE, Finish, Furniture, GALLERY, LAMP, LIGHTHOUSE_SIDES, Person, Roof,
-    Sprite, Stand, Sting, TREE_FOOT, Thing, Wall, cave_roof,
+    Bay, Building, CAVE_RISE, Door, Finish, Furniture, GALLERY, LAMP, LIGHTHOUSE_SIDES, Person,
+    Roof, Sprite, Stand, Sting, TREE_FOOT, Thing, Wall, cave_roof,
 };
 
 /// A corner of a triangle.
@@ -56,7 +56,7 @@ pub struct Mesh {
 const FLOOR: f32 = 3.0;
 
 /// The three bays of a wall: with nothing in it, with a window, and with a door.
-fn walls(finish: Finish) -> [Layer; 3] {
+pub(crate) fn walls(finish: Finish) -> [Layer; 3] {
     match finish {
         Finish::Cream => [Layer::RoomWall, Layer::RoomWindow, Layer::RoomDoor],
         Finish::White => [Layer::WhiteWall, Layer::WhiteWindow, Layer::WhiteDoor],
@@ -66,7 +66,7 @@ fn walls(finish: Finish) -> [Layer; 3] {
 }
 
 /// The light on a wall, by which way it runs.
-fn shade_of(way: [f32; 2]) -> f32 {
+pub(crate) fn shade_of(way: [f32; 2]) -> f32 {
     0.72 + 0.28 * way[0].abs()
 }
 
@@ -234,7 +234,7 @@ impl Mesh {
     /// Adds a thing's triangles.
     pub fn stand(&mut self, t: &Thing) {
         match t.stand {
-            Stand::Building(b) => self.building(t, b),
+            Stand::Building(b) => self.building(t, b, None),
             Stand::Lighthouse => self.lighthouse(t),
             Stand::Tower(roof) => self.tower(t, roof),
             Stand::Ruin => self.ruin(t),
@@ -263,7 +263,7 @@ impl Mesh {
             Stand::Atrium => self.atrium(t),
             Stand::HallWall => self.hall_wall(t),
             Stand::LiftShaft => self.lift_shaft(t),
-            Stand::Room { finish, door } => self.room(t, finish, door),
+            Stand::Room { finish, door } => self.room(t, finish, door, None),
             Stand::Panel(finish, bay) => self.panel(t, finish, bay),
             Stand::Slab {
                 finish,
@@ -295,7 +295,8 @@ impl Mesh {
         }
     }
 
-    fn building(&mut self, t: &Thing, b: Building) {
+    /// A house. When it has a door that opens, there is a hole in its wall for that.
+    pub(crate) fn building(&mut self, t: &Thing, b: Building, opens: Option<&Door>) {
         let own = Own::of(t);
         let (w, d) = (t.w / 2.0, t.d / 2.0);
         let foot = if b.stilts { 1.6 } else { 0.0 };
@@ -322,9 +323,16 @@ impl Mesh {
             if side == usize::from(b.door) {
                 let door = bays / 2;
                 piece(0, door, [0, 1], window);
-                piece(door, door + 1, [0, 1], Layer::Door(b.wall));
+                if opens.is_none() {
+                    piece(door, door + 1, [0, 1], Layer::Door(b.wall));
+                }
                 piece(door + 1, bays, [0, 1], window);
                 piece(0, bays, [1, b.floors], window);
+                if let Some(d) = opens {
+                    let bay = [spot(door), spot(door + 1)];
+                    self.around_a_door(bay, FLOOR, (d, 0), Layer::Door(b.wall), shade);
+                    self.door_frame(d);
+                }
             } else {
                 piece(0, bays, [0, b.floors], window);
             }
@@ -1028,7 +1036,8 @@ impl Mesh {
     }
 
     /// Four walls from the inside with the bays of their house, a floor, and a ceiling on beams.
-    fn room(&mut self, t: &Thing, finish: Finish, door: u8) {
+    /// A room of a house, with its door shut or with a hole for the one that opens.
+    pub(crate) fn room(&mut self, t: &Thing, finish: Finish, door: u8, opens: Option<&Door>) {
         let own = Own::of(t);
         let (w, d) = (t.w / 2.0, t.d / 2.0);
         let p = [own.at(-w, -d), own.at(w, -d), own.at(w, d), own.at(-w, d)];
@@ -1052,7 +1061,11 @@ impl Mesh {
                 let door = side == usize::from(door) && bay == bays / 2;
                 let layer = if door { shut } else { window };
                 let (a, b) = (spot(bay), spot(bay + 1));
-                self.wall(a, b, [0.0, t.high], layer, [1.0, 1.0], shade);
+                if let Some(d) = opens.filter(|_| door) {
+                    self.around_a_door([a, b], t.high, (d, 1), layer, shade);
+                } else {
+                    self.wall(a, b, [0.0, t.high], layer, [1.0, 1.0], shade);
+                }
                 if !door {
                     let up = [0.0, t.high];
                     self.wall(out(a), out(b), up, Layer::Outlook, [1.0, 1.0], 1.0);

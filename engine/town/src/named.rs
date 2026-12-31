@@ -238,7 +238,7 @@ impl Town {
                 && (n.is_some()
                     || self.ground.at(p[0], p[1]).walkable() && self.solids.clear(p, BODY))
                 && self.push_out(p, BODY).is_none()
-                && (0..8).all(|k| self.through(around(k)).is_none())
+                && (0..8).all(|k| self.through(around(k)).is_none() && !self.at_a_door(around(k)))
                 && taken.iter().all(|t| gap(*t, p) > APART)
                 && within(p)
         };

@@ -1,7 +1,7 @@
 //! What is in the middle of the view? The debug screen asks.
 
 use crate::{Camera, Layer, TEXELS};
-use town::{Bay, Furniture, Person, Stand, Thing, Town, V2};
+use town::{Bay, Furniture, Person, Stand, Thing, Town, V2, Way};
 
 /// What a ray met first.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -17,11 +17,20 @@ pub fn pick(town: &Town, camera: &Camera, [x, y]: [f32; 2], textures: &[u8]) -> 
     let ray = Ray::new(camera.eye, camera.ray(x, y));
     let mut best: Option<(f32, &Thing)> = None;
     let here = [ray.from[0], ray.from[2]];
-    let things = match town.room_around(ray.from) {
+    let own = town.room_around(ray.from);
+    let here_things = match own {
         Some(room) => &town.rooms[room].things,
         None => &town.things,
     };
-    for t in things {
+    // Through a door that stands open one sees what is on its other side.
+    let through = ray.through(town, own);
+    let (beyond, house) = match (through, own) {
+        (Some(room), None) => (&town.rooms[room].things[..], Some(town.rooms[room].house())),
+        (Some(room), Some(_)) => (&town.things[..], Some(town.rooms[room].house())),
+        (None, _) => (&[][..], None),
+    };
+    let things = here_things.iter().chain(beyond);
+    for t in things.filter(|t| Some(*t) != house) {
         let d = [t.x - ray.from[0], t.z - ray.from[2]];
         if !town.plan.in_reach(here, [t.x, t.z]) {
             continue;
@@ -118,6 +127,7 @@ pub struct Known {
 pub fn known(town: &Town, people: &[Person], camera: &Camera, textures: &[u8]) -> Vec<Known> {
     /// From how far away one can tell who somebody is, in metres.
     const FAR: f32 = 22.0;
+    let own = town.room_around(camera.eye);
     let mut all: Vec<Known> = people
         .iter()
         .filter_map(|p| {
@@ -138,6 +148,10 @@ pub fn known(town: &Town, people: &[Person], camera: &Camera, textures: &[u8]) -
                 Some(Hit::Thing(_, far)) => far < deep - 0.4,
                 Some(Hit::Ground(..)) | None => false,
             };
+            // Whoever is on the other side of a wall is in sight only through its door.
+            let room = town.room_at(p.at);
+            let ray = Ray::new(camera.eye, camera.ray(face[0], face[1]));
+            let hidden = hidden || room != own && ray.through(town, own).is_none();
             (!hidden).then_some(Known {
                 who,
                 head,
@@ -170,6 +184,24 @@ impl Ray {
 
     fn at(&self, far: f32) -> [f32; 3] {
         [0, 1, 2].map(|i| self.from[i] + self.way[i] * far)
+    }
+
+    /// The room of the house whose open door the ray goes through, from inside or from the street.
+    fn through(&self, town: &Town, own: Option<usize>) -> Option<usize> {
+        let mut doors = town.doors.iter();
+        let door = doors.find(|d| {
+            let side = usize::from(own.is_some());
+            let out = d.way == Way::House && d.passable() && own.is_none_or(|n| n == d.room);
+            let on = self.way[0] * d.into[0] + self.way[2] * d.into[1];
+            let far = -d.own(side, [self.from[0], self.from[2]])[1] / on;
+            let [x, y, z] = self.at(far);
+            let into = (on > 0.0) == own.is_none();
+            out && into
+                && far > 0.0
+                && y < d.high
+                && d.own(side, [x, z])[0].abs() < d.sides[side].half
+        });
+        door.map(|d| d.room)
     }
 
     fn meets(&self, t: &Thing, camera: &Camera, textures: &[u8]) -> Option<f32> {

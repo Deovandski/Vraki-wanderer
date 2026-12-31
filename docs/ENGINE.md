@@ -358,9 +358,11 @@ Five cities lie on more than one shore: Deltacross, Freeish, Sweetlake, Tastylea
 
 ## Behind the doors
 
-Every house that the Atlas names has a room behind its door, about 160 in all (`town/src/rooms.rs`). A room lies right where its house stands and is as large as its ground floor, so the map stays true. From the street the painters get the squares with the houses, and in a room only the room (`Scene::in_sight`). The door is a passage in each direction, and `Town::push_out` and `Town::holds` answer for the street or for the room, whichever one is in. When a door would open onto the wall of another house or into the water, it moves to another side, and a house with no free side stays shut.
+Every house that the Atlas names has a room behind its door, about 160 in all (`town/src/rooms.rs`). A room lies right where its house stands and is as large as its ground floor, so the map stays true. Between the two is a door that one opens by hand (`town/src/doors.rs`, and [decision 15](decisions/15-doors-are-opened-by-hand.md)). While it is shut, the painters get the squares of the street outside and only the room inside. While it stands open they get both, each with its own light (`Scene::in_sight`). `Town::push_out` and `Town::holds` answer for the street or for the room, whichever one is in. When a door would open onto the wall of another house or into the water, it moves to another side, and a house with no free side stays shut.
 
 What stands in a room goes by the kind and the name of the place: tables and a hearth in an inn, beds in a hostel, benches in a workshop, a long counter at a lender's. Whoever keeps it is behind the counter. A test walks from every door to its counter and out again.
+
+![The door of the Broken Beak Hotel, shut and open, the street from inside, and a door of the castle](pictures/doors.png)
 
 ![The rooms](pictures/rooms.png)
 
@@ -460,7 +462,7 @@ Where the Atlas says that fire lights the streets, in Gandew and Sundeath, torch
 
 Deovandski, 2026-12-30: "big winga" mode "puts the viewer on top of a big winga and allows them to float go up down", with "a bird flap animation", and "the player is seeing the world through me". B gets on and off, Space goes up and X down. On a touch screen three buttons do the same.
 
-It comes to nobody in a building: "make sure to not allow big winga inside of buildings" (Deovandski, 2026-12-30). `Wanderer::winga` refuses it in a room, in a mountain and under a roof that one walks under without a door (`Roofs::covered`), and the walk says "A Big Winga needs the open sky". Nor does it get in later: it flies over whatever stands there, and only somebody on foot goes through a door.
+It comes to nobody in a building: "make sure to not allow big winga inside of buildings" (Deovandski, 2026-12-30). `Wanderer::winga` refuses it in a room, in a mountain and under a roof that one walks under without a door (`Roofs::covered`), and the walk says "A Big Winga needs the open sky". Nor does it get in later: it flies over whatever stands there, and only somebody on foot opens a door and goes through it.
 
 - **Flying** is `walk/src/flight.rs`. A `Walker` with a `Flight` goes over a `Sky`, a trait like `Land`: whether there is air to fly in, how high what stands there is, and where one can get off. Whoever gets on goes up 4 metres at once and floats there. While it floats the bird keeps its way, so one can look around on its back, and it turns after its rider once it goes somewhere. It beats its wings hard to float and to climb, and hardly at all when it sinks or goes fast.
 - **How high everything is** comes from the triangles that are painted (`look/src/roofs.rs`), a square of the town at a time when one comes near. So nothing that one sees can be flown through, a new kind of thing needs no height of its own, and one can land on a roof.

@@ -104,9 +104,9 @@ impl Town {
             Some(n) => {
                 let room = &self.rooms[n];
                 let off = room.push_off(p, up, body);
-                off.or_else(|| room.push_out(p, body))
+                off.or_else(|| self.push_out_of_a_room(n, p, body))
             }
-            None => self.solids.near(p, body).find_map(|s| s.push_out(p, body)),
+            None => self.push_out_of_the_street(p, body),
         }
     }
 

@@ -72,6 +72,40 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
         }
     };
     let env = env_or;
+    // HOME_FLOOR opens the home that is the nearest, and looks into it from the street with 0, or into the floor with this
+    // number: from as far to its right and its back as ACROSS and ALONG say, -1 to 1, and TURN degrees away from its back.
+    let (mut town, mut x, mut z, mut yaw) = (town, x, z, yaw);
+    if let Ok(Ok(floor)) = std::env::var("HOME_FLOOR").map(|v| v.parse::<usize>()) {
+        let far = |t: &town::Thing| (t.x - x).hypot(t.z - z);
+        let homes = (0..town.things.len()).filter(|n| town.home_at(&town.things[*n]));
+        let home = homes.min_by(|a, b| far(&town.things[*a]).total_cmp(&far(&town.things[*b])));
+        let door = town.open_home(home.ok_or("no home is there")?);
+        let door = town.doors[door.ok_or("it doesn't open")?].clone();
+        town.open_all();
+        yaw = door.into[0].atan2(-door.into[1]) + env("TURN", 0.0).to_radians();
+        [x, z] = door.sides[0].at;
+        [x, z] = if floor == 0 {
+            let far = env("ALONG", -3.0);
+            [x + door.into[0] * far, z + door.into[1] * far]
+        } else {
+            let room = town.rooms.get(door.room + floor - 1);
+            let t = room.ok_or("it has fewer floors")?.floor();
+            let (into, right) = (door.into, [-door.into[1], door.into[0]]);
+            let half = |way: town::V2| {
+                let (s, c) = t.turn.sin_cos();
+                let [u, v] = [way[0] * c + way[1] * s, way[1] * c - way[0] * s];
+                (u * t.w / 2.0).hypot(v * t.d / 2.0)
+            };
+            let [a, b] = [
+                env("ACROSS", 0.0) * half(right),
+                env("ALONG", -0.8) * half(into),
+            ];
+            [
+                t.x + right[0] * a + into[0] * b,
+                t.z + right[1] * a + into[1] * b,
+            ]
+        };
+    }
     // OUTLINE names the file that `inspect pack` wrote of the land. Then the land is around the town, as in the walk.
     let land = match std::env::var("OUTLINE") {
         Ok(_) => Some(files.land()?),

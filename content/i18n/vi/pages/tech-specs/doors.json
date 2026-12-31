@@ -11,6 +11,10 @@
   "en": "Doors and rooms",
   "t": "Cửa và phòng"
  },
+ "10a9f558db71": {
+  "en": "A home is made when its door opens",
+  "t": "Một ngôi nhà được tạo ra khi cửa của nó mở"
+ },
  "1ab42946e80a": {
   "en": "While a door is shut, it is a wall, and only one side is painted. That costs nothing extra. While it is open, both sides are painted, the street in daylight and the room in the light of its lamps. Rain and snow stay outside.",
   "t": "Khi cửa đóng, nó là một bức tường và chỉ một phía được vẽ, nên không tốn thêm gì. Khi cửa mở, cả hai phía đều được vẽ, con phố trong ánh ban ngày và căn phòng trong ánh đèn của nó. Mưa và tuyết ở lại bên ngoài."
@@ -91,9 +95,13 @@
   "en": "The castles, the palace and the embassies are larger inside than a hole in a wall can show. Whoever opens one of their front doors stands behind it at once.",
   "t": "Các lâu đài, cung điện và đại sứ quán có bên trong rộng hơn mức một khoảng trống trên tường có thể cho thấy. Ai mở cửa chính của chúng sẽ đứng ngay phía sau cửa."
  },
- "e0703327e4ac": {
-  "en": "Which houses the Atlas names, and the inside views of the great buildings",
-  "t": "Những ngôi nhà mà Atlas có nêu tên, và cảnh bên trong của các tòa nhà lớn"
+ "e0e48e8d67d0": {
+  "en": "Which houses the Atlas names, how many floors each house has, and the inside views of the great buildings",
+  "t": "Atlas đặt tên cho những ngôi nhà nào, mỗi nhà có bao nhiêu tầng, và các góc nhìn bên trong những tòa nhà lớn"
+ },
+ "ed7f8f1eb0f3": {
+  "en": "Every other house is somebody’s home, and opens too. A city has thousands of homes, so the engine makes the rooms of one when somebody opens its door. That takes about two milliseconds, and the same house always has the same rooms. The kitchen is downstairs, and one climbs real stairs to the bedrooms.",
+  "t": "Mọi ngôi nhà khác đều là tổ ấm của ai đó, và cũng mở được. Một thành phố có hàng nghìn ngôi nhà như thế, nên engine chỉ tạo các phòng khi có người mở cửa. Việc đó mất khoảng hai mili giây, và cùng một ngôi nhà luôn có cùng những căn phòng. Bếp ở tầng dưới, và người ta leo cầu thang thật lên các phòng ngủ."
  },
  "ee7272e5ff49": {
   "en": "with a key, a click or a tap",

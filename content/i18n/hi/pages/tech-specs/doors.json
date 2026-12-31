@@ -11,6 +11,10 @@
   "en": "Doors and rooms",
   "t": "दरवाज़े और कमरे"
  },
+ "10a9f558db71": {
+  "en": "A home is made when its door opens",
+  "t": "घर तब बनता है जब उसका दरवाज़ा खुलता है"
+ },
  "1ab42946e80a": {
   "en": "While a door is shut, it is a wall, and only one side is painted. That costs nothing extra. While it is open, both sides are painted, the street in daylight and the room in the light of its lamps. Rain and snow stay outside.",
   "t": "जब तक दरवाज़ा बंद है, वह एक दीवार है, और सिर्फ़ एक तरफ़ बनाई जाती है। इसमें कुछ अतिरिक्त नहीं लगता। खुला हो तो दोनों तरफ़ बनती हैं, सड़क दिन की रोशनी में और कमरा अपने लैंपों की रोशनी में। बारिश और बर्फ़ बाहर ही रहती हैं।"
@@ -91,9 +95,13 @@
   "en": "The castles, the palace and the embassies are larger inside than a hole in a wall can show. Whoever opens one of their front doors stands behind it at once.",
   "t": "क़िले, महल और दूतावास अंदर से इतने बड़े हैं कि दीवार के एक छेद से नहीं दिखाए जा सकते। उनका कोई सामने का दरवाज़ा खोलते ही आप उसके अंदर खड़े होते हैं।"
  },
- "e0703327e4ac": {
-  "en": "Which houses the Atlas names, and the inside views of the great buildings",
-  "t": "Atlas किन घरों को नाम देता है, और बड़ी इमारतों के अंदर के दृश्य"
+ "e0e48e8d67d0": {
+  "en": "Which houses the Atlas names, how many floors each house has, and the inside views of the great buildings",
+  "t": "Atlas किन घरों को नाम देता है, हर घर में कितनी मंज़िलें हैं, और बड़ी इमारतों के अंदर के दृश्य"
+ },
+ "ed7f8f1eb0f3": {
+  "en": "Every other house is somebody’s home, and opens too. A city has thousands of homes, so the engine makes the rooms of one when somebody opens its door. That takes about two milliseconds, and the same house always has the same rooms. The kitchen is downstairs, and one climbs real stairs to the bedrooms.",
+  "t": "बाकी हर मकान किसी का घर है, और वह भी खुलता है। एक शहर में हज़ारों घर होते हैं, इसलिए इंजन किसी घर के कमरे तब बनाता है जब कोई उसका दरवाज़ा खोलता है। इसमें लगभग दो मिलीसेकंड लगते हैं, और एक ही घर में हमेशा वही कमरे होते हैं। रसोई नीचे है, और असली सीढ़ियाँ चढ़कर सोने के कमरों तक जाते हैं।"
  },
  "ee7272e5ff49": {
   "en": "with a key, a click or a tap",

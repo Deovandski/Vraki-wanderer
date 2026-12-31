@@ -54,6 +54,8 @@ impl Solid {
             // Its front is narrower than its back.
             Stand::Seats => oblong(t.w * 0.77, t.d),
             Stand::Slab { .. } | Stand::Flight { .. } => None,
+            // The steps and the railings are their room's: `homes.rs`.
+            Stand::Storey(_) | Stand::Steps { .. } | Stand::Railing { .. } => None,
             // The bodies of a fitting are its room's: `told::stand`.
             Stand::Face(_) | Stand::Fitting { .. } => None,
             Stand::Panel(_, Bay::Lintel) | Stand::Furniture(Furniture::Rug) => None,

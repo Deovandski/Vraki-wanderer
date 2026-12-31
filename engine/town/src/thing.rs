@@ -1,6 +1,7 @@
 //! What stands in a town.
 
 use crate::Piece;
+use crate::homes::Floor;
 use atlas::{Origin, Part};
 use std::borrow::Cow;
 
@@ -334,6 +335,20 @@ pub enum Stand {
         finish: Finish,
         /// The side its door is on, as in [`Building`].
         door: u8,
+    },
+    /// One floor of a home: its walls, its floor and its ceiling.
+    Storey(Floor),
+    /// The stairs up from one floor of a home, with their foot in front.
+    Steps {
+        /// Are they at the wall on the right? Their railing is on the other side.
+        right: bool,
+    },
+    /// The railing around the hole in a home's floor.
+    Railing {
+        /// Are the stairs at the wall on the right?
+        right: bool,
+        /// Is there a railing before the hole too? Not where the next stairs begin.
+        front: bool,
     },
     /// Something in a room.
     Furniture(Furniture),

@@ -335,6 +335,13 @@ impl GlPainter {
         Ok(())
     }
 
+    /// Something in a square of the first town isn't as it was.
+    pub fn unmake(&mut self, square: Square) {
+        if let Some(piece) = self.towns[0].pieces.remove(&square) {
+            piece.delete(&self.gl);
+        }
+    }
+
     /// The ground of one of the two towns, over all of the picture.
     fn plane(&mut self, town: usize, scene: &Scene, camera: &Camera, how: f32) {
         let gl = &self.gl;

@@ -24,3 +24,4 @@ One file for each choice that shapes the engine: what was asked, what was weighe
 | [18](18-one-ride-over-land-and-water.md) | One ride goes over land and water | Deovandski |
 | [19](19-what-one-hears.md) | The engine says what one hears, and most sounds are made in code | Claude |
 | [20](20-the-atlass-dice-say-who-is-on-the-road.md) | The Atlas's dice say who is on the road | Claude |
+| [21](21-a-home-is-made-when-its-door-opens.md) | A home is made when its door opens | Claude |

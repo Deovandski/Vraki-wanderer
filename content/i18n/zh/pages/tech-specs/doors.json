@@ -11,6 +11,10 @@
   "en": "Doors and rooms",
   "t": "门与房间"
  },
+ "10a9f558db71": {
+  "en": "A home is made when its door opens",
+  "t": "家在门打开时生成"
+ },
  "1ab42946e80a": {
   "en": "While a door is shut, it is a wall, and only one side is painted. That costs nothing extra. While it is open, both sides are painted, the street in daylight and the room in the light of its lamps. Rain and snow stay outside.",
   "t": "门关着时就是一面墙，只画一侧，不多费任何力气。门开着时，两侧都画出来，街道在日光下，房间在自己的灯光里。雨和雪留在外面。"
@@ -91,9 +95,13 @@
   "en": "The castles, the palace and the embassies are larger inside than a hole in a wall can show. Whoever opens one of their front doors stands behind it at once.",
   "t": "城堡、宫殿和大使馆的内部，比墙上一个洞口能展示的要大。谁打开它们的正门，就会立刻站到门后。"
  },
- "e0703327e4ac": {
-  "en": "Which houses the Atlas names, and the inside views of the great buildings",
-  "t": "Atlas 命名了哪些房屋，以及那些宏伟建筑的内部视图"
+ "e0e48e8d67d0": {
+  "en": "Which houses the Atlas names, how many floors each house has, and the inside views of the great buildings",
+  "t": "Atlas 为哪些房屋命名、每座房屋有几层，以及大型建筑的内部视图"
+ },
+ "ed7f8f1eb0f3": {
+  "en": "Every other house is somebody’s home, and opens too. A city has thousands of homes, so the engine makes the rooms of one when somebody opens its door. That takes about two milliseconds, and the same house always has the same rooms. The kitchen is downstairs, and one climbs real stairs to the bedrooms.",
+  "t": "其他每一座房屋都是某个人的家，也都能打开。一座城市有成千上万个家，所以引擎在有人开门时才生成里面的房间。这大约需要两毫秒，而同一座房屋里的房间永远相同。厨房在楼下，人们沿着真正的楼梯走到楼上的卧室。"
  },
  "ee7272e5ff49": {
   "en": "with a key, a click or a tap",

@@ -233,6 +233,7 @@ pub(crate) fn open(r: &mut Raising<'_>, taken: usize) -> Option<Room> {
         ..spur
     };
     Some(Room {
+        outside: None,
         id,
         name,
         kind: "lookout".into(),

@@ -11,6 +11,10 @@
   "en": "Doors and rooms",
   "t": "الأبواب والغرف"
  },
+ "10a9f558db71": {
+  "en": "A home is made when its door opens",
+  "t": "يُصنع المسكن عندما يُفتح بابه"
+ },
  "1ab42946e80a": {
   "en": "While a door is shut, it is a wall, and only one side is painted. That costs nothing extra. While it is open, both sides are painted, the street in daylight and the room in the light of its lamps. Rain and snow stay outside.",
   "t": "ما دام الباب مغلقًا فهو جدار، ولا يُرسم إلا جانب واحد، وهذا لا يكلّف شيئًا إضافيًا. وحين يُفتح يُرسم الجانبان، الشارع في ضوء النهار والغرفة في ضوء مصابيحها. ويبقى المطر والثلج في الخارج."
@@ -91,9 +95,13 @@
   "en": "The castles, the palace and the embassies are larger inside than a hole in a wall can show. Whoever opens one of their front doors stands behind it at once.",
   "t": "القلاع والقصر والسفارات أكبر من الداخل مما يمكن أن تُظهره فتحة في جدار. من يفتح أحد أبوابها الأمامية يجد نفسه خلفه في الحال."
  },
- "e0703327e4ac": {
-  "en": "Which houses the Atlas names, and the inside views of the great buildings",
-  "t": "البيوت التي يسمّيها الأطلس، والمشاهد الداخلية للمباني الكبرى"
+ "e0e48e8d67d0": {
+  "en": "Which houses the Atlas names, how many floors each house has, and the inside views of the great buildings",
+  "t": "أي البيوت يسمّيها الأطلس، وكم طابقًا في كل بيت، والمناظر الداخلية للمباني الكبيرة"
+ },
+ "ed7f8f1eb0f3": {
+  "en": "Every other house is somebody’s home, and opens too. A city has thousands of homes, so the engine makes the rooms of one when somebody opens its door. That takes about two milliseconds, and the same house always has the same rooms. The kitchen is downstairs, and one climbs real stairs to the bedrooms.",
+  "t": "كل بيت آخر هو مسكن لأحدهم، ويُفتح أيضًا. في المدينة آلاف المساكن، لذلك يصنع المحرك غرف المسكن عندما يفتح أحدهم بابه. يستغرق ذلك نحو ميلي ثانيتين، وللبيت نفسه دائمًا الغرف نفسها. المطبخ في الأسفل، ويصعد المرء درجًا حقيقيًا إلى غرف النوم."
  },
  "ee7272e5ff49": {
   "en": "with a key, a click or a tap",

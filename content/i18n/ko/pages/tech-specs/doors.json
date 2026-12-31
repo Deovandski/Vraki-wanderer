@@ -11,6 +11,10 @@
   "en": "Doors and rooms",
   "t": "문과 방"
  },
+ "10a9f558db71": {
+  "en": "A home is made when its door opens",
+  "t": "집은 문이 열릴 때 만들어진다"
+ },
  "1ab42946e80a": {
   "en": "While a door is shut, it is a wall, and only one side is painted. That costs nothing extra. While it is open, both sides are painted, the street in daylight and the room in the light of its lamps. Rain and snow stay outside.",
   "t": "문이 닫혀 있는 동안에는 벽과 같아서 한쪽만 그립니다. 그래서 따로 드는 힘이 없습니다. 열려 있는 동안에는 양쪽을 모두 그립니다. 거리는 햇빛 속에, 방은 등불 속에 있습니다. 비와 눈은 밖에 머뭅니다."
@@ -91,9 +95,13 @@
   "en": "The castles, the palace and the embassies are larger inside than a hole in a wall can show. Whoever opens one of their front doors stands behind it at once.",
   "t": "성과 궁과 대사관의 안은 벽에 난 구멍으로 보여 줄 수 있는 것보다 넓습니다. 그 정문을 여는 사람은 곧바로 문 안쪽에 서게 됩니다."
  },
- "e0703327e4ac": {
-  "en": "Which houses the Atlas names, and the inside views of the great buildings",
-  "t": "Atlas가 이름 붙인 집들과 큰 건물의 내부 모습"
+ "e0e48e8d67d0": {
+  "en": "Which houses the Atlas names, how many floors each house has, and the inside views of the great buildings",
+  "t": "Atlas가 이름 붙인 집, 집마다 몇 층인지, 그리고 큰 건물들의 내부 모습"
+ },
+ "ed7f8f1eb0f3": {
+  "en": "Every other house is somebody’s home, and opens too. A city has thousands of homes, so the engine makes the rooms of one when somebody opens its door. That takes about two milliseconds, and the same house always has the same rooms. The kitchen is downstairs, and one climbs real stairs to the bedrooms.",
+  "t": "다른 모든 집은 누군가의 보금자리이며, 역시 열립니다. 한 도시에는 그런 집이 수천 채 있어서, 엔진은 누군가 문을 열 때 그 집의 방들을 만듭니다. 약 2밀리초가 걸리고, 같은 집에는 언제나 같은 방이 있습니다. 부엌은 아래층에 있고, 진짜 계단을 올라 침실로 갑니다."
  },
  "ee7272e5ff49": {
   "en": "with a key, a click or a tap",

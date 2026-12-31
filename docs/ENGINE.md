@@ -405,17 +405,30 @@ What stands in a room goes by the kind and the name of the place: tables and a h
 
 ![The door of the Broken Beak Hotel, shut and open, the street from inside, and a door of the castle](pictures/doors.png)
 
-An icon before every door that is near says whether one can go in: "Can you add a overlay in front of doors that shows if it is enterable or not?" (Deovandski, 2026-12-31). It is the same open door with an arrow either way, with a red X over it where one can't, and he picked it out of two. `look/src/doorways.rs` finds the doors. Every door that is painted in the street or in the room around the eyes counts, whatever thing it belongs to, and so does every door with a model of its own. One can go in by those of `Town::doors` and by those with a `Passage` right before them. The homes, the balconies of the castle and the doors that the Atlas calls `shut` get the X, and an open door gets nothing. A new kind of door needs its layer in `is_door` and its thing in `has_doors`. `inspect/src/doorways.rs` stands before every way in of every town and asks whether its icon is right.
+An icon before every door that is near says whether one can go in: "Can you add a overlay in front of doors that shows if it is enterable or not?" (Deovandski, 2026-12-31). It is the same open door with an arrow either way, with a red X over it where one can't, and he picked it out of two. `look/src/doorways.rs` finds the doors. Every door that is painted in the street or in the room around the eyes counts, whatever thing it belongs to, and so does every door with a model of its own. One can go in by those of `Town::doors` and by those with a `Passage` right before them. The balconies of the castle, the doors that the Atlas calls `shut` and the few homes that don't open get the X, and an open door gets nothing. A new kind of door needs its layer in `is_door` and its thing in `has_doors`. `inspect/src/doorways.rs` stands before every way in of every town and asks whether its icon is right.
 
 The page draws the icons over the picture, so both painters have the same (`src/scripts/walk/doorways.ts`). They come up between 14 and 10 metres, four at most, and grow for whoever is within 4 metres. Nobody sees one from a Big Winga. The two pictures are `src/assets/door-open.png` and `door-shut.png`, 16 by 16 dots.
 
-![A shop that one can go into beside a home that one can't, and the gallery of Sanbi Castle with the door to a balcony](pictures/door-icons.png)
+![Three homes that one can go into, and the gallery of Sanbi Castle with the door to a balcony](pictures/door-icons.png)
 
 ![The rooms](pictures/rooms.png)
 
 Inns and hostels have stairs in the corner behind the hearth, up to where the guests sleep (`town/src/guests.rs`): a corridor with a room behind every window in an inn, and one long room full of beds in a hostel. That floor lies beside the town like every floor over the ground, west of it, and `Town::really_at` still says which house one is in. A test climbs all of these stairs and walks to every bed.
 
 ![Upstairs](pictures/upstairs.png)
+
+## At home
+
+Every other house is somebody's home, and opens as well (`town/src/homes.rs`). There are about 109,000 of them in all towns, so none has rooms before somebody opens its door: `Town::open_home` makes them then, in about two milliseconds, and [decision 21](decisions/21-a-home-is-made-when-its-door-opens.md) says why. Chance from the spot of the house picks what stands where, so a home is the same on every visit.
+
+- **Downstairs** are the kitchen and the parlor in one: a brick stove and a sink as in the homes of volume 3, a table, a couch, books. A home with a single floor has its beds there too.
+- **The stairs** are climbed step by step. The hole over them shows the next floor, and a railing goes around it up there.
+- **Upstairs** are bedrooms with a doorway each, and an attic under the roof when there are more than two floors.
+- **Wall to wall:** a side with a neighbour right behind it has no windows. Where two houses stand in each other, each has its rooms in what is left of it (`Town::within`).
+
+A home stays shut where its door opens into a wall or water, where less than 3.4 metres of it are left, or where it stands on posts: 453 in all. `inspect/src/homes.rs` opens 60 homes of every town, climbs all their stairs and walks to every bed. To paint one: `HOME_FLOOR=1 inspect picture atlas sanbi home.png 60 120 0` takes the home nearest to that spot, 0 is its door from the street and 2 its next floor.
+
+![A home's open door, two kitchens, a bed, the way to the stairs, and an attic](pictures/homes.png)
 
 ## Up the lighthouses
 

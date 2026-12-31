@@ -576,6 +576,31 @@ assert.equal(w.winga(), 'no sky', 'nor in a house');
 assert.match(w.debug(), /a (room|counter|table|stool|shelf|hearth|person)|the ground/);
 w.go(0.1, 0, 0, Math.PI, false);
 console.log(`cocona-island: walked into ${inn[1]}`);
+// A home has no name, and nothing behind its door before somebody opens it. One finds one by going along a street of Sanbi.
+w.open(world('drafts/layouts/sanbi.json'), world('views/sanbi.json'), undefined, () => 0);
+const named = w.spots().trimEnd().split('\n').map((l) => l.split('\t'));
+const isHome = (): boolean => w.door() === 'open' && w.use_door() && w.debug().includes('a home, furnished');
+let home = false;
+search: for (const [id] of named) {
+  if (!w.visit(id)) continue;
+  const [x, z] = w.at();
+  for (let dx = -40; dx <= 40; dx += 2) {
+    for (let k = 0; k < 4; k++) {
+      w.stand(x + dx, z, (k * Math.PI) / 2);
+      if ((home = isHome())) break search;
+    }
+  }
+}
+assert.ok(home, 'a home opens');
+assert.equal(w.door(), 'shut');
+for (let n = 0; n < 10; n++) w.go(0.1, 0, 0, 0, false);
+w.paint();
+for (let n = 0; n < 100 && !indoors(); n++) w.go(0.05, 1, 0, 0, false);
+assert.ok(indoors(), `one can walk into a home, at ${w.at().join(' ')}`);
+w.paint();
+assert.equal(w.winga(), 'no sky', 'no Big Winga in a home');
+console.log(`sanbi: walked into a home at ${w.at().slice(0, 2).map(Math.round).join(', ')}`);
+w.open(world('drafts/layouts/cocona-island.json'), world('views/cocona-island.json'), undefined, () => 0);
 const hour = Number(w.time().slice(0, 2));
 w.pass(3);
 assert.equal(Number(w.time().slice(0, 2)), (hour + 3) % 24);

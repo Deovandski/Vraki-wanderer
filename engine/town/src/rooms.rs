@@ -29,7 +29,7 @@ const BAY: f32 = 3.0;
 /// How much of its bay a door is, across and up. The textures of the walls have the frame around it.
 const HOLE: [f32; 2] = [12.0 / 32.0, 24.0 / 32.0];
 /// How near to the wall one comes before a door, with room to spare.
-const LINE: f32 = 0.75;
+pub(crate) const LINE: f32 = 0.75;
 /// How wide a way to the door stays free.
 const FREE: f32 = 0.9;
 
@@ -65,6 +65,8 @@ pub struct Room {
     pub(crate) solids: Solids,
     /// The walls from outside.
     pub(crate) house: Thing,
+    /// The whole house, when another one stands in a part of it and the room is only the rest.
+    pub(crate) outside: Option<Thing>,
 }
 
 /// What a room is for.
@@ -123,24 +125,24 @@ impl Use {
 }
 
 /// A room as one sees it from its door: `b` along the wall with the door and `a` into the room, in metres.
-struct Frame {
+pub(crate) struct Frame {
     /// The middle of the wall with the door.
-    front: V2,
+    pub front: V2,
     /// Into the room, and along its front wall.
-    into: V2,
-    along: V2,
+    pub into: V2,
+    pub along: V2,
     /// Half as wide as the room is, and how deep it is.
-    half: f32,
-    deep: f32,
+    pub half: f32,
+    pub deep: f32,
     /// Where the door is along the front wall.
-    door: f32,
+    pub door: f32,
     /// How wide the bay is that it is in.
-    bay: f32,
+    pub bay: f32,
 }
 
 impl Frame {
     /// The frame of a house, by the side and the bay its door is in (`Mesh::building` in the look crate).
-    fn of(house: &Thing, side: u8) -> Frame {
+    pub fn of(house: &Thing, side: u8) -> Frame {
         let (s, c) = house.turn.sin_cos();
         let own = |u: f32, v: f32| [house.x + u * c - v * s, house.z + u * s + v * c];
         let way = |u: f32, v: f32| [u * c - v * s, u * s + v * c];
@@ -164,13 +166,22 @@ impl Frame {
         }
     }
 
-    fn at(&self, b: f32, a: f32) -> V2 {
+    pub fn at(&self, b: f32, a: f32) -> V2 {
         [0, 1].map(|i| self.front[i] + self.along[i] * b + self.into[i] * a)
     }
 
     /// Which way one looks who looks into the room, clockwise from north.
-    fn yaw(&self) -> f32 {
+    pub fn yaw(&self) -> f32 {
         self.into[0].atan2(-self.into[1])
+    }
+
+    /// Half as wide as its door is, and how high every one is.
+    pub fn hole(&self) -> f32 {
+        self.bay * HOLE[0] / 2.0
+    }
+
+    pub fn high() -> f32 {
+        BAY * HOLE[1]
     }
 }
 
@@ -392,7 +403,7 @@ pub(crate) fn open(r: &mut Raising<'_>, spots: &[Mark]) -> Vec<Room> {
         let yaw = frame.yaw();
         let side = |deep: f32, stand: f32, yaw: f32| DoorSide {
             at: before(deep),
-            half: frame.bay * HOLE[0] / 2.0,
+            half: frame.hole(),
             stand: (before(stand), yaw),
         };
         r.doors.push(Door {
@@ -404,7 +415,7 @@ pub(crate) fn open(r: &mut Raising<'_>, spots: &[Mark]) -> Vec<Room> {
                 side(WALL, LINE + 0.9, yaw),
             ],
             into: frame.into,
-            high: BAY * HOLE[1],
+            high: Frame::high(),
             open: 0.0,
             to: 0.0,
             source,
@@ -425,6 +436,7 @@ pub(crate) fn open(r: &mut Raising<'_>, spots: &[Mark]) -> Vec<Room> {
             up: None,
             round: false,
             house,
+            outside: None,
         });
         if let Some((foot, right)) = stairs {
             let below = Below {
@@ -622,7 +634,7 @@ impl Room {
 
     /// The house or the tower that it is in, as it stands in the street.
     pub fn house(&self) -> &Thing {
-        &self.house
+        self.outside.as_ref().unwrap_or(&self.house)
     }
 }
 

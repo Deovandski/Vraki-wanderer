@@ -163,6 +163,11 @@ impl Soft {
         }
     }
 
+    /// Something in a square of the first town isn't as it was.
+    pub fn unmake(&mut self, square: Square) {
+        self.squares[0].remove(&square);
+    }
+
     /// Paints squares of one of the two towns.
     fn squares(
         &mut self,

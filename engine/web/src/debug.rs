@@ -193,7 +193,8 @@ fn looked_at(town: &Town, hit: Hit) -> Vec<Line> {
                 Stand::LiftShaft => "the shaft of the elevators".into(),
                 Stand::Lift => "an elevator".into(),
                 Stand::Ferry => "a boat".into(),
-                Stand::Room { .. } => "a room".into(),
+                Stand::Room { .. } | Stand::Storey(_) => "a room".into(),
+                Stand::Steps { .. } | Stand::Railing { .. } => "stairs".into(),
                 Stand::Slab { .. } | Stand::Face(_) => "a floor".into(),
                 Stand::Wall(_) => "a wall".into(),
                 Stand::Fitting { model, .. } => format!(

@@ -11,6 +11,10 @@
   "en": "Doors and rooms",
   "t": "Porte e stanze"
  },
+ "10a9f558db71": {
+  "en": "A home is made when its door opens",
+  "t": "Un’abitazione viene creata quando si apre la sua porta"
+ },
  "1ab42946e80a": {
   "en": "While a door is shut, it is a wall, and only one side is painted. That costs nothing extra. While it is open, both sides are painted, the street in daylight and the room in the light of its lamps. Rain and snow stay outside.",
   "t": "Finché una porta è chiusa, è un muro, e se ne dipinge un solo lato. Questo non costa nulla in più. Quando è aperta, si dipingono entrambi i lati: la strada alla luce del giorno e la stanza alla luce delle sue lampade. La pioggia e la neve restano fuori."
@@ -91,9 +95,13 @@
   "en": "The castles, the palace and the embassies are larger inside than a hole in a wall can show. Whoever opens one of their front doors stands behind it at once.",
   "t": "I castelli, il palazzo e le ambasciate sono più grandi all'interno di quanto possa mostrare un'apertura in un muro. Chi apre una delle loro porte principali si ritrova subito dall'altra parte."
  },
- "e0703327e4ac": {
-  "en": "Which houses the Atlas names, and the inside views of the great buildings",
-  "t": "Quali case nomina l'Atlas, e le viste interne dei grandi edifici"
+ "e0e48e8d67d0": {
+  "en": "Which houses the Atlas names, how many floors each house has, and the inside views of the great buildings",
+  "t": "Quali case l’Atlas nomina, quanti piani ha ogni casa e le viste interne dei grandi edifici"
+ },
+ "ed7f8f1eb0f3": {
+  "en": "Every other house is somebody’s home, and opens too. A city has thousands of homes, so the engine makes the rooms of one when somebody opens its door. That takes about two milliseconds, and the same house always has the same rooms. The kitchen is downstairs, and one climbs real stairs to the bedrooms.",
+  "t": "Ogni altra casa è l’abitazione di qualcuno e si apre anch’essa. Una città ne ha migliaia, perciò il motore crea le stanze di una casa quando qualcuno ne apre la porta. Ci vogliono circa due millisecondi, e la stessa casa ha sempre le stesse stanze. La cucina è al piano di sotto, e si sale per vere scale fino alle camere da letto."
  },
  "ee7272e5ff49": {
   "en": "with a key, a click or a tap",

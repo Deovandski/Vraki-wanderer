@@ -11,6 +11,10 @@
   "en": "Doors and rooms",
   "t": "Portes et pièces"
  },
+ "10a9f558db71": {
+  "en": "A home is made when its door opens",
+  "t": "Un foyer est créé quand sa porte s’ouvre"
+ },
  "1ab42946e80a": {
   "en": "While a door is shut, it is a wall, and only one side is painted. That costs nothing extra. While it is open, both sides are painted, the street in daylight and the room in the light of its lamps. Rain and snow stay outside.",
   "t": "Tant qu’une porte est fermée, c’est un mur, et un seul côté est peint. Cela ne coûte rien de plus. Quand elle est ouverte, les deux côtés sont peints, la rue à la lumière du jour et la pièce à la lumière de ses lampes. La pluie et la neige restent dehors."
@@ -91,9 +95,13 @@
   "en": "The castles, the palace and the embassies are larger inside than a hole in a wall can show. Whoever opens one of their front doors stands behind it at once.",
   "t": "Les châteaux, le palais et les ambassades sont plus grands à l’intérieur que ce que peut montrer un trou dans un mur. Qui ouvre l’une de leurs portes d’entrée se retrouve aussitôt derrière."
  },
- "e0703327e4ac": {
-  "en": "Which houses the Atlas names, and the inside views of the great buildings",
-  "t": "Les maisons que l’Atlas nomme, et les vues intérieures des grands bâtiments"
+ "e0e48e8d67d0": {
+  "en": "Which houses the Atlas names, how many floors each house has, and the inside views of the great buildings",
+  "t": "Quelles maisons l’Atlas nomme, combien d’étages a chaque maison, et les vues intérieures des grands bâtiments"
+ },
+ "ed7f8f1eb0f3": {
+  "en": "Every other house is somebody’s home, and opens too. A city has thousands of homes, so the engine makes the rooms of one when somebody opens its door. That takes about two milliseconds, and the same house always has the same rooms. The kitchen is downstairs, and one climbs real stairs to the bedrooms.",
+  "t": "Toutes les autres maisons sont le foyer de quelqu’un et s’ouvrent aussi. Une ville en compte des milliers, alors le moteur ne crée les pièces que lorsque quelqu’un ouvre la porte. Cela prend environ deux millisecondes, et la même maison a toujours les mêmes pièces. La cuisine est en bas, et l’on monte un vrai escalier jusqu’aux chambres."
  },
  "ee7272e5ff49": {
   "en": "with a key, a click or a tap",

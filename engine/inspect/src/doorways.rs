@@ -86,7 +86,7 @@ fn one_can_go_in_wherever_the_icon_says_so() {
 }
 
 #[test]
-fn a_home_has_an_x_and_so_has_a_shut_door_of_a_tower() {
+fn only_a_blocked_home_and_a_shut_door_of_a_tower_have_an_x() {
     let textures = textures();
     let town = files().raise("sanbi").unwrap();
     let mut homes = [0, 0];
@@ -109,11 +109,16 @@ fn a_home_has_an_x_and_so_has_a_shut_door_of_a_tower() {
         let at = [t.x + out[0] * half / 2.0, t.z + out[1] * half / 2.0];
         let seen = before(&town, at, out.map(|v| -v), 3.5, &textures);
         let own = seen.iter().filter(|d| d.far < 4.2 && d.at[0].abs() < 0.6);
+        let opens = town.home_at(t);
         for d in own {
+            assert_eq!(d.goes, opens, "the house at {}, {}", t.x, t.z);
             homes[usize::from(d.goes)] += 1;
         }
     }
-    assert!(homes[0] > 1000 && homes[1] < homes[0] / 100, "{homes:?}");
+    assert!(
+        homes[1] > 1000 && homes[0] < homes[1] / 50 && homes[0] > 0,
+        "{homes:?}"
+    );
 
     // "shut": true, says the Atlas of both doors on a landing.
     let landing = town

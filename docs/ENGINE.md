@@ -495,7 +495,7 @@ N goes to the middle of the next season. To look at one season whatever the day 
 - **Calls take turns** (`calls.rs`): in every five seconds one Winga or one bird calls, or nobody. So two never call at once, and there is quiet between them. In a street of Sanbi that makes about 9 calls a minute, and more in the woods. Before, it was 55, which was too much for Deovandski.
 - **Nothing is thrown by the clock.** Which bird calls in which second goes by the name of the town and that second, as everything that moves here ([decision 4](decisions/04-names-not-dice.md)).
 
-All 32 files are 798 KB, and nobody loads one before hearing it. `npm run sounds` makes them again. L turns the sound off, and the menu has the volume.
+All 32 files are 812 KB, and nobody loads one before hearing it. `npm run sounds` makes them again. L turns the sound off, and the menu has the volume.
 
 [Decision 19](decisions/19-what-one-hears.md) says why most of it is made in code.
 

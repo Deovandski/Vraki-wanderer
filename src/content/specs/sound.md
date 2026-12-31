@@ -20,7 +20,7 @@ sheet:
 why:
   - { what: "Footsteps, Wingas, eguas and water", because: "Deovandski asked for them on 2026-12-31, with “Brazilian Amazon birds chirps like Bentivi”." }
   - { what: "Only sounds that are free to use, also commercially", because: "Deovandski, 2026-12-31: “ensure I can get free commercial license. If we need to display license it's okay for me.”" }
-  - { what: "Most of them are made in code", because: "Many bird recordings may not be used commercially. Rain, waves and fire are hard to make in code, so those three are recordings." }
+  - { what: "Most of them are made in code", because: "Many bird recordings may not be used commercially. Water, rain and fire sound wrong when code makes them, so those are recordings." }
 decisions: [4, 19]
 see: { page: "sounds/", name: "Every sound, with its author" }
 ---

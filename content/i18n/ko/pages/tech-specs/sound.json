@@ -79,6 +79,10 @@
   "en": "feet, wagons, Wingas, water, fires, doors",
   "t": "발소리, 마차, 윙가, 물, 불, 문"
  },
+ "b42224d0a626": {
+  "en": "Many bird recordings may not be used commercially. Water, rain and fire sound wrong when code makes them, so those are recordings.",
+  "t": "새 녹음 가운데 많은 것은 상업적으로 쓸 수 없습니다. 물과 비와 불은 코드로 만들면 어색하게 들려서, 이 소리들은 녹음입니다."
+ },
  "c2c2e0a09174": {
   "en": "The hour and the weather change it",
   "t": "시간과 날씨에 따라 달라집니다"
@@ -94,10 +98,6 @@
  "d02de8b29aa8": {
   "en": "about 14 times a second",
   "t": "1초에 약 14번"
- },
- "d708a121f11c": {
-  "en": "Many bird recordings may not be used commercially. Rain, waves and fire are hard to make in code, so those three are recordings.",
-  "t": "새 녹음 가운데 많은 것은 상업적으로 쓸 수 없습니다. 비와 파도와 불은 코드로 만들기 어려워서, 이 셋은 녹음입니다."
  },
  "e606a7a01c5c": {
   "en": "The key L turns the sound off, and the menu has the volume.",

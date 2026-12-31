@@ -142,7 +142,8 @@ pub(crate) async fn join(r: &mut Raising<'_>, spots: &mut [Mark]) -> Vec<Mark> {
     let parts = Parts::of(&r.ground).await;
     pause().await;
     let g = &r.ground;
-    // Where somebody could want to go: the named spots, the ways out by land, and the streets.
+    // Where somebody could want to go: the named spots, the ways out by land, the landings of the big boats, and the
+    // streets.
     let layout = r.layout;
     let roads = layout.exits.iter().filter(|e| e.kind != "boat");
     let roads = roads.map(|e| r.plan.ground(e.at));
@@ -151,6 +152,7 @@ pub(crate) async fn join(r: &mut Raising<'_>, spots: &mut [Mark]) -> Vec<Mark> {
         let near = |p: V2| parts.near(g, p);
         let mut all: Vec<u32> = spots.iter().filter_map(|s| near(s.at)).collect();
         all.extend(roads.filter_map(near));
+        all.extend(r.landings().filter_map(near));
         all.extend(streets.filter_map(|s| near(s.line[s.line.len() / 2])));
         all.sort_unstable();
         all.dedup();

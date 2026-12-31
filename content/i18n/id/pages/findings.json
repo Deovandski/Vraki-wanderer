@@ -27,6 +27,10 @@
   "en": "The map has no metres, so the engine can’t tell how large the place is. One can’t walk there until it has some.",
   "t": "Petanya tidak memuat meter, jadi mesin tidak tahu seberapa besar tempat itu. Orang belum bisa berjalan di sana sampai skalanya ada."
  },
+ "4ca9aad1a972": {
+  "en": "The first place has a road to the second, and the second has none back. A lane that only joins the road between two cities isn’t counted.",
+  "t": "Tempat pertama punya jalan ke tempat kedua, dan tempat kedua tidak punya jalan kembali. Lorong yang hanya bergabung dengan jalan di antara dua kota tidak dihitung."
+ },
  "59c26bbe923f": {
   "en": "Other houses or water are on all four sides, so the house stays shut.",
   "t": "Keempat sisinya berupa rumah lain atau air, jadi rumah itu tetap tertutup."
@@ -58,10 +62,6 @@
  "908f29f23377": {
   "en": "The map puts the building where the water is. The walk leaves it there, so you can see it.",
   "t": "Peta menaruh bangunan itu di tempat yang berair. Vraki Wanderer membiarkannya di sana, supaya Anda bisa melihatnya."
- },
- "99f9d2947371": {
-  "en": "The first place has a road to the second, and the second has none back. Many are lanes from a village to a city, so this may be just how you want it.",
-  "t": "Tempat pertama punya jalan ke tempat kedua, dan tempat kedua tidak punya jalan kembali. Banyak di antaranya lorong dari desa ke kota, jadi mungkin memang begitu yang Anda inginkan."
  },
  "a0f8abe6ab33": {
   "en": "The building stands on a cliff and no road, lane or stairs lead to it. The walk lays a small path of its own, so you can get there anyway.",

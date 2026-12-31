@@ -5,13 +5,14 @@
 
 use crate::check::every;
 use crate::files::Files;
+use crate::unread::withhold;
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::Path;
 use std::process::Command;
 
 /// What is copied: a folder of the Atlas, and which files in it.
-const WANTED: [(&str, Which); 13] = [
+const WANTED: [(&str, Which); 14] = [
     (
         "models",
         Which::Named(&["houses.json", "creatures.json", "kinds.json"]),
@@ -20,7 +21,12 @@ const WANTED: [(&str, Which); 13] = [
     ("models/made", Which::Ending(".glb")),
     (
         "models/made",
-        Which::Named(&["index.json", "street-lamps.json", "folk.json"]),
+        Which::Named(&[
+            "index.json",
+            "street-lamps.json",
+            "folk.json",
+            "roster.json",
+        ]),
     ),
     ("models/places", Which::Ending(".json")),
     ("drafts/layouts", Which::Ending(".json")),
@@ -28,6 +34,7 @@ const WANTED: [(&str, Which); 13] = [
         "drafts",
         Which::Named(&["scenery.json", "pixel.json", "sides.json"]),
     ),
+    ("people/profiles", Which::Ending(".json")),
     ("daylight", Which::Named(&["daylight.json"])),
     // The examples are what this engine's own version of the steps is held to.
     (
@@ -150,6 +157,7 @@ fn collect(folder: &Path) -> Result<Copies, String> {
             }
         }
     }
+    withhold(&mut out)?;
     Ok(out)
 }
 

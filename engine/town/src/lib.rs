@@ -76,7 +76,7 @@ pub use check::{Finding, Flaw, check};
 pub use crossings::{BOAT, Boat, WAGONS};
 pub use dice::Dice;
 pub use falls::PIECE as CLIFF_PIECE;
-pub use folk::{Build, Guise, PAINTS};
+pub use folk::{Build, Dye, Garment, Guise, Outfit, PAINTS};
 pub use furniture::{Kind as FurnitureKind, Piece};
 pub use geometry::V2;
 pub use ground::{Ground, Kind};

@@ -1,4 +1,8 @@
 {
+ "00040bab8a78": {
+  "en": "Work",
+  "t": "Arbeit"
+ },
  "00b7051632fd": {
   "en": "Share this page",
   "t": "Diese Seite teilen"
@@ -7,9 +11,29 @@
   "en": "Stairs down to %",
   "t": "Treppe hinunter: %"
  },
+ "040f06fd7740": {
+  "en": "content",
+  "t": "zufrieden"
+ },
+ "043a3f84cd00": {
+  "en": "Street cleaner",
+  "t": "Straßenreinigung"
+ },
+ "049901e0b612": {
+  "en": "vengeful",
+  "t": "rachsüchtig"
+ },
+ "055b9a4cd714": {
+  "en": "humble",
+  "t": "bescheiden"
+ },
  "0569968210e0": {
   "en": "% days",
   "t": "% Tage"
+ },
+ "0646d81881a2": {
+  "en": "On the street",
+  "t": "Lebt auf der Straße"
  },
  "069a4f426ead": {
   "en": "Drunk Step Bar",
@@ -19,9 +43,21 @@
   "en": "Same Hour Inn",
   "t": "Gasthaus Gleiche Stunde"
  },
+ "06d4da32e397": {
+  "en": "forgiving",
+  "t": "nachsichtig"
+ },
+ "06d9b46880ca": {
+  "en": "stubborn",
+  "t": "stur"
+ },
  "0719b738063c": {
   "en": "Ungady's factory",
   "t": "Ungadys Fabrik"
+ },
+ "0793b775d4fa": {
+  "en": "greedy",
+  "t": "gierig"
  },
  "0858047f1a06": {
   "en": "Write to the Atlas",
@@ -39,6 +75,10 @@
   "en": "Previous photo",
   "t": "Vorheriges Foto"
  },
+ "09d1158c4a7b": {
+  "en": "Diener",
+  "t": "Leichenhalle"
+ },
  "09e83df7010b": {
   "en": "Main door",
   "t": "Haupttor"
@@ -47,13 +87,33 @@
   "en": "Elevator to %",
   "t": "Aufzug nach %"
  },
+ "0b4b5ba7a870": {
+  "en": "gullible",
+  "t": "leichtgläubig"
+ },
  "0bf69fd28269": {
   "en": "Down from the beds: %",
   "t": "Von den Betten hinunter: %"
  },
+ "0d2564b23f03": {
+  "en": "Perfumer",
+  "t": "Parfümherstellung"
+ },
  "0d5cc7a695a9": {
   "en": "Combat School",
   "t": "Kampfschule"
+ },
+ "0f4d4213d6d9": {
+  "en": "proud",
+  "t": "stolz"
+ },
+ "0f7753941a45": {
+  "en": "Innkeeper",
+  "t": "Gastwirtschaft"
+ },
+ "1078cf414b26": {
+  "en": "lazy",
+  "t": "faul"
  },
  "123efa6f7762": {
   "en": "To-go restaurant",
@@ -67,13 +127,25 @@
   "en": "Workshop",
   "t": "Werkstatt"
  },
+ "147847d73ee8": {
+  "en": "Hunter",
+  "t": "Jagd"
+ },
  "14e766384812": {
   "en": "Raising the town…",
   "t": "Die Stadt wird aufgebaut…"
  },
+ "150ad3b8cb38": {
+  "en": "Travelling merchant",
+  "t": "Fahrender Handel"
+ },
  "15c61d430df1": {
   "en": "You’re using the installed app.",
   "t": "Du nutzt die installierte App."
+ },
+ "15e0e04f84b2": {
+  "en": "Elevator hand",
+  "t": "Bedienung der Aufzüge"
  },
  "17c91a5dc28a": {
   "en": "Fishmonger",
@@ -107,6 +179,10 @@
   "en": "Glowing Harbor Inn",
   "t": "Gasthaus Leuchtender Hafen"
  },
+ "224dde66bb79": {
+  "en": "hardworking",
+  "t": "fleißig"
+ },
  "22fb76e46f64": {
   "en": "Travel",
   "t": "Reisen"
@@ -115,6 +191,22 @@
   "en": "Shaved Bagarisa",
   "t": "Der Rasierte Bagarisa"
  },
+ "243a2dc48e1f": {
+  "en": "Darfaries",
+  "t": "Darfaries"
+ },
+ "26d8adce8cfa": {
+  "en": "Paper crafter",
+  "t": "Papierherstellung"
+ },
+ "26e333cd3a31": {
+  "en": "Waste manager",
+  "t": "Abfallwirtschaft"
+ },
+ "276c59d61c74": {
+  "en": "Construction worker",
+  "t": "Bauarbeit"
+ },
  "27a20898595d": {
   "en": "Inside %",
   "t": "In %"
@@ -122,6 +214,10 @@
  "287412197565": {
   "en": "Redtree Processing Center",
   "t": "Redtree-Verarbeitungszentrum"
+ },
+ "29a73f35968b": {
+  "en": "Ore smelter",
+  "t": "Erzschmelze"
  },
  "2c204edc595f": {
   "en": "Camping store",
@@ -135,9 +231,17 @@
   "en": "Spent Sapphire Hotel",
   "t": "Hotel Verprasster Sapphire"
  },
+ "30b1b0fd7395": {
+  "en": "Aquamarine adventurer",
+  "t": "Abenteuer (Aquamarine)"
+ },
  "31b05e0c12ab": {
   "en": "Debug screen <kbd class=\"with-keys\">F3</kbd>",
   "t": "Debug-Bildschirm <kbd class=\"with-keys\">F3</kbd>"
+ },
+ "32ed08835c99": {
+  "en": "Lumberjack",
+  "t": "Holzfällerei"
  },
  "34987d6f9d5f": {
   "en": "Nari Extraction Coordination Office",
@@ -187,6 +291,14 @@
   "en": "Tailor",
   "t": "Schneider"
  },
+ "424fa43965bd": {
+  "en": "cold",
+  "t": "kühl"
+ },
+ "443c7114ac67": {
+  "en": "Wooly herder manager",
+  "t": "Leitung der Wooly-Hirten"
+ },
  "451876f70268": {
   "en": "The Stamped Form Inn",
   "t": "Gasthaus Zum Gestempelten Formular"
@@ -203,9 +315,21 @@
   "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/Vraki-wanderer/#privacy\">Privacy</a>.",
   "t": "Mit KI-Unterstützung aus den Originalen des Autors erstellt: <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/AI-DISCLOSURE.md\">KI-Offenlegung</a>. <a href=\"/Vraki-wanderer/#privacy\">Datenschutz</a>."
  },
+ "4afaaa009357": {
+  "en": "Local merchant",
+  "t": "Handel vor Ort"
+ },
+ "4b003d9bc44c": {
+  "en": "Nari gel maker",
+  "t": "Herstellung von Nari-Gel"
+ },
  "4c9c67fc6d7b": {
   "en": "Trail",
   "t": "Pfad"
+ },
+ "4d41730456f2": {
+  "en": "down-to-earth",
+  "t": "bodenständig"
  },
  "4e06b21f91e7": {
   "en": "Full screen <kbd class=\"with-keys\">Enter</kbd>",
@@ -227,6 +351,10 @@
   "en": "The spots are saved as a file.",
   "t": "Die Stellen sind als Datei gespeichert."
  },
+ "53861851a146": {
+  "en": "honest",
+  "t": "ehrlich"
+ },
  "5442e2b64fa0": {
   "en": "GitHub",
   "t": "GitHub"
@@ -247,6 +375,10 @@
   "en": "Market",
   "t": "Markt"
  },
+ "56eae83c07b6": {
+  "en": "Salt maker",
+  "t": "Salzgewinnung"
+ },
  "5701b5f6feaa": {
   "en": "Gate",
   "t": "Tor"
@@ -262,6 +394,10 @@
  "5882f3a4f137": {
   "en": "Sanbi Fish Oil Extractor",
   "t": "Fischölpresse von Sanbi"
+ },
+ "59e7e507c185": {
+  "en": "Ore miner",
+  "t": "Erzbergbau"
  },
  "5a0e1818803b": {
   "en": "Gateway",
@@ -319,13 +455,49 @@
   "en": "Warm Ash Hostel",
   "t": "Herberge Warme Asche"
  },
+ "6643dce8e4d3": {
+  "en": "Race",
+  "t": "Volk"
+ },
+ "66e81e8b3465": {
+  "en": "Fish dryer",
+  "t": "Fischtrocknerei"
+ },
  "6734128fe076": {
   "en": "Mud Hole Hostel",
   "t": "Herberge Schlammloch"
  },
+ "68ad5b4ed0bd": {
+  "en": "loyal",
+  "t": "treu"
+ },
  "6b1a64839b70": {
   "en": "Halfway Inn",
   "t": "Gasthaus Auf Halbem Weg"
+ },
+ "6b927bbea293": {
+  "en": "Small farm owner",
+  "t": "Eigener kleiner Hof"
+ },
+ "6bffbe6c6f07": {
+  "en": "Embassy clerk",
+  "t": "Schreibstube der Botschaft"
+ },
+ "6c7a310c265a": {
+  "en": "discreet",
+  "t": "verschwiegen"
+ },
+ "6c964e497e38": {
+  "en": "Medium farm owner",
+  "t": "Eigener mittelgroßer Hof"
+ },
+ "6cad85d7f7dc": {
+  "en": "Healer",
+  "t": "Heilkunst"
+ },
+ "6e46e6413363": {
+  "en": "Pearl adventurer",
+  "t": "Abenteuer (Pearl)"
  },
  "6fe15b203e41": {
   "en": "Swap the Atlas's picture and the engine's ground",
@@ -335,6 +507,10 @@
   "en": "Home",
   "t": "Zuhause"
  },
+ "721060d3a17e": {
+  "en": "gossip",
+  "t": "klatschhaft"
+ },
  "721f96629429": {
   "en": "Map <kbd class=\"with-keys\">M</kbd>",
   "t": "Karte <kbd class=\"with-keys\">M</kbd>"
@@ -342,6 +518,10 @@
  "7270d1c0a255": {
   "en": "The Biggest Catch",
   "t": "Der Größte Fang"
+ },
+ "744943d2425b": {
+  "en": "Miller",
+  "t": "Müllerei"
  },
  "74a1104c5c84": {
   "en": "Hive View Hotel",
@@ -371,6 +551,14 @@
   "en": "Kept here",
   "t": "Hier gemerkt"
  },
+ "7c02325d59c3": {
+  "en": "Boat repairer",
+  "t": "Bootsreparatur"
+ },
+ "7c41bee11e41": {
+  "en": "careful",
+  "t": "vorsichtig"
+ },
  "7d688f632cc2": {
   "en": "Miirin's Cookery",
   "t": "Miirins Garküche"
@@ -382,6 +570,10 @@
  "7e3bbeee9821": {
   "en": "The Wood People Picker",
   "t": "Der Wood People Picker"
+ },
+ "7ef6c8883562": {
+  "en": "Finger cake baker",
+  "t": "Finger-Cake-Bäckerei"
  },
  "804dc8bcd04a": {
   "en": "Write to the walk",
@@ -395,13 +587,25 @@
   "en": "Great Hunter Hotel",
   "t": "Hotel Großer Jäger"
  },
+ "812b84ec0b97": {
+  "en": "Maid",
+  "t": "Hausdienst"
+ },
  "815a95ad450d": {
   "en": "What you see, with a mark around the thing in the middle",
   "t": "Was du siehst, mit einer Markierung um das Ding in der Mitte"
  },
+ "81b444533ae8": {
+  "en": "Fruit and herb dryer",
+  "t": "Trocknen von Obst und Kräutern"
+ },
  "82689f5214d6": {
   "en": "Paper and ink maker",
   "t": "Papier- und Tintenmacher"
+ },
+ "830fc458c04d": {
+  "en": "Boatman",
+  "t": "Bootsfahrten"
  },
  "8353be3510a0": {
   "en": "Fixed Price Hostel",
@@ -410,6 +614,10 @@
  "850f3d8d0c38": {
   "en": "Lender",
   "t": "Geldverleiher"
+ },
+ "86009f1efd28": {
+  "en": "Glassmaker",
+  "t": "Glasmacherei"
  },
  "8857213d8350": {
   "en": "Travel <kbd class=\"with-keys\">F</kbd>",
@@ -427,9 +635,17 @@
   "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT license</a>.",
   "t": "Gemacht von <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code unter der <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT-Lizenz</a>."
  },
+ "8a8de46f15c8": {
+  "en": "easily led",
+  "t": "leicht beeinflussbar"
+ },
  "8afe72f08c3d": {
   "en": "The novels’ pictures",
   "t": "Die Bilder der Romane"
+ },
+ "8b2e03a72a77": {
+  "en": "sly",
+  "t": "schlau"
  },
  "8b6300d965ca": {
   "en": "The Corkscrew &amp; Shovel",
@@ -467,6 +683,14 @@
   "en": "Ride a Big Winga <kbd class=\"with-keys\">B</kbd>",
   "t": "Einen Big Winga reiten <kbd class=\"with-keys\">B</kbd>"
  },
+ "8ec029c6336f": {
+  "en": "Construction manager",
+  "t": "Bauleitung"
+ },
+ "8f137ffa75bc": {
+  "en": "Artisan tailor",
+  "t": "Maßschneiderei"
+ },
  "8f26c6520d61": {
   "en": "Loading",
   "t": "Wird geladen"
@@ -474,6 +698,10 @@
  "8f625382acaa": {
   "en": "Landmark",
   "t": "Wahrzeichen"
+ },
+ "8fff6f6b73dc": {
+  "en": "Artisan cheesemaker",
+  "t": "Feinkäserei"
  },
  "90c41721e9d2": {
   "en": "Out to the terrace: %",
@@ -491,9 +719,21 @@
   "en": "Out of the mountain",
   "t": "Aus dem Berg hinaus"
  },
+ "92e2f13e7df3": {
+  "en": "cowardly",
+  "t": "feige"
+ },
+ "931308947502": {
+  "en": "gloomy",
+  "t": "trübsinnig"
+ },
  "93d57f40c99a": {
   "en": "In from the terrace: %",
   "t": "Von der Terrasse hinein: %"
+ },
+ "9401050c9957": {
+  "en": "Artisan blacksmith",
+  "t": "Kunstschmiede"
  },
  "95d33a8ea114": {
   "en": "Historian/Teaching School",
@@ -503,9 +743,17 @@
   "en": "Two-Handed Bowl Inn",
   "t": "Gasthaus Zweihändige Schüssel"
  },
+ "975d0a4654ff": {
+  "en": "Stable hand manager",
+  "t": "Leitung der Ställe"
+ },
  "97c8e68b446f": {
   "en": "The Atlas doesn't know yet where this is. Travel to the place you think it is.",
   "t": "Der Atlas weiß noch nicht, wo das ist. Reise an den Ort, an dem du es vermutest."
+ },
+ "99e01bcf76fb": {
+  "en": "Moneylender",
+  "t": "Geldverleih"
  },
  "9af00c62c396": {
   "en": "OutBalls",
@@ -531,6 +779,10 @@
   "en": "Boiling Ramen Inn",
   "t": "Gasthaus Kochende Ramen"
  },
+ "9fc1aa648fa1": {
+  "en": "brave",
+  "t": "mutig"
+ },
  "a1a357330356": {
   "en": "Tailoring School",
   "t": "Schneiderschule"
@@ -543,6 +795,10 @@
   "en": "Cocona Inn",
   "t": "Gasthaus Cocona"
  },
+ "a31a61e94f37": {
+  "en": "clever",
+  "t": "klug"
+ },
  "a32b206dcfe6": {
   "en": "The signs in the walk are written in the Vraki typeface, © 2024 Deovandski Skibinski Junior.",
   "t": "Die Schilder im Spaziergang sind in der Vraki-Schrift geschrieben, © 2024 Deovandski Skibinski Junior."
@@ -550,6 +806,10 @@
  "a3ae0cc20090": {
   "en": "Half-Cruros",
   "t": "Half-Cruros"
+ },
+ "a3e9d1b2e1bb": {
+  "en": "Quarryman",
+  "t": "Steinbruch"
  },
  "a40ce03445ed": {
   "en": "Cheesemaker",
@@ -583,6 +843,10 @@
   "en": "Longing for Sun Hotel",
   "t": "Hotel Sehnsucht nach Sonne"
  },
+ "a996e6d271b1": {
+  "en": "Ink crafter",
+  "t": "Tintenherstellung"
+ },
  "aa650b563b5d": {
   "en": "Soul Energy School",
   "t": "Schule der Seelenenergie"
@@ -591,6 +855,10 @@
   "en": "Fish Gut Hostel",
   "t": "Herberge Fischdarm"
  },
+ "ac21a4765ce8": {
+  "en": "Accountant",
+  "t": "Buchhaltung"
+ },
  "ac3df5f617dc": {
   "en": "Broken Beak Hotel",
   "t": "Hotel Gebrochener Schnabel"
@@ -598,6 +866,10 @@
  "aceca78e9f11": {
   "en": "Baker",
   "t": "Bäcker"
+ },
+ "aced4e518a92": {
+  "en": "fickle",
+  "t": "wankelmütig"
  },
  "ad5d75607ae2": {
   "en": "One moment…",
@@ -619,6 +891,10 @@
   "en": "Lazy Morning Hotel",
   "t": "Hotel Fauler Morgen"
  },
+ "b0b7c5f49126": {
+  "en": "Wooly herder",
+  "t": "Hüten von Woolys"
+ },
  "b0cbdba7340d": {
   "en": "Door: %",
   "t": "Tür: %"
@@ -626,6 +902,10 @@
  "b0e11c035f6d": {
   "en": "Inn",
   "t": "Gasthaus"
+ },
+ "b1b0b8de8a62": {
+  "en": "patient",
+  "t": "geduldig"
  },
  "b362225987df": {
   "en": "Old Bert's Bar",
@@ -651,6 +931,10 @@
   "en": "Pathway Hostel",
   "t": "Herberge am Pfad"
  },
+ "b6182062037b": {
+  "en": "Egua rider",
+  "t": "Egua-Reiten"
+ },
  "b6fd57b43c2c": {
   "en": "Where would one stand to see what a picture shows? Pick one, walk to the spot, look the same way and keep it. The list says what happens in volumes 1 to 3.",
   "t": "Wo müsste man stehen, um zu sehen, was ein Bild zeigt? Wähl eins aus, geh zu der Stelle, schau in dieselbe Richtung und merk sie dir. Die Liste verrät, was in Band 1 bis 3 passiert."
@@ -663,9 +947,17 @@
   "en": "Buna's Fishery",
   "t": "Bunas Fischerei"
  },
+ "b895567878cf": {
+  "en": "Large farm owner",
+  "t": "Eigener großer Hof"
+ },
  "b8c84be02b51": {
   "en": "Damp Blanket Hostel",
   "t": "Herberge Feuchte Decke"
+ },
+ "b8ed474e5e70": {
+  "en": "ambitious",
+  "t": "ehrgeizig"
  },
  "b900c1e34202": {
   "en": "You are here",
@@ -678,6 +970,14 @@
  "b9e2dd27765b": {
   "en": "It could not be fetched. Is there a connection?",
   "t": "Das ließ sich nicht laden. Besteht eine Verbindung?"
+ },
+ "ba54c879f0cb": {
+  "en": "Amethyst adventurer",
+  "t": "Abenteuer (Amethyst)"
+ },
+ "ba9a209577ca": {
+  "en": "FoodShare carrier",
+  "t": "Essen-Teilen-Transport"
  },
  "bad034722d1e": {
   "en": "Butcher",
@@ -711,9 +1011,25 @@
   "en": "Up to the top: %",
   "t": "Nach oben: %"
  },
+ "bd9916c5183d": {
+  "en": "Wozefaries",
+  "t": "Wozefaries"
+ },
+ "be0b0bab5584": {
+  "en": "Courier",
+  "t": "Botendienst"
+ },
  "bf218730a9e9": {
   "en": "Couldn’t share it here. The address is {url}",
   "t": "Teilen geht hier nicht. Die Adresse ist {url}"
+ },
+ "bfc28e7c9e09": {
+  "en": "Winga tamer",
+  "t": "Zähmen von Wingas"
+ },
+ "c0e3b918c774": {
+  "en": "superstitious",
+  "t": "abergläubisch"
  },
  "c0e851221827": {
   "en": "The days follow the Atlas's roads and boats, a circle a day. Where no road is drawn, they are a guess in a straight line.",
@@ -775,9 +1091,21 @@
   "en": "Volume %",
   "t": "Band %"
  },
+ "ca0ac5acc47e": {
+  "en": "Stable hand",
+  "t": "Stallarbeit"
+ },
  "ca9b7e7e1f0d": {
   "en": "Findings",
   "t": "Fundstücke"
+ },
+ "cc39950b13a6": {
+  "en": "Fisherman",
+  "t": "Fischerei"
+ },
+ "cc7050355ecd": {
+  "en": "The Atlas made this person up for the town. The novels don't mention them.",
+  "t": "Der Atlas hat diese Person für die Stadt erfunden. In den Romanen kommt sie nicht vor."
  },
  "ccd62e5d37a0": {
   "en": "To install it, open this page in Chrome, Edge or Samsung Internet. On iPhone or iPad: Share, then Add to Home Screen.",
@@ -807,6 +1135,10 @@
   "en": "The novels’ pictures <kbd class=\"with-keys\">V</kbd>",
   "t": "Die Bilder der Romane <kbd class=\"with-keys\">V</kbd>"
  },
+ "d20d57c1b7d0": {
+  "en": "Laying flat",
+  "t": "Lässt es ruhig angehen"
+ },
  "d29f9d420fd0": {
   "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
   "t": "Warte kurz<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>"
@@ -827,6 +1159,10 @@
   "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
   "t": "Auf iPhone oder iPad: Tippe auf Teilen, dann auf Zum Home-Bildschirm."
  },
+ "d83fc386ba33": {
+  "en": "warm",
+  "t": "warmherzig"
+ },
  "d8d7d7ef035a": {
   "en": "The picture is saved as a file. Drag it into the issue.",
   "t": "Das Bild ist als Datei gespeichert. Zieh es in das Issue."
@@ -835,9 +1171,17 @@
   "en": "Stable",
   "t": "Stall"
  },
+ "d9b8535f0b7a": {
+  "en": "reckless",
+  "t": "leichtsinnig"
+ },
  "da1d658f2dc6": {
   "en": "Storm-Proof Hotel",
   "t": "Hotel Sturmfest"
+ },
+ "da33ddcb584a": {
+  "en": "Teacher",
+  "t": "Unterricht"
  },
  "da56f94abdfd": {
   "en": "Back to the walk <kbd class=\"with-keys\">Esc</kbd>",
@@ -846,6 +1190,10 @@
  "dc8745ba30be": {
   "en": "House",
   "t": "Haus"
+ },
+ "de24a2eb3bf3": {
+  "en": "Cook",
+  "t": "Küche"
  },
  "de5e04489960": {
   "en": "Trader",
@@ -883,6 +1231,10 @@
   "en": "Accounting School",
   "t": "Buchhaltungsschule"
  },
+ "e31663b107b9": {
+  "en": "Human",
+  "t": "Mensch"
+ },
  "e355c3aade18": {
   "en": "WhiteLeaf Hotel/Tavern",
   "t": "Hotel/Taverne Weißblatt"
@@ -895,6 +1247,10 @@
   "en": "Nobody has written anything about them yet.",
   "t": "Über diese Person hat noch niemand etwas geschrieben."
  },
+ "e5c4e470299e": {
+  "en": "Farmer",
+  "t": "Landwirtschaft"
+ },
  "e5f79aa13bd5": {
   "en": "Install app",
   "t": "App installieren"
@@ -902,6 +1258,10 @@
  "e60d5f3af653": {
   "en": "This place could not be opened. Try again, or go to another one.",
   "t": "Dieser Ort ließ sich nicht öffnen. Versuch es noch einmal oder geh an einen anderen."
+ },
+ "e86b4785d14f": {
+  "en": "cheerful",
+  "t": "fröhlich"
  },
  "e8b5cbf904f4": {
   "en": "Dock",
@@ -927,6 +1287,10 @@
   "en": "Good Mood Inn",
   "t": "Gasthaus Gute Laune"
  },
+ "ee9946c82d4a": {
+  "en": "Character",
+  "t": "Charakter"
+ },
  "ef58de4ff02e": {
   "en": "Boat",
   "t": "Boot"
@@ -943,6 +1307,10 @@
   "en": "Wrong Feet Hostel",
   "t": "Herberge Falsche Füße"
  },
+ "f61d47f96d93": {
+  "en": "Road maintainer",
+  "t": "Straßeninstandhaltung"
+ },
  "f69572fee87a": {
   "en": "On the Atlas",
   "t": "Im Atlas"
@@ -958,6 +1326,14 @@
  "f99d8be996c9": {
   "en": "Pier",
   "t": "Seebrücke"
+ },
+ "fa4fe5be9ef6": {
+  "en": "Bard",
+  "t": "Bardenkunst"
+ },
+ "faef7a2a9da5": {
+  "en": "quick-tempered",
+  "t": "aufbrausend"
  },
  "fb0449e88a8c": {
   "en": "Spots kept here: %",
@@ -991,9 +1367,17 @@
   "en": "Next photo",
   "t": "Nächstes Foto"
  },
+ "feb97d0e31b0": {
+  "en": "generous",
+  "t": "großzügig"
+ },
  "fed493153278": {
   "en": "New Name Inn",
   "t": "Gasthaus Neuer Name"
+ },
+ "ff9f1ff32120": {
+  "en": "Age",
+  "t": "Alter"
  },
  "ffe724e363a3": {
   "en": "Animal Part Extraction Facility",

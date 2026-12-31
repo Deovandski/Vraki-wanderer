@@ -416,23 +416,31 @@ N goes to the middle of the next season. To look at one season whatever the day 
 
 Nobody in the street is stored. Everybody has a name (their street and a number), and `Town::people` works out from it and from the seconds gone by where they are, so the same second always finds the same people in the same places. Only those within 160 metres are worked out. Few are out at night. The painters get them as one more mesh, made anew for every picture (`Mesh::of_people`), and everything else stays in its squares.
 
-Their coats, hair and skin are the colours of the Atlas's `creatures.ts`. How many there are, and the fost lamps along the streets of every city but Sanbi (`town/src/lamps.rs`), are this engine's own rules, and the debug screen says so of a lamp. In Freeish and New Freeish the lights are old Soul Wood trees with one of the Trunk People in each, as the World Lore says of Freeish.
+How many there are, and the fost lamps along the streets of every city but Sanbi (`town/src/lamps.rs`), are this engine's own rules, and the debug screen says so of a lamp. In Freeish and New Freeish the lights are old Soul Wood trees with one of the Trunk People in each, as the World Lore says of Freeish.
 
 ### Races and guards
 
 ![Sanbi's guards at the castle's gate, a pack of Tolerideme's, Freeish's guards, Forway's at the palace, Wozefaries in Flatland, and a Darfaries behind the counter of an inn](pictures/races-and-guards.png)
 
-Who lives where is the Atlas's, in `models/made/folk.json`: how many of a hundred are of each race, how tall a woman and a man of it are, which colours of skin, hair, eyes and clothes they have, and its 13 models of them. `town/src/folk.rs` gives everybody their race and their looks by their name, as all else about them, so nobody changes between two visits. Humans have no model there. They keep this engine's flat figure, at the height that the Atlas says.
+Who lives where is the Atlas's, in `models/made/folk.json`: how many of a hundred are of each race, how tall a woman and a man of it are, which colours of skin, hair, eyes and clothes they have, and its models of them. `town/src/folk.rs` gives everybody their race and their looks by their name, as all else about them, so nobody changes between two visits.
 
 **Guards.** The Atlas says which kinds a place has, how many of them live there, how many go together, and at which gates, doors and roads some of them stand. "Cities uses Forway guards", and "within the region of a kingdom, you can see sometimes guards of the kingdom outside the main kingdom city as well" (Deovandski, 2026-12-30). So a kingdom's patrol comes by in its other towns now and then: `Town::rounds` works out from the day, in steps of three hours, whether one is there. `town/src/guards.rs` holds what is this engine's: a third of a place's guards are on duty at once, those who stand nowhere walk its wide streets, and a group goes two abreast.
 
-**The models.** `look/src/bodies.rs` makes them walk. The Atlas says where a model bends (hips, knees, shoulders, elbows, a tail) and which of its paints is whose. The feet decide how high the whole body is, so nobody sinks into the street. Sorefaries fly, about a metre up. A light model has about 900 triangles, and a market can have a hundred people in sight, so one is whole within 13 metres only. Up to 45 metres it is a few boxes for each limb, and beyond that a few boxes for the whole of it, all made from the model itself.
+**The models.** `look/src/bodies.rs` makes them walk. The Atlas says where a model bends (hips, knees, shoulders, elbows, a tail) and which of its paints is whose. The feet decide how high the whole body is, so nobody sinks into the street. Sorefaries fly, about a metre up. A light model has about 900 triangles, and a market can have a hundred people in sight, so one is whole within 13 metres only. Up to 45 metres it is a few boxes for each limb, and beyond that a few boxes for the whole of it, all made from the model itself. A light model has no eyes, so `atlas/src/faces.rs` takes the eyes, brows and mouths out of the full one when the files are packed: 45 bodies share a few faces.
 
-Only the models that a place needs are fetched, after the town itself. Until they are there, everybody is a human.
+Only the models that a place needs are fetched, after the town itself. Until they are there, everybody is this engine's own flat figure.
 
-**Whom one knows by name.** Deovandski, 2026-12-30: "Allow the player to see those names and click to interact to see their profile." The Atlas says who they are, and `town/src/named.rs` stands them where it has them: at a spot of a room, beside the door of an inn or a guild, or, when nobody wrote that down, in a street of their town that is always the same. `look::known` says who of them is in sight from 22 metres on, and `src/scripts/walk/names.ts` writes their names over their heads. A click, a tap or the I key opens what is known about them. What happens in the novels stays closed until somebody opens it.
+### Humans, and whom one knows by name
 
-The Atlas has none of them yet. `Someone` in `atlas/src/folk.rs` and `src/scripts/walk/profiles.ts` are the words that this engine would read them by, and the two places to change when the Atlas has its own.
+![Tolerideme's market, a Pharaoh of Sundeath, a Darfaries of Gandew, a face in Flatland, the queen in her office, Laura before the White Bell, Forway's market, and Akemi in Blood](pictures/people.png)
+
+**What they wear.** "Dressed according to the region, plus taking into account who they are", and "fat humans included too ( a lot in Tolerideme)" (Deovandski, 2026-12-30). The Atlas dresses everybody of its World Lore and up to 30 people of each town: a body, hair, a hat, a beard, an apron, a tool, and a colour for each (`models/made/roster.json`). A crowd is many more, so whoever goes about without a name wears what one of those 30 wears, with skin, hair, eyes and clothes of their own out of the Atlas's colours. How many of them are fat is the Atlas's number for the town. A tool stays upright while the arm swings, and whoever stands at a counter has left theirs at home.
+
+**Whom one knows by name.** Deovandski, 2026-12-30: "Allow the player to see those names and click to interact to see their profile." The Atlas says who they are, and `town/src/named.rs` stands them where it has them: at a spot of a room, beside the door of an inn or a guild, or, when nobody wrote that down, in a street of their town that is always the same. The hours and the days are the Atlas's too: the king is in his office by day and in the living room in the evening. `look::known` says who of them is in sight from 22 metres on, and `src/scripts/walk/names.ts` writes the names of those of the World Lore over their heads. Of whom the Atlas made up, one learns the name by looking at them. A click, a tap or the I key opens what is known about them. What happens in the novels stays closed until somebody opens it.
+
+**The profiles** are the words of husbandoutworld.com, in every language that it has, out of `people/profiles/` of the Atlas. Volume 4 isn't out, so `inspect/src/unread.rs` leaves out what they say about it, in every language, before the files come to this repository. When it is out, the number there is the one thing to change.
+
+The walk goes by today's day and the year 1100, and the Atlas has its people as they are in 1039. So only the month and the day count for who is where.
 
 ### Lamps
 

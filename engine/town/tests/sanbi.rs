@@ -29,6 +29,7 @@ fn country() -> Country {
         shops: Shops::read("shops", &read("shops/shops.json")).unwrap(),
         rows: Rows::read("rows", &read("models/made/street-lamps.json")).unwrap(),
         folk: atlas::Folk::read("folk", &read("models/made/folk.json")).unwrap(),
+        roster: atlas::Roster::read("roster", &read("models/made/roster.json")).unwrap(),
         creatures: Creatures::read("creatures", &read("models/creatures.json")).unwrap(),
         things: ["sanbi", "sanbi-castle-1", "sanbi-castle-2"]
             .map(things)
@@ -544,49 +545,83 @@ fn the_castle_has_the_furniture_of_the_atlas() {
     }
 }
 
-/// Somebody with a name stands where the Atlas has them, looks as it says, and is there when it says. Nobody of it is on
-/// the Atlas: these four are made up for this test.
+/// Somebody with a name stands where the Atlas has them, looks as it says, and is there when it says.
 #[test]
 fn one_finds_somebody_by_name() {
-    let mut country = country();
-    country.folk.named = serde_json::from_value(serde_json::json!([
-        {"id": "ann", "name": "Ann Example", "place": "sanbi", "view": "sanbi-castle-1", "room": "parlor",
-         "at": [540, 240], "faces": 90, "race": "darfaries", "man": false, "tall": 1.5, "colours": {"hair": "ff0000"}},
-        {"id": "bob", "name": "Bob Example", "place": "sanbi", "near": "sanbi-sanbi-embassy", "hours": [22, 4]},
-        {"id": "cid", "name": "Cid Example", "place": "sanbi"},
-        {"id": "dee", "name": "Dee Example", "place": "forway"}
-    ]))
-    .unwrap();
-    let town = sanbi(&read("drafts/layouts/sanbi.json"), &country);
-    let names: Vec<&str> = town.named.iter().map(|n| n.name.as_str()).collect();
-    assert_eq!(names, ["Ann Example", "Bob Example", "Cid Example"]);
-    let find = |at: V2, far: f32, seconds: f64, hour: f32, who: u16| {
-        let all = town.people(at, far, seconds, hour);
-        all.into_iter().find(|p| p.build.who == Some(who))
+    let country = country();
+    let mut town = sanbi(&read("drafts/layouts/sanbi.json"), &country);
+    // Where somebody is on a day: the view and the room.
+    let room = |town: &Town, id: &str, hour: f32| {
+        let (p, room) = town.find(id, 0.0, hour)?;
+        assert_eq!(room, town.room_at(p.at));
+        assert!(
+            town.push_out(p.at, 0.2).is_none(),
+            "{id} stands in something"
+        );
+        let pin = town.pin(p.at.map(f64::from))?;
+        Some((pin.view, pin.room))
     };
-    let pin = Pin {
-        view: "sanbi-castle-1".into(),
-        room: Some("parlor".into()),
-        at: [540.0, 240.0],
-    };
-    let parlor = town.unpin(&pin).unwrap();
-    let ann = find(parlor, 20.0, 0.0, 12.0, 0).expect("she is in the parlor");
-    assert_eq!((ann.at, ann.build.high), (parlor, 1.5));
-    assert!((ann.way[0] - 1.0).abs() < 1e-6, "she looks east");
-    let guise = ann.build.guise.expect("her race has a model");
-    assert_eq!(guise.colours[1], Some([255, 0, 0]));
-    assert!(town.bodies[usize::from(guise.body)].contains("darfari"));
-    let (door, _) = town.arrive("sanbi-sanbi-embassy").unwrap();
-    assert!(find(door, 5.0, 0.0, 23.0, 1).is_some() && find(door, 5.0, 0.0, 2.0, 1).is_some());
-    assert!(
-        find(door, 5.0, 0.0, 12.0, 1).is_none(),
-        "he is there at night"
+    let at = |view: &str, room: &str| Some((view.to_string(), Some(room.to_string())));
+    let castle = |room: &str| at("sanbi-castle-2", room);
+    assert_eq!(
+        room(&town, "eiri-sanbi-royal", 12.0),
+        castle("king-maids-office")
     );
-    // Nobody wrote down where Cid is, so Cid walks, and always in the same street.
-    let (one, later) = (
-        find([0.0; 2], 9e9, 0.0, 12.0, 2).unwrap(),
-        find([0.0; 2], 9e9, 10.0, 12.0, 2).unwrap(),
+    // The hours and the days are the Atlas's.
+    let outside = Some(("sanbi".to_string(), None));
+    assert_eq!(room(&town, "eiri-sanbi-royal", 19.0), outside);
+    assert_eq!(
+        room(&town, "itagiba-sanbi-royal", 12.0),
+        castle("monarchy-office")
     );
-    let gone = (one.at[0] - later.at[0]).hypot(one.at[1] - later.at[1]);
+    assert_eq!(
+        room(&town, "itagiba-sanbi-royal", 19.0),
+        at("sanbi-castle-south", "main")
+    );
+    assert_eq!(
+        room(&town, "gabiro-sanbi-royal", 12.0),
+        at("sanbi-castle-southwest", "main")
+    );
+    assert_eq!(room(&town, "harry-sanbi", 12.0), None);
+    town.date = [1, 14];
+    assert_eq!(room(&town, "gabiro-sanbi-royal", 12.0), None);
+    assert_eq!(
+        room(&town, "harry-sanbi", 12.0),
+        at("sanbi-castle-1", "atrium")
+    );
+
+    let eiri = country
+        .roster
+        .named
+        .iter()
+        .find(|s| s.id == "eiri-sanbi-royal")
+        .unwrap();
+    let (p, _) = town.find(&eiri.id, 0.0, 12.0).unwrap();
+    assert_eq!(Some(p.build.high), eiri.looks.tall);
+    let guise = p.build.guise.unwrap();
+    assert_eq!(
+        guise.colours[1],
+        eiri.looks
+            .colours
+            .get("hair")
+            .and_then(|c| atlas::colour(c))
+    );
+    let outfit = &town.outfits[usize::from(guise.body)];
+    assert_eq!(Some(&outfit.model), eiri.looks.model.as_ref());
+    assert_eq!(outfit.wears.len(), eiri.looks.wears.len());
+
+    // Whoever the Atlas made up walks, and always in the same street.
+    let one = town.named.iter().find(|n| !n.lore).unwrap();
+    let find = |seconds: f64| town.find(&one.id, seconds, 12.0).unwrap().0.at;
+    let (now, later) = (find(0.0), find(10.0));
+    let gone = (now[0] - later[0]).hypot(now[1] - later[1]);
     assert!(gone > 5.0 && gone < 16.0, "ten seconds on foot: {gone}");
+    // Everybody else is dressed as one of them.
+    let crowd = town.people([0.0; 2], 9e9, 0.0, 12.0);
+    let bare = crowd.iter().filter(|p| p.build.guise.is_none()).count();
+    assert!(
+        crowd.len() > 300 && bare == 0,
+        "{bare} of {} have no clothes",
+        crowd.len()
+    );
 }

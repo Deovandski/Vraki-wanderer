@@ -8,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseHTML } from 'linkedom';
 import type { Days, Wanderer, World } from '../src/scripts/walk/engine.ts';
 import { Names } from '../src/scripts/walk/names.ts';
-import { read } from '../src/scripts/walk/profiles.ts';
+import { made, read, type Fact, type Profile, type Resident } from '../src/scripts/walk/profiles.ts';
 import { seen, toAtlas, toWalk } from '../src/scripts/walk/issue.ts';
 import { lines, pictureOf, toAtlasList, words as told, type Shot, type Spots, type Waypoint } from '../src/scripts/walk/waypoints.ts';
 
@@ -66,24 +66,18 @@ for (const id of ['cocona-island', 'cliffbay', 'sanbi', 'unnamed-16']) {
   console.log(`${id}: raised, painted, walked ${far.toFixed(1)} m, looked at ${file}, ${Math.round(performance.now() - started)} ms`);
 }
 
-// Whom one can know by name has a name over them, and a window with what is known. These two are made up for this test.
+// Whom one can know by name has a name over them, and a window with what is known.
 {
-  const country = JSON.parse(world('country.json')) as { folk: { named?: unknown[] } };
-  country.folk.named = [
-    { id: 'ann', name: 'Ann Example', place: 'sanbi', view: 'sanbi-castle-1', room: 'parlor', at: [540, 240], faces: 270 },
-    { id: 'bob', name: 'Bob Example', place: 'sanbi', near: 'sanbi-sanbi-embassy' },
-  ];
-  const me: Wanderer = new module.Wanderer(new HTMLCanvasElement(), false, world('drafts/scenery.json'), world('drafts/pixel.json'), JSON.stringify(country), 2026, 360);
-  bring(me, 'sanbi');
-  me.open(world('drafts/layouts/sanbi.json'), world('views/sanbi.json'), undefined, () => performance.now());
-  assert.equal(me.known(), '', 'nobody by the fountain has a name');
-  assert.ok(me.stand_at('sanbi-castle-1', 'parlor', 490, 240, 90, 0), 'one stands in the parlor');
-  const known = me.known();
-  const [id, who, x, top, feet, far] = known.split('\t');
-  assert.deepEqual([id, who], ['ann', 'Ann Example']);
-  assert.ok(Math.abs(Number(x) - 0.5) < 0.15 && Number(top) < 0.5 && Number(feet) > 0.5 && Number(far) < 10, `she is ahead: ${known}`);
-  me.look(Math.PI, 0);
-  assert.equal(me.known(), '', 'and not behind one\'s back');
+  const people = world('people/towns/sanbi.json');
+  w.know(people);
+  w.open(world('drafts/layouts/sanbi.json'), world('views/sanbi.json'), undefined, () => performance.now());
+  assert.ok(w.enter_view('sanbi-castle-2', 'monarchy-office'), 'one stands in the office of the monarchy');
+  const known = w.known();
+  const [id, who, x, top, feet, far, lore] = known.split('\n').find((l) => l.startsWith('neferteri'))?.split('\t') ?? [];
+  assert.deepEqual([id, who, lore], ['neferteri-sanbi-royal', 'Neferteri Sanbi Royal', '1'], known);
+  assert.ok(Math.abs(Number(x) - 0.5) < 0.4 && Number(top) < 0.55 && Number(feet) > 0.5 && Number(far) < 12, `she is ahead: ${known}`);
+  w.look(Math.PI, 0);
+  assert.ok(!w.known().includes(id), 'and not behind one\'s back');
 
   const { document } = parseHTML('<html lang="en"><body><div id="tags"></div><div id="view"></div><dialog><h2></h2><section></section></dialog><div id="ui-strings"></div></body></html>');
   Object.assign(globalThis, { document, CSS: { escape: (v: string) => v } });
@@ -91,26 +85,48 @@ for (const id of ['cocona-island', 'cliffbay', 'sanbi', 'unnamed-16']) {
   const dialog = $('dialog') as HTMLDialogElement;
   dialog.showModal = () => dialog.setAttribute('open', '');
   $('#view').getBoundingClientRect = () => ({ left: 0, top: 0, width: 960, height: 600 }) as DOMRect;
-  const file = {
-    name: 'Ann Example', about: 'She is an example.',
-    sections: [{ title: 'Likes', facts: ['Tea', { name: 'Color', says: 'Red' }, { name: 'Empty' }] }, { title: 'Later', spoils: true, facts: ['She leaves.'] }],
-  };
+  const [english, german] = ['en', 'de'].map((l) => JSON.parse(world(`people/profiles/${l}.json`)));
+  const [en, de] = [read(id, english)!, read(id, english, german)!];
+  assert.equal(en.name, who);
+  const all = (p: Profile): Fact[] => [...p.about, ...p.sections.flatMap((s) => s.facts)];
+  assert.ok(all(en).length > 8 && all(en).length === all(de).length, 'every line is there in both languages');
+  assert.ok(all(de).some((f) => f.lang === 'de') && all(en).every((f) => f.lang === 'en'));
+  for (const p of english.people) {
+    const spoilers = p.lines.filter((l: { spoiler?: true }) => l.spoiler).length;
+    const profile = read(p.id, english)!;
+    assert.equal(profile.sections.find((s) => s.spoils)?.facts.length ?? 0, spoilers, `${p.id}: what gives the story away is apart`);
+    assert.ok(!/\bvol(ume)?s?\.? ?4\b/i.test(JSON.stringify(profile)), `${p.id}: volume 4 isn't out`);
+  }
   let stopped = 0;
-  const names = new Names({ tags: $('#tags'), view: $('#view'), dialog, title: $('h2'), about: $('section') }, { fetch: async () => read(file, 'en'), before: () => stopped++ });
-  names.show(known);
-  assert.equal($('#tags button span').textContent, 'Ann Example');
+  const names = new Names({ tags: $('#tags'), view: $('#view'), dialog, title: $('h2'), about: $('section') }, { fetch: async () => en, before: () => stopped++ });
+  const at = (id: string, x: number, lore: number): string => `${id}\t${id}\t${x}\t0.4\t0.8\t5\t${lore}`;
+  names.show([at('ann', 0.5, 1), at('bob', 0.2, 1), at('cid', 0.8, 0)].join('\n'));
+  const tags = (): (string | null)[] => [...document.querySelectorAll('#tags button span')].map((e) => e.textContent);
+  assert.deepEqual(tags(), ['ann', 'bob'], 'only those of the novels have their name over them');
   assert.ok($('#tags button').hasAttribute('data-looked'));
-  assert.ok(!names.hit([5, 5]) && !stopped, 'a click beside her is none on her');
+  names.show(at('cid', 0.52, 0));
+  assert.deepEqual(tags(), ['cid'], 'unless one looks at them');
+  assert.ok(!names.hit([5, 5]) && !stopped, 'a click beside them is none on them');
   assert.ok(names.hit(), 'a click in the middle is');
   await new Promise((done) => setTimeout(done));
   assert.equal(stopped, 1);
   const about = $('section');
-  assert.deepEqual([...about.querySelectorAll('dt, dd, li')].map((e) => e.textContent), ['Color', 'Red', 'Tea', 'She leaves.']);
-  assert.equal(about.querySelector('details li')?.textContent, 'She leaves.', 'what gives the story away is closed');
+  assert.equal(about.querySelectorAll('dd, li, p').length, all(en).length);
+  assert.equal(about.querySelectorAll('details dd, details li').length, en.sections.find((s) => s.spoils)!.facts.length, 'what gives the story away is closed');
   assert.ok(!about.querySelector('details')!.hasAttribute('open'));
+
+  // Whom the Atlas made up has a window too, in the page's words.
+  const page = fs.readFileSync(path.join(PUBLIC, '../src/pages/walk.astro'), 'utf8');
+  const words = (key: string): string | undefined => new RegExp(`data-k="${key}">([^<]+)<`).exec(page)?.[1];
+  const roster = JSON.parse(people) as { year: number; places: { people: Resident[] }[] };
+  for (const p of roster.places[0].people) {
+    const facts = made(p, roster.year, words).sections[0].facts;
+    assert.ok(facts.length >= 3 && facts.every((f) => f.name && f.says && f.lang === 'en'), p.name);
+    for (const key of [`race-${p.race}`, ...(p.traits ?? []).map((t) => `trait-${t.replace(/[^a-z]+/g, '-')}`)]) assert.ok(words(key), `the page has no word for ${key}`);
+  }
   names.show('');
   assert.equal($('#tags').childElementCount, 0);
-  console.log(`sanbi: met ${who} in the castle, ${far} m away, and read her profile`);
+  console.log(`sanbi: met ${who} in the castle, ${far} m away, and read the profile`);
 }
 
 // A sign is in the Vraki script, and whoever looks at it gets the page's words for it.
@@ -131,7 +147,7 @@ assert.throws(() => w.open('{"format": 99}', undefined, undefined, () => 0), /fo
 w.paint(); // and the engine goes on
 // The start screen says how much one press loads. GitHub Pages sends everything but pictures packed.
 const says = Number(/Sends about (\d+) KB/.exec(fs.readFileSync(path.join(PUBLIC, '../src/pages/walk.astro'), 'utf8'))![1]);
-const loads = [`engine/${name}.js`, `engine/${name}_bg.wasm`, ...['places.json', 'country.json', 'drafts/scenery.json', 'drafts/pixel.json', 'drafts/layouts/sanbi.json', 'views/sanbi.json', 'views/pixel/sanbi.png', ...index.places.find((p) => p.id === 'sanbi')!.models!.flatMap((m) => [m.file, m.light!.file]).map((f) => `models/made/${f}.gz`), ...[...index.ride, ...index.places.find((p) => p.id === 'sanbi')!.folk!].map((m) => `models/made/${m.light!.file}.gz`)].map((f) => `world/${f}`)]
+const loads = [`engine/${name}.js`, `engine/${name}_bg.wasm`, ...['places.json', 'country.json', 'drafts/scenery.json', 'drafts/pixel.json', 'drafts/layouts/sanbi.json', 'people/towns/sanbi.json', 'views/sanbi.json', 'views/pixel/sanbi.png', ...index.places.find((p) => p.id === 'sanbi')!.models!.flatMap((m) => [m.file, m.light!.file]).map((f) => `models/made/${f}.gz`), ...[...index.ride, ...index.places.find((p) => p.id === 'sanbi')!.folk!].map((m) => `models/made/${m.light!.file}.gz`)].map((f) => `world/${f}`)]
   .map((f) => ({ f, bytes: fs.readFileSync(path.join(PUBLIC, f)) }))
   .reduce((sum, { f, bytes }) => sum + (/\.(png|gz)$/.test(f) ? bytes : gzipSync(bytes)).length, 0) / 1000;
 assert.ok(Math.abs(loads / says - 1) < 0.1, `one press loads ${loads.toFixed(0)} KB, and the walk page says ${says}`);

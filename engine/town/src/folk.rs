@@ -1,12 +1,13 @@
-//! Who somebody is: their race, how tall they are and in which colours they go, by what the Atlas says about the place
-//! they live in (`models/made/folk.json`).
+//! Who somebody is: their race, how tall they are, what they wear and in which colours, by what the Atlas says about the
+//! place they live in (`models/made/folk.json` and `roster.json`).
 //!
-//! Which of them somebody is comes from dice with their name, as everything about them (`people.rs`). Humans have no model
-//! on the Atlas, so they keep this engine's own look, at the height that the Atlas has for them.
+//! Which of them somebody is comes from dice with their name, as everything about them (`people.rs`). The Atlas has a few
+//! dozen of a town's people with everything they have on, and a crowd is many more. So whoever goes about without a name
+//! is dressed as one of those, in colours of their own.
 
 use crate::Country;
 use crate::dice::Dice;
-use atlas::{Both, Colours, Folk, Race, Rounds, Someone, colour};
+use atlas::{Appearance, Both, Colours, Folk, On, Race, Roster, Rounds, colour};
 
 /// How tall somebody is while the Atlas says nothing about it, in metres.
 const TALL: f32 = 1.75;
@@ -26,7 +27,7 @@ pub struct Build {
     pub steps: Option<f32>,
     /// How far above the ground they are.
     pub lift: f32,
-    /// What they look like, unless they are one of this engine's own humans.
+    /// What they look like. Nothing where the Atlas doesn't say: those are this engine's own.
     pub guise: Option<Guise>,
     /// Their number in [`crate::Town::named`], for somebody whom one can know by name.
     pub who: Option<u16>,
@@ -65,6 +66,46 @@ pub struct Guise {
     pub guard: bool,
 }
 
+/// A model of the Atlas with everything that it has on.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Outfit {
+    /// The body's model.
+    pub model: String,
+    /// How many times as wide it is for its height as in its file.
+    pub wide: f32,
+    /// How the ids of the parts begin that aren't seen, because something else is in their place.
+    pub hides: Vec<String>,
+    /// What it has on.
+    pub wears: Vec<Garment>,
+}
+
+/// Something that somebody has on.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Garment {
+    /// Its model.
+    pub model: String,
+    /// Where it goes.
+    pub on: On,
+    /// The colours of its paints, or whose of [`PAINTS`] they are.
+    pub paints: Vec<(String, Dye)>,
+}
+
+/// The colour of something that somebody has on.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum Dye {
+    /// This one.
+    Of([u8; 3]),
+    /// The same as one of its owner's own: a beard has the colour of the hair.
+    Own(u8),
+}
+
+impl Outfit {
+    /// The models that it needs.
+    pub fn models(&self) -> impl Iterator<Item = &String> {
+        std::iter::once(&self.model).chain(self.wears.iter().map(|w| &w.model))
+    }
+}
+
 /// The names that the Atlas has for the colours of a [`Guise`], in the same order.
 pub const PAINTS: [&str; 5] = ["skin", "hair", "eyes", "clothes", "trim"];
 
@@ -81,6 +122,20 @@ struct Kind {
     hair: [Palette; 2],
     eyes: Palette,
     flies: bool,
+    /// Those of them whom the Atlas has dressed.
+    locals: Vec<Local>,
+    /// The part of them that is fat.
+    fat: f32,
+}
+
+/// One of a town's people, as the Atlas has dressed them.
+#[derive(Debug, Clone)]
+struct Local {
+    outfit: u8,
+    man: bool,
+    fat: bool,
+    /// Which colours are their own to choose.
+    chooses: [bool; 5],
 }
 
 /// Guards of one kind.
@@ -97,8 +152,8 @@ pub(crate) struct Watch {
 /// Everybody in one place.
 #[derive(Debug, Clone, Default)]
 pub(crate) struct Populace {
-    /// The ids of the models that they need.
-    pub bodies: Vec<String>,
+    /// What they look like.
+    pub outfits: Vec<Outfit>,
     kinds: Vec<Kind>,
     skins: Palette,
     clothes: Vec<[Option<[u8; 3]>; 2]>,
@@ -125,6 +180,44 @@ fn pick<T: Copy>(dice: &mut Dice, from: &[(T, f32)]) -> Option<T> {
     found.or(from.last()).map(|(v, _)| *v)
 }
 
+/// The model of somebody with what they have on. Nothing for a model that this engine doesn't know how to move.
+fn dressed(folk: &Folk, roster: &Roster, looks: &Appearance) -> Option<Outfit> {
+    let model = looks.model.as_ref()?;
+    let figure = folk.body(model)?;
+    let known = looks
+        .wears
+        .iter()
+        .filter_map(|w| Some((w, roster.wear(&w.model)?)));
+    let known: Vec<_> = known.filter(|_| figure.holds.is_some()).collect();
+    let mut hides: Vec<String> = known.iter().flat_map(|(_, w)| w.hides.clone()).collect();
+    if looks.bald && hides.is_empty() {
+        hides = roster.hair().to_vec();
+    }
+    let dye = |text: &String| {
+        let mut own = PAINTS.iter().map(|p| looks.colours.get(*p));
+        match own.position(|c| c == Some(text)) {
+            Some(n) => Some(Dye::Own(n as u8)),
+            None => colour(text).map(Dye::Of),
+        }
+    };
+    let wears = known.iter().map(|(w, what)| {
+        let paints = w.paints.iter();
+        Garment {
+            model: w.model.clone(),
+            on: what.on,
+            paints: paints
+                .filter_map(|(id, c)| Some((id.clone(), dye(c)?)))
+                .collect(),
+        }
+    });
+    Some(Outfit {
+        model: model.clone(),
+        wide: looks.size.map_or(1.0, |[wide, high]| wide / high.max(0.01)),
+        hides,
+        wears: wears.collect(),
+    })
+}
+
 impl Populace {
     /// Who lives in a place. An empty one where the Atlas doesn't say.
     pub fn of(country: &Country, id: &str) -> Populace {
@@ -134,8 +227,26 @@ impl Populace {
         let only = [("human".to_string(), 100.0)].into();
         for (race, share) in home.map_or(&only, |h| &h.races) {
             if let Some(race) = folk.race(race) {
-                let models = [&race.models.female, &race.models.male];
-                let kind = all.kind(folk, race, *share, models.map(Option::as_deref));
+                let residents = country.roster.residents(id);
+                let mine = residents.iter().flat_map(|r| &r.people);
+                let mine = mine.filter(|p| p.race == race.id).filter_map(|p| {
+                    let looks = &p.looks;
+                    Some(Local {
+                        outfit: all.outfit(dressed(folk, &country.roster, looks)?),
+                        man: !p.female,
+                        fat: looks.build.as_deref() == Some("fat"),
+                        chooses: PAINTS.map(|p| looks.colours.contains_key(p)),
+                    })
+                });
+                let locals: Vec<Local> = mine.collect();
+                // Whoever finds nobody to dress like has the clothes of the race.
+                let mut models = [&race.models.female, &race.models.male].map(Option::as_deref);
+                for (man, model) in [false, true].into_iter().zip(&mut models) {
+                    *model = model.filter(|_| locals.iter().all(|l| l.man != man));
+                }
+                let mut kind = all.kind(folk, race, *share, models);
+                kind.fat = residents.map_or(0.0, |r| r.fat / 100.0);
+                kind.locals = locals;
                 all.kinds.push(kind);
             }
         }
@@ -184,12 +295,12 @@ impl Populace {
     fn kind(&mut self, folk: &Folk, race: &Race, share: f32, models: [Option<&str>; 2]) -> Kind {
         let bodies = models.map(|m| {
             let m = m.filter(|m| folk.body(m).is_some())?;
-            let known = self.bodies.iter().position(|b| b == m);
-            let n = known.unwrap_or_else(|| {
-                self.bodies.push(m.into());
-                self.bodies.len() - 1
-            });
-            Some(n as u8)
+            Some(self.outfit(Outfit {
+                model: m.into(),
+                wide: 1.0,
+                hides: vec![],
+                wears: vec![],
+            }))
         });
         let hair = |of: &Both<Colours>| [&of.female, &of.male].map(|c| c.as_ref().map(palette));
         Kind {
@@ -199,7 +310,20 @@ impl Populace {
             hair: hair(&race.hair).map(Option::unwrap_or_default),
             eyes: palette(&race.eyes),
             flies: race.id == FLIES,
+            locals: vec![],
+            fat: 0.0,
         }
+    }
+
+    /// The number of what somebody looks like.
+    fn outfit(&mut self, looks: Outfit) -> u8 {
+        let known = self.outfits.iter().position(|o| *o == looks);
+        let n = known.unwrap_or_else(|| {
+            self.outfits.push(looks);
+            self.outfits.len() - 1
+        });
+        // More than these don't fit in a guise, and no town has as many.
+        n.min(usize::from(u8::MAX)) as u8
     }
 
     /// Somebody who lives here.
@@ -211,32 +335,22 @@ impl Populace {
         }
     }
 
-    /// Somebody whom the Atlas knows by name, with whatever it says about them. The rest is as with everybody who lives
-    /// here. It may need a model more, so this comes before anybody asks for [`Populace::bodies`].
-    pub fn someone(&mut self, folk: &Folk, one: &Someone, dice: &mut Dice) -> Build {
-        let race = one.race.as_deref().unwrap_or("human");
-        let Some(race) = folk.race(race) else {
-            return Build::default();
-        };
-        let usual = [&race.models.female, &race.models.male];
-        let models = usual.map(|m| one.model.as_deref().or(m.as_deref()));
-        let mut kind = self.kind(folk, race, 100.0, models);
-        if let Some(man) = one.man {
-            let n = usize::from(man);
-            kind.bodies = [kind.bodies[n]; 2];
-            kind.hair = [kind.hair[n].clone(), kind.hair[n].clone()];
-        }
-        if let Some(tall) = one.tall {
-            kind.tall = [tall; 2];
-        }
-        let mut build = self.one(&kind, dice, false);
-        if let Some(guise) = &mut build.guise {
-            for (paint, own) in PAINTS.iter().zip(&mut guise.colours) {
-                let said = one.colours.get(*paint).and_then(|c| colour(c));
-                *own = said.or(*own);
-            }
-        }
-        build
+    /// Somebody whom the Atlas knows by name, exactly as it says. Nothing for whoever it has no model of. They may look like
+    /// nobody else here, so this comes before anybody asks for [`Populace::outfits`].
+    pub fn someone(&mut self, country: &Country, race: &str, looks: &Appearance) -> Option<Build> {
+        let body = self.outfit(dressed(&country.folk, &country.roster, looks)?);
+        let own = |paint: &str| looks.colours.get(paint).and_then(|c| colour(c));
+        Some(Build {
+            high: looks.tall.unwrap_or(TALL),
+            steps: None,
+            lift: if race == FLIES { LIFT[0] } else { 0.0 },
+            guise: Some(Guise {
+                body,
+                colours: PAINTS.map(own),
+                guard: false,
+            }),
+            who: None,
+        })
     }
 
     /// One of the guards of this kind.
@@ -246,7 +360,14 @@ impl Populace {
 
     fn one(&self, kind: &Kind, dice: &mut Dice, guard: bool) -> Build {
         // The World Lore doesn't say that most guards are men, but every model of one is.
-        let man = usize::from(guard || dice.chance(0.5));
+        let man = guard || dice.chance(0.5);
+        let fat = dice.chance(kind.fat);
+        let mine = |l: &&Local| l.man == man && l.fat == fat;
+        let fits: Vec<&Local> = kind.locals.iter().filter(mine).collect();
+        let other = || kind.locals.iter().filter(|l| l.man == man).collect();
+        let fits = if fits.is_empty() { other() } else { fits };
+        let local = (!fits.is_empty()).then(|| *dice.pick(&fits));
+        let man = usize::from(man);
         let high = dice.between(kind.tall[0], kind.tall[1]);
         let lift = if kind.flies {
             dice.between(LIFT[0], LIFT[1])
@@ -265,10 +386,19 @@ impl Populace {
             high,
             steps: None,
             lift,
-            guise: kind.bodies[man].map(|body| Guise {
-                body,
-                colours: [skin, hair, eyes, clothes, trim],
-                guard,
+            guise: local.map(|l| l.outfit).or(kind.bodies[man]).map(|body| {
+                let mut colours = [skin, hair, eyes, clothes, trim];
+                if let Some(local) = local {
+                    // A maid's dress has its own colour, whoever wears it.
+                    for (c, chooses) in colours.iter_mut().zip(local.chooses) {
+                        *c = c.filter(|_| chooses);
+                    }
+                }
+                Guise {
+                    body,
+                    colours,
+                    guard,
+                }
             }),
             who: None,
         }

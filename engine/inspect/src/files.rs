@@ -1,11 +1,11 @@
 //! The Atlas's files on this computer: a clone of the Atlas, or this repository's copy, which has the same folders.
 
 use atlas::{
-    Calendar, Creatures, Folk, Ground, Houses, Index, Layout, Listed, Look, Looks, Model, Paths,
-    Rows, Scenery, Seasons, Shops, Sides, Sky, Things, TravelRules, View, Weathers, Word, WorldMap,
-    Zones,
+    Calendar, Creatures, Faces, Folk, Ground, Houses, Index, Layout, Listed, Look, Looks, Model,
+    Paths, Roster, Rows, Scenery, Seasons, Shops, Sides, Sky, Things, TravelRules, View, Weathers,
+    Word, WorldMap, Zones,
 };
-use look::{Bodies, Body};
+use look::Bodies;
 use std::collections::HashMap;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -56,6 +56,12 @@ impl Files {
         } else {
             Folk::default()
         };
+        let roster = format!("{MADE}/roster.json");
+        let roster = if folder.join(&roster).exists() {
+            Roster::read(&roster, &read(&roster)?).map_err(words)?
+        } else {
+            Roster::default()
+        };
         let things = things(folder)?;
         let index = index(folder)?;
         let mut models = HashMap::new();
@@ -75,6 +81,7 @@ impl Files {
                 rows,
                 creatures,
                 folk,
+                roster,
                 models,
             },
             folder: folder.into(),
@@ -91,6 +98,13 @@ impl Files {
             .collect();
         ids.sort();
         Ok(ids)
+    }
+
+    /// The names of the files of one folder, with the folder. None where there is no such folder.
+    pub fn list(&self, folder: &str) -> Vec<String> {
+        let list = fs::read_dir(self.folder.join(folder)).into_iter().flatten();
+        let names = list.filter_map(|f| f.ok()?.file_name().into_string().ok());
+        names.map(|n| format!("{folder}/{n}")).collect()
     }
 
     /// One of the files, as text.
@@ -121,15 +135,33 @@ impl Files {
         &self.country.folk
     }
 
-    /// Everybody's model, ready to walk.
+    /// Whom one can know by name, and what everybody wears.
+    pub fn roster(&self) -> &Roster {
+        &self.country.roster
+    }
+
+    /// The faces of everybody, out of the full models.
+    pub fn faces(&self) -> Faces {
+        let mut all = Faces::default();
+        for body in &self.country.folk.bodies {
+            if let Some(shape) = self.country.models.get(&body.model) {
+                all.take(&body.model, &shape.model, shape.light());
+            }
+        }
+        all
+    }
+
+    /// The models of people and of what they wear.
     pub fn bodies(&self) -> Bodies {
-        let all = self.country.folk.bodies.iter();
-        all.filter_map(|figure| {
-            let shape = self.country.models.get(&figure.model)?;
-            let body = Body::of(shape.light(), figure);
-            Some((figure.model.clone(), Arc::new(body)))
-        })
-        .collect()
+        let country = &self.country;
+        let mut all = Bodies::new(self.faces());
+        let bodies = country.folk.bodies.iter().map(|b| &b.model);
+        for id in bodies.chain(country.roster.wears.iter().map(|w| &w.model)) {
+            if let Some(shape) = country.models.get(id) {
+                all.add(id, shape.light().clone(), country.folk.body(id).cloned());
+            }
+        }
+        all
     }
 
     /// What one rides through the air.

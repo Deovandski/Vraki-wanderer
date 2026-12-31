@@ -91,7 +91,19 @@ impl Path {
 
     /// One of them, unless they are at home: `awake` is the part of them that is out.
     pub fn walker(&self, n: i64, dice: i64, seconds: f64, awake: f32) -> Option<Walker> {
-        let mut dice = self.family.numbered([n, dice, 0]);
+        self.goes(&self.family, n, dice, seconds, awake)
+    }
+
+    /// The same for somebody with dice of their own.
+    pub fn goes(
+        &self,
+        family: &Dice,
+        n: i64,
+        dice: i64,
+        seconds: f64,
+        awake: f32,
+    ) -> Option<Walker> {
+        let mut dice = family.numbered([n, dice, 0]);
         if !dice.chance(awake) {
             return None;
         }

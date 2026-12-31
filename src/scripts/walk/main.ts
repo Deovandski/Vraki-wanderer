@@ -157,6 +157,7 @@ class Walk {
     this.controls.letGo();
     const files = await library.town(place);
     for (const shape of files.models) this.wanderer.bring(...shape);
+    this.wanderer.know(files.people);
     this.wanderer.open(files.layout, files.view, from, () => performance.now());
     if (spot) this.wanderer.stand(spot[0], spot[1], (spot[2] * Math.PI) / 180);
     this.map.open(files.picture);
@@ -287,7 +288,7 @@ class Walk {
     if (!on) this.controls.climbing = 0;
   }
 
-  /** Fetches whoever lives here and isn't a human, and the guards. They come after the town: until then all look human. */
+  /** Fetches what the people of a town look like. They come after it: until then all look alike. */
   private async meet(place: Place): Promise<void> {
     try {
       for (const [id, light] of await library.folk(place)) this.wanderer.meet(id, light);

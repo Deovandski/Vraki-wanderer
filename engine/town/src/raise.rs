@@ -6,7 +6,7 @@ use crate::chart::Chart;
 use crate::crossings::Route;
 use crate::dice::Drift;
 use crate::falls;
-use crate::folk::Populace;
+use crate::folk::{Outfit, Populace};
 use crate::geometry::{V2, gap, inside, middle, nearest_on, walk};
 use crate::ground::{Ground, Kind, distances};
 use crate::guards::{self, Patrol};
@@ -26,8 +26,8 @@ use crate::{
     stings, terraces,
 };
 use atlas::{
-    Creatures, Folk, Front, Houses, Layout, Look, Looks, Origin, Part, Refused, Rows, Scenery,
-    Shops, Sides, Surface, Things, View,
+    Creatures, Folk, Front, Houses, Layout, Look, Looks, Origin, Part, Refused, Roster, Rows,
+    Scenery, Shops, Sides, Surface, Things, View,
 };
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -55,6 +55,8 @@ pub struct Country {
     pub creatures: Creatures,
     /// Who lives where, and what they look like.
     pub folk: Folk,
+    /// Whom one can know by name, and what everybody wears.
+    pub roster: Roster,
     /// The models that are loaded, by their ids.
     pub models: HashMap<String, Arc<Shape>>,
 }
@@ -148,8 +150,10 @@ pub struct Town {
     pub named: Vec<crate::Named>,
     /// Who lives here.
     pub(crate) folk: Populace,
-    /// The ids of the models that they need, by the number in [`crate::Guise::body`].
-    pub bodies: Vec<String>,
+    /// What they look like, by the number in [`crate::Guise::body`].
+    pub outfits: Vec<Outfit>,
+    /// The month, from 0, and its date, for those who are somewhere only for some days.
+    pub date: [i32; 2],
     /// Which day it is. Patrols come by on one day and not on another.
     pub today: i64,
     /// Dice for whoever stands somewhere.
@@ -2052,7 +2056,8 @@ impl Raising<'_> {
             regulars: self.regulars,
             posts,
             patrols,
-            bodies: folk.bodies.clone(),
+            outfits: folk.outfits.clone(),
+            date: [0, 1],
             folk,
             named: vec![],
             names,

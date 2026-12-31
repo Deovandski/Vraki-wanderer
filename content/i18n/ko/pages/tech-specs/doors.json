@@ -75,6 +75,10 @@
   "en": "It shuts once nobody is near",
   "t": "가까이에 아무도 없으면 닫힌다"
  },
+ "b566775424b8": {
+  "en": "Before every near door there is an icon that says whether one can go in: an open door with an arrow, or the same one with a red X.",
+  "t": "가까운 문 앞마다 들어갈 수 있는지 알려 주는 아이콘이 있습니다. 화살표가 있는 열린 문이거나, 같은 그림에 빨간 X가 있는 것입니다."
+ },
  "c53da7da6698": {
   "en": "Every house that the Atlas names has a room. What stands in it goes by the kind of the place: a hearth and tables in an inn, beds in a hostel, benches in a workshop.",
   "t": "Atlas가 이름 붙인 집에는 모두 방이 있습니다. 안에 무엇이 놓이는지는 장소의 종류에 달려 있습니다. 여관에는 화덕과 탁자, 호스텔에는 침대, 작업장에는 작업대가 있습니다."

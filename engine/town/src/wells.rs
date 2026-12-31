@@ -103,6 +103,14 @@ impl Town {
         })
     }
 
+    /// How much higher a floor is than the lowest one that its stairs lead down to, in metres. All floors lie on the same
+    /// flat ground, so where one stands doesn't say it.
+    pub fn storey(&self, room: usize) -> f32 {
+        let below = |n: usize| self.rooms[n].wells.iter().find(|w| w.rise < 0.0);
+        let down = std::iter::successors(below(room), |w| below(w.other));
+        down.fold(0.0, |high, w| high - w.rise)
+    }
+
     /// How high over the ground of its place somebody's feet are, who comes to a spot from this high.
     pub fn step(&self, p: V2, from: f32) -> f32 {
         let room = self.room_at(p).map(|n| &self.rooms[n]);

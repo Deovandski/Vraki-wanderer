@@ -1,7 +1,15 @@
 {
+ "032c36744f8b": {
+  "en": "Your purse: balls without end",
+  "t": "Tu bolsa: bolas sin fin"
+ },
  "06060f11d117": {
   "en": "Sound on or off",
   "t": "Activar o quitar el sonido"
+ },
+ "090b61026f20": {
+  "en": "Farther away",
+  "t": "Más lejos"
  },
  "1aa4195c263c": {
   "en": "Swap the painter",
@@ -26,6 +34,10 @@
  "40cdbaa57775": {
   "en": "Compare the painters",
   "t": "Comparar los pintores"
+ },
+ "480cb18f3fea": {
+  "en": "Closer",
+  "t": "Más cerca"
  },
  "4c4d397680a4": {
   "en": "Debug <kbd class=\"with-keys\">F3</kbd>",
@@ -178,6 +190,10 @@
  "f00039ad223e": {
   "en": "Show the picture <kbd class=\"with-keys\">O</kbd>",
   "t": "Mostrar la imagen <kbd class=\"with-keys\">O</kbd>"
+ },
+ "f145d455ee30": {
+  "en": "Zoom the map of a trip",
+  "t": "Acercar o alejar el mapa de un viaje"
  },
  "f70d3276c6e6": {
   "en": "Menu, and free the mouse",

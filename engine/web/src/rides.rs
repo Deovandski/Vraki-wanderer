@@ -4,7 +4,7 @@ use crate::Wanderer;
 use atlas::End;
 use land::{Station, Trip};
 use look::{Coach, SEATS};
-use walk::{Spot, Walker};
+use walk::{Purse, Spot, Walker};
 use wasm_bindgen::prelude::*;
 
 /// Metres a second, and how many while Run is held. By the first one it takes some minutes from one circle to the next.
@@ -28,12 +28,12 @@ pub type Shores = std::cell::RefCell<(String, Vec<(Spot, Station)>)>;
 
 /// Somebody's ride.
 pub struct Drive {
-    trip: Trip,
+    pub(crate) trip: Trip,
     /// How far it is on its way, and how fast it goes.
-    far: f64,
+    pub(crate) far: f64,
     pace: f64,
     /// Which way it went before.
-    way: Spot,
+    pub(crate) way: Spot,
     /// How far to the right of the middle of the road it is.
     side: f64,
 }
@@ -49,7 +49,7 @@ impl Wanderer {
         trips.iter().map(line).collect::<Vec<_>>().join("\n")
     }
 
-    /// Gets on, to one of those places. Says whether one did.
+    /// Pays for a seat and gets on, to one of those places. Says whether one did.
     pub fn board(&mut self, to: &str) -> bool {
         let Some((from, land)) = self.station().zip(self.land.as_ref()) else {
             return false;
@@ -57,6 +57,9 @@ impl Wanderer {
         let Some(trip) = land.trips(&from).into_iter().find(|t| t.to == to) else {
             return false;
         };
+        if !self.purse.pay(trip.fare) {
+            return false;
+        }
         // From where the wagon waits, or from the gate.
         let far = if self.outside() && !trip.afloat(land, 0.0) {
             trip.begins(&from)
@@ -74,6 +77,14 @@ impl Wanderer {
         });
         self.go_along(0.0, false);
         true
+    }
+
+    /// How many pearls somebody has. Nothing for a purse that never gets empty.
+    pub fn purse(&self) -> Option<u32> {
+        match self.purse {
+            Purse::Endless => None,
+            Purse::Holds(pearls) => Some(pearls),
+        }
     }
 
     /// Where the ride goes: the id of the place. Nothing for somebody on their own feet.

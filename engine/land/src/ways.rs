@@ -227,7 +227,7 @@ impl Way {
     }
 
     /// Does it come this near to a spot, as far as its corners tell?
-    pub(crate) fn near(&self, at: Spot, reach: f64) -> bool {
+    pub fn near(&self, at: Spot, reach: f64) -> bool {
         (0..2).all(|i| at[i] > self.low[i] - reach && at[i] < self.high[i] + reach)
     }
 

@@ -11,6 +11,7 @@ mod flight;
 mod gait;
 mod land;
 mod open;
+mod purse;
 mod town;
 mod walker;
 
@@ -19,6 +20,7 @@ pub use clock::Clock;
 pub use flight::{Flight, Sky, Wings};
 pub use gait::Gait;
 pub use open::{Field, NEAR_THE_EDGE, Open};
+pub use purse::Purse;
 pub use walker::{Intent, Walker};
 
 /// A spot: metres east and south of its place's middle. In 64 bits, so that it stays exact far from the middle too.

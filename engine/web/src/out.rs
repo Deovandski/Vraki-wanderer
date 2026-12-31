@@ -20,9 +20,6 @@ const AT_A_CIRCLE: [f64; 2] = [45.0, 140.0];
 /// How much of a day it takes from one circle to the next. In the air it is half of one, as the Atlas has it for the
 /// Winga mail (`world/travel.json`).
 const DAYS: [f64; 2] = [1.0, 0.5];
-/// How many cells the map of the land has, and how wide one is, in metres.
-const MAP: [usize; 2] = [170, 120];
-const MAP_CELL: f64 = 7.0;
 
 /// A town that is raised, and nobody is there yet.
 pub struct Next {
@@ -133,43 +130,6 @@ impl Wanderer {
         let scene = self.scene.as_ref();
         scene.is_some_and(|s| self.open_country(s).out(self.walker.at).is_some())
     }
-
-    /// The land around the walker from above, who is in the middle of it: like [`Wanderer::ground_map`].
-    pub fn land_map(&self) -> Vec<u8> {
-        let Some(scene) = &self.scene else {
-            return vec![];
-        };
-        let Some(field) = self.open_country(scene).field else {
-            return vec![];
-        };
-        let mut out = Vec::with_capacity(8 + MAP[0] * MAP[1] * 4);
-        out.extend(MAP.iter().flat_map(|n| (*n as u32).to_le_bytes()));
-        let next = self.next.as_ref().map(|n| &n.scene.town);
-        let next = next.and_then(|t| Some((t, field.land.seat(&t.id)?)));
-        for j in 0..MAP[1] {
-            for i in 0..MAP[0] {
-                let off = [(i, MAP[0]), (j, MAP[1])]
-                    .map(|(n, all)| (n as f64 + 0.5 - all as f64 / 2.0) * MAP_CELL);
-                let at = [self.walker.at[0] + off[0], self.walker.at[1] + off[1]];
-                let there = field.seat.there(at);
-                let kind = if !field.outside(at) {
-                    scene.town.ground.at(at[0] as f32, at[1] as f32)
-                } else if let Some((town, seat)) = next.filter(|n| n.1.off(there) < 0.0) {
-                    let own = seat.own(there);
-                    town.ground.at(own[0] as f32, own[1] as f32)
-                } else if let Some(piece) = self.around.at(there) {
-                    let from = piece.corner();
-                    piece.kind(there[0] - from[0], there[1] - from[1])
-                } else {
-                    let map = there.map(|v| v / land::SCALE);
-                    Kind::of_letter(self.country.scenery.at(map))
-                };
-                let c = look::palette::ground(kind)[0];
-                out.extend([(c >> 16) as u8, (c >> 8) as u8, c as u8, 255]);
-            }
-        }
-        out
-    }
 }
 
 impl Wanderer {
@@ -258,6 +218,7 @@ impl Wanderer {
 
     /// What comes of having gone on: more land, a day for every circle, and the next town.
     pub(crate) fn get_on(&mut self) {
+        self.leave();
         self.pass_by();
         self.went();
         self.spread_out(false);

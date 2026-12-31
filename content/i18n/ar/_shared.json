@@ -135,6 +135,10 @@
   "en": "lazy",
   "t": "الكسل"
  },
+ "10a088249ba4": {
+  "en": "The pearls are what a seat costs. You walk as Deovandski, and his purse never gets empty.",
+  "t": "البيرل هو ثمن المقعد. أنت تمشي بشخصية Deovandski، ومحفظته لا تفرغ أبدًا."
+ },
  "123efa6f7762": {
   "en": "To-go restaurant",
   "t": "مطعم للطلبات الخارجية"
@@ -1031,10 +1035,6 @@
   "en": "patient",
   "t": "الصبر"
  },
- "b1c808890e27": {
-  "en": "The pearls are what a seat costs in Vraki. Here nobody pays.",
-  "t": "البيرل هو ثمن المقعد في فراكي. وهنا لا يدفع أحد."
- },
  "b362225987df": {
   "en": "Old Bert's Bar",
   "t": "حانة بيرت العجوز"
@@ -1218,6 +1218,10 @@
  "c8286ba3a325": {
   "en": "The spot is forgotten",
   "t": "نُسي الموضع"
+ },
+ "c8e0eec752c2": {
+  "en": "% pearls paid",
+  "t": "دُفع % بيرل"
  },
  "c96d416e3534": {
   "en": "Find a place <input type=\"search\" data-walk=\"find\" autocomplete=\"off\" spellcheck=\"false\">",

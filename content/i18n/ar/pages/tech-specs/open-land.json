@@ -11,6 +11,10 @@
   "en": "Somebody leaves a town",
   "t": "شخص يغادر مدينة"
  },
+ "0a2009b9226a": {
+  "en": "On the way from one town to the next, the small map gets larger and shows the whole trip, with a chevron where you are. You can zoom in and out.",
+  "t": "في الطريق من مدينة إلى التالية تكبر الخريطة الصغيرة وتُظهر الرحلة كلها، مع علامة على شكل رأس سهم حيث أنت. يمكنك التكبير والتصغير."
+ },
  "2799e66d99e5": {
   "en": "The Atlas has a height only here and there. The hills in between are this engine’s own.",
   "t": "لا يذكر الأطلس الارتفاع إلا هنا وهناك. أما التلال بينها فمن هذا المحرّك."
@@ -51,6 +55,10 @@
   "en": "Much smaller than in the novels",
   "t": "أصغر بكثير مما في الروايات"
  },
+ "5f197ca094c8": {
+  "en": "A Shared Wagon waits before the gates and at the circles, and a Shared Boat lies at the docks. One picks a place, and the ride goes there by itself over roads and water. The roads, the days and the fares are the Atlas’s. A seat costs pearls, and you walk as Deovandski, whose purse never gets empty.",
+  "t": "تنتظر العربة المشتركة أمام البوابات وعند الدوائر، ويرسو القارب المشترك عند الأرصفة. يختار المرء مكانًا، فتمضي الرحلة إليه من تلقاء نفسها عبر الطرق والماء. الطرق والأيام والأجور من الأطلس. ثمن المقعد يُدفع بالبيرل، وأنت تمشي بشخصية Deovandski الذي لا تفرغ محفظته أبدًا."
+ },
  "6340f88472b4": {
   "en": "The next town is raised in the haze",
   "t": "تُبنى المدينة التالية في الضباب الخفيف"
@@ -78,6 +86,10 @@
  "98256cb41589": {
   "en": "Vraki Wanderer · The land between the towns",
   "t": "Vraki Wanderer · الأرض بين المدن"
+ },
+ "99a2f13d376c": {
+  "en": "A seat is paid from a purse that never gets empty",
+  "t": "يُدفع ثمن المقعد من محفظة لا تفرغ أبدًا"
  },
  "a4b83d487f1e": {
   "en": "Halfway there, metres are counted from it",
@@ -110,10 +122,6 @@
  "d38ddde885db": {
   "en": "On the way to the next town",
   "t": "في الطريق إلى المدينة التالية"
- },
- "d92d5921d6b3": {
-  "en": "A Shared Wagon waits before the gates and at the circles, and a Shared Boat lies at the docks. One picks a place, and the ride goes there by itself over roads and water. The roads, the days and the fares are the Atlas’s. Here nobody pays.",
-  "t": "تنتظر العربة المشتركة أمام البوابات وعند الدوائر، ويرسو القارب المشترك عند الأرصفة. يختار المرء مكانًا، فتمضي الرحلة إليه من تلقاء نفسها عبر الطرق والماء. الطرق والأيام والأجور من الأطلس. وهنا لا يدفع أحد."
  },
  "de169f528b22": {
   "en": "A piece of land is 256 metres wide. Its place on the map alone decides how it looks, so the same hill is there on every visit.",

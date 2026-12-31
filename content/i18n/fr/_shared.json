@@ -135,6 +135,10 @@
   "en": "lazy",
   "t": "paresse"
  },
+ "10a088249ba4": {
+  "en": "The pearls are what a seat costs. You walk as Deovandski, and his purse never gets empty.",
+  "t": "Les pearls sont le prix d’une place. Tu marches dans la peau de Deovandski, et sa bourse n’est jamais vide."
+ },
  "123efa6f7762": {
   "en": "To-go restaurant",
   "t": "Restaurant à emporter"
@@ -1031,10 +1035,6 @@
   "en": "patient",
   "t": "patience"
  },
- "b1c808890e27": {
-  "en": "The pearls are what a seat costs in Vraki. Here nobody pays.",
-  "t": "Les pearls sont le prix d’une place à Vraki. Ici, personne ne paie."
- },
  "b362225987df": {
   "en": "Old Bert's Bar",
   "t": "Bar du Vieux Bert"
@@ -1218,6 +1218,10 @@
  "c8286ba3a325": {
   "en": "The spot is forgotten",
   "t": "L’endroit est oublié"
+ },
+ "c8e0eec752c2": {
+  "en": "% pearls paid",
+  "t": "% pearls payés"
  },
  "c96d416e3534": {
   "en": "Find a place <input type=\"search\" data-walk=\"find\" autocomplete=\"off\" spellcheck=\"false\">",

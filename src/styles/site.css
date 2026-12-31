@@ -191,7 +191,7 @@ html[lang^="zh"] body, html[lang="ja"] body, html[lang="ko"] body, html[lang="th
 .stage p { margin: 0; }
 .stage button { font: 600 calc(14px * var(--scale)) var(--sans); }
 /* Which parts show: the panel until the walk begins, everything else from then on. */
-.stage:not([data-state="walking"]) :is(.walk-keys-here, .walk-sign, .walk-minimap, .walk-cross, .walk-says, .walk-foot, .walk-watch, .walk-stick, .walk-debug) { display: none; }
+.stage:not([data-state="walking"]) :is(.walk-keys-here, .walk-sign, .walk-corner, .walk-cross, .walk-says, .walk-foot, .walk-watch, .walk-stick, .walk-debug) { display: none; }
 .stage[data-state="walking"] .walk-panel { display: none; }
 .walk-panel { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 16px; padding: 20px; text-align: center; overflow: auto; background-color: var(--night); background-image: radial-gradient(circle at center, rgba(160, 230, 232, .22) 1.3px, transparent 1.6px); background-size: 26px 26px; }
 .walk-town { font-size: calc(clamp(28px, 5vw, 48px) * var(--scale)); font-weight: 800; line-height: 1.1; }
@@ -210,9 +210,26 @@ html[lang^="zh"] body, html[lang="ja"] body, html[lang="ko"] body, html[lang="th
 .with-thumbs { display: none !important; }
 @media (pointer: coarse) { .with-keys { display: none !important; } .walk-keys .with-thumbs { display: flex !important; } }
 /* Words on the picture are readable over snow and at night: white on a dark edge. */
-.walk-sign { position: absolute; top: 12px; inset-inline-start: 14px; max-width: calc(100% - 220px); font-size: calc(16px * var(--scale)); line-height: 1.35; text-shadow: 0 0 3px #000, 0 1px 2px #000, 0 0 8px #000; pointer-events: none; }
-.walk-minimap { position: absolute; top: 12px; inset-inline-end: 12px; padding: 0; border: 2px solid rgba(7, 9, 10, .8); border-radius: 8px; overflow: hidden; background: #07090a; cursor: pointer; line-height: 0; }
-.walk-minimap canvas { width: clamp(120px, 18vw, 200px); aspect-ratio: 17 / 12; image-rendering: pixelated; }
+.walk-sign { position: absolute; top: 12px; inset-inline-start: 14px; max-width: calc(100% - var(--map-wide) - 40px); font-size: calc(16px * var(--scale)); line-height: 1.35; text-shadow: 0 0 3px #000, 0 1px 2px #000, 0 0 8px #000; pointer-events: none; }
+/* The small map. On the way from one town to the next it is larger, with a bar under it and two buttons to zoom. */
+.stage { --map-wide: clamp(120px, 18vw, 200px); --map-high: calc(var(--map-wide) * 12 / 17); }
+.stage[data-trip] { --map-wide: clamp(190px, 32vw, 340px); --map-high: calc(var(--map-wide) * 17 / 25 + 24px); }
+.walk-corner { position: absolute; top: 12px; inset-inline-end: 12px; width: calc(var(--map-wide) + 4px); }
+.walk-minimap { padding: 0; border: 2px solid rgba(7, 9, 10, .8); border-radius: 8px; overflow: hidden; background: #07090a; cursor: pointer; line-height: 0; }
+.walk-minimap canvas { width: var(--map-wide); aspect-ratio: 17 / 12; image-rendering: pixelated; }
+.stage[data-trip] .walk-minimap canvas { aspect-ratio: 25 / 17; }
+.stage:not([data-trip]) :is(.walk-zoom, .walk-trip) { display: none; }
+.walk-zoom { position: absolute; top: 6px; inset-inline-end: 6px; display: grid; gap: 4px; }
+.walk-zoom button { width: 32px; height: 32px; padding: 0; border: 1px solid rgba(242, 251, 251, .35); border-radius: 8px; background: rgba(7, 9, 10, .74); color: #f2fbfb; font-size: 20px; line-height: 1; cursor: pointer; }
+.walk-zoom button:disabled { opacity: .4; cursor: default; }
+@media (pointer: coarse) { .walk-zoom button { width: 40px; height: 40px; } }
+/* The town one left, the way as a bar with a chevron on it, and the town one comes to. */
+.walk-trip { --done: 0; display: grid; grid-template-columns: minmax(0, auto) minmax(56px, 1fr) minmax(0, auto); align-items: center; gap: 8px; padding: 2px 8px; border-radius: 8px; background: rgba(7, 9, 10, .74); font-size: calc(12.5px * var(--scale)); font-weight: 700; line-height: 1.5; }
+.walk-trip[hidden] { display: none; }
+.walk-trip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.walk-trip i { position: relative; height: 4px; border-radius: 2px; background: linear-gradient(to right, #ffd23f calc(var(--done) * 100%), rgba(242, 251, 251, .35) 0); }
+.walk-trip i::after { content: ""; position: absolute; left: calc(var(--done) * 100%); top: 50%; width: 11px; height: 14px; transform: translate(-50%, -50%); background: #ffd23f; clip-path: polygon(0 0, 45% 0, 100% 50%, 45% 100%, 0 100%, 50% 50%); }
+html[dir="rtl"] .walk-trip i { transform: scaleX(-1); }
 /* What a sign says, under the middle of the picture. */
 .walk-says { position: absolute; left: 50%; top: 58%; transform: translateX(-50%); max-width: min(80%, 560px); margin: 0; padding: 5px 16px; border: 2px solid #733e39; border-radius: 6px; background: rgba(246, 236, 212, .94); color: #2b1a17; font-size: calc(17px * var(--scale)); font-weight: 700; line-height: 1.35; text-align: center; pointer-events: none; }
 .walk-says:empty { display: none; }
@@ -224,6 +241,13 @@ html[lang^="zh"] body, html[lang="ja"] body, html[lang="ko"] body, html[lang="th
 .walk-watch { position: absolute; bottom: 12px; inset-inline-start: 12px; display: grid; justify-items: start; gap: 4px; pointer-events: none; --time-keeper-size: clamp(3.4rem, 9vw, 5.6rem); --time-keeper-bg: #10181a; --time-keeper-ink: #f2fbfb; --time-keeper-muted: #b9c8c9; --time-keeper-line: rgba(242, 251, 251, .3); --time-keeper-accent: #ffd23f; --time-keeper-link: #7fe3e8; }
 .walk-watch > div { pointer-events: auto; }
 .walk-watch > span { padding: 2px 10px; border-radius: 999px; background: rgba(7, 9, 10, .66); font-size: calc(14px * var(--scale)); font-weight: 600; line-height: 1.5; white-space: nowrap; }
+/* The purse: the four balls of Vraki, by what they are worth (from Sinoi the Fisherman), and how much is in it. */
+.walk-watch > .walk-purse { display: flex; align-items: center; }
+.walk-purse i { width: 16px; height: 16px; margin-inline-end: -5px; background: url('../assets/ball-sapphire.png') center / 100% 100%; image-rendering: pixelated; }
+.walk-purse i:nth-of-type(2) { background-image: url('../assets/ball-aquamarine.png'); }
+.walk-purse i:nth-of-type(3) { background-image: url('../assets/ball-amethyst.png'); }
+.walk-purse i:nth-of-type(4) { background-image: url('../assets/ball-pearl.png'); margin-inline-end: 6px; }
+.walk-purse b { font-size: 1.35em; line-height: 1; }
 .walk-buttons button { pointer-events: auto; min-height: 40px; padding: 8px 14px; border: 1px solid rgba(242, 251, 251, .35); border-radius: 999px; background: rgba(7, 9, 10, .62); color: #f2fbfb; cursor: pointer; }
 .walk-buttons button[aria-pressed="true"] { background: #f2fbfb; color: #0b1012; }
 .walk-stick { position: absolute; left: 0; top: 0; width: 104px; height: 104px; margin: -52px; border: 2px solid rgba(242, 251, 251, .5); border-radius: 50%; background: rgba(7, 9, 10, .25); pointer-events: none; opacity: 0; }
@@ -233,7 +257,7 @@ html[lang^="zh"] body, html[lang="ja"] body, html[lang="ko"] body, html[lang="th
 .walk-debug[hidden] { display: none; }
 /* Its lines end over the Time Keeper: 26 of them share the height that is left. */
 .walk-debug > div { max-width: 50%; font-size: clamp(9px * var(--scale), (100cqh - 95px) / 38, 13px * var(--scale)); }
-.walk-debug > div + div { text-align: right; margin-top: calc(clamp(120px, 18vw, 200px) * 12 / 17 - 52px); }
+.walk-debug > div + div { text-align: right; margin-top: calc(var(--map-high) - 52px); }
 /* The last second of frames (src/scripts/walk/frames.ts), right under the small map. The looks are Sinoi the Fisherman's:
    half see-through, and two pixels to a dot. */
 .walk-frames { width: 128px; margin: 0 0 6px auto; padding: 2px 3px 3px; border: 1px solid #5a6988; background: rgb(10, 18, 31); opacity: .7; font-size: 11px; line-height: 1.3; }

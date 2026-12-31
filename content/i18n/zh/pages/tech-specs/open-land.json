@@ -11,6 +11,10 @@
   "en": "Somebody leaves a town",
   "t": "有人离开一座城镇"
  },
+ "0a2009b9226a": {
+  "en": "On the way from one town to the next, the small map gets larger and shows the whole trip, with a chevron where you are. You can zoom in and out.",
+  "t": "从一座城镇前往下一座的路上，小地图会变大，显示整段旅程，并在你所在之处标出一个 V 形箭头。你可以放大和缩小。"
+ },
  "2799e66d99e5": {
   "en": "The Atlas has a height only here and there. The hills in between are this engine’s own.",
   "t": "Atlas 只在少数地方给出了高度。其间的山丘是本引擎自己的。"
@@ -51,6 +55,10 @@
   "en": "Much smaller than in the novels",
   "t": "比小说里小得多"
  },
+ "5f197ca094c8": {
+  "en": "A Shared Wagon waits before the gates and at the circles, and a Shared Boat lies at the docks. One picks a place, and the ride goes there by itself over roads and water. The roads, the days and the fares are the Atlas’s. A seat costs pearls, and you walk as Deovandski, whose purse never gets empty.",
+  "t": "共享马车在城门前和圆圈处等候，共享船停在码头。选一个地方，马车或船就会沿着道路和水面自己前往。道路、天数和车费都来自 Atlas。一个位子要花珀尔，而你以 Deovandski 的身份行走，他的钱袋永远不会空。"
+ },
  "6340f88472b4": {
   "en": "The next town is raised in the haze",
   "t": "下一座城镇在雾霭中建起"
@@ -78,6 +86,10 @@
  "98256cb41589": {
   "en": "Vraki Wanderer · The land between the towns",
   "t": "Vraki Wanderer · 城镇之间的原野"
+ },
+ "99a2f13d376c": {
+  "en": "A seat is paid from a purse that never gets empty",
+  "t": "位子的钱出自一个永远不会空的钱袋"
  },
  "a4b83d487f1e": {
   "en": "Halfway there, metres are counted from it",
@@ -110,10 +122,6 @@
  "d38ddde885db": {
   "en": "On the way to the next town",
   "t": "去往下一座城镇的路上"
- },
- "d92d5921d6b3": {
-  "en": "A Shared Wagon waits before the gates and at the circles, and a Shared Boat lies at the docks. One picks a place, and the ride goes there by itself over roads and water. The roads, the days and the fares are the Atlas’s. Here nobody pays.",
-  "t": "共享马车在城门前和圆圈处等候，共享船停在码头。选一个地方，马车或船就会沿着道路和水面自己前往。道路、天数和车费都来自 Atlas。在这里没有人付钱。"
  },
  "de169f528b22": {
   "en": "A piece of land is 256 metres wide. Its place on the map alone decides how it looks, so the same hill is there on every visit.",

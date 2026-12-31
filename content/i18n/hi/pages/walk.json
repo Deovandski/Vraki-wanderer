@@ -1,7 +1,15 @@
 {
+ "032c36744f8b": {
+  "en": "Your purse: balls without end",
+  "t": "आपका बटुआ: कभी न ख़त्म होने वाली गेंदें"
+ },
  "06060f11d117": {
   "en": "Sound on or off",
   "t": "आवाज़ चालू या बंद करें"
+ },
+ "090b61026f20": {
+  "en": "Farther away",
+  "t": "और दूर"
  },
  "1aa4195c263c": {
   "en": "Swap the painter",
@@ -26,6 +34,10 @@
  "40cdbaa57775": {
   "en": "Compare the painters",
   "t": "चित्रकारों की तुलना करें"
+ },
+ "480cb18f3fea": {
+  "en": "Closer",
+  "t": "और पास"
  },
  "4c4d397680a4": {
   "en": "Debug <kbd class=\"with-keys\">F3</kbd>",
@@ -178,6 +190,10 @@
  "f00039ad223e": {
   "en": "Show the picture <kbd class=\"with-keys\">O</kbd>",
   "t": "तस्वीर दिखाएँ <kbd class=\"with-keys\">O</kbd>"
+ },
+ "f145d455ee30": {
+  "en": "Zoom the map of a trip",
+  "t": "सफ़र का नक़्शा ज़ूम करें"
  },
  "f70d3276c6e6": {
   "en": "Menu, and free the mouse",

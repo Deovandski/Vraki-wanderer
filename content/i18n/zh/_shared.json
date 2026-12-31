@@ -135,6 +135,10 @@
   "en": "lazy",
   "t": "懒惰"
  },
+ "10a088249ba4": {
+  "en": "The pearls are what a seat costs. You walk as Deovandski, and his purse never gets empty.",
+  "t": "珀尔是一个位子的价钱。你以 Deovandski 的身份行走，他的钱袋永远不会空。"
+ },
  "123efa6f7762": {
   "en": "To-go restaurant",
   "t": "外带餐馆"
@@ -1031,10 +1035,6 @@
   "en": "patient",
   "t": "有耐心"
  },
- "b1c808890e27": {
-  "en": "The pearls are what a seat costs in Vraki. Here nobody pays.",
-  "t": "珀尔是在弗拉基坐一个位子的价钱。在这里没有人付钱。"
- },
  "b362225987df": {
   "en": "Old Bert's Bar",
   "t": "老伯特酒吧"
@@ -1218,6 +1218,10 @@
  "c8286ba3a325": {
   "en": "The spot is forgotten",
   "t": "位置已忘记"
+ },
+ "c8e0eec752c2": {
+  "en": "% pearls paid",
+  "t": "已付 % 珀尔"
  },
  "c96d416e3534": {
   "en": "Find a place <input type=\"search\" data-walk=\"find\" autocomplete=\"off\" spellcheck=\"false\">",

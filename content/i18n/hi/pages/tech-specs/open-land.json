@@ -11,6 +11,10 @@
   "en": "Somebody leaves a town",
   "t": "कोई शहर से निकलता है"
  },
+ "0a2009b9226a": {
+  "en": "On the way from one town to the next, the small map gets larger and shows the whole trip, with a chevron where you are. You can zoom in and out.",
+  "t": "एक शहर से अगले शहर के रास्ते पर छोटा नक़्शा बड़ा हो जाता है और पूरा सफ़र दिखाता है, जहाँ आप हैं वहाँ एक तीर के निशान के साथ। आप ज़ूम इन और ज़ूम आउट कर सकते हैं।"
+ },
  "2799e66d99e5": {
   "en": "The Atlas has a height only here and there. The hills in between are this engine’s own.",
   "t": "Atlas में ऊँचाई बस कहीं-कहीं दी गई है। बीच की पहाड़ियाँ इस इंजन की अपनी हैं।"
@@ -51,6 +55,10 @@
   "en": "Much smaller than in the novels",
   "t": "उपन्यासों से बहुत छोटी"
  },
+ "5f197ca094c8": {
+  "en": "A Shared Wagon waits before the gates and at the circles, and a Shared Boat lies at the docks. One picks a place, and the ride goes there by itself over roads and water. The roads, the days and the fares are the Atlas’s. A seat costs pearls, and you walk as Deovandski, whose purse never gets empty.",
+  "t": "साझा गाड़ी फाटकों के सामने और घेरों पर इंतज़ार करती है, और साझा नाव घाटों पर रहती है। कोई जगह चुनिए, और सवारी सड़कों और पानी से होकर अपने आप वहाँ जाती है। सड़कें, दिन और किराए Atlas के हैं। एक सीट पर्ल में मिलती है, और आप Deovandski बनकर चलते हैं, जिनका बटुआ कभी ख़ाली नहीं होता।"
+ },
  "6340f88472b4": {
   "en": "The next town is raised in the haze",
   "t": "अगला शहर धुंध में खड़ा होता है"
@@ -78,6 +86,10 @@
  "98256cb41589": {
   "en": "Vraki Wanderer · The land between the towns",
   "t": "Vraki Wanderer · शहरों के बीच की ज़मीन"
+ },
+ "99a2f13d376c": {
+  "en": "A seat is paid from a purse that never gets empty",
+  "t": "सीट का पैसा ऐसे बटुए से जाता है जो कभी ख़ाली नहीं होता"
  },
  "a4b83d487f1e": {
   "en": "Halfway there, metres are counted from it",
@@ -110,10 +122,6 @@
  "d38ddde885db": {
   "en": "On the way to the next town",
   "t": "अगले शहर के रास्ते में"
- },
- "d92d5921d6b3": {
-  "en": "A Shared Wagon waits before the gates and at the circles, and a Shared Boat lies at the docks. One picks a place, and the ride goes there by itself over roads and water. The roads, the days and the fares are the Atlas’s. Here nobody pays.",
-  "t": "साझा गाड़ी फाटकों के सामने और घेरों पर इंतज़ार करती है, और साझा नाव घाटों पर रहती है। कोई जगह चुनिए, और सवारी सड़कों और पानी से होकर अपने आप वहाँ जाती है। सड़कें, दिन और किराए Atlas के हैं। यहाँ कोई पैसे नहीं देता।"
  },
  "de169f528b22": {
   "en": "A piece of land is 256 metres wide. Its place on the map alone decides how it looks, so the same hill is there on every visit.",

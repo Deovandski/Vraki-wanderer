@@ -8,6 +8,7 @@ mod gl;
 mod heard;
 mod out;
 mod rides;
+mod trip;
 
 use atlas::{
     Calendar, Climate, Creatures, Faces, Folk, Ground, Houses, Listed, Looks, Model, Roster, Rows,
@@ -26,7 +27,7 @@ use soft::Soft;
 use std::collections::HashMap;
 use std::sync::Arc;
 use town::{BIG_WINGA, Country, Mark, Shape, Steed};
-use walk::{Clock, Intent, Sky as _, Walker, Wings};
+use walk::{Clock, Intent, Purse, Sky as _, Walker, Wings};
 use wasm_bindgen::prelude::*;
 use web_sys::{CanvasRenderingContext2d, HtmlCanvasElement, ImageData};
 
@@ -62,6 +63,8 @@ pub struct Wanderer {
     /// On a wagon or a boat of the kingdom.
     drive: Option<rides::Drive>,
     shores: rides::Shores,
+    journey: trip::Way,
+    purse: Purse,
     company: company::Company,
     /// How high everything is, for whoever flies over it.
     roofs: Roofs,
@@ -192,6 +195,8 @@ impl Wanderer {
             ride: None,
             drive: None,
             shores: rides::Shores::default(),
+            journey: trip::Way::default(),
+            purse: Purse::Endless,
             company: company::Company::default(),
             roofs: Roofs::default(),
             clock: Clock::default(),

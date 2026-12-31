@@ -25,3 +25,4 @@ One file for each choice that shapes the engine: what was asked, what was weighe
 | [19](19-what-one-hears.md) | The engine says what one hears, and most sounds are made in code | Claude |
 | [20](20-the-atlass-dice-say-who-is-on-the-road.md) | The Atlas's dice say who is on the road | Claude |
 | [21](21-a-home-is-made-when-its-door-opens.md) | A home is made when its door opens | Claude |
+| [22](22-a-seat-is-paid-from-an-endless-purse.md) | A seat is paid from a purse that never gets empty | Deovandski |

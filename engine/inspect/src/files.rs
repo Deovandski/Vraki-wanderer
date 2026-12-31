@@ -1,10 +1,12 @@
 //! The Atlas's files on this computer: a clone of the Atlas, or this repository's copy, which has the same folders.
 
+use crate::check;
 use atlas::{
     Calendar, Creatures, Faces, Folk, Ground, Houses, Index, Layout, Listed, Look, Looks, Model,
     Paths, Roster, Rows, Scenery, Seasons, Shops, Sides, Sky, Things, TravelRules, View, Weathers,
     Word, WorldMap, Zones,
 };
+use land::{Circle, Land, Link, Outline, Site};
 use look::Bodies;
 use std::collections::HashMap;
 use std::fs;
@@ -226,6 +228,45 @@ impl Files {
     pub fn paths(&self) -> Result<Paths, String> {
         let file = "world/paths.json";
         Paths::read(file, &self.text(file)?).map_err(|e| e.0)
+    }
+
+    /// Raises every town to measure it, and joins them by the roads of the map.
+    pub fn outline(&self) -> Result<Outline, String> {
+        let sites = check::every(self, |_, r| {
+            r.ready().then(|| r.town.as_ref().ok().map(Site::of))
+        })?;
+        self.outline_of(sites.into_values().flatten().flatten().collect())
+    }
+
+    /// The same for somebody who has measured them.
+    pub fn outline_of(&self, sites: Vec<Site>) -> Result<Outline, String> {
+        let world = self.world()?;
+        let circles = world.circles.iter();
+        let circles = circles.map(|c| Circle {
+            id: c.id,
+            at: [c.x, c.y],
+        });
+        Ok(Outline {
+            sites,
+            links: Link::all(&world, &self.paths()?),
+            circles: circles.collect(),
+        })
+    }
+
+    /// The land between the towns. It takes some seconds to measure all of them, so OUTLINE may name the file that
+    /// [`crate::pack`] wrote of it.
+    pub fn land(&self) -> Result<Land, String> {
+        let outline = match std::env::var("OUTLINE") {
+            Ok(file) => {
+                serde_json::from_str(&read(Path::new(&file))?).map_err(|e| e.to_string())?
+            }
+            Err(_) => self.outline()?,
+        };
+        Ok(Land::new(outline, &self.ground()?, &self.country.scenery))
+    }
+
+    pub fn scenery(&self) -> &Scenery {
+        &self.country.scenery
     }
 
     pub fn travel_rules(&self) -> Result<TravelRules, String> {

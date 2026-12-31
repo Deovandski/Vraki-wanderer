@@ -18,6 +18,7 @@
 use crate::geometry::{V2, gap, nearest_on, walk};
 use crate::models;
 use crate::raise::{BODY, Mark, Raising};
+use crate::steps::pause;
 use crate::thing::{Source, Sprite, Stand, Thing};
 use atlas::{Origin, Part};
 
@@ -29,7 +30,7 @@ const TREE: f32 = 9.5;
 const TRUNK_PEOPLE: [&str; 2] = ["freeish", "new-freeish"];
 
 /// Stands the lamps that the Atlas has up, and says whether it has any.
-fn told(r: &mut Raising<'_>) -> bool {
+async fn told(r: &mut Raising<'_>) -> bool {
     let (layout, country) = (r.layout, r.country);
     let mut any = false;
     for row in country.rows.of(&layout.id) {
@@ -57,7 +58,7 @@ fn told(r: &mut Raising<'_>) -> bool {
             .map(|[x, y, faces]| (r.plan.ground([*x, *y]), *faces as f32));
         // One in the sea would have nothing to stand on. The Atlas had 32 of those once.
         let at: Vec<_> = at.filter(|(p, _)| !r.ground.at(p[0], p[1]).wet()).collect();
-        models::line_up(r, "lamp", shape, at.into_iter(), source);
+        models::line_up(r, "lamp", shape, at.into_iter(), source).await;
         let [low, high] = shape.model.bounds();
         let middle = [low[0], low[2], high[0], high[2]].map(f32::abs);
         let middle = middle.into_iter().fold(0.0, f32::max);
@@ -97,8 +98,8 @@ fn step_aside(r: &Raising<'_>, spots: &mut [Mark]) {
     }
 }
 
-pub(crate) fn light(r: &mut Raising<'_>, spots: &mut [Mark]) {
-    if told(r) {
+pub(crate) async fn light(r: &mut Raising<'_>, spots: &mut [Mark]) {
+    if told(r).await {
         step_aside(r, spots);
         return;
     }
@@ -114,6 +115,7 @@ pub(crate) fn light(r: &mut Raising<'_>, spots: &mut [Mark]) {
     let mut lamps: Vec<Thing> = vec![];
     let streets = r.streets.clone();
     for s in streets.iter().filter(|s| s.is_street()) {
+        pause().await;
         let mut found = vec![];
         let mut left = false;
         walk(&s.line, APART, |p, way, _| {

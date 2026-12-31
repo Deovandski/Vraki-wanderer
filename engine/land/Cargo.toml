@@ -1,0 +1,15 @@
+[package]
+name = "land"
+description = "The land between the towns: raises it from the world map, a square at a time. No pictures, no browser."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+atlas = { workspace = true }
+serde = { workspace = true }
+town = { workspace = true }
+
+[lints]
+workspace = true

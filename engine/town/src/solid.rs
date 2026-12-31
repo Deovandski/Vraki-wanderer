@@ -4,6 +4,7 @@ use crate::geometry::V2;
 use crate::thing::{Bay, Furniture, Sprite, Stand, Thing};
 use crate::{Crop, Sight};
 use std::collections::HashMap;
+use std::hash::{BuildHasherDefault, Hasher};
 
 /// How much wider the Tastyleaf Tree is at its foot than higher up its trunk.
 pub const TREE_FOOT: f32 = 1.15;
@@ -221,7 +222,32 @@ const SQUARE: f32 = 16.0;
 #[derive(Debug, Clone, Default)]
 pub struct Solids {
     list: Vec<Solid>,
-    squares: HashMap<(i32, i32), Vec<u32>>,
+    /// Which one is in a square, and where the next one of the same square is in this list, or [`LAST`].
+    links: Vec<(u32, u32)>,
+    /// The first and the last of a square among those. A list for each square would be thousands of little ones, and a
+    /// city is gone through several times while it is raised.
+    squares: HashMap<(i32, i32), (u32, u32), BuildHasherDefault<Spread>>,
+}
+
+/// Nothing comes after it.
+const LAST: u32 = u32::MAX;
+
+/// Spreads the numbers of a square. Nobody picks them to do harm, so it can be a quick one.
+#[derive(Debug, Clone, Default)]
+struct Spread(u64);
+
+impl Hasher for Spread {
+    fn finish(&self) -> u64 {
+        self.0 ^ self.0 >> 32
+    }
+
+    fn write(&mut self, bytes: &[u8]) {
+        bytes.iter().for_each(|b| self.write_i32(i32::from(*b)));
+    }
+
+    fn write_i32(&mut self, n: i32) {
+        self.0 = (self.0.rotate_left(5) ^ u64::from(n as u32)).wrapping_mul(0x517c_c1b7_2722_0a95);
+    }
 }
 
 impl Solids {
@@ -232,6 +258,9 @@ impl Solids {
     /// Of things, and of bodies that aren't a thing's own.
     pub(crate) fn with(things: &[Thing], bodies: &[Solid]) -> Solids {
         let mut s = Solids::default();
+        s.list.reserve(things.len() + bodies.len());
+        s.links.reserve(2 * things.len());
+        s.squares.reserve(things.len() / 2);
         for solid in things
             .iter()
             .filter_map(Solid::of)
@@ -242,7 +271,13 @@ impl Solids {
             let square = |v: f32| (v / SQUARE).floor() as i32;
             for j in square(at[1] - r)..=square(at[1] + r) {
                 for i in square(at[0] - r)..=square(at[0] + r) {
-                    s.squares.entry((i, j)).or_default().push(n);
+                    let link = s.links.len() as u32;
+                    s.links.push((n, LAST));
+                    let (_, last) = s.squares.entry((i, j)).or_insert((link, link));
+                    if *last != link {
+                        s.links[*last as usize].1 = link;
+                        *last = link;
+                    }
                 }
             }
             s.list.push(solid);
@@ -255,11 +290,11 @@ impl Solids {
         let square = |v: f32| (v / SQUARE).floor() as i32;
         (square(p[1] - body)..=square(p[1] + body)).flat_map(move |j| {
             (square(p[0] - body)..=square(p[0] + body)).flat_map(move |i| {
-                self.squares
-                    .get(&(i, j))
-                    .into_iter()
-                    .flatten()
-                    .map(|n| &self.list[*n as usize])
+                let first = self.squares.get(&(i, j)).map(|s| s.0);
+                let links = std::iter::successors(first, |at| {
+                    Some(self.links[*at as usize].1).filter(|next| *next != LAST)
+                });
+                links.map(|at| &self.list[self.links[at as usize].0 as usize])
             })
         })
     }

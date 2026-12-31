@@ -38,6 +38,7 @@ const make = (webgl: boolean): Wanderer => new module.Wanderer(new HTMLCanvasEle
 
 assert.throws(() => make(true), 'without WebGL 2 the engine says so, and the page takes the other painter');
 const w = make(false);
+w.spread(world('land.json'));
 const colours = (): number => new Set(new Uint32Array(shown.buffer)).size;
 
 for (const id of ['cocona-island', 'cliffbay', 'sanbi', 'unnamed-16']) {
@@ -141,6 +142,42 @@ for (const id of ['cocona-island', 'cliffbay', 'sanbi', 'unnamed-16']) {
   console.log(`sanbi: met ${who} in the castle, ${far} m away, and read the profile`);
 }
 
+// One walks out of a town and into the next one, and nothing is opened anew on the way.
+{
+  const files = (id: string): [string, string | undefined] => [world(`drafts/layouts/${id}.json`), index.places.find((p) => p.id === id)?.picture ? world(`views/${id}.json`) : undefined];
+  const w = make(false);
+  w.spread(world('land.json'));
+  w.open(...files('fork-point'), undefined, () => performance.now());
+  assert.ok(!w.outside() && w.place() === 'fork-point');
+  w.stand(225, 92, Math.PI / 2);
+  let [step, there, slow, rises] = [0, false, 0, 0];
+  const day = w.day();
+  for (; step < 60 * 90 && w.place() === 'fork-point'; step++) {
+    const started = performance.now();
+    w.go(1 / 60, 1, 0, 0, true);
+    slow = Math.max(slow, performance.now() - started);
+    rises += Number(w.debug().includes('\ton its way\tforway'));
+    if (step % 30) continue;
+    w.paint();
+    there ||= w.outside();
+    const next = w.wants();
+    if (next) w.prepare(...files(next), () => performance.now());
+  }
+  assert.equal(w.place(), 'forway', `one is still at ${w.place()} after ${step / 60} seconds`);
+  assert.ok(there && w.outside(), 'the land is between the two');
+  assert.ok(rises > 50, `Forway rises a little in every frame, in ${rises} of them`);
+  const [x, z] = w.at();
+  assert.ok(x < -4000 && Math.abs(z) < 2000, `one comes to Forway from the west: ${x}, ${z}`);
+  assert.ok(w.day() - day <= 1, 'one circle at the most');
+  assert.equal(w.land_map().length, 8 + 170 * 120 * 4);
+  assert.match(w.debug(), /\tland\tsquare \d+, \d+/);
+  for (let i = 0; i < 60 * 40; i++) w.go(1 / 60, 1, 0, 0, true);
+  assert.ok(!w.outside(), 'and into the town');
+  w.paint();
+  assert.ok(colours() > 20);
+  console.log(`fork-point to forway: ${(step / 60).toFixed(0)} seconds of running, Forway rose in ${rises} frames, the slowest took ${slow.toFixed(1)} ms`);
+}
+
 // A sign is in the Vraki script, and whoever looks at it gets the page's words for it.
 {
   const page = fs.readFileSync(path.join(PUBLIC, '../src/pages/walk.astro'), 'utf8');
@@ -159,7 +196,7 @@ assert.throws(() => w.open('{"format": 99}', undefined, undefined, () => 0), /fo
 w.paint(); // and the engine goes on
 // The start screen says how much one press loads. GitHub Pages sends everything but pictures packed.
 const says = Number(/Sends about (\d+) KB/.exec(fs.readFileSync(path.join(PUBLIC, '../src/pages/walk.astro'), 'utf8'))![1]);
-const loads = [`engine/${name}.js`, `engine/${name}_bg.wasm`, ...['places.json', 'country.json', 'drafts/scenery.json', 'drafts/pixel.json', 'drafts/layouts/sanbi.json', 'people/towns/sanbi.json', 'views/sanbi.json', 'views/pixel/sanbi.png', ...index.places.find((p) => p.id === 'sanbi')!.models!.flatMap((m) => [m.file, m.light!.file]).map((f) => `models/made/${f}.gz`), ...[...index.ride, ...index.places.find((p) => p.id === 'sanbi')!.folk!].map((m) => `models/made/${m.light!.file}.gz`)].map((f) => `world/${f}`)]
+const loads = [`engine/${name}.js`, `engine/${name}_bg.wasm`, ...['places.json', 'country.json', 'land.json', 'drafts/scenery.json', 'drafts/pixel.json', 'drafts/layouts/sanbi.json', 'people/towns/sanbi.json', 'views/sanbi.json', 'views/pixel/sanbi.png', ...index.places.find((p) => p.id === 'sanbi')!.models!.flatMap((m) => [m.file, m.light!.file]).map((f) => `models/made/${f}.gz`), ...[...index.ride, ...index.places.find((p) => p.id === 'sanbi')!.folk!].map((m) => `models/made/${m.light!.file}.gz`)].map((f) => `world/${f}`)]
   .map((f) => ({ f, bytes: fs.readFileSync(path.join(PUBLIC, f)) }))
   .reduce((sum, { f, bytes }) => sum + (/\.(png|gz)$/.test(f) ? bytes : gzipSync(bytes)).length, 0) / 1000;
 assert.ok(Math.abs(loads / says - 1) < 0.1, `one press loads ${loads.toFixed(0)} KB, and the walk page says ${says}`);

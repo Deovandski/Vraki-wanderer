@@ -127,6 +127,15 @@ impl Scene {
             let at = square_of(t);
             squares.entry(at).or_default().push(n as u32);
         }
+        // Far from a city's streets there are only trees, and those grow when somebody comes near.
+        let mut last = None;
+        for [x, z] in town.wilds() {
+            let cell = |v: f32| (v / SQUARE).floor() as i32;
+            let at = (cell(x), cell(z));
+            if last.replace(at) != Some(at) {
+                squares.entry(at).or_default();
+            }
+        }
         let moves = |t: &&Thing| matches!(t.stand, Stand::Sight(s) if s.moves());
         let doors = town.doors.iter().enumerate();
         let houses = doors
@@ -228,10 +237,13 @@ impl Scene {
                 let middle = |n: i32| (n as f32 + 0.5) * SQUARE;
                 let here = [camera.eye[0], camera.eye[2]];
                 // No square has things from two parts of a town in it, so its first one speaks for all.
-                let first = self.squares[&(*i, *j)][0];
-                let t = &self.town.things[first as usize];
+                let first = self.squares[&(*i, *j)].first();
                 let mid = [middle(*i), middle(*j)];
-                self.town.plan.in_reach(here, [t.x, t.z])
+                let at = first.map_or(mid, |n| {
+                    let t = &self.town.things[*n as usize];
+                    [t.x, t.z]
+                });
+                self.town.plan.in_reach(here, at)
                     && !self.town.hides(here, mid, SQUARE / 2.0)
                     && camera.sees(middle(*i), middle(*j), REACH)
             })
@@ -362,6 +374,10 @@ impl Scene {
                 _ => mesh.stand(t),
             }
         }
+        let low = [square.0, square.1].map(|n| n as f32 * SQUARE);
+        for t in self.town.wild_trees(low, low.map(|v| v + SQUARE)) {
+            mesh.stand(&t);
+        }
         mesh
     }
 
@@ -477,6 +493,24 @@ impl Scene {
     pub(crate) fn row(&self, square: Square) -> Option<Mesh> {
         let k = self.rows.binary_search_by_key(&square, |r| r.0).ok()?;
         Some(self.mesh((ROWS, k as i32 * 2)))
+    }
+
+    /// How far away a square of the street begins, in metres. A room is always near.
+    pub fn away(&self, square: Square, camera: &Camera) -> f32 {
+        let from = |x: f32, z: f32| (x - camera.eye[0]).hypot(z - camera.eye[2]);
+        let whole = |(i, j): Square| {
+            let [x, z] = [i, j].map(|n| (n as f32 + 0.5) * SQUARE);
+            from(x, z) - SQUARE * 0.71
+        };
+        match square {
+            (ROOM | WELL, _) => 0.0,
+            (MODEL, n) => {
+                let t = &self.town.things[n as usize / 4];
+                from(t.x, t.z)
+            }
+            (ROWS, n) => whole(self.rows[n as usize / 2].0),
+            own => whole(own),
+        }
     }
 
     /// Is this next to nothing to make ready? Then it never waits for its turn, or a lamp would be gone for a moment

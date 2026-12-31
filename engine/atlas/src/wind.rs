@@ -87,7 +87,8 @@ impl Ground {
         p + (q - p) * (b - j as f64)
     }
 
-    fn km(&self, at: Point) -> f64 {
+    /// How high the ground is at a spot of the map, in kilometres.
+    pub fn km(&self, at: Point) -> f64 {
         self.at(&self.height, 1, 0, at) / 10.0
     }
 }

@@ -15,6 +15,7 @@ use crate::geometry::{V2, along, gap, length};
 use crate::ground::Kind;
 use crate::quarters::Quarters;
 use crate::raise::{Raising, Street};
+use crate::steps::pause;
 use crate::style::some;
 use crate::thing::{Building, Lot, SourceId, Stand, Thing, Wall};
 
@@ -35,12 +36,13 @@ const MOST_IN_BLOCK: u16 = 12;
 /// Which cells are taken.
 struct Taken(Vec<bool>);
 
-pub(crate) fn fill(r: &mut Raising<'_>) {
+pub(crate) async fn fill(r: &mut Raising<'_>) {
     let full = r.look.houses.unwrap_or(1.0);
     if full <= 0.0 {
         return;
     }
     let quarters = r.quarters();
+    pause().await;
     let mut taken = Taken(
         r.ground
             .kinds
@@ -59,6 +61,7 @@ pub(crate) fn fill(r: &mut Raising<'_>) {
             }
         }
     }
+    pause().await;
     for t in r.things.clone() {
         taken.take(r, [t.x, t.z], [t.w + 4.0, t.d.max(t.w * 0.2) + 4.0], t.turn);
     }
@@ -92,12 +95,14 @@ pub(crate) fn fill(r: &mut Raising<'_>) {
     for row in 0..ROWS {
         for (street, source) in streets.iter().zip(&sources) {
             for left in [true, false] {
-                fill_row(r, &mut taken, street, *source, left, row, (full, &quarters));
+                pause().await;
+                fill_row(r, &mut taken, street, *source, left, row, (full, &quarters)).await;
             }
         }
     }
     for street in &streets {
         for left in [true, false] {
+            pause().await;
             lay_lanes(r, &taken, street, left);
         }
     }
@@ -119,7 +124,7 @@ fn row_offset(street: &Street, row: u8) -> f32 {
     street.half + 3.0 + ROW / 2.0 + f32::from(row) * ROW + f32::from(row / 2) * LANE
 }
 
-fn fill_row(
+async fn fill_row(
     r: &mut Raising<'_>,
     taken: &mut Taken,
     street: &Street,
@@ -133,6 +138,9 @@ fn fill_row(
     let off = row_offset(street, row) * if left { -1.0 } else { 1.0 };
     let whole = block_of(r);
     for block in 0..(long / whole).ceil() as u16 {
+        if block % 8 == 7 {
+            pause().await;
+        }
         let mut at = f32::from(block) * whole + LANE / 2.0;
         let end = (at + whole - LANE).min(long);
         // The ground of the house before, which the next one may touch where they stand wall to wall.

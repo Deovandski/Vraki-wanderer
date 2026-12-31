@@ -11,4 +11,4 @@ The second one is there because it needs nothing. It runs in CI, where there is 
 
 The picture is 200 lines high on purpose, so the software painter keeps up.
 
-**What it costs:** the ground's pattern and the haze are written twice, once in Rust and once in the shader. They are small, they sit next to each other in `engine/look`, and each says so.
+**What it costs:** the ground's pattern, the haze and the mean of what a dot covers are written twice, once in Rust and once in the shader. They are small, they sit next to each other in `engine/look`, and each says so.

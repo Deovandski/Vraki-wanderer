@@ -7,6 +7,7 @@
 //! inspect picture <atlas> <town> <file.png> <door>       from a road, by the place it leads to, or from a building's door;
 //!                                                        with `/inside` after the building's id, from inside it
 //!                                                        with `/door` or `/way-out`, right before its door
+//! inspect land <atlas> <file.png> [x z metres]            the land from above: all of it, or so many metres around a spot
 //! inspect copy <clone> <atlas>                           bring this repository's copy of the Atlas up to date
 //! inspect facts <atlas> <file.json>                      what this engine adds to the Atlas at its named places
 //! inspect pack <atlas> <folder>                          the files the website needs, with a list of the places
@@ -16,6 +17,8 @@ use files::Files;
 use std::path::Path;
 use std::process::ExitCode;
 
+#[cfg(test)]
+mod bands;
 mod check;
 mod copy;
 mod facts;
@@ -23,6 +26,9 @@ mod files;
 mod findings;
 #[cfg(test)]
 mod indoors;
+mod land_map;
+#[cfg(test)]
+mod out;
 mod pack;
 mod picture;
 #[cfg(test)]
@@ -35,6 +41,10 @@ fn main() -> ExitCode {
     let done = match words[..] {
         ["check", folder] => Files::open(Path::new(folder)).and_then(|f| check::tell(&f)),
         ["copy", from, to] => copy::copy(Path::new(from), Path::new(to)),
+        ["land", folder, file] => land_map::whole(Path::new(folder), file),
+        ["land", folder, file, x, z, wide] => {
+            numbers([x, z, wide]).and_then(|spot| land_map::part(Path::new(folder), file, spot))
+        }
         ["facts", folder, out] => facts::tell(Path::new(folder), Path::new(out)),
         ["pack", from, to] => pack::pack(Path::new(from), Path::new(to)),
         ["picture", folder, id, file] => {

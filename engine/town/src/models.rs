@@ -3,6 +3,7 @@
 use crate::geometry::V2;
 use crate::raise::Raising;
 use crate::solid::Solid;
+use crate::steps::pause;
 use crate::thing::{SourceId, Stand, Thing};
 use crate::wells::Step;
 use atlas::{Body, Model, Placed};
@@ -46,7 +47,7 @@ pub fn turned(t: &Thing, [x, z]: V2) -> V2 {
 }
 
 /// Stands models up in a row, all alike, right where the Atlas has them.
-pub(crate) fn line_up(
+pub(crate) async fn line_up(
     r: &mut Raising<'_>,
     kind: &str,
     shape: &Arc<Shape>,
@@ -59,7 +60,10 @@ pub(crate) fn line_up(
         shape: shape.clone(),
         row: true,
     });
-    for (at, faces) in at {
+    for (n, (at, faces)) in at.enumerate() {
+        if n.is_multiple_of(32) {
+            pause().await;
+        }
         put(r, model, shape, at, faces, source);
     }
 }

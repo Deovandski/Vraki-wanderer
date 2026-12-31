@@ -1,6 +1,6 @@
 //! `world/world-map.json`: which places there are, and where.
 
-use crate::{Point, Refused};
+use crate::{End, Point, Refused};
 use serde::Deserialize;
 
 #[derive(Debug, Clone, Deserialize)]
@@ -35,6 +35,20 @@ pub struct Circle {
     pub y: f64,
 }
 
+/// A trail from a village without a road of its own to the nearest circle or place.
+#[derive(Debug, Clone, Deserialize)]
+pub struct SmallRoad {
+    /// The place it begins at.
+    pub id: String,
+    /// Where it leads.
+    pub to: End,
+    /// `trail`, `bridge` or `boat`.
+    pub kind: String,
+    /// What it goes over in between, in map pixels.
+    #[serde(default)]
+    pub points: Vec<Point>,
+}
+
 /// The part of the world map this engine reads.
 #[derive(Debug, Clone, Deserialize)]
 pub struct WorldMap {
@@ -49,6 +63,9 @@ pub struct WorldMap {
     /// The circles on the roads.
     #[serde(default)]
     pub circles: Vec<Circle>,
+    /// The trails to the villages.
+    #[serde(default)]
+    pub small_roads: Vec<SmallRoad>,
 }
 
 impl WorldMap {

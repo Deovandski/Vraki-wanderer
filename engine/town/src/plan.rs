@@ -132,6 +132,19 @@ impl Plan {
         }
     }
 
+    /// Where on the world map the middle of the town's metres is, in pixels.
+    pub fn middle_on_map(&self) -> Point {
+        match self.space {
+            Space::Local => self.at,
+            _ => self.origin,
+        }
+    }
+
+    /// Does the town lie on steps that are cut into a mountain?
+    pub fn on_steps(&self) -> bool {
+        self.terraces.is_some()
+    }
+
     /// Which spot of the map the country at a spot of the town is read from.
     ///
     /// For a city that is the layout's own coordinates. A village is a dot on the map, so there the country draws

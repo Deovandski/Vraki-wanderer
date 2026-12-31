@@ -35,17 +35,19 @@ mod schools;
 mod seasons;
 mod shops;
 mod sights;
+mod sizes;
 mod taverns;
 mod textures;
 mod told;
 mod trades;
+mod vista;
 mod vraki;
 mod works;
 
 pub use air::Air;
 pub use bodies::{Bodies, Body, Watching};
 pub use camera::{Camera, far};
-pub use light::{Light, Lights, MOON_SIZE, SUN_SIZE, chance, cobble};
+pub use light::{Light, Lights, MOON_SIZE, SUN_SIZE, Spread, chance, cobble};
 pub use mesh::{Mesh, Vertex, colour_of};
 pub use pick::{Hit, Known, known, pick, read};
 pub use rider::{Myself, Ridden};
@@ -53,7 +55,9 @@ pub use roofs::Roofs;
 pub use scene::{Moving, SQUARE, Scene, Seen, Square};
 pub use seasons::Dress;
 pub use sights::Stuff;
+pub use sizes::{Cover, SIZES, TAPS, sizes};
 pub use textures::{GLOWS, HALO, LAYERS, Layer, RAINLIT, TEXELS, textures};
+pub use vista::{Beyond, Corner, Key, Patch, Vista, growth, relief};
 
 /// How many lines high a picture is. The page enlarges it with hard pixels.
 pub const LINES: usize = 200;

@@ -637,8 +637,12 @@ impl Town {
         through.or_else(|| self.head_of_the_stairs(room))
     }
 
-    /// The number of the room a spot is in.
+    /// The number of the room a spot is in. The floors over the ground lie beside the town, where the land around it is
+    /// too: for somebody who is out there, there are none ([`Town::out`]).
     pub fn room_at(&self, p: V2) -> Option<usize> {
+        if self.out && self.ground.index(p[0], p[1]).is_none() {
+            return None;
+        }
         self.rooms.iter().position(|r| r.holds(p))
     }
 
@@ -663,9 +667,13 @@ impl Town {
         let within = |v: f32, from: f32, cells: usize| {
             v > from + EDGE && v < from + cells as f32 * g.cell - EDGE
         };
-        within(p[0], g.x0, g.w)
-            && within(p[1], g.z0, g.h)
-            && g.at(p[0], p[1]) != crate::Kind::Air
+        within(p[0], g.x0, g.w) && within(p[1], g.z0, g.h) && self.under_the_sky(p)
+    }
+
+    /// The same for somebody who can go on over the edge.
+    pub fn under_the_sky(&self, p: V2) -> bool {
+        let g = &self.ground;
+        g.at(p[0], p[1]) != crate::Kind::Air
             && !(self.cave && !self.before_the_mountain(p))
             && !self.plan.indoors(p)
     }

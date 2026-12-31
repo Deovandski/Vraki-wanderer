@@ -6,7 +6,7 @@
 // A bar is as high as its frame took: green up to 17 ms, yellow up to 33 ms, and red past that, which is a hitch. Its
 // lowest part is the engine's own steps (blue), then its painting (purple). The rest is outside the engine: waiting for
 // the screen, the graphics card, the browser. Over the bars stand the frame rate, the longest frame and how many hitches
-// there were since one came to this place.
+// there were since one travelled here.
 //
 // Each frame writes one bar into a picture of 60 x 16 dots and nothing else. The numbers change four times a second.
 

@@ -23,6 +23,10 @@
   "en": "Their name, and a profile to open",
   "t": "اسمه، وملف تعريفي يمكن فتحه"
  },
+ "239fc11a3279": {
+  "en": "Tests that meet people at their hours, one that follows everybody in a street, and one that keeps what isn’t published out",
+  "t": "اختبارات تلتقي الناس في أوقاتهم، وواحد يتبع كل من في الشارع، وواحد يُبقي ما لم يُنشر خارجًا"
+ },
  "2d595ed623df": {
   "en": "Who is in the street right now",
   "t": "من في الشارع الآن"
@@ -34,6 +38,10 @@
  "312df6edfc37": {
   "en": "their race, their clothes, their guards",
   "t": "عِرقهم وملابسهم وحراسهم"
+ },
+ "3c09f600f7d2": {
+  "en": "Each street has lines for people and for wagons, around its lamps and walls. So nobody jumps where the street bends, and nobody disappears while you look at them. In the evening, people go home once you look away.",
+  "t": "لكل شارع خطوط للناس وللعربات، تدور حول مصابيحه وجدرانه. لذلك لا يقفز أحد حيث ينعطف الشارع، ولا يختفي أحد وأنت تنظر إليه. وفي المساء يعود الناس إلى بيوتهم حين تصرف نظرك."
  },
  "547a3c615485": {
   "en": "<code translate=\"no\">models/made/folk.json</code>, <code translate=\"no\">models/made/roster.json</code> and <code translate=\"no\">people/profiles/</code> of the Atlas",
@@ -54,10 +62,6 @@
  "7a9f26aea907": {
   "en": "The name and the time say where they are",
   "t": "الاسم والوقت يحدّدان مكانه"
- },
- "969274a44dd7": {
-  "en": "Tests that meet people at their hours, and one that keeps what isn’t published out",
-  "t": "اختبارات تلتقي بالناس في ساعاتهم، واختبار يُبقي ما لم يُنشر خارجًا"
  },
  "9c4a08fe9dd6": {
   "en": "The profiles are the words of HusbandOutWorld, in every language that it has. What isn’t published yet is left out before the files come here.",

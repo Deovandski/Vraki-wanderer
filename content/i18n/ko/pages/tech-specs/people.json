@@ -23,6 +23,10 @@
   "en": "Their name, and a profile to open",
   "t": "이름과, 열어 볼 수 있는 프로필"
  },
+ "239fc11a3279": {
+  "en": "Tests that meet people at their hours, one that follows everybody in a street, and one that keeps what isn’t published out",
+  "t": "사람들을 그 시각에 만나는 테스트, 거리의 모든 사람을 따라가는 테스트, 공개되지 않은 것을 걸러 내는 테스트"
+ },
  "2d595ed623df": {
   "en": "Who is in the street right now",
   "t": "지금 거리에 있는 사람은 누구인가"
@@ -34,6 +38,10 @@
  "312df6edfc37": {
   "en": "their race, their clothes, their guards",
   "t": "종족, 옷, 경비병"
+ },
+ "3c09f600f7d2": {
+  "en": "Each street has lines for people and for wagons, around its lamps and walls. So nobody jumps where the street bends, and nobody disappears while you look at them. In the evening, people go home once you look away.",
+  "t": "거리마다 가로등과 벽을 돌아가는 사람용 선과 마차용 선이 있습니다. 그래서 거리가 굽는 곳에서 아무도 튀지 않고, 보고 있는 동안 아무도 사라지지 않습니다. 저녁이 되면 눈을 돌리는 순간 사람들이 집으로 돌아갑니다."
  },
  "547a3c615485": {
   "en": "<code translate=\"no\">models/made/folk.json</code>, <code translate=\"no\">models/made/roster.json</code> and <code translate=\"no\">people/profiles/</code> of the Atlas",
@@ -54,10 +62,6 @@
  "7a9f26aea907": {
   "en": "The name and the time say where they are",
   "t": "이름과 시각이 있는 곳을 말해 준다"
- },
- "969274a44dd7": {
-  "en": "Tests that meet people at their hours, and one that keeps what isn’t published out",
-  "t": "사람들을 그들의 시간에 만나는 테스트, 그리고 아직 출간되지 않은 것을 막는 테스트"
  },
  "9c4a08fe9dd6": {
   "en": "The profiles are the words of HusbandOutWorld, in every language that it has. What isn’t published yet is left out before the files come here.",

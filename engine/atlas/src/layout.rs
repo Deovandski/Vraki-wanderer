@@ -185,6 +185,17 @@ pub struct Exit {
     pub origin: Origin,
 }
 
+/// Where a road or a boat comes in, and which circles of the world map lead there.
+#[derive(Debug, Clone, Deserialize)]
+pub struct Gate {
+    /// Stable, like a shape's.
+    pub id: String,
+    /// `road` or `dock`.
+    pub kind: String,
+    /// Where it is.
+    pub at: Point,
+}
+
 /// One town, as the Atlas has it.
 #[derive(Debug, Clone, Deserialize)]
 pub struct Layout {
@@ -222,6 +233,9 @@ pub struct Layout {
     /// The ways out.
     #[serde(default)]
     pub exits: Vec<Exit>,
+    /// Where the roads and the boats of the world map come in.
+    #[serde(default)]
+    pub gates: Vec<Gate>,
 }
 
 impl Layout {

@@ -141,7 +141,11 @@ pub fn pack(atlas: &Path, to: &Path) -> Result<(), String> {
     write(to, "country.json", &country)?;
     // The land between the towns: where each lies, what is at its edge, and the roads.
     write(to, "land.json", &json!(files.outline_of(sites)?))?;
-    write(to, "findings.json", &findings::all(seen, &world.names()))?;
+    write(
+        to,
+        "findings.json",
+        &findings::all(seen, &world.names(), &world.off_the_map()),
+    )?;
     let ready = ready.len();
     let index = json!({
         "atlas": { "repo": version["repo"], "commit": version["commit"], "date": version["date"] },

@@ -1169,6 +1169,20 @@ impl Raising<'_> {
             .min_by(|a, b| a.1.total_cmp(&b.1))
     }
 
+    /// Where the boats of the world map land in a town without a street, like Cruro. In every other town they leave from
+    /// the end of a street.
+    pub(crate) fn landings(&self) -> impl Iterator<Item = V2> {
+        let gates = self.layout.gates.iter();
+        let docks = gates.filter(|g| self.streets.is_empty() && g.kind == "dock");
+        docks.map(|g| self.plan.ground(g.at))
+    }
+
+    /// The nearest of them.
+    fn nearest_landing(&self, p: V2) -> Option<V2> {
+        self.landings()
+            .min_by(|a, b| gap(*a, p).total_cmp(&gap(*b, p)))
+    }
+
     /// Has a house of this town a fost lamp beside its door?
     pub(crate) fn door_lamps(&self) -> bool {
         !self.habits.fire
@@ -2078,10 +2092,15 @@ impl Raising<'_> {
                 }
                 // A boat leaves from the end of the nearest street, not from the water the layout marks. So does a road
                 // that crosses a lake, like the one from Sweetlake to Blood.
-                let shore = (e.kind == "boat" || self.ground.at(at[0], at[1]).wet())
-                    .then(|| self.nearest_street(at))
-                    .flatten();
-                (stand(shore.map_or(at, |n| n.0)), e)
+                let leaves = e.kind == "boat" || self.ground.at(at[0], at[1]).wet();
+                let shore = leaves.then(|| self.nearest_street(at)).flatten();
+                // Cruro has no street at all. Its boats leave from the landings of the Atlas.
+                let shore = match shore {
+                    Some(n) => Some(n.0),
+                    None if leaves => self.nearest_landing(at),
+                    None => None,
+                };
+                (stand(shore.unwrap_or(at)), e)
             })
             .collect();
         pause().await;
@@ -2175,7 +2194,7 @@ impl Raising<'_> {
             .collect();
         let grounds = crate::castle::chart(&self.things, self.sides);
         self.doors.extend(doors::between(&rooms));
-        Town {
+        let town = Town {
             id: layout.id.clone(),
             name: layout.name.clone(),
             plan: self.plan,
@@ -2218,7 +2237,13 @@ impl Raising<'_> {
             wood: None,
             outside: self.outside,
             line: self.line,
+        };
+        // Where everybody walks is worked out while there is time for it, and not when somebody comes near a street.
+        for path in &town.paths {
+            town.work_out(path);
+            pause().await;
         }
+        town
     }
 }
 

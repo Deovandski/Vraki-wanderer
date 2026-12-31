@@ -27,6 +27,10 @@
   "en": "The map has no metres, so the engine can’t tell how large the place is. One can’t walk there until it has some.",
   "t": "El mapa no tiene metros, así que el motor no sabe qué tamaño tiene el lugar. No se puede caminar por allí hasta que los tenga."
  },
+ "4ca9aad1a972": {
+  "en": "The first place has a road to the second, and the second has none back. A lane that only joins the road between two cities isn’t counted.",
+  "t": "El primer lugar tiene un camino al segundo, y el segundo no tiene ninguno de vuelta. Un sendero que solo se une al camino entre dos ciudades no cuenta."
+ },
  "59c26bbe923f": {
   "en": "Other houses or water are on all four sides, so the house stays shut.",
   "t": "Hay otras casas o agua en los cuatro lados, así que la casa se queda cerrada."
@@ -58,10 +62,6 @@
  "908f29f23377": {
   "en": "The map puts the building where the water is. The walk leaves it there, so you can see it.",
   "t": "El mapa pone el edificio donde está el agua. El paseo lo deja allí para que puedas verlo."
- },
- "99f9d2947371": {
-  "en": "The first place has a road to the second, and the second has none back. Many are lanes from a village to a city, so this may be just how you want it.",
-  "t": "El primer lugar tiene un camino al segundo, y el segundo no tiene ninguno de vuelta. Muchos son senderos de un pueblo a una ciudad, así que quizá sea justo como lo quieres."
  },
  "a0f8abe6ab33": {
   "en": "The building stands on a cliff and no road, lane or stairs lead to it. The walk lays a small path of its own, so you can get there anyway.",

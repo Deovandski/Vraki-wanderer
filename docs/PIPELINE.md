@@ -66,11 +66,11 @@ Only what the walk would otherwise make up. The Atlas decides whether, where and
 | **How high the land is** | A height every 75 km is all there is (`weather/ground.json`). The hills in between are this engine's own |
 | **How a road runs between two circles** | And where it crosses water: on a bridge, by a ford, or not at all. The walk looks for the easiest way itself, and builds a bridge wherever that comes to water |
 | **What stands at a circle** | The walk has a signpost and a campfire there. That there is a fire along every road is the World Lore's, and the rest is this engine's own |
+| **What is heard where** | Which birds call near which ground and at which hours, how far a sound carries, and the 32 sounds with their authors and licenses: all of it is in `sounds/sounds.json`, for the Atlas to take over. Its own library was being written on 2026-12-31. `plays` in that file has the Atlas's names for what a sound fits. Once the daily copy brings the library, the walk reads that and the folder `sounds/` goes. One thing differs: there the call of the bem-te-vi is a Winga's, here it is a small bird's |
 | **What the road inns and the Sunpathing Towers look like** | The map has where they are. Their looks, and whatever is inside of them, are missing |
 | **Where three roads lead** | Two exits of Sanbi (`road-1`, `road-3`) and one of Midridge have no `leads`, so they end at the edge of the town |
 | **What moves** | Water that falls, a cog that turns. The walk can go by the material `water`, and has no word for the rest |
 | **Who is there, and when** | Opening hours, animals, and how busy a street is: `rules.json` has them all. Races and guards are there since pull request 110 |
-| **What is heard where** | Which birds call near which ground and at which hours, how far a sound carries, and the 32 sounds with their authors and licenses: all of it is in `sounds/sounds.json`, for the Atlas to take over. Its own library was being written on 2026-12-31. `plays` in that file has the Atlas's names for what a sound fits. Once the daily copy brings the library, the walk reads that and the folder `sounds/` goes. One thing differs: there the call of the bem-te-vi is a Winga's, here it is a small bird's |
 | **A body for humans** | Every other race has a model. Humans are still this engine's flat figure, and they stand out beside the others |
 
 ## Two places in Sanbi that show the gap

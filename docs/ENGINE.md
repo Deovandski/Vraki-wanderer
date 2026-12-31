@@ -467,7 +467,7 @@ N goes to the middle of the next season. To look at one season whatever the day 
 
 All 32 files are 738 KB, and nobody loads one before hearing it. `npm run sounds` makes them again. L turns the sound off, and the menu has the volume.
 
-[Decision 18](decisions/18-what-one-hears.md) says why most of it is made in code.
+[Decision 19](decisions/19-what-one-hears.md) says why most of it is made in code.
 
 ## People and lamps
 

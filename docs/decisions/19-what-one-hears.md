@@ -1,4 +1,4 @@
-# 18. The engine says what one hears, and most sounds are made in code
+# 19. The engine says what one hears, and most sounds are made in code
 
 **Decided by Claude, 2026-12-31,** after Deovandski asked for "sounds of footsteps, wingas flying about (parrots, Brazilian Amazon birds chirps like Bentivi, etc)" and "Trots of éguas, water, etc. research to see if we can open source use or if we have to generate the whole thing". His rule for recordings: "ensure I can get free commercial license. If we need to display license it's okay for me."
 

@@ -129,24 +129,8 @@ const HOOVES: Record<string, (d: Dice) => Wave> = {
   earth: (d) => mix(times(thud(d, d.between(75, 95), 0.045), 0.5), times(under(times(noise(0.15, d), (t) => strike(t, 0.003, 0.03)), 1000), 2.8), times(ring(0.12, d.between(230, 290), 0.02), 0.6), times(grit(0.14, d, 160, [800, 2400], (x) => 1 - x), 0.4)),
 };
 
-// ---- voices: a throat and what its beak lets through
+// ---- birds
 
-interface Voice { long: number; pitch: number[]; loud: number[]; mouth: [hz: number[], q: number, much: number][]; rough?: number; roughAt?: number; breath?: number; clicks?: boolean }
-function voice(v: Voice, d: Dice): Wave {
-  const f = d.between(0.95, 1.06), long = v.long * d.between(0.92, 1.1);
-  let phase = 0, shake = 0;
-  const hiss = noise(long, d);
-  const throat = fill(long, (t, i) => {
-    const x = t / long;
-    shake = shake * 0.995 + (d.roll() - 0.5) * 0.02;
-    phase += (along(v.pitch, x) * f * (1 + shake * 0.35)) / RATE;
-    const saw = 2 * (phase % 1) - 1, rasp = 1 - (v.rough ?? 0) * (0.5 + 0.5 * Math.sin(TAU * (v.roughAt ?? 70) * t + 6 * shake));
-    return (saw * rasp + hiss[i] * (v.breath ?? 0.05)) * along(v.loud, x);
-  });
-  const said = mix(...v.mouth.map(([hz, q, much]) => times(band(throat, (t) => along(hz, t / long) * f, q), much)));
-  if (v.clicks) put(said, band(times(noise(0.02, d), (t) => strike(t, 0.0005, 0.003)), 1900, 1), 0, 0.6);
-  return said;
-}
 /** A bird that whistles: hardly more than one tone, with a little of its double and its triple. */
 function whistle(long: number, pitch: number[], strength: number[], d: Dice, harsh = 0.12): Wave {
   let phase = 0;
@@ -165,15 +149,6 @@ const after = (...parts: [Wave, number][]): Wave => {
 };
 // None is higher than it has to be: the first ones were too much for Deovandski (2026-12-31).
 const BIRDS: Record<string, (d: Dice) => Wave> = {
-  // "Quil!": the k is a click, then the mouth opens from u to i and closes on the l.
-  quil: (d) => voice({ long: 0.3, pitch: [420, 610, 670, 480], loud: [0.2, 1, 0.95, 0.5, 0], mouth: [[[480, 580, 440, 390], 5, 1], [[850, 1700, 2100, 1250], 6, 1.4], [[2400, 2800, 2950, 2400], 7, 0.45]], rough: 0.35, roughAt: 62, breath: 0.12, clicks: true }, d),
-  squawk: (d) => voice({ long: 0.52, pitch: [430, 610, 590, 520, 380], loud: [0, 1, 0.9, 0.8, 0], mouth: [[[1150, 1450, 1350, 1050], 4, 1.2], [[2300, 2650, 2500, 2200], 5, 1.1], [[3600, 3900, 3600], 5, 0.6]], rough: 0.75, roughAt: 78, breath: 0.4 }, d),
-  // The great kiskadee says its name: bem, te, vi. The last one is the longest and falls.
-  'bem-te-vi': (d) => after(
-    [whistle(0.17, [1750, 2350, 2500, 2250], [0, 1, 0.8, 0], d, 0.4), 0],
-    [whistle(0.1, [2050, 2400, 2150], [0, 0.75, 0], d, 0.4), d.between(0.215, 0.235)],
-    [whistle(0.33, [2300, 3300, 3150, 2500, 1900], [0, 1, 0.95, 0.6, 0], d, 0.4), d.between(0.35, 0.38)],
-  ),
   // A thrush in a tree: a few round tones, each time others.
   song: (d) => { const parts: [Wave, number][] = []; let at = 0; for (let n = 0; n < 4 + Math.floor(d.roll() * 3); n++) { const long = d.between(0.13, 0.28), f = d.between(1700, 2900); parts.push([whistle(long, [f, f * d.between(0.86, 1.2), f * d.between(0.8, 1.15)], [0, 1, 0.8, 0], d, 0.06), at]); at += long + d.between(0.03, 0.11); } return after(...parts); },
   chirp: (d) => { const f = d.between(2500, 3400), n = 2 + Math.floor(d.roll() * 4), step = d.between(0.075, 0.12); return after(...Array.from({ length: n }, (_, i): [Wave, number] => [whistle(0.055, [f * 1.18, f, f * 0.84], [0, 1, 0], d, 0.05), i * step])); },
@@ -223,7 +198,7 @@ const thunder = (d: Dice): Wave => {
 const TAKES: Record<string, [many: number, make: (d: Dice) => Wave]> = {
   ...Object.fromEntries(Object.entries(STEPS).map(([k, f]) => [`step-${k}`, [5, f] as [number, (d: Dice) => Wave]])),
   ...Object.fromEntries(Object.entries(HOOVES).map(([k, f]) => [`hoof-${k}`, [6, f] as [number, (d: Dice) => Wave]])),
-  'winga-quil': [4, BIRDS.quil], 'winga-squawk': [3, BIRDS.squawk], 'bem-te-vi': [3, BIRDS['bem-te-vi']], 'bird-song': [5, BIRDS.song], 'bird-chirp': [5, BIRDS.chirp],
+  'bird-song': [5, BIRDS.song], 'bird-chirp': [5, BIRDS.chirp],
   'winga-flap': [3, flap(0.17, 520)], 'big-winga-flap': [3, flap(0.42, 210)],
   'wagon-creak': [4, (d) => creak(d.between(0.35, 0.7), [38, 75, 120, 60], [430, 890, 1500], d)],
   'door-open': [2, (d) => creak(0.75, [30, 70, 95, 160, 110], [620, 1180, 2100], d)],
@@ -277,7 +252,46 @@ function steady(x: Wave): Wave {
 /** The same a little faster and higher, as less water sounds. */
 const faster = (x: Wave, by: number): Wave => new Float64Array(Math.floor((x.length - 1) / by)).map((_, i) => { const at = i * by, k = Math.floor(at); return x[k] + (x[k + 1] - x[k]) * (at - k); });
 /** Water is never made here: drops made of tones sounded alien to Deovandski (2026-12-31). All of it is recorded. */
+/** Only what lies between two frequencies, cut off sharply. */
+function only(x: Wave, low: number, high: number): Wave {
+  const N = 400;
+  const wall = (hz: number, k: number): number => (k === 0 ? (2 * hz) / RATE : Math.sin((TAU * hz * k) / RATE) / (Math.PI * k));
+  const taps = Array.from({ length: 2 * N + 1 }, (_, i) => (wall(high, i - N) - wall(low, i - N)) * (0.5 + 0.5 * Math.cos((Math.PI * (i - N)) / N)));
+  return x.map((_, i) => taps.reduce((sum, much, k) => sum + much * (x[i + k - N] ?? 0), 0));
+}
+/** A piece of a recording that comes and goes softly. */
+const piece = (x: Wave, from: number, to: number, comes = 0.02, goes = 0.08): Wave =>
+  times(x.slice(Math.round(from * RATE), Math.round(to * RATE)), (t) => Math.min(1, t / comes, Math.max(0, to - from - t) / goes));
+/** How loud a sound is around each moment, against its loudest one. */
+function strength(x: Wave): Wave {
+  const mean = under(x.map(Math.abs), 12), top = mean.reduce((m, v) => Math.max(m, v), 1e-9);
+  // It lags behind by what the filter takes, so it looks that much ahead.
+  return mean.map((_, i) => mean[Math.min(mean.length - 1, i + Math.round(0.02 * RATE))] / top);
+}
+/** What is between the cries becomes quieter still. */
+const calm = (x: Wave): Wave => { const much = strength(x); return x.map((v, i) => v * Math.min(1, (much[i] / 0.16) ** 0.9)); };
+/** From where it begins to where it has died away. */
+function tight(x: Wave): Wave {
+  const much = strength(x);
+  let [from, to] = [0, x.length];
+  while (much[from] < 0.12) from++;
+  while (much[to - 1] < 0.06) to--;
+  return x.slice(from, to);
+}
 const CUTS: Record<string, (all: Wave[]) => Wave | Wave[]> = {
+  // Bem, te, vi: one bird in Colombia, twice. Insects sing over it from 4800 hertz on.
+  'bem-te-vi': ([x]) => { const bird = calm(only(x, 1500, 4780)); return [piece(bird, 0.3, 1.38, 0.02, 0.15), piece(bird, 3.24, 4.3, 0.02, 0.15)]; },
+  // Short cries of macaws. A Winga is larger, so they are a little slower and deeper, and its mouth makes "Quil!" of them:
+  // a click, then from u to i, and it closes on the l.
+  'winga-quil': (all) => all.map((x, n) => {
+    const cry = tight(only(faster(x, 0.9), 300, 5200)), long = cry.length / RATE;
+    const mouth = (hz: number[], q: number): Wave => band(cry, (t) => along(hz, t / long), q);
+    const said = mix(times(loud(cry, 1), 0.45), times(loud(mouth([520, 700, 520, 420], 3), 1), 0.4), times(loud(mouth([900, 1900, 2300, 1300], 4), 1), 0.7));
+    put(said, band(times(noise(0.02, new Dice(`quil/${n}`)), (t) => strike(t, 0.0005, 0.003)), 1700, 1), 0, 0.5);
+    return piece(said, 0, long, 0.002, 0.07);
+  }),
+  // The long hoarse one. It is loud all the way through, so its peaks stay lower than those of the others.
+  'winga-squawk': (all) => all.map((x) => { const cry = only(faster(x, 0.92), 350, 4600); return piece(cry, 0.17, cry.length / RATE, 0.04, 0.22); }),
   river: (all) => joined(all.map(steady)),
   // The jets of a fountain are many small streams: three times the same one, each from somewhere else on.
   fountain: (all) => {
@@ -314,7 +328,7 @@ for (const s of sounds) {
     if (!originals) continue;
     const cut = (CUTS[s.id] ?? joined)(s.from.map((f) => recording(path.join(originals, f))));
     const key = Array.isArray(cut) ? 'takes' : 'loop';
-    const { x, at } = Array.isArray(cut) ? takes(cut.map((one) => loud(one))) : rounds(even(cut));
+    const { x, at } = Array.isArray(cut) ? takes(cut.map((one) => loud(one, s.id === 'winga-squawk' ? 0.42 : 0.7))) : rounds(even(cut));
     write(s.file, x, s.id === 'river' || s.id === 'fountain' ? 40 : 48);
     tell(key, at);
   } else if (LOOPS[s.id]) {

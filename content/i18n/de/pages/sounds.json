@@ -3,6 +3,10 @@
   "en": "A great waterfall",
   "t": "Ein großer Wasserfall"
  },
+ "0a840cd75eed": {
+  "en": "The call of a Benti: a bem-te-vi, the great kiskadee",
+  "t": "Der Ruf eines Benti: ein Bem-te-vi, der Schwefelmaskentyrann"
+ },
  "0a858c95bc97": {
   "en": "Rain",
   "t": "Regen"
@@ -75,6 +79,10 @@
   "en": "A fountain",
   "t": "Ein Brunnen"
  },
+ "76eccb5b8ac1": {
+  "en": "Claude wrote these as code: hits, tones and noise, and no recording behind them. The code is <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/tools/sounds.ts\">tools/sounds.ts</a>, under the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT license</a>.",
+  "t": "Claude hat sie als Code geschrieben: Schläge, Töne und Rauschen, ohne eine Aufnahme dahinter. Der Code ist <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/tools/sounds.ts\">tools/sounds.ts</a>, unter der <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT-Lizenz</a>."
+ },
  "808bd5917e11": {
   "en": "Every sound that one hears in Vraki, one by one. All of them may be used for free, also in something that is sold.",
   "t": "Alles, was man in Vraki hört, Geräusch für Geräusch. Alle darf man kostenlos verwenden, auch in etwas, das verkauft wird."
@@ -86,10 +94,6 @@
  "83112fc101cf": {
   "en": "Sweet Stings around their nest",
   "t": "Sweet Stings um ihr Nest"
- },
- "9b11eb0d254b": {
-  "en": "A bird that calls like a bem-te-vi, the great kiskadee",
-  "t": "Ein Vogel, der wie ein Bem-te-vi ruft, der Schwefelmaskentyrann"
  },
  "9d28f2651d5e": {
   "en": "A step in snow",
@@ -130,10 +134,6 @@
  "d2245fb8e63c": {
   "en": "A step on bare earth",
   "t": "Ein Schritt auf blanker Erde"
- },
- "d5d2d003a841": {
-  "en": "Claude wrote these as code: hits, tones and noise, and no recording behind them. What a Winga says is from volume 1 of the novels. The code is <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/tools/sounds.ts\">tools/sounds.ts</a>, under the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT license</a>.",
-  "t": "Claude hat sie als Code geschrieben: Schläge, Töne und Rauschen, ohne eine Aufnahme dahinter. Was ein Winga ruft, stammt aus Band 1 der Romane. Der Code ist <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/tools/sounds.ts\">tools/sounds.ts</a>, unter der <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT-Lizenz</a>."
  },
  "defb47ff9c22": {
   "en": "The wings of a Winga",

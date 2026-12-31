@@ -30,7 +30,7 @@ const made = sounds.filter((s) => s.made !== 'recording');
   </section>
   <section>
     <h2>Made in code</h2>
-    <p class="lede">Claude wrote these as code: hits, tones and noise, and no recording behind them. What a Winga says is from volume 1 of the novels. The code is <a href={made[0].source}>tools/sounds.ts</a>, under the <a href={made[0].license_url}>MIT license</a>.</p>
+    <p class="lede">Claude wrote these as code: hits, tones and noise, and no recording behind them. The code is <a href={made[0].source}>tools/sounds.ts</a>, under the <a href={made[0].license_url}>MIT license</a>.</p>
     <ul class="heard">
       {made.map((s) => (
         <li>

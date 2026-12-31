@@ -3,6 +3,10 @@
   "en": "A great waterfall",
   "t": "شلال عظيم"
  },
+ "0a840cd75eed": {
+  "en": "The call of a Benti: a bem-te-vi, the great kiskadee",
+  "t": "نداء طائر البنتي: طائر البِم-تي-في، الكسكادي الكبير"
+ },
  "0a858c95bc97": {
   "en": "Rain",
   "t": "مطر"
@@ -75,6 +79,10 @@
   "en": "A fountain",
   "t": "نافورة"
  },
+ "76eccb5b8ac1": {
+  "en": "Claude wrote these as code: hits, tones and noise, and no recording behind them. The code is <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/tools/sounds.ts\">tools/sounds.ts</a>, under the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT license</a>.",
+  "t": "كتب Claude هذه الأصوات على شكل شيفرة: ضربات ونغمات وضجيج، دون أي تسجيل وراءها. الشيفرة هي <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/tools/sounds.ts\">tools/sounds.ts</a>، وفق <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">رخصة MIT</a>."
+ },
  "808bd5917e11": {
   "en": "Every sound that one hears in Vraki, one by one. All of them may be used for free, also in something that is sold.",
   "t": "كل ما يُسمع في فراكي، صوتًا صوتًا. يمكن استخدامها كلها مجانًا، حتى في شيء يُباع."
@@ -86,10 +94,6 @@
  "83112fc101cf": {
   "en": "Sweet Stings around their nest",
   "t": "سويت ستينغ حول عشّها"
- },
- "9b11eb0d254b": {
-  "en": "A bird that calls like a bem-te-vi, the great kiskadee",
-  "t": "طائر ينادي مثل طائر البِم-تي-في، الكسكادي الكبير"
  },
  "9d28f2651d5e": {
   "en": "A step in snow",
@@ -130,10 +134,6 @@
  "d2245fb8e63c": {
   "en": "A step on bare earth",
   "t": "خطوة على التراب"
- },
- "d5d2d003a841": {
-  "en": "Claude wrote these as code: hits, tones and noise, and no recording behind them. What a Winga says is from volume 1 of the novels. The code is <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/tools/sounds.ts\">tools/sounds.ts</a>, under the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">MIT license</a>.",
-  "t": "كتب Claude هذه الأصوات على شكل شيفرة: ضربات ونغمات وضجيج، دون أي تسجيل وراءها. ما يصيح به الوينغا مأخوذ من المجلد 1 من الروايات. الشيفرة هي <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/tools/sounds.ts\">tools/sounds.ts</a>، وفق <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/LICENSE\">رخصة MIT</a>."
  },
  "defb47ff9c22": {
   "en": "The wings of a Winga",

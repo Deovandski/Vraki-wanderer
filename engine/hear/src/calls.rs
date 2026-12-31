@@ -12,6 +12,27 @@ const TURN: f64 = 5.0;
 /// A call begins within so many seconds of its turn, so that none goes on into the next one.
 const BEGINS: f64 = 1.0;
 
+/// Whoever is in hearing and can be seen, and may call.
+#[derive(Debug, Default)]
+pub(crate) struct Callers {
+    /// The Wingas in the air.
+    pub wingas: Vec<Beast>,
+    /// The Bentis, whose call is the bem-te-vi's (Deovandski, 2026-12-31). None lives here yet: as long as there is none in
+    /// hearing, the line of [`BENTI`] in `wild` lets one call from a tree that nobody sees.
+    pub bentis: Vec<Beast>,
+}
+
+/// The cue of a Benti.
+pub(crate) const BENTI: &str = "benti/call";
+
+/// How likely one of so many is to call in a turn.
+fn one_of(all: &[Beast]) -> f32 {
+    match all.len() {
+        0 => 0.0,
+        n => 0.12 + 0.03 * n.min(4) as f32,
+    }
+}
+
 /// How much an hour is within others, with half an hour to come and to go.
 fn within([from, to]: [f32; 2], hour: f32) -> f32 {
     ((hour - from) * 2.0).min((to - hour) * 2.0).clamp(0.0, 1.0)
@@ -27,21 +48,18 @@ impl Listening<'_> {
         self.all_around("crickets", crickets, true);
     }
 
-    /// Those whose turn it is. `about` is what lies around where there are birds, and `wingas` are those in hearing.
-    pub(crate) fn calls(&mut self, about: Option<&Around>, wingas: &[Beast]) {
+    /// Those whose turn it is. `about` is what lies around where there are birds, and `callers` are those whom one can see.
+    pub(crate) fn calls(&mut self, about: Option<&Around>, callers: &Callers) {
         for n in (self.from / TURN).floor() as i64..=(self.to / TURN).floor() as i64 {
             let mut dice = self.family.numbered([n, 0, 5]);
             let when = n as f64 * TURN + f64::from(dice.roll()) * BEGINS;
             if when <= self.from || when > self.to {
                 continue;
             }
-            // How likely each of them is to call in this turn: first the birds, then the Wingas.
-            let mut likely = about.map_or(vec![], |about| self.birds(about));
-            likely.push(if wingas.is_empty() {
-                0.0
-            } else {
-                0.12 + 0.03 * wingas.len().min(4) as f32
-            });
+            // How likely each of them is to call in this turn: first the birds, then the Bentis and the Wingas.
+            let mut likely = about.map_or(vec![], |about| self.birds(about, callers));
+            let birds = likely.len();
+            likely.extend([one_of(&callers.bentis), one_of(&callers.wingas)]);
             // Where there are more than one turn has room for, all of them wait longer.
             let all = likely.iter().sum::<f32>().max(1.0);
             let mut roll = dice.roll() * all;
@@ -50,7 +68,8 @@ impl Listening<'_> {
                 roll < 0.0
             });
             match whose {
-                Some(i) if i + 1 == likely.len() => self.winga(dice.pick(wingas), when, &mut dice),
+                Some(i) if i == birds => self.benti(dice.pick(&callers.bentis), when, &mut dice),
+                Some(i) if i > birds => self.winga(dice.pick(&callers.wingas), when, &mut dice),
                 Some(i) => self.bird(i, when, &mut dice),
                 None => {}
             }
@@ -58,11 +77,15 @@ impl Listening<'_> {
     }
 
     /// How likely each bird that nobody sees is to call in a turn.
-    fn birds(&self, about: &Around) -> Vec<f32> {
+    fn birds(&self, about: &Around, callers: &Callers) -> Vec<f32> {
         let now = self.now;
         // Winter is mild by the sea of Sanbi: it is the snow that silences them.
         let quiet = (1.0 - 0.8 * now.rain) * (1.0 - 0.7 * now.snow);
         let wild = self.sounds.wild.iter().map(|w| {
+            // Where one sees Bentis, it is one of them that calls.
+            if w.cue == BENTI && !callers.bentis.is_empty() {
+                return 0.0;
+            }
             // There are more of them the more green there is, and none in a desert.
             let on = w.on.iter().filter_map(|on| {
                 let n = GROUNDS.iter().position(|g| g == on)?;
@@ -94,6 +117,16 @@ impl Listening<'_> {
         }
     }
 
+    /// A Benti calls from where it is, and sometimes once more.
+    fn benti(&mut self, b: &Beast, when: f64, dice: &mut Dice) {
+        let at = [b.at[0], b.high, b.at[1]];
+        self.outside(BENTI, when, at, 1.0, dice);
+        if dice.chance(0.4) {
+            let again = when + f64::from(dice.between(1.9, 2.1));
+            self.outside(BENTI, again, at, 1.0, dice);
+        }
+    }
+
     /// One of the Wingas in the air calls, a few times: "Quil! Quil! Quil! Quil!" (Vol 1).
     fn winga(&mut self, b: &Beast, when: f64, dice: &mut Dice) {
         let Some(c) = self.sounds.cue("winga/call") else {
@@ -103,8 +136,14 @@ impl Listening<'_> {
         let how = self.walls(self.how(c.near, c.far, at, c.gain));
         let how = crate::shaded(how, self.behind.shade(self.who.at, at));
         let sound = dice.pick(&c.sounds);
-        let every = f64::from(dice.between(0.36, 0.55));
-        for k in 0..1 + (dice.roll() * 4.0) as i64 {
+        // One cry after the other, and the long ones not as often.
+        let long = self
+            .sounds
+            .sound(sound)
+            .map_or(0.0, |s| s.takes.iter().map(|t| t[1]).fold(0.0, f32::max));
+        let every = f64::from(dice.between(0.05, 0.2) + long / 0.94);
+        let most = if long > 0.5 { 2.0 } else { 4.0 };
+        for k in 0..1 + (dice.roll() * most) as i64 {
             self.play_that(sound, when + k as f64 * every, how, dice);
         }
     }

@@ -330,13 +330,13 @@ impl Ears {
         self.ride(&mut l, &ground);
         self.doors(&mut l);
         self.places.sound(&mut l, fires);
-        let wingas = l.moving(&ground);
+        let callers = l.moving(&ground);
         let about = (!who.under).then(|| Around::look([who.at[0], who.at[2]], &ground));
         if let Some(about) = &about {
             weather(&mut l, about);
             l.crickets(about);
         }
-        l.calls(about.as_ref(), &wingas);
+        l.calls(about.as_ref(), &callers);
         self.behind = l.behind;
         l.heard
     }

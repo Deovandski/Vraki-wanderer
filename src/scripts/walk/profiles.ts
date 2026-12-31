@@ -20,7 +20,9 @@ export function read(id: string, english: English, told?: Told): Profile | undef
     const says = mine?.lines?.[l.id];
     return { name: (says && mine?.names?.[l.id]) || l.name, says: says || l.text, lang: says ? told!.language : 'en' };
   };
-  const { lines } = en;
+  // The World Lore repeats some lines, such as somebody's height in two volumes: one of them is enough.
+  const said = (l: Line): string => `${l.name ?? ''}: ${l.text}`;
+  const lines = en.lines.filter((l, i) => en.lines.findIndex((m) => !!m.spoiler === !!l.spoiler && said(m) === said(l)) === i);
   const of = (which: (l: Line) => boolean): Fact[] => lines.filter((l) => l.text && which(l)).map(fact);
   return {
     name: mine?.name || en.name,

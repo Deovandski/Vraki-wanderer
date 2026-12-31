@@ -1,4 +1,8 @@
 {
+ "0059806b8d1a": {
+  "en": "A market of Tolerideme",
+  "t": "톨레리데메의 시장"
+ },
  "00a7cfeb4cd7": {
   "en": "Rows of seats full of people around a stage, under flags in the colors of Forway's quarters",
   "t": "무대를 둘러싼, 사람들로 가득 찬 관중석. 위에는 포웨이 각 구역 색의 깃발이 나부낀다"
@@ -14,10 +18,6 @@
  "0a4470d64e9d": {
   "en": "Skip to content",
   "t": "본문으로 건너뛰기"
- },
- "0dc203272c23": {
-  "en": "A big dark seal with an orange collar and a pale belly on a beach, others in the sea behind it, and two people",
-  "t": "해변에 엎드린, 주황색 목털과 옅은 색 배를 가진 크고 짙은 물범. 뒤쪽 바다에도 몇 마리가 있고 사람 둘이 서 있다"
  },
  "0ee5e11fcf07": {
   "en": "The Skin Peeler Geyser",
@@ -59,9 +59,17 @@
   "en": "Walk through Sanbi",
   "t": "산비 걷기"
  },
+ "2a7aea642e0c": {
+  "en": "Neferteri, with long dark hair and a blue dress with gold trim, in her office in Sanbi Castle",
+  "t": "산비 성의 집무실에 있는 네페르테리. 길고 짙은 머리에 금빛 테두리를 두른 파란 드레스를 입고 있다"
+ },
  "2c3083f4e11e": {
   "en": "Sanbi's guards",
   "t": "산비의 경비병"
+ },
+ "2d8521b47b13": {
+  "en": "The queen of Sanbi",
+  "t": "산비의 왕비"
  },
  "34757c4b6f38": {
   "en": "What you can see",
@@ -98,6 +106,10 @@
  "45dae83b71c7": {
   "en": "Being built",
   "t": "짓는 중"
+ },
+ "46b51d99dc2e": {
+  "en": "Two Wozefaries with gray and violet hair on a street of Flatland, between white houses with straw-colored roofs",
+  "t": "밀짚색 지붕의 하얀 집들 사이로 난 플랫랜드 거리의, 회색 머리와 보라색 머리를 한 워제파리에스 두 명"
  },
  "49cfb66c9588": {
   "en": "Sundeath, under its mountain",
@@ -163,6 +175,10 @@
   "en": "The Triangle Hall",
   "t": "트라이앵글 홀"
  },
+ "69cb34322dd7": {
+  "en": "Big dark seals with orange collars and pale bellies on a beach, with people beside them and white towers behind",
+  "t": "해변에 엎드린, 주황색 목털과 옅은 색 배를 가진 크고 짙은 물범들. 옆에는 사람들이, 뒤에는 하얀 탑들이 있다"
+ },
  "6c60825cd864": {
   "en": "A small striped fox with enormous ears on a sandy street, in a cavern with lit windows",
   "t": "귀가 아주 큰 줄무늬 작은 여우가 모랫길에 서 있다. 동굴 안이고 창문마다 불이 켜져 있다"
@@ -222,10 +238,6 @@
  "9ba3ae53f81e": {
   "en": "Fall in Freeish",
   "t": "프리이시의 가을"
- },
- "9d0d1028d043": {
-  "en": "Two Wozefaries with yellow and violet hair on a street of Flatland, between white houses with straw-colored roofs",
-  "t": "밀짚색 지붕의 하얀 집들 사이로 난 플랫랜드 거리의, 노란 머리와 보라색 머리를 한 워제파리에스 두 명"
  },
  "9fa57b8c77d2": {
   "en": "A gate with a banner that shows a tub between two balls. Behind it people sit in a steaming hot spring",
@@ -306,6 +318,10 @@
  "e173187c5ad7": {
   "en": "Inside Sanbi Castle",
   "t": "산비 성 안"
+ },
+ "e9cce28cde11": {
+  "en": "People in striped skirts and dark trousers between two stalls, one with a shovel and one with a hammer, in front of tall white houses",
+  "t": "높고 하얀 집들 앞, 두 노점 사이를 지나는 줄무늬 치마와 짙은 바지 차림의 사람들. 한 명은 삽을, 한 명은 망치를 들고 있다"
  },
  "f215535a1c7f": {
   "en": "The tall castle of red brick in Tolerideme, at the end of a street with white houses",

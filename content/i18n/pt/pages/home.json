@@ -1,4 +1,8 @@
 {
+ "0059806b8d1a": {
+  "en": "A market of Tolerideme",
+  "t": "Um mercado de Tolerideme"
+ },
  "00a7cfeb4cd7": {
   "en": "Rows of seats full of people around a stage, under flags in the colors of Forway's quarters",
   "t": "Fileiras de assentos cheias de gente em volta de um palco, sob bandeiras nas cores dos bairros de Forway"
@@ -14,10 +18,6 @@
  "0a4470d64e9d": {
   "en": "Skip to content",
   "t": "Pular para o conteúdo"
- },
- "0dc203272c23": {
-  "en": "A big dark seal with an orange collar and a pale belly on a beach, others in the sea behind it, and two people",
-  "t": "Uma grande foca escura de colar laranja e barriga clara numa praia, outras no mar atrás dela, e duas pessoas"
  },
  "0ee5e11fcf07": {
   "en": "The Skin Peeler Geyser",
@@ -59,9 +59,17 @@
   "en": "Walk through Sanbi",
   "t": "Passear por Sanbi"
  },
+ "2a7aea642e0c": {
+  "en": "Neferteri, with long dark hair and a blue dress with gold trim, in her office in Sanbi Castle",
+  "t": "Neferteri, de cabelos longos e escuros e vestido azul com detalhes dourados, em seu escritório no Castelo de Sanbi"
+ },
  "2c3083f4e11e": {
   "en": "Sanbi's guards",
   "t": "Os guardas de Sanbi"
+ },
+ "2d8521b47b13": {
+  "en": "The queen of Sanbi",
+  "t": "A rainha de Sanbi"
  },
  "34757c4b6f38": {
   "en": "What you can see",
@@ -98,6 +106,10 @@
  "45dae83b71c7": {
   "en": "Being built",
   "t": "Em construção"
+ },
+ "46b51d99dc2e": {
+  "en": "Two Wozefaries with gray and violet hair on a street of Flatland, between white houses with straw-colored roofs",
+  "t": "Dois Wozefaries de cabelos cinza e violeta em uma rua de Flatland, entre casas brancas com telhados cor de palha"
  },
  "49cfb66c9588": {
   "en": "Sundeath, under its mountain",
@@ -163,6 +175,10 @@
   "en": "The Triangle Hall",
   "t": "O Salão de Triangle"
  },
+ "69cb34322dd7": {
+  "en": "Big dark seals with orange collars and pale bellies on a beach, with people beside them and white towers behind",
+  "t": "Grandes focas escuras de colar laranja e barriga clara numa praia, com pessoas ao lado e torres brancas atrás"
+ },
  "6c60825cd864": {
   "en": "A small striped fox with enormous ears on a sandy street, in a cavern with lit windows",
   "t": "Uma pequena raposa listrada de orelhas enormes numa rua de areia, numa caverna com janelas iluminadas"
@@ -222,10 +238,6 @@
  "9ba3ae53f81e": {
   "en": "Fall in Freeish",
   "t": "Outono em Freeish"
- },
- "9d0d1028d043": {
-  "en": "Two Wozefaries with yellow and violet hair on a street of Flatland, between white houses with straw-colored roofs",
-  "t": "Dois Wozefaries de cabelos amarelos e violetas em uma rua de Flatland, entre casas brancas com telhados cor de palha"
  },
  "9fa57b8c77d2": {
   "en": "A gate with a banner that shows a tub between two balls. Behind it people sit in a steaming hot spring",
@@ -306,6 +318,10 @@
  "e173187c5ad7": {
   "en": "Inside Sanbi Castle",
   "t": "Dentro do Castelo de Sanbi"
+ },
+ "e9cce28cde11": {
+  "en": "People in striped skirts and dark trousers between two stalls, one with a shovel and one with a hammer, in front of tall white houses",
+  "t": "Pessoas de saias listradas e calças escuras entre duas barracas, uma com uma pá e outra com um martelo, diante de casas brancas e altas"
  },
  "f215535a1c7f": {
   "en": "The tall castle of red brick in Tolerideme, at the end of a street with white houses",

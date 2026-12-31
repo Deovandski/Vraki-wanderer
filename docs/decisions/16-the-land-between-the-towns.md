@@ -27,7 +27,7 @@ Pieces of 256 metres. `engine/land` makes one from the Atlas's scenery, its heig
 ## What is this engine's own
 
 - **The shape of the hills.** The Atlas has a height every 75 km. In between, each kind of ground has a height and a roughness, and the land rises from the water. Mountains are a tenth as high as on the Atlas: 6 km are 600 metres.
-- How a road bends between two circles, what it is made of out there and how wide it is, and that one crosses water on planks.
+- How a road runs between two circles ([decision 17](17-what-stands-on-the-road.md)), what it is made of out there and how wide it is.
 - Which spot has a tree. How many there are is the Atlas's.
 - How the few towns move apart.
 

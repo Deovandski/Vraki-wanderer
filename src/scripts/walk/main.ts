@@ -317,8 +317,17 @@ class Walk {
     this.showWinga(this.wanderer.flies());
     this.showDoor();
     // What is written on a sign is in the Vraki script. Here it is in the page's language.
+    const word = (key: string): string => t(key).replace(/^(kind|sign)-(.*)/, (_, _of, id: string) => id.replaceAll('-', ' '));
+    // A signpost has a line for each of its boards: where that road leads, and how many days it is. None: it is right there.
+    const board = (line: string): string => {
+      const [id, days] = line.split('\t');
+      const place = this.world.places.find((p) => p.id === id);
+      const name = place ? nameOf(place) : word(`sign-${id.replace(/-\d+$/, '')}`);
+      if (days === '0') return name;
+      return `${name}: ${days === '1' ? t('one-day') : t('days').replace('%', days)}`;
+    };
     const key = this.wanderer.sign();
-    const says = key && t(key).replace(/^(kind|sign)-(.*)/, (_, _of, id: string) => id.replaceAll('-', ' '));
+    const says = key && (key.includes('\t') ? key.split('\n').map(board).join(' · ') : word(key));
     if ($('says').textContent !== says) $('says').textContent = says;
     const spot = this.spot();
     // Browsers allow only so many changes of the address, so it follows once one stands still.

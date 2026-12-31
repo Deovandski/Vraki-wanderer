@@ -85,6 +85,7 @@ pub use folk::{Build, Dye, Garment, Guise, Outfit, PAINTS};
 pub use furniture::{Kind as FurnitureKind, Look, Piece};
 pub use geometry::{V2, middle, over_the_edge};
 pub use ground::{Ground, Kind};
+pub use inns::{ROAD_INN, ROAD_INNS, road_inn};
 pub use insides::{STONES, TERRACE, TOWER_WALK};
 pub use line::{Line, Rider, SPUR};
 pub use lookouts::{GALLERY, LAMP, SIDES as LIGHTHOUSE_SIDES};

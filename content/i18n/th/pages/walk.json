@@ -39,10 +39,6 @@
   "en": "Up <kbd class=\"with-keys\">Space</kbd>",
   "t": "ขึ้น <kbd class=\"with-keys\">Space</kbd>"
  },
- "53f4e21d4782": {
-  "en": "Sends about 1850 KB when you press it.",
-  "t": "ส่งข้อมูลประมาณ 1850 KB เมื่อกด"
- },
  "5688abf39e89": {
   "en": "Open it, or shut it",
   "t": "เปิดหรือปิดประตู"
@@ -114,6 +110,10 @@
  "9fdff9cca26f": {
   "en": "Debug screen",
   "t": "หน้าจอดีบัก"
+ },
+ "a4d12eebaca9": {
+  "en": "Sends about 2050 KB when you press it.",
+  "t": "ส่งข้อมูลประมาณ 2050 KB เมื่อกด"
  },
  "ab478f3efc84": {
   "en": "Map",

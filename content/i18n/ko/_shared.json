@@ -351,6 +351,10 @@
   "en": "Trail",
   "t": "오솔길"
  },
+ "4cdfe54765d5": {
+  "en": "North Light Inn",
+  "t": "북쪽 빛 여관"
+ },
  "4d41730456f2": {
   "en": "down-to-earth",
   "t": "현실적임"
@@ -579,6 +583,10 @@
   "en": "List of keys <kbd class=\"with-keys\">H</kbd>",
   "t": "키 목록 <kbd class=\"with-keys\">H</kbd>"
  },
+ "78f34ff9bd59": {
+  "en": "Dry Wagon Inn",
+  "t": "마른 수레 여관"
+ },
  "79cbf6e1eaf6": {
   "en": "Copy the picture",
   "t": "그림 복사"
@@ -614,6 +622,10 @@
  "7ef6c8883562": {
   "en": "Finger cake baker",
   "t": "핑거 케이크 제빵사"
+ },
+ "800035a85b00": {
+  "en": "Sunpathing Tower",
+  "t": "선패싱 탑"
  },
  "804dc8bcd04a": {
   "en": "Write to the walk",
@@ -787,6 +799,10 @@
   "en": "Two-Handed Bowl Inn",
   "t": "두 손 사발 여관"
  },
+ "974224a9e1a2": {
+  "en": "Blocked Road Inn",
+  "t": "막힌 길 여관"
+ },
  "975d0a4654ff": {
   "en": "Stable hand manager",
   "t": "마구간 책임자"
@@ -806,6 +822,10 @@
  "9af00c62c396": {
   "en": "OutBalls",
   "t": "아웃볼스"
+ },
+ "9b10ac14f99a": {
+  "en": "Banhia Traveler's Inn",
+  "t": "바니아 나그네 여관"
  },
  "9b1ff2c96b99": {
   "en": "Writes",
@@ -1111,6 +1131,10 @@
   "en": "Cooking School",
   "t": "요리 학교"
  },
+ "c35a78a592e2": {
+  "en": "First Steam Inn",
+  "t": "첫 김 여관"
+ },
  "c4ec7b295f32": {
   "en": "Carbeyland",
   "t": "카베이랜드"
@@ -1223,6 +1247,10 @@
   "en": "Travel to another place",
   "t": "다른 곳으로 여행하기"
  },
+ "d5491a6beab9": {
+  "en": "To Bed Inn",
+  "t": "잠자리로 여관"
+ },
  "d5636c56abfd": {
   "en": "On iPhone or iPad: tap Share, then Add to Home Screen.",
   "t": "iPhone이나 iPad에서는: 공유를 누른 뒤 홈 화면에 추가."
@@ -1314,6 +1342,10 @@
  "e3a579ba2c5e": {
   "en": "Lighthouse",
   "t": "등대"
+ },
+ "e49aa068acd7": {
+  "en": "Shore Cast Inn",
+  "t": "물가 낚시 여관"
  },
  "e5ab230fc8e9": {
   "en": "Nobody has written anything about them yet.",

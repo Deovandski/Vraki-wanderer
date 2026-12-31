@@ -1,15 +1,11 @@
 {
- "047a94ce99bf": {
-  "en": "A test over the whole map: no step between two pieces, all water level, and a way out of every gate",
-  "t": "Un test sur toute la carte : pas de marche entre deux morceaux, une eau toujours plane et un chemin à la sortie de chaque porte"
- },
  "0643a9af15cc": {
   "en": "Somebody leaves a town",
   "t": "Quelqu’un quitte une ville"
  },
- "0fcb925a0f8d": {
-  "en": "The Atlas has a height only here and there. The hills in between are this engine’s own, and so are the bends of a road.",
-  "t": "L’Atlas n’a une hauteur que par endroits. Les collines entre les deux sont celles de ce moteur, tout comme les virages d’une route."
+ "2799e66d99e5": {
+  "en": "The Atlas has a height only here and there. The hills in between are this engine’s own.",
+  "t": "L’Atlas n’a une hauteur que par endroits. Les collines entre les deux sont celles de ce moteur."
  },
  "2c18fb2c3217": {
   "en": "The land between the towns is raised piece by piece",
@@ -67,6 +63,10 @@
   "en": "Halfway there, metres are counted from it",
   "t": "À mi-chemin, les mètres se comptent à partir d’elle"
  },
+ "a9212ecc1733": {
+  "en": "The Atlas says which places a road joins, and not where it runs. So the build looks for the easiest way over the Atlas’s own ground, around lakes and mountains, and puts a bridge where a road still comes to water. At each circle of the world map stand a signpost and a campfire.",
+  "t": "L’Atlas dit quels lieux une route relie, mais pas par où elle passe. La construction du site cherche donc le chemin le plus facile sur le terrain de l’Atlas, en contournant lacs et montagnes, et pose un pont là où une route rencontre quand même l’eau. À chaque cercle de la carte du monde se trouvent un poteau indicateur et un feu de camp."
+ },
  "aab170f48242": {
   "en": "Deovandski chose the scale of Sanbi’s streets for the land. From Forway to Sanbi it is two hours on foot. The clock still counts the days of the Atlas.",
   "t": "Deovandski a choisi l’échelle des rues de Sanbi pour les terres. De Forway à Sanbi, il y a deux heures à pied. L’horloge compte toujours les jours de l’Atlas."
@@ -94,6 +94,14 @@
  "de169f528b22": {
   "en": "A piece of land is 256 metres wide. Its place on the map alone decides how it looks, so the same hill is there on every visit.",
   "t": "Un morceau de terre fait 256 mètres de large. Seule sa place sur la carte décide de son aspect, la même colline est donc là à chaque visite."
+ },
+ "e9d44e1b8ff1": {
+  "en": "What stands on the road goes by the Atlas's circles",
+  "t": "Ce qui borde la route suit les cercles de l’Atlas"
+ },
+ "efaa9ad0c86a": {
+  "en": "A test over the whole map: no step between two pieces, all water level, a way out of every gate, and every road open from end to end",
+  "t": "Un test sur toute la carte : pas de marche entre deux morceaux, une eau toujours plane, un chemin à la sortie de chaque porte et chaque route praticable d’un bout à l’autre"
  },
  "f25fcfbfc6b7": {
   "en": "<code translate=\"no\">land.json</code>, where each town lies and ends, at every build",

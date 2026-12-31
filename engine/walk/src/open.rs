@@ -79,9 +79,37 @@ impl Field<'_> {
         trees.min_by(|a, b| a.0.total_cmp(&b.0)).map(|t| t.1)
     }
 
-    /// How high the ground is here, or the crown of a tree over it.
+    /// Whatever people have built around here that one bumps into, in the metres of the town, and how high its top is.
+    fn built(&self, at: Spot, body: f64) -> impl Iterator<Item = (Spot, Solid, f64)> {
+        // The largest of them is an inn.
+        const REACH: f64 = 12.0;
+        let all = self.land.built(self.seat.there(at), REACH + body);
+        all.flat_map(|b| {
+            let from = self.seat.own(b.at);
+            let high = b.high - self.seat.level;
+            b.solids()
+                .map(move |(s, top)| (from, s, high + f64::from(top)))
+        })
+    }
+
+    /// Where somebody has to go who stands in a wall.
+    fn out_of_a_wall(&self, at: Spot, body: f64) -> Option<Spot> {
+        self.built(at, body).find_map(|(from, solid, _)| {
+            let own = [0, 1].map(|i| (at[i] - from[i]) as f32);
+            let to = solid.push_out(own, body as f32)?;
+            Some([0, 1].map(|i| from[i] + f64::from(to[i])))
+        })
+    }
+
+    /// How high the ground is here, or the crown of a tree over it, or a roof.
     pub fn top(&self, at: Spot, body: f64) -> f64 {
         let ground = self.height(at);
+        let built = self.built(at, body).filter_map(|(from, solid, top)| {
+            let own = [0, 1].map(|i| (at[i] - from[i]) as f32);
+            // An inn has its roof over that, and a tower its mirror.
+            (solid.push_out(own, body as f32 + 0.5)).map(|_| top + 4.5)
+        });
+        let ground = built.fold(ground, f64::max);
         let Some((piece, [x, z])) = self.piece(at) else {
             return ground;
         };
@@ -95,7 +123,9 @@ impl Field<'_> {
 
     /// Can one stand here?
     pub fn free(&self, at: Spot, body: f64) -> bool {
-        self.kind(at).walkable() && self.tree(at, body).is_none()
+        self.kind(at).walkable()
+            && self.tree(at, body).is_none()
+            && self.out_of_a_wall(at, body).is_none()
     }
 
     /// The nearest spot out here where one can stand, looking outwards in rings.
@@ -152,6 +182,9 @@ impl Land for Open<'_> {
         let Some(field) = self.out(at) else {
             return Land::push_out(self.town, at, up, body);
         };
+        if let Some(to) = field.out_of_a_wall(at, body) {
+            return Some(to);
+        }
         let (tree, foot, _) = field.tree(at, body)?;
         let off = [at[0] - tree[0], at[1] - tree[1]];
         let far = off[0].hypot(off[1]).max(1e-6);

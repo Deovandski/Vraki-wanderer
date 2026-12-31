@@ -4,6 +4,7 @@
 //! it is made of outside a town, and how wide it is there.
 
 use crate::site::{Gate, Seat};
+use crate::stops::Stop;
 use crate::{SCALE, Spot};
 use atlas::{End, Paths, WorldMap};
 use serde::{Deserialize, Serialize};
@@ -12,19 +13,27 @@ use town::{Drift, Kind};
 /// Half as wide as a road and as a trail, in metres.
 const ROAD: f64 = 3.0;
 const TRAIL: f64 = 1.9;
-/// How far a road bends to each side, how far apart its bends are, and how far from a town it bends as much as it likes.
-const BENDS: [(f32, f64); 2] = [(420.0, 90.0), (120.0, 14.0)];
-const STRAIGHT: f64 = 240.0;
+/// How far a road bends to each side of its course, and how far apart its bends are.
+const BENDS: [(f32, f64); 2] = [(420.0, 46.0), (120.0, 11.0)];
+/// How long it takes from the end of a road until it bends as much as it likes.
+const STRAIGHT: f64 = 170.0;
 /// How far from the ground of a town a circle stays, and up to where a road runs straight out of its gate.
 const OFF: f64 = 70.0;
+/// How far apart two spots of a road are.
+const EVERY: f64 = 16.0;
+/// How far before the middle of an inn or a tower the way to it ends.
+const DOOR: f64 = 7.0;
 
 /// A stretch of road as the Atlas has it.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Link {
     /// Its two ends.
     pub ends: [End; 2],
-    /// What it goes over in between, in pixels of the map.
+    /// What it goes over in between, in pixels of the map, where the Atlas has that.
     pub over: Vec<Spot>,
+    /// Where it goes in between, in whole metres of the land, by this engine's own guess: [`crate::Land::courses`].
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub guess: Vec<Spot>,
     /// A trail, and no road.
     pub trail: bool,
 }
@@ -38,13 +47,25 @@ impl Link {
         let roads = roads.map(|p| Link {
             ends: [p.a.clone(), p.b.clone()],
             over: vec![],
+            guess: vec![],
             trail: false,
         });
         let trails = map.small_roads.iter().filter(|r| r.kind != "boat");
-        let trails = trails.map(|r| Link {
-            ends: [End::Place(r.id.clone()), r.to.clone()],
-            over: r.points.clone(),
-            trail: true,
+        let trails = trails.map(|r| {
+            let mut over = r.points.clone();
+            // The Atlas draws some of them from their other end.
+            let from = map.place(&r.id).map(|p| [p.x, p.y]);
+            if let (Some(from), [first, .., last]) = (from, &over[..])
+                && gap(from, *last) < gap(from, *first)
+            {
+                over.reverse();
+            }
+            Link {
+                ends: [End::Place(r.id.clone()), r.to.clone()],
+                over,
+                guess: vec![],
+                trail: true,
+            }
         });
         roads.chain(trails).collect()
     }
@@ -62,15 +83,25 @@ pub struct Circle {
 /// A road or a trail on the land.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Way {
-    /// Where it goes, before it bends.
+    /// What it joins.
+    pub ends: [End; 2],
+    /// Its middle, a spot every few metres.
     pub line: Vec<Spot>,
+    /// How far each of them is from its beginning.
+    pub far: Vec<f64>,
     /// Half as wide as it is.
     pub half: f64,
     /// What it is made of.
     pub kind: Kind,
+    /// Where it goes over water: from how far to how far.
+    pub bridges: Vec<[f64; 2]>,
+    /// The corners of the land that it is on.
+    low: Spot,
+    high: Spot,
 }
 
-fn nearest_on([a, b]: [Spot; 2], p: Spot) -> f64 {
+/// How far a spot is from a straight piece of a line, and at which part of it that is, from 0 to 1.
+pub(crate) fn nearest_on([a, b]: [Spot; 2], p: Spot) -> (f64, f64) {
     let d = [b[0] - a[0], b[1] - a[1]];
     let long = d[0] * d[0] + d[1] * d[1];
     let t = if long > 0.0 {
@@ -78,47 +109,171 @@ fn nearest_on([a, b]: [Spot; 2], p: Spot) -> f64 {
     } else {
         0.0
     };
-    (p[0] - a[0] - d[0] * t).hypot(p[1] - a[1] - d[1] * t)
+    ((p[0] - a[0] - d[0] * t).hypot(p[1] - a[1] - d[1] * t), t)
+}
+
+pub(crate) fn gap(a: Spot, b: Spot) -> f64 {
+    (a[0] - b[0]).hypot(a[1] - b[1])
 }
 
 impl Way {
-    fn far(&self, p: Spot) -> f64 {
-        let all = self.line.windows(2).map(|s| nearest_on([s[0], s[1]], p));
-        all.fold(f64::INFINITY, f64::min)
+    fn new(ends: [End; 2], line: Vec<Spot>, trail: bool) -> Way {
+        let mut far = vec![0.0; line.len()];
+        for n in 1..line.len() {
+            far[n] = far[n - 1] + gap(line[n - 1], line[n]);
+        }
+        let corner = |pick: fn(f64, f64) -> f64, from: f64| {
+            let all = line.iter();
+            all.fold([from; 2], |c, p| [pick(c[0], p[0]), pick(c[1], p[1])])
+        };
+        Way {
+            low: corner(f64::min, f64::INFINITY),
+            high: corner(f64::max, f64::NEG_INFINITY),
+            ends,
+            line,
+            far,
+            half: if trail { TRAIL } else { ROAD },
+            kind: if trail { Kind::Lane } else { Kind::Street },
+            bridges: vec![],
+        }
     }
 
-    /// Could it come this near to a spot, with all its bends?
+    /// How long it is.
+    pub fn long(&self) -> f64 {
+        self.far[self.far.len() - 1]
+    }
+
+    /// The spot so many metres from its beginning, and which way it goes there, one metre long.
+    pub fn at(&self, far: f64) -> (Spot, Spot) {
+        let n = self.far.partition_point(|f| *f <= far);
+        let n = n.clamp(1, self.line.len() - 1);
+        let (a, b) = (self.line[n - 1], self.line[n]);
+        let long = (self.far[n] - self.far[n - 1]).max(1e-9);
+        let way = [0, 1].map(|i| (b[i] - a[i]) / long);
+        let on = (far - self.far[n - 1]).clamp(0.0, long);
+        ([0, 1].map(|i| a[i] + way[i] * on), way)
+    }
+
+    /// Does it come this near to a spot, as far as its corners tell?
     pub(crate) fn near(&self, at: Spot, reach: f64) -> bool {
-        self.far(at) < reach + BENDS.iter().map(|b| b.1).sum::<f64>()
+        (0..2).all(|i| at[i] > self.low[i] - reach && at[i] < self.high[i] + reach)
+    }
+
+    /// How far a spot is from its middle, and how far from its beginning that is.
+    pub fn nearest(&self, at: Spot) -> (f64, f64) {
+        let all = (1..self.line.len()).map(|n| self.on(n, at));
+        all.min_by(|a, b| a.0.total_cmp(&b.0))
+            .unwrap_or((f64::INFINITY, 0.0))
+    }
+
+    fn on(&self, n: usize, at: Spot) -> (f64, f64) {
+        let (far, t) = nearest_on([self.line[n - 1], self.line[n]], at);
+        (far, self.far[n - 1] + (self.far[n] - self.far[n - 1]) * t)
     }
 }
 
-/// The nearest of some ways, and how far from its middle a spot is.
-pub(crate) fn nearest<'a>(
-    near: &[&'a Way],
-    drift: &Drift,
-    about: &[&Seat],
-    at: Spot,
-) -> Option<(f64, &'a Way)> {
-    if near.is_empty() {
-        return None;
+/// The straight pieces of the ways that come by somewhere.
+#[derive(Clone, Default)]
+pub(crate) struct Near<'a>(Vec<(&'a Way, usize)>);
+
+impl<'a> Near<'a> {
+    pub fn new(ways: &'a [Way], at: Spot, reach: f64) -> Near<'a> {
+        let ways = ways.iter().filter(|w| w.near(at, reach));
+        let pieces = ways.flat_map(|w| (1..w.line.len()).map(move |n| (w, n)));
+        Near(pieces.filter(|(w, n)| w.on(*n, at).0 < reach).collect())
     }
-    // It comes straight to the gate of a town.
-    let town = about.iter().map(|s| s.off(at)).fold(STRAIGHT, f64::min);
-    let k = ((town - OFF) / (STRAIGHT - OFF)).clamp(0.0, 1.0);
-    let mut p = at;
-    for (size, far) in BENDS {
-        let bend = drift.at(at[0] as f32, at[1] as f32 + 300.0, size);
-        for i in 0..2 {
-            p[i] += (f64::from(bend[i]) - 0.5) * 2.0 * far * k;
-        }
+
+    /// Those of them that come so near to a spot.
+    pub fn within(&self, at: Spot, reach: f64) -> Near<'a> {
+        let near = self.0.iter().filter(|(w, n)| w.on(*n, at).0 < reach);
+        Near(near.copied().collect())
     }
-    let all = near.iter().map(|w| (w.far(p), *w));
-    all.min_by(|a, b| (a.0 - a.1.half).total_cmp(&(b.0 - b.1.half)))
+
+    /// Does a spot lie on another way than this one, or right beside that?
+    pub fn crossed(&self, way: &Way, at: Spot, room: f64) -> bool {
+        let others = self.0.iter().filter(|(w, _)| !std::ptr::eq(*w, way));
+        others
+            .into_iter()
+            .any(|(w, n)| w.on(*n, at).0 < w.half + room)
+    }
+
+    /// From how far to how far along a way its pieces are here.
+    pub fn along(&self, way: &Way) -> [f64; 2] {
+        let own = self.0.iter().filter(|(w, _)| std::ptr::eq(*w, way));
+        own.fold([f64::INFINITY, 0.0], |[a, b], (w, n)| {
+            [a.min(w.far[n - 1]), b.max(w.far[*n])]
+        })
+    }
+
+    /// Each of the ways that has a piece there, once.
+    pub fn all(&self) -> impl Iterator<Item = &'a Way> {
+        let all = self.0.iter().enumerate();
+        // Those of one way follow each other.
+        all.filter(|(n, (w, _))| *n == 0 || !std::ptr::eq(self.0[n - 1].0, *w))
+            .map(|(_, (w, _))| *w)
+    }
+
+    /// The nearest of them, how far from its middle a spot is, and how far from its beginning.
+    pub fn nearest(&self, at: Spot) -> Option<(f64, f64, &'a Way)> {
+        let all = self.0.iter().map(|(w, n)| {
+            let (off, far) = w.on(*n, at);
+            (off, far, *w)
+        });
+        all.min_by(|a, b| (a.0 - a.2.half).total_cmp(&(b.0 - b.2.half)))
+    }
+}
+
+/// Rounds the corners of a line, and leaves its ends where they are.
+fn rounded(line: &[Spot]) -> Vec<Spot> {
+    let mut round = vec![line[0]];
+    for s in line.windows(2) {
+        let on = |t: f64| [0, 1].map(|i| s[0][i] + (s[1][i] - s[0][i]) * t);
+        round.extend([on(0.25), on(0.75)]);
+    }
+    // The first and the last piece stay straight.
+    round.remove(1);
+    round.pop();
+    round.push(line[line.len() - 1]);
+    round
+}
+
+/// Gives a course its bends. Both ends stay where they are.
+fn bent(course: &Course, drift: &Drift) -> Vec<Spot> {
+    let whole = &course.line;
+    let [first, last] = course.gates.map(usize::from);
+    let mut line = whole[first..whole.len() - last].to_vec();
+    line.dedup_by(|a, b| gap(*a, *b) < 1.0);
+    if line.len() < 2 {
+        return whole.clone();
+    }
+    for _ in 0..3 {
+        line = rounded(&line);
+    }
+    line.splice(0..0, whole[..first].iter().copied());
+    line.extend(&whole[whole.len() - last..]);
+    let ends = [End::Circle(0), End::Circle(0)];
+    let plain = Way::new(ends, line, false);
+    let long = plain.long();
+    let many = (long / EVERY).ceil().max(1.0) as usize;
+    (0..=many)
+        .map(|n| {
+            let far = long * n as f64 / many as f64;
+            let (at, way) = plain.at(far);
+            let k = ((far.min(long - far) - OFF) / STRAIGHT).clamp(0.0, 1.0);
+            let bend: f64 = BENDS
+                .iter()
+                .map(|(size, most)| {
+                    let bend = drift.at(at[0] as f32, at[1] as f32 + 300.0, *size)[0];
+                    (f64::from(bend) - 0.5) * 2.0 * most
+                })
+                .sum();
+            [at[0] - way[1] * bend * k, at[1] + way[0] * bend * k]
+        })
+        .collect()
 }
 
 /// Puts a spot beside the towns that it would be in: a circle that the map has right at a large city.
-fn beside(seats: &[Seat], mut at: Spot) -> Spot {
+pub(crate) fn beside(seats: &[Seat], mut at: Spot) -> Spot {
     for s in seats {
         if s.off(at) >= OFF {
             continue;
@@ -140,78 +295,135 @@ fn beside(seats: &[Seat], mut at: Spot) -> Spot {
     at
 }
 
-/// Lays the roads. The circles come back where they are on the land.
-pub(crate) fn lay(seats: &[Seat], links: &[Link], circles: Vec<Circle>) -> (Vec<Way>, Vec<Circle>) {
+/// Everything that a road needs to know before it is laid.
+pub(crate) struct Course {
+    pub link: Link,
+    /// From gate to gate or from circle to circle, with whatever it has to go over in between.
+    pub line: Vec<Spot>,
+    /// Does it begin and end at a gate? Then its first piece runs straight out of that.
+    pub gates: [bool; 2],
+}
+
+/// How many spots a course has at a gate: the gate itself, and two straight before it.
+const AT_A_GATE: usize = 3;
+
+impl Course {
+    /// The two spots between which nobody has said where it goes, when the Atlas hasn't.
+    pub fn open(&self) -> [Spot; 2] {
+        let from = if self.gates[0] { AT_A_GATE - 1 } else { 0 };
+        let to = if self.gates[1] { AT_A_GATE } else { 1 };
+        [self.line[from], self.line[self.line.len() - to]]
+    }
+}
+
+/// Where the circles are on the land.
+pub(crate) fn circles(seats: &[Seat], circles: Vec<Circle>) -> Vec<Circle> {
+    let there = |c: Circle| Circle {
+        at: beside(seats, c.at.map(|v| v * SCALE)),
+        ..c
+    };
+    circles.into_iter().map(there).collect()
+}
+
+/// Every road from end to end, before it bends.
+pub(crate) fn courses(
+    seats: &[Seat],
+    links: &[Link],
+    circles: &[Circle],
+    stops: &[Stop],
+) -> Vec<Course> {
     let there = |at: Spot| beside(seats, at.map(|v| v * SCALE));
-    let circles: Vec<Circle> = circles
-        .into_iter()
-        .map(|c| Circle {
-            at: there(c.at),
-            ..c
-        })
-        .collect();
     let seat = |end: &End| match end {
         End::Place(id) => seats.iter().find(|s| s.site.id == *id),
         End::Circle(_) => None,
     };
     let spot = |end: &End| match end {
         End::Circle(n) => circles.iter().find(|c| c.id == *n).map(|c| c.at),
-        End::Place(_) => seat(end).map(|s| s.at),
+        End::Place(id) => {
+            let stop = || stops.iter().find(|s| s.id == *id).map(|s| s.at);
+            seat(end).map(|s| s.at).or_else(stop)
+        }
     };
     let lay = |l: &Link| {
         let mut line = vec![spot(&l.ends[0])?];
         // The Atlas draws such a trail up to the edge of a city's picture, which isn't where its ground ends here.
         line.extend(l.over.iter().map(|p| there(*p)));
+        line.extend(&l.guess);
         line.push(spot(&l.ends[1])?);
+        // Up to the door of an inn, and not into it.
+        if let End::Place(id) = &l.ends[1]
+            && stops.iter().any(|s| s.id == *id)
+            && let [.., a, b] = &mut line[..]
+        {
+            let far = gap(*a, *b);
+            *b = [0, 1].map(|i| b[i] + (a[i] - b[i]) / far.max(1.0) * DOOR.min(far / 2.0));
+        }
         for last in [false, true] {
             let end = &l.ends[usize::from(last)];
             if let Some(s) = seat(end) {
                 let other = &l.ends[usize::from(!last)];
-                let next = if last { line[line.len() - 2] } else { line[1] };
+                // Which gate it is doesn't go by a guess.
+                let over = if last { l.over.last() } else { l.over.first() };
+                let next = over.map_or_else(|| spot(other), |p| Some(there(*p)))?;
                 let gate = gate(s, other, next, l.trail);
                 let n = if last { line.len() - 1 } else { 0 };
                 line[n] = s.there(gate);
                 // Straight out of the gate first.
                 let out = beside(std::slice::from_ref(s), line[n]);
-                line.insert(if last { n } else { 1 }, out);
+                let on = [0, 1].map(|i| line[n][i] + (out[i] - line[n][i]) * 1.8);
+                if last {
+                    line.splice(n..n, [on, out]);
+                } else {
+                    line.splice(1..1, [out, on]);
+                }
             }
         }
-        Some(Way {
+        Some(Course {
+            link: l.clone(),
             line,
-            half: if l.trail { TRAIL } else { ROAD },
-            kind: if l.trail { Kind::Lane } else { Kind::Street },
+            gates: [0, 1].map(|n| seat(&l.ends[n]).is_some()),
         })
     };
-    let mut ways: Vec<Way> = links.iter().filter_map(lay).collect();
+    let mut all: Vec<Course> = links.iter().filter_map(lay).collect();
     // A town can have a road to its neighbour that the world map draws from the neighbour's side only, or not at all.
     for s in seats {
         for g in &s.site.gates {
             let at = s.there(g.at);
-            let ends = |w: &Way| [w.line[0], w.line[w.line.len() - 1]];
-            let has = |w: &Way| {
-                let near = |e: Spot| (e[0] - at[0]).hypot(e[1] - at[1]) < 1.0;
-                ends(w).into_iter().any(near)
+            let has = |c: &Course| {
+                let ends = [c.line[0], c.line[c.line.len() - 1]];
+                ends.into_iter().any(|e| gap(e, at) < 1.0)
             };
-            if ways.iter().any(has) {
+            if all.iter().any(has) {
                 continue;
             }
             let to = g
                 .leads
                 .iter()
                 .filter_map(|id| seats.iter().find(|o| o.site.id == *id));
-            let far = |o: &&Seat| (o.at[0] - at[0]).hypot(o.at[1] - at[1]);
+            let far = |o: &&Seat| gap(o.at, at);
             let Some(to) = to.min_by(|a, b| far(a).total_cmp(&far(b))) else {
                 continue;
             };
             let ends = [s, to].map(|s| End::Place(s.site.id.clone()));
-            ways.extend(lay(&Link {
+            all.extend(lay(&Link {
                 ends,
                 over: vec![],
+                guess: vec![],
                 trail: g.trail,
             }));
         }
     }
-    (ways, circles)
+    all
+}
+
+/// Lays the roads with all their bends.
+pub(crate) fn lay(courses: Vec<Course>) -> Vec<Way> {
+    let drift = Drift::new("land/roads");
+    let lay = |c: Course| {
+        let line = bent(&c, &drift);
+        Way::new(c.link.ends, line, c.link.trail)
+    };
+    courses.into_iter().map(lay).collect()
 }
 
 /// Where a way leaves a town: by the gate that leads there, or else by the one on that side. A town without any has

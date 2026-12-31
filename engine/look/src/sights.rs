@@ -186,11 +186,13 @@ pub enum Stuff {
     GreatFish,
     /// What one writes on.
     Paper,
+    /// `ways.rs`: the sun in a mirror far away.
+    Flash,
 }
 
 impl Stuff {
     /// How many there are.
-    pub const COUNT: usize = Stuff::Paper as usize + 1;
+    pub const COUNT: usize = Stuff::Flash as usize + 1;
 }
 
 /// How far from the eye something still rises.
@@ -310,6 +312,8 @@ impl Mesh {
             Sight::Boulder => self.boulder(t),
             Sight::CentralHut => self.central_hut(t),
             Sight::Board { says } => self.board(t, says),
+            Sight::Signpost => self.signpost(t),
+            Sight::SignalTower => self.signal_tower(t),
         }
     }
 
@@ -632,7 +636,7 @@ impl Mesh {
     }
 
     /// The way into a rock: half as wide and deep as `half`, its middle `v` behind the middle of the thing.
-    fn porch(&mut self, t: &Thing, [half, deep]: [f32; 2], v: f32, high: f32) {
+    pub(crate) fn porch(&mut self, t: &Thing, [half, deep]: [f32; 2], v: f32, high: f32) {
         let own = Own::of(t);
         self.oblong(&own, [0.0, v], [half, deep], [0.0, high], Layer::Beam, 1.2);
         let front = v - deep - 0.05;

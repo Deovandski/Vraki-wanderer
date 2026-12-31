@@ -56,6 +56,25 @@ pub struct OffRoad {
     pub join_km: f64,
 }
 
+/// Somewhere on the way where a Winga of the mail rests.
+#[derive(Debug, Clone, Deserialize)]
+pub struct RestStop {
+    /// The id of its place on the world map.
+    pub id: String,
+    /// `inn`, `tower`, `village`, `lighthouse`, `landmark` or `winga-rest`.
+    pub kind: String,
+    /// The circles it stands beside, or the place that it is itself.
+    pub by: Vec<End>,
+}
+
+/// The part of the rules of the Winga mail that this engine reads.
+#[derive(Debug, Clone, Default, Deserialize)]
+pub struct WingaMail {
+    /// Where its Wingas rest.
+    #[serde(default)]
+    pub rest_stops: Vec<RestStop>,
+}
+
 /// The part of the travel rules that this engine reads.
 #[derive(Debug, Clone, Deserialize)]
 pub struct TravelRules {
@@ -63,6 +82,9 @@ pub struct TravelRules {
     pub stage: Stage,
     /// Off them.
     pub off_road: OffRoad,
+    /// The Winga mail.
+    #[serde(default)]
+    pub winga_mail: WingaMail,
 }
 
 impl TravelRules {

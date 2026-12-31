@@ -50,13 +50,14 @@ fn mix(mut z: u64) -> u64 {
 
 /// Two soft hills and valleys between 0 and 1, for borders that shouldn't be ruler-straight.
 #[derive(Debug, Clone)]
-pub(crate) struct Drift(Vec<[f32; 2]>);
+pub struct Drift(Vec<[f32; 2]>);
 
 /// The pattern repeats after this many hills, far enough for nobody to see it.
 const HILLS: usize = 64;
 
 impl Drift {
-    pub(crate) fn new(name: &str) -> Drift {
+    /// The hills of one name.
+    pub fn new(name: &str) -> Drift {
         let mut dice = Dice::new(name);
         Drift(
             (0..HILLS * HILLS)
@@ -66,7 +67,7 @@ impl Drift {
     }
 
     /// The two heights at a spot; `size` is how far apart the hills are.
-    pub(crate) fn at(&self, x: f32, y: f32, size: f32) -> [f32; 2] {
+    pub fn at(&self, x: f32, y: f32, size: f32) -> [f32; 2] {
         let (x, y) = (x / size, y / size);
         let (x0, y0) = (x.floor(), y.floor());
         let ease = |t: f32| t * t * (3.0 - 2.0 * t);

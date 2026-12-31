@@ -21,6 +21,18 @@ pub(crate) fn along(a: V2, b: V2, t: f32) -> V2 {
     [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
 }
 
+/// The nearest spot on the edge of an oblong: straight on, for something inside.
+pub fn over_the_edge(at: V2, low: V2, high: V2) -> V2 {
+    let all = [
+        ([low[0], at[1]], at[0] - low[0]),
+        ([high[0], at[1]], high[0] - at[0]),
+        ([at[0], low[1]], at[1] - low[1]),
+        ([at[0], high[1]], high[1] - at[1]),
+    ];
+    let near = all.into_iter().min_by(|a, b| a.1.total_cmp(&b.1));
+    near.map_or(at, |n| n.0)
+}
+
 /// The middle of some corners.
 pub fn middle(points: &[V2]) -> V2 {
     let n = points.len().max(1) as f32;

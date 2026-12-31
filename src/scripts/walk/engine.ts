@@ -10,6 +10,18 @@ export interface Wanderer {
   meet(id: string, light: Uint8Array): void;
   know(roster: string): void;
   open(layout: string, view: string | undefined, door: string | undefined, now: () => number): void;
+  /** Takes the land between the towns. Without it a town ends at its edge. */
+  spread(outline: string): void;
+  /** The id of the town one is at, or that is the nearest. It changes on the way from one to the next. */
+  place(): string;
+  /** The town one comes near, whose files `prepare` needs. Nothing most of the time. */
+  wants(): string;
+  prepare(layout: string, view: string | undefined, now: () => number): void;
+  /** The town inside a mountain whose foot one stands at. */
+  enters(): string;
+  /** Is one out on the land, beyond the ground of the town? */
+  outside(): boolean;
+  land_map(): Uint8Array;
   repaint(canvas: HTMLCanvasElement, webgl: boolean): void;
   resize(width: number): void;
   look(clockwise: number, up: number): void;
@@ -87,8 +99,9 @@ export class Library {
   private version: string;
   /** The models that the engine was given. */
   private has = new Set<string>();
-  /** The people of the last town. */
+  /** The people of the town one is at, and those of every town that was fetched. */
   private people = NOBODY;
+  private peoples = new Map<string, string>();
   /** What was fetched of the profiles, by language. */
   private told = new Map<string, Promise<unknown>>();
 
@@ -142,14 +155,18 @@ export class Library {
   /** The engine, on this canvas. Without WebGL 2 the processor paints, and `why` says what was wrong. */
   async engine(name: string, canvas: (webgl: boolean) => HTMLCanvasElement, webgl: boolean): Promise<{ wanderer: Wanderer; why?: unknown }> {
     const at = `${this.base}/engine/${name}`;
-    const [module, scenery, looks, country] = await Promise.all([
+    const [module, scenery, looks, country, land] = await Promise.all([
       (import(/* @vite-ignore */ `${at}.js`) as Promise<Module>).then(async (m) => { await m.default({ module_or_path: `${at}_bg.wasm` }); return m; }),
-      this.text('drafts/scenery.json'), this.text('drafts/pixel.json'), this.text('country.json'),
+      this.text('drafts/scenery.json'), this.text('drafts/pixel.json'), this.text('country.json'), this.text('land.json'),
     ]);
     // The Vraki day beside today, by UTC, as the Atlas's own map counts it. The engine takes it to the year of the walk.
     const now = new Date(), year = now.getUTCFullYear();
     const of = Math.floor((now.getTime() - Date.UTC(year, 0, 1)) / 86_400_000);
-    const make = (gl: boolean): Wanderer => new module.Wanderer(canvas(gl), gl, scenery, looks, country, year, of);
+    const make = (gl: boolean): Wanderer => {
+      const wanderer = new module.Wanderer(canvas(gl), gl, scenery, looks, country, year, of);
+      wanderer.spread(land);
+      return wanderer;
+    };
     if (webgl) {
       try {
         return { wanderer: make(true) };
@@ -190,7 +207,12 @@ export class Library {
       this.models(place),
       place.people ? this.text(`people/towns/${place.id}.json`) : NOBODY,
     ]);
-    this.people = people;
+    this.peoples.set(place.id, people);
     return { layout, view, picture, models, people };
+  }
+
+  /** One is at this town now, which was fetched before. */
+  at(place: Place): void {
+    this.people = this.peoples.get(place.id) ?? NOBODY;
   }
 }

@@ -1,0 +1,357 @@
+//! Where every town lies on the land, and how the land comes up to it.
+//!
+//! Towns are as large as the Atlas measured them, and the land between them is smaller than its map says. Most have room
+//! enough. Those few that would lie on each other move apart, which is this engine's own rule.
+
+use crate::relief::Relief;
+use crate::{SCALE, Spot};
+use atlas::Scenery;
+use serde::{Deserialize, Serialize};
+use town::{Drift, Kind, Town};
+
+/// How much land there is at least between the grounds of two towns, in metres.
+const APART: f64 = 300.0;
+/// How far around a town the land still goes by what lies at its edge, in metres, where no other town is near.
+const RING: f64 = 700.0;
+/// How far apart two spots of an [`Edge`] are, in metres.
+const STEP: f64 = 2.0;
+/// How high the mountain over a town that lies inside of one is.
+const OVER: f64 = 110.0;
+
+/// Where a road leaves a town.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct Gate {
+    /// Where on the edge of its ground, in the town's own metres.
+    pub at: Spot,
+    /// The places that it leads to.
+    pub leads: Vec<String>,
+    /// A trail, and no road.
+    pub trail: bool,
+}
+
+/// The country at the edge of a town's ground, all around it from the north west corner, clockwise.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct Edge([Vec<Kind>; 4]);
+
+impl Serialize for Edge {
+    /// Four words like `12:5,30:3`: 12 steps of the kind 5, then 30 of the kind 3.
+    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        let words = |side: &Vec<Kind>| {
+            let runs = side.chunk_by(|a, b| a == b);
+            let runs = runs.map(|r| format!("{}:{}", r.len(), r[0] as u8));
+            runs.collect::<Vec<_>>().join(",")
+        };
+        self.0.each_ref().map(words).serialize(s)
+    }
+}
+
+impl<'de> Deserialize<'de> for Edge {
+    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Edge, D::Error> {
+        let sides = <[String; 4]>::deserialize(d)?;
+        let mut edge = Edge::default();
+        for (side, words) in edge.0.iter_mut().zip(&sides) {
+            for run in words.split(',').filter(|r| !r.is_empty()) {
+                let read = || {
+                    let (many, kind) = run.split_once(':')?;
+                    let kind = Kind::ALL.get(kind.parse::<usize>().ok()?)?;
+                    Some((many.parse::<usize>().ok()?.min(10_000), *kind))
+                };
+                let (many, kind) =
+                    read().ok_or_else(|| serde::de::Error::custom(format!("{run} is no edge")))?;
+                side.resize(side.len() + many, kind);
+            }
+        }
+        Ok(edge)
+    }
+}
+
+/// What the land has to know of a town that isn't raised yet. `inspect pack` works it out.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct Site {
+    /// Its id.
+    pub id: String,
+    /// Where the middle of its metres is on the world map, in pixels.
+    pub at: Spot,
+    /// The north west corner of its ground, in its own metres.
+    pub low: Spot,
+    /// The south east corner.
+    pub high: Spot,
+    /// What lies there all around.
+    pub edge: Edge,
+    /// Where its roads leave it.
+    pub gates: Vec<Gate>,
+    /// It lies inside a mountain, so nobody walks over its edge: one goes in by its gate.
+    pub closed: bool,
+}
+
+impl Site {
+    /// Measures a town that was raised.
+    pub fn of(town: &Town) -> Site {
+        let g = &town.ground;
+        let low = [g.x0, g.z0].map(f64::from);
+        let size = [g.w, g.h].map(|n| n as f64 * f64::from(g.cell));
+        let high = [low[0] + size[0], low[1] + size[1]];
+        let closed = town.cave || town.plan.on_steps();
+        let half = f64::from(g.cell) / 2.0;
+        // Clockwise, and always half a cell inside.
+        let side = |n: usize| -> Vec<Kind> {
+            let long = size[n % 2];
+            let spots = (0..=(long / STEP) as usize).map(|k| {
+                let v = (k as f64 * STEP).min(long - half * 2.0) + half;
+                match n {
+                    0 => [low[0] + v, low[1] + half],
+                    1 => [high[0] - half, low[1] + v],
+                    2 => [low[0] + v, high[1] - half],
+                    _ => [low[0] + half, low[1] + v],
+                }
+            });
+            // A road that runs over the edge isn't what lies there.
+            let kinds = spots.map(|p| g.at(p[0] as f32, p[1] as f32));
+            let mut last = None;
+            let mut kinds: Vec<Option<Kind>> = kinds
+                .map(|k| {
+                    last = match k {
+                        Kind::Planks => last,
+                        Kind::Shallows | Kind::Sewage | Kind::Spring => Some(Kind::Water),
+                        Kind::Air => Some(Kind::Mountain),
+                        _ if k.country() => Some(k),
+                        _ => last,
+                    };
+                    last
+                })
+                .collect();
+            // Those before the first one are like it.
+            let first = kinds.iter().flatten().next().copied();
+            for k in kinds.iter_mut().take_while(|k| k.is_none()) {
+                *k = first.or(Some(Kind::Grass));
+            }
+            broad(kinds.into_iter().flatten().collect())
+        };
+        let roads = town.exits.iter().filter(|e| e.kind != "boat");
+        let gates = roads.map(|e| Gate {
+            at: town.gate(e).map(f64::from),
+            leads: e.leads.clone(),
+            trail: e.kind != "road",
+        });
+        Site {
+            id: town.id.clone(),
+            at: town.plan.middle_on_map(),
+            low,
+            high,
+            edge: Edge([side(0), side(1), side(2), side(3)]),
+            gates: gates.collect(),
+            closed,
+        }
+    }
+
+    fn middle(&self) -> Spot {
+        [0, 1].map(|i| (self.low[i] + self.high[i]) / 2.0)
+    }
+}
+
+/// Leaves out what is only a few steps wide: a thread of it would run far into the land.
+fn broad(mut side: Vec<Kind>) -> Vec<Kind> {
+    const LEAST: usize = 9;
+    let mut from = 0;
+    while from < side.len() {
+        let run = side[from..]
+            .iter()
+            .take_while(|k| **k == side[from])
+            .count();
+        if run < LEAST && (from > 0 || run < side.len()) {
+            let like = if from > 0 { side[from - 1] } else { side[run] };
+            side[from..from + run].fill(like);
+        }
+        from += run;
+    }
+    side
+}
+
+/// A town in its place on the land.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Seat {
+    /// The town.
+    pub site: Site,
+    /// Where the middle of its metres is on the land.
+    pub at: Spot,
+    /// How high it lies over the sea, in metres. One by the water lies as high as that.
+    pub level: f64,
+    /// How far around it the land goes by it, in metres.
+    pub ring: f64,
+}
+
+impl Seat {
+    /// How far a spot of the land is from the town's ground, in metres: less than nothing inside of it.
+    pub fn off(&self, at: Spot) -> f64 {
+        let own = self.own(at);
+        let out = [0, 1].map(|i| (self.site.low[i] - own[i]).max(own[i] - self.site.high[i]));
+        if out[0] > 0.0 && out[1] > 0.0 {
+            out[0].hypot(out[1])
+        } else {
+            out[0].max(out[1])
+        }
+    }
+
+    /// A spot of the land in the town's own metres.
+    pub fn own(&self, at: Spot) -> Spot {
+        [at[0] - self.at[0], at[1] - self.at[1]]
+    }
+
+    /// The other way round.
+    pub fn there(&self, own: Spot) -> Spot {
+        [own[0] + self.at[0], own[1] + self.at[1]]
+    }
+
+    /// Finds out how high it lies. Whoever has water at the edge lies by the sea, for all water is as high as that.
+    pub(crate) fn settle(&mut self, relief: &Relief, scenery: &Scenery) {
+        const EVERY: f64 = 40.0;
+        let wet = |k: &Kind| k.wet();
+        let mut low = self.site.edge.0.iter().flatten().any(wet);
+        let from = self.there([0, 1].map(|i| self.site.low[i] - self.ring));
+        let size = [0, 1].map(|i| self.site.high[i] - self.site.low[i] + self.ring * 2.0);
+        let steps = size.map(|v| (v / EVERY) as usize);
+        let (mut sum, mut many) = (0.0, 0.0);
+        for j in 0..=steps[1] {
+            for i in 0..=steps[0] {
+                let at = [from[0] + i as f64 * EVERY, from[1] + j as f64 * EVERY];
+                if low || self.off(at) > self.ring {
+                    continue;
+                }
+                low = Kind::of_letter(scenery.at(at.map(|v| v / SCALE))).wet();
+                if i % 4 == 0 && j % 4 == 0 {
+                    sum += relief.at(scenery, at);
+                    many += 1.0;
+                }
+            }
+        }
+        self.level = if low { 0.0 } else { sum / f64::max(many, 1.0) };
+    }
+
+    /// The kind of ground around it that goes by its own edge: all of it right there, and less and less of it farther
+    /// away. `off` is how far the borders wander here.
+    pub(crate) fn about(&self, at: Spot, off: Spot, drift: &Drift) -> Option<Kind> {
+        const PATCHES: f32 = 130.0;
+        let away = self.off(at);
+        if away <= 0.0 && self.site.closed {
+            return Some(if away < -30.0 {
+                Kind::Mountain
+            } else {
+                Kind::Rock
+            });
+        }
+        let part = away.max(0.0) / (self.ring / 2.0);
+        if part >= 1.0 {
+            return None;
+        }
+        let [_, chance] = drift.at(at[0] as f32 + 900.0, at[1] as f32, PATCHES);
+        // Chance is hardly ever near 0 or 1.
+        if f64::from((chance - 0.12) / 0.76).max(0.02) < part {
+            return None;
+        }
+        // Right at the edge both have to be the same, so nothing wanders there. Farther out no border runs straight on.
+        let wide = drift.at(at[0] as f32, at[1] as f32 + 500.0, 90.0);
+        let k = (away / 40.0).clamp(0.0, 1.0);
+        let far = (away * 1.3).min(260.0);
+        let to = [0, 1].map(|i| at[i] + off[i] * k + (f64::from(wide[i]) - 0.5) * far);
+        Some(self.edge(to))
+    }
+
+    /// What lies at the edge nearest to a spot.
+    fn edge(&self, at: Spot) -> Kind {
+        let (own, s) = (self.own(at), &self.site);
+        let out = [
+            s.low[1] - own[1],
+            own[0] - s.high[0],
+            own[1] - s.high[1],
+            s.low[0] - own[0],
+        ];
+        let n = (0..4)
+            .max_by(|a, b| out[*a].total_cmp(&out[*b]))
+            .unwrap_or(0);
+        let along = own[n % 2] - s.low[n % 2];
+        let side = &s.edge.0[n];
+        let i = (along.max(0.0) / STEP) as usize;
+        side.get(i.min(side.len().saturating_sub(1)))
+            .copied()
+            .unwrap_or(Kind::Grass)
+    }
+
+    /// How high the ground is around it: level at first, and then as high as it would be without the town.
+    pub(crate) fn level_with(&self, at: Spot, natural: f64, relief: &Relief) -> f64 {
+        let away = self.off(at);
+        let ease = |t: f64| {
+            let t = t.clamp(0.0, 1.0);
+            t * t * (3.0 - 2.0 * t)
+        };
+        if away <= 0.0 {
+            if self.site.closed {
+                let hills = relief.hills(at, 90.0) * 14.0;
+                return self.level + ease(-away / 120.0) * (OVER + hills);
+            }
+            return self.level;
+        }
+        // The slope begins now nearer and now farther, so that nobody sees that a town's ground has corners.
+        let half = self.ring / 2.0;
+        let begins = half * (1.25 + 0.5 * relief.hills(at, 170.0));
+        self.level + (natural - self.level) * ease((away - begins) / (self.ring - begins))
+    }
+}
+
+/// Puts every town where the map has it, and moves those apart that would lie on each other: the smaller one farther.
+pub(crate) fn seat(sites: Vec<Site>) -> Vec<Seat> {
+    let mut seats: Vec<Seat> = sites
+        .into_iter()
+        .map(|site| Seat {
+            at: site.at.map(|v| v * SCALE),
+            level: 0.0,
+            ring: RING,
+            site,
+        })
+        .collect();
+    let half = |s: &Seat| [0, 1].map(|i| (s.site.high[i] - s.site.low[i]) / 2.0);
+    let middle = |s: &Seat| s.there(s.site.middle());
+    // How much land is between two towns, to the side or up and down the map.
+    let between = |a: &Seat, b: &Seat| {
+        let (p, q, m, n) = (middle(a), middle(b), half(a), half(b));
+        [0, 1].map(|i| (p[i] - q[i]).abs() - m[i] - n[i])
+    };
+    for _ in 0..200 {
+        let mut still = true;
+        for i in 0..seats.len() {
+            for j in i + 1..seats.len() {
+                let gaps = between(&seats[i], &seats[j]);
+                let k = usize::from(gaps[1] > gaps[0]);
+                let missing = APART - gaps[k];
+                if missing < 0.5 {
+                    continue;
+                }
+                still = false;
+                let light = [i, j].map(|n| {
+                    let [w, h] = half(&seats[n]);
+                    1.0 / (w * h)
+                });
+                let side = if middle(&seats[i])[k] < middle(&seats[j])[k] {
+                    -1.0
+                } else {
+                    1.0
+                };
+                let whole = missing * side / (light[0] + light[1]);
+                seats[i].at[k] += whole * light[0];
+                seats[j].at[k] -= whole * light[1];
+            }
+        }
+        if still {
+            break;
+        }
+    }
+    for i in 0..seats.len() {
+        let others = (0..seats.len()).filter(|j| *j != i);
+        let gaps = others.map(|j| {
+            let [x, z] = between(&seats[i], &seats[j]);
+            x.max(z)
+        });
+        let nearest = gaps.fold(f64::INFINITY, f64::min);
+        seats[i].ring = RING.min(nearest / 2.0);
+    }
+    seats
+}

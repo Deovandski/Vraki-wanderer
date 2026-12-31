@@ -2,14 +2,16 @@
 
 use atlas::{Creatures, Houses, Layout, Looks, Rows, Scenery, Shops, Sides, View, WorldMap};
 use std::collections::HashMap;
-use town::{Country, Kind, Roof, Sight, Sprite, Stand, Thing, Town, raise};
+use std::sync::Arc;
+use town::{Country, Kind, Rising, Roof, Sight, Sprite, Stand, Thing, Town, raise};
 
 fn read(file: &str) -> String {
     let path = format!("{}/../../atlas/{file}", env!("CARGO_MANIFEST_DIR"));
     std::fs::read_to_string(&path).unwrap_or_else(|e| panic!("{path}: {e}"))
 }
 
-fn town(id: &str) -> Town {
+/// What the Atlas has written about a town, and about the country.
+fn written(id: &str) -> (Layout, View, Country) {
     let country = Country {
         scenery: Scenery::read("scenery", &read("drafts/scenery.json")).unwrap(),
         looks: Looks::read("looks", &read("drafts/pixel.json")).unwrap(),
@@ -28,6 +30,11 @@ fn town(id: &str) -> Town {
     };
     let layout = Layout::read(id, &read(&format!("drafts/layouts/{id}.json"))).unwrap();
     let view = View::read(id, &read(&format!("views/{id}.json"))).unwrap();
+    (layout, view, country)
+}
+
+fn town(id: &str) -> Town {
+    let (layout, view, country) = written(id);
     raise(&layout, Some(&view), &country).unwrap()
 }
 
@@ -445,4 +452,24 @@ fn one_walks_out_of_sundeath_and_in_again() {
     assert!((door[0] - out.at[0]).hypot(door[1] - out.at[1]) < 30.0);
     // And whoever comes to Sundeath still begins inside.
     assert!(town.indoors(town.start.0));
+}
+
+/// The picture never waits for the largest city, because it comes in thousands of little steps. It is the same city.
+#[test]
+fn forway_rises_in_little_steps() {
+    let (layout, view, country) = written("forway");
+    let mut rising = Rising::new(layout, Some(view), Arc::new(country));
+    let mut steps = 1;
+    let slowly = loop {
+        match rising.step() {
+            Some(town) => break town.unwrap(),
+            None => steps += 1,
+        }
+    };
+    assert!(steps > 2000, "only {steps} steps");
+    let at_once = town("forway");
+    assert_eq!(slowly.ground.kinds, at_once.ground.kinds);
+    assert_eq!(slowly.things, at_once.things);
+    assert_eq!(slowly.spots, at_once.spots);
+    assert_eq!(slowly.start, at_once.start);
 }

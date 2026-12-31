@@ -13,6 +13,7 @@ crate-type = ["cdylib"]
 atlas = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
+land = { workspace = true }
 look = { workspace = true }
 soft = { workspace = true }
 town = { workspace = true }

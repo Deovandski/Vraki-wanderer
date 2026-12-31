@@ -7,10 +7,10 @@ How the Rust half of this repository is put together. Why it is so is in [decisi
 Each crate does one job and can't see the ones to its right.
 
 ```
-atlas ──▶ town ──▶ look ──▶ soft
-            │        │        │
-            └▶ walk ─┼────────┼──▶ web      (the browser)
-                     └────────┴──▶ inspect  (the command line and CI)
+atlas ──▶ town ──▶ land ──▶ look ──▶ soft
+                     │        │        │
+                     └▶ walk ─┼────────┼──▶ web      (the browser)
+                              └────────┴──▶ inspect  (the command line and CI)
 
 roads  sees only `atlas`, and tells `inspect` how many days it is between places
 bind   makes the browser's file out of `web`
@@ -20,15 +20,16 @@ bind   makes the browser's file out of `web`
 |---|---|---|
 | `atlas` | Reads the Atlas's files, refuses what it doesn't understand, remembers the line of every item | Metres, pictures |
 | `town` | Raises a town: ground, buildings, trees, what one bumps into. Checks that all of it can be walked to | Colours, triangles |
+| `land` | Raises the land between the towns, a piece at a time, and says where each town lies on it | Colours, triangles |
 | `look` | Colours, textures, triangles, the camera, the light | How any of it reaches a screen |
 | `soft` | Paints a scene on the processor | Browsers |
-| `walk` | Moves a walker over any `Land`, bumps into things, keeps the clock. `town.rs` alone knows that a town is one | Pictures |
+| `walk` | Moves a walker over any `Land`, bumps into things, keeps the clock. `town.rs` makes a town one, and `open.rs` a town with the land around it | Pictures |
 | `roads` | Joins the Atlas's roads and lanes, and counts the days between any two places | Towns, pictures |
 | `web` | WebGL 2, and what the page calls | |
 | `inspect` | Raises and checks every town, paints pictures of them, brings the Atlas's files in, packs them for the website | |
 | `bind` | Makes the JavaScript around the WebAssembly, with the very version of wasm-bindgen that `web` uses | |
 
-`walk` sees `town` but not `look`, and `inspect` uses everything but `web`.
+`walk` sees `town` and `land` but not `look`, and `inspect` uses everything but `web`.
 
 ## From a file to a frame
 
@@ -36,6 +37,10 @@ bind   makes the browser's file out of `web`
 2. `town::raise` makes it metres. The country around the town comes from the world map, then water, streets, buildings, a city's lots, and trees, in that order.
 3. `look` turns the town into triangles, in squares of 64 m, and only the squares near the camera.
 4. A painter draws it 200 lines high. The page enlarges it with hard pixels.
+
+**A dot takes the mean of what it covers.** From the fountain, one dot of the picture covers several rows of tiles on Sanbi Castle's roof. Until 2026-12-31 it showed just one of them, and wide bands crawled over the roof as one turned. Now `Cover` (`look/src/sizes.rs`) says how many texels a dot covers and in which direction, and the painter takes the mean along that way, from a smaller size of the texture if need be. The ground has no texture, so `Spread` (`look/src/light.rs`) does the same with its pattern. Near by, a dot covers less than one texel and stays as hard as it was. What is see-through keeps its hard edge, and what shines at night keeps its own colour.
+
+![Sanbi Castle from the fountain in four directions on a phone, before above and now below](pictures/bands.png)
 
 `walk` runs between frames, in fixed steps of 1/120 of a second, so a slow phone and a fast computer walk the same way.
 
@@ -96,6 +101,26 @@ Metres. x to the east, z to the south, y up. A turn of 0 looks north and goes cl
 | Add a key | One line in `src/scripts/walk/keys.ts`, and what it does in `main.ts`. The list on the screen follows by itself |
 | Change what a report says | `src/scripts/walk/issue.ts`. The Atlas's form is its `change-request.yml`, filled in by the ids of its fields |
 | Add a button or anything else around the picture | `src/pages/walk.astro` and `src/scripts/walk/`. The engine has no words and knows no keys |
+
+## The land between the towns
+
+![The road out of Fork-point, the mountains by Old Fuhrair, the beach south of Sanbi, and the woods around Sanbi from a Big Winga](pictures/land.png)
+
+One walks or flies out of a town, over the land and into the next one: [decision 16](decisions/16-the-land-between-the-towns.md). A pixel of the world map is 26.9 metres there (`land::SCALE`).
+
+- **A `Piece`** is a square of 256 metres: 33 by 33 heights, 128 by 128 kinds of ground, and its trees. `Land::piece` makes it from its place on the map alone, in about a millisecond. `Around` keeps those near the walker: a new one in each frame, the nearest first, and those behind are forgotten.
+- **Heights** are in `relief.rs`: the Atlas's own every 50 pixels of the map, a tenth as high, and on top of them hills whose size goes by the kind of ground. The land rises from the water within five cells of the Atlas's scenery, and all water is at 0.
+- **Towns** are in `site.rs`. `inspect pack` raises each once to measure it, and writes where its ground ends, what lies at its edge and where its gates are to `land.json` (65 KB, 16 KB as it is sent), with the roads. So the land around a town is right long before the town is raised. Where two would lie on each other, `seat` moves them apart, the smaller one farther.
+- **Roads** are in `ways.rs`, from gate to gate over the circles. Inside a town, `Raising::roads_out` takes a road from where its layout ends to the edge of the ground.
+- **All metres are counted from the town that one is at.** On the way to the next one `Wanderer::cross_over` counts from that one, once it is the nearer. So numbers stay small, and nothing shakes far from the middle of the map. The floors over the ground lie beside their town, where the land is too. `Town::out` says which of the two is there for whoever walks: somebody out on the land finds no room, and somebody in a room no land.
+- **To walk on it,** `walk::Open` is a `Land` too: inside its ground it asks the town, and outside the pieces. `web/src/out.rs` has the rest: the next town, the days of the circles, the map in the corner.
+- **To raise a town on the way to it,** `town::Rising` goes through the same code as `town::raise`, but stops at every `pause` in it, and `web/src/coming.rs` gives it 4 milliseconds of every frame. So whatever goes through all of a city's ground or houses is an `async fn` with a `pause` now and then. Nothing waits for anything there, and a town is the same however many steps it took.
+- **To paint it,** `look::Beyond` says what there is besides the town: the land, and the next town in sight. The ground of a piece is a mesh of triangles with the same pattern as a town's flat ground (`pattern.glsl`, `Soft::ground`), coarser the farther away it is, and nothing of it is painted where a town has its own ground.
+- **Trees far from a city's streets** aren't in the list of its things, because Forway alone would have some hundred thousand. They grow square by square when somebody comes near (`Town::wild_trees`).
+
+`inspect/src/out.rs` holds all of this to the whole of the Atlas: no town lies on another, there is no step between two pieces or between a town and the land, all water is level, every road goes on where a town ends, and one walks out of every gate.
+
+To see it without a browser: `inspect land atlas map.png` draws all of it from above, and `inspect land atlas map.png 66000 27000 14000` 14 km around a spot. With `OUTLINE=public/world/land.json`, `inspect picture` paints the land around a town, also from a spot far outside of it. `FAR=1260` sees as far as a graphics card does.
 
 ## Gandew
 
@@ -374,7 +399,7 @@ Inns and hostels have stairs in the corner behind the hearth, up to where the gu
 
 A lighthouse has a door on the side of the street, and its stairs lead to the gallery around the lamp, 22 metres up (`town/src/lookouts.rs`). The gallery is a room beside the town, like every floor over the ground, so the walker stays on flat ground and can't walk off the edge. Only the eyes are elsewhere: `Town::sees_from` and `Town::height` put them over the lighthouse, and from there they see the town and not the room, twice as far as from the street. ![From the lighthouses](pictures/lookouts.png)
 
-The three towers of Sanbi Castle have a walk around their upper half, with stairs from their highest floor. Forway's palace has a terrace, 9 metres up, with a door from its third floor, because the Atlas keeps the floors over that for staff. Both are a `Roof` of their building (`town/src/insides.rs`). The buildings have rooms of their own right under them, so what one sees goes by the eyes and not by the spot: `Town::room_around` knows no room for eyes that high.
+The three towers of Sanbi Castle have a walk around their upper half, and one climbs out to it beside the window on the fourth floor. Forway's palace has a terrace, 9 metres up, with a door from its third floor, because the Atlas keeps the floors over that for staff. Both are a `Roof` of their building (`town/src/insides.rs`). The buildings have rooms of their own right under them, so what one sees goes by the eyes and not by the spot: `Town::room_around` knows no room for eyes that high.
 
 ![From the southeast tower, the south tower, and the terrace of Forway's palace](pictures/towers.png)
 
@@ -382,9 +407,9 @@ The three towers of Sanbi Castle have a walk around their upper half, with stair
 
 The embassies, Forway's palace, Sanbi Castle with its three towers and Tolerideme's castle have their floors from the Atlas (`drafts/sides.json`, read by `atlas::Sides` and raised by `town/src/insides.rs`). Sanbi Castle's are plans from above, after Deovandski's own, so every room, doorway and front door is where he drew it. How large it is comes from `measures` in the same file: the house is 40 metres long (Deovandski, 2026-12-30), and `town/src/castle.rs` works out everything else from that. The furniture in it is the Atlas's as well, from `models/places/` (see [the pipeline](PIPELINE.md#inside-the-castle)), and a wall between two rooms is as thick as the plan leaves room for. The others are cut open from the side: the Atlas says which floors there are and what stands on each, and how far to the right, and this engine picks how far to the back.
 
-The ground floor lies in its building. The floors over it lie beside the town, out of sight, and the stairs are passages. `Town::really_at` says where somebody on such a floor really is, for the map and the debug screen. A floor that the Atlas keeps for staff has no stairs to it.
+The ground floor lies in its building. The floors over it lie beside the town, out of sight, in rows of eight so that none is too far away for exact numbers, and the stairs are passages. `Town::really_at` says where somebody on such a floor really is, for the map and the debug screen. A floor that the Atlas keeps for staff has no stairs to it.
 
-**Sanbi Castle's staircase is a real one.** One walks up it step by step, and sees the gallery from the atrium and the atrium from the gallery. The two floors still lie side by side on the flat ground. `town::Well` joins them: who comes up through the hole goes on at the same spot of the other floor, and nothing on the screen moves (`Town::climbs`, `Walker::step`). `Scene` paints the part of the other floor that one can see through the hole where it really is, four metres higher or lower, with whoever is in it. `Walker::up` is how high one's feet are, and `Land::step` which step they come to, so one can be on the stairs or walk under them at the same spot. `inspect/src/stairs.rs` walks up and down them as a visitor does. To paint from a step: `UP=2.6 inspect picture atlas sanbi step.png 306 238 20`.
+**Sanbi Castle's staircase is a real one.** One walks up it step by step, and sees the gallery from the atrium and the atrium from the gallery. The two floors still lie side by side on the flat ground. `town::Well` joins them: who comes up through the hole goes on at the same spot of the other floor, and nothing on the screen moves (`Town::climbs`, `Walker::step`). `Scene` paints the part of the other floor that one can see through the hole where it really is, four metres higher or lower, with whoever is in it. `Walker::up` is how high one's feet are, and `Land::step` which step they come to, so one can be on the stairs or walk under them at the same spot. `inspect/src/stairs.rs` walks up and down them as a visitor does. A floor in the middle of a tower has two of them, `Room::wells`, one up and one down, and `Scene::shaft` follows them to every floor that one sees from there. The next flight begins right over the hole that the last one came through, so one only goes down where no step is under one's feet. Whoever is on the stairs passes over what stands below them. To paint from a step: `UP=2.6 inspect picture atlas sanbi step.png sanbi-castle-1 271 247 25`: a view of the Atlas, a spot in its units, and which way one looks.
 
 ![The atrium from below, the stairs, and the atrium from the gallery](pictures/castle-stairs.png)
 
@@ -467,7 +492,7 @@ It comes to nobody in a building: "make sure to not allow big winga inside of bu
 - **Flying** is `walk/src/flight.rs`. A `Walker` with a `Flight` goes over a `Sky`, a trait like `Land`: whether there is air to fly in, how high what stands there is, and where one can get off. Whoever gets on goes up 4 metres at once and floats there. While it floats the bird keeps its way, so one can look around on its back, and it turns after its rider once it goes somewhere. It beats its wings hard to float and to climb, and hardly at all when it sinks or goes fast.
 - **How high everything is** comes from the triangles that are painted (`look/src/roofs.rs`), a square of the town at a time when one comes near. So nothing that one sees can be flown through, a new kind of thing needs no height of its own, and one can land on a roof.
 - **Getting off** takes one down to the nearest spot where one can stand, around whatever is in the way.
-- **Not everywhere:** there is no flying in a house, in Gandew's halls or in Sundeath, which lies inside its mountain, nor past the edge of a town.
+- **Not everywhere:** there is no flying in a house, in Gandew's halls or in Sundeath, which lies inside its mountain. Over the edge of a town one flies on over the land.
 - **The bird is the Atlas's:** its model in the air, its seat and its reins (`models/made/big-winga-flying.glb` and `big-winga-seat-flying.glb`), and from `models/creatures.json` where its wings turn, how high its rider's eyes are, and how fast and how high it flies (`town::Steed`, `Wings::of`). The light models are enough, about 900 triangles, because its rider never sees all of it at once. The page fetches them after the first town, so nobody waits for them.
 - **How it moves is this engine's** (`look/src/rider.rs`). A wing isn't turned as one stiff piece: a wave runs out along it to the tip. On the ground the wings fold against its sides. The wind lays its crest back, for the crest of the model stands right before the eyes of its rider. On the ground it stays level too. The Atlas has a model of it standing up straight, but its rider sits behind the neck and would see nothing else. For the same reason the back of the seat isn't painted: it is right behind the eyes, and whoever looks around would see that alone.
 - **Oneself** is in the same file, made anew for every frame like the bird. The camera slides its picture instead of turning it, so one's own body is small and close to the eyes, which looks the same as large and farther down and reaches into no wall. The hands of a rider are where the model has the reins.

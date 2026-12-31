@@ -1,28 +1,16 @@
-#version 300 es
-// The sky and the ground. `Soft::sky_and_ground` in the soft crate does the same in Rust: change both.
-precision highp float;
-precision highp int;
-precision highp usampler2D;
+// The sky and a town's ground, after `pattern.glsl`. `Soft::sky_and_ground` in the soft crate does the same in Rust: change
+// both.
+// `field.w` is 0 where the ground goes on to the haze, 1 where it ends at its edge and the land begins, and 2 for
+// another town, over what is in the picture already.
 
 in vec2 spot;
 uniform vec3 eye;
 uniform vec4 ways;    // ahead (east, south), right (east, south)
-uniform vec4 view;    // half a picture's height at one metre, width over height, pitch, far
-uniform vec4 field;   // the raster's west edge, its north edge, the size of a cell, 0
-uniform vec3 sky, haze, sun;
+uniform vec3 sky;
 uniform vec3 sun_at, moon_at, moon;  // the ways to them, and the moon's colour
 uniform vec4 heavens;                // how much night, the halo of the moon, the size of the moon, the size of the sun
 uniform vec4 clouds;                 // their colour, and how much of the sky they cover
 uniform vec2 drift;                  // how far they have drifted
-uniform vec3 tones[105];
-uniform usampler2D kinds;
-out vec4 colour;
-
-uint chance(ivec2 p) {
-  uint h = uint(p.x * 374761393 + p.y * 668265263);
-  h = (h ^ (h >> 13)) * 1274126177u;
-  return h ^ (h >> 16);
-}
 
 // Where on a ball's near side one looks: the way its ground faces there, and whether one looks at it at all.
 vec4 disc(vec3 way, vec3 at, float size) {
@@ -76,61 +64,36 @@ vec3 sky_at(float up, vec3 way) {
   return clouded(c, way);
 }
 
-// Cobblestones: which of a street's three tones a spot has, in eighths of a metre. `cobble` in the look crate does the same in Rust: change both.
-int cobble(ivec2 p) {
-  const int WIDE = 7;
-  ivec2 at = ivec2(floor(vec2(p) / float(WIDE)));
-  int first = 9999, second = 9999;
-  ivec2 one = ivec2(0), other = ivec2(0);  // from the spot to the middles of the two nearest stones
-  uint stone = 0u;
-  for (int j = -1; j <= 1; j++)
-    for (int i = -1; i <= 1; i++) {
-      uint h = chance(at + ivec2(i, j));
-      ivec2 off = p - (at + ivec2(i, j)) * WIDE - ivec2(int(h % 7u), int((h >> 8) % 7u));
-      int far = off.x * off.x + off.y * off.y;
-      if (far < first) {
-        second = first;
-        other = one;
-        first = far;
-        one = off;
-        stone = h;
-      } else if (far < second) {
-        second = far;
-        other = off;
-      }
-    }
-  ivec2 between = one - other;
-  int gap = second - first;
-  return gap * gap <= between.x * between.x + between.y * between.y ? 1 : ((stone >> 19) & 3u) == 0u ? 2 : 0;
-}
-
 void main() {
   float up = spot.y + view.z;
   float down = -up * view.x;
-  if (down <= 0.0) {
+  gl_FragDepth = 1.0;
+  if (down <= 0.0 || eye.y <= 0.0) {
+    if (field.w > 1.5) discard;
     vec2 flat_way = ways.xy + ways.zw * (spot.x * view.x * view.y);
     colour = vec4(sky_at(up, vec3(flat_way.x, up * view.x, flat_way.y)), 1.0);
     return;
   }
   float deep = eye.y / down;
-  float faded = min(1.0, (deep / view.w) * (deep / view.w));
-  if (faded >= 1.0) {
-    colour = vec4(haze, 1.0);
-    return;
-  }
   vec2 at = eye.xz + ways.xy * deep + ways.zw * (spot.x * view.x * view.y * deep);
-  vec2 texel = floor(at * 4.0);
-  uint h = chance(ivec2(texel));
-  vec2 wobble = (vec2(float((h >> 8) & 255u), float((h >> 16) & 255u)) / 255.0 - 0.5) * 1.2 * field.z;
-  ivec2 cell = ivec2(floor((texel / 4.0 + wobble - field.xy) / field.z));
-  cell = clamp(cell, ivec2(0), textureSize(kinds, 0) - 1);
-  int kind = int(texelFetch(kinds, cell, 0).r);
-  if (kind == 25) {  // Kind::Air: one looks past the edge
+  if (field.w > 0.5) {
+    vec2 edge = field.xy + vec2(textureSize(kinds, 0)) * field.z;
+    if (any(lessThanEqual(at, field.xy)) || any(greaterThanEqual(at, edge))) {
+      if (field.w > 1.5) discard;
+      colour = vec4(haze, 1.0);
+      return;
+    }
+    // As deep as `things.vert` has it.
+    float near = 0.12, far = view.w * 1.1;
+    float z = (deep * (far + near) - 2.0 * far * near) / (far - near) / deep;
+    gl_FragDepth = clamp((z + 1.0) / 2.0, 0.0, 1.0);
+  }
+  if (fade(deep) >= 1.0) {
     colour = vec4(haze, 1.0);
     return;
   }
-  uint blade = chance(ivec2(floor(at.x * 2.0), texel.y)) & 255u;
-  int tone = deep > 90.0 ? 0 : blade < 22u ? 1 : blade > 236u ? 2 : 0;
-  if (kind == 34 && deep < 45.0) tone = cobble(ivec2(floor(at * 8.0)));  // Kind::Cobble
-  colour = vec4(mix(tones[kind * 3 + tone] * sun, haze, faded), 1.0);
+  float wide = deep * view.x * 2.0 / 200.0;  // LINES in the look crate
+  float far = wide * deep / max(eye.y, 0.1);
+  vec2 way = ways.xy + ways.zw * (spot.x * view.x * view.y);
+  colour = ground(at, way * far, far, wide, deep, 1.0);
 }

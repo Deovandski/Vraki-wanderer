@@ -13,11 +13,29 @@ uniform vec2 lamps;  // whether windows are lit, and whether what shines in the 
 uniform sampler2DArray textures;
 out vec4 colour;
 
+// The colour as the mean of what a pixel covers, where that is more than a texel: `Cover` in the look crate and `mean` in
+// the soft crate.
+vec3 mean(vec3 near, vec2 right, vec2 below) {
+  float a = dot(right, right), b = dot(below, below);
+  if (max(a, b) <= 1.0) return near;
+  float most = sqrt(max(a, b)), least = sqrt(min(a, b));
+  float taps = clamp(ceil(most / max(least, 1.0)), 1.0, 8.0);
+  float size = min(log2(max(max(least, most / taps), 1.0)), 5.0);
+  vec2 along = (a > b ? right : below) / 32.0;
+  vec3 sum = vec3(0.0);
+  for (float n = 0.5; n < taps; n++)
+    sum += textureLod(textures, vec3(texel.xy + along * (n / taps - 0.5), texel.z), size).rgb;
+  return mix(near, sum / taps, min(most - 1.0, 1.0));
+}
+
 void main() {
-  vec4 paint = texture(textures, texel);
+  vec2 right = dFdx(texel.xy) * 32.0, below = dFdy(texel.xy) * 32.0;
+  vec4 paint = textureLod(textures, texel, 0.0);
   if (paint.a < 0.5) discard;
   bool halo = paint.a < 0.6;
   if (halo && lamps.x == 0.0) discard;
+  // What shines in its own colour keeps it.
+  if (lamps.x == 0.0 || !(halo || paint.a > 0.81 && paint.a < 0.87)) paint.rgb = mean(paint.rgb, right, below);
   paint.rgb *= dye;
   vec3 lit = paint.rgb * sun * shade;
   float faded = min(1.0, (deep / view.w) * (deep / view.w));

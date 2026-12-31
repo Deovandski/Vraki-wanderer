@@ -1,7 +1,7 @@
 //! The light of a moment, from where the sun and the moon stand.
 
-use crate::Air;
 use crate::palette::rgb;
+use crate::{Air, Camera, LINES};
 use atlas::{Heavens, Seen, Sky};
 
 type Rgb = [f32; 3];
@@ -239,6 +239,42 @@ pub fn cobble(x: i32, y: i32) -> usize {
     }
 }
 
+/// How a painter takes the mean of the ground's pattern, where one pixel covers many metres of it.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Spread {
+    /// How many spots it looks at, one behind the other.
+    pub taps: u8,
+    /// How far it is from the nearest edge of the pixel to the farthest, in metres.
+    pub long: f32,
+    /// How much of every tone's share one sees, and not of the spots.
+    pub even: f32,
+}
+
+impl Spread {
+    /// How much of a meadow or a sandy road has each of its three tones.
+    pub const BLADES: [f32; 3] = [215.0 / 256.0, 22.0 / 256.0, 19.0 / 256.0];
+    /// How much of a paved street has each of its three tones.
+    pub const COBBLES: [f32; 3] = [0.5475, 0.273, 0.1795];
+
+    /// Of a line of the picture that shows the ground so many metres away, `over` metres under one's eyes. `ground.frag`
+    /// in the web crate does the same: change both.
+    pub fn of(deep: f32, over: f32) -> Spread {
+        let wide = deep * Camera::HALF * 2.0 / LINES as f32;
+        Spread::over(wide * deep / over.max(0.1), wide)
+    }
+
+    /// Of a pixel that covers so many metres of ground one way, and so many across.
+    pub fn over(long: f32, wide: f32) -> Spread {
+        Spread {
+            taps: (long / 0.15).ceil().clamp(1.0, 8.0) as u8,
+            long,
+            even: ((long - 1.0) / 1.5)
+                .max((wide - 0.25) / 0.5)
+                .clamp(0.0, 1.0),
+        }
+    }
+}
+
 /// Where on a ball's near side one looks, if one looks at it: the way its ground faces there.
 fn disc(way: [f32; 3], at: [f32; 3], size: f32) -> Option<[f32; 3]> {
     let c = dot(way, at);
@@ -354,5 +390,17 @@ mod tests {
         assert!(share(atlas::Sort::Clear) < 0.12);
         assert!((0.35..0.75).contains(&share(atlas::Sort::Cloudy)));
         assert!(share(atlas::Sort::Storm) > 0.95);
+    }
+
+    #[test]
+    fn a_paved_street_has_these_shares_of_its_tones() {
+        let mut n = [0u32; 3];
+        for (x, y) in (0..700).flat_map(|x| (0..700).map(move |y| (x, y))) {
+            n[cobble(x, y)] += 1;
+        }
+        for (n, share) in n.into_iter().zip(Spread::COBBLES) {
+            let n = n as f32 / 490_000.0;
+            assert!((n - share).abs() < 0.01, "{n} and not {share}");
+        }
     }
 }

@@ -1,25 +1,29 @@
 //! The engine in a browser. The page makes one [`Wanderer`], gives it the Atlas's files, and asks it for a picture every
 //! frame. The page owns the keys, the thumbs and the words; everything about the world is in here.
 
+mod coming;
 mod debug;
 mod gl;
+mod out;
 
 use atlas::{
-    Calendar, Climate, Creatures, Faces, Folk, Ground, Houses, Layout, Listed, Looks, Model,
-    Roster, Rows, Scenery, Season, Seasons, Shops, Sides, Sky, Sort, Things, Turn, View, Weather,
-    Weathers, Wind,
+    Calendar, Climate, Creatures, Faces, Folk, Ground, Houses, Listed, Looks, Model, Roster, Rows,
+    Scenery, Season, Seasons, Shops, Sides, Sky, Sort, Things, Turn, View, Weather, Weathers, Wind,
 };
+use coming::Coming;
 use gl::GlPainter;
+use land::{Around, Land};
 use look::{
-    Air, Bodies, Camera, Dress, LINES, Light, Mesh, Moving, Myself, Ridden, Roofs, Scene, Watching,
-    textures,
+    Air, Beyond, Bodies, Camera, Dress, LINES, Light, Mesh, Moving, Myself, Ridden, Roofs, Scene,
+    Watching, textures,
 };
+use out::{Heights, Next};
 use serde_json::json;
 use soft::Soft;
 use std::collections::HashMap;
 use std::sync::Arc;
 use town::{BIG_WINGA, Country, Mark, Shape, Steed};
-use walk::{Clock, Intent, Sky as Above, Spot, Walker, Wings};
+use walk::{Clock, Intent, Sky as _, Walker, Wings};
 use wasm_bindgen::prelude::*;
 use web_sys::{CanvasRenderingContext2d, HtmlCanvasElement, ImageData};
 
@@ -33,9 +37,19 @@ enum Painter {
 #[wasm_bindgen]
 pub struct Wanderer {
     painter: Painter,
-    country: Country,
+    country: Arc<Country>,
     heavens: Heavens,
     scene: Option<Scene>,
+    /// The land between the towns, once the page has given it.
+    land: Option<Land>,
+    /// Its pieces around the walker.
+    around: Around,
+    /// The town that one comes to, raised before one is there. After that it is the one that one left.
+    next: Option<Next>,
+    /// The one after that, as far as it is raised.
+    coming: Option<Coming>,
+    /// The circle that one was at last, and how much of a day the way took since the last one.
+    stage: (Option<u32>, f64),
     /// The people whose models were brought.
     bodies: Bodies,
     view: Option<View>,
@@ -62,24 +76,6 @@ pub struct Wanderer {
     dress: Option<Dress>,
     /// When it last looked which one that is, in steps of a quarter of an hour.
     dressed_at: Option<i64>,
-}
-
-/// The air over a town.
-struct Open<'a> {
-    town: &'a town::Town,
-    roofs: &'a Roofs,
-}
-
-impl Above for Open<'_> {
-    fn open(&self, at: Spot) -> bool {
-        self.town.open_sky(at.map(|v| v as f32))
-    }
-    fn top(&self, at: Spot, body: f64) -> f64 {
-        self.roofs.top(at.map(|v| v as f32), body as f32).into()
-    }
-    fn ground(&self, at: Spot) -> Spot {
-        self.town.landing(at.map(|v| v as f32)).map(f64::from)
-    }
 }
 
 /// What `inspect pack` wrote about the whole world, `country.json`.
@@ -126,6 +122,15 @@ fn words(e: atlas::Refused) -> JsValue {
     JsValue::from_str(&e.to_string())
 }
 
+impl Wanderer {
+    /// What is known of the country, to add something to it. A town that is on its way was begun without that, and so it
+    /// begins again when the page asks for it.
+    fn learn(&mut self) -> &mut Country {
+        self.coming = None;
+        Arc::make_mut(&mut self.country)
+    }
+}
+
 #[wasm_bindgen]
 impl Wanderer {
     /// Reads what the Atlas says about the whole world. `webgl` picks the painter for this canvas. The visit begins on the
@@ -148,7 +153,7 @@ impl Wanderer {
         canvas.set_height(LINES as u32);
         Ok(Wanderer {
             painter: painter(canvas, webgl)?,
-            country: Country {
+            country: Arc::new(Country {
                 scenery: Scenery::read("drafts/scenery.json", scenery).map_err(words)?,
                 looks: Looks::read("drafts/pixel.json", looks).map_err(words)?,
                 names: std::mem::take(&mut heavens.names),
@@ -161,10 +166,15 @@ impl Wanderer {
                 folk: std::mem::take(&mut heavens.folk),
                 roster: Roster::default(),
                 models: HashMap::new(),
-            },
+            }),
             bodies: Bodies::new(std::mem::take(&mut heavens.faces)),
             heavens,
             scene: None,
+            land: None,
+            around: Around::default(),
+            next: None,
+            coming: None,
+            stage: (None, 0.0),
             view: None,
             walker: Walker::new([0.0, 0.0], 0.0),
             ride: None,
@@ -201,7 +211,7 @@ impl Wanderer {
             id: listed.id.clone(),
             solid: listed.solid,
         };
-        self.country.models.insert(listed.id, Arc::new(shape));
+        self.learn().models.insert(listed.id, Arc::new(shape));
         Ok(())
     }
 
@@ -219,7 +229,7 @@ impl Wanderer {
 
     /// Takes whom one can know by name in the next town, and what its people wear: its file of `people/towns/`.
     pub fn know(&mut self, roster: &str) -> Result<(), JsValue> {
-        self.country.roster = Roster::read("people/towns", roster).map_err(words)?;
+        self.learn().roster = Roster::read("people/towns", roster).map_err(words)?;
         Ok(())
     }
 
@@ -239,25 +249,24 @@ impl Wanderer {
                 .unwrap_or(0.0)
         };
         let started = time();
-        let layout = Layout::read("the layout", layout).map_err(words)?;
-        let view = view
-            .map(|v| View::read("the view", &v))
-            .transpose()
-            .map_err(words)?;
-        let town = town::raise(&layout, view.as_ref(), &self.country).map_err(words)?;
+        let Next {
+            scene,
+            view,
+            climate,
+        } = {
+            let (layout, view) = coming::read(layout, view)?;
+            let town = town::raise(&layout, view.as_ref(), &self.country).map_err(words)?;
+            self.settle(town, view)?
+        };
+        let town = &scene.town;
         let (at, yaw) = door.and_then(|d| town.arrive(&d)).unwrap_or(town.start);
         self.walker = Walker::new(at.map(f64::from), f64::from(yaw));
         self.ride = None;
         self.roofs = Roofs::default();
-        self.climate = match self.heavens.spots.get(&town.id) {
-            Some((at, zone)) => Some((
-                *at,
-                self.heavens.weathers.place(&town.id, zone).map_err(words)?,
-            )),
-            None => None,
-        };
-        let mut scene = Scene::new(town);
-        scene.meet(&self.bodies);
+        self.climate = climate;
+        self.next = None;
+        self.coming = None;
+        self.stage = (None, 0.0);
         match &mut self.painter {
             Painter::Gl(gl) => gl.open(&scene)?,
             Painter::Soft(soft, _) => soft.forget(),
@@ -265,6 +274,7 @@ impl Wanderer {
         self.scene = Some(scene);
         self.view = view;
         self.dressed_at = None;
+        self.spread_out(true);
         self.raised_in = time() - started;
         Ok(())
     }
@@ -277,7 +287,11 @@ impl Wanderer {
         (self.dress, self.dressed_at) = (None, None);
         if let (Painter::Gl(gl), Some(scene)) = (&mut self.painter, &self.scene) {
             gl.open(scene)?;
+            if let Some(next) = &self.next {
+                gl.open_other(&next.scene)?;
+            }
         }
+        self.lay_again();
         Ok(())
     }
 
@@ -329,19 +343,22 @@ impl Wanderer {
         let Some(scene) = &self.scene else {
             return String::new();
         };
-        let over = Open {
-            town: &scene.town,
+        let over = Heights {
+            open: self.open_country(scene),
             roofs: &self.roofs,
         };
         if self.walker.flight.is_some() {
-            self.walker.dismount(&over);
+            let mut walker = self.walker;
+            walker.dismount(&over);
+            self.walker = walker;
         } else if self.ride.is_none()
             && !self.indoors()
             && over.open(self.walker.at)
             && !Roofs::covered(scene, self.walker.at.map(|v| v as f32))
             && let Some(wings) = self.steed().as_ref().and_then(Wings::of)
         {
-            self.walker.mount(wings);
+            let ground = over.floor(self.walker.at);
+            self.walker.mount(wings, ground);
         } else {
             return "no sky".into();
         }
@@ -424,16 +441,25 @@ impl Wanderer {
         if self.walker.flight.is_some() {
             let here = self.walker.at.map(|v| v as f32);
             self.roofs.measure(scene, here);
-            let over = Open {
-                town: &scene.town,
+            let over = Heights {
+                open: self.open_country(scene),
                 roofs: &self.roofs,
             };
-            self.walker.fly(&over, &intent, seconds);
+            let mut walker = self.walker;
+            walker.fly(&over, &intent, seconds);
+            self.walker = walker;
             self.clock.go_on(seconds.min(1.0));
+            self.get_on();
             return;
         }
-        self.walker.go(&scene.town, &intent, seconds);
-        if let Some(way) = scene.town.through(self.walker.at.map(|v| v as f32)) {
+        let mut walker = self.walker;
+        walker.go(&self.open_country(scene), &intent, seconds);
+        self.walker = walker;
+        let way = match self.open_country(scene).out(self.walker.at) {
+            Some(_) => None,
+            None => scene.town.through(self.walker.at.map(|v| v as f32)),
+        };
+        if let Some(way) = way {
             if way.kind == "ride" && !self.steady {
                 self.ride = Some(0.0);
                 return;
@@ -447,6 +473,7 @@ impl Wanderer {
             self.clock.pass(f64::from(way.hours));
         }
         self.clock.go_on(seconds.min(1.0));
+        self.get_on();
     }
 
     /// Paints a picture.
@@ -513,8 +540,7 @@ impl Wanderer {
             scene.falling(street, &air, &camera, self.lived);
         }
         scene.doors(&mut moving, &camera);
-        if let Some((people, up)) = scene.beyond_the_well(camera.eye, PEOPLE_FAR, self.lived, hour)
-        {
+        for (people, up) in scene.beyond_the_well(camera.eye, PEOPLE_FAR, self.lived, hour) {
             moving.rooms.higher(Mesh::of_people(&people, &see), up);
         }
         // On the zip line one holds on to it, over one's head.
@@ -526,10 +552,20 @@ impl Wanderer {
             };
             mine.myself(&me, steed.as_ref(), &camera);
         }
+        let seat = self.land.as_ref().and_then(|l| l.seat(&scene.town.id));
+        let beyond = match (&self.land, seat.filter(|s| !s.site.closed)) {
+            (Some(land), Some(seat)) => Beyond::new(
+                land,
+                &self.around,
+                seat,
+                self.next.as_ref().map(|n| &n.scene),
+            ),
+            _ => Beyond::default(),
+        };
         match &mut self.painter {
-            Painter::Gl(gl) => gl.paint(scene, &moving, &camera, &lights),
+            Painter::Gl(gl) => gl.paint(scene, &moving, &camera, &lights, &beyond),
             Painter::Soft(soft, canvas) => {
-                soft.paint(scene, &moving, &camera, &lights);
+                soft.paint(scene, &moving, &camera, &lights, &beyond);
                 let picture = wasm_bindgen::Clamped(&soft.picture[..]);
                 let image = ImageData::new_with_u8_clamped_array(picture, soft.width as u32)?;
                 canvas.put_image_data(&image, 0.0, 0.0)
@@ -631,18 +667,20 @@ impl Wanderer {
 
     /// Goes to one of the town's own spots and looks at it. The time it takes to walk there goes by.
     pub fn visit(&mut self, id: &str) -> bool {
-        const METRES_AN_HOUR: f64 = 4500.0;
-        let Some((at, yaw)) = self.scene.as_ref().and_then(|s| s.town.visit(id)) else {
-            return false;
-        };
-        let at = at.map(f64::from);
-        let here = self.scene.as_ref();
-        let here = here.map_or(self.walker.at, |s| s.town.really_at(self.walker.at));
-        let far = (at[0] - here[0]).hypot(at[1] - here[1]);
-        self.clock.pass(far / METRES_AN_HOUR);
-        self.walker = Walker::new(at, f64::from(yaw));
-        self.ride = None;
-        true
+        self.find_in_town(|walk| {
+            const METRES_AN_HOUR: f64 = 4500.0;
+            let Some((at, yaw)) = walk.scene.as_ref().and_then(|s| s.town.visit(id)) else {
+                return false;
+            };
+            let at = at.map(f64::from);
+            let here = walk.scene.as_ref();
+            let here = here.map_or(walk.walker.at, |s| s.town.really_at(walk.walker.at));
+            let far = (at[0] - here[0]).hypot(at[1] - here[1]);
+            walk.clock.pass(far / METRES_AN_HOUR);
+            walk.walker = Walker::new(at, f64::from(yaw));
+            walk.ride = None;
+            true
+        })
     }
 
     /// The town from above, as the engine has it: width and height in the first eight bytes, then four bytes a cell.
@@ -716,6 +754,9 @@ impl Wanderer {
         if self.ride.is_some() || high {
             return String::new();
         }
+        if self.outside() {
+            return self.near_out_there();
+        }
         let [x, z] = self.walker.at;
         let far = |at: town::V2| (f64::from(at[0]) - x).hypot(f64::from(at[1]) - z);
         // Inside a house one only comes to its own door.
@@ -785,29 +826,39 @@ impl Wanderer {
 
     /// Stands the walker somewhere, if one can stand there.
     pub fn stand(&mut self, x: f64, z: f64, yaw: f64) {
-        if let Some(scene) = &self.scene
-            && scene.town.holds([x as f32, z as f32])
-        {
-            let up = scene.town.feet([x as f32, z as f32]);
-            self.walker = Walker::new([x, z], yaw).on(up.into());
-            self.ride = None;
+        let before = self.set_out(false);
+        self.is_put([x, z]);
+        let Some(scene) = &self.scene else { return };
+        let open = self.open_country(scene);
+        if !walk::Land::holds(&open, [x, z]) {
+            self.set_out(before);
+            return;
         }
+        let up = match open.out([x, z]) {
+            Some(_) => 0.0,
+            None => scene.town.feet([x as f32, z as f32]),
+        };
+        self.walker = Walker::new([x, z], yaw).on(up.into());
+        self.ride = None;
+        self.spread_out(true);
     }
 
     /// Stands the walker before somebody with a name, if they are in this town now.
     pub fn stand_before(&mut self, who: &str) -> bool {
-        let date = self.heavens.calendar.date(self.date());
-        let Some(scene) = &mut self.scene else {
-            return false;
-        };
-        scene.town.date = date;
-        let hour = self.clock.hour as f32;
-        let Some((at, yaw)) = scene.town.face_to_face(who, self.lived, hour, NEAR) else {
-            return false;
-        };
-        self.walker = Walker::new(at.map(f64::from), yaw.into());
-        self.ride = None;
-        true
+        self.find_in_town(|walk| {
+            let date = walk.heavens.calendar.date(walk.date());
+            let Some(scene) = &mut walk.scene else {
+                return false;
+            };
+            scene.town.date = date;
+            let hour = walk.clock.hour as f32;
+            let Some((at, yaw)) = scene.town.face_to_face(who, walk.lived, hour, NEAR) else {
+                return false;
+            };
+            walk.walker = Walker::new(at.map(f64::from), yaw.into());
+            walk.ride = None;
+            true
+        })
     }
 
     /// The picture as somebody sees it now, in the Atlas's own numbers, as its `world/waypoints.json` has them. Without a
@@ -849,27 +900,31 @@ impl Wanderer {
         bearing: f64,
         up: f64,
     ) -> bool {
-        let Some(scene) = &self.scene else {
-            return false;
-        };
-        let pin = pin(view, room, [x, y]);
-        let Some(at) = scene.town.unpin(&pin).filter(|p| scene.town.holds(*p)) else {
-            return false;
-        };
-        self.put(at, bearing.to_radians());
-        self.tilt(up);
-        true
+        self.find_in_town(|walk| {
+            let Some(scene) = &walk.scene else {
+                return false;
+            };
+            let pin = pin(view, room, [x, y]);
+            let Some(at) = scene.town.unpin(&pin).filter(|p| scene.town.holds(*p)) else {
+                return false;
+            };
+            walk.put(at, bearing.to_radians());
+            walk.tilt(up);
+            true
+        })
     }
 
     /// Goes in to a room of a view of the Atlas, by its door or its stairs.
     pub fn enter_view(&mut self, view: &str, room: &str) -> bool {
-        let scene = self.scene.as_ref();
-        let Some((at, yaw)) = scene.and_then(|s| s.town.enter_view(&pin(view, room, [0.0; 2])))
-        else {
-            return false;
-        };
-        self.put(at, yaw.into());
-        true
+        self.find_in_town(|walk| {
+            let scene = walk.scene.as_ref();
+            let Some((at, yaw)) = scene.and_then(|s| s.town.enter_view(&pin(view, room, [0.0; 2])))
+            else {
+                return false;
+            };
+            walk.put(at, yaw.into());
+            true
+        })
     }
 
     /// Looks so many degrees up.
@@ -1061,6 +1116,9 @@ impl Wanderer {
     /// Where the sun and the moon are for the walker.
     fn over(&self) -> atlas::Heavens {
         let at = self.scene.as_ref().map_or([0.0, 0.0], |s| {
+            if let Some(at) = self.on_the_world_map() {
+                return at;
+            }
             let [x, z] = s.town.really_at(self.walker.at);
             s.town.plan.on_map(x, z, self.heavens.metres_per_pixel)
         });
@@ -1103,7 +1161,7 @@ impl Wanderer {
             // One hangs below the line.
             Some(_) if let Some(on) = self.riding() => on[1] - UNDER_LINE,
             Some(_) if let Some(f) = &self.walker.flight => f.eyes(!self.steady) as f32,
-            Some(s) => self.walker.eyes(&s.town, !self.steady)[1] as f32,
+            Some(s) => self.walker.eyes(&self.open_country(s), !self.steady)[1] as f32,
             None => 0.0,
         };
         let [x, z] = self.sees_from();
@@ -1112,7 +1170,7 @@ impl Wanderer {
             yaw: self.walker.yaw as f32,
             pitch: self.walker.pitch as f32,
             shape: self.width as f32 / LINES as f32,
-            far: look::far(eye, self.far),
+            far: self.sees_as_far_as(eye),
         }
     }
 

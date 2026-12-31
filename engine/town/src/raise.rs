@@ -20,6 +20,7 @@ use crate::plan::Plan;
 use crate::rooms::{self, Room};
 use crate::roundies::{self, Beach};
 use crate::solid::{Solid, Solids};
+use crate::steps::{at_once, pause};
 use crate::style::Style;
 use crate::thing::{Building, Roof, Source, SourceId, Sprite, Stand, Thing, Wall};
 use crate::{
@@ -124,6 +125,8 @@ pub struct Town {
     pub led: Vec<SourceId>,
     /// What is behind the doors of the named houses.
     pub rooms: Vec<Room>,
+    /// Is whoever walks here out on the land around it? Whoever moves them says so.
+    pub out: bool,
     /// How the Atlas's plan of a castle's grounds lies in it.
     pub grounds: Option<Chart>,
     /// Where a visitor starts, and which way they look (0 is north, clockwise, in radians).
@@ -167,6 +170,8 @@ pub struct Town {
     pub(crate) bathes_all_year: bool,
     /// Where White Roundies lie in winter.
     pub(crate) beaches: Vec<Beach>,
+    /// The trees that nobody sees from a street.
+    pub(crate) wood: Option<plants::Wood>,
     /// What is before the mountain that it lies in.
     pub(crate) outside: Option<Outside>,
     /// Its zip line.
@@ -194,6 +199,18 @@ impl Town {
                     }
             })
             .map_or(self.country, |l| l.source)
+    }
+
+    /// Where one of its ways out comes to the edge of its ground.
+    pub fn gate(&self, exit: &Mark) -> V2 {
+        let g = &self.ground;
+        let out = self.laid.iter().find(|l| {
+            let source = self.source(l.source);
+            source.rule == Some(ROAD_OUT) && source.item == exit.id
+        });
+        let high = [g.x0 + g.w as f32 * g.cell, g.z0 + g.h as f32 * g.cell];
+        out.and_then(|l| l.points.last().copied())
+            .unwrap_or_else(|| crate::geometry::over_the_edge(exit.at, [g.x0, g.z0], high))
     }
 
     /// Where one stands, and which way one looks, who comes here through `door`: from a place, by the road it lies on,
@@ -386,8 +403,23 @@ const MOST_CELLS: f32 = 4096.0;
 const ENOUGH_CELLS: f32 = 2560.0;
 const LARGEST_CELL: f32 = 2.0;
 
+/// How many rows of a ground raster are gone through before a pause.
+pub(crate) const AT_A_TIME: usize = 32;
+
+/// Why a road reaches farther than the Atlas draws it.
+const ROAD_OUT: &str = "a road goes on to the edge of the ground";
+
 /// Raises a town.
 pub fn raise(layout: &Layout, view: Option<&View>, country: &Country) -> Result<Town, Refused> {
+    at_once(in_steps(layout, view, country))
+}
+
+/// The same, with a pause now and then: [`crate::Rising`].
+pub(crate) async fn in_steps(
+    layout: &Layout,
+    view: Option<&View>,
+    country: &Country,
+) -> Result<Town, Refused> {
     let plan = Plan::new(layout, view)?;
     let village = plan.is_village();
     let [x0, y0, x1, y1] = layout.frame.bounds;
@@ -466,33 +498,45 @@ pub fn raise(layout: &Layout, view: Option<&View>, country: &Country) -> Result<
     let mut spots = vec![];
     if let Some(t) = &plan.terraces {
         spots = terraces::cut(&mut r, t);
-        r.pave_streets();
+        r.pave_streets().await;
     } else {
-        r.lay_country(&country.scenery);
-        r.lay_water();
-        r.lay_streets();
+        r.lay_country(&country.scenery).await;
+        r.lay_water().await;
+        r.lay_streets().await;
+        pause().await;
+        r.roads_out();
         r.stand_buildings();
     }
+    pause().await;
     spots.extend(r.stand_places());
+    pause().await;
     r.level_yards();
     falls::raise(&mut r, &mut spots);
+    pause().await;
     if plan.terraces.is_none() {
-        let landings = boats::join(&mut r, &mut spots);
+        let landings = boats::join(&mut r, &mut spots).await;
         spots.extend(landings);
     }
     line::hang(&mut r);
     if !village {
-        city::fill(&mut r);
+        city::fill(&mut r).await;
         quarters::pave(&mut r);
-        lamps::light(&mut r, &mut spots);
+        pause().await;
+        lamps::light(&mut r, &mut spots).await;
     }
+    pause().await;
     stings::grow(&mut r);
+    pause().await;
+    let mut wood = None;
     if r.look.cave {
         cavern::close(&mut r, &mut spots);
     } else {
-        plants::plant(&mut r, &spots);
+        wood = Some(plants::plant(&mut r, &spots).await);
     }
-    let mut town = r.finish(spots, from_map);
+    pause().await;
+    let mut town = r.finish(spots, from_map).await;
+    town.wood = wood;
+    pause().await;
     town.acquaint(country);
     Ok(town)
 }
@@ -586,7 +630,7 @@ impl Raising<'_> {
         }
     }
 
-    fn lay_country(&mut self, scenery: &Scenery) {
+    async fn lay_country(&mut self, scenery: &Scenery) {
         let mut swapped: Vec<u8> = (0..=255).collect();
         for (from, to) in &self.look.swap {
             if let (Some(from), Some(to)) = (from.bytes().next(), to.bytes().next()) {
@@ -609,10 +653,17 @@ impl Raising<'_> {
         // Most of a country is the same for many metres. Only a block whose corners differ is looked at cell by cell.
         const BLOCK: usize = 6;
         let (across, down) = (g.w.div_ceil(BLOCK) + 1, g.h.div_ceil(BLOCK) + 1);
-        let corners: Vec<Kind> = (0..across * down)
-            .map(|n| kind(n % across * BLOCK, n / across * BLOCK))
-            .collect();
+        let mut corners: Vec<Kind> = Vec::with_capacity(across * down);
+        for j in 0..down {
+            if j.is_multiple_of(AT_A_TIME) {
+                pause().await;
+            }
+            corners.extend((0..across).map(|i| kind(i * BLOCK, j * BLOCK)));
+        }
         for j in 0..g.h {
+            if j.is_multiple_of(AT_A_TIME) {
+                pause().await;
+            }
             for i in 0..g.w {
                 let n = j / BLOCK * across + i / BLOCK;
                 let k = corners[n];
@@ -625,7 +676,7 @@ impl Raising<'_> {
     }
 
     /// The water a layout draws, where the world map is too coarse to have it, and dry ground where people live.
-    fn lay_water(&mut self) {
+    async fn lay_water(&mut self) {
         let layout = self.layout;
         let home = self.home_ground();
         let kinds = |k: &'static [&'static str]| {
@@ -641,7 +692,7 @@ impl Raising<'_> {
             None => self.village() && !lakes.is_empty(),
         };
         if own_sea && !lakes.is_empty() {
-            self.join_seas(&lakes);
+            self.join_seas(&lakes).await;
         }
         for s in kinds(&["water", "river"]) {
             let source = self.item(Part::Ground, &s.id, &s.kind, s.name.as_deref(), &s.origin);
@@ -670,7 +721,7 @@ impl Raising<'_> {
             self.lay_area(source, &points, home, &|k| k.wet());
         }
         self.dry_where_people_live(home);
-        self.lay_shore();
+        self.lay_shore().await;
         for s in lakes {
             if self.looks.drawn_as(&layout.id, &s.id) == Some("sewage") {
                 self.foul(&self.metres(&s.points));
@@ -680,7 +731,7 @@ impl Raising<'_> {
 
     /// Inside its border a village's own shoreline counts, outside it the world map's, and in between one turns into
     /// the other, so no straight edge shows where the layout ends.
-    fn join_seas(&mut self, lakes: &[&atlas::Shape]) {
+    async fn join_seas(&mut self, lakes: &[&atlas::Shape]) {
         const CAP: f32 = 32.0;
         const BLEND: f32 = 56.0;
         let g = &self.ground;
@@ -690,27 +741,28 @@ impl Raising<'_> {
         };
         for s in lakes {
             own.area(&self.metres(&s.points), &|_| Some(Kind::Water));
+            pause().await;
         }
         // How deep inside the water a spot is; outside it, how far from the water, below zero. Only the band where the two
         // seas turn into each other asks for it, so in a large city every fourth cell each way is enough.
         let step = if g.kinds.len() > 2_000_000 { 4 } else { 1 };
         let (across, down) = (g.w.div_ceil(step), g.h.div_ceil(step));
-        let depth = |of: &Ground| -> Vec<f32> {
+        let depth = async |of: &Ground| -> Vec<f32> {
             let at = |n: usize| {
                 let (x, y) = (n % across * step + step / 2, n / across * step + step / 2);
                 of.kinds[y.min(of.h - 1) * of.w + x.min(of.w - 1)].wet()
             };
-            let wet: Vec<bool> = (0..across * down).map(at).collect();
-            let dry: Vec<bool> = wet.iter().map(|v| !v).collect();
-            let far = |on: &[bool]| distances(on, across, down, of.cell * step as f32);
-            let (to_dry, to_wet) = (far(&dry), far(&wet));
+            let cell = of.cell * step as f32;
+            let to_dry = distances(|n| !at(n), across, down, cell).await;
+            let to_wet = distances(at, across, down, cell).await;
+            pause().await;
             to_dry
                 .iter()
                 .zip(&to_wet)
                 .map(|(a, b)| a.min(CAP) - b.min(CAP))
                 .collect()
         };
-        let (drawn, mapped) = (depth(&own), depth(g));
+        let (drawn, mapped) = (depth(&own).await, depth(g).await);
         let sample = |of: &[f32], x: usize, y: usize| {
             let part = |v: usize, most: usize| {
                 let v = ((v as f32 + 0.5) / step as f32 - 0.5).clamp(0.0, most as f32 - 1.0);
@@ -725,6 +777,9 @@ impl Raising<'_> {
         let (low, high) = (self.plan.ground([x0, y0]), self.plan.ground([x1, y1]));
         let home = self.home_ground();
         for i in 0..self.ground.kinds.len() {
+            if i.is_multiple_of(self.ground.w * AT_A_TIME) {
+                pause().await;
+            }
             let [x, z] = self.ground.spot(i);
             let deep = (x - low[0])
                 .min(high[0] - x)
@@ -767,7 +822,7 @@ impl Raising<'_> {
     }
 
     /// A strip of sand, reeds or ice where the land meets the water.
-    fn lay_shore(&mut self) {
+    async fn lay_shore(&mut self) {
         let wide: f32 = if self.village() { 3.0 } else { 5.0 };
         let g = &mut self.ground;
         let (w, h) = (g.w, g.h);
@@ -776,6 +831,9 @@ impl Raising<'_> {
         // Only the water's edge matters, and that is a small part of a large city.
         let wet: Vec<bool> = g.kinds.iter().map(|k| k.wet()).collect();
         for y in 0..h {
+            if y.is_multiple_of(AT_A_TIME) {
+                pause().await;
+            }
             let row = &wet[y * w..(y + 1) * w];
             for x in 0..w {
                 if !row[x]
@@ -836,6 +894,19 @@ impl Raising<'_> {
         on: &impl Fn(Kind) -> bool,
     ) {
         self.ground.line(line, half, &|k| on(k).then_some(kind));
+        self.keep(source, line.to_vec(), Some(half), kind);
+    }
+
+    /// The same, where not everything becomes the same kind.
+    fn lay_line_as(
+        &mut self,
+        source: SourceId,
+        line: &[V2],
+        half: f32,
+        kind: Kind,
+        change: &impl Fn(Kind) -> Option<Kind>,
+    ) {
+        self.ground.line(line, half, change);
         self.keep(source, line.to_vec(), Some(half), kind);
     }
 
@@ -905,10 +976,11 @@ impl Raising<'_> {
         }
     }
 
-    fn lay_streets(&mut self) {
+    async fn lay_streets(&mut self) {
         let layout = self.layout;
         for s in &layout.districts {
             if s.kind == "field" {
+                pause().await;
                 let source = self.item(
                     Part::Districts,
                     &s.id,
@@ -923,6 +995,7 @@ impl Raising<'_> {
         for s in layout.districts.iter().filter(|s| s.kind == "level") {
             // Waterfall lies on bare rock, above and below a cliff. Where the Atlas draws the city, one can walk.
             let name = s.name.as_deref();
+            pause().await;
             let source = self.item(Part::Districts, &s.id, &s.kind, name, &s.origin);
             let area = self.metres(&s.points);
             self.lay_area(source, &area, Kind::Rock, &|k| k == Kind::Cliff);
@@ -933,6 +1006,7 @@ impl Raising<'_> {
                 "courtyard" => Kind::Paving,
                 _ => continue,
             };
+            pause().await;
             let source = self.item(Part::Ground, &s.id, &s.kind, s.name.as_deref(), &s.origin);
             let area = self.metres(&s.points);
             self.lay_area(source, &area, kind, &|k| !k.wet());
@@ -941,6 +1015,7 @@ impl Raising<'_> {
             if matches!(w.kind.as_str(), "canal" | "elevator") {
                 continue;
             }
+            pause().await;
             let source = self.item(Part::Ways, &w.id, &w.kind, w.name.as_deref(), &w.origin);
             let usual = match w.kind.as_str() {
                 "main-street" | "main-road" => 4.5,
@@ -963,12 +1038,13 @@ impl Raising<'_> {
                 source,
             });
         }
+        pause().await;
         self.streets_to_the_palace();
         cavern::pathways(self);
-        self.pave_streets();
+        self.pave_streets().await;
     }
 
-    fn pave_streets(&mut self) {
+    async fn pave_streets(&mut self) {
         // Edges first, then the lanes, then the streets, so the wider road always runs through.
         let mut streets = self.streets.clone();
         let edge = if self.village() { 1.0 } else { 3.0 };
@@ -978,12 +1054,14 @@ impl Raising<'_> {
             Kind::Floor
         };
         for s in streets.iter().filter(|s| s.is_street()) {
+            pause().await;
             self.ground
                 .line(&s.line, s.half + edge, &|k| (!k.wet()).then_some(beside));
         }
         streets.sort_by(|a, b| a.half.total_cmp(&b.half).then_with(|| a.id.cmp(&b.id)));
         let bridges = self.look.bridges != Some(false);
         for s in &streets {
+            pause().await;
             let deck = matches!(s.kind.as_str(), "dock" | "bridge" | "boardwalk");
             let kind = if s.surface == Some(Surface::Cobblestone) {
                 Kind::Cobble
@@ -1003,6 +1081,49 @@ impl Raising<'_> {
             });
             let kind = if deck { Kind::Planks } else { kind };
             self.keep(s.source, s.line.clone(), Some(s.half + edge), kind);
+        }
+    }
+
+    /// A road doesn't end where its layout does: it goes on, straight ahead, to the edge of the ground, and from there the
+    /// land has it.
+    fn roads_out(&mut self) {
+        let g = &self.ground;
+        let [low, high] = [
+            [g.x0, g.z0],
+            [g.x0 + g.w as f32 * g.cell, g.z0 + g.h as f32 * g.cell],
+        ];
+        let layout = self.layout;
+        for e in &layout.exits {
+            let half = match e.kind.as_str() {
+                "road" => 3.0,
+                "trail" | "lane" => 1.4,
+                _ => continue,
+            };
+            if self.look.cave {
+                continue;
+            }
+            let at = self.plan.ground(e.at);
+            let to = crate::geometry::over_the_edge(at, low, high);
+            let source = self.item(Part::Exits, &e.id, &e.kind, None, &e.origin);
+            let mut source = self.source_of(source);
+            source.rule = Some(ROAD_OUT);
+            let source = self.add_source(source);
+            let kind = if e.kind == "road" {
+                Kind::Street
+            } else {
+                Kind::Lane
+            };
+            // Also where the Atlas's picture of the town has no bridges: one has to get away from here.
+            let over = |k: Kind| match k {
+                Kind::Street | Kind::Cobble | Kind::Planks => None,
+                k if k.wet() => Some(Kind::Planks),
+                _ => Some(kind),
+            };
+            if kind == Kind::Street {
+                let beside = |k: Kind| (k.country() && !k.wet()).then_some(Kind::Verge);
+                self.ground.line(&[at, to], half + 1.0, &beside);
+            }
+            self.lay_line_as(source, &[at, to], half, kind, &over);
         }
     }
 
@@ -1912,22 +2033,25 @@ impl Raising<'_> {
         Some((from, (house.x - from[0]).atan2(from[1] - house.z)))
     }
 
-    fn finish(mut self, mut spots: Vec<Mark>, country: SourceId) -> Town {
+    async fn finish(mut self, mut spots: Vec<Mark>, country: SourceId) -> Town {
         let layout = self.layout;
         let mut rooms = rooms::open(&mut self, &spots);
         let before = rooms.len();
         let houses = self.doors.len();
+        pause().await;
         let mut inside = insides::open(&mut self, &spots);
+        pause().await;
         self.doors[houses..]
             .iter_mut()
             .for_each(|d| d.room += before);
         // The floors know each other by their number among these.
-        let wells = inside.iter_mut().filter_map(|r| r.well.as_mut());
+        let wells = inside.iter_mut().flat_map(|r| &mut r.wells);
         wells.for_each(|w| w.other += before);
         rooms.extend(inside);
         let lookouts = lookouts::open(&mut self, &mut spots);
         rooms.extend(line::open(&mut self, lookouts.len()));
         rooms.extend(lookouts);
+        pause().await;
         let solids = self.solids();
         let ground = &self.ground;
         let stand = |at: V2| standing_room(ground, &solids, at);
@@ -1960,7 +2084,9 @@ impl Raising<'_> {
                 (stand(shore.map_or(at, |n| n.0)), e)
             })
             .collect();
+        pause().await;
         let start = self.start(&spots, &solids);
+        pause().await;
         let streets = self.streets.iter().map(|s| {
             let family = self.dice(&format!("{}/people", s.id));
             Path {
@@ -2027,6 +2153,7 @@ impl Raising<'_> {
             }
         }
         posts.extend(guards::posted(&self, &folk, &spots, &exits, &solids));
+        pause().await;
         let names = self.dice("folk");
         let patrols = guards::patrols(&self, &folk, &paths, posts.len());
         let swarms = stings::swarms(&self);
@@ -2064,6 +2191,7 @@ impl Raising<'_> {
             doors: self.doors,
             led: self.led,
             rooms,
+            out: false,
             grounds,
             start,
             sources: self.sources,
@@ -2087,6 +2215,7 @@ impl Raising<'_> {
             crowd: self.crowd,
             bathes_all_year: self.bathes_all_year,
             beaches,
+            wood: None,
             outside: self.outside,
             line: self.line,
         }

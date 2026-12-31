@@ -57,7 +57,7 @@ pub struct Room {
     /// The steps in it that one walks up, with their railings.
     pub steps: Vec<Step>,
     /// The hole over them, or in this room's own floor.
-    pub well: Option<Well>,
+    pub wells: Vec<Well>,
     /// How high over the street it is, when one looks out from it over the town (`lookouts.rs`).
     pub up: Option<f32>,
     /// Is it round, like a tower?
@@ -421,7 +421,7 @@ pub(crate) fn open(r: &mut Raising<'_>, spots: &[Mark]) -> Vec<Room> {
             chart: None,
             inner: Inner::default(),
             steps: vec![],
-            well: None,
+            wells: vec![],
             up: None,
             round: false,
             house,
@@ -586,8 +586,9 @@ impl Room {
         }
     }
 
-    /// Where somebody has to stand who would be in its walls or its furniture.
-    pub(crate) fn push_out(&self, p: V2, body: f32) -> Option<V2> {
+    /// Where somebody has to stand who would be in its walls or its furniture. Whoever is up on the stairs passes over what
+    /// stands under them.
+    pub(crate) fn push_out(&self, p: V2, up: f32, body: f32) -> Option<V2> {
         let t = &self.house;
         let (s, c) = t.turn.sin_cos();
         let d = [p[0] - t.x, p[1] - t.z];
@@ -607,11 +608,14 @@ impl Room {
                 t.z + near[0] * s + near[1] * c,
             ]);
         }
-        self.push_out_of_things(p, body)
+        self.push_out_of_things(p, up, body)
     }
 
-    /// The same for its furniture alone.
-    pub(crate) fn push_out_of_things(&self, p: V2, body: f32) -> Option<V2> {
+    /// The same for its furniture alone. It isn't in the way of whoever is up on the stairs.
+    pub(crate) fn push_out_of_things(&self, p: V2, up: f32, body: f32) -> Option<V2> {
+        if up > crate::wells::OVER {
+            return None;
+        }
         let near = self.solids.near(p, body);
         near.into_iter().find_map(|s: &Solid| s.push_out(p, body))
     }
@@ -633,8 +637,12 @@ impl Town {
         through.or_else(|| self.head_of_the_stairs(room))
     }
 
-    /// The number of the room a spot is in.
+    /// The number of the room a spot is in. The floors over the ground lie beside the town, where the land around it is
+    /// too: for somebody who is out there, there are none ([`Town::out`]).
     pub fn room_at(&self, p: V2) -> Option<usize> {
+        if self.out && self.ground.index(p[0], p[1]).is_none() {
+            return None;
+        }
         self.rooms.iter().position(|r| r.holds(p))
     }
 
@@ -659,9 +667,13 @@ impl Town {
         let within = |v: f32, from: f32, cells: usize| {
             v > from + EDGE && v < from + cells as f32 * g.cell - EDGE
         };
-        within(p[0], g.x0, g.w)
-            && within(p[1], g.z0, g.h)
-            && g.at(p[0], p[1]) != crate::Kind::Air
+        within(p[0], g.x0, g.w) && within(p[1], g.z0, g.h) && self.under_the_sky(p)
+    }
+
+    /// The same for somebody who can go on over the edge.
+    pub fn under_the_sky(&self, p: V2) -> bool {
+        let g = &self.ground;
+        g.at(p[0], p[1]) != crate::Kind::Air
             && !(self.cave && !self.before_the_mountain(p))
             && !self.plan.indoors(p)
     }

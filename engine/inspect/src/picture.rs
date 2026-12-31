@@ -2,7 +2,10 @@
 
 use crate::files::Files;
 use atlas::{Season, Sort, Turn, Wind};
-use look::{Air, Camera, Dress, LINES, Light, Mesh, Moving, Myself, Ridden, Scene, Watching};
+use land::Around;
+use look::{
+    Air, Beyond, Camera, Dress, LINES, Light, Mesh, Moving, Myself, Ridden, Scene, Watching,
+};
 use soft::Soft;
 use std::fs::File;
 use std::io::BufWriter;
@@ -19,6 +22,8 @@ pub enum From<'a> {
     Door(&'a str),
     /// Metres east and south, and degrees.
     Spot([f32; 3]),
+    /// A view of the Atlas, a spot in its own units, and degrees.
+    View(&'a str, [f32; 3]),
 }
 
 fn env_or(name: &str, usual: f32) -> f32 {
@@ -56,18 +61,53 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
             .or_else(|| at_the_door(&town, door.strip_suffix("/way-out")?, 1))
             .ok_or(format!("{id} has no way in by {door}"))?,
         From::Spot([x, z, yaw]) => ([x, z], yaw.to_radians()),
+        From::View(view, [x, y, yaw]) => {
+            let pin = town::Pin {
+                view: view.into(),
+                room: None,
+                at: [x, y].map(f64::from),
+            };
+            let at = town.unpin(&pin).ok_or(format!("{id} has no {view}"))?;
+            (at, yaw.to_radians())
+        }
     };
     let env = env_or;
+    // OUTLINE names the file that `inspect pack` wrote of the land. Then the land is around the town, as in the walk.
+    let land = match std::env::var("OUTLINE") {
+        Ok(_) => Some(files.land()?),
+        Err(_) => None,
+    };
+    let seat = land.as_ref().and_then(|l| l.seat(id));
+    let seat = seat.filter(|s| !s.site.closed);
+    let there = seat.map(|s| s.there([x, z].map(f64::from)));
+    let outside = seat.zip(there).filter(|(s, at)| s.off(*at) > 0.0);
     // On a step, whoever comes from as high as UP says.
-    let up = town.height([x, z]) + town.step([x, z], env("UP", 0.0));
+    let up = match (&land, outside) {
+        (Some(land), Some((seat, at))) => (land.height(files.scenery(), at) - seat.level) as f32,
+        _ => town.height([x, z]) + town.step([x, z], env("UP", 0.0)),
+    };
     let here = [x, z];
     let [x, z] = town.sees_from([x, z].map(f64::from)).map(|v| v as f32);
     let mut camera = Camera {
         eye: [x, up + env("EYE", 1.7), z],
         yaw,
-        pitch: env("PITCH", if up > 0.0 { -0.35 } else { 0.0 }),
+        pitch: env(
+            "PITCH",
+            if up > 0.0 && outside.is_none() {
+                -0.35
+            } else {
+                0.0
+            },
+        ),
         shape: WIDTH as f32 / LINES as f32,
-        far: env("FAR", if up > 0.0 { 840.0 } else { 420.0 }),
+        far: env(
+            "FAR",
+            if up > 0.0 && outside.is_none() {
+                840.0
+            } else {
+                420.0
+            },
+        ),
     };
     // RIDE says how many seconds somebody has been on the zip line.
     let ride = std::env::var("RIDE").ok().and_then(|v| v.parse().ok());
@@ -81,7 +121,7 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
     let ridden = std::env::var("WINGA").ok().and_then(|v| v.parse().ok());
     if let Some(high) = ridden {
         let wings = walk::Wings::of(&steed).ok_or("the Atlas doesn't say how it flies")?;
-        camera.eye[1] = high + wings.seat as f32;
+        camera.eye[1] = up + high + wings.seat as f32;
         camera.far = look::far(camera.eye[1], 420.0);
     }
     let me = (me.is_some() || ridden.is_some()).then(|| Myself {
@@ -178,7 +218,7 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
         scene.rising(street, &camera, air.wind, seconds);
         scene.falling(street, &air, &camera, seconds);
     }
-    if let Some((people, up)) = scene.beyond_the_well(camera.eye, 160.0, seconds, hour) {
+    for (people, up) in scene.beyond_the_well(camera.eye, 160.0, seconds, hour) {
         moving.rooms.higher(Mesh::of_people(&people, &see), up);
     }
     scene.doors(&mut moving, &camera);
@@ -190,9 +230,32 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
         };
         mine.myself(me, Some(&steed), &camera);
     }
-    soft.paint(&scene, &moving, &camera, &lights);
+    let mut around = Around::default();
+    let mut other = None;
+    if let (Some(land), Some(at)) = (&land, there) {
+        let far = f64::from(camera.far);
+        let started = Instant::now();
+        around.keep(land, files.scenery(), at, far, usize::MAX);
+        println!(
+            "{} pieces of land in {:.1} ms",
+            around.len(),
+            started.elapsed().as_secs_f32() * 1000.0
+        );
+        let next = land.seats().iter().filter(|s| s.site.id != id);
+        let next = next.filter(|s| !s.site.closed && s.off(at) < far);
+        let next = next.min_by(|a, b| a.off(at).total_cmp(&b.off(at)));
+        other = next
+            .map(|s| files.raise(&s.site.id))
+            .transpose()?
+            .map(Scene::new);
+    }
+    let beyond = match (&land, seat) {
+        (Some(land), Some(seat)) => Beyond::new(land, &around, seat, other.as_ref()),
+        _ => Beyond::default(),
+    };
+    soft.paint(&scene, &moving, &camera, &lights, &beyond);
     let started = Instant::now();
-    soft.paint(&scene, &moving, &camera, &lights);
+    soft.paint(&scene, &moving, &camera, &lights, &beyond);
     println!(
         "{file}: {id} from {x:.0}, {z:.0}, {:.0} degrees, {} triangles in sight, painted in {:.1} ms",
         yaw.to_degrees(),

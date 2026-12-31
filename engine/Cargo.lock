@@ -216,6 +216,7 @@ name = "inspect"
 version = "0.0.0"
 dependencies = [
  "atlas",
+ "land",
  "look",
  "png",
  "roads",
@@ -244,6 +245,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "land"
+version = "0.0.0"
+dependencies = [
+ "atlas",
+ "serde",
+ "town",
+]
+
+[[package]]
 name = "leb128"
 version = "0.2.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -266,6 +276,7 @@ name = "look"
 version = "0.0.0"
 dependencies = [
  "atlas",
+ "land",
  "town",
  "ttf-parser",
 ]
@@ -437,6 +448,7 @@ checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
 name = "soft"
 version = "0.0.0"
 dependencies = [
+ "land",
  "look",
  "town",
 ]
@@ -502,6 +514,8 @@ checksum = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
 name = "walk"
 version = "0.0.0"
 dependencies = [
+ "atlas",
+ "land",
  "town",
 ]
 
@@ -626,6 +640,7 @@ version = "0.0.0"
 dependencies = [
  "atlas",
  "js-sys",
+ "land",
  "look",
  "serde",
  "serde_json",

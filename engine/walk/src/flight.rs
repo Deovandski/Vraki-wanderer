@@ -15,6 +15,11 @@ pub trait Sky {
     /// How high what stands within so many metres of this spot is. 0 for the bare ground.
     fn top(&self, at: Spot, body: f64) -> f64;
 
+    /// How high the bare ground lies here. Nobody flies much higher than [`Wings::most`] over that.
+    fn floor(&self, _at: Spot) -> f64 {
+        0.0
+    }
+
     /// The nearest spot where one can get off and stand.
     fn ground(&self, at: Spot) -> Spot;
 }
@@ -138,8 +143,12 @@ fn ease(from: f64, to: f64, seconds: f64) -> f64 {
 
 impl Walker {
     /// Gets on the back of something with wings, right here.
-    pub fn mount(&mut self, wings: Wings) {
-        self.flight = Some(Flight::from(wings, self.yaw));
+    /// `ground` is how high it lies.
+    pub fn mount(&mut self, wings: Wings, ground: f64) {
+        self.flight = Some(Flight {
+            height: ground,
+            ..Flight::from(wings, self.yaw)
+        });
     }
 
     /// Asks to get off: it flies down to the nearest spot where one can stand. Asking again calls that off.
@@ -212,7 +221,8 @@ impl Walker {
         // Up and down.
         if f.leaving {
             // It needs a moment to stop.
-            f.leaving = f.height + f.rise * wings.start * 0.6 < HOVER && climb >= 0.0;
+            let up = f.height - sky.floor(self.at);
+            f.leaving = up + f.rise * wings.start * 0.6 < HOVER && climb >= 0.0;
             climb = if f.leaving { 1.0 } else { climb };
         }
         if f.landing.is_some() && blocked {
@@ -230,11 +240,12 @@ impl Walker {
             hurry
         };
         f.rise = ease(f.rise, climb * wings.climb * hurry, wings.start * 0.6);
-        let low = sky.top(self.at, wings.body).min(wings.most);
+        let most = sky.floor(self.at).max(0.0) + wings.most;
+        let low = sky.top(self.at, wings.body).min(most);
         let to = f.height + f.rise * STEP;
         // Whoever gets on beside a wall has its top over them. They go up along it, and aren't on the roof at once.
         let low_now = low.min(f.height + UP_A_WALL * STEP);
-        f.height = to.clamp(low_now, wings.most.max(low));
+        f.height = to.clamp(low_now, most.max(low));
         if f.height != to {
             f.rise = 0.0;
         }
@@ -306,7 +317,7 @@ mod tests {
 
     fn up(at: Spot, yaw: f64) -> Walker {
         let mut w = Walker::new(at, yaw);
-        w.mount(BIRD);
+        w.mount(BIRD, 0.0);
         w.fly(&Yard, &Intent::default(), 0.0);
         go(&mut w, Intent::default(), 3.0);
         w
@@ -390,7 +401,7 @@ mod tests {
     #[test]
     fn whoever_gets_on_beside_a_wall_goes_up_along_it() {
         let mut w = Walker::new([0.0, 10.5], 0.0);
-        w.mount(BIRD);
+        w.mount(BIRD, 0.0);
         let mut last = 0.0;
         for _ in 0..200 {
             w.fly(&Yard, &AHEAD, 0.02);

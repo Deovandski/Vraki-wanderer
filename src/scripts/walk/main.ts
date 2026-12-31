@@ -73,6 +73,9 @@ class Walk {
   private walking = false;
   /** Where the road one stands at leads, when one can walk there. */
   private wayOut?: string;
+  /** The town that is being fetched while one is still on the way to it, and the pictures of those that were. */
+  private coming?: string;
+  private seen = new Map<string, ImageBitmap | undefined>();
   /** Something to say for a moment, where the name of a place stands. */
   private notice = { words: '', until: 0 };
 
@@ -164,19 +167,50 @@ class Walk {
     this.wanderer.open(files.layout, files.view, from, () => performance.now());
     if (typeof spot === 'string') this.wanderer.stand_before(spot);
     else if (spot) this.wanderer.stand(spot[0], spot[1], (spot[2] * Math.PI) / 180);
-    this.map.open(files.picture);
-    this.place = place;
-    $('name').textContent = nameOf(place);
-    $('map-title').textContent = nameOf(place);
+    this.seen.set(place.id, files.picture);
+    this.arrive(place);
     stage.dataset.state = 'walking';
     this.walking = true;
-    void this.meet(place);
     this.last = 0;
     this.debug.arrived();
     this.fit();
     stage.focus({ preventScroll: true });
     requestAnimationFrame((now) => this.frame(now));
     void this.saddle();
+  }
+
+  /** One is at a town now: its name, its map and its people. */
+  private arrive(place: Place): void {
+    this.place = place;
+    library.at(place);
+    this.map.open(this.seen.get(place.id));
+    $('name').textContent = nameOf(place);
+    $('map-title').textContent = nameOf(place);
+    void this.meet(place);
+  }
+
+  /** On the way from one town to the next: fetches the next one before one is there, and notices when one is. */
+  private onTheWay(): void {
+    const here = this.wanderer.place();
+    const place = here !== this.place?.id && this.world.places.find((p) => p.id === here);
+    if (place) this.arrive(place);
+    const mountain = this.wanderer.enters();
+    // Nobody walks over the edge of a town inside a mountain: its gate is the way in.
+    if (mountain && this.walking) return void this.go(mountain, this.place?.id).catch(failed);
+    const next = this.wanderer.wants();
+    if (!next || this.coming) return;
+    const to = this.world.places.find((p) => p.id === next);
+    if (!to?.ready) return;
+    this.coming = next;
+    library.town(to).then((files) => {
+      // Somebody who travelled in the meantime is somewhere else.
+      if (this.wanderer.wants() !== next) return;
+      for (const shape of files.models) this.wanderer.bring(...shape);
+      this.wanderer.know(files.people);
+      this.wanderer.prepare(files.layout, files.view, () => performance.now());
+      this.seen.set(next, files.picture);
+    }).catch((why: unknown) => { this.debug.notes.set('no next town', String(why)); })
+      .finally(() => { this.coming = undefined; });
   }
 
   /** A canvas can only ever have one kind of painter, so another painter gets another canvas. */
@@ -260,6 +294,7 @@ class Walk {
       this.slow = now;
       this.map.paint($<HTMLCanvasElement>('minimap'));
       this.signs();
+      this.onTheWay();
     }
     requestAnimationFrame((n) => this.frame(n));
   }

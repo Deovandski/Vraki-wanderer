@@ -160,7 +160,7 @@ pub(crate) fn open(r: &mut Raising<'_>, spots: &mut Vec<Mark>) -> Vec<Room> {
             chart: None,
             inner: crate::Inner::default(),
             steps: vec![],
-            well: None,
+            wells: vec![],
             up: Some(up),
             round: true,
             // One walks around the lamp.
@@ -185,8 +185,11 @@ impl Town {
         const OVER: f32 = 5.0;
         let n = self.room_at([x, z])?;
         // Up on the stairs one's eyes are over the next floor.
-        let well = self.rooms[n].well.as_ref();
-        let higher = well.map_or(0.0, |w| w.rise.max(0.0));
+        let higher = self.rooms[n]
+            .wells
+            .iter()
+            .map(|w| w.rise)
+            .fold(0.0, f32::max);
         (y < OVER + higher).then_some(n)
     }
 

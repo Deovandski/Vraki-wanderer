@@ -5,6 +5,7 @@ use crate::check::{Raised, every};
 use crate::files::{Files, MADE};
 use crate::findings;
 use atlas::Listed;
+use land::Site;
 use roads::Roads;
 use serde_json::{Value, json};
 use std::collections::{BTreeMap, BTreeSet};
@@ -44,10 +45,13 @@ pub fn pack(atlas: &Path, to: &Path) -> Result<(), String> {
         if r.town.as_ref().is_ok_and(|t| !t.named.is_empty()) {
             place["people"] = json!(true);
         }
-        (place, findings::see(id, &r))
+        let site = r.ready().then(|| r.town.as_ref().ok().map(Site::of));
+        (place, findings::see(id, &r), site.flatten())
     })?;
     let (mut places, mut seen) = (BTreeMap::new(), BTreeMap::new());
-    for (id, (place, found)) in towns {
+    let mut sites = vec![];
+    for (id, (place, found, site)) in towns {
+        sites.extend(site);
         places.insert(id.clone(), place);
         seen.insert(id, found);
     }
@@ -135,6 +139,8 @@ pub fn pack(atlas: &Path, to: &Path) -> Result<(), String> {
         "metres_per_pixel": world.metres_per_pixel(),
     });
     write(to, "country.json", &country)?;
+    // The land between the towns: where each lies, what is at its edge, and the roads.
+    write(to, "land.json", &json!(files.outline_of(sites)?))?;
     write(to, "findings.json", &findings::all(seen, &world.names()))?;
     let ready = ready.len();
     let index = json!({

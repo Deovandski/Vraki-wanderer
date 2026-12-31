@@ -95,6 +95,8 @@ pub enum Words {
     FishOil,
     /// And there, as the Atlas writes it.
     BombFactory,
+    /// On the side of the kingdom's public wagon.
+    SharedWagon,
     /// An inn, a hostel or a hotel, by its number in the list of `inns.rs`.
     Inn {
         /// Which one.
@@ -104,7 +106,7 @@ pub enum Words {
 
 impl Words {
     /// All of them but the inns.
-    const NAMED: [Words; 41] = [
+    const NAMED: [Words; 42] = [
         Words::Carbeyland,
         Words::GyutGuild,
         Words::GreenbreadGuild,
@@ -146,6 +148,7 @@ impl Words {
         Words::FishDrier,
         Words::FishOil,
         Words::BombFactory,
+        Words::SharedWagon,
     ];
 
     /// All of them.
@@ -200,6 +203,7 @@ impl Words {
             Words::FishDrier => "Sanbi Fish Drier Factory",
             Words::FishOil => "Sanbi Fish Oil Extractor",
             Words::BombFactory => "Ungady's factory",
+            Words::SharedWagon => "Shared Wagon",
             Words::Inn { n } => crate::inns::NAMES.get(usize::from(n)).unwrap_or(&""),
         }
     }
@@ -230,6 +234,8 @@ pub type Hangs = [f32; 2];
 /// What a thing says, and where on it that is written: `None` for whatever is no sign.
 pub fn says(t: &Thing) -> Option<(Words, Hangs)> {
     match t.stand {
+        // On its side, and it is as long as its team.
+        Stand::Sight(Sight::SharedWagon) => Some((Words::SharedWagon, [1.2, 2.4])),
         Stand::Sight(Sight::FarmSign) => Some((Words::Carbeyland, [t.high * 0.6, t.high * 0.98])),
         Stand::Sight(Sight::Board { says }) => {
             // Where there is less room for it, all of it is smaller.

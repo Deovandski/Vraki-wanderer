@@ -111,6 +111,10 @@
   "en": "Combat School",
   "t": "École de Combat"
  },
+ "0d5f6bcd6e58": {
+  "en": "Get on a wagon or a boat",
+  "t": "Monter dans un chariot ou un bateau"
+ },
  "0f4d4213d6d9": {
   "en": "proud",
   "t": "fierté"
@@ -243,6 +247,10 @@
   "en": "Ore smelter",
   "t": "Fonte de minerai"
  },
+ "2a5e0c0d8ffa": {
+  "en": "On the way to %",
+  "t": "En route vers %"
+ },
  "2c204edc595f": {
   "en": "Camping store",
   "t": "Magasin de camping"
@@ -266,6 +274,10 @@
  "32ed08835c99": {
   "en": "Lumberjack",
   "t": "Bûcheronnage"
+ },
+ "33fe4544b7e5": {
+  "en": "Get off",
+  "t": "Descendre"
  },
  "34987d6f9d5f": {
   "en": "Nari Extraction Coordination Office",
@@ -346,6 +358,10 @@
  "4b003d9bc44c": {
   "en": "Nari gel maker",
   "t": "Fabrication de gel nari"
+ },
+ "4b48996e1f2c": {
+  "en": "You are there",
+  "t": "Vous êtes arrivé"
  },
  "4c9c67fc6d7b": {
   "en": "Trail",
@@ -438,6 +454,10 @@
  "5ab6355c0191": {
   "en": "Out to %",
   "t": "Sortir vers %"
+ },
+ "5bd0c2161275": {
+  "en": "Where to?",
+  "t": "Où aller ?"
  },
  "5d4a9b1c306b": {
   "en": "InBalls",
@@ -674,6 +694,10 @@
  "86009f1efd28": {
   "en": "Glassmaker",
   "t": "Verrerie"
+ },
+ "87a7f609bd3a": {
+  "en": "Shared Wagon",
+  "t": "Chariot Partagé"
  },
  "8857213d8350": {
   "en": "Travel <kbd class=\"with-keys\">F</kbd>",
@@ -991,6 +1015,10 @@
   "en": "patient",
   "t": "patience"
  },
+ "b1c808890e27": {
+  "en": "The pearls are what a seat costs in Vraki. Here nobody pays.",
+  "t": "Les pearls sont le prix d’une place à Vraki. Ici, personne ne paie."
+ },
  "b362225987df": {
   "en": "Old Bert's Bar",
   "t": "Bar du Vieux Bert"
@@ -1191,6 +1219,10 @@
   "en": "Findings",
   "t": "Anomalies"
  },
+ "cb4cf224cf27": {
+  "en": "The Shared Wagon and the Shared Boat go there by themselves, and you look around. Run makes them faster. You can get off anywhere on land.",
+  "t": "Le Chariot Partagé et le Bateau Partagé y vont tout seuls, et vous regardez autour de vous. Courir les fait aller plus vite. Sur terre, vous pouvez descendre n’importe où."
+ },
  "cc39950b13a6": {
   "en": "Fisherman",
   "t": "Pêche"
@@ -1378,6 +1410,10 @@
  "e9673f79baf0": {
   "en": "Pick a place to go straight to it.",
   "t": "Choisissez un lieu pour y aller directement."
+ },
+ "e9dec8b873ea": {
+  "en": "% pearls",
+  "t": "% pearls"
  },
  "ea231d86c4ad": {
   "en": "Two Pearl Hostel",

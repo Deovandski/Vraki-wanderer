@@ -1,4 +1,8 @@
 {
+ "042f3b8e2d69": {
+  "en": "Some boats of the Atlas go where its map shows dry ground. The walk has a river there.",
+  "t": "Certains bateaux de l’Atlas passent là où sa carte montre la terre ferme. La promenade y a une rivière."
+ },
  "0643a9af15cc": {
   "en": "Somebody leaves a town",
   "t": "Quelqu’un quitte une ville"
@@ -27,6 +31,10 @@
   "en": "One large file of the land would be tens of megabytes. A piece takes about a thousandth of a second, so it can be made when somebody comes near and forgotten afterwards.",
   "t": "Un seul grand fichier des terres ferait des dizaines de mégaoctets. Un morceau prend environ un millième de seconde, on peut donc le créer quand quelqu’un approche et l’oublier ensuite."
  },
+ "573bd0479746": {
+  "en": "A test over the whole map: no step between two pieces, all water level, a way out of every gate, every road open from end to end and none of them steep, and every ride on a road or on water",
+  "t": "Un test sur toute la carte : pas de marche entre deux morceaux, une eau toujours plane, un chemin à la sortie de chaque porte, chaque route praticable d’un bout à l’autre et aucune trop raide, et chaque trajet sur une route ou sur l’eau"
+ },
  "582fed7c3e37": {
   "en": "a little in every picture",
   "t": "un peu à chaque image"
@@ -50,6 +58,10 @@
  "6a4c37ffabd5": {
   "en": "The scenery, the heights and the roads of the world map",
   "t": "Le paysage, les hauteurs et les routes de la carte du monde"
+ },
+ "78c3e1d98f8a": {
+  "en": "One ride goes over land and water",
+  "t": "Un même trajet passe par la terre et par l’eau"
  },
  "844eb99f10d4": {
   "en": "Room to leave the town later",
@@ -91,6 +103,10 @@
   "en": "On the way to the next town",
   "t": "En route vers la ville suivante"
  },
+ "d92d5921d6b3": {
+  "en": "A Shared Wagon waits before the gates and at the circles, and a Shared Boat lies at the docks. One picks a place, and the ride goes there by itself over roads and water. The roads, the days and the fares are the Atlas’s. Here nobody pays.",
+  "t": "Un Chariot Partagé attend devant les portes et aux cercles, et un Bateau Partagé se trouve aux quais. On choisit un lieu, et le trajet s’y fait tout seul, par les routes et par l’eau. Les routes, les jours et les tarifs sont ceux de l’Atlas. Ici, personne ne paie."
+ },
  "de169f528b22": {
   "en": "A piece of land is 256 metres wide. Its place on the map alone decides how it looks, so the same hill is there on every visit.",
   "t": "Un morceau de terre fait 256 mètres de large. Seule sa place sur la carte décide de son aspect, la même colline est donc là à chaque visite."
@@ -98,10 +114,6 @@
  "e9d44e1b8ff1": {
   "en": "What stands on the road goes by the Atlas's circles",
   "t": "Ce qui borde la route suit les cercles de l’Atlas"
- },
- "efaa9ad0c86a": {
-  "en": "A test over the whole map: no step between two pieces, all water level, a way out of every gate, and every road open from end to end",
-  "t": "Un test sur toute la carte : pas de marche entre deux morceaux, une eau toujours plane, un chemin à la sortie de chaque porte et chaque route praticable d’un bout à l’autre"
  },
  "f25fcfbfc6b7": {
   "en": "<code translate=\"no\">land.json</code>, where each town lies and ends, at every build",

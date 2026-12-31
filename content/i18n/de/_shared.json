@@ -111,6 +111,10 @@
   "en": "Combat School",
   "t": "Kampfschule"
  },
+ "0d5f6bcd6e58": {
+  "en": "Get on a wagon or a boat",
+  "t": "Auf einen Wagen oder ein Boot steigen"
+ },
  "0f4d4213d6d9": {
   "en": "proud",
   "t": "stolz"
@@ -243,6 +247,10 @@
   "en": "Ore smelter",
   "t": "Erzschmelze"
  },
+ "2a5e0c0d8ffa": {
+  "en": "On the way to %",
+  "t": "Unterwegs nach %"
+ },
  "2c204edc595f": {
   "en": "Camping store",
   "t": "Campingladen"
@@ -266,6 +274,10 @@
  "32ed08835c99": {
   "en": "Lumberjack",
   "t": "Holzfällerei"
+ },
+ "33fe4544b7e5": {
+  "en": "Get off",
+  "t": "Absteigen"
  },
  "34987d6f9d5f": {
   "en": "Nari Extraction Coordination Office",
@@ -346,6 +358,10 @@
  "4b003d9bc44c": {
   "en": "Nari gel maker",
   "t": "Herstellung von Nari-Gel"
+ },
+ "4b48996e1f2c": {
+  "en": "You are there",
+  "t": "Du bist da"
  },
  "4c9c67fc6d7b": {
   "en": "Trail",
@@ -438,6 +454,10 @@
  "5ab6355c0191": {
   "en": "Out to %",
   "t": "Hinaus nach %"
+ },
+ "5bd0c2161275": {
+  "en": "Where to?",
+  "t": "Wohin?"
  },
  "5d4a9b1c306b": {
   "en": "InBalls",
@@ -674,6 +694,10 @@
  "86009f1efd28": {
   "en": "Glassmaker",
   "t": "Glasmacherei"
+ },
+ "87a7f609bd3a": {
+  "en": "Shared Wagon",
+  "t": "Sammelwagen"
  },
  "8857213d8350": {
   "en": "Travel <kbd class=\"with-keys\">F</kbd>",
@@ -991,6 +1015,10 @@
   "en": "patient",
   "t": "geduldig"
  },
+ "b1c808890e27": {
+  "en": "The pearls are what a seat costs in Vraki. Here nobody pays.",
+  "t": "So viele Pearls kostet ein Platz in Vraki. Hier zahlt niemand."
+ },
  "b362225987df": {
   "en": "Old Bert's Bar",
   "t": "Old Berts Bar"
@@ -1191,6 +1219,10 @@
   "en": "Findings",
   "t": "Fundstücke"
  },
+ "cb4cf224cf27": {
+  "en": "The Shared Wagon and the Shared Boat go there by themselves, and you look around. Run makes them faster. You can get off anywhere on land.",
+  "t": "Der Sammelwagen und das Sammelboot fahren von selbst dorthin, und du siehst dich um. Mit Rennen fahren sie schneller. An Land kannst du überall absteigen."
+ },
  "cc39950b13a6": {
   "en": "Fisherman",
   "t": "Fischerei"
@@ -1378,6 +1410,10 @@
  "e9673f79baf0": {
   "en": "Pick a place to go straight to it.",
   "t": "Wähle einen Ort, um direkt dorthin zu gehen."
+ },
+ "e9dec8b873ea": {
+  "en": "% pearls",
+  "t": "% Pearls"
  },
  "ea231d86c4ad": {
   "en": "Two Pearl Hostel",

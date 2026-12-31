@@ -5,6 +5,7 @@ mod coming;
 mod debug;
 mod gl;
 mod out;
+mod rides;
 
 use atlas::{
     Calendar, Climate, Creatures, Faces, Folk, Ground, Houses, Listed, Looks, Model, Roster, Rows,
@@ -56,6 +57,9 @@ pub struct Wanderer {
     walker: Walker,
     /// Seconds since the walker let go of the frame at the top of a zip line, while they are on it.
     ride: Option<f32>,
+    /// On a wagon or a boat of the kingdom.
+    drive: Option<rides::Drive>,
+    shores: rides::Shores,
     /// How high everything is, for whoever flies over it.
     roofs: Roofs,
     clock: Clock,
@@ -180,6 +184,8 @@ impl Wanderer {
             view: None,
             walker: Walker::new([0.0, 0.0], 0.0),
             ride: None,
+            drive: None,
+            shores: rides::Shores::default(),
             roofs: Roofs::default(),
             clock: Clock::default(),
             textures: textures(),
@@ -265,6 +271,7 @@ impl Wanderer {
         let (at, yaw) = door.and_then(|d| town.arrive(&d)).unwrap_or(town.start);
         self.walker = Walker::new(at.map(f64::from), f64::from(yaw));
         self.ride = None;
+        self.drive = None;
         self.roofs = Roofs::default();
         self.climate = climate;
         self.next = None;
@@ -356,6 +363,7 @@ impl Wanderer {
             walker.dismount(&over);
             self.walker = walker;
         } else if self.ride.is_none()
+            && self.drive.is_none()
             && !self.indoors()
             && over.open(self.walker.at)
             && !Roofs::covered(scene, self.walker.at.map(|v| v as f32))
@@ -381,16 +389,23 @@ impl Wanderer {
     }
 
     /// What happens to the door before the walker when somebody uses it: `open`, `shut`, or nothing when none is in reach.
+    /// Where one can ride somewhere it is `board`, and on the way there `leave`.
     pub fn door(&self) -> String {
         let door = self.door_at(None);
         let door = door.and_then(|n| self.scene.as_ref()?.town.doors.get(n));
-        door.map_or("", |d| if d.opens() { "shut" } else { "open" })
+        door.map_or_else(|| self.hop(), |d| if d.opens() { "shut" } else { "open" })
             .into()
     }
 
     /// Opens a door, or shuts it: the one at a spot of the picture, from the left and from the top, from 0 to 1, or without
     /// a spot the one before the walker. Says whether there is one in reach.
     pub fn use_door(&mut self, x: Option<f64>, y: Option<f64>) -> bool {
+        if self.drive.is_some() {
+            if x.is_none() && self.hop() == "leave" {
+                self.hop_off();
+            }
+            return x.is_none();
+        }
         let Some(n) = self.door_at(x.zip(y)) else {
             return false;
         };
@@ -433,6 +448,13 @@ impl Wanderer {
                 self.walker = Walker::new(at.map(f64::from), f64::from(yaw));
             }
             self.clock.go_on(seconds);
+            return;
+        }
+        if self.drive.is_some() {
+            self.walker.look(turn * seconds.min(0.25), 0.0);
+            self.go_along(seconds, run);
+            self.clock.go_on(seconds.min(1.0));
+            self.get_on();
             return;
         }
         let intent = Intent {
@@ -495,6 +517,8 @@ impl Wanderer {
         };
         let me = self.myself();
         let steed = me.ridden.and_then(|_| self.steed());
+        let coach = self.coach();
+        let boats = self.boats();
         let from = self.sees_from();
         let today = self.date().floor() as i64;
         let date = self.heavens.calendar.date(self.date());
@@ -542,6 +566,9 @@ impl Wanderer {
                 street.zip_line(line, &riders, camera.eye, camera.far);
             }
             scene.rising(street, &camera, air.wind, self.lived);
+            for coach in coach.iter().chain(&boats) {
+                street.coach(coach);
+            }
             scene.falling(street, &air, &camera, self.lived);
         }
         scene.doors(&mut moving, &camera);
@@ -549,7 +576,7 @@ impl Wanderer {
             moving.rooms.higher(Mesh::of_people(&people, &see), up);
         }
         // On the zip line one holds on to it, over one's head.
-        if self.ride.is_none() {
+        if self.ride.is_none() && self.drive.is_none() {
             let mine = if own {
                 &mut moving.rooms
             } else {
@@ -634,7 +661,7 @@ impl Wanderer {
         let Some(scene) = self.scene.as_ref() else {
             return String::new();
         };
-        if self.ride.is_some() || self.flies() {
+        if self.ride.is_some() || self.drive.is_some() || self.flies() {
             return String::new();
         }
         let all = look::doorways(&scene.town, &self.camera(), &self.textures);
@@ -710,6 +737,7 @@ impl Wanderer {
             walk.clock.pass(far / METRES_AN_HOUR);
             walk.walker = Walker::new(at, f64::from(yaw));
             walk.ride = None;
+            walk.drive = None;
             true
         })
     }
@@ -782,7 +810,7 @@ impl Wanderer {
         };
         // From up there one reads no sign, and no road leads away.
         let high = self.walker.flight.is_some_and(|f| f.height > 6.0);
-        if self.ride.is_some() || high {
+        if self.ride.is_some() || self.drive.is_some() || high {
             return String::new();
         }
         if self.outside() {
@@ -872,6 +900,7 @@ impl Wanderer {
         };
         self.walker = Walker::new([x, z], yaw).on(up.into());
         self.ride = None;
+        self.drive = None;
         self.spread_out(true);
     }
 
@@ -889,6 +918,7 @@ impl Wanderer {
             };
             walk.walker = Walker::new(at.map(f64::from), yaw.into());
             walk.ride = None;
+            walk.drive = None;
             true
         })
     }
@@ -899,7 +929,7 @@ impl Wanderer {
         let Some(scene) = &self.scene else {
             return String::new();
         };
-        if self.ride.is_some() || self.flies() {
+        if self.ride.is_some() || self.drive.is_some() || self.flies() {
             return json!({ "why": "flies" }).to_string();
         }
         let Some(pin) = scene.town.pin(self.walker.at) else {
@@ -967,7 +997,7 @@ impl Wanderer {
 
     /// The number of the door at a spot of the picture, or before the walker. Nobody opens one from the back of a Big Winga.
     fn door_at(&self, spot: Option<(f64, f64)>) -> Option<usize> {
-        if self.ride.is_some() || self.flies() {
+        if self.ride.is_some() || self.drive.is_some() || self.flies() {
             return None;
         }
         let town = &self.scene.as_ref()?.town;
@@ -984,6 +1014,7 @@ impl Wanderer {
     fn put(&mut self, at: town::V2, yaw: f64) {
         self.walker = Walker::new(at.map(f64::from), yaw);
         self.ride = None;
+        self.drive = None;
     }
 }
 
@@ -1199,6 +1230,7 @@ impl Wanderer {
         let eye = match &self.scene {
             // One hangs below the line.
             Some(_) if let Some(on) = self.riding() => on[1] - UNDER_LINE,
+            Some(_) if let Some(eyes) = self.eyes_on_the_coach() => eyes,
             Some(_) if let Some(f) = &self.walker.flight => f.eyes(!self.steady) as f32,
             Some(s) => self.walker.eyes(&self.open_country(s), !self.steady)[1] as f32,
             None => 0.0,

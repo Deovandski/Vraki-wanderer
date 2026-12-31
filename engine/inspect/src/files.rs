@@ -241,12 +241,14 @@ impl Files {
     /// The same for somebody who has measured them.
     pub fn outline_of(&self, sites: Vec<Site>) -> Result<Outline, String> {
         let world = self.world()?;
+        let paths = self.paths()?;
         let circles = world.circles.iter();
         let circles = circles.map(|c| Circle {
             id: c.id,
-            at: [c.x, c.y],
+            // Some are drawn on the shore, and their boats lie beside them.
+            at: paths.berth(c.id).unwrap_or([c.x, c.y]),
         });
-        let mut links = Link::all(&world, &self.paths()?);
+        let mut links = Link::all(&world, &paths, &self.travel_rules()?.fares);
         let stops = self.stops(&world)?;
         // The way from its circle to each of them.
         links.extend(stops.iter().map(|s| Link {
@@ -254,6 +256,9 @@ impl Files {
             over: vec![],
             guess: vec![],
             trail: !s.tower,
+            dry: vec![],
+            water: false,
+            fare: None,
         }));
         let place = |p: &MapPlace| {
             let city = p.kind == "city";
@@ -264,15 +269,20 @@ impl Files {
             .filter_map(place)
             .collect();
         named.extend((stops.iter()).map(|s| (s.id.clone(), (s.name.clone(), false))));
+        let roads: Vec<Link> = links.iter().filter(|l| !l.water).cloned().collect();
         let mut outline = Outline {
             sites,
-            goals: land::goals(&links, world.circles.iter().map(|c| c.id), &named),
+            // A signpost is for whoever walks.
+            goals: land::goals(&roads, world.circles.iter().map(|c| c.id), &named),
             links,
             circles: circles.collect(),
             stops,
+            laid: None,
         };
         let land = Land::new(outline.clone(), &self.ground()?, &self.country.scenery);
         outline.links = land.courses(&self.country.scenery, &outline.links);
+        let land = Land::new(outline.clone(), &self.ground()?, &self.country.scenery);
+        outline.laid = Some(land.laid(&self.country.scenery));
         Ok(outline)
     }
 

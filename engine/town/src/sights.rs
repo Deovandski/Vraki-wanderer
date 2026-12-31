@@ -251,6 +251,8 @@ pub enum Sight {
     Signpost,
     /// One of the seven towers that show the way through the desert, with its fire and its mirror.
     SignalTower,
+    /// A Shared Wagon that waits for travellers, with its four Eguas.
+    SharedWagon,
     /// A name over a door.
     Board {
         /// Whose.
@@ -275,6 +277,7 @@ impl Sight {
             Sight::Tent => "a tent",
             Sight::Campfire => "a campfire",
             Sight::Signpost => "a signpost",
+            Sight::SharedWagon => "a Shared Wagon",
             Sight::SignalTower => "a Sunpathing Tower",
             Sight::Barn => "a barn",
             Sight::HallRoof | Sight::HallSide => "a crossing building",
@@ -378,6 +381,7 @@ impl Sight {
         !matches!(
             self,
             Sight::Ledges
+                | Sight::SharedWagon
                 | Sight::Blocks
                 | Sight::GreatBrunto
                 | Sight::Slope { .. }

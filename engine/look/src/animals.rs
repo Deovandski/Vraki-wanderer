@@ -136,6 +136,23 @@ impl Mesh {
         );
     }
 
+    /// A square picture of a wheel, turned about its middle.
+    pub(crate) fn wheel(&mut self, own: &Own, [u, v]: [f32; 2], r: f32, angle: f32) {
+        let corner = |k: u8| {
+            let a = angle + (f32::from(k) + 0.5) * std::f32::consts::FRAC_PI_2;
+            let far = r * std::f32::consts::SQRT_2;
+            let (s, c) = a.sin_cos();
+            own.spot(u, (r + s * far).max(-0.2), v + c * far)
+        };
+        let uv = [[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]];
+        let wheel = Layer::Sight(Stuff::CartWheel);
+        self.quad(
+            [0, 1, 2, 3].map(|k| (corner(k), uv[usize::from(k)])),
+            wheel,
+            0.95,
+        );
+    }
+
     /// A covered wagon with a trader on its bench, as the Atlas draws them on its map.
     pub(crate) fn wagon(&mut self, own: &Own, step: f32) {
         const FRONT: f32 = 0.2;
@@ -184,28 +201,13 @@ impl Mesh {
                 );
             }
         }
-        // Wheels that turn: a square picture of one, turned about its middle.
+        // Wheels that turn.
         let r = 0.55;
         // The step is 1.8 metres of the way.
         let angle = -step * 1.8 / r;
         for side in [-1.0, 1.0] {
             for v in [FRONT + 0.55, BACK - 0.55] {
-                let corner = |k: u8| {
-                    let a = angle + (f32::from(k) + 0.5) * std::f32::consts::FRAC_PI_2;
-                    let far = r * std::f32::consts::SQRT_2;
-                    let (s, c) = a.sin_cos();
-                    own.spot(side * (HALF + 0.08), (r + s * far).max(-0.2), v + c * far)
-                };
-                self.quad(
-                    [
-                        (corner(0), [0.0, 0.0]),
-                        (corner(1), [1.0, 0.0]),
-                        (corner(2), [1.0, 1.0]),
-                        (corner(3), [0.0, 1.0]),
-                    ],
-                    Layer::Sight(Stuff::CartWheel),
-                    0.95,
-                );
+                self.wheel(own, [side * (HALF + 0.08), v], r, angle);
             }
         }
         // The trader: a coat, a head and a wide hat.

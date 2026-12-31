@@ -27,6 +27,9 @@ pub struct Gate {
     pub leads: Vec<String>,
     /// A trail, and no road.
     pub trail: bool,
+    /// Where a boat lies in the town, when it can go straight from there to the edge.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pier: Option<Spot>,
 }
 
 /// The country at the edge of a town's ground, all around it from the north west corner, clockwise.
@@ -80,6 +83,9 @@ pub struct Site {
     pub edge: Edge,
     /// Where its roads leave it.
     pub gates: Vec<Gate>,
+    /// Where its boats do.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub docks: Vec<Gate>,
     /// It lies inside a mountain, so nobody walks over its edge: one goes in by its gate.
     pub closed: bool,
 }
@@ -127,19 +133,24 @@ impl Site {
             }
             broad(kinds.into_iter().flatten().collect())
         };
-        let roads = town.exits.iter().filter(|e| e.kind != "boat");
-        let gates = roads.map(|e| Gate {
-            at: town.gate(e).map(f64::from),
-            leads: e.leads.clone(),
-            trail: e.kind != "road",
-        });
+        let gates = |boat: bool| -> Vec<Gate> {
+            let ways = town.exits.iter().filter(|e| (e.kind == "boat") == boat);
+            ways.map(|e| Gate {
+                at: town.gate(e).map(f64::from),
+                leads: e.leads.clone(),
+                trail: e.kind == "trail" || e.kind == "lane",
+                pier: boat.then(|| pier(town, e)).flatten(),
+            })
+            .collect()
+        };
         Site {
             id: town.id.clone(),
             at: town.plan.middle_on_map(),
             low,
             high,
             edge: Edge([side(0), side(1), side(2), side(3)]),
-            gates: gates.collect(),
+            gates: gates(false),
+            docks: gates(true),
             closed,
         }
     }
@@ -147,6 +158,26 @@ impl Site {
     fn middle(&self) -> Spot {
         [0, 1].map(|i| (self.low[i] + self.high[i]) / 2.0)
     }
+}
+
+/// Where a boat lies in a town, when it can go straight from there to the edge.
+fn pier(town: &Town, exit: &town::Mark) -> Option<Spot> {
+    const EVERY: f32 = 6.0;
+    let (from, to) = (exit.at, town.gate(exit));
+    let long = (to[0] - from[0]).hypot(to[1] - from[1]);
+    let many = (long / EVERY).ceil().max(1.0) as u16;
+    let on = |n: u16| {
+        let t = f32::from(n) / f32::from(many);
+        let [x, z] = [0, 1].map(|i| from[i] + (to[i] - from[i]) * t);
+        let kind = town.ground.at(x, z);
+        kind.wet() || matches!(kind, Kind::Shallows | Kind::Planks)
+    };
+    // The Atlas marks the way to some docks from a street on, and some cross a pond first.
+    let begins = (0..many).rev().find(|n| !on(*n)).map_or(0, |n| n + 1);
+    (begins + 2 < many).then(|| {
+        let t = (f32::from(begins) / f32::from(many)).min(1.0);
+        [0, 1].map(|i| f64::from(from[i] + (to[i] - from[i]) * t))
+    })
 }
 
 /// Leaves out what is only a few steps wide: a thread of it would run far into the land.
@@ -206,7 +237,7 @@ impl Seat {
     pub(crate) fn settle(&mut self, relief: &Relief, scenery: &Scenery) {
         const EVERY: f64 = 40.0;
         let wet = |k: &Kind| k.wet();
-        let mut low = self.site.edge.0.iter().flatten().any(wet);
+        let mut low = self.site.edge.0.iter().flatten().any(wet) || !self.site.docks.is_empty();
         let from = self.there([0, 1].map(|i| self.site.low[i] - self.ring));
         let size = [0, 1].map(|i| self.site.high[i] - self.site.low[i] + self.ring * 2.0);
         let steps = size.map(|v| (v / EVERY) as usize);

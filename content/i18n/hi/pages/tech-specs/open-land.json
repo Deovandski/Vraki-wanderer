@@ -1,4 +1,8 @@
 {
+ "042f3b8e2d69": {
+  "en": "Some boats of the Atlas go where its map shows dry ground. The walk has a river there.",
+  "t": "Atlas की कुछ नावें वहाँ से जाती हैं जहाँ उसका नक़्शा सूखी ज़मीन दिखाता है। इस सैर में वहाँ एक नदी है।"
+ },
  "0643a9af15cc": {
   "en": "Somebody leaves a town",
   "t": "कोई शहर से निकलता है"
@@ -27,6 +31,10 @@
   "en": "One large file of the land would be tens of megabytes. A piece takes about a thousandth of a second, so it can be made when somebody comes near and forgotten afterwards.",
   "t": "ज़मीन की एक बड़ी फ़ाइल दसियों मेगाबाइट की होती। एक टुकड़े में सेकंड का लगभग हज़ारवाँ हिस्सा लगता है, इसलिए कोई पास आए तो उसे बनाया और बाद में भुलाया जा सकता है।"
  },
+ "573bd0479746": {
+  "en": "A test over the whole map: no step between two pieces, all water level, a way out of every gate, every road open from end to end and none of them steep, and every ride on a road or on water",
+  "t": "पूरे नक़्शे पर एक टेस्ट: दो टुकड़ों के बीच कोई सीढ़ी नहीं, सारा पानी समतल, हर फाटक से बाहर जाने का रास्ता, हर सड़क एक सिरे से दूसरे सिरे तक चलने लायक और कोई भी खड़ी नहीं, और हर सवारी सड़क या पानी पर"
+ },
  "582fed7c3e37": {
   "en": "a little in every picture",
   "t": "हर तस्वीर में थोड़ा-थोड़ा"
@@ -50,6 +58,10 @@
  "6a4c37ffabd5": {
   "en": "The scenery, the heights and the roads of the world map",
   "t": "दुनिया के नक़्शे के प्राकृतिक दृश्य, ऊँचाइयाँ और सड़कें"
+ },
+ "78c3e1d98f8a": {
+  "en": "One ride goes over land and water",
+  "t": "एक ही सवारी ज़मीन और पानी दोनों पार करती है"
  },
  "844eb99f10d4": {
   "en": "Room to leave the town later",
@@ -91,6 +103,10 @@
   "en": "On the way to the next town",
   "t": "अगले शहर के रास्ते में"
  },
+ "d92d5921d6b3": {
+  "en": "A Shared Wagon waits before the gates and at the circles, and a Shared Boat lies at the docks. One picks a place, and the ride goes there by itself over roads and water. The roads, the days and the fares are the Atlas’s. Here nobody pays.",
+  "t": "साझा गाड़ी फाटकों के सामने और घेरों पर इंतज़ार करती है, और साझा नाव घाटों पर रहती है। कोई जगह चुनिए, और सवारी सड़कों और पानी से होकर अपने आप वहाँ जाती है। सड़कें, दिन और किराए Atlas के हैं। यहाँ कोई पैसे नहीं देता।"
+ },
  "de169f528b22": {
   "en": "A piece of land is 256 metres wide. Its place on the map alone decides how it looks, so the same hill is there on every visit.",
   "t": "ज़मीन का एक टुकड़ा 256 मीटर चौड़ा है। वह कैसा दिखे, यह सिर्फ़ नक़्शे पर उसकी जगह तय करती है, इसलिए हर बार वही पहाड़ी वहीं मिलती है।"
@@ -98,10 +114,6 @@
  "e9d44e1b8ff1": {
   "en": "What stands on the road goes by the Atlas's circles",
   "t": "सड़क पर जो खड़ा है, वह Atlas के गोलों के हिसाब से है"
- },
- "efaa9ad0c86a": {
-  "en": "A test over the whole map: no step between two pieces, all water level, a way out of every gate, and every road open from end to end",
-  "t": "पूरे नक़्शे पर एक टेस्ट: दो टुकड़ों के बीच कोई सीढ़ी नहीं, सारा पानी समतल, हर फाटक से बाहर जाने का रास्ता, और हर सड़क एक सिरे से दूसरे सिरे तक चलने लायक"
  },
  "f25fcfbfc6b7": {
   "en": "<code translate=\"no\">land.json</code>, where each town lies and ends, at every build",

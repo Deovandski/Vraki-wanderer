@@ -5,6 +5,7 @@ use crate::site::Seat;
 use crate::stops::{Board, Built, TRODDEN, trodden};
 use crate::ways::{Near, gap};
 use crate::{Land, Spot};
+use crate::{grades, rivers};
 use atlas::Scenery;
 use town::{Dice, Kind, Thing, grows, tree};
 
@@ -74,6 +75,9 @@ pub(crate) fn corner((i, j): (i32, i32)) -> Spot {
 struct Around<'a> {
     seats: Vec<&'a Seat>,
     ways: Near<'a>,
+    /// The same with those that only change how high the ground is.
+    grades: Near<'a>,
+    rivers: Near<'a>,
     built: Vec<&'a Built>,
     first: (i64, i64),
     across: i64,
@@ -154,17 +158,35 @@ impl Land {
         let near = Around {
             seats: self.about(middle, HALF).collect(),
             ways: Near::new(&self.ways, middle, HALF + 8.0),
+            grades: Near::new(&self.ways, middle, HALF + grades::REACH),
+            rivers: Near::new(&self.rivers, middle, HALF + rivers::REACH),
             built: self.built(middle, HALF + Built::REACH).collect(),
             first,
             across,
             cells,
         };
         let step = PIECE / GRID as f64;
+        // Most of it has no road and no river near.
+        const BLOCK: usize = 8;
+        let across = GRID / BLOCK + 1;
+        let half = BLOCK as f64 * step / 2.0;
+        let cuts: Vec<[Near; 2]> = (0..across * across)
+            .map(|n| {
+                let mid = [n % across, n / across].map(|k| (k * 2 + 1) as f64 * half);
+                let mid = [from[0] + mid[0], from[1] + mid[1]];
+                let reach = |far: f64| far + half * 1.42;
+                [
+                    near.grades.within(mid, reach(grades::REACH)),
+                    near.rivers.within(mid, reach(rivers::REACH)),
+                ]
+            })
+            .collect();
         let mut heights = Vec::with_capacity((GRID + 1) * (GRID + 1));
         for j in 0..=GRID {
             for i in 0..=GRID {
                 let at = [from[0] + i as f64 * step, from[1] + j as f64 * step];
-                heights.push(self.raised(&near, at) as f32);
+                let cuts = &cuts[j / BLOCK * across + i / BLOCK];
+                heights.push(self.raised(&near, cuts, at) as f32);
             }
         }
         let kinds = self.kinds(scenery, &near, from);
@@ -182,12 +204,14 @@ impl Land {
         piece
     }
 
-    fn raised(&self, near: &Around, at: Spot) -> f64 {
+    fn raised(&self, near: &Around, [grades, rivers]: &[Near; 2], at: Spot) -> f64 {
         let natural = self.relief.high(at, |(x, y)| {
             near.cells[((y - near.first.1) * near.across + x - near.first.0) as usize]
         });
         let seat = nearest(&near.seats, at);
         let high = seat.map_or(natural, |s| s.level_with(at, natural, &self.relief));
+        let high = self.valley(high, rivers, at);
+        let high = self.levelled(high, grades, at);
         near.built.iter().fold(high, |high, b| b.levels(at, high))
     }
 
@@ -196,7 +220,7 @@ impl Land {
         let at = |i: usize, j: usize| [i, j].map(|n| (n as f64 + 0.5) * cell);
         let wild = |i: usize, j: usize| {
             let [x, z] = at(i, j);
-            self.wild(scenery, &near.seats, [from[0] + x, from[1] + z])
+            self.plain(scenery, &near.seats, [from[0] + x, from[1] + z])
         };
         // Most of the land is the same for many metres. Only a block whose corners differ is looked at spot by spot.
         const BLOCK: usize = 8;
@@ -206,19 +230,23 @@ impl Land {
             .collect();
         // The same for what is built: most blocks have no road.
         let blocks = KINDS / BLOCK;
-        let ways = &near.ways;
-        let built: Vec<(Near, Vec<&Built>)> = (0..blocks * blocks)
+        let (ways, near_rivers) = (&near.ways, &near.rivers);
+        let built: Vec<(Near, [Near; 2], Vec<&Built>)> = (0..blocks * blocks)
             .map(|n| {
                 let half = BLOCK as f64 / 2.0;
                 let mid = [n % blocks, n / blocks].map(|k| (k * BLOCK) as f64 + half);
                 let mid = [from[0] + mid[0] * cell, from[1] + mid[1] * cell];
                 // To its corners, and half of the widest road with its verge.
                 let reach = half * cell * 1.42 + 5.0;
-                let near = near
-                    .built
-                    .iter()
-                    .filter(|b| gap(b.at, mid) < reach + TRODDEN);
-                (ways.within(mid, reach), near.copied().collect())
+                let built = near.built.iter();
+                let built = built.filter(|b| gap(b.at, mid) < reach + TRODDEN);
+                let rivers = near_rivers.within(mid, reach + 20.0);
+                let grades = near.grades.within(mid, reach + grades::HEAP);
+                (
+                    ways.within(mid, reach),
+                    [rivers, grades],
+                    built.copied().collect(),
+                )
             })
             .collect();
         let mut kinds = Vec::with_capacity(KINDS * KINDS);
@@ -231,7 +259,9 @@ impl Land {
                 let k = if same { k } else { wild(i, j) };
                 let [x, z] = at(i, j);
                 let there = [from[0] + x, from[1] + z];
-                let (ways, built) = &built[j / BLOCK * blocks + i / BLOCK];
+                let (ways, [rivers, grades], built) = &built[j / BLOCK * blocks + i / BLOCK];
+                let k = self.watered(k, rivers, there);
+                let k = self.heaped(k, grades, there);
                 let k = built.iter().fold(k, |k, b| trodden(b, there, k));
                 kinds.push(self.paved(k, ways, there).0);
             }

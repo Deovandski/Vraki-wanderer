@@ -116,7 +116,7 @@ impl Wanderer {
     /// The town inside a mountain whose foot one stands at, on one's own feet. One goes in by its gate.
     pub fn enters(&self) -> String {
         const REACH: f64 = 4.0;
-        if self.flies() || self.ride.is_some() {
+        if self.flies() || self.ride.is_some() || self.drive.is_some() {
             return String::new();
         }
         let Some((land, there)) = self.land.as_ref().zip(self.on_the_land()) else {

@@ -27,10 +27,6 @@
   "en": "Sources",
   "t": "出典"
  },
- "3db83b3e089c": {
-  "en": "How one walks out of a town and into the next one, with no loading in between.",
-  "t": "町を出て、読み込みなしで次の町へ歩いて入るしくみ。"
- },
  "3e75f31584d7": {
   "en": "This build",
   "t": "このビルド"
@@ -90,6 +86,10 @@
  "87b6d1c312e1": {
   "en": "places one can walk in",
   "t": "歩ける場所"
+ },
+ "8c4c3a4bc624": {
+  "en": "How one walks or rides out of a town and into the next one, with no loading in between.",
+  "t": "町を出て次の町へ、途中の読み込みなしに歩いて、または乗り物で入るしくみ。"
  },
  "8db786b84342": {
   "en": "Checks, and this website",

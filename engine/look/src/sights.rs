@@ -313,6 +313,7 @@ impl Mesh {
             Sight::CentralHut => self.central_hut(t),
             Sight::Board { says } => self.board(t, says),
             Sight::Signpost => self.signpost(t),
+            Sight::SharedWagon => self.shared_wagon(&Own::of(t), None),
             Sight::SignalTower => self.signal_tower(t),
         }
     }

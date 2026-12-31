@@ -103,6 +103,13 @@ const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
         <button class="btn small ghost" type="button" data-walk="compare">Swap the Atlas's picture and the engine's ground</button></p>
     </dialog>
 
+    <dialog class="walk-map walk-rides" data-walk="rides" aria-labelledby="walk-rides-title">
+      <form method="dialog"><h2 id="walk-rides-title">Where to?</h2><button aria-label="Close" autofocus>✕</button></form>
+      <p class="walk-note">The Shared Wagon and the Shared Boat go there by themselves, and you look around. Run makes them faster. You can get off anywhere on land.</p>
+      <ul class="walk-places" data-walk="rides-list" translate="no"></ul>
+      <p class="walk-note">The pearls are what a seat costs in Vraki. Here nobody pays.</p>
+    </dialog>
+
     <dialog class="walk-map walk-report" data-walk="report" aria-labelledby="walk-report-title">
       <form method="dialog"><h2 id="walk-report-title">Report what you see</h2><button aria-label="Close" autofocus>✕</button></form>
       <canvas data-walk="report-picture" role="img" aria-label="What you see, with a mark around the thing in the middle"></canvas>
@@ -152,6 +159,11 @@ const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
     <span data-k="saved">The picture is saved as a file. Drag it into the issue.</span>
     <span data-k="door-open">Open the door</span>
     <span data-k="door-shut">Shut the door</span>
+    <span data-k="door-board">Get on a wagon or a boat</span>
+    <span data-k="door-leave">Get off</span>
+    <span data-k="pearls">% pearls</span>
+    <span data-k="ride-to">On the way to %</span>
+    <span data-k="ride-there">You are there</span>
     <span data-k="winga-no-sky">A Big Winga needs the open sky</span>
     <span data-k="winga-lands">The Big Winga flies down to let you off</span>
     <span data-k="volume">Volume %</span>
@@ -229,7 +241,7 @@ const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
     <span data-k="sign-empty-glass-hotel">Empty Glass Hotel</span><span data-k="sign-third-corner-hostel">Third Corner Hostel</span><span data-k="sign-same-hour-inn">Same Hour Inn</span>
     <span data-k="sign-storm-proof-hotel">Storm-Proof Hotel</span><span data-k="sign-above-the-clouds-hotel">Above the Clouds Hotel</span><span data-k="sign-longing-for-sun-hotel">Longing for Sun Hotel</span>
     <span data-k="sign-halfway-inn">Halfway Inn</span><span data-k="sign-mud-hole-hostel">Mud Hole Hostel</span><span data-k="sign-lazy-morning-hotel">Lazy Morning Hotel</span>
-    <span data-k="sign-to-bed-inn">To Bed Inn</span><span data-k="sign-north-light-inn">North Light Inn</span><span data-k="sign-shore-cast-inn">Shore Cast Inn</span><span data-k="sign-first-steam-inn">First Steam Inn</span><span data-k="sign-banhia-travelers-inn">Banhia Traveler's Inn</span><span data-k="sign-blocked-road-inn">Blocked Road Inn</span><span data-k="sign-dry-wagon-inn">Dry Wagon Inn</span><span data-k="sign-sunpathing-tower">Sunpathing Tower</span>
+    <span data-k="sign-to-bed-inn">To Bed Inn</span><span data-k="sign-north-light-inn">North Light Inn</span><span data-k="sign-shore-cast-inn">Shore Cast Inn</span><span data-k="sign-first-steam-inn">First Steam Inn</span><span data-k="sign-banhia-travelers-inn">Banhia Traveler's Inn</span><span data-k="sign-blocked-road-inn">Blocked Road Inn</span><span data-k="sign-dry-wagon-inn">Dry Wagon Inn</span><span data-k="sign-sunpathing-tower">Sunpathing Tower</span><span data-k="sign-shared-wagon">Shared Wagon</span>
     <span data-k="kind-road">Road</span><span data-k="kind-trail">Trail</span><span data-k="kind-lane">Lane</span><span data-k="kind-boat">Boat</span>
     <span data-k="kind-inn">Inn</span><span data-k="kind-market">Market</span><span data-k="kind-dock">Dock</span><span data-k="kind-pier">Pier</span>
     <span data-k="kind-workshop">Workshop</span><span data-k="kind-lender">Lender</span><span data-k="kind-trader">Trader</span>

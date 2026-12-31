@@ -75,6 +75,10 @@
   "en": "It shuts once nobody is near",
   "t": "Si chiude quando non c'è più nessuno vicino"
  },
+ "b566775424b8": {
+  "en": "Before every near door there is an icon that says whether one can go in: an open door with an arrow, or the same one with a red X.",
+  "t": "Davanti a ogni porta vicina c’è un’icona che dice se si può entrare: una porta aperta con una freccia, oppure la stessa con una X rossa."
+ },
  "c53da7da6698": {
   "en": "Every house that the Atlas names has a room. What stands in it goes by the kind of the place: a hearth and tables in an inn, beds in a hostel, benches in a workshop.",
   "t": "Ogni casa che l'Atlas nomina ha una stanza. Quello che c'è dentro dipende dal tipo di luogo: un focolare e dei tavoli in una locanda, letti in un ostello, banchi da lavoro in una bottega."

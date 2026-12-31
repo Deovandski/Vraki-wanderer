@@ -32,8 +32,8 @@ world.catch(() => tell('failed'));
 /** `#sanbi` or `#sanbi@12.5,-40,90`: a place, and where one stands in it: metres east and south, and degrees.
  *  `#sanbi@neferteri-sanbi-royal` is before somebody with a name, by their id on the Atlas. */
 interface Address { id: string; spot?: [number, number, number] | string }
-function address(): Address {
-  const [id, at] = decodeURIComponent(location.hash.slice(1)).split('@');
+function address(hash = location.hash): Address {
+  const [id, at] = decodeURIComponent(hash.slice(1)).split('@');
   const spot = at?.split(',').map(Number);
   const place = /^[a-z0-9-]+$/.test(id) ? id : FIRST;
   if (at && /^[a-z][a-z0-9-]+$/.test(at)) return { id: place, spot: at };
@@ -517,7 +517,8 @@ class Walk {
       e.preventDefault();
       does[key.does as Pressed]();
     });
-    addEventListener('hashchange', () => { const a = address(); if (a.id !== this.place?.id || a.spot) void this.go(a.id, undefined, a.spot).catch(failed); });
+    // The address asked for is the event's own: by now the walk may have written the spot where one stands over it.
+    addEventListener('hashchange', (e) => { const a = address(new URL(e.newURL).hash); if (a.id !== this.place?.id || a.spot) void this.go(a.id, undefined, a.spot).catch(failed); });
     for (const d of [dialog, menu, $<HTMLDialogElement>('travel'), $<HTMLDialogElement>('report'), $<HTMLDialogElement>('pictures'), $<HTMLDialogElement>('profile')]) d.addEventListener('close', () => stage.focus({ preventScroll: true }));
   }
 }

@@ -75,6 +75,10 @@
   "en": "It shuts once nobody is near",
   "t": "ประตูปิดเมื่อไม่มีใครอยู่ใกล้"
  },
+ "b566775424b8": {
+  "en": "Before every near door there is an icon that says whether one can go in: an open door with an arrow, or the same one with a red X.",
+  "t": "หน้าประตูทุกบานที่อยู่ใกล้มีไอคอนบอกว่าเข้าไปได้หรือไม่ เป็นประตูเปิดที่มีลูกศร หรือประตูเดียวกันที่มีเครื่องหมาย X สีแดง"
+ },
  "c53da7da6698": {
   "en": "Every house that the Atlas names has a room. What stands in it goes by the kind of the place: a hearth and tables in an inn, beds in a hostel, benches in a workshop.",
   "t": "บ้านทุกหลังที่ Atlas ตั้งชื่อไว้มีห้องหนึ่งห้อง ของในห้องขึ้นอยู่กับประเภทของสถานที่ โรงเตี๊ยมมีเตาไฟกับโต๊ะ โฮสเทลมีเตียง โรงฝีมือมีโต๊ะช่าง"

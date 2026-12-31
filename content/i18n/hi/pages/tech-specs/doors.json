@@ -75,6 +75,10 @@
   "en": "It shuts once nobody is near",
   "t": "जब पास कोई नहीं रहता, वह बंद हो जाता है"
  },
+ "b566775424b8": {
+  "en": "Before every near door there is an icon that says whether one can go in: an open door with an arrow, or the same one with a red X.",
+  "t": "पास के हर दरवाज़े के सामने एक आइकन होता है जो बताता है कि अंदर जाया जा सकता है या नहीं: तीर वाला खुला दरवाज़ा, या वही दरवाज़ा लाल X के साथ।"
+ },
  "c53da7da6698": {
   "en": "Every house that the Atlas names has a room. What stands in it goes by the kind of the place: a hearth and tables in an inn, beds in a hostel, benches in a workshop.",
   "t": "जिस भी घर को Atlas नाम देता है, उसका एक कमरा है। उसमें क्या रखा है, यह जगह के प्रकार पर है: सराय में चूल्हा और मेज़ें, हॉस्टल में बिस्तर, कार्यशाला में काम की मेज़ें।"

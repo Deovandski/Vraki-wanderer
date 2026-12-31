@@ -39,6 +39,8 @@ pub struct Walker {
     /// How far it has walked, for the rise and fall of the view.
     walked: f64,
     pub(crate) left_over: f64,
+    /// Where it was a step or two ago, and how high, the older place first.
+    behind: [(Spot, f64); 2],
 }
 
 /// How far up or down one can look.
@@ -64,6 +66,7 @@ impl Walker {
             speed: [0.0, 0.0],
             walked: 0.0,
             left_over: 0.0,
+            behind: [(at, 0.0); 2],
         }
     }
 
@@ -72,6 +75,7 @@ impl Walker {
         Walker {
             up,
             eased: up,
+            behind: [(self.at, up); 2],
             ..self
         }
     }
@@ -109,6 +113,12 @@ impl Walker {
         for i in 0..2 {
             self.speed[i] += (want[i] - self.speed[i]) * catch_up;
         }
+        /// How far apart the places are that one remembers.
+        const BACK: f64 = 0.3;
+        let last = self.behind[1].0;
+        if (last[0] - self.at[0]).hypot(last[1] - self.at[1]) > BACK {
+            self.behind = [self.behind[1], (self.at, self.up)];
+        }
         let before = self.at;
         self.slide(land);
         let went = [self.at[0] - before[0], self.at[1] - before[1]];
@@ -129,7 +139,11 @@ impl Walker {
         /// How often one is pushed out of what one walked into, before that way counts as none.
         const PUSHES: u8 = 4;
         let go = self.speed.map(|v| v * STEP);
-        if self.slide_by(land, go, PUSHES, 0.0) {
+        if self.slide_by(land, go, PUSHES, f64::MIN) {
+            return;
+        }
+        let pace = go[0].hypot(go[1]);
+        if pace == 0.0 {
             return;
         }
         /// Between two walls that are nearly parallel one gets out only a little at a time, and not at all with the first
@@ -137,19 +151,32 @@ impl Walker {
         /// a shut door it doesn't, and one stands still.
         const HARDER: (f64, u8, f64) = (0.02, 24, 0.008);
         let (long, pushes, least) = HARDER;
-        let pace = go[0].hypot(go[1]);
-        if pace > 0.0 {
-            self.slide_by(land, go.map(|v| v / pace * long), pushes, least);
+        let [x, y] = go.map(|v| v / pace * long);
+        if self.slide_by(land, [x, y], pushes, least) {
+            return;
+        }
+        // Between the feet of furniture there are gaps as large as a point, and no way leads out of one. Whoever got into
+        // one goes back to where they were just before.
+        let mut trying = *self;
+        let (there, up) = self.behind[0];
+        if ![[-x, -y], [y, -x], [-y, x]]
+            .into_iter()
+            .any(|way| trying.slide_by(land, way, pushes, least))
+            && (there[0] - self.at[0]).hypot(there[1] - self.at[1]) < 1.0
+        {
+            (self.at, self.up) = (there, up);
         }
     }
 
-    /// One step this way, or beside it. False when that leads nowhere, or less far than `least`.
+    /// One step this way, or beside it. False when that leads nowhere, or brings one less
+    /// than `least` farther the way one wants to go.
     fn slide_by(&mut self, land: &impl Land, go: Spot, pushes: u8, least: f64) -> bool {
         let push = |to: Spot| land.push_out(to, self.up, self.gait.body);
+        let pace = go[0].hypot(go[1]);
         // Whoever stands free is pushed about as far as they went, and in the frame of a door a little farther. Without that
         // one was pushed from the side of a table over the next chair, into a gap that is too narrow to leave it again.
         let most = if push(self.at).is_none() {
-            2.0 * go[0].hypot(go[1]) + 0.05
+            2.0 * pace + 0.05
         } else {
             f64::MAX
         };
@@ -162,8 +189,9 @@ impl Walker {
                 }
                 None => true,
             });
-            let far = (to[0] - self.at[0]).hypot(to[1] - self.at[1]);
-            if free && (least..=most).contains(&far) && land.holds(to) {
+            let went = [to[0] - self.at[0], to[1] - self.at[1]];
+            let on = (went[0] * go[0] + went[1] * go[1]) / pace.max(1e-9);
+            if free && on >= least && went[0].hypot(went[1]) <= most && land.holds(to) {
                 self.at = to;
                 return true;
             }

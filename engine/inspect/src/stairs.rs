@@ -310,7 +310,7 @@ fn nobody_slips_along_a_shut_door() {
         }
         w.at
     };
-    let (there, later) = (go(12.0), go(10.0));
+    let (there, later) = (go(8.0), go(10.0));
     assert!(gap(there, at.map(f64::from)) > 5.0, "it walks to the door");
     assert!(gap(there, later) < 0.01, "{there:?} to {later:?}");
 }

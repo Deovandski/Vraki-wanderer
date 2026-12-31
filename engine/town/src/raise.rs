@@ -28,8 +28,8 @@ use crate::{
     stings, terraces,
 };
 use atlas::{
-    Creatures, Folk, Front, Houses, Layout, Look, Looks, Origin, Part, Refused, Roster, Rows,
-    Scenery, Shops, Sides, Surface, Things, View,
+    Creatures, Folk, Front, Homes, Houses, Layout, Look, Looks, Origin, Part, Refused, Roster,
+    Rows, Scenery, Shops, Sides, Surface, Things, View,
 };
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -47,6 +47,8 @@ pub struct Country {
     pub sides: Sides,
     /// How the towns build their houses.
     pub houses: Houses,
+    /// What is inside of those without a name.
+    pub homes: Homes,
     /// The kinds of shop.
     pub shops: Shops,
     /// What the Atlas stands where, by the id of the town or the floor.
@@ -158,6 +160,8 @@ pub struct Town {
     pub named: Vec<crate::Named>,
     /// Who lives here.
     pub(crate) folk: Populace,
+    /// What is inside of its homes. Nothing where that isn't told, and then none of them opens.
+    pub(crate) homes: Option<Arc<atlas::homes::Home>>,
     /// What they look like, by the number in [`crate::Guise::body`].
     pub outfits: Vec<Outfit>,
     /// The year, the month from 0, and the date, for those who are somewhere only for some days.
@@ -2144,6 +2148,8 @@ impl Raising<'_> {
         let paths = streets.chain(squares).collect();
         let mut paths: Vec<Path> = paths;
         let folk = Populace::of(self.country, &layout.id);
+        let kingdoms = self.country.houses.kingdoms(&layout.id);
+        let homes = self.country.homes.of(&layout.id, &kingdoms);
         if paths.is_empty() && folk.lives {
             // A place without a street: its people go around their houses.
             let homes = spots
@@ -2230,6 +2236,7 @@ impl Raising<'_> {
             patrols,
             outfits: folk.outfits.clone(),
             date: [0, 0, 1],
+            homes: homes.map(Arc::new),
             folk,
             named: vec![],
             names,

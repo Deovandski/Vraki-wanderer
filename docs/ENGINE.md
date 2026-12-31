@@ -430,6 +430,8 @@ Inns and hostels have stairs in the corner behind the hearth, up to where the gu
 
 Every other house is somebody's home, and opens as well (`town/src/homes.rs`). There are about 109,000 of them in all towns, so none has rooms before somebody opens its door: `Town::open_home` makes them then, in about two milliseconds, and [decision 21](decisions/21-a-home-is-made-when-its-door-opens.md) says why. Chance from the spot of the house picks what stands where, so a home is the same on every visit.
 
+Which rooms there are, what stands in them and who is at home are facts, and come from `models/homes.json` (`atlas::Homes`). The Atlas doesn't have that file yet, so the one in [`proposals/`](../proposals/README.md) stands in for it ([decision 23](decisions/23-what-the-atlas-lacks-is-proposed-in-its-own-format.md)). `homes.rs` builds a home from it, and what follows is what the proposal says.
+
 - **Downstairs** are the kitchen and the parlor in one: a brick stove and a sink as in the homes of volume 3, a table, a couch, books. A home with a single floor has its beds there too.
 - **The stairs** are climbed step by step. The hole over them shows the next floor, and a railing goes around it up there.
 - **Upstairs** are bedrooms with a doorway each, and an attic under the roof when there are more than two floors.

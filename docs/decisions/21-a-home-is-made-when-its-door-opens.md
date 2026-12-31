@@ -22,9 +22,8 @@ Houses stand wall to wall near a castle, and some stand partly in the next one. 
 
 ## What is this engine's own
 
-All that is inside: the kitchen and the parlor behind the door, the bedrooms upstairs, the attic under the roof, every piece of furniture, its colours, and who is at home. The brick stove and the sink are as in the homes of volume 3. All of it is in one file, `engine/town/src/homes.rs`, and in the list of [rules](../atlas/rules.json), so that the Atlas can replace it.
+All that is inside: the kitchen and the parlor behind the door, the bedrooms upstairs, the attic under the roof, every piece of furniture, its colours, and who is at home. The brick stove and the sink are as in the homes of volume 3. All of it is in one file, `proposals/models/homes.json`, so that the Atlas can take it over ([decision 23](23-what-the-atlas-lacks-is-proposed-in-its-own-format.md)).
 
 ## What would change it
 
-- The Atlas gets rooms for homes: then `homes.rs` reads them.
 - The Atlas says who may enter a home, or when it is locked. Today every home opens to everybody, at any hour.

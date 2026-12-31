@@ -130,6 +130,7 @@ pub fn pack(atlas: &Path, to: &Path) -> Result<(), String> {
         "names": world.names(),
         "sides": files.sides(),
         "houses": files.houses(),
+        "homes": files.homes(),
         "shops": files.shops(),
         "things": files.things(),
         "rows": files.rows(),

@@ -4,8 +4,8 @@
 //! has thousands of them, so none is made before somebody opens its door ([`Town::open_home`]). What is in one goes by the town,
 //! the spot it stands on, how large it is and how many floors it has: it is the same on every visit, and nothing is stored.
 //!
-//! The Atlas has no inside of a home yet. That there is a brick stove and a sink in the kitchen, and that the bedrooms are
-//! upstairs, is as in the houses of volume 3. All the rest is this engine's own rule.
+//! Which rooms there are, what stands in them and who is at home are facts, and [`atlas::Homes`] has them. Here is how a
+//! home gets built from them: where its stairs are, how its bedrooms lie beside them, and what there is room for.
 
 use crate::dice::Dice;
 use crate::doors::{Door, DoorSide, Way};
@@ -19,6 +19,7 @@ use crate::solid::Solid;
 use crate::thing::{Finish, Source, SourceId, Stand, Thing};
 use crate::told::BETWEEN;
 use crate::wells::{Step, Well};
+use atlas::homes::{Along, At, Hue, Item, Line, What, With};
 use std::f32::consts::{PI, TAU};
 
 /// How much higher every floor is than the one below it, and how high its rooms are.
@@ -81,12 +82,6 @@ fn piece(kind: Kind, colour: u32) -> Stand {
         over: kind == Kind::Rug,
     })
 }
-
-/// The wood of a household's furniture, and its cloth.
-const WOODS: [u32; 4] = [0x8a5a34, 0x7a4a2c, 0x9a6a3c, 0x6b4028];
-const CLOTHS: [u32; 6] = [0x8f2436, 0x3a5fa8, 0x5a7a4c, 0xa8443f, 0x7a4a7c, 0xb98a4a];
-const BRICK: u32 = 0xb98a76;
-const WHITE: u32 = 0xe8ecec;
 
 /// A household: what its things look like.
 struct Taste {
@@ -190,10 +185,172 @@ impl Storey {
     }
 }
 
-/// The kitchen and what else is behind the door. Without a floor over it, people sleep here too.
-fn downstairs(s: &mut Storey, taste: &Taste, door: f32, stairs: Option<&Stairs>, sleeps: bool) {
-    let (w, d) = (s.base.w / 2.0, s.base.d / 2.0);
-    let whole = [-w, -d, w, d];
+/// A room of a home while it is furnished.
+struct Room<'a> {
+    taste: &'a Taste,
+    /// From the left and the front to the right and the back.
+    walls: [f32; 4],
+    /// Is its inner wall the one on the right?
+    right: bool,
+    /// How large the whole floor is, in square metres.
+    area: f32,
+    /// What stands in it: the kind of each thing, where it is, and which way it looks.
+    has: Vec<(Kind, V2, To)>,
+}
+
+impl Room<'_> {
+    fn colour(&self, hue: Hue) -> u32 {
+        match hue {
+            Hue::Wood => self.taste.wood,
+            Hue::Cloth => self.taste.cloth,
+            Hue::Is(colour) => colour,
+        }
+    }
+
+    fn side(&self, at: At) -> Option<To> {
+        Some(match (at, self.right) {
+            (At::Front, _) => To::Front,
+            (At::Back, _) => To::Back,
+            (At::Inner, true) | (At::Outer, false) => To::Right,
+            (At::Inner, false) | (At::Outer, true) => To::Left,
+            (At::Middle, _) => return None,
+        })
+    }
+
+    fn middle(&self) -> V2 {
+        let [u0, v0, u1, v1] = self.walls;
+        [(u0 + u1) / 2.0, (v0 + v1) / 2.0]
+    }
+
+    /// Puts everything into it that there is room for, by the lines of the Atlas.
+    fn furnish(&mut self, s: &mut Storey, lines: &[Line]) {
+        for line in lines {
+            let unless = line.unless.as_deref().map(Kind::of);
+            let [u0, _, u1, _] = self.walls;
+            let large = self.area > line.from_area && u1 - u0 > line.from_wide;
+            // A line that is always there asks no dice.
+            if !large
+                || unless.is_some_and(|k| self.has.iter().any(|(o, ..)| *o == k))
+                || line.chance < 1.0 && !s.dice.chance(line.chance)
+            {
+                continue;
+            }
+            match &line.what {
+                What::Person(before) => self.somebody(s, before.as_deref()),
+                What::Things(all) if line.each => {
+                    for at in &line.at {
+                        for _ in 0..line.times {
+                            self.place(s, line, all, &[*at]);
+                        }
+                    }
+                }
+                What::Things(all) => {
+                    for _ in 0..line.times {
+                        self.place(s, line, all, &line.at);
+                    }
+                }
+            }
+        }
+    }
+
+    fn place(&mut self, s: &mut Storey, line: &Line, all: &[Item], walls: &[At]) {
+        let item = match all {
+            [one] => one,
+            _ => &all[(s.dice.roll() * all.len() as f32) as usize % all.len()],
+        };
+        let (kind, colour) = (Kind::of(&item.kind), self.colour(item.colour));
+        let along = match line.along {
+            Along::From(along) => along,
+            Along::Any => [s.dice.roll(), 1.0],
+        };
+        for at in walls {
+            let found = match self.side(*at) {
+                Some(side) => {
+                    let across = matches!(side, To::Front | To::Back);
+                    // From the outer wall to the inner one.
+                    let along = if across && !self.right {
+                        along.map(|t| 1.0 - t)
+                    } else {
+                        along
+                    };
+                    let m = s.at_the_wall(kind, colour, item.size, side, along, self.walls);
+                    m.map(|m| (m, side.back()))
+                }
+                None => self.in_the_middle(s, line, item).map(|m| (m, To::Front)),
+            };
+            if let Some((m, to)) = found {
+                self.has.push((kind, m, to));
+                return;
+            }
+        }
+    }
+
+    /// Where there is most room, near the middle, with everything that belongs to it.
+    fn in_the_middle(&self, s: &mut Storey, line: &Line, item: &Item) -> Option<V2> {
+        const SPOTS: [V2; 6] = [
+            [0.0, 0.1],
+            [-0.35, 0.0],
+            [0.35, 0.0],
+            [-0.3, -0.35],
+            [0.3, -0.35],
+            [0.0, -0.3],
+        ];
+        let [u0, v0, u1, v1] = self.walls;
+        let m = self.middle();
+        let half = line.room.unwrap_or([item.size[0], item.size[1]]);
+        let half = half.map(|v| v / 2.0);
+        // What lies flat is right in the middle, or nowhere.
+        let spots = if line.room.is_some() {
+            &SPOTS[..]
+        } else {
+            &[[0.0; 2]]
+        };
+        let mut spots = spots
+            .iter()
+            .map(|[a, b]| [m[0] + a * (u1 - u0) / 2.0, m[1] + b * (v1 - v0) / 2.0]);
+        let m = spots.find(|m| s.fits(*m, half))?;
+        // A rug first, and then what stands on it.
+        let flat = |w: &&With| Kind::of(&w.item.kind) == Kind::Rug;
+        let mut put = |item: &Item, off: V2, faces: V2| {
+            let to = To::nearest(faces);
+            let at = [m[0] + off[0], m[1] + off[1]];
+            s.has(
+                Kind::of(&item.kind),
+                self.colour(item.colour),
+                at,
+                item.size,
+                to,
+            )
+        };
+        for w in line.with.iter().filter(flat) {
+            put(&w.item, w.off, w.faces);
+        }
+        let stands = put(item, [0.0; 2], To::Front.way());
+        for w in line.with.iter().filter(|w| !flat(w)) {
+            put(&w.item, w.off, w.faces);
+        }
+        if !line.with.is_empty() {
+            s.keep_free(m, half);
+        }
+        stands.then_some(m)
+    }
+
+    /// Somebody who is at home: before a thing, looking at it, or in the middle.
+    fn somebody(&self, s: &mut Storey, before: Option<&str>) {
+        let Some(before) = before.map(Kind::of) else {
+            return s.person(self.middle(), To::Front);
+        };
+        let Some((_, m, to)) = self.has.iter().find(|(k, ..)| *k == before) else {
+            return;
+        };
+        let [u, v] = to.way();
+        s.person([m[0] + u * 0.95, m[1] + v * 0.95], to.back());
+    }
+}
+
+/// What is behind the door. Without a floor over it, people sleep here too.
+fn downstairs(s: &mut Storey, taste: &Taste, door: f32, stairs: Option<&Stairs>, lines: &[Line]) {
+    let d = s.base.d / 2.0;
     // Whoever comes in needs room to stand.
     s.keep_free([door, -d + 0.8], [0.75, 0.8]);
     if let Some(stairs) = stairs {
@@ -202,122 +359,27 @@ fn downstairs(s: &mut Storey, taste: &Taste, door: f32, stairs: Option<&Stairs>,
         let m = [(door + foot) / 2.0, -d + ROOM / 2.0];
         s.keep_free(m, [(door - foot).abs() / 2.0, ROOM / 2.0]);
     }
-    // The stove is on the other side than the stairs.
-    let hand = match stairs {
+    let right = match stairs {
         Some(stairs) => stairs.right,
         None => s.dice.chance(0.5),
     };
-    let along = if hand { [0.0, 1.0] } else { [1.0, 0.0] };
-    let stove = s.at_the_wall(Kind::Oven, BRICK, [1.1, 0.75, 2.0], To::Back, along, whole);
-    s.at_the_wall(Kind::Sink, WHITE, [0.7, 0.55, 0.88], To::Back, along, whole);
-    s.at_the_wall(
-        Kind::Worktop,
-        taste.wood,
-        [0.9, 0.55, 0.88],
-        To::Back,
-        along,
-        whole,
-    );
-    let cook = stove.map(|m| [m[0], m[1] - 0.95]);
-    let stove_side = if hand { To::Left } else { To::Right };
-    if sleeps {
-        let bed = [0.95, 2.0, 0.55];
-        s.at_the_wall(
-            Kind::Bed,
-            taste.cloth,
-            bed,
-            stove_side.back(),
-            [1.0, 0.0],
-            whole,
-        );
-        if w * d > 9.0 {
-            s.at_the_wall(
-                Kind::Bed,
-                taste.cloth,
-                bed,
-                stove_side.back(),
-                [1.0, 0.0],
-                whole,
-            );
-        }
-        s.at_the_wall(
-            Kind::Chest,
-            taste.wood,
-            [0.9, 0.5, 0.5],
-            stove_side.back(),
-            [1.0, 0.0],
-            whole,
-        );
+    whole(s, taste, right).furnish(s, lines);
+}
+
+/// All of a floor as one room.
+fn whole<'a>(s: &Storey, taste: &'a Taste, right: bool) -> Room<'a> {
+    let (w, d) = (s.base.w / 2.0, s.base.d / 2.0);
+    Room {
+        taste,
+        walls: [-w, -d, w, d],
+        right,
+        area: 4.0 * w * d,
+        has: vec![],
     }
-    // A table, where there is most room for it.
-    let spots = [
-        [0.0, 0.1],
-        [-0.35, 0.0],
-        [0.35, 0.0],
-        [-0.3, -0.35],
-        [0.3, -0.35],
-        [0.0, -0.3],
-    ];
-    for [a, b] in spots {
-        let m = [a * w, b * d];
-        if !s.fits(m, [1.15, 0.8]) {
-            continue;
-        }
-        let cloth = [1.9, 1.5, 0.02];
-        s.has(Kind::Rug, taste.cloth, m, cloth, To::Front);
-        s.has(Kind::Table, taste.wood, m, [1.1, 0.75, 0.76], To::Front);
-        for (side, to) in [(-0.82, To::Right), (0.82, To::Left)] {
-            let chair = [m[0] + side, m[1]];
-            s.has(Kind::Chair, taste.wood, chair, [0.42, 0.42, 0.95], to);
-        }
-        s.keep_free(m, [1.15, 0.8]);
-        break;
-    }
-    if let Some(m) = cook
-        && s.dice.chance(0.45)
-    {
-        s.person(m, To::Back);
-    }
-    s.at_the_wall(
-        Kind::Cabinet,
-        taste.wood,
-        [1.1, 0.42, 1.9],
-        stove_side,
-        [0.8, 0.0],
-        whole,
-    );
-    if !sleeps {
-        s.at_the_wall(
-            Kind::Couch,
-            taste.cloth,
-            [1.7, 0.8, 0.85],
-            stove_side,
-            [0.0, 1.0],
-            whole,
-        );
-    }
-    if s.dice.chance(0.6) {
-        s.at_the_wall(
-            Kind::Bookshelf,
-            taste.wood,
-            [0.9, 0.32, 1.9],
-            To::Front,
-            [0.0, 1.0],
-            whole,
-        );
-    }
-    s.at_the_wall(
-        Kind::Barrel,
-        taste.wood,
-        [0.55, 0.55, 0.8],
-        To::Back,
-        [1.0, 0.0],
-        whole,
-    );
 }
 
 /// The bedrooms, one or two behind each other, beside the way from the stairs.
-fn bedrooms(s: &mut Storey, taste: &Taste, stairs: &Stairs) {
+fn bedrooms(s: &mut Storey, taste: &Taste, stairs: &Stairs, lines: &[Line]) {
     let (w, d) = (s.base.w / 2.0, s.base.d / 2.0);
     // From the stairs to the wall of the rooms.
     let hall = WIDE + 1.0;
@@ -336,70 +398,16 @@ fn bedrooms(s: &mut Storey, taste: &Taste, stairs: &Stairs) {
         let ends = if far < line { [far, line] } else { [line, far] };
         wall(s, false, [0.0, THIN], ends, &[], DOORWAY);
     }
-    let away = if stairs.right { To::Left } else { To::Right };
     for ([a, b], door) in rooms.into_iter().zip(doors) {
         let (edge, near) = (THIN / 2.0, line - hand * THIN / 2.0);
         let v = [
             if a > -d { a + edge } else { a },
             if b < d { b - edge } else { b },
         ];
-        let room = [far.min(near), v[0], far.max(near), v[1]];
         s.keep_free([line - hand * 0.45, door], [0.45, DOORWAY]);
-        let double = room[2] - room[0] > 2.6 && s.dice.chance(0.5);
-        let bed = [if double { 1.5 } else { 0.95 }, 2.0, 0.55];
-        // Its head is at the wall across from the door, or where there is room for it.
-        [away, To::Back, To::Front].into_iter().find(|side| {
-            let from = [0.0, 1.0];
-            s.at_the_wall(Kind::Bed, taste.cloth, bed, *side, from, room)
-                .is_some()
-        });
-        s.at_the_wall(
-            Kind::Wardrobe,
-            taste.wood,
-            [1.1, 0.5, 2.0],
-            To::Back,
-            [0.0, 1.0],
-            room,
-        );
-        s.at_the_wall(
-            Kind::Chest,
-            taste.wood,
-            [0.8, 0.45, 0.5],
-            To::Front,
-            [0.0, 1.0],
-            room,
-        );
-        s.at_the_wall(
-            Kind::Stool,
-            taste.wood,
-            [0.38, 0.38, 0.46],
-            away,
-            [1.0, 0.0],
-            room,
-        );
-        let m = [(room[0] + room[2]) / 2.0, (room[1] + room[3]) / 2.0];
-        s.has(Kind::Rug, taste.cloth, m, [1.2, 0.8, 0.02], To::Front);
-        if s.dice.chance(0.12) {
-            s.person(m, To::Front);
-        }
-    }
-}
-
-/// Under the roof: what a household keeps and doesn't need.
-fn attic(s: &mut Storey, taste: &Taste) {
-    let (w, d) = (s.base.w / 2.0, s.base.d / 2.0);
-    let whole = [-w, -d, w, d];
-    for side in [To::Front, To::Back, To::Left, To::Right] {
-        for _ in 0..3 {
-            let (kind, size) = match (s.dice.roll() * 4.0) as u8 {
-                0 => (Kind::Crate, [0.7, 0.7, 0.65]),
-                1 => (Kind::Barrel, [0.6, 0.6, 0.85]),
-                2 => (Kind::Chest, [0.9, 0.5, 0.5]),
-                _ => (Kind::Shelf, [1.4, 0.4, 1.8]),
-            };
-            let from = s.dice.roll();
-            s.at_the_wall(kind, taste.wood, size, side, [from, 1.0], whole);
-        }
+        let mut room = whole(s, taste, stairs.right);
+        room.walls = [far.min(near), v[0], far.max(near), v[1]];
+        room.furnish(s, lines);
     }
 }
 
@@ -415,6 +423,8 @@ impl Town {
         let Stand::Building(b) = t.stand else {
             return None;
         };
+        // Nothing is told about the homes here.
+        self.homes.as_ref()?;
         let named = self.spots.iter().any(|s| s.source == t.source);
         if b.stilts || named || self.rooms.iter().any(|r| r.house() == t) {
             return None;
@@ -536,17 +546,19 @@ impl Town {
         let mut dice = Dice::new(&id);
         let source = self.sources.len() as SourceId;
         self.sources.push(Source {
-            rule: Some("a home, furnished by its size and by how many floors it has"),
+            rule: Some("a home, furnished by the Atlas's plan for its town, or by the one that is proposed"),
             ..self.source(house.source).clone()
         });
-        let finish = if self.id == "sanbi" {
+        let home = self.homes.clone()?;
+        let finish = if home.white {
             Finish::White
         } else {
             Finish::Cream
         };
+        let mut one = |of: &[u32]| of[(dice.roll() * of.len() as f32) as usize % of.len()];
         let taste = Taste {
-            wood: WOODS[(dice.roll() * WOODS.len() as f32) as usize % WOODS.len()],
-            cloth: CLOTHS[(dice.roll() * CLOTHS.len() as f32) as usize % CLOTHS.len()],
+            wood: one(&home.woods),
+            cloth: one(&home.cloths),
         };
         let [u0, v0, u1, v1] = own.0;
         let [x, z] = frame.at((u0 + u1) / 2.0, (v0 + v1) / 2.0);
@@ -613,9 +625,18 @@ impl Town {
                 }
             }
             match (&stairs, k) {
-                (_, 0) => downstairs(&mut s, &taste, door, stairs.as_ref(), floors == 1),
-                (Some(_), k) if k + 1 == floors && k > 1 => attic(&mut s, &taste),
-                (Some(stairs), _) => bedrooms(&mut s, &taste, stairs),
+                (_, 0) => {
+                    let lines = if floors == 1 {
+                        &home.only
+                    } else {
+                        &home.ground
+                    };
+                    downstairs(&mut s, &taste, door, stairs.as_ref(), lines);
+                }
+                (Some(stairs), k) if k + 1 == floors && k > 1 => {
+                    whole(&s, &taste, stairs.right).furnish(&mut s, &home.top);
+                }
+                (Some(stairs), _) => bedrooms(&mut s, &taste, stairs, &home.over),
                 (None, _) => {}
             }
             let corners = |s: &Storey, h: [f32; 4]| -> Vec<V2> {

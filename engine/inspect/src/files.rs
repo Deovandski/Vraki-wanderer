@@ -2,8 +2,8 @@
 
 use crate::check;
 use atlas::{
-    Calendar, Creatures, End, Faces, Folk, Ground, Houses, Index, Layout, Life, Listed, Look,
-    Looks, MapPlace, Model, Paths, Roster, Rows, Scenery, Seasons, Shops, Sides, Sky, Things,
+    Calendar, Creatures, End, Faces, Folk, Ground, Homes, Houses, Index, Layout, Life, Listed,
+    Look, Looks, MapPlace, Model, Paths, Roster, Rows, Scenery, Seasons, Shops, Sides, Sky, Things,
     TravelRules, View, Weathers, Word, WorldMap, Zones,
 };
 use land::{Circle, Land, Link, Outline, Route, Site, Stop};
@@ -79,6 +79,14 @@ impl Files {
         } else {
             Houses::default()
         };
+        // This one is proposed to the Atlas, and used until it is there.
+        let homes = "models/homes.json";
+        let homes = if folder.join(homes).exists() {
+            Homes::read(homes, &read(homes)?).map_err(words)?
+        } else {
+            Homes::read(homes, include_str!("../../../proposals/models/homes.json"))
+                .map_err(words)?
+        };
         let shops = "shops/shops.json";
         let shops = if folder.join(shops).exists() {
             Shops::read(shops, &read(shops)?).map_err(words)?
@@ -124,6 +132,7 @@ impl Files {
                 names: map.names(),
                 sides: Sides::read(sides, &read(sides)?).map_err(words)?,
                 houses,
+                homes,
                 shops,
                 things,
                 rows,
@@ -247,6 +256,10 @@ impl Files {
 
     pub fn index(&self) -> &Index {
         &self.index
+    }
+
+    pub fn homes(&self) -> &Homes {
+        &self.country.homes
     }
 
     pub fn houses(&self) -> &Houses {

@@ -27,10 +27,6 @@
   "en": "Sources",
   "t": "स्रोत"
  },
- "3db83b3e089c": {
-  "en": "How one walks out of a town and into the next one, with no loading in between.",
-  "t": "एक शहर से पैदल निकलकर अगले में कैसे पहुँचते हैं, बीच में बिना किसी लोडिंग के।"
- },
  "3e75f31584d7": {
   "en": "This build",
   "t": "यह बिल्ड"
@@ -90,6 +86,10 @@
  "87b6d1c312e1": {
   "en": "places one can walk in",
   "t": "जगहें जहाँ घूमा जा सकता है"
+ },
+ "8c4c3a4bc624": {
+  "en": "How one walks or rides out of a town and into the next one, with no loading in between.",
+  "t": "कोई एक शहर से पैदल या सवारी से निकलकर अगले में कैसे पहुँचता है, बीच में बिना किसी लोडिंग के।"
  },
  "8db786b84342": {
   "en": "Checks, and this website",

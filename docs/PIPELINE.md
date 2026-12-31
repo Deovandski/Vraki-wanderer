@@ -65,6 +65,9 @@ Only what the walk would otherwise make up. The Atlas decides whether, where and
 | **How high the castle's wall and gate are** | About 3.7 m by the gate, measured in Vol 2, picture 2_2. The walk takes one floor for the wall, 4 m, and one and a half for the gate |
 | **How high the land is** | A height every 75 km is all there is (`weather/ground.json`). The hills in between are this engine's own |
 | **How a road runs between two circles** | And where it crosses water: on a bridge, by a ford, or not at all. The walk looks for the easiest way itself, and builds a bridge wherever that comes to water |
+| **27 km of rivers** | Boats go there (`paths.json`), and `drafts/scenery.json` has dry ground: from Minala to Fork-point, from Sweetlake to its lake, from Freeish to circle 264, and 80 more stretches. The walk digs a river of 18 m along each |
+| **Where the Shared Wagon and the Shared Boat stop,** and when | The Atlas has their roads, days and fares. Here a wagon waits at every gate and circle of theirs, and a boat at every dock, at any hour |
+| **What the Shared Boat looks like** | That it has a bunk is in the World Lore. The wagon is described in Vol 2 |
 | **What stands at a circle** | The walk has a signpost and a campfire there. That there is a fire along every road is the World Lore's, and the rest is this engine's own |
 | **What the road inns and the Sunpathing Towers look like** | The map has where they are. Their looks, and whatever is inside of them, are missing |
 | **Where three roads lead** | Two exits of Sanbi (`road-1`, `road-3`) and one of Midridge have no `leads`, so they end at the edge of the town |

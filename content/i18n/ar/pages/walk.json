@@ -75,10 +75,6 @@
   "en": "Walk through Vraki",
   "t": "تجوّل في فراكي"
  },
- "7808c17fc12d": {
-  "en": "Open a door, or shut it",
-  "t": "افتح بابًا أو أغلقه"
- },
  "7ace2505312e": {
   "en": "Tap a door",
   "t": "المس بابًا"
@@ -114,6 +110,10 @@
  "a4d12eebaca9": {
   "en": "Sends about 2050 KB when you press it.",
   "t": "يُرسل نحو 2050 كيلوبايت عند الضغط."
+ },
+ "a6aa2eb5a06b": {
+  "en": "Open or shut a door, get on or off a wagon",
+  "t": "فتح باب أو إغلاقه، وركوب عربة أو النزول منها"
  },
  "ab478f3efc84": {
   "en": "Map",

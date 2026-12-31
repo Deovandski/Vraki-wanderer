@@ -1,4 +1,8 @@
 {
+ "042f3b8e2d69": {
+  "en": "Some boats of the Atlas go where its map shows dry ground. The walk has a river there.",
+  "t": "تمرّ بعض قوارب الأطلس حيث تُظهر خريطته أرضًا يابسة. وفي هذه الجولة نهر هناك."
+ },
  "0643a9af15cc": {
   "en": "Somebody leaves a town",
   "t": "شخص يغادر مدينة"
@@ -27,6 +31,10 @@
   "en": "One large file of the land would be tens of megabytes. A piece takes about a thousandth of a second, so it can be made when somebody comes near and forgotten afterwards.",
   "t": "ملف واحد كبير للأرض سيبلغ عشرات الميغابايت. أما القطعة فتستغرق نحو جزء من ألف من الثانية، فيمكن صنعها حين يقترب أحد ونسيانها بعد ذلك."
  },
+ "573bd0479746": {
+  "en": "A test over the whole map: no step between two pieces, all water level, a way out of every gate, every road open from end to end and none of them steep, and every ride on a road or on water",
+  "t": "اختبار على الخريطة كلها: لا درجة بين قطعتين، وكل الماء مستوٍ، ومخرج من كل بوابة، وكل طريق سالك من أوله إلى آخره وليس فيه انحدار شديد، وكل رحلة على طريق أو على ماء"
+ },
  "582fed7c3e37": {
   "en": "a little in every picture",
   "t": "قليلًا مع كل صورة"
@@ -50,6 +58,10 @@
  "6a4c37ffabd5": {
   "en": "The scenery, the heights and the roads of the world map",
   "t": "معالم خريطة العالم الطبيعية وارتفاعاتها وطرقها"
+ },
+ "78c3e1d98f8a": {
+  "en": "One ride goes over land and water",
+  "t": "رحلة واحدة تعبر البر والماء"
  },
  "844eb99f10d4": {
   "en": "Room to leave the town later",
@@ -91,6 +103,10 @@
   "en": "On the way to the next town",
   "t": "في الطريق إلى المدينة التالية"
  },
+ "d92d5921d6b3": {
+  "en": "A Shared Wagon waits before the gates and at the circles, and a Shared Boat lies at the docks. One picks a place, and the ride goes there by itself over roads and water. The roads, the days and the fares are the Atlas’s. Here nobody pays.",
+  "t": "تنتظر العربة المشتركة أمام البوابات وعند الدوائر، ويرسو القارب المشترك عند الأرصفة. يختار المرء مكانًا، فتمضي الرحلة إليه من تلقاء نفسها عبر الطرق والماء. الطرق والأيام والأجور من الأطلس. وهنا لا يدفع أحد."
+ },
  "de169f528b22": {
   "en": "A piece of land is 256 metres wide. Its place on the map alone decides how it looks, so the same hill is there on every visit.",
   "t": "عرض قطعة الأرض 256 مترًا. وموضعها على الخريطة وحده يحدّد شكلها، فتجد التل نفسه هناك في كل زيارة."
@@ -98,10 +114,6 @@
  "e9d44e1b8ff1": {
   "en": "What stands on the road goes by the Atlas's circles",
   "t": "ما يقوم على الطريق يتبع دوائر الأطلس"
- },
- "efaa9ad0c86a": {
-  "en": "A test over the whole map: no step between two pieces, all water level, a way out of every gate, and every road open from end to end",
-  "t": "اختبار على الخريطة كلها: لا درجة بين قطعتين، وكل الماء مستوٍ، ومخرج من كل بوابة، وكل طريق سالك من أوله إلى آخره"
  },
  "f25fcfbfc6b7": {
   "en": "<code translate=\"no\">land.json</code>, where each town lies and ends, at every build",

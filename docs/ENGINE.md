@@ -110,7 +110,7 @@ One walks or flies out of a town, over the land and into the next one: [decision
 
 - **A `Piece`** is a square of 256 metres: 33 by 33 heights, 128 by 128 kinds of ground, and its trees. `Land::piece` makes it from its place on the map alone, in about a millisecond. `Around` keeps those near the walker: a new one in each frame, the nearest first, and those behind are forgotten.
 - **Heights** are in `relief.rs`: the Atlas's own every 50 pixels of the map, a tenth as high, and on top of them hills whose size goes by the kind of ground. The land rises from the water within five cells of the Atlas's scenery, and all water is at 0.
-- **Towns** are in `site.rs`. `inspect pack` raises each once to measure it, and writes where its ground ends, what lies at its edge and where its gates are to `land.json` (105 KB, 23 KB as it is sent), with the roads, the inns and where each road leads. So the land around a town is right long before the town is raised. Where two would lie on each other, `seat` moves them apart, the smaller one farther.
+- **Towns** are in `site.rs`. `inspect pack` raises each once to measure it, and writes where its ground ends, what lies at its edge and where its gates are to `land.json` (190 KB, 45 KB as it is sent), with the roads, how high each lies, the inns and where each road leads. So the land around a town is right long before the town is raised. Where two would lie on each other, `seat` moves them apart, the smaller one farther.
 - **Roads** are in `ways.rs`, from gate to gate over the circles. `course.rs` finds the easiest way for each around lakes and mountains, once, when `inspect pack` writes `land.json`. `Land::bridge` finds where they still come to water. Inside a town, `Raising::roads_out` takes a road from where its layout ends to the edge of the ground.
 - **All metres are counted from the town that one is at.** On the way to the next one `Wanderer::cross_over` counts from that one, once it is the nearer. So numbers stay small, and nothing shakes far from the middle of the map. The floors over the ground lie beside their town, where the land is too. `Town::out` says which of the two is there for whoever walks: somebody out on the land finds no room, and somebody in a room no land.
 - **To walk on it,** `walk::Open` is a `Land` too: inside its ground it asks the town, and outside the pieces. `web/src/out.rs` has the rest: the next town, the days of the circles, the map in the corner.
@@ -120,9 +120,15 @@ One walks or flies out of a town, over the land and into the next one: [decision
 
 - **Beside the roads** (`stops.rs`, [decision 17](decisions/17-what-stands-on-the-road.md)) stand a signpost and a campfire at every circle, the inns that no town has, and the seven Sunpathing Towers. `Land::built` gives them all, and the ground under each is level. `look/src/ways.rs` paints them. A signpost says on the screen where its boards lead (`look::read_beside_the_road`).
 
+- **No road goes up a cliff** (`grades.rs`). Each is as high as the land on the average, and rises by 13 centimetres a metre at the most: through a cut where the land is higher, and on a bank where it is lower. Water, bridges and towns stay as high as they are. `inspect pack` works it out once for all roads together (`Laid`), so that two meet at the same height.
+- **Rivers** (`rivers.rs`) are where the Atlas has the lane of a boat and its scenery has dry ground. They are as low as the sea, with a valley around them.
+- **Rides** ([decision 18](decisions/18-one-ride-over-land-and-water.md)) are in `trips.rs`: `Land::stations` has where a Shared Wagon waits, `Land::moor` the boats at the docks, and `Land::trips` every place that one can ride to from there. A `Trip` is one line over roads and lanes. `web/src/rides.rs` moves whoever sits on it, and `look/src/rides.rs` paints the wagon and the boat.
+
+![A Shared Wagon before Forway, the road from its roof, two Shared Boats at Deltacross, and the river from one of them](pictures/rides.png)
+
 ![A signpost and its campfire, a road inn, a bridge, and the fires of the next Sunpathing Towers by night](pictures/on-the-road.png)
 
-`inspect/src/out.rs` holds all of this to the whole of the Atlas: no town lies on another, there is no step between two pieces or between a town and the land, all water is level, every road goes on where a town ends, one walks out of every gate and every road from end to end, and nothing stands on one.
+`inspect/src/out.rs` holds all of this to the whole of the Atlas: no town lies on another, there is no step between two pieces or between a town and the land, all water is level, every road goes on where a town ends, one walks out of every gate and every road from end to end, nothing stands on one, none is steep, and every ride keeps to a road or to water.
 
 To see it without a browser: `inspect land atlas map.png` draws all of it from above, and `inspect land atlas map.png 66000 27000 14000` 14 km around a spot. With `OUTLINE=public/world/land.json`, `inspect picture` paints the land around a town, also from a spot far outside of it. `FAR=1260` sees as far as a graphics card does.
 

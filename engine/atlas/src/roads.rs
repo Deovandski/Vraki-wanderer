@@ -24,9 +24,18 @@ pub struct Path {
     pub b: End,
     /// `land`, `sea`, `lake`, `swamp` or `air`.
     pub on: String,
+    /// Who goes there, such as `shared` for the Shared Wagon and the Shared Boat.
+    #[serde(default)]
+    pub who: Vec<String>,
     /// What it goes over in between, in map pixels, where the Atlas has that.
     #[serde(default)]
     pub line: Vec<Point>,
+    /// The numbers of its corners that a boat's way gets to over land, from 0. There a wagon goes.
+    #[serde(default)]
+    pub dry: Vec<usize>,
+    /// The roads that it is a part of, by their two ends: `forway~sanbi`.
+    #[serde(default)]
+    pub roads: Vec<String>,
 }
 
 /// Every stretch there is.
@@ -37,6 +46,16 @@ pub struct Paths {
 }
 
 impl Paths {
+    /// Where the ways that have a line of their own meet at a circle: beside it, where that is drawn on the shore.
+    pub fn berth(&self, circle: u32) -> Option<Point> {
+        let end = End::Circle(circle);
+        self.paths.iter().find_map(|p| {
+            let first = (p.a == end).then(|| p.line.first());
+            let last = (p.b == end).then(|| p.line.last());
+            first.or(last).flatten().copied()
+        })
+    }
+
     /// Reads the file.
     pub fn read(file: &str, text: &str) -> Result<Paths, Refused> {
         read_format(file, text, FORMAT)
@@ -57,6 +76,32 @@ pub struct OffRoad {
     pub km_per_day: f64,
     /// A place this close to a circle sits on it.
     pub join_km: f64,
+}
+
+/// What a seat costs, in pearls for every circle.
+#[derive(Debug, Clone, Default, Deserialize)]
+pub struct Fares {
+    /// On the main roads between the kingdoms.
+    pub main: u32,
+    /// On every other one, and on the water.
+    pub other: u32,
+    /// Which roads the main ones are, by their two ends.
+    pub main_roads: Vec<[String; 2]>,
+}
+
+impl Fares {
+    /// The fare for a stretch of road.
+    pub fn of(&self, path: &Path) -> u32 {
+        let main = |[a, b]: &[String; 2]| {
+            let names = [format!("{a}~{b}"), format!("{b}~{a}")];
+            path.roads.iter().any(|r| names.contains(r))
+        };
+        if self.main_roads.iter().any(main) {
+            self.main
+        } else {
+            self.other
+        }
+    }
 }
 
 /// Somewhere on the way where a Winga of the mail rests.
@@ -85,6 +130,9 @@ pub struct TravelRules {
     pub stage: Stage,
     /// Off them.
     pub off_road: OffRoad,
+    /// The Shared Wagon's and the Shared Boat's.
+    #[serde(default)]
+    pub fares: Fares,
     /// The Winga mail.
     #[serde(default)]
     pub winga_mail: WingaMail,

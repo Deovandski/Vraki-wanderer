@@ -16,9 +16,16 @@ const STEP: f64 = 48.0;
 /// How many steps to every side of its two ends a road may go around something.
 const ROOM: i32 = 22;
 
-/// How hard a step over some ground is. A meadow is 10.
-fn hard(kind: Kind) -> u32 {
+/// How hard a step over some ground is. A meadow is 10, and so is the sea for a boat.
+fn hard(kind: Kind, water: bool) -> u32 {
     match kind {
+        k if water => {
+            if k.wet() {
+                10
+            } else {
+                400
+            }
+        }
         k if k.wet() => 50,
         Kind::Mountain | Kind::Snow | Kind::Cliff => 45,
         Kind::Rock => 22,
@@ -37,22 +44,23 @@ impl Land {
                 ..l.clone()
             })
             .collect();
-        let all = ways::courses(&self.seats, &plain, &self.circles, &self.stops);
+        let (lanes, roads): (Vec<Link>, Vec<Link>) = plain.into_iter().partition(|l| l.water);
+        let lay = |l: &[Link]| ways::courses(&self.seats, l, &self.circles, &self.stops);
+        let all = lay(&roads).into_iter().chain(lay(&lanes));
         let guess = |c: ways::Course| {
             // The Atlas knows better.
             if !c.link.over.is_empty() {
                 return c.link;
             }
-            let [from, to] = c.open();
             Link {
-                guess: self.easiest(scenery, from, to),
+                guess: self.easiest(scenery, c.open(), c.link.water),
                 ..c.link
             }
         };
-        all.into_iter().map(guess).collect()
+        all.map(guess).collect()
     }
 
-    fn easiest(&self, scenery: &Scenery, from: Spot, to: Spot) -> Vec<Spot> {
+    fn easiest(&self, scenery: &Scenery, [from, to]: [Spot; 2], water: bool) -> Vec<Spot> {
         let cell = |p: Spot| p.map(|v| (v / STEP).round() as i32);
         let (a, b) = (cell(from), cell(to));
         let low = [0, 1].map(|i| a[i].min(b[i]) - ROOM);
@@ -65,7 +73,7 @@ impl Land {
                 let about: Vec<_> = self.about(at, 0.0).collect();
                 // A town is no thoroughfare.
                 let town = about.iter().any(|s| s.off(at) < 60.0);
-                hard(self.wild(scenery, &about, at)) + if town { 200 } else { 0 }
+                hard(self.wild(scenery, &about, at), water) + if town { 200 } else { 0 }
             })
         };
         let left = |c: [i32; 2]| {

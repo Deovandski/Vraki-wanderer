@@ -1,4 +1,8 @@
 {
+ "042f3b8e2d69": {
+  "en": "Some boats of the Atlas go where its map shows dry ground. The walk has a river there.",
+  "t": "Algunos barcos del Atlas van por donde su mapa muestra tierra seca. El paseo tiene allí un río."
+ },
  "0643a9af15cc": {
   "en": "Somebody leaves a town",
   "t": "Alguien sale de una ciudad"
@@ -27,6 +31,10 @@
   "en": "One large file of the land would be tens of megabytes. A piece takes about a thousandth of a second, so it can be made when somebody comes near and forgotten afterwards.",
   "t": "Un solo archivo grande con todo el campo ocuparía decenas de megabytes. Una pieza tarda alrededor de una milésima de segundo, así que se puede hacer cuando alguien se acerca y olvidarla después."
  },
+ "573bd0479746": {
+  "en": "A test over the whole map: no step between two pieces, all water level, a way out of every gate, every road open from end to end and none of them steep, and every ride on a road or on water",
+  "t": "Una prueba sobre todo el mapa: ningún escalón entre dos piezas, toda el agua a nivel, una salida por cada puerta, cada camino transitable de punta a punta y ninguno empinado, y cada viaje por un camino o por el agua"
+ },
  "582fed7c3e37": {
   "en": "a little in every picture",
   "t": "un poco en cada imagen"
@@ -50,6 +58,10 @@
  "6a4c37ffabd5": {
   "en": "The scenery, the heights and the roads of the world map",
   "t": "El paisaje, las alturas y los caminos del mapa del mundo"
+ },
+ "78c3e1d98f8a": {
+  "en": "One ride goes over land and water",
+  "t": "Un mismo viaje va por tierra y por agua"
  },
  "844eb99f10d4": {
   "en": "Room to leave the town later",
@@ -91,6 +103,10 @@
   "en": "On the way to the next town",
   "t": "De camino a la próxima ciudad"
  },
+ "d92d5921d6b3": {
+  "en": "A Shared Wagon waits before the gates and at the circles, and a Shared Boat lies at the docks. One picks a place, and the ride goes there by itself over roads and water. The roads, the days and the fares are the Atlas’s. Here nobody pays.",
+  "t": "Una Carreta Compartida espera ante las puertas y en los círculos, y un Barco Compartido está en los muelles. Se elige un lugar y el viaje va hasta allí solo, por caminos y por agua. Los caminos, los días y los pasajes son los del Atlas. Aquí nadie paga."
+ },
  "de169f528b22": {
   "en": "A piece of land is 256 metres wide. Its place on the map alone decides how it looks, so the same hill is there on every visit.",
   "t": "Una pieza de campo mide 256 metros de ancho. Su aspecto depende solo de su lugar en el mapa, así que la misma colina está allí en cada visita."
@@ -98,10 +114,6 @@
  "e9d44e1b8ff1": {
   "en": "What stands on the road goes by the Atlas's circles",
   "t": "Lo que hay en el camino sigue los círculos del Atlas"
- },
- "efaa9ad0c86a": {
-  "en": "A test over the whole map: no step between two pieces, all water level, a way out of every gate, and every road open from end to end",
-  "t": "Una prueba sobre todo el mapa: ningún escalón entre dos piezas, toda el agua a nivel, una salida por cada puerta y cada camino transitable de punta a punta"
  },
  "f25fcfbfc6b7": {
   "en": "<code translate=\"no\">land.json</code>, where each town lies and ends, at every build",

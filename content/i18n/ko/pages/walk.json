@@ -75,10 +75,6 @@
   "en": "Walk through Vraki",
   "t": "브라키 걷기"
  },
- "7808c17fc12d": {
-  "en": "Open a door, or shut it",
-  "t": "문을 열거나 닫기"
- },
  "7ace2505312e": {
   "en": "Tap a door",
   "t": "문을 탭"
@@ -114,6 +110,10 @@
  "a4d12eebaca9": {
   "en": "Sends about 2050 KB when you press it.",
   "t": "누르면 약 2050 KB를 전송합니다."
+ },
+ "a6aa2eb5a06b": {
+  "en": "Open or shut a door, get on or off a wagon",
+  "t": "문 열기 또는 닫기, 마차 타기 또는 내리기"
  },
  "ab478f3efc84": {
   "en": "Map",

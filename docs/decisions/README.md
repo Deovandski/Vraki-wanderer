@@ -21,3 +21,4 @@ One file for each choice that shapes the engine: what was asked, what was weighe
 | [15](15-doors-are-opened-by-hand.md) | Doors are opened by hand, and one sees through them | Deovandski |
 | [16](16-the-land-between-the-towns.md) | The land between the towns is raised piece by piece | Deovandski |
 | [17](17-what-stands-on-the-road.md) | What stands on the road goes by the Atlas's circles | Deovandski |
+| [18](18-one-ride-over-land-and-water.md) | One ride goes over land and water | Deovandski |

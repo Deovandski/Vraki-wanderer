@@ -111,6 +111,10 @@
   "en": "Combat School",
   "t": "Sekolah Tempur"
  },
+ "0d5f6bcd6e58": {
+  "en": "Get on a wagon or a boat",
+  "t": "Naik kereta atau perahu"
+ },
  "0f4d4213d6d9": {
   "en": "proud",
   "t": "bangga"
@@ -243,6 +247,10 @@
   "en": "Ore smelter",
   "t": "Pelebur bijih"
  },
+ "2a5e0c0d8ffa": {
+  "en": "On the way to %",
+  "t": "Menuju %"
+ },
  "2c204edc595f": {
   "en": "Camping store",
   "t": "Toko alat kemah"
@@ -266,6 +274,10 @@
  "32ed08835c99": {
   "en": "Lumberjack",
   "t": "Penebang kayu"
+ },
+ "33fe4544b7e5": {
+  "en": "Get off",
+  "t": "Turun"
  },
  "34987d6f9d5f": {
   "en": "Nari Extraction Coordination Office",
@@ -346,6 +358,10 @@
  "4b003d9bc44c": {
   "en": "Nari gel maker",
   "t": "Pembuat gel nari"
+ },
+ "4b48996e1f2c": {
+  "en": "You are there",
+  "t": "Kamu sudah sampai"
  },
  "4c9c67fc6d7b": {
   "en": "Trail",
@@ -438,6 +454,10 @@
  "5ab6355c0191": {
   "en": "Out to %",
   "t": "Keluar ke %"
+ },
+ "5bd0c2161275": {
+  "en": "Where to?",
+  "t": "Ke mana?"
  },
  "5d4a9b1c306b": {
   "en": "InBalls",
@@ -674,6 +694,10 @@
  "86009f1efd28": {
   "en": "Glassmaker",
   "t": "Pembuat kaca"
+ },
+ "87a7f609bd3a": {
+  "en": "Shared Wagon",
+  "t": "Kereta Tumpangan"
  },
  "8857213d8350": {
   "en": "Travel <kbd class=\"with-keys\">F</kbd>",
@@ -991,6 +1015,10 @@
   "en": "patient",
   "t": "sabar"
  },
+ "b1c808890e27": {
+  "en": "The pearls are what a seat costs in Vraki. Here nobody pays.",
+  "t": "Pearl adalah harga satu tempat duduk di Vraki. Di sini tidak ada yang membayar."
+ },
  "b362225987df": {
   "en": "Old Bert's Bar",
   "t": "Bar Bert Tua"
@@ -1191,6 +1219,10 @@
   "en": "Findings",
   "t": "Temuan"
  },
+ "cb4cf224cf27": {
+  "en": "The Shared Wagon and the Shared Boat go there by themselves, and you look around. Run makes them faster. You can get off anywhere on land.",
+  "t": "Kereta Tumpangan dan Perahu Tumpangan berjalan sendiri ke sana, dan kamu melihat-lihat. Lari membuatnya lebih cepat. Di darat kamu bisa turun di mana saja."
+ },
  "cc39950b13a6": {
   "en": "Fisherman",
   "t": "Nelayan"
@@ -1378,6 +1410,10 @@
  "e9673f79baf0": {
   "en": "Pick a place to go straight to it.",
   "t": "Pilih tempat untuk langsung ke sana."
+ },
+ "e9dec8b873ea": {
+  "en": "% pearls",
+  "t": "% pearl"
  },
  "ea231d86c4ad": {
   "en": "Two Pearl Hostel",

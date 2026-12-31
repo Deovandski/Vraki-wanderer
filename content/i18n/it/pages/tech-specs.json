@@ -27,10 +27,6 @@
   "en": "Sources",
   "t": "Fonti"
  },
- "3db83b3e089c": {
-  "en": "How one walks out of a town and into the next one, with no loading in between.",
-  "t": "Come si esce a piedi da una città e si entra nella successiva, senza nessun caricamento nel mezzo."
- },
  "3e75f31584d7": {
   "en": "This build",
   "t": "Questa build"
@@ -90,6 +86,10 @@
  "87b6d1c312e1": {
   "en": "places one can walk in",
   "t": "luoghi in cui si può passeggiare"
+ },
+ "8c4c3a4bc624": {
+  "en": "How one walks or rides out of a town and into the next one, with no loading in between.",
+  "t": "Come si esce da una città a piedi o su un carro e si entra in quella dopo, senza caricamenti nel mezzo."
  },
  "8db786b84342": {
   "en": "Checks, and this website",

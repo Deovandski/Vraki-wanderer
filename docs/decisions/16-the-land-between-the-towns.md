@@ -6,7 +6,7 @@
 
 One pixel of the world map is 26.9 metres, what he settled for Sanbi ([decision 7](07-the-walk-starts-in-sanbi.md)), and not the 1,500 of the Atlas. From Forway to Sanbi it is 2 hours on foot instead of 111. The days on the clock stay the Atlas's: each circle that one comes by on the road is a day, and half a day on a Big Winga.
 
-Towns keep their own size. So a few large ones don't fit where the map has them, and 12 of 125 move, the farthest 1.6 km: `land::Seat`.
+Towns keep their own size. So a few large ones don't fit where the map has them, and 12 of 125 move, the farthest 1.7 km: `land::Seat`.
 
 ## What was weighed
 

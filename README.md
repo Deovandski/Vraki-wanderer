@@ -4,7 +4,7 @@ Walk through the towns of Vraki, the world of [#HusbandOutWorld](https://husband
 
 It draws nothing of its own invention. Every street, house and shore is raised from [Vraki Atlas](https://github.com/Deovandski/vraki-atlas), the home of the world's map, so when a town changes there, it changes here. That makes it a second way to look at the Atlas, and a good way to find what is wrong in it.
 
-**Website:** https://deovandski.github.io/Vraki-wanderer/
+**Website:** https://wanderer.husbandoutworld.com/
 
 | | |
 |---|---|

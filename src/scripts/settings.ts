@@ -9,7 +9,7 @@ const LANG = root.dataset.lang ?? '';  // "" on English pages, "ja", "pt", ... o
 const dialog = document.querySelector<HTMLDialogElement>('#site-settings');
 const langSelect = dialog?.querySelector<HTMLSelectElement>('[data-setting="lang"]');
 
-/** The same page in another language: /Vraki-wanderer/ja/notes/ <-> /Vraki-wanderer/notes/. */
+/** The same page in another language: /ja/notes/ <-> /notes/. */
 function langHref(code: string): string {
   let path = location.pathname.slice(BASE.length);
   // An English page can answer at a translated address (offline with no translated copy, #46), so go by the address.

@@ -12,7 +12,7 @@
 
 - **Nine recordings: the sea, the rain, the fire, the river, the fountain, the steps in water, the bem-te-vi and the two calls of the Wingas.** Each is CC0 on its own page at freesound.org, but for the steps and the bem-te-vi, which are CC BY. The first three were taken from the ESC-10 part of the ESC-50 collection, which is under CC BY, and the others from Minetest Game. The fountain is the same stream as the river, a little faster and three times over itself, since no free recording of a fountain was within reach.
 - **The bem-te-vi** is one bird in Colombia, recorded by German Leonel Sarmiento Cruz for iNaturalist. Its page there lets no program read it, so its license is as OpenRCsimulator's catalog of recordings gives it, and somebody has to look at the page once. It is the call of the Benti, a small bird that Deovandski made up on 2026-12-31. Until Bentis live in the towns, it comes from a tree.
-- **A Winga** is a macaw, recorded by felix.blume, a little slower and deeper because a Winga is larger. Filters move over its short cries as a mouth does, so that they say "Quil!" as in volume 1.
+- **A Winga** has the voices of macaws in São Paulo and of a parrot in Venezuela, both recorded by felix.blume, a little slower and deeper because a Winga is larger. Filters move over the short cries of the macaws as a mouth does, so that they say "Quil!" as in volume 1.
 - **Twenty-three sounds made in code** by `tools/sounds.ts`, under this repository's MIT license.
 - **Only CC0 and CC BY,** and by the page of the recording itself, not by what a collection says. Never NC, ND or SA. `/sounds/` lists every one with its author.
 - **The engine says what is heard** (`engine/hear`), and the page only plays it. So tests can listen without a browser.

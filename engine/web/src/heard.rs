@@ -64,6 +64,7 @@ impl Wanderer {
         let now = Moment {
             seconds: self.lived,
             hour: self.clock.hour as f32,
+            watched: Some(&self.watched),
             rain: air.rain,
             snow: self.season().1 as f32,
             wind: air.wind[0].hypot(air.wind[1]),

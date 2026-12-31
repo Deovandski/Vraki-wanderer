@@ -20,9 +20,10 @@ fn sounds() -> Sounds {
     Sounds::read("sounds/sounds.json", &text).unwrap()
 }
 
-const NOON: Moment = Moment {
+const NOON: Moment<'_> = Moment {
     seconds: 1000.0,
     hour: 12.0,
+    watched: None,
     rain: 0.0,
     snow: 0.0,
     wind: 1.0,
@@ -42,7 +43,7 @@ fn standing(at: V2) -> Listener {
 }
 
 /// How often each sound begins, and how loud each of those that go on is at most, over some seconds.
-fn listen(town: &Town, who: &Listener, from: &Moment, seconds: f64) -> BTreeMap<String, f32> {
+fn listen(town: &Town, who: &Listener, from: &Moment<'_>, seconds: f64) -> BTreeMap<String, f32> {
     let ground = |p: V2| town.ground.at(p[0], p[1]);
     listen_on(town, who, from, seconds, ground, &[])
 }
@@ -51,7 +52,7 @@ fn listen(town: &Town, who: &Listener, from: &Moment, seconds: f64) -> BTreeMap<
 fn listen_on(
     town: &Town,
     who: &Listener,
-    from: &Moment,
+    from: &Moment<'_>,
     seconds: f64,
     ground: impl Fn(V2) -> Kind,
     fires: &[V2],

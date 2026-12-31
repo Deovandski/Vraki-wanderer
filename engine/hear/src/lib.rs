@@ -42,8 +42,8 @@ pub struct Listener {
 }
 
 /// The moment it is.
-#[derive(Debug, Clone, Copy, PartialEq, Default)]
-pub struct Moment {
+#[derive(Debug, Clone, Copy, Default)]
+pub struct Moment<'a> {
     /// Seconds since the visit began.
     pub seconds: f64,
     /// The hour of the day.
@@ -54,6 +54,19 @@ pub struct Moment {
     pub snow: f32,
     /// How fast the wind goes, in metres a second.
     pub wind: f32,
+    /// Who watches: whoever they see stays past their hour, and so is heard.
+    pub watched: Option<&'a town::Watched>,
+}
+
+impl<'a> Moment<'a> {
+    /// The same moment for a town, at this second.
+    pub(crate) fn at(&self, seconds: f64) -> town::Moment<'a> {
+        town::Moment {
+            seconds,
+            hour: self.hour,
+            watched: self.watched,
+        }
+    }
 }
 
 /// Something to hear.
@@ -121,7 +134,7 @@ pub(crate) struct Listening<'a> {
     pub sounds: &'a Sounds,
     pub town: &'a Town,
     pub who: &'a Listener,
-    pub now: &'a Moment,
+    pub now: &'a Moment<'a>,
     /// From when to when it is told what sounds.
     pub from: f64,
     pub to: f64,
@@ -248,7 +261,7 @@ impl Ears {
         sounds: &'a Sounds,
         town: &'a Town,
         who: &'a Listener,
-        now: &'a Moment,
+        now: &'a Moment<'a>,
         ground: impl Fn(V2) -> Kind,
         fires: &[V2],
     ) -> Vec<Heard<'a>> {

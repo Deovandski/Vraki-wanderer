@@ -31,8 +31,8 @@ impl Listening<'_> {
     /// Everybody in the street who is near.
     pub(crate) fn moving(&mut self, ground: &impl Fn(V2) -> Kind) {
         let Some(at) = self.who.street else { return };
-        let (hour, town) = (self.now.hour, self.town);
-        let beasts = |t: f64| town.animals(at, WINGAS, t, hour);
+        let (moment, town) = (self.now, self.town);
+        let beasts = |t: f64| town.animals_now(at, WINGAS, moment.at(t));
         let (now, soon) = (beasts(self.from), beasts(self.to));
         let near = |all: &[Beast], which: fn(&Animal) -> bool, far: f32| {
             let mut all: Vec<Beast> = all
@@ -133,8 +133,8 @@ impl Listening<'_> {
     /// The feet of those who walk by.
     fn others(&mut self, at: V2, ground: &impl Fn(V2) -> Kind) {
         const MUCH: f32 = 0.35;
-        let (hour, town) = (self.now.hour, self.town);
-        let people = |t: f64| town.people(at, PEOPLE, t, hour);
+        let (moment, town) = (self.now, self.town);
+        let people = |t: f64| town.people_now(at, PEOPLE, moment.at(t));
         let later = people(self.to);
         let mut now: Vec<Person> = people(self.from);
         now.retain(|p| !p.stays);

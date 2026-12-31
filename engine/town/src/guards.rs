@@ -4,9 +4,11 @@
 use crate::Dice;
 use crate::folk::{Build, Populace, Watch};
 use crate::geometry::{V2, gap};
-use crate::people::{Path, Person, near};
+use crate::people::{Path, Person, Walker, near};
 use crate::raise::{BODY, Mark, Raising, Town};
+use crate::routes::share;
 use crate::solid::Solids;
+use crate::watched::{Going, Key, Moment};
 
 /// One in so many of a town's guards is on duty: the others sleep, or have the day off.
 const SHIFTS: f32 = 3.0;
@@ -14,7 +16,7 @@ const SHIFTS: f32 = 3.0;
 const GROUP: i64 = 5;
 /// How far one row of a group walks behind the other, and how far apart two of a row are.
 const ROW: f32 = 1.3;
-const BESIDE: f32 = 1.1;
+pub(crate) const BESIDE: f32 = 1.1;
 /// How much of anybody else's pace is theirs.
 const SLOW: f64 = 0.75;
 
@@ -170,71 +172,83 @@ impl Town {
         all.iter().enumerate().map(one).collect()
     }
 
-    /// The patrols from elsewhere that are here at an hour of [`Town::today`]: "you can see sometimes guards of the kingdom
+    /// The patrols from elsewhere that are here at an hour of [`Town::today`], with what they are watched by: "you can see sometimes guards of the kingdom
     /// outside the main kingdom city as well, usually a group patrolling about" (Deovandski, 2026-12-30).
-    fn rounds(&self, hour: f32) -> Vec<Patrol> {
+    fn rounds(&self, now: Moment<'_>) -> Vec<(Patrol, (Key, bool))> {
         /// How many hours one stays.
         const STAYS: f32 = 3.0;
-        let when = [self.today, (hour / STAYS) as i64];
-        let come = self
-            .folk
-            .rounds
-            .iter()
-            .enumerate()
-            .filter_map(|(n, (watch, every))| {
-                let mut dice = self.names.numbered([when[0], when[1], GROUP + n as i64]);
-                dice.chance(1.0 / every.max(1.0)).then_some(())?;
-                Some(Patrol {
-                    path: street(&self.paths, dice.roll())?,
+        let part = (now.hour / STAYS) as i64;
+        // Those of the hours before are still there for whoever watches them.
+        let before = (part > 0 && now.watched.is_some()).then(|| part - 1);
+        let mut come = vec![];
+        for when in std::iter::once(part).chain(before) {
+            for (n, (watch, every)) in self.folk.rounds.iter().enumerate() {
+                let n = n as i64;
+                let mut dice = self.names.numbered([self.today, when, GROUP + n]);
+                if !dice.chance(1.0 / every.max(1.0)) {
+                    continue;
+                }
+                let Some(path) = street(&self.paths, dice.roll()) else {
+                    continue;
+                };
+                let patrol = Patrol {
+                    path,
                     // They have a number that nobody of the town has.
-                    n: -1 - n as i64,
+                    n: -1 - n,
                     all: group(&self.folk, watch, &mut dice),
-                })
-            });
-        come.collect()
+                };
+                come.push((patrol, ((Going::Patrol, when, n), when == part)));
+            }
+        }
+        come
     }
 
-    /// Those within `far` metres of a spot, `seconds` after the visit began. They are on duty at every hour.
-    pub(crate) fn guards(&self, from: V2, far: f32, seconds: f64, hour: f32) -> Vec<Person> {
+    /// Those within `far` metres of a spot. They are on duty at every hour.
+    pub(crate) fn guards(&self, from: V2, far: f32, now: Moment<'_>) -> Vec<Person> {
+        /// How near its end of the street one begins to go over to the other side.
+        const TURNS: f32 = 1.5;
         let posts = self.posts.iter().filter(|p| gap(p.at, from) < far);
         let mut found: Vec<Person> = posts.copied().collect();
-        let rounds = self.rounds(hour);
-        for patrol in self.patrols.iter().chain(&rounds) {
+        let rounds = self.rounds(now);
+        let own = self.patrols.iter().map(|p| (p, None));
+        for (patrol, comes) in own.chain(rounds.iter().map(|(p, key)| (p, Some(*key)))) {
             let p = &self.paths[patrol.path];
             if !near(&p.line, from, far) {
                 continue;
             }
-            let Some(w) = p.walker(patrol.n, GROUP, seconds * SLOW, 1.0) else {
+            let (routes, two) = self.marches(p, BESIDE / 2.0);
+            let mut dice = p.family.numbered([patrol.n, GROUP, 0]);
+            let (pace, begin) = (dice.between(0.9, 1.5), dice.roll());
+            let Some((route, begin)) = share(routes, begin) else {
                 continue;
             };
-            // In the middle of the street, between the wagons that come and those that go, or beside its lamps.
-            let middle = if p.middle > 0.0 {
-                p.middle + BODY + BESIDE
-            } else {
-                0.0
-            };
+            let begin = if dice.chance(0.5) { begin } else { 2.0 - begin };
+            let gone = f64::from(begin * route.long()) + now.seconds * SLOW * f64::from(pace);
+            let first = Walker::on(route, gone);
+            if comes.is_some_and(|(key, due)| !now.shows(key, due, first.at)) {
+                continue;
+            }
             for (k, build) in patrol.all.iter().enumerate() {
                 let last = k + 1 == patrol.all.len() && k % 2 == 0;
-                let beside = match k % 2 {
-                    _ if last => 0.0,
-                    0 => -BESIDE / 2.0,
-                    _ => BESIDE / 2.0,
+                let (row, beside) = match k % 2 {
+                    // Where two have no room beside each other, they walk in one line.
+                    _ if !two => (k, 0.0),
+                    _ if last => (k / 2, 0.0),
+                    0 => (k / 2, -BESIDE / 2.0),
+                    _ => (k / 2, BESIDE / 2.0),
                 };
-                let (back, side) = ((k / 2) as f32 * ROW, middle + beside - w.side);
-                let at = [
-                    w.at[0] - w.way[0] * back - w.way[1] * side,
-                    w.at[1] - w.way[1] * back + w.way[0] * side,
-                ];
-                let free = self.ground.at(at[0], at[1]).walkable();
-                if gap(at, from) < far && free && self.solids.clear(at, BODY) {
-                    let gone = w.gone + back;
+                let w = first.behind(row as f32 * ROW);
+                // Where they turn round, whoever was on the left goes over to the other side, and is on the left again.
+                let side = beside * (w.before_a_turn() / TURNS).min(1.0);
+                let at = [w.at[0] - w.way[1] * side, w.at[1] + w.way[0] * side];
+                if gap(at, from) < far {
                     found.push(Person {
                         at,
                         way: w.way,
                         look: 0,
-                        step: Person::foot(gone),
+                        step: Person::foot(w.gone),
                         stays: false,
-                        build: build.gone(gone),
+                        build: build.gone(w.gone),
                     });
                 }
             }

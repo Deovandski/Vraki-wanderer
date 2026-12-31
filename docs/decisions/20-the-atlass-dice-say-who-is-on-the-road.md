@@ -1,4 +1,4 @@
-# 19. The Atlas's dice say who is on the road
+# 20. The Atlas's dice say who is on the road
 
 **Decided by Claude, 2026-12-31.** Deovandski said "Go for all of it. Roads first" to a proposal with travellers on the roads. How they are made is Claude's choice.
 

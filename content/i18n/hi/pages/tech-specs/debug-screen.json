@@ -103,6 +103,10 @@
   "en": "<code translate=\"no\">tools/engine-test.ts</code> reads the debug screen of the finished engine",
   "t": "<code translate=\"no\">tools/engine-test.ts</code> तैयार इंजन की डीबग स्क्रीन पढ़ता है"
  },
+ "b4e3efeba10e": {
+  "en": "Sound",
+  "t": "आवाज़"
+ },
  "b816afb56bef": {
   "en": "Report it to Vraki Atlas",
   "t": "Vraki Atlas को सूचना दें"

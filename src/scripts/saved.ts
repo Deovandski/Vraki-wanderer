@@ -10,6 +10,9 @@ export interface Saved {
   debug?: boolean;
   /** The walk's list of keys: shown unless somebody hid it. */
   keys?: boolean;
+  /** The walk's sound: on unless somebody turned it off, and how loud, of 100. */
+  sound?: boolean;
+  volume?: number;
   /** The spots somebody kept for the novels' pictures, until the Atlas has them. */
   spots?: Spots;
 }

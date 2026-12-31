@@ -315,6 +315,11 @@ impl Wanderer {
         })
     }
 
+    /// How fast the ride goes, in metres a second.
+    pub(crate) fn drives_at(&self) -> f32 {
+        self.drive.as_ref().map_or(0.0, |d| d.pace as f32)
+    }
+
     /// How high the eyes are of somebody who rides.
     pub(crate) fn eyes_on_the_coach(&self) -> Option<f32> {
         let coach = self.coach()?;

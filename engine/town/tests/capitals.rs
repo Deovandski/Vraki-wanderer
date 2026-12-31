@@ -243,6 +243,14 @@ fn boats_and_elevators_reach_every_part_of_a_town() {
     }
 }
 
+/// Cruro has no street. Its big boats leave from the landings that the Atlas has.
+#[test]
+fn one_can_walk_to_both_boats_of_cruro() {
+    let found = town::check(&town("cruro"));
+    let shut = found.iter().find(|f| f.what.contains("(boat) can't"));
+    assert!(shut.is_none(), "{shut:?}");
+}
+
 #[test]
 fn smaller_landmarks_stand_as_the_atlas_draws_them() {
     for (id, stand) in [

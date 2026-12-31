@@ -24,6 +24,9 @@ cargo('build', '--locked', '-p', 'web', '--profile', 'web', '--target', 'wasm32-
 cargo('run', '--locked', '--release', '-q', '-p', 'bind', '--', 'target/wasm32-unknown-unknown/web/web.wasm', '../public/engine');
 cargo('run', '--locked', '--release', '-q', '-p', 'inspect', '--', 'pack', '../atlas', '../public/world');
 
+// The sounds stand here until the Atlas has some: then `inspect pack` brings them with everything else of it.
+fs.cpSync(path.join(ROOT, 'sounds'), path.join(ROOT, 'public/world/sounds'), { recursive: true });
+
 // GitHub Pages packs text and the engine on their way, but not a model. So a model goes there packed, and the page unpacks it.
 const made = path.join(ROOT, 'public/world/models/made');
 for (const file of fs.existsSync(made) ? fs.readdirSync(made) : []) {

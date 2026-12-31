@@ -10,6 +10,7 @@ import { Doorways } from './doorways';
 import { Names } from './names';
 import { Pictures } from './pictures';
 import { Report } from './report';
+import { Sound } from './sound';
 import { TimeKeeper } from './time-keeper';
 import { Travel } from './travel';
 
@@ -25,6 +26,8 @@ const BEGINS = 10;
 /** The picture is always this high, and at least this wide for its height, so that a phone held upright sees enough. */
 const LINES = 200;
 const NARROWEST = 0.8;
+/** How loud the walk is until somebody says otherwise, of 100. */
+const LOUD = 70;
 
 const world = library.world();
 world.catch(() => tell('failed'));
@@ -67,6 +70,7 @@ class Walk {
   private names!: Names;
   private doorways = new Doorways($('doorways'));
   private keeper?: TimeKeeper;
+  private sound?: Sound;
   private controls: Controls;
   private place?: Place;
   private saddling?: Promise<void>;
@@ -83,8 +87,9 @@ class Walk {
   /** The place that one rides to. */
   private ridesTo = '';
 
-  constructor(world: World) {
+  constructor(world: World, sound?: Sound) {
     this.world = world;
+    this.sound = sound;
     this.controls = new Controls({
       stage, stick: $('stick'),
       look: (x, y) => this.wanderer?.look(x, y),
@@ -146,6 +151,19 @@ class Walk {
     const saved = load();
     this.showDebug(saved.debug ?? true);
     this.showKeys(saved.keys ?? true);
+    this.setSound(saved.sound ?? true, saved.volume ?? LOUD);
+    // Nobody waits for the sounds, and without them the walk is as it was.
+    library.sounds().then(([list, all]) => { this.wanderer.hears(all); this.sound?.know(list); })
+      .catch((why: unknown) => { this.debug.notes.set('no sound', String(why)); });
+  }
+
+  /** Turns the sound on or off, and says how loud it is. */
+  private setSound(on: boolean, volume = Number($<HTMLInputElement>('volume').value)): void {
+    $('menu-sound').setAttribute('aria-pressed', String(on));
+    $<HTMLInputElement>('volume').value = String(volume);
+    if (!this.sound) return;
+    this.sound.on = on;
+    this.sound.volume = volume;
   }
 
   private showDebug(on: boolean): void {
@@ -294,12 +312,14 @@ class Walk {
     const painted = performance.now();
     this.names.show(this.wanderer.known());
     this.doorways.show(this.wanderer.doorways());
+    this.sound?.frame(now, () => this.wanderer.heard());
     this.debug.frame(now, { ms: seconds * 1000, steps: stepped - started, paint: painted - stepped });
     if (now - this.slow > 120) {
       this.slow = now;
       this.map.paint($<HTMLCanvasElement>('minimap'));
       this.signs();
       this.onTheWay();
+      if (this.sound) this.debug.notes.set('one hears', this.sound.wrong || (this.sound.on ? this.sound.now : 'nothing: the sound is off'));
     }
     requestAnimationFrame((n) => this.frame(n));
   }
@@ -488,6 +508,16 @@ class Walk {
     from('menu-full', () => full());
     $('menu-debug').addEventListener('click', debug);
     $('menu-keys').addEventListener('click', () => list());
+    const quiet = (): void => {
+      const on = !(this.sound?.on ?? false);
+      this.setSound(on);
+      save({ sound: on });
+    };
+    $('menu-sound').addEventListener('click', quiet);
+    const volume = $<HTMLInputElement>('volume');
+    // Whoever makes it louder wants to hear it.
+    volume.addEventListener('input', () => this.setSound(true));
+    volume.addEventListener('change', () => save({ sound: true, volume: Number(volume.value) }));
     const compare = (): void => { this.map.raised = !this.map.raised; if (dialog.open) this.map.paint($<HTMLCanvasElement>('whole-map'), true); };
     $('minimap-button').addEventListener('click', map);
     $('travel-button').addEventListener('click', travel);
@@ -544,6 +574,7 @@ class Walk {
     const list = (): void => { this.showKeys(!!$('keys').hidden); save({ keys: !$('keys').hidden }); };
     const does: Record<Pressed, () => void> = {
       door, winga: () => this.winga(), menu: pause, map, travel, report, debug, full, keys: list, later: () => this.wanderer.pass(1), season,
+      sound: () => { quiet(); this.say(t(this.sound?.on ? 'sound-on' : 'sound-off')); },
       who: () => { if (!this.names.ask()) this.say(t('nobody')); }, pictures, keep: () => this.pictures.keep(), over: () => this.pictures.over(),
       ground: compare, painter: () => this.swap(!this.webgl), compare: () => this.compare(),
     };
@@ -580,13 +611,21 @@ async function renew(): Promise<void> {
   if (page.ok && !(await page.text()).includes(stage.dataset.engine!)) location.reload();
 }
 
+/** A browser without Web Audio walks in silence. */
+function speaker(): Sound | undefined {
+  try { return new Sound(library.sound); } catch { return undefined; }
+}
+let sound: Sound | undefined;
+
 const button = $<HTMLButtonElement>('start');
 button.addEventListener('click', async () => {
   button.disabled = true;
   stage.dataset.state = 'loading';
   tell('loading');
+  // Before anything is waited for: later the browser wouldn't take it for a part of the press.
+  sound ??= speaker();
   try {
-    const walk = new Walk(await world);
+    const walk = new Walk(await world, sound);
     await walk.start();
     const { id, spot } = address();
     await walk.go(id, undefined, spot);

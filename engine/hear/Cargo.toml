@@ -1,0 +1,14 @@
+[package]
+name = "hear"
+description = "Says what somebody hears where they stand: which sound, from which side, how loud and when."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+atlas = { workspace = true }
+town = { workspace = true }
+
+[lints]
+workspace = true

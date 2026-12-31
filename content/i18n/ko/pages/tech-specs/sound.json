@@ -1,0 +1,106 @@
+{
+ "06c2ed316b12": {
+  "en": "Steps go by the ground: stone, earth, grass, sand, snow, boards or shallow water. They follow one’s own pace, and hooves follow the speed of their wagon.",
+  "t": "발소리는 땅에 따라 달라집니다. 돌, 흙, 풀, 모래, 눈, 널빤지, 얕은 물이 있습니다. 발소리는 자기 걸음에 맞고, 발굽 소리는 마차의 속도에 맞습니다."
+ },
+ "091b00988257": {
+  "en": "Footsteps, Wingas, eguas and water",
+  "t": "발소리, 윙가, 에구아, 물"
+ },
+ "0a682c8023bb": {
+  "en": "The page asks the engine what one hears",
+  "t": "페이지가 엔진에 무엇이 들리는지 묻습니다"
+ },
+ "2a1163272b97": {
+  "en": "Farther away is quieter and duller",
+  "t": "멀수록 작고 둔하게 들립니다"
+ },
+ "2dc18c4990d1": {
+  "en": "Vraki Wanderer · Sound",
+  "t": "Vraki Wanderer · 소리"
+ },
+ "2e0e4871bdb8": {
+  "en": "crickets at night, no birds in the rain",
+  "t": "밤에는 귀뚜라미, 비가 오면 새소리 없음"
+ },
+ "38ab324b5772": {
+  "en": "The page fetches a sound when it is first heard",
+  "t": "처음 들릴 때 페이지가 그 소리를 내려받습니다"
+ },
+ "4773d5517e7c": {
+  "en": "Deovandski, 2026-12-31: “ensure I can get free commercial license. If we need to display license it's okay for me.”",
+  "t": "Deovandski, 2026-12-31: “무료 상업용 라이선스를 꼭 받을 수 있게 해 줘. 라이선스를 표시해야 한다면 나는 괜찮아.”"
+ },
+ "4ab13745d434": {
+  "en": "<code translate=\"no\">sounds/sounds.json</code>, until Vraki Atlas has a library of sounds",
+  "t": "<code translate=\"no\">sounds/sounds.json</code>, Vraki Atlas에 소리 모음이 생길 때까지"
+ },
+ "4e42c813d59b": {
+  "en": "Birds that nobody sees call from the trees by day, and crickets chirp at night. Inside a house the street is quieter, and louder again while the door is open.",
+  "t": "낮에는 보이지 않는 새들이 나무에서 울고, 밤에는 귀뚜라미가 웁니다. 집 안에서는 거리의 소리가 작아지고, 문이 열려 있는 동안에는 다시 커집니다."
+ },
+ "5a48965ada19": {
+  "en": "The engine looks at what is near",
+  "t": "엔진이 가까이에 무엇이 있는지 봅니다"
+ },
+ "604475dfefde": {
+  "en": "Most of them are made in code",
+  "t": "대부분은 코드로 만들었습니다"
+ },
+ "647c7933eae0": {
+  "en": "Whether the sound is on, and how loud",
+  "t": "소리가 켜져 있는지, 얼마나 큰지"
+ },
+ "65f479a605e1": {
+  "en": "It comes from its side",
+  "t": "소리는 그것이 있는 쪽에서 들립니다"
+ },
+ "75a826b18a58": {
+  "en": "From a step to your ears",
+  "t": "한 걸음에서 귀까지"
+ },
+ "7cd1c9a64095": {
+  "en": "Every sound, with its author",
+  "t": "모든 소리와 만든 사람"
+ },
+ "7f34b24ae4f6": {
+  "en": "The engine says what one hears, and most sounds are made in code",
+  "t": "무엇이 들리는지는 엔진이 정하고, 대부분의 소리는 코드로 만든다"
+ },
+ "837870b1d1d0": {
+  "en": "Deovandski asked for them on 2026-12-31, with “Brazilian Amazon birds chirps like Bentivi”.",
+  "t": "Deovandski가 2026-12-31에 “벤치비 같은 브라질 아마존 새소리”와 함께 부탁했습니다."
+ },
+ "9f8e8c9fa247": {
+  "en": "Only sounds that are free to use, also commercially",
+  "t": "무료로 쓸 수 있는 소리만, 상업적으로도"
+ },
+ "a682bd2e02b4": {
+  "en": "feet, wagons, Wingas, water, fires, doors",
+  "t": "발소리, 마차, 윙가, 물, 불, 문"
+ },
+ "c2c2e0a09174": {
+  "en": "The hour and the weather change it",
+  "t": "시간과 날씨에 따라 달라집니다"
+ },
+ "c50c4fc0ff35": {
+  "en": "Tests that walk over each ground, stand at the fountain, and wait for night and rain",
+  "t": "모든 땅 위를 걷고, 분수 옆에 서고, 밤과 비를 기다리는 테스트"
+ },
+ "c663ee2abc77": {
+  "en": "A browser plays nothing before somebody presses something. The press on “Walk” is enough.",
+  "t": "브라우저는 누군가 무엇을 누르기 전에는 아무 소리도 내지 않습니다. “걷기”를 누르는 것으로 충분합니다."
+ },
+ "d02de8b29aa8": {
+  "en": "about 14 times a second",
+  "t": "1초에 약 14번"
+ },
+ "d708a121f11c": {
+  "en": "Many bird recordings may not be used commercially. Rain, waves and fire are hard to make in code, so those three are recordings.",
+  "t": "새 녹음 가운데 많은 것은 상업적으로 쓸 수 없습니다. 비와 파도와 불은 코드로 만들기 어려워서, 이 셋은 녹음입니다."
+ },
+ "e606a7a01c5c": {
+  "en": "The key L turns the sound off, and the menu has the volume.",
+  "t": "L 키로 소리를 끄고, 음량은 메뉴에 있습니다."
+ }
+}

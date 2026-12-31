@@ -24,6 +24,7 @@ Modeled on the questions in IBM's [AI Attribution Toolkit](https://www.research.
 |---|---|---|
 | [atlas/](atlas) | Copied from [Vraki Atlas](https://github.com/Deovandski/vraki-atlas). | Nothing here: a workflow copies it. The Atlas's own disclosure says who made what. |
 | [engine/](engine) | Deovandski's concept: Rust, the Atlas's pixel art look, a debug screen like Minecraft's. The colours follow Vraki Atlas's. | Designed and written by the AI, tests included. |
+| [sounds/](sounds) | Deovandski's wish for footsteps, Wingas, éguas and water. The sea, the rain and the fire are recordings by Carlvus, klangfabrik and Everard (CC0), and [sounds.json](sounds/sounds.json) has the source of each. | The other 29 are made by code that the AI wrote ([tools/sounds.ts](tools/sounds.ts)). No sound generator and no music. The AI also cut the recordings to pieces that go round. |
 | [src/](src) | Deovandski's website template and choices. | Designed and coded the layout, components, pages and the Settings menu. The site's own interface text is AI-written. |
 | [tools/](tools) | `i18n.ts` is a TypeScript port of [HusbandOutWorld's](https://github.com/Deovandski/HusbandOutWorld) `tools/i18n.py`. | Written by the AI. |
 | [public/icons/](public/icons) | Placeholders rendered from `public/icon.svg`. | Converted to app icons by the AI. Replace them with the project's own. |

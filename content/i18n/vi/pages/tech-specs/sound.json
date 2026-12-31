@@ -1,0 +1,106 @@
+{
+ "06c2ed316b12": {
+  "en": "Steps go by the ground: stone, earth, grass, sand, snow, boards or shallow water. They follow one’s own pace, and hooves follow the speed of their wagon.",
+  "t": "Tiếng bước chân tùy theo mặt đất: đá, đất, cỏ, cát, tuyết, ván gỗ hoặc nước nông. Chúng theo nhịp đi của mình, còn tiếng móng theo tốc độ của xe."
+ },
+ "091b00988257": {
+  "en": "Footsteps, Wingas, eguas and water",
+  "t": "Bước chân, Winga, egua và nước"
+ },
+ "0a682c8023bb": {
+  "en": "The page asks the engine what one hears",
+  "t": "Trang hỏi engine xem nghe thấy gì"
+ },
+ "2a1163272b97": {
+  "en": "Farther away is quieter and duller",
+  "t": "Càng xa càng nhỏ và càng đục"
+ },
+ "2dc18c4990d1": {
+  "en": "Vraki Wanderer · Sound",
+  "t": "Vraki Wanderer · Âm thanh"
+ },
+ "2e0e4871bdb8": {
+  "en": "crickets at night, no birds in the rain",
+  "t": "ban đêm có dế, trời mưa không có chim"
+ },
+ "38ab324b5772": {
+  "en": "The page fetches a sound when it is first heard",
+  "t": "Trang tải một âm thanh khi nó được nghe lần đầu"
+ },
+ "4773d5517e7c": {
+  "en": "Deovandski, 2026-12-31: “ensure I can get free commercial license. If we need to display license it's okay for me.”",
+  "t": "Deovandski, 2026-12-31: “Hãy bảo đảm tôi có được giấy phép thương mại miễn phí. Nếu cần hiển thị giấy phép thì với tôi cũng không sao.”"
+ },
+ "4ab13745d434": {
+  "en": "<code translate=\"no\">sounds/sounds.json</code>, until Vraki Atlas has a library of sounds",
+  "t": "<code translate=\"no\">sounds/sounds.json</code>, cho đến khi Vraki Atlas có thư viện âm thanh"
+ },
+ "4e42c813d59b": {
+  "en": "Birds that nobody sees call from the trees by day, and crickets chirp at night. Inside a house the street is quieter, and louder again while the door is open.",
+  "t": "Ban ngày, những con chim không ai thấy kêu từ trên cây, còn ban đêm có dế kêu. Trong nhà, tiếng đường phố nhỏ hơn, và lại to lên khi cửa mở."
+ },
+ "5a48965ada19": {
+  "en": "The engine looks at what is near",
+  "t": "Engine xem có gì ở gần"
+ },
+ "604475dfefde": {
+  "en": "Most of them are made in code",
+  "t": "Phần lớn được làm bằng mã"
+ },
+ "647c7933eae0": {
+  "en": "Whether the sound is on, and how loud",
+  "t": "Âm thanh có bật hay không, và to đến đâu"
+ },
+ "65f479a605e1": {
+  "en": "It comes from its side",
+  "t": "Nó đến từ đúng phía của nó"
+ },
+ "75a826b18a58": {
+  "en": "From a step to your ears",
+  "t": "Từ một bước chân đến tai bạn"
+ },
+ "7cd1c9a64095": {
+  "en": "Every sound, with its author",
+  "t": "Mọi âm thanh, kèm tên người làm"
+ },
+ "7f34b24ae4f6": {
+  "en": "The engine says what one hears, and most sounds are made in code",
+  "t": "Engine cho biết người ta nghe thấy gì, và phần lớn âm thanh được làm bằng mã"
+ },
+ "837870b1d1d0": {
+  "en": "Deovandski asked for them on 2026-12-31, with “Brazilian Amazon birds chirps like Bentivi”.",
+  "t": "Deovandski đã yêu cầu vào 2026-12-31, cùng với “tiếng chim vùng Amazon Brazil như Bentivi”."
+ },
+ "9f8e8c9fa247": {
+  "en": "Only sounds that are free to use, also commercially",
+  "t": "Chỉ dùng âm thanh miễn phí, kể cả cho mục đích thương mại"
+ },
+ "a682bd2e02b4": {
+  "en": "feet, wagons, Wingas, water, fires, doors",
+  "t": "bước chân, xe kéo, Winga, nước, lửa, cửa"
+ },
+ "c2c2e0a09174": {
+  "en": "The hour and the weather change it",
+  "t": "Giờ giấc và thời tiết làm nó thay đổi"
+ },
+ "c50c4fc0ff35": {
+  "en": "Tests that walk over each ground, stand at the fountain, and wait for night and rain",
+  "t": "Các bài kiểm tra đi trên từng loại mặt đất, đứng bên đài phun nước, và chờ đêm và mưa"
+ },
+ "c663ee2abc77": {
+  "en": "A browser plays nothing before somebody presses something. The press on “Walk” is enough.",
+  "t": "Trình duyệt không phát gì trước khi có người nhấn vào đâu đó. Nhấn “Đi dạo” là đủ."
+ },
+ "d02de8b29aa8": {
+  "en": "about 14 times a second",
+  "t": "khoảng 14 lần mỗi giây"
+ },
+ "d708a121f11c": {
+  "en": "Many bird recordings may not be used commercially. Rain, waves and fire are hard to make in code, so those three are recordings.",
+  "t": "Nhiều bản thu tiếng chim không được dùng cho mục đích thương mại. Mưa, sóng và lửa khó làm bằng mã, nên ba âm thanh đó là bản thu."
+ },
+ "e606a7a01c5c": {
+  "en": "The key L turns the sound off, and the menu has the volume.",
+  "t": "Phím L tắt âm thanh, còn âm lượng nằm trong menu."
+ }
+}

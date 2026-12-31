@@ -128,6 +128,28 @@ impl Wanderer {
         self.company = company;
     }
 
+    /// The nearest trader who is under way, for whoever listens.
+    pub(crate) fn trader_near(&self) -> Option<hear::Ride> {
+        /// Farther away one hears no wagon.
+        const FAR: f64 = 90.0;
+        let land = self.land.as_ref()?;
+        let at = self.on_the_land()?;
+        let far = |s: &Seen| (s.at[0] - at[0]).hypot(s.at[1] - at[1]);
+        let all = self.company.seen(land);
+        let all = all.filter(|(s, _)| !s.patrol && !s.rests && far(s) < FAR);
+        let (s, met) = all.min_by(|a, b| far(&a.0).total_cmp(&far(&b.0)))?;
+        // How far they get in the next second. The clock of the walk has a day in 24 minutes.
+        const SECOND: f64 = 1.0 / (24.0 * 60.0);
+        let next = land.seen(&met.going, self.company.date - met.behind + SECOND);
+        let seat = land.seat(&self.place())?;
+        Some(hear::Ride {
+            at: seat.own(s.at).map(|v| v as f32),
+            way: s.way.map(|v| v as f32),
+            pace: (next.gone - s.gone) as f32,
+            afloat: s.afloat,
+        })
+    }
+
     /// Is somebody right before the wagon that one rides on who goes the same way, and does somebody come the other way?
     pub(crate) fn before(&self, at: Spot, way: Spot) -> [bool; 2] {
         let Some(land) = &self.land else {

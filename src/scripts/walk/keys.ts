@@ -3,7 +3,7 @@
 // it is translated with everything else.
 
 export type Held = 'ahead' | 'back' | 'left' | 'right' | 'turnLeft' | 'turnRight' | 'run' | 'up' | 'down';
-export type Pressed = 'door' | 'winga' | 'menu' | 'map' | 'travel' | 'later' | 'season' | 'who' | 'report' | 'pictures' | 'keep' | 'over' | 'full' | 'debug' | 'keys' | 'ground' | 'painter' | 'compare';
+export type Pressed = 'door' | 'winga' | 'menu' | 'map' | 'travel' | 'later' | 'season' | 'who' | 'report' | 'pictures' | 'keep' | 'over' | 'sound' | 'full' | 'debug' | 'keys' | 'ground' | 'painter' | 'compare';
 
 export interface Line {
   /** The keys, as they are written on a keyboard, by the code a browser has for them. */
@@ -32,6 +32,7 @@ export const LINES: Line[] = [
   { keys: [['I', 'KeyI', 'who']], says: 'Who is that?' },
   { keys: [['R', 'KeyR', 'report']], says: 'Report what you see' },
   { keys: [['V', 'KeyV', 'pictures']], says: 'The novels’ pictures' },
+  { keys: [['L', 'KeyL', 'sound']], says: 'Sound on or off' },
   { keys: [['Enter', 'Enter', 'full']], says: 'Full screen' },
   { keys: [['F3', 'F3', 'debug']], says: 'Debug screen' },
   { keys: [['H', 'KeyH', 'keys']], says: 'Hide these keys' },

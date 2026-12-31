@@ -1,0 +1,106 @@
+{
+ "06c2ed316b12": {
+  "en": "Steps go by the ground: stone, earth, grass, sand, snow, boards or shallow water. They follow one’s own pace, and hooves follow the speed of their wagon.",
+  "t": "เสียงก้าวขึ้นอยู่กับพื้น ได้แก่ หิน ดิน หญ้า ทราย หิมะ แผ่นไม้ หรือน้ำตื้น เสียงก้าวไปตามจังหวะเดินของตนเอง และเสียงกีบไปตามความเร็วของเกวียน"
+ },
+ "091b00988257": {
+  "en": "Footsteps, Wingas, eguas and water",
+  "t": "เสียงฝีเท้า วิงกา เอกัว และน้ำ"
+ },
+ "0a682c8023bb": {
+  "en": "The page asks the engine what one hears",
+  "t": "หน้าเว็บถามเอนจินว่าได้ยินอะไร"
+ },
+ "2a1163272b97": {
+  "en": "Farther away is quieter and duller",
+  "t": "ยิ่งไกลยิ่งเบาและยิ่งทึบ"
+ },
+ "2dc18c4990d1": {
+  "en": "Vraki Wanderer · Sound",
+  "t": "Vraki Wanderer · เสียง"
+ },
+ "2e0e4871bdb8": {
+  "en": "crickets at night, no birds in the rain",
+  "t": "กลางคืนมีจิ้งหรีด ฝนตกไม่มีเสียงนก"
+ },
+ "38ab324b5772": {
+  "en": "The page fetches a sound when it is first heard",
+  "t": "หน้าเว็บดึงเสียงมาเมื่อได้ยินครั้งแรก"
+ },
+ "4773d5517e7c": {
+  "en": "Deovandski, 2026-12-31: “ensure I can get free commercial license. If we need to display license it's okay for me.”",
+  "t": "Deovandski, 2026-12-31: “ดูให้แน่ใจว่าผมได้สัญญาอนุญาตเชิงพาณิชย์แบบฟรี ถ้าต้องแสดงสัญญาอนุญาตก็ไม่เป็นไร”"
+ },
+ "4ab13745d434": {
+  "en": "<code translate=\"no\">sounds/sounds.json</code>, until Vraki Atlas has a library of sounds",
+  "t": "<code translate=\"no\">sounds/sounds.json</code> จนกว่า Vraki Atlas จะมีคลังเสียง"
+ },
+ "4e42c813d59b": {
+  "en": "Birds that nobody sees call from the trees by day, and crickets chirp at night. Inside a house the street is quieter, and louder again while the door is open.",
+  "t": "กลางวันมีนกที่ไม่มีใครเห็นร้องจากต้นไม้ และกลางคืนมีจิ้งหรีดร้อง ในบ้านเสียงถนนจะเบาลง และดังขึ้นอีกครั้งขณะที่ประตูเปิดอยู่"
+ },
+ "5a48965ada19": {
+  "en": "The engine looks at what is near",
+  "t": "เอนจินดูว่ามีอะไรอยู่ใกล้ๆ"
+ },
+ "604475dfefde": {
+  "en": "Most of them are made in code",
+  "t": "ส่วนใหญ่สร้างด้วยโค้ด"
+ },
+ "647c7933eae0": {
+  "en": "Whether the sound is on, and how loud",
+  "t": "เสียงเปิดอยู่หรือไม่ และดังแค่ไหน"
+ },
+ "65f479a605e1": {
+  "en": "It comes from its side",
+  "t": "เสียงมาจากด้านที่มันอยู่"
+ },
+ "75a826b18a58": {
+  "en": "From a step to your ears",
+  "t": "จากหนึ่งก้าวถึงหูของคุณ"
+ },
+ "7cd1c9a64095": {
+  "en": "Every sound, with its author",
+  "t": "ทุกเสียง พร้อมชื่อผู้สร้าง"
+ },
+ "7f34b24ae4f6": {
+  "en": "The engine says what one hears, and most sounds are made in code",
+  "t": "เอนจินบอกว่าได้ยินอะไร และเสียงส่วนใหญ่สร้างด้วยโค้ด"
+ },
+ "837870b1d1d0": {
+  "en": "Deovandski asked for them on 2026-12-31, with “Brazilian Amazon birds chirps like Bentivi”.",
+  "t": "Deovandski ขอไว้เมื่อ 2026-12-31 พร้อมกับ “เสียงนกแอมะซอนของบราซิลอย่างเบนจีวี”"
+ },
+ "9f8e8c9fa247": {
+  "en": "Only sounds that are free to use, also commercially",
+  "t": "เฉพาะเสียงที่ใช้ได้ฟรี รวมถึงในเชิงพาณิชย์"
+ },
+ "a682bd2e02b4": {
+  "en": "feet, wagons, Wingas, water, fires, doors",
+  "t": "เท้า เกวียน วิงกา น้ำ ไฟ ประตู"
+ },
+ "c2c2e0a09174": {
+  "en": "The hour and the weather change it",
+  "t": "เวลาและสภาพอากาศทำให้เปลี่ยนไป"
+ },
+ "c50c4fc0ff35": {
+  "en": "Tests that walk over each ground, stand at the fountain, and wait for night and rain",
+  "t": "การทดสอบที่เดินบนพื้นทุกแบบ ยืนข้างน้ำพุ และรอให้ถึงกลางคืนและฝนตก"
+ },
+ "c663ee2abc77": {
+  "en": "A browser plays nothing before somebody presses something. The press on “Walk” is enough.",
+  "t": "เบราว์เซอร์จะไม่เล่นเสียงใดก่อนที่จะมีคนกดอะไรสักอย่าง การกด “เดิน” ก็เพียงพอแล้ว"
+ },
+ "d02de8b29aa8": {
+  "en": "about 14 times a second",
+  "t": "ประมาณ 14 ครั้งต่อวินาที"
+ },
+ "d708a121f11c": {
+  "en": "Many bird recordings may not be used commercially. Rain, waves and fire are hard to make in code, so those three are recordings.",
+  "t": "เสียงนกที่บันทึกไว้จำนวนมากนำไปใช้เชิงพาณิชย์ไม่ได้ ส่วนฝน คลื่น และไฟสร้างด้วยโค้ดได้ยาก สามเสียงนี้จึงเป็นเสียงที่บันทึกไว้"
+ },
+ "e606a7a01c5c": {
+  "en": "The key L turns the sound off, and the menu has the volume.",
+  "t": "ปุ่ม L ปิดเสียง และระดับเสียงอยู่ในเมนู"
+ }
+}

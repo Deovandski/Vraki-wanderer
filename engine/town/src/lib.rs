@@ -55,6 +55,7 @@ mod raise;
 mod resort;
 mod rooms;
 mod roundies;
+mod routes;
 mod schools;
 mod sights;
 mod signs;
@@ -68,6 +69,7 @@ mod terraces;
 mod thing;
 mod told;
 mod trades;
+mod watched;
 mod wells;
 mod works;
 
@@ -110,4 +112,5 @@ pub use thing::{
     Bay, Building, Finish, Furniture, Lot, Roof, Source, SourceId, Sprite, Stand, Thing, Wall,
 };
 pub use told::{BETWEEN, Coat, Face, Fit, Hole, Inner, Leaf, Made, Part, Print};
+pub use watched::{Moment, Watched};
 pub use wells::{Step, Well};

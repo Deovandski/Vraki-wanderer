@@ -12,6 +12,7 @@ atlas ──▶ town ──▶ land ──▶ look ──▶ soft
                      └▶ walk ─┼────────┼──▶ web      (the browser)
                               └────────┴──▶ inspect  (the command line and CI)
 
+hear   sees `atlas` and `town`, and tells `web` what somebody hears
 roads  sees only `atlas`, and tells `inspect` how many days it is between places
 bind   makes the browser's file out of `web`
 ```
@@ -25,6 +26,7 @@ bind   makes the browser's file out of `web`
 | `soft` | Paints a scene on the processor | Browsers |
 | `walk` | Moves a walker over any `Land`, bumps into things, keeps the clock. `town.rs` makes a town one, and `open.rs` a town with the land around it | Pictures |
 | `roads` | Joins the Atlas's roads and lanes, and counts the days between any two places | Towns, pictures |
+| `hear` | Says what somebody hears at a spot: which sound, from which side, how loud and when | Colours, triangles, browsers |
 | `web` | WebGL 2, and what the page calls | |
 | `inspect` | Raises and checks every town, paints pictures of them, brings the Atlas's files in, packs them for the website | |
 | `bind` | Makes the JavaScript around the WebAssembly, with the very version of wasm-bindgen that `web` uses | |
@@ -124,7 +126,7 @@ One walks or flies out of a town, over the land and into the next one: [decision
 - **Rivers** (`rivers.rs`) are where the Atlas has the lane of a boat and its scenery has dry ground. They are as low as the sea, with a valley around them.
 - **Rides** ([decision 18](decisions/18-one-ride-over-land-and-water.md)) are in `trips.rs`: `Land::stations` has where a Shared Wagon waits, `Land::moor` the boats at the docks, and `Land::trips` every place that one can ride to from there. A `Trip` is one line over roads and lanes. `web/src/rides.rs` moves whoever sits on it, and `look/src/rides.rs` paints the wagon and the boat.
 
-- **Whom one meets** ([decision 19](decisions/19-the-atlass-dice-say-who-is-on-the-road.md)) is in `travellers.rs`. `Land::going` throws the Atlas's own dice for a day and gives everybody who is under way, and `Land::seen` says where one of them is at a moment. Traders go by wagon and by boat, and groups of guards patrol on foot. `web/src/company.rs` keeps those who are near: nobody comes or goes before one's eyes, and nobody jumps when a circle makes it a day later. A ride goes around whoever is slower, once nobody comes the other way.
+- **Whom one meets** ([decision 20](decisions/20-the-atlass-dice-say-who-is-on-the-road.md)) is in `travellers.rs`. `Land::going` throws the Atlas's own dice for a day and gives everybody who is under way, and `Land::seen` says where one of them is at a moment. Traders go by wagon and by boat, and groups of guards patrol on foot. `web/src/company.rs` keeps those who are near: nobody comes or goes before one's eyes, and nobody jumps when a circle makes it a day later. A ride goes around whoever is slower, once nobody comes the other way.
 
 ![A Shared Wagon before Forway, the road from its roof, two Shared Boats at Deltacross, and the river from one of them](pictures/rides.png)
 
@@ -168,7 +170,7 @@ What a landmark stands up as goes by the Atlas's drawing of it, then its kind, t
 
 `town/src/animals.rs` says where every animal is at a moment, and `look/src/animals.rs` builds it from a few boxes, so that one can walk around it. Like the people, none is stored. Their looks and sizes are the World Lore's (Fauna.md, with its drawings); how many there are and where they go is this engine's rule.
 
-- **Eguas** pull covered wagons through every street that is wide enough, on its right side. All wagons of a street go at one pace, so none drives into another. At night most are at home.
+- **Eguas** pull covered wagons through every street that is wide enough, on its right side, and turn at its end. All wagons of a street go at one pace, so none drives into another. At night most are at home.
 - **Wingas** fly over the roofs. Wingarest has the most, and Tolerideme's are pink and bigger.
 - **Woolies** graze at Gandew's Central Herd, a pasture with a fence and a barn. Beside the Central Farm's barn grow rows of Rakuja. No house of the city takes that ground (`Raising::kept`).
 
@@ -178,7 +180,7 @@ What a landmark stands up as goes by the Atlas's drawing of it, then its kind, t
 
 "Mostly Bruntos with humans coordinating with them" (City.md): `town/src/bruntos.rs` puts them there, and `look/src/bruntos.rs` builds one after the picture in the World Lore.
 
-- **In the streets** six of ten people have bonded with one, which walks beside them, and more are out on their own. They keep the same hours as the people (`Path::walker`).
+- **In the streets** six of ten people have bonded with one, which walks behind them, and more are out on their own. They keep the same hours as the people (`Path::walker`).
 - **The House of Bruntos** stands in a garden, with those that have no person yet. Beside it stands the statue of the one that taught people to plant Lonllows, 20 metres high and of wood. That it holds a young Lonllow is this engine's idea.
 - **Lonllows**, the palms with blue fruits, grow in the open country, and in a field beside each guild that harvests them.
 
@@ -463,9 +465,36 @@ N goes to the middle of the next season. To look at one season whatever the day 
 
 ![Spring, fall, winter and snow](pictures/seasons.png)
 
+## What one hears
+
+`hear::Ears` is asked about 14 times a second and answers in two kinds of lines. `on` is what goes on and on: the fountain, the sea, a wagon, the rain. `once` is what sounds within the next 160 ms: a step, a hoof, a bird. The page (`src/scripts/walk/sound.ts`) fetches a file when it is first heard, and mixes with the browser's own Web Audio. The crate knows no browser, so `inspect` tests it without one.
+
+- **From where it happens.** Each sound has a spot. It gets quieter with the distance (`near` and `far` in `sounds/sounds.json`), comes from its side, and loses its high notes far away and behind a shut door.
+- **Feet and hooves** go by the ground under them: stone, earth, grass, sand, snow, boards or shallow water (`around.rs`). One's own steps are those that `walk` counts, so they follow the pace. Hooves go by the speed of the wagon.
+- **Whoever rides** hears the Egua and the wheels of their own wagon, or the water along their boat (`ride.rs`), and no steps.
+- **Wingas** beat their wings where one sees them, and call "Quil!" as in volume 1.
+- **Birds that nobody sees** are the lines in `wild`: near which ground, from when to when, and how often. The bem-te-vi is one of them. Rain and snow silence them, and at night there are crickets.
+- **Nothing is thrown by the clock.** Which bird calls in which second goes by the name of the town and that second, as everything that moves here ([decision 4](decisions/04-names-not-dice.md)).
+
+All 32 files are 738 KB, and nobody loads one before hearing it. `npm run sounds` makes them again. L turns the sound off, and the menu has the volume.
+
+[Decision 19](decisions/19-what-one-hears.md) says why most of it is made in code.
+
 ## People and lamps
 
 Nobody in the street is stored. Everybody has a name (their street and a number), and `Town::people` works out from it and from the seconds gone by where they are, so the same second always finds the same people in the same places. Only those within 160 metres are worked out. Few are out at night. The painters get them as one more mesh, made anew for every picture (`Mesh::of_people`), and everything else stays in its squares.
+
+**Nobody jumps, and nobody disappears while one looks at them.** A street is a line with bends. Whoever keeps some metres to one side of it would jump at every bend, and vanish wherever a lamp or a wall stands in their way.
+
+- **Lines to go along.** `town/src/routes.rs` works out some for each street while the town is raised: around whatever stands there, and without a corner to jump over. Everybody in the street follows one of them. A group of guards changes sides on the way, before it turns back.
+- **Wagons drive a loop,** up the right side and back down the other, with a bow at each end that is as wide as the street allows.
+- **Animals walk behind their person,** on the same line.
+- **The hour.** `town/src/watched.rs` remembers whom one sees. When the evening comes, whoever is in the picture stays until one looks away, and nobody new appears in it.
+- **Close by.** A person is left out of the picture only within about a metre of the eye, where one would look into them, and a wagon only when one stands in it.
+
+`town/tests/streets.rs` watches the streets of five towns twenty times a second, and fails as soon as somebody is farther away than they can walk, or gone. In three minutes in Sanbi, the way it was before had 1,485 such moments.
+
+![The same street in Sanbi over five seconds: a wagon comes to its end, turns, and drives back](pictures/wagon-turns.png)
 
 How many there are, and the fost lamps along the streets of every city but Sanbi (`town/src/lamps.rs`), are this engine's own rules, and the debug screen says so of a lamp. In Freeish and New Freeish the lights are old Soul Wood trees with one of the Trunk People in each, as the World Lore says of Freeish.
 
@@ -548,7 +577,7 @@ With the debug screen open, **P** swaps the painter and **C** paints the same pi
 
 ## What it finds wrong
 
-`town::check` looks at every raised town: does a house stand in the water or on a street, does a named house have a side for its door, and can one walk to everything? `inspect/src/findings.rs` adds what only shows when the towns are laid side by side: a road that one map has and the other doesn't, or that leads to a place without a map. `inspect pack` writes it all to `findings.json`, and the [Findings page](https://wanderer.husbandoutworld.com/findings/) shows it with a link to each spot in the walk and to its line in the Atlas. The website is built again whenever the maps change, so the list is never older than they are.
+`town::check` looks at every raised town: does a house stand in the water or on a street, does a named house have a side for its door, and can one walk to everything? `inspect/src/findings.rs` adds what only shows when the towns are laid side by side: a road that one map has and the other doesn't, or that leads to a place without a map. Two things are left out, because the Atlas means them: a `lane` that only joins the road between two other towns, which those towns needn't name, and a land past the edge of the world map (`off_map`), which has no map of its own. `inspect pack` writes it all to `findings.json`, and the [Findings page](https://wanderer.husbandoutworld.com/findings/) shows it with a link to each spot in the walk and to its line in the Atlas. The website is built again whenever the maps change, so the list is never older than they are.
 
 The world map draws cliffs with a broad brush, and nobody can walk on one. Where a house stands on a cliff, `Raising::level_yards` makes the rock around it level. If that doesn't reach the walkable ground, it lays a path and the house goes on the list.
 

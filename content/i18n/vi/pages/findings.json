@@ -27,6 +27,10 @@
   "en": "The map has no metres, so the engine can’t tell how large the place is. One can’t walk there until it has some.",
   "t": "Bản đồ không ghi số mét, nên engine không biết nơi đó rộng bao nhiêu. Chưa thể đi bộ ở đó cho đến khi có tỷ lệ."
  },
+ "4ca9aad1a972": {
+  "en": "The first place has a road to the second, and the second has none back. A lane that only joins the road between two cities isn’t counted.",
+  "t": "Nơi thứ nhất có đường đến nơi thứ hai, còn nơi thứ hai không có đường quay lại. Một con ngõ chỉ nối vào đường giữa hai thành phố thì không tính."
+ },
  "59c26bbe923f": {
   "en": "Other houses or water are on all four sides, so the house stays shut.",
   "t": "Cả bốn mặt là nhà khác hoặc nước, nên ngôi nhà vẫn đóng."
@@ -58,10 +62,6 @@
  "908f29f23377": {
   "en": "The map puts the building where the water is. The walk leaves it there, so you can see it.",
   "t": "Bản đồ đặt tòa nhà ở chỗ có nước. Vraki Wanderer để nguyên nó ở đó để bạn nhìn thấy."
- },
- "99f9d2947371": {
-  "en": "The first place has a road to the second, and the second has none back. Many are lanes from a village to a city, so this may be just how you want it.",
-  "t": "Nơi thứ nhất có đường đến nơi thứ hai, còn nơi thứ hai không có đường quay lại. Nhiều đường là ngõ từ làng ra thành phố, nên có thể đó đúng là điều bạn muốn."
  },
  "a0f8abe6ab33": {
   "en": "The building stands on a cliff and no road, lane or stairs lead to it. The walk lays a small path of its own, so you can get there anyway.",

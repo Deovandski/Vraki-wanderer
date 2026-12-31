@@ -27,6 +27,10 @@
   "en": "The map has no metres, so the engine can’t tell how large the place is. One can’t walk there until it has some.",
   "t": "لا تذكر الخريطة الأمتار، فلا يعرف المحرّك حجم المكان. لا يمكن المشي هناك حتى يصبح له مقياس."
  },
+ "4ca9aad1a972": {
+  "en": "The first place has a road to the second, and the second has none back. A lane that only joins the road between two cities isn’t counted.",
+  "t": "للمكان الأول طريق إلى الثاني، وليس للثاني طريق عودة. ولا يُحسب الممر الذي يلتقي فقط بالطريق بين مدينتين."
+ },
  "59c26bbe923f": {
   "en": "Other houses or water are on all four sides, so the house stays shut.",
   "t": "تحيط به بيوت أخرى أو ماء من الجهات الأربع، فيبقى البيت مغلقًا."
@@ -58,10 +62,6 @@
  "908f29f23377": {
   "en": "The map puts the building where the water is. The walk leaves it there, so you can see it.",
   "t": "تضع الخريطة المبنى حيث يوجد الماء. تتركه الجولة هناك لكي تراه."
- },
- "99f9d2947371": {
-  "en": "The first place has a road to the second, and the second has none back. Many are lanes from a village to a city, so this may be just how you want it.",
-  "t": "للمكان الأول طريق إلى الثاني، وليس للثاني طريق عودة. كثير منها ممرات من قرية إلى مدينة، فقد يكون هذا ما تريده تمامًا."
  },
  "a0f8abe6ab33": {
   "en": "The building stands on a cliff and no road, lane or stairs lead to it. The walk lays a small path of its own, so you can get there anyway.",

@@ -3,12 +3,14 @@
 
 use crate::check::Raised;
 use serde_json::{Value, json};
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, HashMap, HashSet};
 use town::{Flaw, Town};
 
 /// One way out of a town.
 struct Way {
     id: String,
+    /// Does it only join a road between two other towns? They need not name every lane that comes to it.
+    joins: bool,
     leads: Vec<String>,
     line: u32,
 }
@@ -82,6 +84,7 @@ fn address((at, yaw): ([f32; 2], f32)) -> String {
 fn ways(town: &Town) -> Vec<Way> {
     let way = |e: &town::Mark| Way {
         id: e.id.clone(),
+        joins: e.kind == "lane",
         leads: e.leads.clone(),
         line: town.source(e.source).origin.line,
     };
@@ -89,8 +92,12 @@ fn ways(town: &Town) -> Vec<Way> {
 }
 
 /// Everything that is wrong, by kind, every kind in alphabetical order of the places. `names` has the names on the
-/// world map, for the places that no town's file has.
-pub fn all(towns: BTreeMap<String, Seen>, names: &HashMap<String, String>) -> Value {
+/// world map, for the places that no town's file has, and `past` is what lies past its edge.
+pub fn all(
+    towns: BTreeMap<String, Seen>,
+    names: &HashMap<String, String>,
+    past: &HashSet<String>,
+) -> Value {
     let mut out: BTreeMap<&str, Vec<Value>> = KINDS.iter().map(|k| (*k, vec![])).collect();
     let mut tell = |kind: &'static str, one: Value| {
         out.get_mut(kind).expect("every kind is in KINDS").push(one);
@@ -109,10 +116,10 @@ pub fn all(towns: BTreeMap<String, Seen>, names: &HashMap<String, String>) -> Va
         for way in ways {
             for to in &way.leads {
                 let kind = match towns.get(to) {
-                    None => "no-map",
+                    None if !past.contains(to) => "no-map",
                     Some(Seen {
                         ways: Some(back), ..
-                    }) if !back.iter().any(|w| w.leads.contains(id)) => "one-way",
+                    }) if !way.joins && !back.iter().any(|w| w.leads.contains(id)) => "one-way",
                     _ => continue,
                 };
                 tell(
@@ -135,6 +142,7 @@ mod tests {
     fn town(ways: &[(&str, &[&str])]) -> Seen {
         let way = |(id, leads): &(&str, &[&str])| Way {
             id: (*id).into(),
+            joins: id.starts_with("lane"),
             leads: leads.iter().map(|l| (*l).into()).collect(),
             line: 7,
         };
@@ -153,9 +161,16 @@ mod tests {
             ),
             ("b", town(&[("lane-1", &["a"])])),
             ("c", town(&[])),
+            // A lane that joins the road from a to b, and a road past the edge of the map.
+            ("d", town(&[("lane-2", &["a", "b"]), ("road-3", &["past"])])),
         ];
+        let past = HashSet::from(["past".to_string()]);
         let names = HashMap::from([("nowhere".to_string(), "Nowhere".to_string())]);
-        let all = all(towns.map(|(id, t)| (id.to_string(), t)).into(), &names);
+        let all = all(
+            towns.map(|(id, t)| (id.to_string(), t)).into(),
+            &names,
+            &past,
+        );
         let places = |kind: &str| -> Vec<String> {
             let list = all[kind].as_array().unwrap().iter();
             list.map(|f| format!("{} {}", f["place"], f["to"]).replace('"', ""))

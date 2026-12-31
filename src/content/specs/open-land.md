@@ -20,7 +20,7 @@ why:
   - { what: "An open world", because: "Deovandski, 2026-12-30: “make this truly open world and we allow people to travel between places”." }
   - { what: "Made piece by piece, and not stored", because: "One large file of the land would be tens of megabytes. A piece takes about a thousandth of a second, so it can be made when somebody comes near and forgotten afterwards." }
   - { what: "Much smaller than in the novels", because: "Deovandski chose the scale of Sanbi’s streets for the land. From Forway to Sanbi it is two hours on foot. The clock still counts the days of the Atlas." }
-decisions: [6, 7, 16, 17, 18, 19]
+decisions: [6, 7, 16, 17, 18, 20]
 see: { page: "walk/#fork-point", name: "Fork-point, with a road out of town" }
 ---
 

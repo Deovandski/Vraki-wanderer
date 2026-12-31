@@ -14,7 +14,7 @@ chart:
 sheet:
   reads: "Which houses the Atlas names, and the inside views of the great buildings"
   checked: "Tests open every door, walk to the counter and out again, and climb every flight of stairs"
-  code: ["engine/town/src/doors.rs", "engine/town/src/rooms.rs", "engine/town/src/insides.rs", "engine/look/src/doors.rs", "engine/town/tests/doors.rs", "engine/town/tests/rooms.rs"]
+  code: ["engine/town/src/doors.rs", "engine/town/src/rooms.rs", "engine/town/src/insides.rs", "engine/look/src/doors.rs", "engine/look/src/doorways.rs", "engine/town/tests/doors.rs", "engine/town/tests/rooms.rs"]
 why:
   - { what: "Doors before the open land", because: "Deovandski asked on 2026-12-30 how to “allow people to travel between places and go open doors and stuff like that”, and said yes to doors first." }
   - { what: "A real hole in the wall", because: "The room already lies where its house stands, and is as large. So one can see in, and there is no jump from the street into the room." }
@@ -28,3 +28,5 @@ Every house that the Atlas names has a room. What stands in it goes by the kind 
 While a door is shut, it is a wall, and only one side is painted. That costs nothing extra. While it is open, both sides are painted, the street in daylight and the room in the light of its lamps. Rain and snow stay outside.
 
 The castles, the palace and the embassies are larger inside than a hole in a wall can show. Whoever opens one of their front doors stands behind it at once.
+
+Before every near door there is an icon that says whether one can go in: an open door with an arrow, or the same one with a red X.

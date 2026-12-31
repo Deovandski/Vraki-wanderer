@@ -18,10 +18,10 @@ export const THEME_COLOR = '#07090a';
  *  src/scripts/settings.ts both read it. */
 export const STORAGE_KEY = 'Vraki-wanderer-site';
 
-/** The base path without a trailing slash: "/Vraki-wanderer", or "" at a domain root. */
+/** The base path without a trailing slash: "" at a domain root (wanderer.husbandoutworld.com), or "/<repo>" on github.io. */
 export const BASE = (config.base || '').replace(/\/$/, '');
 
-/** A link inside the site: url('walk/') -> "/Vraki-wanderer/walk/". tools/i18n.ts moves these into each language. */
+/** A link inside the site: url('walk/') -> "/walk/". tools/i18n.ts moves these into each language. */
 export function url(path = ''): string {
   return `${BASE}/${path.replace(/^\//, '')}`;
 }

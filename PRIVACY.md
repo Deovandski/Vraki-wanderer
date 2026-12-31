@@ -2,7 +2,7 @@
 
 ## The website
 
-The website at https://deovandski.github.io/Vraki-wanderer/ has no cookies, no analytics and no ads. Everything on it runs in your browser; nothing you type is sent anywhere. The site is hosted on GitHub Pages, so [GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement) sees your IP address when it sends you the page.
+The website at https://wanderer.husbandoutworld.com/ has no cookies, no analytics and no ads. Everything on it runs in your browser; nothing you type is sent anywhere. The site is hosted on GitHub Pages, so [GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement) sees your IP address when it sends you the page.
 
 The Settings menu (the gear, top right) saves your Language and Text size choices in your browser's local storage, under the key `Vraki-wanderer-site`, so they are remembered next time. The walk saves three more there: whether you turned its debug screen off, whether you hid its list of keys, and the spots that you keep for the novels' pictures. They never leave your device, unless you send the spots to GitHub yourself (below); clearing the site's data removes them.
 

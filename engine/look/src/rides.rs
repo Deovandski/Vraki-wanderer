@@ -38,6 +38,19 @@ impl Mesh {
         self.higher(mesh, c.at[1]);
     }
 
+    /// Adds a trader who is on the way: with a wagon and an Egua, or by boat.
+    pub fn trader(&mut self, c: &Coach) {
+        let own = Own::facing([c.at[0], c.at[2]], c.way);
+        let mut mesh = Mesh::default();
+        if c.afloat {
+            mesh.shared_boat(&own, Some(c.step));
+        } else {
+            mesh.wagon(&own, c.step);
+            mesh.egua(&own, Some(c.step), true);
+        }
+        self.higher(mesh, c.at[1]);
+    }
+
     /// Its body is behind the middle, and its team in front of it.
     pub(crate) fn shared_wagon(&mut self, own: &Own, step: Option<f32>) {
         const HALF: f32 = 1.12;

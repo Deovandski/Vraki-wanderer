@@ -120,6 +120,25 @@ impl Sky {
         })
     }
 
+    /// When the sun comes up over a spot and when it goes down, in days after midnight.
+    pub fn light(&self, day: f64, at: Point) -> [f64; 2] {
+        let noon = day.floor() + 0.5 - (at[0] - self.noon) * self.across / 360.0;
+        let up = |day: f64| self.over(day, at).sun.height > 0.0;
+        // Between midnight and noon it comes up once, if it does at all.
+        [-0.5, 0.5].map(|half| {
+            let (mut dark, mut bright) = (noon + half, noon);
+            for _ in 0..12 {
+                let middle = (dark + bright) / 2.0;
+                if up(middle) {
+                    bright = middle;
+                } else {
+                    dark = middle;
+                }
+            }
+            bright - day.floor()
+        })
+    }
+
     /// The sky over a spot of the world map.
     pub fn over(&self, day: f64, [x, y]: Point) -> Heavens {
         let of = day.rem_euclid(YEAR);

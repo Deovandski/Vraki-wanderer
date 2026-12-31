@@ -19,6 +19,7 @@ mod relief;
 mod rivers;
 mod site;
 mod stops;
+mod travellers;
 mod trips;
 mod ways;
 
@@ -28,6 +29,7 @@ pub use piece::{GRID, KINDS, PIECE, Piece};
 pub use rivers::River;
 pub use site::{Edge, Gate, Seat, Site};
 pub use stops::{Board, Built, Goal, Stop, goals};
+pub use travellers::{Going, Route, Seen};
 pub use trips::{Station, Trip};
 pub use ways::{Circle, Link, Way};
 
@@ -57,6 +59,9 @@ pub struct Outline {
     /// Where the roads that leave each circle lead.
     #[serde(default)]
     pub goals: std::collections::BTreeMap<u32, Vec<Goal>>,
+    /// Where the traders and the patrols go.
+    #[serde(default)]
+    pub routes: Vec<Route>,
     /// What was found out about the roads and the rivers before.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub laid: Option<Laid>,
@@ -75,6 +80,8 @@ pub struct Land {
     built: Vec<Built>,
     /// The Shared Boats at the docks.
     moored: Vec<(Station, Spot, Spot)>,
+    /// Where the traders and the patrols go.
+    routes: Vec<travellers::Laid>,
     relief: Relief,
     /// How wide and how high the map is.
     size: Spot,
@@ -100,6 +107,7 @@ impl Land {
             stops: vec![],
             built: vec![],
             moored: vec![],
+            routes: vec![],
             relief,
             size: scenery.reach().map(|v| v * SCALE),
             edges: Drift::new("land/edges"),
@@ -123,6 +131,7 @@ impl Land {
         }
         land.built = land.build(scenery, outline.goals);
         land.moored = land.moor();
+        land.routes = land.routes(outline.routes);
         land
     }
 

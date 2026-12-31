@@ -137,6 +137,42 @@ pub(crate) fn posted(
 }
 
 impl Town {
+    /// A group of guards out on the road, by the name of its patrol: those who come by here on their rounds, or else the
+    /// town's own.
+    pub fn on_patrol(&self, name: &str) -> Vec<Build> {
+        let own = || self.folk.watches.iter().find(|w| !only_embassy(w));
+        let Some(watch) = self.folk.rounds.first().map(|(w, _)| w).or_else(own) else {
+            return vec![];
+        };
+        group(&self.folk, watch, &mut Dice::new(name))
+    }
+
+    /// Where each of them goes, when their first row is at a spot and has gone so far.
+    pub fn group(&self, all: &[Build], at: V2, way: V2, gone: f32, stays: bool) -> Vec<Person> {
+        let one = |(k, build): (usize, &Build)| {
+            let last = k + 1 == all.len() && k % 2 == 0;
+            let side = match k % 2 {
+                _ if last => 0.0,
+                0 => -BESIDE / 2.0,
+                _ => BESIDE / 2.0,
+            };
+            let back = (k / 2) as f32 * ROW;
+            let gone = gone + back;
+            Person {
+                at: [
+                    at[0] - way[0] * back - way[1] * side,
+                    at[1] - way[1] * back + way[0] * side,
+                ],
+                way,
+                look: 0,
+                step: !stays && Person::foot(gone),
+                stays,
+                build: if stays { *build } else { build.gone(gone) },
+            }
+        };
+        all.iter().enumerate().map(one).collect()
+    }
+
     /// The patrols from elsewhere that are here at an hour of [`Town::today`]: "you can see sometimes guards of the kingdom
     /// outside the main kingdom city as well, usually a group patrolling about" (Deovandski, 2026-12-30).
     fn rounds(&self, hour: f32) -> Vec<Patrol> {

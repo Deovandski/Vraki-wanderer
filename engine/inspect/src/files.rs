@@ -2,11 +2,11 @@
 
 use crate::check;
 use atlas::{
-    Calendar, Creatures, End, Faces, Folk, Ground, Houses, Index, Layout, Listed, Look, Looks,
-    MapPlace, Model, Paths, Roster, Rows, Scenery, Seasons, Shops, Sides, Sky, Things, TravelRules,
-    View, Weathers, Word, WorldMap, Zones,
+    Calendar, Creatures, End, Faces, Folk, Ground, Houses, Index, Layout, Life, Listed, Look,
+    Looks, MapPlace, Model, Paths, Roster, Rows, Scenery, Seasons, Shops, Sides, Sky, Things,
+    TravelRules, View, Weathers, Word, WorldMap, Zones,
 };
-use land::{Circle, Land, Link, Outline, Site, Stop};
+use land::{Circle, Land, Link, Outline, Route, Site, Stop};
 use look::Bodies;
 use std::collections::{BTreeMap, HashMap};
 use std::fs;
@@ -278,12 +278,72 @@ impl Files {
             circles: circles.collect(),
             stops,
             laid: None,
+            routes: self.routes(&world)?,
         };
         let land = Land::new(outline.clone(), &self.ground()?, &self.country.scenery);
         outline.links = land.courses(&self.country.scenery, &outline.links);
         let land = Land::new(outline.clone(), &self.ground()?, &self.country.scenery);
         outline.laid = Some(land.laid(&self.country.scenery));
         Ok(outline)
+    }
+
+    /// Where the traders go, by the Atlas's rules and with its names, and the patrols of the guards.
+    fn routes(&self, world: &WorldMap) -> Result<Vec<Route>, String> {
+        /// How often a group of guards is out between two circles: on a main road, and on another one.
+        const PATROLS: [f64; 2] = [0.35, 0.12];
+        let file = "life/life.json";
+        let trader = Life::read(file, &self.text(file)?).map_err(|e| e.0)?.trader;
+        let fares = self.travel_rules()?.fares;
+        let main = |a: &str, b: &str| {
+            let two = |[p, q]: &[String; 2]| p == a && q == b || p == b && q == a;
+            fares.main_roads.iter().any(two)
+        };
+        let mut all = vec![];
+        for (n, road) in world.routes.iter().chain(&world.lanes).enumerate() {
+            let ends = [&road.from, &road.to];
+            if ends.iter().any(|e| trader.never_to.contains(e)) {
+                continue;
+            }
+            let chance = if ends.iter().any(|e| **e == "cruro") {
+                trader.cruro
+            } else if main(&road.from, &road.to) {
+                trader.main
+            } else {
+                trader.other
+            };
+            let circles = road.ids.iter().map(|id| End::Circle(*id));
+            let mut over = vec![End::Place(road.from.clone())];
+            over.extend(circles);
+            over.push(End::Place(road.to.clone()));
+            for (a, b) in [(&road.from, &road.to), (&road.to, &road.from)] {
+                all.push(Route {
+                    name: format!("trader {n} {a} {b}"),
+                    over: over.clone(),
+                    chance,
+                    leaves: trader.leaves,
+                    patrol: false,
+                });
+                over.reverse();
+            }
+        }
+        // They keep to the land, where people travel.
+        let paths = self.paths()?;
+        let land = |p: &&atlas::Path| p.on == "land" && p.who.iter().any(|w| w == "shared");
+        all.extend(paths.paths.iter().filter(land).map(|p| {
+            let main = fares.of(p) == fares.main;
+            let name = |e: &End| match e {
+                End::Circle(n) => n.to_string(),
+                End::Place(id) => id.clone(),
+            };
+            Route {
+                name: format!("patrol {}~{}", name(&p.a), name(&p.b)),
+                over: vec![p.a.clone(), p.b.clone()],
+                chance: PATROLS[usize::from(!main)],
+                leaves: trader.leaves,
+                patrol: true,
+            }
+        }));
+        Ok(all)
     }
 
     /// The same for a test.

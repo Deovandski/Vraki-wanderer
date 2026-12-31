@@ -15,6 +15,9 @@ pub fn screen(w: &Wanderer) -> String {
     };
     let town = &scene.town;
     let camera = w.camera();
+    let feet = w.walker.at.map(|v| v as f32);
+    let floor = town.room_at(feet);
+    let storey = floor.map_or(0.0, |n| town.storey(n));
     let [x, z] = town.really_at(w.walker.at);
     let map = w
         .on_the_world_map()
@@ -42,7 +45,7 @@ pub fn screen(w: &Wanderer) -> String {
         ),
         ("position", {
             let up = w.riding().map_or_else(
-                || town.height(w.walker.at.map(|v| v as f32)) + w.walker.up as f32,
+                || town.height(feet) + storey + w.walker.up as f32,
                 |on| on[1],
             );
             let up = w.walker.flight.map_or(up, |f| f.height as f32);
@@ -54,6 +57,23 @@ pub fn screen(w: &Wanderer) -> String {
             format!("{x:.1} east, {z:.1} south{up}")
         }),
     ];
+    if let Some(room) = floor.map(|n| &town.rooms[n]) {
+        let name = Some(&room.name).filter(|name| !name.is_empty());
+        let name = name.map_or(String::new(), |name| format!(" ({name})"));
+        let up = w.walker.up;
+        left.push((
+            "floor",
+            format!(
+                "{}{name}, {storey:.1} m up, feet {up:.2} m over it",
+                room.id
+            ),
+        ));
+        // The floor's own plan, in the units that the Atlas's files have.
+        if let Some(pin) = town.pin(w.walker.at).filter(|pin| pin.view != town.id) {
+            let [x, y] = pin.at;
+            left.push(("on the plan", format!("{x:.1}, {y:.1} of {}", pin.view)));
+        }
+    }
     left.extend(w.told_of_the_land());
     left.extend([
         ("in the layout", format!("{:.2}, {:.2}", unit[0], unit[1])),
@@ -77,7 +97,7 @@ pub fn screen(w: &Wanderer) -> String {
             "ground",
             if w.flies() {
                 format!("{}, far below", kind.name())
-            } else if town.room_at(w.walker.at.map(|v| v as f32)).is_some() {
+            } else if floor.is_some() {
                 "a floor".into()
             } else {
                 format!("{}, a cell of {:.2} m", kind.name(), town.ground.cell)

@@ -27,6 +27,10 @@
   "en": "The map has no metres, so the engine can’t tell how large the place is. One can’t walk there until it has some.",
   "t": "地図にメートルの記載がないため、エンジンにはその場所の大きさがわかりません。縮尺が決まるまで、そこは歩けません。"
  },
+ "4ca9aad1a972": {
+  "en": "The first place has a road to the second, and the second has none back. A lane that only joins the road between two cities isn’t counted.",
+  "t": "一つ目の場所には二つ目への道がありますが、二つ目には戻る道がありません。二つの都市を結ぶ道に合流するだけの小道は数えません。"
+ },
  "59c26bbe923f": {
   "en": "Other houses or water are on all four sides, so the house stays shut.",
   "t": "四方がほかの家か水なので、この家は閉まったままです。"
@@ -58,10 +62,6 @@
  "908f29f23377": {
   "en": "The map puts the building where the water is. The walk leaves it there, so you can see it.",
   "t": "地図では、水のある場所に建物が置かれています。見てわかるように、散歩ではそのままにしてあります。"
- },
- "99f9d2947371": {
-  "en": "The first place has a road to the second, and the second has none back. Many are lanes from a village to a city, so this may be just how you want it.",
-  "t": "一つ目の場所には二つ目への道がありますが、二つ目には戻る道がありません。多くは村から都市への小道なので、これで意図どおりかもしれません。"
  },
  "a0f8abe6ab33": {
   "en": "The building stands on a cliff and no road, lane or stairs lead to it. The walk lays a small path of its own, so you can get there anyway.",

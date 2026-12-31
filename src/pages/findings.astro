@@ -61,7 +61,7 @@ const total = Object.values(found).reduce((n, list) => n + list.length, 0);
 
   <section class="finding" id="one-way" hidden={of('one-way').length === 0}>
     <h2>Roads that only one map has</h2>
-    <p class="lede">The first place has a road to the second, and the second has none back. Many are lanes from a village to a city, so this may be just how you want it.</p>
+    <p class="lede">The first place has a road to the second, and the second has none back. A lane that only joins the road between two cities isn’t counted.</p>
     <details>
       <summary>Show them all</summary>
       <ul class="found" translate="no">

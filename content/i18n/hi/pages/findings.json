@@ -27,6 +27,10 @@
   "en": "The map has no metres, so the engine can’t tell how large the place is. One can’t walk there until it has some.",
   "t": "नक़्शे में मीटर नहीं हैं, इसलिए इंजन नहीं जान सकता कि जगह कितनी बड़ी है। जब तक पैमाना न हो, वहाँ चला नहीं जा सकता।"
  },
+ "4ca9aad1a972": {
+  "en": "The first place has a road to the second, and the second has none back. A lane that only joins the road between two cities isn’t counted.",
+  "t": "पहली जगह से दूसरी तक सड़क है, और दूसरी से वापस कोई नहीं। जो गली सिर्फ़ दो शहरों के बीच की सड़क से मिलती है, वह नहीं गिनी जाती।"
+ },
  "59c26bbe923f": {
   "en": "Other houses or water are on all four sides, so the house stays shut.",
   "t": "चारों तरफ़ दूसरे घर या पानी हैं, इसलिए घर बंद रहता है।"
@@ -58,10 +62,6 @@
  "908f29f23377": {
   "en": "The map puts the building where the water is. The walk leaves it there, so you can see it.",
   "t": "नक़्शा इमारत को वहाँ रखता है जहाँ पानी है। सैर उसे वहीं छोड़ देती है, ताकि आप उसे देख सकें।"
- },
- "99f9d2947371": {
-  "en": "The first place has a road to the second, and the second has none back. Many are lanes from a village to a city, so this may be just how you want it.",
-  "t": "पहली जगह से दूसरी तक सड़क है, और दूसरी से वापस कोई नहीं। इनमें से कई गाँव से शहर जाने वाली गलियाँ हैं, इसलिए हो सकता है कि आप ऐसा ही चाहते हों।"
  },
  "a0f8abe6ab33": {
   "en": "The building stands on a cliff and no road, lane or stairs lead to it. The walk lays a small path of its own, so you can get there anyway.",

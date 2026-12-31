@@ -22,6 +22,9 @@ pub struct MapPlace {
     pub x: f64,
     /// Map pixels from the north edge.
     pub y: f64,
+    /// Which way it lies, for a land past the edge of the map.
+    #[serde(default)]
+    pub off_map: Option<String>,
 }
 
 /// A circle on a road: a stop, or the end of a day's stage.
@@ -83,6 +86,12 @@ impl WorldMap {
     pub fn names(&self) -> std::collections::HashMap<String, String> {
         let named = |p: &MapPlace| Some((p.id.clone(), p.name.clone()?));
         self.places.iter().filter_map(named).collect()
+    }
+
+    /// The ids of the lands past the edge of the map. They have no map of their own, and nobody expects one.
+    pub fn off_the_map(&self) -> std::collections::HashSet<String> {
+        let past = self.places.iter().filter(|p| p.off_map.is_some());
+        past.map(|p| p.id.clone()).collect()
     }
 
     /// A town, or a village with or without a name, by its id.

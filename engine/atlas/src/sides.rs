@@ -222,7 +222,7 @@ impl Sides {
         self.measures.iter().find_map(|m| {
             let [a, b] = m.spans.get(view)?;
             let long = (b[0] - a[0]).hypot(b[1] - a[1]);
-            (long > 0.0 && m.metres > 0.0).then(|| m.metres / long)
+            (long > 0.0 && m.metres > 0.0).then_some(m.metres / long)
         })
     }
 

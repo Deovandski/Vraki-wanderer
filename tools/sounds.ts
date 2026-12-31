@@ -147,8 +147,41 @@ const after = (...parts: [Wave, number][]): Wave => {
   for (const [x, at] of parts) put(out, x, at);
   return out;
 };
+/** A tyrant flycatcher's note. Its double is louder than the tone itself, which is what makes it sound like that bird. */
+function note(long: number, pitch: number[], strength: number[], d: Dice, harsh: number): Wave {
+  let [phase, shake] = [0, 0];
+  // Its voice breaks up into noise around that double, the more the harsher it is.
+  const hiss = band(noise(long, d), (t) => 2 * along(pitch, t / long), 1.6);
+  return fill(long, (t, i) => {
+    const x = t / long;
+    shake = shake * 0.97 + (d.roll() - 0.5) * 0.03;
+    phase += (along(pitch, x) * (1 + harsh * shake * 0.8)) / RATE;
+    const p = TAU * phase, rasp = 1 - harsh * (0.5 + 0.5 * Math.sin(TAU * 165 * t));
+    const tones = 0.2 * Math.sin(p) + Math.sin(2 * p) + 0.22 * Math.sin(3 * p) + 0.12 * Math.sin(4 * p) + 0.04 * Math.sin(5 * p);
+    return (tones * rasp + harsh * 3 * hiss[i]) * along(strength, x);
+  });
+}
+/** What houses and trees give back of a sound, dying away within a quarter of a second. */
+function outdoors(x: Wave, d: Dice, much: number): Wave {
+  const out = new Float64Array(x.length + Math.round(0.3 * RATE));
+  put(out, x, 0);
+  const back = under(x, 5000);
+  for (let n = 0; n < 90; n++) { const at = 0.008 + 0.28 * d.roll() ** 1.5; put(out, back, at, (d.roll() * 2 - 1) * much * Math.exp(-at / 0.09)); }
+  return out;
+}
 // None is higher than it has to be: the first ones were too much for Deovandski (2026-12-31).
 const BIRDS: Record<string, (d: Dice) => Wave> = {
+  // Bem, te, vi: the great kiskadee says its name. Its pitch and its rhythm were measured in recordings of several birds:
+  // a harsh first note, a short one that falls, and a long one that rises and falls and is the loudest.
+  'bem-te-vi': (d) => {
+    const f = d.between(0.95, 1.05), of = (...hz: number[]): number[] => hz.map((v) => v * f);
+    const call = after(
+      [times(note(d.between(0.12, 0.15), of(1880, 2160, 2200, 2050), [0, 1, 0.85, 0.6, 0], d, 0.45), 0.72), 0],
+      [times(note(0.12, of(1830, 1700, 1380, 1200), [0, 1, 0.75, 0.4, 0], d, 0.2), 0.7), d.between(0.19, 0.21)],
+      [note(d.between(0.3, 0.35), of(1480, 1900, 2030, 2000, 1800, 1560), [0, 0.7, 1, 0.95, 0.6, 0.3, 0], d, 0.1), d.between(0.4, 0.44)],
+    );
+    return outdoors(call, d, 0.14);
+  },
   // A thrush in a tree: a few round tones, each time others.
   song: (d) => { const parts: [Wave, number][] = []; let at = 0; for (let n = 0; n < 4 + Math.floor(d.roll() * 3); n++) { const long = d.between(0.13, 0.28), f = d.between(1700, 2900); parts.push([whistle(long, [f, f * d.between(0.86, 1.2), f * d.between(0.8, 1.15)], [0, 1, 0.8, 0], d, 0.06), at]); at += long + d.between(0.03, 0.11); } return after(...parts); },
   chirp: (d) => { const f = d.between(2500, 3400), n = 2 + Math.floor(d.roll() * 4), step = d.between(0.075, 0.12); return after(...Array.from({ length: n }, (_, i): [Wave, number] => [whistle(0.055, [f * 1.18, f, f * 0.84], [0, 1, 0], d, 0.05), i * step])); },
@@ -198,7 +231,7 @@ const thunder = (d: Dice): Wave => {
 const TAKES: Record<string, [many: number, make: (d: Dice) => Wave]> = {
   ...Object.fromEntries(Object.entries(STEPS).map(([k, f]) => [`step-${k}`, [5, f] as [number, (d: Dice) => Wave]])),
   ...Object.fromEntries(Object.entries(HOOVES).map(([k, f]) => [`hoof-${k}`, [6, f] as [number, (d: Dice) => Wave]])),
-  'bird-song': [5, BIRDS.song], 'bird-chirp': [5, BIRDS.chirp],
+  'bem-te-vi': [4, BIRDS['bem-te-vi']], 'bird-song': [5, BIRDS.song], 'bird-chirp': [5, BIRDS.chirp],
   'winga-flap': [3, flap(0.17, 520)], 'big-winga-flap': [3, flap(0.42, 210)],
   'wagon-creak': [4, (d) => creak(d.between(0.35, 0.7), [38, 75, 120, 60], [430, 890, 1500], d)],
   'door-open': [2, (d) => creak(0.75, [30, 70, 95, 160, 110], [620, 1180, 2100], d)],
@@ -268,8 +301,6 @@ function strength(x: Wave): Wave {
   // It lags behind by what the filter takes, so it looks that much ahead.
   return mean.map((_, i) => mean[Math.min(mean.length - 1, i + Math.round(0.02 * RATE))] / top);
 }
-/** What is between the cries becomes quieter still. */
-const calm = (x: Wave): Wave => { const much = strength(x); return x.map((v, i) => v * Math.min(1, (much[i] / 0.16) ** 0.9)); };
 /** From where it begins to where it has died away. */
 function tight(x: Wave): Wave {
   const much = strength(x);
@@ -279,8 +310,6 @@ function tight(x: Wave): Wave {
   return x.slice(from, to);
 }
 const CUTS: Record<string, (all: Wave[]) => Wave | Wave[]> = {
-  // Bem, te, vi: one bird in Colombia, twice. Insects sing over it from 4800 hertz on.
-  'bem-te-vi': ([x]) => { const bird = calm(only(x, 1500, 4780)); return [piece(bird, 0.3, 1.38, 0.02, 0.15), piece(bird, 3.24, 4.3, 0.02, 0.15)]; },
   // Short cries of macaws. A Winga is larger, so they are a little slower and deeper, and its mouth makes "Quil!" of them:
   // a click, then from u to i, and it closes on the l.
   'winga-quil': (all) => all.map((x, n) => {

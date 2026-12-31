@@ -753,9 +753,10 @@ fn raise(
                 let things = country.things.get(&s.id);
                 let told = things.map_or(&[][..], |t| &t.told);
                 plan(&mut storey, sides, s, up, down, told);
-                for p in furniture::on(things, &s.id) {
+                let all = furniture::on(things, &s.id);
+                for p in &all {
                     let chart = storey.chart.as_ref();
-                    if let Some(t) = chart.and_then(|c| furniture::piece(r, p, c, &name)) {
+                    if let Some(t) = chart.and_then(|c| furniture::piece(r, p, &all, c, &name)) {
                         storey.things.push(t);
                     }
                 }

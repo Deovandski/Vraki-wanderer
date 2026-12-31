@@ -21,6 +21,7 @@ mod line;
 mod mesh;
 mod monuments;
 mod mountain;
+mod novels;
 pub mod palette;
 mod pick;
 mod pieces;

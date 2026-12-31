@@ -6,34 +6,35 @@
 
 use crate::Layer;
 use crate::mesh::{Mesh, Own};
+use crate::novels;
 use atlas::Colour;
 use town::{Furniture, FurnitureKind as Kind, Piece, Thing};
 
 /// The light of a fost stone (`models/houses.json`), and that of a fire.
-const FOST: [u8; 3] = [0xf4, 0xfb, 0xff];
-const EMBERS: [u8; 3] = [0xf2, 0x8c, 0x38];
-const DARK: [u8; 3] = [0x2a, 0x26, 0x2e];
-const WHITE: [u8; 3] = [0xe8, 0xec, 0xec];
-const METAL: [u8; 3] = [0x8b, 0x95, 0xa3];
-const WOOD: [u8; 3] = [0x7a, 0x4a, 0x2c];
+pub(crate) const FOST: [u8; 3] = [0xf4, 0xfb, 0xff];
+pub(crate) const EMBERS: [u8; 3] = [0xf2, 0x8c, 0x38];
+pub(crate) const DARK: [u8; 3] = [0x2a, 0x26, 0x2e];
+pub(crate) const WHITE: [u8; 3] = [0xe8, 0xec, 0xec];
+pub(crate) const METAL: [u8; 3] = [0x8b, 0x95, 0xa3];
+pub(crate) const WOOD: [u8; 3] = [0x7a, 0x4a, 0x2c];
 
 /// A colour, darker or lighter.
-fn by(colour: [u8; 3], much: f32) -> [u8; 3] {
+pub(crate) fn by(colour: [u8; 3], much: f32) -> [u8; 3] {
     colour.map(|v| (f32::from(v) * much).clamp(0.0, 255.0) as u8)
 }
 
 /// Builds one piece from blocks: the middle, half of the size, and from where to where it goes up.
-struct Bench<'a> {
+pub(crate) struct Bench<'a> {
     mesh: &'a mut Mesh,
     own: Own,
 }
 
 impl Bench<'_> {
-    fn block(&mut self, m: [f32; 2], half: [f32; 2], up: [f32; 2], colour: [u8; 3]) {
+    pub(crate) fn block(&mut self, m: [f32; 2], half: [f32; 2], up: [f32; 2], colour: [u8; 3]) {
         self.of(Layer::Grain, m, half, up, colour);
     }
 
-    fn light(&mut self, m: [f32; 2], half: [f32; 2], up: [f32; 2], colour: [u8; 3]) {
+    pub(crate) fn light(&mut self, m: [f32; 2], half: [f32; 2], up: [f32; 2], colour: [u8; 3]) {
         self.of(Layer::Glow, m, half, up, colour);
     }
 
@@ -44,8 +45,73 @@ impl Bench<'_> {
         });
     }
 
+    /// An upright plane that looks to the front: its middle and half of its width, from where to where it goes up, and how
+    /// far back it is. For what lies flat on a front, where a block would have sides that nobody sees.
+    pub(crate) fn front(&mut self, [u, half]: [f32; 2], up: [f32; 2], v: f32, colour: [u8; 3]) {
+        let [a, z] = [u - half, u + half].map(|u| self.own.at(u, v));
+        self.mesh.painted(Colour(colour), |mesh| {
+            mesh.wall(a, z, up, Layer::Grain, [0.5, 0.5], 1.0);
+        });
+    }
+
+    /// A picture in dots on such a plane: half of its width, its foot and its top, how far back it is, and how many dots
+    /// it has across and down. Dots of one colour beside each other are one piece.
+    pub(crate) fn dots(
+        &mut self,
+        [w, low, high]: [f32; 3],
+        v: f32,
+        [across, down]: [usize; 2],
+        of: impl Fn(usize, usize) -> Option<[u8; 3]>,
+    ) {
+        let (wide, tall) = (2.0 * w / across as f32, (high - low) / down as f32);
+        for y in 0..down {
+            let mut x = 0;
+            while x < across {
+                let from = x;
+                let colour = of(x, y);
+                while x < across && of(x, y) == colour {
+                    x += 1;
+                }
+                if let Some(colour) = colour {
+                    // Who looks at a front has its right side at -w.
+                    let u = w - (from + x) as f32 / 2.0 * wide;
+                    let top = high - y as f32 * tall;
+                    let half = (x - from) as f32 / 2.0 * wide;
+                    self.front([u, half], [top - tall, top], v, colour);
+                }
+            }
+        }
+    }
+
+    /// The side of something round, around the middle.
+    pub(crate) fn disc(&mut self, r: f32, up: [f32; 2], colour: [u8; 3]) {
+        let m = self.own.at(0.0, 0.0);
+        self.mesh.painted(Colour(colour), |mesh| {
+            mesh.ring(m, [r, r], up, Layer::Grain, 1.0, 12);
+        });
+    }
+
+    /// Something round and flat that one sees from below.
+    pub(crate) fn plate(&mut self, r: f32, y: f32, colour: [u8; 3], shines: bool) {
+        let spot = |k: usize| {
+            let (s, c) = (k as f32 / 12.0 * std::f32::consts::TAU).sin_cos();
+            (
+                self.own.spot(c * r, y, s * r),
+                [0.5 + c * 0.5, 0.5 + s * 0.5],
+            )
+        };
+        let quads = [0, 3, 6, 9].map(|k| [spot(k), spot(k + 1), spot(k + 2), spot(k + 3)]);
+        let middle = [0, 3, 6, 9].map(spot);
+        let layer = if shines { Layer::Glow } else { Layer::Grain };
+        self.mesh.painted(Colour(colour), |mesh| {
+            for q in quads.into_iter().chain([middle]) {
+                mesh.quad(q, layer, 1.0);
+            }
+        });
+    }
+
     /// Four legs, under the corners of something.
-    fn legs(&mut self, [w, d]: [f32; 2], high: f32, thick: f32, colour: [u8; 3]) {
+    pub(crate) fn legs(&mut self, [w, d]: [f32; 2], high: f32, thick: f32, colour: [u8; 3]) {
         for (u, v) in [(-1.0, -1.0), (1.0, -1.0), (1.0, 1.0), (-1.0, 1.0)] {
             let m = [u * (w - thick), v * (d - thick)];
             self.block(m, [thick; 2], [0.0, high], colour);
@@ -82,6 +148,9 @@ fn build(mut b: Bench<'_>, t: &Thing, p: Piece) {
     let (w, d, high) = (t.w / 2.0, t.d / 2.0, t.high);
     let c = p.colour;
     let (dark, pale) = (by(c, 0.72), by(c, 1.2));
+    if novels::drawn(&mut b, t, p.look, c) {
+        return;
+    }
     match p.kind {
         Kind::Table | Kind::Worktop | Kind::Desk => {
             let top = high - 0.07;
@@ -266,17 +335,7 @@ fn build(mut b: Bench<'_>, t: &Thing, p: Piece) {
             );
             b.block([0.0, d - 0.08], [w, 0.08], [0.0, high + 0.35], c);
         }
-        Kind::Chandelier => {
-            // It hangs from beams that are a little higher than its own top.
-            b.block([0.0; 2], [0.025, 0.025], [high, high + 0.6], dark);
-            for half in [[w, 0.03], [0.03, d]] {
-                b.block([0.0; 2], half, [0.0, 0.07], c);
-            }
-            for (u, v) in [(-w, 0.0), (w, 0.0), (0.0, -d), (0.0, d), (0.0, 0.0)] {
-                let m = [u * 0.88, v * 0.88];
-                b.light(m, [0.07, 0.07], [0.07, high], FOST);
-            }
-        }
+        Kind::Chandelier => novels::round_lamp(&mut b, w.min(d), high),
         Kind::Lamp => {
             b.block([0.0; 2], [w, d], [0.0, 0.06], c);
             b.block([0.0; 2], [0.035, 0.035], [0.06, high * 0.72], c);
@@ -301,20 +360,7 @@ fn build(mut b: Bench<'_>, t: &Thing, p: Piece) {
                 b.block([u, 0.0], [0.07, 0.02], end, colour);
             }
         }
-        Kind::Dartboard => {
-            let rings = [
-                (1.0, c),
-                (0.8, WHITE),
-                (0.6, DARK),
-                (0.4, WHITE),
-                (0.18, EMBERS),
-            ];
-            for (n, (part, colour)) in rings.into_iter().enumerate() {
-                let out = 0.012 * n as f32;
-                let up = [high * (1.0 - part) / 2.0, high * (1.0 + part) / 2.0];
-                b.block([0.0, -out], [w * part, d], up, colour);
-            }
-        }
+        Kind::Dartboard => novels::dart_cloth(&mut b, [w, d], high),
         Kind::Blackboard | Kind::Painting => {
             let frame = if p.kind == Kind::Blackboard {
                 WOOD
@@ -345,12 +391,8 @@ fn build(mut b: Bench<'_>, t: &Thing, p: Piece) {
             let knob = [w * 0.6, -d - 0.03];
             b.block(knob, [0.05, 0.03], [high * 0.45, high * 0.52], DARK);
         }
-        Kind::Mannequin | Kind::Statue => {
-            let skin = if p.kind == Kind::Statue {
-                c
-            } else {
-                [0xc8, 0xa8, 0x80]
-            };
+        Kind::Mannequin => novels::uniform(&mut b, [w, d], high, c),
+        Kind::Statue => {
             let part = |y: f32| y * high;
             b.block([0.0; 2], [w * 0.7, d * 0.8], [0.0, 0.05], WOOD);
             b.block([0.0; 2], [0.03, 0.03], [0.05, part(0.35)], WOOD);
@@ -369,7 +411,7 @@ fn build(mut b: Bench<'_>, t: &Thing, p: Piece) {
                     c,
                 );
             }
-            b.block([0.0; 2], [0.09, 0.1], [part(0.86), high], skin);
+            b.block([0.0; 2], [0.09, 0.1], [part(0.86), high], c);
         }
         Kind::Barrel | Kind::Bathtub | Kind::Other => {
             b.block([0.0; 2], [w, d], [0.0, high], c);
@@ -380,7 +422,7 @@ fn build(mut b: Bench<'_>, t: &Thing, p: Piece) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use town::Stand;
+    use town::{Look, Stand};
 
     #[test]
     fn every_kind_of_furniture_keeps_to_its_size() {
@@ -388,6 +430,7 @@ mod tests {
             let piece = Piece {
                 kind: *kind,
                 colour: WOOD,
+                look: Look::Plain,
                 up: 1.0,
                 over: false,
             };

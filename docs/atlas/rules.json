@@ -1,7 +1,7 @@
 {
   "_about": [
     "Rules about Vraki that are only in this engine's code, by Claude (2026-12-30), for whoever keeps the Atlas. placed.json has what they put at the named places.",
-    "`basis` is whether Vraki has it: stated (the World Lore or Deovandski says so) or proposed (this engine's pick). `file` is in engine/town/src/. `atlas` is an idea of where the Atlas could keep it. The Atlas decides.",
+    "`basis` is whether Vraki has it: stated (the World Lore or Deovandski says so), drawn (a picture of the novels shows it) or proposed (this engine's pick). `file` is in engine/town/src/. `atlas` is an idea of where the Atlas could keep it. The Atlas decides.",
     "`painting` is what isn't about Vraki, only about how this engine shows it. It stays here."
   ],
   "facts": [
@@ -36,6 +36,7 @@
     {"id": "upstairs", "what": "An inn has rooms along a corridor upstairs, a hostel one room full of beds", "basis": "proposed", "source": "", "file": "guests.rs", "atlas": "the number of beds, or its level"},
     {"id": "great-insides", "what": "How far into the room something stands in an embassy, in the palace and in Tolerideme's castle, and which furniture each word is", "basis": "proposed", "source": "The Atlas's sides are cut open and show no depth", "file": "insides.rs", "atlas": "a plan from above for each"},
     {"id": "furniture-looks", "what": "What a kind of furniture looks like in Sanbi Castle, and its colour where the Atlas's list gives none", "basis": "proposed", "source": "The Atlas has its spot, its size and often its colour", "file": "furniture.rs", "atlas": "a model or a colour for each kind"},
+    {"id": "castle-things-looks", "what": "How single things in Sanbi Castle look: the contract and alcohol cabinets, the golden and the red chairs, the royal couch, the round lamps, three portraits and uniforms of king-maids, the family's painting, the two maps, the dart game, the kitchen's hood and Eiri's binders", "basis": "drawn", "source": "Illustrations by Mitsukiven and Feiourm: Vol1/4_2, 4_3, 7_1; Vol2/1_2, 1_4, 1_6, 2_1, 3_1, 3_2, 5_3; Vol3/2_1. Drawn in large dots after them", "file": "furniture.rs", "atlas": "a model for each, or words for its look"},
     {"id": "open-floors", "what": "Floors that the Atlas marks `staff` are shut. Everybody may go to those with `badge`, because the walk has none", "basis": "proposed", "source": "", "file": "insides.rs", "atlas": "nothing: a game's own rule"},
     {"id": "gallery", "what": "Which floors of an embassy have which panels, and the stairs between them", "basis": "proposed", "source": "", "file": "insides.rs", "atlas": "the same plan"},
     {"id": "names", "what": "92 names over doors. The names are the Atlas's and the World Lore's. That a place has such a board is a pick", "basis": "proposed", "source": "", "file": "signs.rs", "atlas": "a word on a place: does its name hang over its door?"},

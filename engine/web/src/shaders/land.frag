@@ -8,8 +8,10 @@ flat in float shade;
 uniform vec4 towns[2];  // the edges of the towns, from the eye: west, north, east, south
 
 void main() {
+  vec2 right = dFdx(own), below = dFdy(own);
   // There the towns have their own ground.
   for (int i = 0; i < 2; i++)
     if (all(greaterThan(off, towns[i].xy)) && all(lessThan(off, towns[i].zw))) discard;
-  colour = ground(own, deep, shade);
+  float a = length(right), b = length(below);
+  colour = ground(own, a > b ? right : below, max(a, b), min(a, b), deep, shade);
 }

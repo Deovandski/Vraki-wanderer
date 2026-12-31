@@ -92,5 +92,8 @@ void main() {
     colour = vec4(haze, 1.0);
     return;
   }
-  colour = ground(at, deep, 1.0);
+  float wide = deep * view.x * 2.0 / 200.0;  // LINES in the look crate
+  float far = wide * deep / max(eye.y, 0.1);
+  vec2 way = ways.xy + ways.zw * (spot.x * view.x * view.y);
+  colour = ground(at, way * far, far, wide, deep, 1.0);
 }

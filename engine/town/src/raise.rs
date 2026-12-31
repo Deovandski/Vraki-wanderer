@@ -2045,7 +2045,7 @@ impl Raising<'_> {
             .iter_mut()
             .for_each(|d| d.room += before);
         // The floors know each other by their number among these.
-        let wells = inside.iter_mut().filter_map(|r| r.well.as_mut());
+        let wells = inside.iter_mut().flat_map(|r| &mut r.wells);
         wells.for_each(|w| w.other += before);
         rooms.extend(inside);
         let lookouts = lookouts::open(&mut self, &mut spots);

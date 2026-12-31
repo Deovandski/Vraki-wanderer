@@ -1,15 +1,55 @@
 //! Behind the doors: one can come into every room, walk up to whoever keeps it, and leave again.
 
-use atlas::{Creatures, Houses, Layout, Looks, Rows, Scenery, Shops, Sides, View, WorldMap};
+use atlas::{
+    Creatures, Houses, Index, Layout, Listed, Looks, Model, Rows, Scenery, Shops, Sides, Things,
+    View, Word, WorldMap,
+};
 use std::collections::{HashMap, VecDeque};
-use std::sync::LazyLock;
-use town::{Country, Flaw, Furniture, Room, Stand, Town, V2, Way, raise};
+use std::sync::{Arc, LazyLock};
+use town::{Country, Flaw, Furniture, Room, Shape, Stand, Town, V2, Way, raise};
 
 const BODY: f32 = 0.35;
 
 fn read(file: &str) -> Option<String> {
     let folder = concat!(env!("CARGO_MANIFEST_DIR"), "/../../atlas");
     std::fs::read_to_string(format!("{folder}/{file}")).ok()
+}
+
+/// The views that the Atlas has a list of things for.
+fn views() -> Vec<String> {
+    let folder = concat!(env!("CARGO_MANIFEST_DIR"), "/../../atlas/models/places");
+    let files = std::fs::read_dir(folder).unwrap();
+    let names = files.map(|f| f.unwrap().file_name().into_string().unwrap());
+    names
+        .filter_map(|n| n.strip_suffix(".json").map(String::from))
+        .collect()
+}
+
+/// What the Atlas says stands in a view.
+fn things(view: &str) -> (String, Things) {
+    let text = |file: &str| read(file).unwrap();
+    let words: Vec<Word> = serde_json::from_str(&text("models/kinds.json")).unwrap();
+    let mut all = Things::read(view, &text(&format!("models/places/{view}.json"))).unwrap();
+    all.learn(&words);
+    (view.into(), all)
+}
+
+/// The Atlas's models, as the walk reads them.
+fn models() -> HashMap<String, Arc<Shape>> {
+    let made = concat!(env!("CARGO_MANIFEST_DIR"), "/../../atlas/models/made");
+    let index = Index::read("index", &read("models/made/index.json").unwrap()).unwrap();
+    let model = |file: &str| {
+        let bytes = std::fs::read(format!("{made}/{file}")).expect(file);
+        Model::read(file, &bytes).unwrap()
+    };
+    let shape = |m: Listed| Shape {
+        model: model(&m.file),
+        light: m.light.map(|l| model(&l.file)),
+        id: m.id,
+        solid: m.solid,
+    };
+    let shapes = index.models.into_iter().map(shape);
+    shapes.map(|s| (s.id.clone(), Arc::new(s))).collect()
 }
 
 /// Every place of the Atlas that can be raised.
@@ -34,8 +74,8 @@ fn raise_all() -> Vec<Town> {
         folk: atlas::Folk::read("folk", &text("models/made/folk.json")).unwrap(),
         roster: atlas::Roster::read("roster", &text("models/made/roster.json")).unwrap(),
         creatures: Creatures::read("creatures", &text("models/creatures.json")).unwrap(),
-        things: HashMap::new(),
-        models: HashMap::new(),
+        things: views().iter().map(|v| things(v)).collect(),
+        models: models(),
     };
     let folder = concat!(env!("CARGO_MANIFEST_DIR"), "/../../atlas/drafts/layouts");
     let files = std::fs::read_dir(folder).unwrap();
@@ -211,7 +251,8 @@ fn all_the_stairs_of_the_great_buildings_lead_somewhere() {
                 assert_eq!(town.push_out(at, BODY), None, "{what}: {at:?}");
                 assert!(town.through(at).is_none(), "{what}");
                 assert!(
-                    here.up.is_some() || !here.people.is_empty(),
+                    // In a tower are only those who have a name.
+                    here.up.is_some() || here.round || !here.people.is_empty(),
                     "{what} is empty"
                 );
                 for (name, m) in &here.marks {
@@ -242,8 +283,8 @@ fn all_the_stairs_of_the_great_buildings_lead_somewhere() {
                 }
                 // A floor over the ground lies where nothing else is, and still says where it really is.
                 let really = town.really_at(at.map(f64::from)).map(|v| v as f32);
-                let far =
-                    (really[0] - ground.people[0].at[0]).hypot(really[1] - ground.people[0].at[1]);
+                let middle = ground.floor();
+                let far = (really[0] - middle.x).hypot(really[1] - middle.z);
                 assert!(far < 60.0, "{what}: {far} m");
             }
             floors += seen.len();

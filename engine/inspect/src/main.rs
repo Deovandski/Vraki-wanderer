@@ -3,6 +3,7 @@
 //! ```sh
 //! inspect check <atlas>                                  raise every town, say what is wrong with each
 //! inspect picture <atlas> <town> <file.png> [x z yaw]    paint a town, from its start or from a spot in it
+//! inspect picture <atlas> <town> <file.png> <view> [x y yaw]   from a spot of a plan, such as sanbi-castle-1, in its units
 //! inspect picture <atlas> <town> <file.png> <door>       from a road, by the place it leads to, or from a building's door;
 //!                                                        with `/inside` after the building's id, from inside it
 //!                                                        with `/door` or `/way-out`, right before its door
@@ -16,6 +17,8 @@ use files::Files;
 use std::path::Path;
 use std::process::ExitCode;
 
+#[cfg(test)]
+mod bands;
 mod check;
 mod copy;
 mod facts;
@@ -52,6 +55,9 @@ fn main() -> ExitCode {
         }
         ["picture", folder, id, file, x, z, yaw] => numbers([x, z, yaw]).and_then(|spot| {
             picture::paint(Path::new(folder), id, file, picture::From::Spot(spot))
+        }),
+        ["picture", folder, id, file, view, x, y, yaw] => numbers([x, y, yaw]).and_then(|spot| {
+            picture::paint(Path::new(folder), id, file, picture::From::View(view, spot))
         }),
         _ => Err(
             "usage: inspect check|picture|copy|facts|pack …, see engine/inspect/src/main.rs".into(),

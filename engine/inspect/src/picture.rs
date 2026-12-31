@@ -22,6 +22,8 @@ pub enum From<'a> {
     Door(&'a str),
     /// Metres east and south, and degrees.
     Spot([f32; 3]),
+    /// A view of the Atlas, a spot in its own units, and degrees.
+    View(&'a str, [f32; 3]),
 }
 
 fn env_or(name: &str, usual: f32) -> f32 {
@@ -59,6 +61,15 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
             .or_else(|| at_the_door(&town, door.strip_suffix("/way-out")?, 1))
             .ok_or(format!("{id} has no way in by {door}"))?,
         From::Spot([x, z, yaw]) => ([x, z], yaw.to_radians()),
+        From::View(view, [x, y, yaw]) => {
+            let pin = town::Pin {
+                view: view.into(),
+                room: None,
+                at: [x, y].map(f64::from),
+            };
+            let at = town.unpin(&pin).ok_or(format!("{id} has no {view}"))?;
+            (at, yaw.to_radians())
+        }
     };
     let env = env_or;
     // OUTLINE names the file that `inspect pack` wrote of the land. Then the land is around the town, as in the walk.
@@ -207,7 +218,7 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
         scene.rising(street, &camera, air.wind, seconds);
         scene.falling(street, &air, &camera, seconds);
     }
-    if let Some((people, up)) = scene.beyond_the_well(camera.eye, 160.0, seconds, hour) {
+    for (people, up) in scene.beyond_the_well(camera.eye, 160.0, seconds, hour) {
         moving.rooms.higher(Mesh::of_people(&people, &see), up);
     }
     scene.doors(&mut moving, &camera);

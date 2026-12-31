@@ -540,8 +540,7 @@ impl Wanderer {
             scene.falling(street, &air, &camera, self.lived);
         }
         scene.doors(&mut moving, &camera);
-        if let Some((people, up)) = scene.beyond_the_well(camera.eye, PEOPLE_FAR, self.lived, hour)
-        {
+        for (people, up) in scene.beyond_the_well(camera.eye, PEOPLE_FAR, self.lived, hour) {
             moving.rooms.higher(Mesh::of_people(&people, &see), up);
         }
         // On the zip line one holds on to it, over one's head.

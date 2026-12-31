@@ -51,16 +51,37 @@ float fade(float deep) {
   return min(1.0, (deep / view.w) * (deep / view.w));
 }
 
-vec4 ground(vec2 at, float deep, float shade) {
+// The colour of the ground there and 1, or nothing past its edge. `even` is how much of every tone's share one sees.
+vec4 pattern(vec2 at, float even) {
   vec2 texel = floor(at * 4.0);
   uint h = chance(ivec2(texel));
   vec2 wobble = (vec2(float((h >> 8) & 255u), float((h >> 16) & 255u)) / 255.0 - 0.5) * 1.2 * field.z;
   ivec2 cell = ivec2(floor((texel / 4.0 + wobble - field.xy) / field.z));
   cell = clamp(cell, ivec2(0), textureSize(kinds, 0) - 1);
   int kind = int(texelFetch(kinds, cell, 0).r);
-  if (kind == 25) return vec4(haze, 1.0);  // Kind::Air: one looks past the edge
-  uint blade = chance(ivec2(floor(at.x * 2.0), texel.y)) & 255u;
-  int tone = deep > 90.0 ? 0 : blade < 22u ? 1 : blade > 236u ? 2 : 0;
-  if (kind == 34 && deep < 45.0) tone = cobble(ivec2(floor(at * 8.0)));  // Kind::Cobble
-  return vec4(mix(tones[kind * 3 + tone] * sun * shade, haze, fade(deep)), 1.0);
+  if (kind == 25) return vec4(0.0);  // Kind::Air
+  int tone;
+  vec3 shares;
+  if (kind == 34) {  // Kind::Cobble
+    tone = cobble(ivec2(floor(at * 8.0)));
+    shares = vec3(0.5475, 0.273, 0.1795);
+  } else {
+    uint blade = chance(ivec2(floor(at.x * 2.0), texel.y)) & 255u;
+    tone = blade < 22u ? 1 : blade > 236u ? 2 : 0;
+    shares = vec3(215.0, 22.0, 19.0) / 256.0;
+  }
+  mat3 all = mat3(tones[kind * 3], tones[kind * 3 + 1], tones[kind * 3 + 2]);
+  return vec4(mix(all[tone], all * shares, even), 1.0);
+}
+
+// The ground as the mean of what a pixel covers: from half of `along` before the spot to half of it behind, `far` metres
+// long and `wide` metres across. `Spread` in the look crate says how, and `Soft::ground` in the soft crate does the same
+// in Rust.
+vec4 ground(vec2 at, vec2 along, float far, float wide, float deep, float shade) {
+  float taps = clamp(ceil(far / 0.15), 1.0, 8.0);
+  float even = clamp(max((far - 1.0) / 1.5, (wide - 0.25) / 0.5), 0.0, 1.0);
+  vec4 sum = vec4(0.0);
+  for (float n = 0.5; n < taps; n++) sum += pattern(at + along * (n / taps - 0.5), even);
+  if (sum.w == 0.0) return vec4(haze, 1.0);  // One looks past the edge
+  return vec4(mix(sum.rgb / sum.w * sun * shade, haze, fade(deep)), 1.0);
 }

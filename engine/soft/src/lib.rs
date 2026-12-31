@@ -1,4 +1,4 @@
-//! The software painter: a z-buffer, nearest texels, and haze in the distance.
+//! The software painter: a z-buffer, hard texels near by and their mean far away, and haze in the distance.
 //!
 //! It paints what the WebGL painter paints, so a picture made in CI is the picture a visitor sees. The two share all they
 //! can through `look`. What they can't share is small and marked: the ground's pattern, the sky and the haze are here in
@@ -6,12 +6,12 @@
 
 use land::{KINDS, PIECE, Piece};
 use look::{
-    Beyond, Camera, Corner, Dress, GLOWS, HALO, Key, LINES, Light, Lights, Mesh, Moving, Patch,
-    RAINLIT, Scene, Square, TEXELS, Vertex, chance, cobble, colour_of, growth, palette, relief,
-    textures,
+    Beyond, Camera, Corner, Cover, Dress, GLOWS, HALO, Key, LINES, Light, Lights, Mesh, Moving,
+    Patch, RAINLIT, Scene, Spread, Square, TEXELS, Vertex, chance, cobble, colour_of, growth,
+    palette, relief, sizes, textures,
 };
 use std::collections::HashMap;
-use town::{Ground, Kind};
+use town::{Ground, Kind, V2};
 
 /// Paints scenes into a picture of its own.
 pub struct Soft {
@@ -23,6 +23,8 @@ pub struct Soft {
     pub triangles: usize,
     near: Vec<f32>,
     textures: Vec<u8>,
+    /// The colours of all textures, in every size from the largest.
+    sizes: Vec<Vec<[f32; 3]>>,
     tones: [[[f32; 3]; 3]; Kind::ALL.len()],
     /// Those of the town that one is at, and those of the other one.
     squares: [HashMap<Square, Mesh>; 2],
@@ -46,6 +48,21 @@ enum Plane {
     Other,
 }
 
+/// How fast what is on the corners of a triangle changes from one pixel to the next, to the right and down: how near it
+/// is, and its two other numbers times that.
+struct Slope([V2; 3]);
+
+impl Slope {
+    /// By how much the two numbers change where they are these, one pixel to the right (0) or down (1).
+    fn step(&self, n: usize, at: V2, deep: f32) -> V2 {
+        let [near, one, other] = &self.0;
+        [
+            (one[n] - at[0] * near[n]) * deep,
+            (other[n] - at[1] * near[n]) * deep,
+        ]
+    }
+}
+
 impl Soft {
     /// A painter for a picture this wide.
     pub fn new(width: usize) -> Soft {
@@ -55,6 +72,7 @@ impl Soft {
             triangles: 0,
             near: vec![0.0; width * LINES],
             textures: textures(),
+            sizes: colours(&textures()),
             tones: Kind::ALL.map(|k| palette::ground(k).map(palette::rgb)),
             squares: Default::default(),
             land: HashMap::new(),
@@ -65,6 +83,7 @@ impl Soft {
     /// Paints in a season's colours from now on, with the textures that [`Dress::textures`] made.
     pub fn wear(&mut self, dress: &Dress, textures: &[u8]) {
         self.textures.copy_from_slice(textures);
+        self.sizes = colours(textures);
         self.tones = Kind::ALL.map(|k| dress.ground(k).map(palette::rgb));
     }
 
@@ -206,7 +225,7 @@ impl Soft {
             });
             let shade = t[0][3];
             self.cut(p, &camera, |soft, corners| {
-                soft.each_pixel(corners, |soft, i, near, [x, z]| {
+                soft.each_pixel(corners, |soft, i, near, [x, z], slope| {
                     if own
                         .iter()
                         .any(|o| x > o[0] && z > o[1] && x < o[2] && z < o[3])
@@ -216,8 +235,15 @@ impl Soft {
                     let deep = 1.0 / near;
                     let cell = (PIECE / KINDS as f64) as f32;
                     let kind = |x: f32, z: f32| piece.kind(x.into(), z.into());
-                    let (_, c) = soft.ground([x, z], deep, cell, kind);
-                    let c = mix(lit(c, light.sun, shade), light.haze, fade(deep, camera.far));
+                    // As in `land.frag`: the longer way of the two that the pixel covers.
+                    let [right, below] = [0, 1].map(|n| slope.step(n, [x, z], deep));
+                    let [a, b] = [right, below].map(|v| v[0].hypot(v[1]));
+                    let along = if a > b { right } else { below };
+                    let spread = Spread::over(a.max(b), a.min(b));
+                    let c = soft.ground([x, z], along, &spread, cell, kind);
+                    let c = c.map_or(light.haze, |c| {
+                        mix(lit(c, light.sun, shade), light.haze, fade(deep, camera.far))
+                    });
                     soft.near[i] = near;
                     soft.picture[i * 4..][..3].copy_from_slice(&bytes(c));
                 });
@@ -230,36 +256,48 @@ impl Soft {
         self.trees = trees;
     }
 
-    /// The pattern of the ground at a spot, and what is there: `pattern.glsl` in the web crate does the same. Change both.
+    /// The colour of the ground as the mean of what a pixel covers, from half of `along` before a spot to half of it
+    /// behind, or nothing where one looks past its edge. `pattern.glsl` in the web crate does the same: change both.
     fn ground(
         &self,
-        at: [f32; 2],
-        deep: f32,
+        at: V2,
+        along: V2,
+        s: &Spread,
         cell: f32,
         kind: impl Fn(f32, f32) -> Kind,
-    ) -> (Kind, [f32; 3]) {
-        let texel = [(at[0] * 4.0).floor(), (at[1] * 4.0).floor()];
-        let dice = chance(texel[0] as i32, texel[1] as i32);
-        let wobble = [((dice >> 8) & 255) as f32, ((dice >> 16) & 255) as f32]
-            .map(|v| (v / 255.0 - 0.5) * 1.2 * cell);
-        let kind = kind(texel[0] / 4.0 + wobble[0], texel[1] / 4.0 + wobble[1]);
-        let blade = chance((at[0] * 2.0).floor() as i32, texel[1] as i32) & 255;
-        let tone = if deep > 90.0 {
-            0
-        } else if blade < 22 {
-            1
-        } else if blade > 236 {
-            2
-        } else {
-            0
-        };
-        let tone = if kind == Kind::Cobble && deep < 45.0 {
-            let [x, z] = at.map(|v| (v * 8.0).floor() as i32);
-            cobble(x, z)
-        } else {
-            tone
-        };
-        (kind, self.tones[kind as usize][tone])
+    ) -> Option<[f32; 3]> {
+        let mut sum = [0.0; 4];
+        for n in 0..s.taps {
+            let t = (f32::from(n) + 0.5) / f32::from(s.taps) - 0.5;
+            let at = [0, 1].map(|i| at[i] + along[i] * t);
+            let texel = at.map(|v| (v * 4.0).floor());
+            let dice = chance(texel[0] as i32, texel[1] as i32);
+            let wobble = [((dice >> 8) & 255) as f32, ((dice >> 16) & 255) as f32]
+                .map(|v| (v / 255.0 - 0.5) * 1.2 * cell);
+            let kind = kind(texel[0] / 4.0 + wobble[0], texel[1] / 4.0 + wobble[1]);
+            if kind == Kind::Air {
+                continue;
+            }
+            let (tone, shares) = if kind == Kind::Cobble {
+                let [x, z] = at.map(|v| (v * 8.0).floor() as i32);
+                (cobble(x, z), Spread::COBBLES)
+            } else {
+                let blade = chance((at[0] * 2.0).floor() as i32, texel[1] as i32) & 255;
+                let tone = if blade < 22 {
+                    1
+                } else {
+                    2 * usize::from(blade > 236)
+                };
+                (tone, Spread::BLADES)
+            };
+            let tones = &self.tones[kind as usize];
+            for k in 0..3 {
+                let even: f32 = (0..3).map(|t| tones[t][k] * shares[t]).sum();
+                sum[k] += tones[tone][k] + (even - tones[tone][k]) * s.even;
+            }
+            sum[3] += 1.0;
+        }
+        (sum[3] > 0.0).then(|| [0, 1, 2].map(|k| sum[k] / sum[3]))
     }
 
     fn mesh(&mut self, mesh: &Mesh, camera: &Camera, light: &Light) {
@@ -300,13 +338,12 @@ impl Soft {
             }
             let deep = over / down;
             let faded = fade(deep, camera.far);
+            let spread = Spread::of(deep, over);
             for x in 0..self.width {
-                let side =
-                    ((x as f32 + 0.5) / self.width as f32 * 2.0 - 1.0) * half * camera.shape * deep;
-                let at = [
-                    camera.eye[0] + ahead[0] * deep + right[0] * side,
-                    camera.eye[2] + ahead[1] * deep + right[1] * side,
-                ];
+                let side = ((x as f32 + 0.5) / self.width as f32 * 2.0 - 1.0) * half * camera.shape;
+                // From one's eyes to a spot, for every metre ahead.
+                let way = [0, 1].map(|n| ahead[n] + right[n] * side);
+                let at = [camera.eye[0] + way[0] * deep, camera.eye[2] + way[1] * deep];
                 let i = row + x;
                 let within = at[0] > x0 && at[1] > z0 && at[0] < x1 && at[1] < z1;
                 if plane != Plane::Endless && !within {
@@ -322,18 +359,55 @@ impl Soft {
                 }
                 self.near[i] = 1.0 / deep;
                 let c = if faded >= 1.0 {
-                    light.haze
+                    None
                 } else {
-                    let (kind, c) = self.ground(at, deep, ground.cell, |x, z| ground.at(x, z));
-                    if kind == Kind::Air {
-                        light.haze
-                    } else {
-                        mix(lit(c, light.sun, 1.0), light.haze, faded)
-                    }
+                    let along = way.map(|v| v * spread.long);
+                    self.ground(at, along, &spread, ground.cell, |x, z| ground.at(x, z))
                 };
+                let c = c.map_or(light.haze, |c| {
+                    mix(lit(c, light.sun, 1.0), light.haze, faded)
+                });
                 self.picture[i * 4..][..3].copy_from_slice(&bytes(c));
             }
         }
+    }
+
+    /// The colour of a texture, as the mean of what a pixel covers. `things.frag` in the web crate does the same: change
+    /// both.
+    fn mean(&self, layer: usize, uv: V2, cover: &Cover) -> [f32; 3] {
+        let mut sum = [0.0; 3];
+        let taps = cover.taps as f32;
+        for n in 0..cover.taps {
+            let t = (n as f32 + 0.5) / taps - 0.5;
+            let at = [0, 1].map(|i| uv[i] * TEXELS as f32 + cover.along[i] * t);
+            let size = cover.size.floor();
+            let (one, other) = (size as usize, cover.size - size);
+            let mut c = self.smooth(one, layer, at, cover.size > 0.0);
+            if other > 0.0 {
+                c = mix(c, self.smooth(one + 1, layer, at, true), other);
+            }
+            for k in 0..3 {
+                sum[k] += c[k] / taps;
+            }
+        }
+        sum
+    }
+
+    /// The colour of a texture in one of its sizes, there or between the four texels around it.
+    fn smooth(&self, size: usize, layer: usize, at: V2, between: bool) -> [f32; 3] {
+        let wide = TEXELS >> size;
+        let texels = &self.sizes[size][layer * wide * wide..][..wide * wide];
+        let last = wide - 1;
+        let one = |x: i32, y: i32| texels[(y as usize & last) * wide + (x as usize & last)];
+        let p = at.map(|v| v / (1 << size) as f32);
+        if !between {
+            return one(p[0].floor() as i32, p[1].floor() as i32);
+        }
+        let p = p.map(|v| v - 0.5);
+        let low = p.map(f32::floor);
+        let (x, y) = (low[0] as i32, low[1] as i32);
+        let line = |y: i32| mix(one(x, y), one(x + 1, y), p[0] - low[0]);
+        mix(line(y), line(y + 1), p[1] - low[1])
     }
 
     fn triangle(&mut self, corners: &[Vertex; 3], camera: &Camera, light: &Light) {
@@ -401,11 +475,12 @@ impl Soft {
         }
     }
 
-    /// Goes over the pixels of a triangle that nothing nearer covers: which one, how near, and the two other numbers there.
+    /// Goes over the pixels of a triangle that nothing nearer covers: which one, how near, the two other numbers there, and
+    /// how fast those change.
     fn each_pixel(
         &mut self,
         [a, b, c]: [[f32; 5]; 3],
-        mut each: impl FnMut(&mut Soft, usize, f32, [f32; 2]),
+        mut each: impl FnMut(&mut Soft, usize, f32, V2, &Slope),
     ) {
         let area = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
         if area.abs() < 1e-6 {
@@ -421,6 +496,13 @@ impl Soft {
         if x1 < 0.0 || y1 < 0.0 {
             return;
         }
+        let slope = Slope([2, 3, 4].map(|i| {
+            let (u, t) = (b[i] - a[i], c[i] - a[i]);
+            [
+                (u * (c[1] - a[1]) - t * (b[1] - a[1])) * k,
+                (t * (b[0] - a[0]) - u * (c[0] - a[0])) * k,
+            ]
+        }));
         for y in y0..=y1 as usize {
             for x in x0..=x1 as usize {
                 let (px, py) = (x as f32 + 0.5, y as f32 + 0.5);
@@ -437,7 +519,7 @@ impl Soft {
                     continue;
                 }
                 let deep = 1.0 / near;
-                each(self, i, near, [at(3) * deep, at(4) * deep]);
+                each(self, i, near, [at(3) * deep, at(4) * deep], &slope);
             }
         }
     }
@@ -446,20 +528,29 @@ impl Soft {
         let page = TEXELS * TEXELS * 4;
         let texture = usize::from(v.layer) * page;
         let own = colour_of(v.paint);
-        self.each_pixel(corners, |soft, i, near, uv| {
+        self.each_pixel(corners, |soft, i, near, uv, slope| {
             let deep = 1.0 / near;
             let texel = |v: f32| {
                 ((v * TEXELS as f32 - 0.001).floor() as i32).rem_euclid(TEXELS as i32) as usize
             };
             let j = texture + (texel(uv[1]) * TEXELS + texel(uv[0])) * 4;
             let paint = &soft.textures[j..j + 4];
-            if paint[3] == 0 || paint[3] == HALO && light.lamps == 0.0 {
+            let how = paint[3];
+            if how == 0 || how == HALO && light.lamps == 0.0 {
                 return;
             }
-            let c = [0, 1, 2].map(|n| f32::from(paint[n]) / 255.0 * own[n]);
+            let mut c = [0, 1, 2].map(|n| f32::from(paint[n]) / 255.0);
+            let step = |n: usize| slope.step(n, uv, deep).map(|v| v * TEXELS as f32);
+            // What shines in its own colour keeps it.
+            if !(matches!(how, GLOWS | HALO) && light.lamps > 0.0)
+                && let Some(cover) = Cover::of(step(0), step(1))
+            {
+                c = mix(c, soft.mean(usize::from(v.layer), uv, &cover), cover.much);
+            }
+            let c = [0, 1, 2].map(|n| c[n] * own[n]);
             let mut lit = lit(c, light.sun, v.shade);
             let mut faded = fade(deep, camera.far);
-            let shines = match paint[3] {
+            let shines = match how {
                 255 => None,
                 GLOWS | HALO => (light.lamps > 0.0).then_some(c),
                 RAINLIT => (light.wet > 0.0).then(|| mix(c, [1.0; 3], 0.25)),
@@ -475,6 +566,15 @@ impl Soft {
             soft.picture[i * 4..][..3].copy_from_slice(&c);
         });
     }
+}
+
+/// The colours of all textures, in every size.
+fn colours(textures: &[u8]) -> Vec<Vec<[f32; 3]>> {
+    let colour = |t: &[u8; 4]| [t[0], t[1], t[2]].map(|v| f32::from(v) / 255.0);
+    let all = sizes(textures);
+    all.iter()
+        .map(|s| s.as_chunks::<4>().0.iter().map(colour).collect())
+        .collect()
 }
 
 /// How much of the haze lies over something this far away.

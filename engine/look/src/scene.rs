@@ -4,7 +4,7 @@ use crate::blocks::{self, FEW_SLICES, SLICES};
 use crate::{Air, Bodies, Body, Camera, Mesh};
 use std::collections::BTreeMap;
 use std::sync::Arc;
-use town::{Door, Shape, Stand, Thing, Town, V2, Way};
+use town::{Door, Shape, Stand, Thing, Town, V2, Way, Well};
 
 /// How wide a square is, in metres.
 pub const SQUARE: f32 = 64.0;
@@ -30,8 +30,11 @@ const CLOSE: i32 = 3;
 const ROWS: i32 = i32::MIN + 2;
 
 /// The first half of the address of the floor that one sees through a hole in this one, or in its ceiling. The second is
-/// the number of the room that one is in: twice, and one more in the night.
+/// the number of the room that one is in, [`SHAFT`] times, with which of the floors over and under it that is, all of that
+/// twice, and one more in the night.
 const WELL: i32 = i32::MIN + 3;
+/// How many other floors one sees at most.
+const SHAFT: usize = 4;
 
 /// From this far on one sees the light model of something in a row, and from here on its blocks, in metres.
 const ROW_LIGHT_FROM: f32 = 6.0;
@@ -211,8 +214,9 @@ impl Scene {
         let part = part.map_or(0, |n| (n as i32 + 1).min(PARTS - 1));
         let square = (room as i32 * PARTS + part) * 2 + i32::from(self.dark);
         let mut seen = vec![(ROOM, square)];
-        if inside.well.is_some() {
-            seen.push((WELL, room as i32 * 2 + i32::from(self.dark)));
+        for k in 0..self.shaft(room).len() {
+            let floor = (room * SHAFT + k) as i32;
+            seen.push((WELL, floor * 2 + i32::from(self.dark)));
         }
         seen
     }
@@ -324,7 +328,8 @@ impl Scene {
             return mesh;
         }
         if square.0 == WELL {
-            self.through_the_well(&mut mesh, square.1 as usize / 2);
+            let floor = square.1 as usize / 2;
+            self.through_the_well(&mut mesh, floor / SHAFT, floor % SHAFT);
             if square.1 % 2 == 1 {
                 mesh.night_falls();
             }
@@ -398,9 +403,35 @@ impl Scene {
         }
     }
 
-    /// The part of the other floor that a hole leads to, where it really is. Its doors stay shut.
-    fn through_the_well(&self, mesh: &mut Mesh, n: usize) {
-        let Some(well) = self.town.rooms.get(n).and_then(|r| r.well.as_ref()) else {
+    /// The floors that one sees through holes from a room, near ones first: the number of each is in `other`, and the rest
+    /// says how far it lies from here.
+    fn shaft(&self, n: usize) -> Vec<Well> {
+        let rooms = &self.town.rooms;
+        let mut found: Vec<Well> = rooms.get(n).map_or(vec![], |r| r.wells.clone());
+        let mut at = 0;
+        while at < found.len() && found.len() < SHAFT {
+            let from = found[at].clone();
+            for well in &rooms[from.other].wells {
+                let known = well.other == n || found.iter().any(|f| f.other == well.other);
+                if !known && found.len() < SHAFT {
+                    let back = |p: &[f32; 2]| [0, 1].map(|i| p[i] - from.shift[i]);
+                    found.push(Well {
+                        hole: well.hole.iter().map(back).collect(),
+                        other: well.other,
+                        shift: [0, 1].map(|i| from.shift[i] + well.shift[i]),
+                        rise: from.rise + well.rise,
+                    });
+                }
+            }
+            at += 1;
+        }
+        found
+    }
+
+    /// The part of another floor that a hole leads to, where it really is. Its doors stay shut.
+    fn through_the_well(&self, mesh: &mut Mesh, n: usize, which: usize) {
+        let shaft = self.shaft(n);
+        let Some(well) = shaft.get(which) else {
             return;
         };
         let other = &self.town.rooms[well.other];
@@ -424,11 +455,11 @@ impl Scene {
     /// How high the ground lies for this eye, in metres: over a hole in the floor it is one floor lower.
     pub fn ground(&self, camera: &Camera) -> f32 {
         let room = self.town.room_around(camera.eye);
-        let well = room.and_then(|n| self.town.rooms[n].well.as_ref());
-        well.map_or(0.0, |w| w.rise.min(0.0))
+        let shaft = room.map_or(vec![], |n| self.shaft(n));
+        shaft.iter().map(|w| w.rise).fold(0.0, f32::min)
     }
 
-    /// Who is on the other side of a hole between two floors, as they are seen from this one, and how much higher they
+    /// Who is on the floors that one sees through holes from this one, as they are seen from here, and how much higher they
     /// are.
     pub fn beyond_the_well(
         &self,
@@ -436,15 +467,18 @@ impl Scene {
         far: f32,
         seconds: f64,
         hour: f32,
-    ) -> Option<(Vec<town::Person>, f32)> {
-        let room = &self.town.rooms[self.town.room_around(eye)?];
-        let well = room.well.as_ref()?;
-        let there = [eye[0] + well.shift[0], eye[2] + well.shift[1]];
-        let mut people = self.town.people(there, far, seconds, hour);
-        for p in &mut people {
-            p.at = [p.at[0] - well.shift[0], p.at[1] - well.shift[1]];
-        }
-        Some((people, well.rise))
+    ) -> Vec<(Vec<town::Person>, f32)> {
+        let room = self.town.room_around(eye);
+        let shaft = room.map_or(vec![], |n| self.shaft(n));
+        let floor = |well: Well| {
+            let there = [eye[0] + well.shift[0], eye[2] + well.shift[1]];
+            let mut people = self.town.people(there, far, seconds, hour);
+            for p in &mut people {
+                p.at = [p.at[0] - well.shift[0], p.at[1] - well.shift[1]];
+            }
+            (people, well.rise)
+        };
+        shaft.into_iter().map(floor).collect()
     }
 
     /// The models that stand in the town, by the numbers of their things.

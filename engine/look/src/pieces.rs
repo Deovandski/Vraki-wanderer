@@ -110,6 +110,22 @@ impl Bench<'_> {
         });
     }
 
+    /// The same that one sees from above.
+    pub(crate) fn lid(&mut self, r: f32, y: f32, colour: [u8; 3]) {
+        let spot = |k: usize| {
+            let (s, c) = (k as f32 / 12.0 * std::f32::consts::TAU).sin_cos();
+            let at = [0.5 + c * 0.5, 0.5 + s * 0.5];
+            (self.own.spot(c * r, y, s * r), at)
+        };
+        let quads = [0, 3, 6, 9].map(|k| [spot(k + 3), spot(k + 2), spot(k + 1), spot(k)]);
+        let middle = [9, 6, 3, 0].map(spot);
+        self.mesh.painted(Colour(colour), |mesh| {
+            for q in quads.into_iter().chain([middle]) {
+                mesh.quad(q, Layer::Grain, 1.0);
+            }
+        });
+    }
+
     /// Four legs, under the corners of something.
     pub(crate) fn legs(&mut self, [w, d]: [f32; 2], high: f32, thick: f32, colour: [u8; 3]) {
         for (u, v) in [(-1.0, -1.0), (1.0, -1.0), (1.0, 1.0), (-1.0, 1.0)] {
@@ -148,6 +164,10 @@ fn build(mut b: Bench<'_>, t: &Thing, p: Piece) {
     let (w, d, high) = (t.w / 2.0, t.d / 2.0, t.high);
     let c = p.colour;
     let (dark, pale) = (by(c, 0.72), by(c, 1.2));
+    if p.look == town::Look::Rod {
+        b.block([0.0; 2], [0.012; 2], [0.0, high], c);
+        return;
+    }
     if novels::drawn(&mut b, t, p.look, c) {
         return;
     }
@@ -264,6 +284,50 @@ fn build(mut b: Bench<'_>, t: &Thing, p: Piece) {
                 b.block([0.0, -d], [0.05, 0.03], [high * 0.55, high * 0.75], METAL);
             }
         }
+        Kind::Basket => {
+            let r = w.min(d);
+            b.disc(r, [0.0, high], c);
+            b.disc(r * 0.92, [high * 0.3, high * 0.38], dark);
+            b.lid(r, high, dark);
+            // Towels.
+            b.block([0.0; 2], [r * 0.6, r * 0.5], [high, high + 0.05], WHITE);
+        }
+        Kind::Cauldron => {
+            let r = w.min(d);
+            let foot = high * 0.18;
+            b.legs([r * 0.6, r * 0.6], foot, 0.03, dark);
+            b.disc(r * 0.8, [foot, high * 0.45], c);
+            b.disc(r, [high * 0.4, high * 0.86], c);
+            b.lid(r, high * 0.86, dark);
+            b.disc(r * 0.9, [high * 0.86, high], pale);
+            b.lid(r * 0.86, high * 0.9, [0x5f, 0x8f, 0xb8]);
+        }
+        Kind::Easel => {
+            let legs = [[-w * 0.8, -d * 0.4], [w * 0.8, -d * 0.4], [0.0, d * 0.9]];
+            for m in legs {
+                b.block(m, [0.02, 0.02], [0.0, high * 0.96], c);
+            }
+            b.block([0.0, -d * 0.5], [w, 0.04], [high * 0.4, high * 0.43], c);
+            let sheet = [high * 0.43, high * 0.94];
+            b.block([0.0, -d * 0.5], [w * 0.85, 0.015], sheet, WHITE);
+            let blot = [high * 0.55, high * 0.75];
+            b.block(
+                [-w * 0.2, -d * 0.5 - 0.01],
+                [w * 0.35, 0.01],
+                blot,
+                [0x7f, 0xb4, 0xc8],
+            );
+        }
+        Kind::Paper => {
+            b.block([0.0; 2], [w, d], [0.032, 0.036], c);
+            for (n, colour) in [[0xa8, 0x44, 0x3f], [0x3f, 0x78, 0xa8], [0x5a, 0x8a, 0x4c]]
+                .into_iter()
+                .enumerate()
+            {
+                let v = d * (0.5 * n as f32 - 0.5);
+                b.block([0.0, v], [w * 0.55, d * 0.09], [0.036, 0.039], colour);
+            }
+        }
         Kind::Platform => b.block([0.0; 2], [w, d], [0.0, high], c),
         Kind::Rug => {
             b.block([0.0; 2], [w, d], [0.035, 0.045], dark);
@@ -292,6 +356,13 @@ fn build(mut b: Bench<'_>, t: &Thing, p: Piece) {
                 [0.12, mouth[1] * 0.6],
                 EMBERS,
             );
+        }
+        // One that stands on a table, with a pan's place on it.
+        Kind::Oven if high < 0.8 => {
+            b.block([0.0; 2], [w, d], [0.0, high * 0.9], c);
+            b.block([0.0; 2], [w * 0.7, d * 0.7], [high * 0.9, high], DARK);
+            let mouth = [high * 0.2, high * 0.5];
+            b.light([0.0, -d - 0.005], [w * 0.5, 0.01], mouth, EMBERS);
         }
         Kind::Oven => {
             b.block([0.0; 2], [w, d], [0.0, high], c);

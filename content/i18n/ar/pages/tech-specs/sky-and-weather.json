@@ -1,0 +1,106 @@
+{
+ "096b74e5f3b4": {
+  "en": "The weather is the Atlas's, worked out again here",
+  "t": "الطقس هو طقس الأطلس، يُحسب هنا من جديد"
+ },
+ "0ad963a13d2e": {
+  "en": "The season, and the snow of the last five days",
+  "t": "الفصل، وثلج الأيام الخمسة الأخيرة"
+ },
+ "168ad84e3544": {
+  "en": "The weather of that day",
+  "t": "طقس ذلك اليوم"
+ },
+ "31dd1a753ddf": {
+  "en": "Flashes can harm people with photosensitive epilepsy.",
+  "t": "قد تؤذي الومضات المصابين بالصرع الحسّاس للضوء."
+ },
+ "3c8cc08bd6ce": {
+  "en": "A storm in Sanbi",
+  "t": "عاصفة في سانبي"
+ },
+ "3f7d3153068c": {
+  "en": "Deovandski, 2026-12-26: “That way the weather is going to be the same for all games on all those days”.",
+  "t": "Deovandski، ‏2026-12-26: «بهذه الطريقة سيكون الطقس نفسه في كل الألعاب في كل تلك الأيام»."
+ },
+ "4f2a16847e28": {
+  "en": "Deovandski, 2026-12-27: “the night color of the sky is not matching the actual moon color in the story”. The moon of Vraki is green.",
+  "t": "Deovandski، ‏2026-12-27: «لون السماء ليلًا لا يطابق لون القمر الفعلي في القصة». قمر فراكي أخضر."
+ },
+ "533ebcaa81f7": {
+  "en": "Snow lies where the weather of the last days left it. Trees turn one kind after the other, so a wood changes tree by tree.",
+  "t": "يبقى الثلج حيث تركه طقس الأيام الأخيرة. وتتلوّن الأشجار نوعًا بعد نوع، فتتغيّر الغابة شجرة شجرة."
+ },
+ "5df6ca23a1a7": {
+  "en": "Nights are green",
+  "t": "الليالي خضراء"
+ },
+ "5ffda3c42c48": {
+  "en": "The sky is the Atlas's",
+  "t": "السماء هي سماء الأطلس"
+ },
+ "6aad7135f217": {
+  "en": "What the sky looks like right now",
+  "t": "كيف تبدو السماء الآن"
+ },
+ "7bbecabd04cb": {
+  "en": "Vraki Wanderer · Sky, weather and seasons",
+  "t": "Vraki Wanderer · السماء والطقس والفصول"
+ },
+ "7f5d20fbf5dd": {
+  "en": "The Atlas’s worked examples: 400 for the weather and the wind, and 180 for the seasons",
+  "t": "أمثلة الأطلس المحلولة: 400 للطقس والرياح، و180 للفصول"
+ },
+ "808723e82b69": {
+  "en": "The date decides the weather",
+  "t": "التاريخ يحدّد الطقس"
+ },
+ "84c324d2ffe2": {
+  "en": "The sun rises earlier in the east and later in the west, and a full moon makes a brighter night than none. In a storm the lamps are lit by day.",
+  "t": "تشرق الشمس أبكر في الشرق ومتأخرة في الغرب، والليل مع بدر مكتمل أكثر ضوءًا من ليل بلا قمر. وفي العاصفة تُضاء المصابيح نهارًا."
+ },
+ "a194895cf12d": {
+  "en": "from the date alone",
+  "t": "من التاريخ وحده"
+ },
+ "a4e953535c0f": {
+  "en": "Where the sun and the moon stand",
+  "t": "أين الشمس والقمر"
+ },
+ "a88cf5c463b8": {
+  "en": "Storing the weather is what the Atlas avoids, and running the Atlas’s own code here would go against the one way that data flows. The examples prove that both give the same.",
+  "t": "تخزين الطقس هو ما يتجنّبه الأطلس، وتشغيل شيفرة الأطلس هنا يخالف الاتجاه الواحد الذي تسير فيه البيانات. والأمثلة تثبت أن الاثنين يعطيان النتيجة نفسها."
+ },
+ "af05f7b29e04": {
+  "en": "A day, an hour and a town",
+  "t": "يوم وساعة ومدينة"
+ },
+ "bd0200a6bd47": {
+  "en": "The steps are written again in Rust",
+  "t": "الخطوات مكتوبة من جديد بلغة Rust"
+ },
+ "c49349e5ef95": {
+  "en": "The colours of light, haze and lamps",
+  "t": "ألوان الضوء والضباب والمصابيح"
+ },
+ "d309d2c17233": {
+  "en": "Both painters use them",
+  "t": "الرسّامان يستخدمانها"
+ },
+ "d8dcab496cee": {
+  "en": "<code translate=\"no\">daylight/</code>, <code translate=\"no\">weather/</code> and <code translate=\"no\">seasons/</code> of the Atlas",
+  "t": "<code translate=\"no\">daylight/</code> و<code translate=\"no\">weather/</code> و<code translate=\"no\">seasons/</code> من الأطلس"
+ },
+ "e5e3a3b81c57": {
+  "en": "There is no lightning",
+  "t": "لا يوجد برق"
+ },
+ "ef41c9cac98a": {
+  "en": "The seasons are the Atlas's, with its days, its snow and its colours",
+  "t": "الفصول هي فصول الأطلس، بأيامها وثلجها وألوانها"
+ },
+ "fd0b340481b5": {
+  "en": "A visit begins on the day of Vraki’s calendar beside today’s, in the year 1039 A.G. The watch in the corner is the Time Keeper of HusbandOutWorld.",
+  "t": "تبدأ الزيارة في اليوم الذي يقابل يومنا في تقويم فراكي، في سنة 1039 A.G. والساعة في الزاوية هي حافظ الوقت من HusbandOutWorld."
+ }
+}

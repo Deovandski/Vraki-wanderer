@@ -1,0 +1,114 @@
+{
+ "1137a53e74ef": {
+  "en": "the file, the line and the version",
+  "t": "il file, la riga e la versione"
+ },
+ "12863f1cf7bb": {
+  "en": "The engine sends a ray through the middle of the view and takes the first thing that it meets. Everything knows where it came from: a line of a map, or a rule of this engine. The screen says which of the two it is.",
+  "t": "Il motore lancia un raggio dal centro della vista e prende la prima cosa che incontra. Ogni cosa sa da dove viene: da una riga di una mappa o da una regola di questo motore. La schermata dice quale delle due."
+ },
+ "13cb9c24767f": {
+  "en": "The Findings page lists what is odd on the maps: a house in the water, a road that only one of two maps has, a place that nobody can walk to. It is made again at every build, so it is never older than the maps.",
+  "t": "La pagina Anomalie elenca quello che c'è di strano sulle mappe: una casa nell'acqua, una strada che solo una di due mappe ha, un luogo in cui nessuno può arrivare a piedi. Viene rifatta a ogni build, quindi non è mai più vecchia delle mappe."
+ },
+ "15c4b25f29ad": {
+  "en": "Where is the mistake?",
+  "t": "Dov'è l'errore?"
+ },
+ "167a59b68dfc": {
+  "en": "The findings of this build",
+  "t": "Le anomalie di questa build"
+ },
+ "1dbbcf19a410": {
+  "en": "A report is filled in, and never sent by itself",
+  "t": "La segnalazione si compila, ma non parte mai da sola"
+ },
+ "1fa5fd2a4a4b": {
+  "en": "From something odd to the line behind it",
+  "t": "Da qualcosa di strano alla riga che c'è dietro"
+ },
+ "2531b2be2160": {
+  "en": "with the debug screen open",
+  "t": "con la schermata di debug aperta"
+ },
+ "26ce47b4c4c2": {
+  "en": "Under the small map are the last 60 pictures, a bar for each: how long it took, and how much of that the engine needed. It is the performance counter of Sinoi the Fisherman.",
+  "t": "Sotto la mappa piccola ci sono le ultime 60 immagini, con una barra per ciascuna: quanto tempo ha richiesto, e quanto di quel tempo è servito al motore. È il contatore delle prestazioni di Sinoi the Fisherman."
+ },
+ "2d0f6f6e9a41": {
+  "en": "In the map",
+  "t": "Nella mappa"
+ },
+ "30b76f91ef33": {
+  "en": "The source that everything in a town carries with it",
+  "t": "L'origine che ogni cosa in una città porta con sé"
+ },
+ "355d872ec729": {
+  "en": "People and their profiles",
+  "t": "Le persone e i loro profili"
+ },
+ "365bd3d9962c": {
+  "en": "The screen names its source",
+  "t": "La schermata dice da dove viene"
+ },
+ "367a4257e45e": {
+  "en": "The engine looks for mistakes by itself",
+  "t": "Il motore cerca gli errori da solo"
+ },
+ "4754dcd26b96": {
+  "en": "Report it here",
+  "t": "Segnalalo qui"
+ },
+ "4ad365a3a89f": {
+  "en": "Something looks wrong",
+  "t": "Qualcosa non torna"
+ },
+ "57f35bddd593": {
+  "en": "It gets fixed at its source",
+  "t": "Si corregge all'origine"
+ },
+ "592dcd381553": {
+  "en": "The visitor sees what it says and sends it on GitHub, or doesn’t.",
+  "t": "Il visitatore vede che cosa dice e la invia su GitHub, oppure no."
+ },
+ "77be2c1244f4": {
+  "en": "Deovandski, 2026-12-27: “We're going to have something like the debug screen of Minecraft as well.” It is on from the start, as he asked.",
+  "t": "Deovandski, 2026-12-27: «Avremo anche qualcosa come la schermata di debug di Minecraft». È attiva fin dall'inizio, come da richiesta."
+ },
+ "85fbd4473d0a": {
+  "en": "How anybody can find the line of the map behind the house they look at.",
+  "t": "Come chiunque può trovare la riga della mappa che sta dietro la casa che guarda."
+ },
+ "8af1b0b520a0": {
+  "en": "Vraki Wanderer · The debug screen and the findings",
+  "t": "Vraki Wanderer · La schermata di debug e le anomalie"
+ },
+ "9106bb487271": {
+  "en": "In the engine",
+  "t": "Nel motore"
+ },
+ "9961db2db380": {
+  "en": "A debug screen for everybody",
+  "t": "Una schermata di debug per tutti"
+ },
+ "9b7dea3c76b7": {
+  "en": "To raise a town, it has to understand every line of the map. What it stumbles over is worth knowing for whoever draws the maps.",
+  "t": "Per innalzare una città, deve capire ogni riga della mappa. Ciò in cui inciampa è utile a chi disegna le mappe."
+ },
+ "a538246e5eec": {
+  "en": "Look at it",
+  "t": "Guardalo"
+ },
+ "a91f68c7c2b1": {
+  "en": "<code translate=\"no\">tools/engine-test.ts</code> reads the debug screen of the finished engine",
+  "t": "<code translate=\"no\">tools/engine-test.ts</code> legge la schermata di debug del motore finito"
+ },
+ "b816afb56bef": {
+  "en": "Report it to Vraki Atlas",
+  "t": "Segnalalo a Vraki Atlas"
+ },
+ "b9bf75df04aa": {
+  "en": "<code translate=\"no\">findings.json</code>, the list for the Findings page, at every build",
+  "t": "<code translate=\"no\">findings.json</code>, l'elenco per la pagina Anomalie, a ogni build"
+ }
+}

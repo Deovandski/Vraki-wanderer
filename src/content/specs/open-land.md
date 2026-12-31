@@ -1,0 +1,33 @@
+---
+title: The land between the towns
+order: 75
+group: walk
+summary: How one walks out of a town and into the next one, with no loading in between.
+chart:
+  title: On the way to the next town
+  steps:
+    - { kind: start, icon: "🚶", title: "Somebody leaves a town" }
+    - { icon: "⛰️", title: "The land comes piece by piece", text: "one more in every picture" }
+    - { icon: "🏘️", title: "The next town is raised in the haze", text: "a little in every picture" }
+    - { icon: "🧭", title: "Halfway there, metres are counted from it" }
+    - { kind: end, icon: "🏰", title: "They walk in through its gate" }
+sheet:
+  reads: "The scenery, the heights and the roads of the world map"
+  writes: "`land.json`, where each town lies and ends, at every build"
+  checked: "A test over the whole map: no step between two pieces, all water level, and a way out of every gate"
+  code: ["engine/land/src/", "engine/walk/src/open.rs", "engine/look/src/vista.rs", "engine/inspect/src/out.rs"]
+why:
+  - { what: "An open world", because: "Deovandski, 2026-12-30: “make this truly open world and we allow people to travel between places”." }
+  - { what: "Made piece by piece, and not stored", because: "One large file of the land would be tens of megabytes. A piece takes about a thousandth of a second, so it can be made when somebody comes near and forgotten afterwards." }
+  - { what: "Much smaller than in the novels", because: "Deovandski chose the scale of Sanbi’s streets for the land. From Forway to Sanbi it is two hours on foot. The clock still counts the days of the Atlas." }
+decisions: [6, 7, 16]
+see: { page: "walk/#fork-point", name: "Fork-point, with a road out of town" }
+---
+
+A piece of land is 256 metres wide. Its place on the map alone decides how it looks, so the same hill is there on every visit.
+
+The Atlas has a height only here and there. The hills in between are this engine’s own, and so are the bends of a road.
+
+How far one sees depends on the painter: three times as far with a graphics card as without one.
+
+Gandew and Sundeath lie inside their mountains. Whoever comes to the foot of the mountain goes in by its gate.

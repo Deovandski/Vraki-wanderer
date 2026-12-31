@@ -1,0 +1,110 @@
+{
+ "00297bcf162a": {
+  "en": "Files are read, and scripts are left alone. So a change in one repository can’t do anything in another.",
+  "t": "ファイルは読みますが、スクリプトには触れません。だから、あるリポジトリの変更が別のリポジトリで何かをすることはありません。"
+ },
+ "01ebeb448ce8": {
+  "en": "<code>docs/PIPELINE.md</code> lists what is still only in this engine, so that it can move to the Atlas.",
+  "t": "<code>docs/PIPELINE.md</code> には、まだこのエンジンの中にしかないものを並べてあります。いずれ Atlas へ移すためです。"
+ },
+ "0b049b53465f": {
+  "en": "Nothing to do",
+  "t": "することなし"
+ },
+ "15ce1ae44a41": {
+  "en": "What the engine doesn’t know in a file, it leaves out, and the pull request says so. A file that it can’t understand at all is refused by name, with its line.",
+  "t": "ファイルの中にエンジンの知らないものがあれば、読み飛ばして、プルリクエストにそう書きます。まったく理解できないファイルは、名前と行を示して受け取りを断ります。"
+ },
+ "25d3c7e39ddd": {
+  "en": "Can the engine read them all?",
+  "t": "エンジンは全部読めた？"
+ },
+ "2995582a86cb": {
+  "en": "Vraki Wanderer · The daily copy",
+  "t": "Vraki Wanderer · 毎日のコピー"
+ },
+ "2b7e51f2bb3c": {
+  "en": "Stop, and say which file",
+  "t": "止まって、どのファイルかを伝える"
+ },
+ "2c45aaac25d3": {
+  "en": "Worked out afterwards",
+  "t": "あとから考えた理由"
+ },
+ "2e0c3d0176ae": {
+  "en": "Every night at 3:39 AM in Chicago",
+  "t": "毎晩、シカゴ時間の午前 3:39"
+ },
+ "415c630cff00": {
+  "en": "Nothing of the Atlas is ever run here",
+  "t": "Atlas のものは、ここでは何も実行しない"
+ },
+ "515c18e77fa1": {
+  "en": "Did anything change?",
+  "t": "何か変わった？"
+ },
+ "5c8e261f4842": {
+  "en": "Raising a town",
+  "t": "町を建てる"
+ },
+ "5f5211112276": {
+  "en": "Read every file with the engine’s own reader",
+  "t": "エンジン自身の読み取り機能で全ファイルを読む"
+ },
+ "66480e7334d0": {
+  "en": "Fetch Vraki Atlas",
+  "t": "Vraki Atlas を取得する"
+ },
+ "6a8c29afa915": {
+  "en": "Deovandski, 2026-12-27: “this 3D render does not get in the way of the pipeline, but more like it's just another way to see the world”. A broken walk can’t hold up the Atlas or a game, because none of them reads anything from here.",
+  "t": "Deovandski、2026-12-27：「この3Dレンダーはパイプラインの邪魔をしない。世界を見るもうひとつの方法、という感じだ」。散歩が壊れても、Atlas やゲームを止めることはありません。どれもここからは何も読まないからです。"
+ },
+ "6b6eeeb933e9": {
+  "en": "They all take the same version of the world.",
+  "t": "みんなが同じ版の世界を受け取ります。"
+ },
+ "846a7c94ff6f": {
+  "en": "How the newest maps get here every night, and what happens when one of them is broken.",
+  "t": "最新の地図が毎晩どうやってここへ届くのか。そして、そのどれかが壊れていたらどうなるのか。"
+ },
+ "85edac40e15b": {
+  "en": "Deovandski merges it, and the website follows",
+  "t": "Deovandski がマージし、ウェブサイトも変わる"
+ },
+ "91cb1a09a2ac": {
+  "en": "The engine’s own reader, then every check that a pull request gets",
+  "t": "まずエンジン自身の読み取り機能、続いてプルリクエストが受けるすべての確認"
+ },
+ "98ccf501d55e": {
+  "en": "The copy is never edited here. A wrong fact is changed in Vraki Atlas, and the next copy brings it.",
+  "t": "ここではコピーを決して編集しません。間違った事実は Vraki Atlas で直し、次のコピーがそれを運んできます。"
+ },
+ "b2edf7f85736": {
+  "en": "Copy them",
+  "t": "コピーする"
+ },
+ "c2a4d35921de": {
+  "en": "Every repository copies at the same minute",
+  "t": "どのリポジトリも同じ分にコピーする"
+ },
+ "cca171d85f22": {
+  "en": "<code translate=\"no\">atlas/</code>, with the commit that it came from, and one pull request",
+  "t": "<code translate=\"no\">atlas/</code> と、その元になったコミット、そしてプルリクエストをひとつ"
+ },
+ "d07e84e69d81": {
+  "en": "The files of Vraki Atlas that the engine knows by name",
+  "t": "Vraki Atlas のファイルのうち、エンジンが名前を知っているもの"
+ },
+ "d34ca58336f7": {
+  "en": "Data flows one way",
+  "t": "データの流れは一方通行"
+ },
+ "e826a4a1c92c": {
+  "en": "the website stays as it was",
+  "t": "ウェブサイトは元のまま"
+ },
+ "ed8af0c56945": {
+  "en": "One pull request",
+  "t": "プルリクエストをひとつ"
+ }
+}

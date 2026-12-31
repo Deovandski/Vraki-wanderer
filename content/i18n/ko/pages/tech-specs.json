@@ -1,0 +1,142 @@
+{
+ "0265a28be8ae": {
+  "en": "languages",
+  "t": "개 언어"
+ },
+ "0cfbed75aa99": {
+  "en": "They come from what was written down at the time. One that was worked out afterwards says so.",
+  "t": "그때 적어 둔 것에서 가져왔습니다. 나중에 헤아린 이유에는 그렇다고 적혀 있습니다."
+ },
+ "0dd703cc14d6": {
+  "en": "How 3D models of buildings, furniture, people and lamps get into the town, near and far.",
+  "t": "건물, 가구, 사람, 등불의 3D 모델이 가까이에서든 멀리에서든 도시에 놓이는 방법."
+ },
+ "103dc5b9c2c9": {
+  "en": "From the maps to a town",
+  "t": "지도에서 도시로"
+ },
+ "1079e8f9ba52": {
+  "en": "Kept current",
+  "t": "늘 최신으로"
+ },
+ "16ddfb1dd15c": {
+  "en": "The way from a map to a town, the 3D engine, the walk itself, and this website",
+  "t": "지도가 도시가 되기까지, 3D 엔진, 산책 자체, 그리고 이 웹사이트"
+ },
+ "2eb56be3c2d9": {
+  "en": "Sources",
+  "t": "출처"
+ },
+ "3db83b3e089c": {
+  "en": "How one walks out of a town and into the next one, with no loading in between.",
+  "t": "도시를 걸어 나가 불러오는 시간 없이 다음 도시로 들어가는 방법."
+ },
+ "3e75f31584d7": {
+  "en": "This build",
+  "t": "이 빌드"
+ },
+ "473d46dd47b5": {
+  "en": "A change to a part changes its spec in the same pull request. The build stops when a spec names a file that is gone.",
+  "t": "어떤 부분을 바꾸면 같은 풀 리퀘스트에서 그 사양도 바꿉니다. 사양에 적힌 파일이 사라졌으면 빌드가 멈춥니다."
+ },
+ "51a349b4ad51": {
+  "en": "tests of the engine before every merge",
+  "t": "병합할 때마다 먼저 돌리는 엔진 테스트"
+ },
+ "54d6f39ffdb2": {
+  "en": "One scene, two painters",
+  "t": "하나의 장면, 두 화가"
+ },
+ "5dc059c26940": {
+  "en": "lines of Rust",
+  "t": "줄의 Rust 코드"
+ },
+ "613b24bb40f1": {
+  "en": "Sky, weather and seasons",
+  "t": "하늘, 날씨, 계절"
+ },
+ "648f97e32ad4": {
+  "en": "Walking, and riding a Big Winga",
+  "t": "걷기, 그리고 빅 윙가 타기"
+ },
+ "662b2996a57a": {
+  "en": "How a visitor moves, bumps into things and flies, at the same speed on every computer.",
+  "t": "방문자가 어느 컴퓨터에서나 같은 속도로 움직이고, 부딪히고, 나는 방법."
+ },
+ "6d018fd77ed9": {
+  "en": "Why it rains here on the day that it rains in every other game of Vraki.",
+  "t": "브라키의 다른 모든 게임에 비가 오는 날, 이곳에도 비가 오는 이유."
+ },
+ "6e23b7391a98": {
+  "en": "How Vraki Wanderer works, and why: a page for each part of its 3D engine, with a flowchart, the files behind it and the reasons.",
+  "t": "Vraki Wanderer가 작동하는 방식과 그 이유. 3D 엔진의 부분마다 한 페이지씩, 흐름도와 그 뒤의 파일과 이유를 담았습니다."
+ },
+ "6f44046c786d": {
+  "en": "The pages around the walk, their languages, and what they keep about a visitor.",
+  "t": "산책을 둘러싼 페이지들, 그 언어, 그리고 방문자에 대해 간직하는 것."
+ },
+ "70dbd1e5b9c0": {
+  "en": "decisions written down",
+  "t": "적어 둔 결정"
+ },
+ "72509a618134": {
+  "en": "models from the Atlas",
+  "t": "Atlas에서 온 모델"
+ },
+ "7a269c05f60b": {
+  "en": "How a town gets onto the screen, on a graphics card or without one.",
+  "t": "그래픽 카드가 있든 없든 도시가 화면에 나타나는 방법."
+ },
+ "87b6d1c312e1": {
+  "en": "places one can walk in",
+  "t": "걸을 수 있는 곳"
+ },
+ "8db786b84342": {
+  "en": "Checks, and this website",
+  "t": "확인, 그리고 이 웹사이트"
+ },
+ "967e07024435": {
+  "en": "<a href=\"/debug/\">Stats for nerds</a> has the live numbers, and the code is on <a href=\"https://github.com/Deovandski/Vraki-wanderer\">GitHub</a>",
+  "t": "지금의 숫자는 <a href=\"/debug/\">전문가용 통계</a>에 있고, 코드는 <a href=\"https://github.com/Deovandski/Vraki-wanderer\">GitHub</a>에 있습니다"
+ },
+ "a6c44a90337a": {
+  "en": "Covers",
+  "t": "다루는 범위"
+ },
+ "a927ef2f9fbe": {
+  "en": "How a list of streets and buildings becomes a whole town, the same one on every computer.",
+  "t": "거리와 건물의 목록이 어느 컴퓨터에서나 똑같은 하나의 도시가 되기까지."
+ },
+ "bd655080aebe": {
+  "en": "KB to download the engine",
+  "t": "KB, 엔진을 내려받는 크기"
+ },
+ "c3bf84287c91": {
+  "en": "Reasons",
+  "t": "이유"
+ },
+ "c5744c5c17ff": {
+  "en": "The Atlas’s models",
+  "t": "Atlas의 모델"
+ },
+ "cd54be2a66f1": {
+  "en": "How the streets fill with people whom nobody stores, and how one meets the people of the novels.",
+  "t": "아무 데도 저장되지 않은 사람들로 거리가 채워지는 방법과, 소설 속 인물을 만나는 방법."
+ },
+ "d9c635179b10": {
+  "en": "In the walk",
+  "t": "산책 속에서"
+ },
+ "df2d6bca0ea1": {
+  "en": "The code, the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/docs/ENGINE.md\">notes on the engine</a>, and the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/docs/decisions/README.md\">decisions</a>",
+  "t": "코드, <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/docs/ENGINE.md\">엔진에 관한 메모</a>, 그리고 <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/docs/decisions/README.md\">결정 기록</a>"
+ },
+ "e99d19aa283e": {
+  "en": "Vraki Wanderer · Tech Specs",
+  "t": "Vraki Wanderer · 기술 사양"
+ },
+ "f2329305ac71": {
+  "en": "How the walk works, and why it works that way. Each part has a page of its own: a flowchart, a spec sheet with the files behind it, and the reasons.",
+  "t": "산책이 작동하는 방식과 그렇게 작동하는 이유. 부분마다 자기 페이지가 있습니다. 흐름도, 그 뒤의 파일을 적은 사양서, 그리고 이유가 있습니다."
+ }
+}

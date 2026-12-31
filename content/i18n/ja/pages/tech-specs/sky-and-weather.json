@@ -1,0 +1,106 @@
+{
+ "096b74e5f3b4": {
+  "en": "The weather is the Atlas's, worked out again here",
+  "t": "天気は Atlas のもので、ここでもう一度計算する"
+ },
+ "0ad963a13d2e": {
+  "en": "The season, and the snow of the last five days",
+  "t": "季節と、この五日間の雪"
+ },
+ "168ad84e3544": {
+  "en": "The weather of that day",
+  "t": "その日の天気"
+ },
+ "31dd1a753ddf": {
+  "en": "Flashes can harm people with photosensitive epilepsy.",
+  "t": "閃光は、光感受性てんかんの人に害を及ぼすことがあります。"
+ },
+ "3c8cc08bd6ce": {
+  "en": "A storm in Sanbi",
+  "t": "サンビの嵐"
+ },
+ "3f7d3153068c": {
+  "en": "Deovandski, 2026-12-26: “That way the weather is going to be the same for all games on all those days”.",
+  "t": "Deovandski、2026-12-26：「そうすれば、どの日もすべてのゲームで同じ天気になる」"
+ },
+ "4f2a16847e28": {
+  "en": "Deovandski, 2026-12-27: “the night color of the sky is not matching the actual moon color in the story”. The moon of Vraki is green.",
+  "t": "Deovandski、2026-12-27：「夜空の色が、物語の本当の月の色と合っていない」。ヴラキの月は緑色です。"
+ },
+ "533ebcaa81f7": {
+  "en": "Snow lies where the weather of the last days left it. Trees turn one kind after the other, so a wood changes tree by tree.",
+  "t": "雪は、この数日の天気が積もらせた場所に残ります。木は種類ごとに順番に色づくので、森は一本ずつ変わっていきます。"
+ },
+ "5df6ca23a1a7": {
+  "en": "Nights are green",
+  "t": "夜は緑色"
+ },
+ "5ffda3c42c48": {
+  "en": "The sky is the Atlas's",
+  "t": "空は Atlas のもの"
+ },
+ "6aad7135f217": {
+  "en": "What the sky looks like right now",
+  "t": "今、空はどう見えるか"
+ },
+ "7bbecabd04cb": {
+  "en": "Vraki Wanderer · Sky, weather and seasons",
+  "t": "Vraki Wanderer · 空、天気、季節"
+ },
+ "7f5d20fbf5dd": {
+  "en": "The Atlas’s worked examples: 400 for the weather and the wind, and 180 for the seasons",
+  "t": "Atlas にある計算済みの例：天気と風が 400 件、季節が 180 件"
+ },
+ "808723e82b69": {
+  "en": "The date decides the weather",
+  "t": "天気は日付で決まる"
+ },
+ "84c324d2ffe2": {
+  "en": "The sun rises earlier in the east and later in the west, and a full moon makes a brighter night than none. In a storm the lamps are lit by day.",
+  "t": "太陽は東では早く、西では遅く昇ります。満月の夜は、月のない夜より明るくなります。嵐のときは昼でもランプがともります。"
+ },
+ "a194895cf12d": {
+  "en": "from the date alone",
+  "t": "日付だけで決まる"
+ },
+ "a4e953535c0f": {
+  "en": "Where the sun and the moon stand",
+  "t": "太陽と月の位置"
+ },
+ "a88cf5c463b8": {
+  "en": "Storing the weather is what the Atlas avoids, and running the Atlas’s own code here would go against the one way that data flows. The examples prove that both give the same.",
+  "t": "天気を保存することは、Atlas が避けていることです。かといって Atlas のコードをここで実行すれば、データの一方通行に反します。どちらも同じ結果になることは、例が証明しています。"
+ },
+ "af05f7b29e04": {
+  "en": "A day, an hour and a town",
+  "t": "日、時刻、そして町"
+ },
+ "bd0200a6bd47": {
+  "en": "The steps are written again in Rust",
+  "t": "手順をもう一度 Rust で書く"
+ },
+ "c49349e5ef95": {
+  "en": "The colours of light, haze and lamps",
+  "t": "光、かすみ、ランプの色"
+ },
+ "d309d2c17233": {
+  "en": "Both painters use them",
+  "t": "二人の絵描きがどちらも使う"
+ },
+ "d8dcab496cee": {
+  "en": "<code translate=\"no\">daylight/</code>, <code translate=\"no\">weather/</code> and <code translate=\"no\">seasons/</code> of the Atlas",
+  "t": "Atlas の <code translate=\"no\">daylight/</code>、<code translate=\"no\">weather/</code>、<code translate=\"no\">seasons/</code>"
+ },
+ "e5e3a3b81c57": {
+  "en": "There is no lightning",
+  "t": "稲妻はない"
+ },
+ "ef41c9cac98a": {
+  "en": "The seasons are the Atlas's, with its days, its snow and its colours",
+  "t": "季節は Atlas のもの。日付も、雪も、色も"
+ },
+ "fd0b340481b5": {
+  "en": "A visit begins on the day of Vraki’s calendar beside today’s, in the year 1039 A.G. The watch in the corner is the Time Keeper of HusbandOutWorld.",
+  "t": "散歩は、ヴラキの暦で今日にあたる 1039 A.G. の日から始まります。隅にある時計は、HusbandOutWorld の時計「タイムキーパー」です。"
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "16d3169e4977": {
+  "en": "The language, the text size, a few choices of the walk, and the pages that were visited, for when there is no connection",
+  "t": "ภาษา ขนาดตัวอักษร ตัวเลือกบางอย่างของการเดินชม และหน้าที่เคยเข้าชม ไว้ใช้เมื่อไม่มีการเชื่อมต่อ"
+ },
+ "20b0f7844191": {
+  "en": "The walk is a page like any other. Its engine is fetched only when that page opens, so the rest of the website stays light.",
+  "t": "การเดินชมเป็นหน้าเหมือนหน้าอื่น ๆ เอนจินจะถูกดึงมาเมื่อเปิดหน้านั้นเท่านั้น ส่วนอื่นของเว็บไซต์จึงยังเบา"
+ },
+ "246ea1f9a90a": {
+  "en": "A page in English",
+  "t": "หน้าภาษาอังกฤษหนึ่งหน้า"
+ },
+ "2573cc19b2d5": {
+  "en": "The type check finds a mistake before a page breaks. The whole discussion is in <code translate=\"no\">docs/ARCHITECTURE.md</code>.",
+  "t": "การตรวจชนิดข้อมูลพบข้อผิดพลาดก่อนที่หน้าจะเสีย อ่านรายละเอียดทั้งหมดได้ใน <code translate=\"no\">docs/ARCHITECTURE.md</code>"
+ },
+ "2bc966fe99d1": {
+  "en": "Cut into sentences and headings",
+  "t": "แบ่งเป็นประโยคและหัวข้อ"
+ },
+ "2f938f46cdb7": {
+  "en": "A sentence that doesn’t change is never translated twice. When the English changes, only that sentence shows in English until it has a new translation.",
+  "t": "ประโยคที่ไม่เปลี่ยนจะไม่ถูกแปลซ้ำ เมื่อภาษาอังกฤษเปลี่ยน มีเพียงประโยคนั้นที่แสดงเป็นภาษาอังกฤษจนกว่าจะมีคำแปลใหม่"
+ },
+ "377f415dafbf": {
+  "en": "Use it",
+  "t": "ใช้คำแปลนั้น"
+ },
+ "3b50aad9dd12": {
+  "en": "GitHub Pages",
+  "t": "GitHub Pages"
+ },
+ "3f42a45fbc21": {
+  "en": "A copy of the page for each language",
+  "t": "สำเนาของหน้าสำหรับแต่ละภาษา"
+ },
+ "4610fa592653": {
+  "en": "What the site remembers stays in the visitor’s own browser.",
+  "t": "สิ่งที่เว็บไซต์จำไว้อยู่ในเบราว์เซอร์ของผู้มาเยือนเอง"
+ },
+ "483d1d1a68ab": {
+  "en": "Vraki Wanderer · This website",
+  "t": "Vraki Wanderer · เว็บไซต์นี้"
+ },
+ "49c0dfde4d29": {
+  "en": "There is no server and no database. Whatever a page shows was built beforehand or is worked out in the browser.",
+  "t": "ไม่มีเซิร์ฟเวอร์และไม่มีฐานข้อมูล สิ่งที่แสดงในหน้าถูกสร้างไว้ล่วงหน้าหรือคำนวณในเบราว์เซอร์"
+ },
+ "5066a07ecc25": {
+  "en": "A page then opens at once in any language, and nothing that a visitor reads goes to a translation service.",
+  "t": "หน้าจึงเปิดได้ทันทีในทุกภาษา และสิ่งที่ผู้มาเยือนอ่านไม่ถูกส่งไปยังบริการแปลใด ๆ"
+ },
+ "63a9683a91d6": {
+  "en": "From one English page to every language",
+  "t": "จากหน้าภาษาอังกฤษหน้าเดียวสู่ทุกภาษา"
+ },
+ "7537b8ff0e3f": {
+  "en": "Leave it in English",
+  "t": "คงไว้เป็นภาษาอังกฤษ"
+ },
+ "9610eab0364e": {
+  "en": "Translations are written ahead of time",
+  "t": "คำแปลเขียนไว้ล่วงหน้า"
+ },
+ "9c9961994792": {
+  "en": "No cookies, no analytics and no ads",
+  "t": "ไม่มีคุกกี้ ไม่มีการวิเคราะห์ และไม่มีโฆษณา"
+ },
+ "b67c194d9575": {
+  "en": "Plain files, a Markdown copy of each page, and a list of them for AI tools",
+  "t": "ไฟล์ธรรมดา สำเนา Markdown ของแต่ละหน้า และรายการของสำเนาเหล่านั้นสำหรับเครื่องมือ AI"
+ },
+ "bd33f6d4f40c": {
+  "en": "Astro and TypeScript",
+  "t": "Astro และ TypeScript"
+ },
+ "cdfb6c888f8a": {
+  "en": "<code translate=\"no\">src/</code> and <code translate=\"no\">content/i18n/</code>",
+  "t": "<code translate=\"no\">src/</code> และ <code translate=\"no\">content/i18n/</code>"
+ },
+ "ebbffbd4100d": {
+  "en": "Is there a translation?",
+  "t": "มีคำแปลไหม"
+ },
+ "fd2ccead310d": {
+  "en": "<code translate=\"no\">npm run check</code>, <code translate=\"no\">npm run build</code> and <code translate=\"no\">npm run perf</code>",
+  "t": "<code translate=\"no\">npm run check</code> <code translate=\"no\">npm run build</code> และ <code translate=\"no\">npm run perf</code>"
+ }
+}

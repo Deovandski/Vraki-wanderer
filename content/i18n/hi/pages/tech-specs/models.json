@@ -1,0 +1,106 @@
+{
+ "06f00f5c6cb2": {
+  "en": "Vraki Wanderer · The Atlas’s models",
+  "t": "Vraki Wanderer · Atlas के मॉडल"
+ },
+ "145ddda80ab3": {
+  "en": "A person is a model with joints. The engine bends its hips, knees, shoulders and elbows, and the feet decide how high the body is, so nobody sinks into the street.",
+  "t": "इंसान जोड़ों वाला एक मॉडल है। इंजन उसके कूल्हे, घुटने, कंधे और कोहनियाँ मोड़ता है, और शरीर कितना ऊँचा हो यह पैर तय करते हैं, इसलिए कोई सड़क में नहीं धँसता।"
+ },
+ "290503835f3d": {
+  "en": "Colours sit on the corners of a model",
+  "t": "रंग मॉडल के कोनों पर रहते हैं"
+ },
+ "2d3e177824ec": {
+  "en": "How one model is shown",
+  "t": "एक मॉडल कैसे दिखाया जाता है"
+ },
+ "323abdcfb1d4": {
+  "en": "A model of the Atlas",
+  "t": "Atlas का एक मॉडल"
+ },
+ "3b47e1054854": {
+  "en": "Packed for the website",
+  "t": "वेबसाइट के लिए पैक किया हुआ"
+ },
+ "49b2cf9ade90": {
+  "en": "Far",
+  "t": "बहुत दूर"
+ },
+ "5853766f797a": {
+  "en": "cut from the model itself",
+  "t": "ख़ुद मॉडल से काटे हुए"
+ },
+ "58af05c812cf": {
+  "en": "A model of the Atlas comes before anything this engine would build",
+  "t": "Atlas का मॉडल हर उस चीज़ से पहले आता है जो यह इंजन ख़ुद बनाता"
+ },
+ "65954ecd9474": {
+  "en": "plain colours, no textures",
+  "t": "सादे रंग, कोई टेक्सचर नहीं"
+ },
+ "70f71bf8cb3c": {
+  "en": "Its light version",
+  "t": "उसका हल्का रूप"
+ },
+ "78d1efe042f7": {
+  "en": "The rooms of Sanbi Castle and its three towers come from there too, with their walls, windows, doors and every piece of furniture. What the Atlas has no model of yet is drawn by this engine, in the size that the Atlas gives.",
+  "t": "सनबी क़िले के कमरे और उसकी तीन मीनारें भी वहीं से आती हैं, दीवारों, खिड़कियों, दरवाज़ों और एक-एक फ़र्नीचर के साथ। जिसका Atlas में अभी कोई मॉडल नहीं है, उसे यह इंजन बनाता है, उसी आकार में जो Atlas बताता है।"
+ },
+ "7997146b871c": {
+  "en": "<code translate=\"no\">models/made/</code> and <code translate=\"no\">models/places/</code> of the Atlas",
+  "t": "Atlas के <code translate=\"no\">models/made/</code> और <code translate=\"no\">models/places/</code>"
+ },
+ "89d7e525a91b": {
+  "en": "The daily copy refuses a model that needs more than plain colours",
+  "t": "जिस मॉडल को सादे रंगों से ज़्यादा कुछ चाहिए, रोज़ की कॉपी उसे लौटा देती है"
+ },
+ "a8d4b8fbae2f": {
+  "en": "Painted with the town",
+  "t": "शहर के साथ बनता है"
+ },
+ "bd9add876187": {
+  "en": "Far models are made from the near ones",
+  "t": "दूर के मॉडल पास वालों से बनते हैं"
+ },
+ "bdede33e34c8": {
+  "en": "Deovandski, 2026-12-30: “we should allow 3D models or something of the sort for a better pipeline structure”.",
+  "t": "Deovandski, 2026-12-30: “पाइपलाइन का ढाँचा बेहतर हो, इसके लिए हमें 3D मॉडल या ऐसी किसी चीज़ की गुंजाइश रखनी चाहिए”।"
+ },
+ "c1d923c0c1e1": {
+  "en": "A model has more colours than there is room for among the engine’s textures.",
+  "t": "एक मॉडल में इतने रंग होते हैं कि इंजन के टेक्सचरों में उनके लिए जगह नहीं है।"
+ },
+ "c4fcc88e213f": {
+  "en": "The whole model",
+  "t": "पूरा मॉडल"
+ },
+ "c7a5ba000789": {
+  "en": "A new model then needs nothing by hand, and a street with hundreds of lamps still paints fast.",
+  "t": "तब नए मॉडल के लिए हाथ से कुछ नहीं करना पड़ता, और सैकड़ों लैंपों वाली सड़क भी तेज़ी से बनती है।"
+ },
+ "dd011a3eb44b": {
+  "en": "How far away is it?",
+  "t": "वह कितनी दूर है?"
+ },
+ "dff3ff082161": {
+  "en": "The Atlas says where a thing stands, which way it looks and what one bumps into. The engine only reads that.",
+  "t": "कोई चीज़ कहाँ खड़ी है, किस ओर मुँह किए है और किससे टकराते हैं, यह Atlas बताता है। इंजन सिर्फ़ उसे पढ़ता है।"
+ },
+ "e5d853e246fc": {
+  "en": "a town fetches only the ones it needs",
+  "t": "शहर सिर्फ़ वही लाता है जो उसे चाहिए"
+ },
+ "ec42b1898270": {
+  "en": "A few blocks",
+  "t": "कुछ ब्लॉक"
+ },
+ "fcc451567343": {
+  "en": "Near",
+  "t": "पास"
+ },
+ "ff9e40754248": {
+  "en": "Farther",
+  "t": "थोड़ा दूर"
+ }
+}

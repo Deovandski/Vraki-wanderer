@@ -1,0 +1,106 @@
+{
+ "06f00f5c6cb2": {
+  "en": "Vraki Wanderer · The Atlas’s models",
+  "t": "Vraki Wanderer · Los modelos del Atlas"
+ },
+ "145ddda80ab3": {
+  "en": "A person is a model with joints. The engine bends its hips, knees, shoulders and elbows, and the feet decide how high the body is, so nobody sinks into the street.",
+  "t": "Una persona es un modelo con articulaciones. El motor dobla las caderas, las rodillas, los hombros y los codos, y los pies deciden a qué altura está el cuerpo, así que nadie se hunde en la calle."
+ },
+ "290503835f3d": {
+  "en": "Colours sit on the corners of a model",
+  "t": "Los colores van en las esquinas del modelo"
+ },
+ "2d3e177824ec": {
+  "en": "How one model is shown",
+  "t": "Cómo se muestra un modelo"
+ },
+ "323abdcfb1d4": {
+  "en": "A model of the Atlas",
+  "t": "Un modelo del Atlas"
+ },
+ "3b47e1054854": {
+  "en": "Packed for the website",
+  "t": "Empaquetado para el sitio web"
+ },
+ "49b2cf9ade90": {
+  "en": "Far",
+  "t": "Lejos"
+ },
+ "5853766f797a": {
+  "en": "cut from the model itself",
+  "t": "sacados del propio modelo"
+ },
+ "58af05c812cf": {
+  "en": "A model of the Atlas comes before anything this engine would build",
+  "t": "Un modelo del Atlas va antes que cualquier cosa que construiría este motor"
+ },
+ "65954ecd9474": {
+  "en": "plain colours, no textures",
+  "t": "colores lisos, sin texturas"
+ },
+ "70f71bf8cb3c": {
+  "en": "Its light version",
+  "t": "Su versión ligera"
+ },
+ "78d1efe042f7": {
+  "en": "The rooms of Sanbi Castle and its three towers come from there too, with their walls, windows, doors and every piece of furniture. What the Atlas has no model of yet is drawn by this engine, in the size that the Atlas gives.",
+  "t": "Las salas del castillo de Sanbi y sus tres torres también vienen de allí, con sus paredes, ventanas, puertas y cada uno de sus muebles. Aquello de lo que el Atlas aún no tiene modelo lo dibuja este motor, con el tamaño que da el Atlas."
+ },
+ "7997146b871c": {
+  "en": "<code translate=\"no\">models/made/</code> and <code translate=\"no\">models/places/</code> of the Atlas",
+  "t": "<code translate=\"no\">models/made/</code> y <code translate=\"no\">models/places/</code> del Atlas"
+ },
+ "89d7e525a91b": {
+  "en": "The daily copy refuses a model that needs more than plain colours",
+  "t": "La copia diaria rechaza un modelo que necesite algo más que colores lisos"
+ },
+ "a8d4b8fbae2f": {
+  "en": "Painted with the town",
+  "t": "Pintado con la ciudad"
+ },
+ "bd9add876187": {
+  "en": "Far models are made from the near ones",
+  "t": "Los modelos lejanos se hacen a partir de los cercanos"
+ },
+ "bdede33e34c8": {
+  "en": "Deovandski, 2026-12-30: “we should allow 3D models or something of the sort for a better pipeline structure”.",
+  "t": "Deovandski, 2026-12-30: «deberíamos permitir modelos 3D o algo por el estilo para tener un flujo de datos mejor estructurado»."
+ },
+ "c1d923c0c1e1": {
+  "en": "A model has more colours than there is room for among the engine’s textures.",
+  "t": "Un modelo tiene más colores de los que caben entre las texturas del motor."
+ },
+ "c4fcc88e213f": {
+  "en": "The whole model",
+  "t": "El modelo entero"
+ },
+ "c7a5ba000789": {
+  "en": "A new model then needs nothing by hand, and a street with hundreds of lamps still paints fast.",
+  "t": "Así, un modelo nuevo no necesita nada hecho a mano, y una calle con cientos de farolas se sigue pintando rápido."
+ },
+ "dd011a3eb44b": {
+  "en": "How far away is it?",
+  "t": "¿A qué distancia está?"
+ },
+ "dff3ff082161": {
+  "en": "The Atlas says where a thing stands, which way it looks and what one bumps into. The engine only reads that.",
+  "t": "El Atlas dice dónde está una cosa, hacia dónde mira y con qué se choca. El motor solo lo lee."
+ },
+ "e5d853e246fc": {
+  "en": "a town fetches only the ones it needs",
+  "t": "una ciudad descarga solo los que necesita"
+ },
+ "ec42b1898270": {
+  "en": "A few blocks",
+  "t": "Unos pocos bloques"
+ },
+ "fcc451567343": {
+  "en": "Near",
+  "t": "Cerca"
+ },
+ "ff9e40754248": {
+  "en": "Farther",
+  "t": "Más lejos"
+ }
+}

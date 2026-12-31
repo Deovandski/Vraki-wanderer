@@ -1,0 +1,106 @@
+{
+ "047a94ce99bf": {
+  "en": "A test over the whole map: no step between two pieces, all water level, and a way out of every gate",
+  "t": "Un test su tutta la mappa: nessun gradino tra due pezzi, tutta l'acqua in piano e una via d'uscita da ogni porta"
+ },
+ "0643a9af15cc": {
+  "en": "Somebody leaves a town",
+  "t": "Qualcuno lascia una città"
+ },
+ "0fcb925a0f8d": {
+  "en": "The Atlas has a height only here and there. The hills in between are this engine’s own, and so are the bends of a road.",
+  "t": "L'Atlas indica l'altezza solo qua e là. Le colline nel mezzo sono opera di questo motore, e così le curve di una strada."
+ },
+ "2c18fb2c3217": {
+  "en": "The land between the towns is raised piece by piece",
+  "t": "La campagna tra le città viene innalzata un pezzo alla volta"
+ },
+ "2dd849023d6f": {
+  "en": "Fork-point, with a road out of town",
+  "t": "Fork-point, con una strada che esce dalla città"
+ },
+ "414b3ff2b601": {
+  "en": "An open world",
+  "t": "Un mondo aperto"
+ },
+ "4c1a2c354622": {
+  "en": "They walk in through its gate",
+  "t": "Entra a piedi dalla sua porta"
+ },
+ "54cc5ac285b0": {
+  "en": "One large file of the land would be tens of megabytes. A piece takes about a thousandth of a second, so it can be made when somebody comes near and forgotten afterwards.",
+  "t": "Un unico grande file della campagna occuperebbe decine di megabyte. Un pezzo richiede circa un millesimo di secondo, quindi si può fare quando qualcuno si avvicina e dimenticare dopo."
+ },
+ "582fed7c3e37": {
+  "en": "a little in every picture",
+  "t": "un po' a ogni immagine"
+ },
+ "5e07aef8f3ad": {
+  "en": "Much smaller than in the novels",
+  "t": "Molto più piccolo che nei romanzi"
+ },
+ "6340f88472b4": {
+  "en": "The next town is raised in the haze",
+  "t": "La prossima città viene innalzata nella foschia"
+ },
+ "63efc1c8bbc3": {
+  "en": "How far one sees depends on the painter: three times as far with a graphics card as without one.",
+  "t": "Quanto lontano si vede dipende dal pittore: con una scheda grafica, tre volte più lontano che senza."
+ },
+ "678aacecae81": {
+  "en": "The walk starts in Sanbi, at the scale Deovandski settled",
+  "t": "La passeggiata comincia a Sanbi, alla scala fissata da Deovandski"
+ },
+ "6a4c37ffabd5": {
+  "en": "The scenery, the heights and the roads of the world map",
+  "t": "Il paesaggio, le altezze e le strade della mappa del mondo"
+ },
+ "844eb99f10d4": {
+  "en": "Room to leave the town later",
+  "t": "Spazio per lasciare la città più avanti"
+ },
+ "98256cb41589": {
+  "en": "Vraki Wanderer · The land between the towns",
+  "t": "Vraki Wanderer · La campagna tra le città"
+ },
+ "a4b83d487f1e": {
+  "en": "Halfway there, metres are counted from it",
+  "t": "A metà strada, i metri si contano a partire da lei"
+ },
+ "aab170f48242": {
+  "en": "Deovandski chose the scale of Sanbi’s streets for the land. From Forway to Sanbi it is two hours on foot. The clock still counts the days of the Atlas.",
+  "t": "Deovandski ha scelto per la campagna la scala delle strade di Sanbi. Da Forway a Sanbi ci sono due ore a piedi. L'orologio conta comunque i giorni dell'Atlas."
+ },
+ "bdc43c708218": {
+  "en": "Made piece by piece, and not stored",
+  "t": "Fatta un pezzo alla volta, e non salvata"
+ },
+ "bf9aaf33686e": {
+  "en": "one more in every picture",
+  "t": "uno in più a ogni immagine"
+ },
+ "c96471cf548f": {
+  "en": "Deovandski, 2026-12-30: “make this truly open world and we allow people to travel between places”.",
+  "t": "Deovandski, 2026-12-30: «rendere questo un vero mondo aperto e permettere alle persone di viaggiare tra i luoghi»."
+ },
+ "caa70aec71ad": {
+  "en": "Gandew and Sundeath lie inside their mountains. Whoever comes to the foot of the mountain goes in by its gate.",
+  "t": "Gandew e Sundeath si trovano dentro le loro montagne. Chi arriva ai piedi della montagna entra dalla sua porta."
+ },
+ "d38ddde885db": {
+  "en": "On the way to the next town",
+  "t": "In cammino verso la prossima città"
+ },
+ "de169f528b22": {
+  "en": "A piece of land is 256 metres wide. Its place on the map alone decides how it looks, so the same hill is there on every visit.",
+  "t": "Un pezzo di campagna è largo 256 metri. Il suo aspetto dipende solo dal suo posto sulla mappa, così la stessa collina è lì a ogni visita."
+ },
+ "f25fcfbfc6b7": {
+  "en": "<code translate=\"no\">land.json</code>, where each town lies and ends, at every build",
+  "t": "<code translate=\"no\">land.json</code>, dove si trova e dove finisce ogni città, a ogni build"
+ },
+ "ff3d76f919e9": {
+  "en": "The land comes piece by piece",
+  "t": "La campagna arriva un pezzo alla volta"
+ }
+}

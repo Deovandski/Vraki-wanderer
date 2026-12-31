@@ -34,6 +34,7 @@ export const REPO_URL = 'https://github.com/Deovandski/Vraki-wanderer';
 export const NAV: { href: string; label: string }[] = [
   { href: url('walk/'), label: 'Walk' },
   { href: url('findings/'), label: 'Findings' },
+  { href: url('tech-specs/'), label: 'Tech Specs' },
   { href: url('#privacy'), label: 'Privacy' },
   { href: REPO_URL, label: 'GitHub' },
 ];

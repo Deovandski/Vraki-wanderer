@@ -1,0 +1,90 @@
+{
+ "17e6a605cfb7": {
+  "en": "Somebody in the crowd",
+  "t": "คนหนึ่งในฝูงชน"
+ },
+ "1964aa3f323a": {
+  "en": "The town and the time",
+  "t": "เมืองและเวลา"
+ },
+ "1f55bd940e62": {
+  "en": "Everybody has a name",
+  "t": "ทุกคนมีชื่อ"
+ },
+ "205186a5816f": {
+  "en": "Deovandski, 2026-12-30: “Allow the player to see those names and click to interact to see their profile.”",
+  "t": "Deovandski, 2026-12-30: “ให้ผู้เล่นเห็นชื่อเหล่านั้น และคลิกเพื่อโต้ตอบและดูประวัติของพวกเขาได้”"
+ },
+ "20e3507c9ef0": {
+  "en": "Spoilers are closed at first",
+  "t": "สปอยเลอร์ปิดไว้ก่อน"
+ },
+ "21996df2c6b2": {
+  "en": "Their name, and a profile to open",
+  "t": "ชื่อ และประวัติที่เปิดอ่านได้"
+ },
+ "2d595ed623df": {
+  "en": "Who is in the street right now",
+  "t": "ตอนนี้ใครอยู่บนถนน"
+ },
+ "30afdc0f9a35": {
+  "en": "Names, and a profile on a click",
+  "t": "ชื่อ และประวัติเมื่อคลิก"
+ },
+ "312df6edfc37": {
+  "en": "their race, their clothes, their guards",
+  "t": "เผ่าพันธุ์ เสื้อผ้า และทหารยาม"
+ },
+ "547a3c615485": {
+  "en": "<code translate=\"no\">models/made/folk.json</code>, <code translate=\"no\">models/made/roster.json</code> and <code translate=\"no\">people/profiles/</code> of the Atlas",
+  "t": "<code translate=\"no\">models/made/folk.json</code> <code translate=\"no\">models/made/roster.json</code> และ <code translate=\"no\">people/profiles/</code> ของ Atlas"
+ },
+ "64c3ac8e45a2": {
+  "en": "The people of the World Lore stand where the Atlas has them, at the hours that it gives. The king of Sanbi is in his office by day and in his living room in the evening.",
+  "t": "ผู้คนจากตำนานโลกยืนอยู่ตรงที่ Atlas กำหนด ในเวลาที่ Atlas ระบุ ราชาแห่งซันบีอยู่ในห้องทำงานตอนกลางวันและในห้องนั่งเล่นตอนเย็น"
+ },
+ "7128735a1752": {
+  "en": "Vraki Wanderer · People and their profiles",
+  "t": "Vraki Wanderer · ผู้คนและประวัติของพวกเขา"
+ },
+ "7450fb61a68f": {
+  "en": "Is it somebody from the World Lore?",
+  "t": "เป็นคนจากตำนานโลกหรือไม่"
+ },
+ "7a9f26aea907": {
+  "en": "The name and the time say where they are",
+  "t": "ชื่อและเวลาบอกว่าคนนั้นอยู่ที่ไหน"
+ },
+ "969274a44dd7": {
+  "en": "Tests that meet people at their hours, and one that keeps what isn’t published out",
+  "t": "การทดสอบที่ไปพบผู้คนตามเวลาของแต่ละคน และอีกหนึ่งการทดสอบที่กันสิ่งที่ยังไม่เผยแพร่ออกไป"
+ },
+ "9c4a08fe9dd6": {
+  "en": "The profiles are the words of HusbandOutWorld, in every language that it has. What isn’t published yet is left out before the files come here.",
+  "t": "ประวัติเป็นถ้อยคำของ HusbandOutWorld ในทุกภาษาที่มี สิ่งที่ยังไม่เผยแพร่จะถูกตัดออกก่อนที่ไฟล์จะมาถึงที่นี่"
+ },
+ "a263785a4a8f": {
+  "en": "Few people are out at night. Guards walk in groups, and each place has its own: the cities without guards of their own have those of Forway.",
+  "t": "ตอนกลางคืนมีคนออกมาน้อย ทหารยามเดินเป็นกลุ่ม และแต่ละที่มีของตัวเอง เมืองที่ไม่มีทหารยามของตัวเองจะใช้ทหารยามของฟอร์เวย์"
+ },
+ "aecc285547ad": {
+  "en": "their street and a number",
+  "t": "ถนนของคนนั้นและหมายเลข"
+ },
+ "c849d3214123": {
+  "en": "What happens in the novels stays shut until somebody opens it.",
+  "t": "เหตุการณ์ในนิยายจะปิดอยู่จนกว่าจะมีคนเปิด"
+ },
+ "cb28d08f8167": {
+  "en": "The same second always finds the same people in the same places, and an empty street costs nothing.",
+  "t": "วินาทีเดียวกันจะพบคนเดิมในที่เดิมเสมอ และถนนที่ว่างเปล่าไม่เปลืองอะไรเลย"
+ },
+ "df44ffc88309": {
+  "en": "The Atlas says who lives here",
+  "t": "Atlas บอกว่าใครอาศัยอยู่ที่นี่"
+ },
+ "f295775fef69": {
+  "en": "Nobody is stored",
+  "t": "ไม่มีใครถูกเก็บไว้"
+ }
+}

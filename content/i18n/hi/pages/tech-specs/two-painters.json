@@ -1,0 +1,98 @@
+{
+ "02c856055c07": {
+  "en": "A picture, 200 lines high",
+  "t": "200 पंक्तियाँ ऊँची एक तस्वीर"
+ },
+ "0b178981fd40": {
+  "en": "The town, the time and the weather",
+  "t": "शहर, समय और मौसम"
+ },
+ "0eecd72f5150": {
+  "en": "only the squares near the camera",
+  "t": "सिर्फ़ कैमरे के पास के वर्ग"
+ },
+ "18b93bef5a23": {
+  "en": "Far away, one dot of the picture covers many tiles of a roof or stones of a street. It gets the mean of them all. With only one of them it would flicker when somebody turns around.",
+  "t": "दूर से तस्वीर का एक बिंदु छत की कई खपरैलों या सड़क के कई पत्थरों को ढकता है। उसे उन सबका औसत मिलता है। सिर्फ़ एक का रंग मिलता, तो मुड़ने पर वह टिमटिमाता।"
+ },
+ "18dd67894081": {
+  "en": "Vraki Wanderer · One scene, two painters",
+  "t": "Vraki Wanderer · एक दृश्य, दो चित्रकार"
+ },
+ "3b2ac0a3a360": {
+  "en": "One key swaps them",
+  "t": "एक बटन उन्हें बदलता है"
+ },
+ "3ce421229ceb": {
+  "en": "The graphics card paints",
+  "t": "ग्राफ़िक्स कार्ड बनाता है"
+ },
+ "5f8b3cd77f95": {
+  "en": "A town is cut into squares of 64 metres. The engine builds the triangles of a square when somebody comes near and forgets them later.",
+  "t": "शहर 64 मीटर के वर्गों में बाँटा जाता है। कोई पास आता है तो इंजन उस वर्ग के त्रिभुज बनाता है, और बाद में उन्हें भूल जाता है।"
+ },
+ "66193fd5a442": {
+  "en": "Pictures that the engine painted itself",
+  "t": "तस्वीरें जो इंजन ने ख़ुद बनाईं"
+ },
+ "7bcc060f29e0": {
+  "en": "The ground has no triangles for its pattern. Both painters work out for each dot of the picture which stone, plank or blade of grass lies there. So that rule is written twice, once in Rust and once for the graphics card, and the two have to give the same picture.",
+  "t": "ज़मीन के पैटर्न के लिए त्रिभुज नहीं हैं। दोनों चित्रकार तस्वीर के हर बिंदु के लिए निकालते हैं कि वहाँ कौन-सा पत्थर, तख़्ता या घास का तिनका है। इसलिए यह नियम दो बार लिखा है, एक बार Rust में और एक बार ग्राफ़िक्स कार्ड के लिए, और दोनों से एक ही तस्वीर बननी चाहिए।"
+ },
+ "7e593022cc60": {
+  "en": "Enlarged with hard pixels",
+  "t": "साफ़ किनारों वाले पिक्सेल के साथ बड़ी की हुई"
+ },
+ "905c90fb8861": {
+  "en": "The processor’s painter runs in every check, and paints the pictures for a pull request",
+  "t": "प्रोसेसर वाला चित्रकार हर जाँच में चलता है, और पुल रिक्वेस्ट की तस्वीरें बनाता है"
+ },
+ "a112c8f4302e": {
+  "en": "The processor paints",
+  "t": "प्रोसेसर बनाता है"
+ },
+ "a17ed7643045": {
+  "en": "A small picture with hard pixels",
+  "t": "साफ़ किनारों वाले पिक्सेल की छोटी तस्वीर"
+ },
+ "ba0152ae5353": {
+  "en": "Two painters",
+  "t": "दो चित्रकार"
+ },
+ "c8c84479c901": {
+  "en": "Does the browser have WebGL 2?",
+  "t": "क्या ब्राउज़र में WebGL 2 है?"
+ },
+ "dfc841d31d48": {
+  "en": "It is the pixel art look that Deovandski chose, and it is small enough for the processor to keep up.",
+  "t": "यह वही पिक्सेल आर्ट वाला रूप है जो Deovandski ने चुना, और इतनी छोटी है कि प्रोसेसर साथ दे पाता है।"
+ },
+ "e0ee6dfe8b8c": {
+  "en": "With the debug screen open, C paints the same view with both and counts the dots that differ.",
+  "t": "डीबग स्क्रीन खुली हो, तो C वही नज़ारा दोनों से बनवाता है और अलग निकले बिंदु गिनता है।"
+ },
+ "e2ae667866f0": {
+  "en": "From a town to a picture",
+  "t": "शहर से तस्वीर तक"
+ },
+ "e3a32594a201": {
+  "en": "A town",
+  "t": "एक शहर"
+ },
+ "e623756ab3f1": {
+  "en": "The second one needs no graphics card. It paints pictures where the checks run, and nobody with an old browser meets a black page.",
+  "t": "दूसरे को ग्राफ़िक्स कार्ड नहीं चाहिए। वह वहाँ तस्वीरें बनाता है जहाँ जाँच चलती है, और पुराने ब्राउज़र वाले को काला पेज नहीं मिलता।"
+ },
+ "e811b77f519e": {
+  "en": "Triangles, textures and light",
+  "t": "त्रिभुज, टेक्सचर और रोशनी"
+ },
+ "f3359043039f": {
+  "en": "If only one of them paints something wrong, the fault is in that painter. If both do, it is in the town.",
+  "t": "अगर सिर्फ़ एक कुछ ग़लत बनाता है, तो गड़बड़ी उसी चित्रकार में है। अगर दोनों बनाते हैं, तो शहर में है।"
+ },
+ "fc54136e3379": {
+  "en": "Two painters behind one scene",
+  "t": "एक दृश्य के पीछे दो चित्रकार"
+ }
+}

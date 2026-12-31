@@ -1,0 +1,106 @@
+{
+ "096b74e5f3b4": {
+  "en": "The weather is the Atlas's, worked out again here",
+  "t": "อากาศเป็นของ Atlas คำนวณใหม่ที่นี่"
+ },
+ "0ad963a13d2e": {
+  "en": "The season, and the snow of the last five days",
+  "t": "ฤดูกาล และหิมะของห้าวันที่ผ่านมา"
+ },
+ "168ad84e3544": {
+  "en": "The weather of that day",
+  "t": "อากาศของวันนั้น"
+ },
+ "31dd1a753ddf": {
+  "en": "Flashes can harm people with photosensitive epilepsy.",
+  "t": "แสงวาบอาจเป็นอันตรายต่อผู้ที่เป็นโรคลมชักที่ไวต่อแสง"
+ },
+ "3c8cc08bd6ce": {
+  "en": "A storm in Sanbi",
+  "t": "พายุในซันบี"
+ },
+ "3f7d3153068c": {
+  "en": "Deovandski, 2026-12-26: “That way the weather is going to be the same for all games on all those days”.",
+  "t": "Deovandski, 2026-12-26: “แบบนี้อากาศจะเหมือนกันในทุกเกมในทุกวันเหล่านั้น”"
+ },
+ "4f2a16847e28": {
+  "en": "Deovandski, 2026-12-27: “the night color of the sky is not matching the actual moon color in the story”. The moon of Vraki is green.",
+  "t": "Deovandski, 2026-12-27: “สีของท้องฟ้ายามค่ำคืนไม่ตรงกับสีจริงของดวงจันทร์ในเรื่อง” ดวงจันทร์ของวรากีเป็นสีเขียว"
+ },
+ "533ebcaa81f7": {
+  "en": "Snow lies where the weather of the last days left it. Trees turn one kind after the other, so a wood changes tree by tree.",
+  "t": "หิมะกองอยู่ตรงที่อากาศของหลายวันก่อนทิ้งไว้ ต้นไม้เปลี่ยนสีทีละชนิด ป่าจึงเปลี่ยนไปทีละต้น"
+ },
+ "5df6ca23a1a7": {
+  "en": "Nights are green",
+  "t": "กลางคืนเป็นสีเขียว"
+ },
+ "5ffda3c42c48": {
+  "en": "The sky is the Atlas's",
+  "t": "ท้องฟ้าเป็นของ Atlas"
+ },
+ "6aad7135f217": {
+  "en": "What the sky looks like right now",
+  "t": "ตอนนี้ท้องฟ้าเป็นอย่างไร"
+ },
+ "7bbecabd04cb": {
+  "en": "Vraki Wanderer · Sky, weather and seasons",
+  "t": "Vraki Wanderer · ท้องฟ้า อากาศ และฤดูกาล"
+ },
+ "7f5d20fbf5dd": {
+  "en": "The Atlas’s worked examples: 400 for the weather and the wind, and 180 for the seasons",
+  "t": "ตัวอย่างที่ Atlas คำนวณไว้ 400 ข้อสำหรับอากาศและลม และ 180 ข้อสำหรับฤดูกาล"
+ },
+ "808723e82b69": {
+  "en": "The date decides the weather",
+  "t": "วันที่เป็นตัวกำหนดอากาศ"
+ },
+ "84c324d2ffe2": {
+  "en": "The sun rises earlier in the east and later in the west, and a full moon makes a brighter night than none. In a storm the lamps are lit by day.",
+  "t": "ดวงอาทิตย์ขึ้นเร็วกว่าทางตะวันออกและช้ากว่าทางตะวันตก คืนที่พระจันทร์เต็มดวงสว่างกว่าคืนที่ไม่มีจันทร์ และเมื่อมีพายุ โคมไฟจะเปิดแม้ตอนกลางวัน"
+ },
+ "a194895cf12d": {
+  "en": "from the date alone",
+  "t": "จากวันที่เท่านั้น"
+ },
+ "a4e953535c0f": {
+  "en": "Where the sun and the moon stand",
+  "t": "ดวงอาทิตย์และดวงจันทร์อยู่ที่ไหน"
+ },
+ "a88cf5c463b8": {
+  "en": "Storing the weather is what the Atlas avoids, and running the Atlas’s own code here would go against the one way that data flows. The examples prove that both give the same.",
+  "t": "การเก็บข้อมูลอากาศไว้คือสิ่งที่ Atlas หลีกเลี่ยง และการรันโค้ดของ Atlas ที่นี่ก็ขัดกับทิศทางเดียวที่ข้อมูลไหล ตัวอย่างเหล่านี้พิสูจน์ว่าทั้งสองให้ผลเหมือนกัน"
+ },
+ "af05f7b29e04": {
+  "en": "A day, an hour and a town",
+  "t": "วัน ชั่วโมง และเมือง"
+ },
+ "bd0200a6bd47": {
+  "en": "The steps are written again in Rust",
+  "t": "ขั้นตอนถูกเขียนใหม่ด้วย Rust"
+ },
+ "c49349e5ef95": {
+  "en": "The colours of light, haze and lamps",
+  "t": "สีของแสง หมอกจาง และโคมไฟ"
+ },
+ "d309d2c17233": {
+  "en": "Both painters use them",
+  "t": "จิตรกรทั้งสองใช้ร่วมกัน"
+ },
+ "d8dcab496cee": {
+  "en": "<code translate=\"no\">daylight/</code>, <code translate=\"no\">weather/</code> and <code translate=\"no\">seasons/</code> of the Atlas",
+  "t": "<code translate=\"no\">daylight/</code> <code translate=\"no\">weather/</code> และ <code translate=\"no\">seasons/</code> ของ Atlas"
+ },
+ "e5e3a3b81c57": {
+  "en": "There is no lightning",
+  "t": "ไม่มีฟ้าแลบ"
+ },
+ "ef41c9cac98a": {
+  "en": "The seasons are the Atlas's, with its days, its snow and its colours",
+  "t": "ฤดูกาลเป็นของ Atlas ทั้งวัน หิมะ และสี"
+ },
+ "fd0b340481b5": {
+  "en": "A visit begins on the day of Vraki’s calendar beside today’s, in the year 1039 A.G. The watch in the corner is the Time Keeper of HusbandOutWorld.",
+  "t": "การเยือนเริ่มในวันของปฏิทินวรากีที่ตรงกับวันนี้ ในปี 1039 A.G. นาฬิกาที่มุมจอคือเครื่องบอกเวลาของ HusbandOutWorld"
+ }
+}

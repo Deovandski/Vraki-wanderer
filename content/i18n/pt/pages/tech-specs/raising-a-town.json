@@ -1,0 +1,114 @@
+{
+ "0ce985f9299f": {
+  "en": "So that anybody who sees something wrong can find the line of the map that it comes from.",
+  "t": "Para que qualquer pessoa que veja algo errado possa achar a linha do mapa de onde aquilo vem."
+ },
+ "155ecf01f0da": {
+  "en": "Everything has a name, and chance comes from the name",
+  "t": "Tudo tem um nome, e o acaso vem do nome"
+ },
+ "25ced8aeb381": {
+  "en": "What happens when a town opens",
+  "t": "O que acontece quando uma cidade se abre"
+ },
+ "2ac961576e97": {
+  "en": "Some buildings have a shape of their own, after the World Lore or after a model of the Atlas: Sanbi Castle, Forway’s palace, the Tastyleaf Tree and many more.",
+  "t": "Alguns prédios têm uma forma própria, segundo o Lore do Mundo ou segundo um modelo do Atlas: o Castelo de Sanbi, o palácio de Forway, a árvore Tastyleaf e muitos outros."
+ },
+ "3bf924aec126": {
+  "en": "Houses between the streets",
+  "t": "Casas entre as ruas"
+ },
+ "421645a81aa9": {
+  "en": "The layout of a town",
+  "t": "A planta de uma cidade"
+ },
+ "42293f954c7b": {
+  "en": "from the world map",
+  "t": "do mapa do mundo"
+ },
+ "4652d3d5b710": {
+  "en": "A town in metres",
+  "t": "Uma cidade em metros"
+ },
+ "47b44015b889": {
+  "en": "A house that nobody drew still has a name: its street, its side, its row and its number. That name decides its colour, its windows and its furniture. When its street moves, the house moves with it, and the rest of the city stays as it was.",
+  "t": "Uma casa que ninguém desenhou também tem um nome: a rua, o lado, a fileira e o número. Esse nome decide a cor, as janelas e os móveis dela. Quando a rua muda de lugar, a casa vai junto, e o resto da cidade fica como estava."
+ },
+ "47d8159791b5": {
+  "en": "Raised in the browser, and not stored",
+  "t": "Erguida no navegador, sem ser guardada"
+ },
+ "49fcd11f83cd": {
+  "en": "a few KB",
+  "t": "alguns KB"
+ },
+ "5d672277ec87": {
+  "en": "Sundeath lies under its mountain",
+  "t": "Sundeath fica sob a sua montanha"
+ },
+ "6c641bb562ab": {
+  "en": "Nothing: the town is only in memory",
+  "t": "Nada: a cidade fica só na memória"
+ },
+ "81f18a05394c": {
+  "en": "What the engine finds wrong on the maps",
+  "t": "O que o motor encontra de errado nos mapas"
+ },
+ "8dfa2d294ef5": {
+  "en": "Towns are raised in the browser, not stored",
+  "t": "As cidades são erguidas no navegador, não guardadas"
+ },
+ "a180b3aefbe6": {
+  "en": "Gandew is three rings around its mountain",
+  "t": "Gandew são três anéis em volta da sua montanha"
+ },
+ "a2ba37d2bc02": {
+  "en": "Everything has a source",
+  "t": "Tudo tem uma origem"
+ },
+ "ad18fb1c1eea": {
+  "en": "The country around it",
+  "t": "Os campos em volta dela"
+ },
+ "b1ccd89e2074": {
+  "en": "A layout, the scenery of the world map, <code translate=\"no\">models/houses.json</code> and the shops",
+  "t": "Uma planta, a paisagem do mapa do mundo, <code translate=\"no\">models/houses.json</code> e as lojas"
+ },
+ "b3fef836303f": {
+  "en": "The Atlas draws only the major roads of a city. The engine fills the blocks between them with houses, and the Atlas says how: in Sanbi they stand a little out of line and get lower away from the castle, and in Tolerideme they touch each other, all alike.",
+  "t": "O Atlas desenha só as vias principais de uma cidade. O motor enche de casas os quarteirões entre elas, e o Atlas diz como: em Sanbi elas ficam um pouco desalinhadas e vão ficando mais baixas longe do castelo, e em Tolerideme elas se encostam umas nas outras, todas iguais."
+ },
+ "be6f944a02b7": {
+  "en": "<code translate=\"no\">cargo test -p town</code>, and <code translate=\"no\">inspect check</code>, which walks to every door of every town",
+  "t": "<code translate=\"no\">cargo test -p town</code>, e <code translate=\"no\">inspect check</code>, que anda até cada porta de cada cidade"
+ },
+ "c0d3d82a31f9": {
+  "en": "Trees, lamps and what one bumps into",
+  "t": "Árvores, postes de luz e aquilo em que se esbarra"
+ },
+ "c507cb89d3c7": {
+  "en": "by the rules for that town",
+  "t": "pelas regras daquela cidade"
+ },
+ "c8d36eff7401": {
+  "en": "Water, streets and named buildings",
+  "t": "Água, ruas e prédios com nome"
+ },
+ "ddede80b8ab7": {
+  "en": "Vraki Wanderer · Raising a town",
+  "t": "Vraki Wanderer · Erguer uma cidade"
+ },
+ "e21ffd6730d8": {
+  "en": "Chance comes from a name",
+  "t": "O acaso vem de um nome"
+ },
+ "f0909fc787f5": {
+  "en": "With one run of dice for the whole town, moving one side street of Sanbi changed about two thirds of its houses. Now every house throws its own dice, by its own name.",
+  "t": "Com uma única rodada de dados para a cidade toda, mover uma rua lateral de Sanbi mudava uns dois terços das casas. Agora cada casa joga os seus próprios dados, pelo seu próprio nome."
+ },
+ "f6fbe8734343": {
+  "en": "Sanbi as a finished file came to 773 KB zipped, and its layout is about 4 KB. There is also no made file that has to keep up with the rules.",
+  "t": "Sanbi como arquivo pronto dava 773 KB compactados, e a planta dela tem uns 4 KB. Também não há nenhum arquivo gerado que precise acompanhar as regras."
+ }
+}

@@ -1,0 +1,142 @@
+{
+ "0265a28be8ae": {
+  "en": "languages",
+  "t": "لغات"
+ },
+ "0cfbed75aa99": {
+  "en": "They come from what was written down at the time. One that was worked out afterwards says so.",
+  "t": "تأتي مما كُتب في حينه. وما استُنتج منها لاحقًا يذكر ذلك."
+ },
+ "0dd703cc14d6": {
+  "en": "How 3D models of buildings, furniture, people and lamps get into the town, near and far.",
+  "t": "كيف تصل النماذج ثلاثية الأبعاد للمباني والأثاث والناس والمصابيح إلى المدينة، قريبة كانت أم بعيدة."
+ },
+ "103dc5b9c2c9": {
+  "en": "From the maps to a town",
+  "t": "من الخرائط إلى المدينة"
+ },
+ "1079e8f9ba52": {
+  "en": "Kept current",
+  "t": "تُحدَّث باستمرار"
+ },
+ "16ddfb1dd15c": {
+  "en": "The way from a map to a town, the 3D engine, the walk itself, and this website",
+  "t": "الطريق من الخريطة إلى المدينة، والمحرّك ثلاثي الأبعاد، والجولة نفسها، وهذا الموقع"
+ },
+ "2eb56be3c2d9": {
+  "en": "Sources",
+  "t": "المصادر"
+ },
+ "3db83b3e089c": {
+  "en": "How one walks out of a town and into the next one, with no loading in between.",
+  "t": "كيف تخرج من مدينة مشيًا وتدخل المدينة التالية، دون أي تحميل بينهما."
+ },
+ "3e75f31584d7": {
+  "en": "This build",
+  "t": "هذه النسخة"
+ },
+ "473d46dd47b5": {
+  "en": "A change to a part changes its spec in the same pull request. The build stops when a spec names a file that is gone.",
+  "t": "من يغيّر جزءًا يغيّر مواصفاته في طلب السحب نفسه. ويتوقف البناء إذا ذكرت المواصفات ملفًا لم يعد موجودًا."
+ },
+ "51a349b4ad51": {
+  "en": "tests of the engine before every merge",
+  "t": "اختبارات للمحرّك قبل كل دمج"
+ },
+ "54d6f39ffdb2": {
+  "en": "One scene, two painters",
+  "t": "مشهد واحد ورسّامان"
+ },
+ "5dc059c26940": {
+  "en": "lines of Rust",
+  "t": "أسطر من شيفرة Rust"
+ },
+ "613b24bb40f1": {
+  "en": "Sky, weather and seasons",
+  "t": "السماء والطقس والفصول"
+ },
+ "648f97e32ad4": {
+  "en": "Walking, and riding a Big Winga",
+  "t": "المشي وركوب بيغ وينغا"
+ },
+ "662b2996a57a": {
+  "en": "How a visitor moves, bumps into things and flies, at the same speed on every computer.",
+  "t": "كيف يتحرّك الزائر ويصطدم بالأشياء ويطير، بالسرعة نفسها على كل حاسوب."
+ },
+ "6d018fd77ed9": {
+  "en": "Why it rains here on the day that it rains in every other game of Vraki.",
+  "t": "لماذا تمطر هنا في اليوم الذي تمطر فيه في كل ألعاب فراكي الأخرى."
+ },
+ "6e23b7391a98": {
+  "en": "How Vraki Wanderer works, and why: a page for each part of its 3D engine, with a flowchart, the files behind it and the reasons.",
+  "t": "كيف يعمل Vraki Wanderer ولماذا: صفحة لكل جزء من محرّكه ثلاثي الأبعاد، مع مخطط انسيابي والملفات التي وراءه والأسباب."
+ },
+ "6f44046c786d": {
+  "en": "The pages around the walk, their languages, and what they keep about a visitor.",
+  "t": "الصفحات المحيطة بالجولة، ولغاتها، وما تحتفظ به عن الزائر."
+ },
+ "70dbd1e5b9c0": {
+  "en": "decisions written down",
+  "t": "قرارات مدوَّنة"
+ },
+ "72509a618134": {
+  "en": "models from the Atlas",
+  "t": "نماذج من الأطلس"
+ },
+ "7a269c05f60b": {
+  "en": "How a town gets onto the screen, on a graphics card or without one.",
+  "t": "كيف تصل المدينة إلى الشاشة، ببطاقة رسوميات أو بدونها."
+ },
+ "87b6d1c312e1": {
+  "en": "places one can walk in",
+  "t": "أماكن يمكن التجوّل فيها"
+ },
+ "8db786b84342": {
+  "en": "Checks, and this website",
+  "t": "الفحوص وهذا الموقع"
+ },
+ "967e07024435": {
+  "en": "<a href=\"/debug/\">Stats for nerds</a> has the live numbers, and the code is on <a href=\"https://github.com/Deovandski/Vraki-wanderer\">GitHub</a>",
+  "t": "تجد الأرقام الحالية في <a href=\"/debug/\">إحصاءات للمهووسين</a>، والشيفرة على <a href=\"https://github.com/Deovandski/Vraki-wanderer\">GitHub</a>"
+ },
+ "a6c44a90337a": {
+  "en": "Covers",
+  "t": "تشمل"
+ },
+ "a927ef2f9fbe": {
+  "en": "How a list of streets and buildings becomes a whole town, the same one on every computer.",
+  "t": "كيف تصبح قائمة من الشوارع والمباني مدينة كاملة، هي نفسها على كل حاسوب."
+ },
+ "bd655080aebe": {
+  "en": "KB to download the engine",
+  "t": "كيلوبايت لتنزيل المحرّك"
+ },
+ "c3bf84287c91": {
+  "en": "Reasons",
+  "t": "الأسباب"
+ },
+ "c5744c5c17ff": {
+  "en": "The Atlas’s models",
+  "t": "نماذج الأطلس"
+ },
+ "cd54be2a66f1": {
+  "en": "How the streets fill with people whom nobody stores, and how one meets the people of the novels.",
+  "t": "كيف تمتلئ الشوارع بأناس لا يخزّنهم أحد، وكيف تلتقي بشخصيات الروايات."
+ },
+ "d9c635179b10": {
+  "en": "In the walk",
+  "t": "في الجولة"
+ },
+ "df2d6bca0ea1": {
+  "en": "The code, the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/docs/ENGINE.md\">notes on the engine</a>, and the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/docs/decisions/README.md\">decisions</a>",
+  "t": "الشيفرة، و<a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/docs/ENGINE.md\">الملاحظات عن المحرّك</a>، و<a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/docs/decisions/README.md\">القرارات</a>"
+ },
+ "e99d19aa283e": {
+  "en": "Vraki Wanderer · Tech Specs",
+  "t": "Vraki Wanderer · المواصفات التقنية"
+ },
+ "f2329305ac71": {
+  "en": "How the walk works, and why it works that way. Each part has a page of its own: a flowchart, a spec sheet with the files behind it, and the reasons.",
+  "t": "كيف تعمل الجولة، ولماذا تعمل هكذا. لكل جزء صفحة خاصة به: مخطط انسيابي، وبطاقة مواصفات مع الملفات التي وراءه، والأسباب."
+ }
+}

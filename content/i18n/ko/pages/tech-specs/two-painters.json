@@ -1,0 +1,98 @@
+{
+ "02c856055c07": {
+  "en": "A picture, 200 lines high",
+  "t": "높이 200줄의 그림"
+ },
+ "0b178981fd40": {
+  "en": "The town, the time and the weather",
+  "t": "도시, 시각, 날씨"
+ },
+ "0eecd72f5150": {
+  "en": "only the squares near the camera",
+  "t": "카메라 가까이의 칸만"
+ },
+ "18b93bef5a23": {
+  "en": "Far away, one dot of the picture covers many tiles of a roof or stones of a street. It gets the mean of them all. With only one of them it would flicker when somebody turns around.",
+  "t": "멀리서는 그림의 점 하나가 지붕의 기와 여러 장이나 거리의 돌 여러 개를 덮습니다. 그 점은 모두의 평균색이 됩니다. 하나만 고르면 몸을 돌릴 때 깜박거리게 됩니다."
+ },
+ "18dd67894081": {
+  "en": "Vraki Wanderer · One scene, two painters",
+  "t": "Vraki Wanderer · 하나의 장면, 두 화가"
+ },
+ "3b2ac0a3a360": {
+  "en": "One key swaps them",
+  "t": "키 하나로 서로 바꾼다"
+ },
+ "3ce421229ceb": {
+  "en": "The graphics card paints",
+  "t": "그래픽 카드가 그린다"
+ },
+ "5f8b3cd77f95": {
+  "en": "A town is cut into squares of 64 metres. The engine builds the triangles of a square when somebody comes near and forgets them later.",
+  "t": "도시는 64미터 크기의 칸으로 나뉩니다. 엔진은 누군가 가까이 오면 그 칸의 삼각형을 만들고, 나중에 잊습니다."
+ },
+ "66193fd5a442": {
+  "en": "Pictures that the engine painted itself",
+  "t": "엔진이 직접 그린 그림"
+ },
+ "7bcc060f29e0": {
+  "en": "The ground has no triangles for its pattern. Both painters work out for each dot of the picture which stone, plank or blade of grass lies there. So that rule is written twice, once in Rust and once for the graphics card, and the two have to give the same picture.",
+  "t": "땅의 무늬에는 삼각형이 없습니다. 두 화가는 그림의 점마다 그곳에 어떤 돌, 어떤 널빤지, 어떤 풀잎이 있는지 계산합니다. 그래서 이 규칙은 Rust로 한 번, 그래픽 카드용으로 한 번, 두 번 쓰여 있고, 둘은 같은 그림을 내놓아야 합니다."
+ },
+ "7e593022cc60": {
+  "en": "Enlarged with hard pixels",
+  "t": "또렷한 픽셀 그대로 확대"
+ },
+ "905c90fb8861": {
+  "en": "The processor’s painter runs in every check, and paints the pictures for a pull request",
+  "t": "프로세서 화가는 확인할 때마다 돌아가며, 풀 리퀘스트에 쓸 그림을 그립니다"
+ },
+ "a112c8f4302e": {
+  "en": "The processor paints",
+  "t": "프로세서가 그린다"
+ },
+ "a17ed7643045": {
+  "en": "A small picture with hard pixels",
+  "t": "또렷한 픽셀의 작은 그림"
+ },
+ "ba0152ae5353": {
+  "en": "Two painters",
+  "t": "두 화가"
+ },
+ "c8c84479c901": {
+  "en": "Does the browser have WebGL 2?",
+  "t": "브라우저에 WebGL 2가 있나요?"
+ },
+ "dfc841d31d48": {
+  "en": "It is the pixel art look that Deovandski chose, and it is small enough for the processor to keep up.",
+  "t": "Deovandski가 고른 픽셀 아트의 모습이며, 프로세서도 따라갈 수 있을 만큼 작습니다."
+ },
+ "e0ee6dfe8b8c": {
+  "en": "With the debug screen open, C paints the same view with both and counts the dots that differ.",
+  "t": "디버그 화면을 켜고 C를 누르면 같은 풍경을 두 화가가 모두 그리고, 서로 다른 점의 수를 셉니다."
+ },
+ "e2ae667866f0": {
+  "en": "From a town to a picture",
+  "t": "도시에서 그림으로"
+ },
+ "e3a32594a201": {
+  "en": "A town",
+  "t": "도시"
+ },
+ "e623756ab3f1": {
+  "en": "The second one needs no graphics card. It paints pictures where the checks run, and nobody with an old browser meets a black page.",
+  "t": "두 번째 화가는 그래픽 카드가 필요 없습니다. 확인이 돌아가는 곳에서 그림을 그리고, 오래된 브라우저를 쓰는 사람도 검은 페이지를 만나지 않습니다."
+ },
+ "e811b77f519e": {
+  "en": "Triangles, textures and light",
+  "t": "삼각형, 텍스처, 빛"
+ },
+ "f3359043039f": {
+  "en": "If only one of them paints something wrong, the fault is in that painter. If both do, it is in the town.",
+  "t": "한쪽만 잘못 그리면 문제는 그 화가에게 있습니다. 둘 다 잘못 그리면 문제는 도시에 있습니다."
+ },
+ "fc54136e3379": {
+  "en": "Two painters behind one scene",
+  "t": "하나의 장면 뒤에 두 화가"
+ }
+}

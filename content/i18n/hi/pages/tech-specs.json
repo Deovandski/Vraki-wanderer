@@ -1,0 +1,142 @@
+{
+ "0265a28be8ae": {
+  "en": "languages",
+  "t": "भाषाएँ"
+ },
+ "0cfbed75aa99": {
+  "en": "They come from what was written down at the time. One that was worked out afterwards says so.",
+  "t": "ये उसी समय लिखी गई बातों से आती हैं। जो वजह बाद में समझी गई, वहाँ यह लिखा है।"
+ },
+ "0dd703cc14d6": {
+  "en": "How 3D models of buildings, furniture, people and lamps get into the town, near and far.",
+  "t": "इमारतों, फ़र्नीचर, लोगों और लैंपों के 3D मॉडल शहर में कैसे आते हैं, पास के भी और दूर के भी।"
+ },
+ "103dc5b9c2c9": {
+  "en": "From the maps to a town",
+  "t": "नक़्शों से शहर तक"
+ },
+ "1079e8f9ba52": {
+  "en": "Kept current",
+  "t": "हमेशा ताज़ा"
+ },
+ "16ddfb1dd15c": {
+  "en": "The way from a map to a town, the 3D engine, the walk itself, and this website",
+  "t": "नक़्शे से शहर तक का रास्ता, 3D इंजन, ख़ुद सैर, और यह वेबसाइट"
+ },
+ "2eb56be3c2d9": {
+  "en": "Sources",
+  "t": "स्रोत"
+ },
+ "3db83b3e089c": {
+  "en": "How one walks out of a town and into the next one, with no loading in between.",
+  "t": "एक शहर से पैदल निकलकर अगले में कैसे पहुँचते हैं, बीच में बिना किसी लोडिंग के।"
+ },
+ "3e75f31584d7": {
+  "en": "This build",
+  "t": "यह बिल्ड"
+ },
+ "473d46dd47b5": {
+  "en": "A change to a part changes its spec in the same pull request. The build stops when a spec names a file that is gone.",
+  "t": "किसी हिस्से का बदलाव उसी पुल रिक्वेस्ट में उसका ब्योरा भी बदलता है। अगर ब्योरे में ऐसी फ़ाइल का नाम हो जो अब नहीं है, तो बिल्ड रुक जाता है।"
+ },
+ "51a349b4ad51": {
+  "en": "tests of the engine before every merge",
+  "t": "हर मर्ज से पहले इंजन के टेस्ट"
+ },
+ "54d6f39ffdb2": {
+  "en": "One scene, two painters",
+  "t": "एक दृश्य, दो चित्रकार"
+ },
+ "5dc059c26940": {
+  "en": "lines of Rust",
+  "t": "Rust की पंक्तियाँ"
+ },
+ "613b24bb40f1": {
+  "en": "Sky, weather and seasons",
+  "t": "आसमान, मौसम और ऋतुएँ"
+ },
+ "648f97e32ad4": {
+  "en": "Walking, and riding a Big Winga",
+  "t": "चलना, और बिग विंगा की सवारी"
+ },
+ "662b2996a57a": {
+  "en": "How a visitor moves, bumps into things and flies, at the same speed on every computer.",
+  "t": "घूमने वाला कैसे चलता, चीज़ों से टकराता और उड़ता है, हर कंप्यूटर पर एक ही रफ़्तार से।"
+ },
+ "6d018fd77ed9": {
+  "en": "Why it rains here on the day that it rains in every other game of Vraki.",
+  "t": "यहाँ उसी दिन बारिश क्यों होती है जिस दिन व्राकी के बाक़ी सब गेम में होती है।"
+ },
+ "6e23b7391a98": {
+  "en": "How Vraki Wanderer works, and why: a page for each part of its 3D engine, with a flowchart, the files behind it and the reasons.",
+  "t": "Vraki Wanderer कैसे काम करता है, और क्यों: उसके 3D इंजन के हर हिस्से का एक पेज, फ़्लोचार्ट, उसके पीछे की फ़ाइलों और वजहों के साथ।"
+ },
+ "6f44046c786d": {
+  "en": "The pages around the walk, their languages, and what they keep about a visitor.",
+  "t": "सैर के आसपास के पेज, उनकी भाषाएँ, और वे आने वाले के बारे में क्या रखते हैं।"
+ },
+ "70dbd1e5b9c0": {
+  "en": "decisions written down",
+  "t": "लिखे हुए फ़ैसले"
+ },
+ "72509a618134": {
+  "en": "models from the Atlas",
+  "t": "Atlas के मॉडल"
+ },
+ "7a269c05f60b": {
+  "en": "How a town gets onto the screen, on a graphics card or without one.",
+  "t": "शहर स्क्रीन पर कैसे आता है, ग्राफ़िक्स कार्ड के साथ या उसके बिना।"
+ },
+ "87b6d1c312e1": {
+  "en": "places one can walk in",
+  "t": "जगहें जहाँ घूमा जा सकता है"
+ },
+ "8db786b84342": {
+  "en": "Checks, and this website",
+  "t": "जाँच, और यह वेबसाइट"
+ },
+ "967e07024435": {
+  "en": "<a href=\"/debug/\">Stats for nerds</a> has the live numbers, and the code is on <a href=\"https://github.com/Deovandski/Vraki-wanderer\">GitHub</a>",
+  "t": "ताज़ा संख्याएँ <a href=\"/debug/\">तकनीकी आँकड़े</a> में हैं, और कोड <a href=\"https://github.com/Deovandski/Vraki-wanderer\">GitHub</a> पर है"
+ },
+ "a6c44a90337a": {
+  "en": "Covers",
+  "t": "इसमें क्या है"
+ },
+ "a927ef2f9fbe": {
+  "en": "How a list of streets and buildings becomes a whole town, the same one on every computer.",
+  "t": "सड़कों और इमारतों की सूची कैसे पूरा शहर बनती है, जो हर कंप्यूटर पर एक जैसा होता है।"
+ },
+ "bd655080aebe": {
+  "en": "KB to download the engine",
+  "t": "KB में इंजन डाउनलोड"
+ },
+ "c3bf84287c91": {
+  "en": "Reasons",
+  "t": "वजहें"
+ },
+ "c5744c5c17ff": {
+  "en": "The Atlas’s models",
+  "t": "Atlas के मॉडल"
+ },
+ "cd54be2a66f1": {
+  "en": "How the streets fill with people whom nobody stores, and how one meets the people of the novels.",
+  "t": "सड़कें ऐसे लोगों से कैसे भरती हैं जिन्हें कहीं सहेजा नहीं जाता, और उपन्यासों के लोगों से मुलाक़ात कैसे होती है।"
+ },
+ "d9c635179b10": {
+  "en": "In the walk",
+  "t": "सैर में"
+ },
+ "df2d6bca0ea1": {
+  "en": "The code, the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/docs/ENGINE.md\">notes on the engine</a>, and the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/docs/decisions/README.md\">decisions</a>",
+  "t": "कोड, <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/docs/ENGINE.md\">इंजन के नोट्स</a>, और <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/docs/decisions/README.md\">फ़ैसले</a>"
+ },
+ "e99d19aa283e": {
+  "en": "Vraki Wanderer · Tech Specs",
+  "t": "Vraki Wanderer · तकनीकी ब्योरा"
+ },
+ "f2329305ac71": {
+  "en": "How the walk works, and why it works that way. Each part has a page of its own: a flowchart, a spec sheet with the files behind it, and the reasons.",
+  "t": "सैर कैसे काम करती है, और इसी तरह क्यों। हर हिस्से का अपना पेज है: एक फ़्लोचार्ट, उसके पीछे की फ़ाइलों वाला ब्योरा-पत्र, और वजहें।"
+ }
+}

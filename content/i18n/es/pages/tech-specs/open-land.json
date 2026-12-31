@@ -1,0 +1,106 @@
+{
+ "047a94ce99bf": {
+  "en": "A test over the whole map: no step between two pieces, all water level, and a way out of every gate",
+  "t": "Una prueba sobre todo el mapa: ningún escalón entre dos piezas, toda el agua a nivel y una salida por cada puerta"
+ },
+ "0643a9af15cc": {
+  "en": "Somebody leaves a town",
+  "t": "Alguien sale de una ciudad"
+ },
+ "0fcb925a0f8d": {
+  "en": "The Atlas has a height only here and there. The hills in between are this engine’s own, and so are the bends of a road.",
+  "t": "El Atlas solo da la altura aquí y allá. Las colinas que hay entre medias son propias de este motor, y también las curvas de un camino."
+ },
+ "2c18fb2c3217": {
+  "en": "The land between the towns is raised piece by piece",
+  "t": "El campo entre las ciudades se levanta pieza a pieza"
+ },
+ "2dd849023d6f": {
+  "en": "Fork-point, with a road out of town",
+  "t": "Fork-point, con un camino que sale de la ciudad"
+ },
+ "414b3ff2b601": {
+  "en": "An open world",
+  "t": "Un mundo abierto"
+ },
+ "4c1a2c354622": {
+  "en": "They walk in through its gate",
+  "t": "Entra a pie por su puerta"
+ },
+ "54cc5ac285b0": {
+  "en": "One large file of the land would be tens of megabytes. A piece takes about a thousandth of a second, so it can be made when somebody comes near and forgotten afterwards.",
+  "t": "Un solo archivo grande con todo el campo ocuparía decenas de megabytes. Una pieza tarda alrededor de una milésima de segundo, así que se puede hacer cuando alguien se acerca y olvidarla después."
+ },
+ "582fed7c3e37": {
+  "en": "a little in every picture",
+  "t": "un poco en cada imagen"
+ },
+ "5e07aef8f3ad": {
+  "en": "Much smaller than in the novels",
+  "t": "Mucho más pequeño que en las novelas"
+ },
+ "6340f88472b4": {
+  "en": "The next town is raised in the haze",
+  "t": "La próxima ciudad se levanta entre la bruma"
+ },
+ "63efc1c8bbc3": {
+  "en": "How far one sees depends on the painter: three times as far with a graphics card as without one.",
+  "t": "Hasta dónde se ve depende del pintor: con tarjeta gráfica, tres veces más lejos que sin ella."
+ },
+ "678aacecae81": {
+  "en": "The walk starts in Sanbi, at the scale Deovandski settled",
+  "t": "El paseo empieza en Sanbi, a la escala que fijó Deovandski"
+ },
+ "6a4c37ffabd5": {
+  "en": "The scenery, the heights and the roads of the world map",
+  "t": "El paisaje, las alturas y los caminos del mapa del mundo"
+ },
+ "844eb99f10d4": {
+  "en": "Room to leave the town later",
+  "t": "Sitio para salir de la ciudad más adelante"
+ },
+ "98256cb41589": {
+  "en": "Vraki Wanderer · The land between the towns",
+  "t": "Vraki Wanderer · El campo entre las ciudades"
+ },
+ "a4b83d487f1e": {
+  "en": "Halfway there, metres are counted from it",
+  "t": "A mitad de camino, los metros se cuentan desde ella"
+ },
+ "aab170f48242": {
+  "en": "Deovandski chose the scale of Sanbi’s streets for the land. From Forway to Sanbi it is two hours on foot. The clock still counts the days of the Atlas.",
+  "t": "Deovandski eligió para el campo la escala de las calles de Sanbi. De Forway a Sanbi hay dos horas a pie. El reloj sigue contando los días del Atlas."
+ },
+ "bdc43c708218": {
+  "en": "Made piece by piece, and not stored",
+  "t": "Hecho pieza a pieza, sin guardarlo"
+ },
+ "bf9aaf33686e": {
+  "en": "one more in every picture",
+  "t": "una más en cada imagen"
+ },
+ "c96471cf548f": {
+  "en": "Deovandski, 2026-12-30: “make this truly open world and we allow people to travel between places”.",
+  "t": "Deovandski, 2026-12-30: «hacer que esto sea un mundo abierto de verdad y que la gente pueda viajar entre lugares»."
+ },
+ "caa70aec71ad": {
+  "en": "Gandew and Sundeath lie inside their mountains. Whoever comes to the foot of the mountain goes in by its gate.",
+  "t": "Gandew y Sundeath están dentro de sus montañas. Quien llega al pie de la montaña entra por su puerta."
+ },
+ "d38ddde885db": {
+  "en": "On the way to the next town",
+  "t": "De camino a la próxima ciudad"
+ },
+ "de169f528b22": {
+  "en": "A piece of land is 256 metres wide. Its place on the map alone decides how it looks, so the same hill is there on every visit.",
+  "t": "Una pieza de campo mide 256 metros de ancho. Su aspecto depende solo de su lugar en el mapa, así que la misma colina está allí en cada visita."
+ },
+ "f25fcfbfc6b7": {
+  "en": "<code translate=\"no\">land.json</code>, where each town lies and ends, at every build",
+  "t": "<code translate=\"no\">land.json</code>, dónde está y dónde acaba cada ciudad, en cada compilación"
+ },
+ "ff3d76f919e9": {
+  "en": "The land comes piece by piece",
+  "t": "El campo llega pieza a pieza"
+ }
+}

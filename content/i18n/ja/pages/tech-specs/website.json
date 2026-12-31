@@ -1,0 +1,90 @@
+{
+ "16d3169e4977": {
+  "en": "The language, the text size, a few choices of the walk, and the pages that were visited, for when there is no connection",
+  "t": "言語、文字サイズ、散歩でのいくつかの選択、そして接続がないときのための、訪れたページ"
+ },
+ "20b0f7844191": {
+  "en": "The walk is a page like any other. Its engine is fetched only when that page opens, so the rest of the website stays light.",
+  "t": "散歩も、ほかと同じひとつのページです。エンジンはそのページを開いたときにだけ取得されるので、ウェブサイトのほかの部分は軽いままです。"
+ },
+ "246ea1f9a90a": {
+  "en": "A page in English",
+  "t": "英語のページ"
+ },
+ "2573cc19b2d5": {
+  "en": "The type check finds a mistake before a page breaks. The whole discussion is in <code translate=\"no\">docs/ARCHITECTURE.md</code>.",
+  "t": "ページが壊れる前に、型の確認が間違いを見つけます。詳しい議論は <code translate=\"no\">docs/ARCHITECTURE.md</code> にあります。"
+ },
+ "2bc966fe99d1": {
+  "en": "Cut into sentences and headings",
+  "t": "文と見出しに分ける"
+ },
+ "2f938f46cdb7": {
+  "en": "A sentence that doesn’t change is never translated twice. When the English changes, only that sentence shows in English until it has a new translation.",
+  "t": "変わらない文を二度翻訳することはありません。英語が変わると、新しい翻訳ができるまで、その文だけが英語で表示されます。"
+ },
+ "377f415dafbf": {
+  "en": "Use it",
+  "t": "それを使う"
+ },
+ "3b50aad9dd12": {
+  "en": "GitHub Pages",
+  "t": "GitHub Pages"
+ },
+ "3f42a45fbc21": {
+  "en": "A copy of the page for each language",
+  "t": "言語ごとにページのコピー"
+ },
+ "4610fa592653": {
+  "en": "What the site remembers stays in the visitor’s own browser.",
+  "t": "サイトが覚えていることは、訪れた人自身のブラウザの中にとどまります。"
+ },
+ "483d1d1a68ab": {
+  "en": "Vraki Wanderer · This website",
+  "t": "Vraki Wanderer · このウェブサイト"
+ },
+ "49c0dfde4d29": {
+  "en": "There is no server and no database. Whatever a page shows was built beforehand or is worked out in the browser.",
+  "t": "サーバーもデータベースもありません。ページに出るものは、前もって作ってあるか、ブラウザの中で計算されたものです。"
+ },
+ "5066a07ecc25": {
+  "en": "A page then opens at once in any language, and nothing that a visitor reads goes to a translation service.",
+  "t": "そうすれば、どの言語でもページがすぐに開き、訪れた人の読むものが翻訳サービスに送られることもありません。"
+ },
+ "63a9683a91d6": {
+  "en": "From one English page to every language",
+  "t": "英語のページひとつから、すべての言語へ"
+ },
+ "7537b8ff0e3f": {
+  "en": "Leave it in English",
+  "t": "英語のままにする"
+ },
+ "9610eab0364e": {
+  "en": "Translations are written ahead of time",
+  "t": "翻訳は前もって書いておく"
+ },
+ "9c9961994792": {
+  "en": "No cookies, no analytics and no ads",
+  "t": "Cookie も解析も広告もなし"
+ },
+ "b67c194d9575": {
+  "en": "Plain files, a Markdown copy of each page, and a list of them for AI tools",
+  "t": "ただのファイル、各ページの Markdown 版、そして AI ツール向けのその一覧"
+ },
+ "bd33f6d4f40c": {
+  "en": "Astro and TypeScript",
+  "t": "Astro と TypeScript"
+ },
+ "cdfb6c888f8a": {
+  "en": "<code translate=\"no\">src/</code> and <code translate=\"no\">content/i18n/</code>",
+  "t": "<code translate=\"no\">src/</code> と <code translate=\"no\">content/i18n/</code>"
+ },
+ "ebbffbd4100d": {
+  "en": "Is there a translation?",
+  "t": "翻訳はある？"
+ },
+ "fd2ccead310d": {
+  "en": "<code translate=\"no\">npm run check</code>, <code translate=\"no\">npm run build</code> and <code translate=\"no\">npm run perf</code>",
+  "t": "<code translate=\"no\">npm run check</code>、<code translate=\"no\">npm run build</code>、<code translate=\"no\">npm run perf</code>"
+ }
+}

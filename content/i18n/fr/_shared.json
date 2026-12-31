@@ -3,6 +3,10 @@
   "en": "Work",
   "t": "Travail"
  },
+ "00a5f5989ccf": {
+  "en": "Shut the door",
+  "t": "Fermer la porte"
+ },
  "00b7051632fd": {
   "en": "Share this page",
   "t": "Partager cette page"
@@ -71,6 +75,10 @@
   "en": "Third Corner Hostel",
   "t": "Auberge du Troisième Coin"
  },
+ "094090718404": {
+  "en": "Choice: ",
+  "t": "Choix :"
+ },
  "09972524c11e": {
   "en": "Previous photo",
   "t": "Photo précédente"
@@ -131,6 +139,10 @@
   "en": "Hunter",
   "t": "Chasse"
  },
+ "14a628e6d319": {
+  "en": "Checked by",
+  "t": "Vérifié par"
+ },
  "14e766384812": {
   "en": "Raising the town…",
   "t": "La ville s’élève…"
@@ -163,9 +175,17 @@
   "en": "Stairs up to %",
   "t": "Escalier qui monte : %"
  },
+ "1c6674de397a": {
+  "en": "Reads",
+  "t": "Lit"
+ },
  "1d2679929aeb": {
   "en": "Finger Cake Factory",
   "t": "Usine de Finger Cakes"
+ },
+ "1dd6a17cb403": {
+  "en": "How it works",
+  "t": "Comment ça marche"
  },
  "1e0ecfbb6236": {
   "en": "Toy store",
@@ -178,6 +198,10 @@
  "1f52d275675f": {
   "en": "Glowing Harbor Inn",
   "t": "Auberge du Port Lumineux"
+ },
+ "21e2caea4476": {
+  "en": "Why",
+  "t": "Pourquoi"
  },
  "224dde66bb79": {
   "en": "hardworking",
@@ -258,6 +282,10 @@
  "35a7d3325a57": {
   "en": "Road",
   "t": "Route"
+ },
+ "366f8571aa10": {
+  "en": "Open the door",
+  "t": "Ouvrir la porte"
  },
  "369ea1be6998": {
   "en": "Into the mountain: inside %",
@@ -350,6 +378,10 @@
  "53861851a146": {
   "en": "honest",
   "t": "honnêteté"
+ },
+ "5397e0583f14": {
+  "en": "Yes",
+  "t": "Oui"
  },
  "5442e2b64fa0": {
   "en": "GitHub",
@@ -471,6 +503,10 @@
   "en": "loyal",
   "t": "loyauté"
  },
+ "68e2f22fd3a9": {
+  "en": "Tech Specs",
+  "t": "Fiche technique"
+ },
  "6b1a64839b70": {
   "en": "Halfway Inn",
   "t": "Auberge de Mi-Chemin"
@@ -526,6 +562,10 @@
  "74a1104c5c84": {
   "en": "Hive View Hotel",
   "t": "Hôtel Vue sur la Ruche"
+ },
+ "74f39697ac32": {
+  "en": "Before",
+  "t": "Précédent"
  },
  "769b621b9929": {
   "en": "The 300kg Club",
@@ -594,6 +634,10 @@
  "815a95ad450d": {
   "en": "What you see, with a mark around the thing in the middle",
   "t": "Ce que vous voyez, avec une marque autour de ce qui est au milieu"
+ },
+ "816c52fd2bdd": {
+  "en": "No",
+  "t": "Non"
  },
  "81b444533ae8": {
   "en": "Fruit and herb dryer",
@@ -755,9 +799,17 @@
   "en": "Moneylender",
   "t": "Prêt d’argent"
  },
+ "9ad16284d58d": {
+  "en": "Other specs",
+  "t": "Autres fiches"
+ },
  "9af00c62c396": {
   "en": "OutBalls",
   "t": "OutBalls"
+ },
+ "9b1ff2c96b99": {
+  "en": "Writes",
+  "t": "Écrit"
  },
  "9b2c1e90d08f": {
   "en": "Tribe hut",
@@ -782,6 +834,10 @@
  "9fc1aa648fa1": {
   "en": "brave",
   "t": "courage"
+ },
+ "a0853da24ba2": {
+  "en": "Spec sheet",
+  "t": "Fiche technique"
  },
  "a1a357330356": {
   "en": "Tailoring School",
@@ -871,6 +927,10 @@
   "en": "fickle",
   "t": "inconstance"
  },
+ "ad086cf55b83": {
+  "en": "Read more",
+  "t": "En savoir plus"
+ },
  "ad5d75607ae2": {
   "en": "One moment…",
   "t": "Un instant…"
@@ -878,6 +938,10 @@
  "ad84bba3aa06": {
   "en": "No Badge Hostel",
   "t": "Auberge Sans Badge"
+ },
+ "adac69379a62": {
+  "en": "Code",
+  "t": "Code"
  },
  "aeec0cd4350a": {
   "en": "Green Circle Hotel",
@@ -1002,6 +1066,10 @@
  "bc48045d19ea": {
   "en": "Sleepy Jona",
   "t": "Jona l'Endormie"
+ },
+ "bc981983e7f5": {
+  "en": "Next",
+  "t": "Suivant"
  },
  "bd1cf21678f6": {
   "en": "Installed! Open it from your home screen or app list.",
@@ -1186,6 +1254,10 @@
  "da56f94abdfd": {
   "en": "Back to the walk <kbd class=\"with-keys\">Esc</kbd>",
   "t": "Retour à la balade <kbd class=\"with-keys\">Esc</kbd>"
+ },
+ "dc10b0d3ac89": {
+  "en": "Circle % on the road",
+  "t": "Cercle % sur la route"
  },
  "dc8745ba30be": {
   "en": "House",

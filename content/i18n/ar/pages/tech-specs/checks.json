@@ -1,0 +1,110 @@
+{
+ "0335e2de745a": {
+  "en": "<strong>The towns and the land:</strong> each town is raised, and so is the country around it. A check looks for houses in the water, for doors without a free side, and for places that one can’t walk to.",
+  "t": "<strong>المدن والأرض:</strong> تُبنى كل مدينة وتُبنى الأرض المحيطة بها. ويبحث فحص عن بيوت في الماء، وعن أبواب بلا جهة خالية، وعن أماكن لا يمكن الوصول إليها مشيًا."
+ },
+ "04f132f276bf": {
+  "en": "A pull request",
+  "t": "طلب سحب"
+ },
+ "06a213204f22": {
+  "en": "The checks need no browser",
+  "t": "الفحوص لا تحتاج إلى متصفح"
+ },
+ "097230f60a70": {
+  "en": "<strong>No photo with a location</strong> can be merged, and neither can a key or a password.",
+  "t": "<strong>لا يمكن دمج صورة تحمل موقعًا جغرافيًا</strong>، ولا مفتاح سرّي ولا كلمة مرور."
+ },
+ "097ed23ecede": {
+  "en": "What happens between a change and the live website.",
+  "t": "ما يحدث بين إجراء تغيير وظهوره في الموقع."
+ },
+ "0d2ff9e9baf6": {
+  "en": "The engine runs on the command line with the same code as on the website. So a machine without a screen can walk through every town.",
+  "t": "يعمل المحرّك من سطر الأوامر بالشيفرة نفسها التي يعمل بها في الموقع. لذلك يستطيع جهاز بلا شاشة أن يتجوّل في كل مدينة."
+ },
+ "12220cd987ab": {
+  "en": "The website is built",
+  "t": "يُبنى الموقع"
+ },
+ "27f442e579c4": {
+  "en": "Vraki Wanderer · Checking and publishing",
+  "t": "Vraki Wanderer · الفحص والنشر"
+ },
+ "2ed6f9ba6df0": {
+  "en": "From a change to the website",
+  "t": "من التغيير إلى الموقع"
+ },
+ "36f800782dd2": {
+  "en": "This website",
+  "t": "هذا الموقع"
+ },
+ "3e31d7ec81ab": {
+  "en": "GitHub Actions, on every pull request",
+  "t": "GitHub Actions، مع كل طلب سحب"
+ },
+ "432590330f68": {
+  "en": "and the finished engine walks in it",
+  "t": "ويتجوّل فيه المحرّك الجاهز"
+ },
+ "602c96b70232": {
+  "en": "Checking and publishing",
+  "t": "الفحص والنشر"
+ },
+ "65459f9caf4c": {
+  "en": "Every town is raised and walked through",
+  "t": "تُبنى كل مدينة ويُتجوّل فيها"
+ },
+ "6acdd2356f6d": {
+  "en": "The debug screen and the findings",
+  "t": "شاشة التنقيح والملاحظات"
+ },
+ "714d96c1d9f7": {
+  "en": "The compiler then rules out a whole family of faults, and nobody has to look for them.",
+  "t": "عندها يستبعد المترجم عائلة كاملة من الأعطال، ولا يحتاج أحد إلى البحث عنها."
+ },
+ "880cc36851be": {
+  "en": "<strong>The website:</strong> the types are checked, every page is built in every language, and each page has a budget for what a visitor downloads.",
+  "t": "<strong>الموقع:</strong> تُفحص الأنواع، وتُبنى كل صفحة بكل اللغات، ولكل صفحة حدّ لما ينزّله الزائر."
+ },
+ "a68ff2d77fbb": {
+  "en": "<code translate=\"no\">_site/</code>, which goes to GitHub Pages, and pictures of six towns for whoever reviews",
+  "t": "<code translate=\"no\">_site/</code>، الذي يذهب إلى GitHub Pages، وصور ست مدن لمن يراجع"
+ },
+ "a8633377a0fc": {
+  "en": "Unsafe Rust is forbidden",
+  "t": "شيفرة Rust غير الآمنة ممنوعة"
+ },
+ "c579377848d2": {
+  "en": "Merged and published",
+  "t": "يُدمج ويُنشر"
+ },
+ "e1cb049a8291": {
+  "en": "<strong>The engine:</strong> its layout, the strictest hints of the Rust compiler, and all its tests. The programs for the graphics card are compiled too.",
+  "t": "<strong>المحرّك:</strong> تنسيق شيفرته، وأشد تنبيهات مترجم Rust صرامة، وكل اختباراته. وتُترجم أيضًا برامج بطاقة الرسوميات."
+ },
+ "eeaeb0d7548a": {
+  "en": "Back to work",
+  "t": "عودة إلى العمل"
+ },
+ "f365474e5f0b": {
+  "en": "The repository",
+  "t": "المستودع"
+ },
+ "f8db199dc4fc": {
+  "en": "Every change is a pull request",
+  "t": "كل تغيير طلب سحب"
+ },
+ "fa00358ca5ca": {
+  "en": "All green, and Deovandski agrees?",
+  "t": "كل شيء أخضر، وDeovandski موافق؟"
+ },
+ "fcbc26470444": {
+  "en": "The tests of the engine",
+  "t": "اختبارات المحرّك"
+ },
+ "ff570a0ebec6": {
+  "en": "Deovandski, 2026-12-27: “you should always do pull requests. I can override the pull requests but basically I use them for crosscheck”.",
+  "t": "Deovandski، ‏2026-12-27: «عليك أن تستخدم طلبات السحب دائمًا. يمكنني تجاوزها، لكنني أستخدمها في الأساس للمراجعة والتحقق»."
+ }
+}

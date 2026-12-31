@@ -1,0 +1,142 @@
+{
+ "00b21dd80a27": {
+  "en": "Deovandski, 2026-12-27: “the whole idea of this is more for me to be able to test my technical prowess of architecting, show off skills, and be able to help fix issues.”",
+  "t": "Deovandski, 2026-12-27: “이 모든 것의 취지는, 내 설계 기술을 시험해 보고, 실력을 보여 주고, 문제를 고치는 데 도움이 되려는 쪽에 더 가깝다.”"
+ },
+ "0b14a6cee446": {
+  "en": "No graphics library",
+  "t": "그래픽 라이브러리 없이"
+ },
+ "13598b5e337b": {
+  "en": "The walk",
+  "t": "산책"
+ },
+ "220796a0db47": {
+  "en": "in Vraki Atlas",
+  "t": "Vraki Atlas에서"
+ },
+ "2eae06247aa5": {
+  "en": "with an engine in Rust",
+  "t": "Rust로 만든 엔진으로"
+ },
+ "3305087cffb2": {
+  "en": "Data flows one way: copied, checked, never run",
+  "t": "데이터는 한 방향으로 흐른다: 복사하고, 확인하고, 절대 실행하지 않는다"
+ },
+ "385ef9cdcc1c": {
+  "en": "<code>town</code> turns them into a town, and <code>land</code> into the country between the towns. Neither knows a colour.",
+  "t": "<code>town</code>은 그것을 도시로, <code>land</code>는 도시 사이의 땅으로 바꿉니다. 둘 다 색은 모릅니다."
+ },
+ "38efd2acf825": {
+  "en": "Saved to: ",
+  "t": "저장 위치:"
+ },
+ "39890dec6c23": {
+  "en": "The engine is a set of small Rust crates in one row, and none of them can see the ones after it. That order is what keeps the parts apart:",
+  "t": "엔진은 한 줄로 늘어선 작은 Rust 크레이트들로 되어 있고, 어느 것도 자기 뒤에 있는 것을 볼 수 없습니다. 이 순서가 각 부분을 서로 떼어 놓습니다."
+ },
+ "3df2d782e6a3": {
+  "en": "The daily copy",
+  "t": "매일의 복사"
+ },
+ "47635798b40a": {
+  "en": "plain files on GitHub Pages",
+  "t": "GitHub Pages에 있는 평범한 파일"
+ },
+ "4aaac0d71c75": {
+  "en": "The copy in this repository",
+  "t": "이 저장소 안의 사본"
+ },
+ "52cc402d12e4": {
+  "en": "From a map to your screen",
+  "t": "지도에서 여러분의 화면까지"
+ },
+ "54425c3b81a3": {
+  "en": "<code>soft</code> and <code>web</code> paint: one on the processor, one on the graphics card.",
+  "t": "<code>soft</code>와 <code>web</code>이 그림을 그립니다. 하나는 프로세서로, 하나는 그래픽 카드로 그립니다."
+ },
+ "5fe4a2f627ae": {
+  "en": "Your browser raises the town",
+  "t": "브라우저가 도시를 세운다"
+ },
+ "66964266c55b": {
+  "en": "The website",
+  "t": "웹사이트"
+ },
+ "7547763bb94d": {
+  "en": "How a map that Deovandski draws becomes a town that one can walk through in a browser.",
+  "t": "Deovandski가 그린 지도가 브라우저에서 걸을 수 있는 도시가 되기까지."
+ },
+ "7b0cff38e8bf": {
+  "en": "You walk through it",
+  "t": "그 안을 걷는다"
+ },
+ "8a98d314cbaa": {
+  "en": "The big picture",
+  "t": "큰 그림"
+ },
+ "91599b5e51b1": {
+  "en": "<code>walk</code> moves a visitor and knows no pictures.",
+  "t": "<code>walk</code>는 방문자를 움직이며, 그림은 모릅니다."
+ },
+ "93d2803c3513": {
+  "en": "An engine of its own, in Rust, on WebGL 2",
+  "t": "Rust로 직접 만든, WebGL 2 위의 엔진"
+ },
+ "98fbd43542e6": {
+  "en": "The page around the picture is TypeScript. It has the words, the keys and the menus, because the engine has no words and knows no keys.",
+  "t": "그림을 둘러싼 페이지는 TypeScript로 되어 있습니다. 글과 키와 메뉴는 그쪽에 있습니다. 엔진에는 글이 없고, 엔진은 키도 모르기 때문입니다."
+ },
+ "9f203e856a93": {
+  "en": "Deovandski changes a map",
+  "t": "Deovandski가 지도를 바꾼다"
+ },
+ "bad935a46700": {
+  "en": "Nothing outside this website",
+  "t": "이 웹사이트 밖에는 아무것도 쓰지 않습니다"
+ },
+ "c43dd67fcdb5": {
+  "en": "checks the files and opens a pull request",
+  "t": "파일을 확인하고 풀 리퀘스트를 연다"
+ },
+ "c881f3666ebe": {
+  "en": "Vraki Wanderer · The big picture",
+  "t": "Vraki Wanderer · 큰 그림"
+ },
+ "cb9f6c7154d8": {
+  "en": "<code>look</code> turns both into triangles and light and doesn’t know how they reach a screen.",
+  "t": "<code>look</code>은 둘을 삼각형과 빛으로 바꾸지만, 그것이 어떻게 화면에 닿는지는 모릅니다."
+ },
+ "cfad2cf0ad95": {
+  "en": "Facts about Vraki stay in Vraki Atlas",
+  "t": "브라키에 관한 사실은 Vraki Atlas에 둔다"
+ },
+ "d2927ca336b5": {
+  "en": "The maps, models, people, weather and seasons of Vraki Atlas",
+  "t": "Vraki Atlas의 지도, 모델, 사람, 날씨, 계절"
+ },
+ "e281e23e3970": {
+  "en": "<code>inspect</code> does all of it without a browser, for the checks.",
+  "t": "<code>inspect</code>는 확인을 위해 이 모든 일을 브라우저 없이 합니다."
+ },
+ "e6dd79c28301": {
+  "en": "Every town is raised and walked through before a change is merged",
+  "t": "변경을 병합하기 전에 모든 도시를 세우고 걸어 봅니다"
+ },
+ "ebf3bb4305d5": {
+  "en": "<code>atlas</code> reads the files and knows nothing of metres or pictures.",
+  "t": "<code>atlas</code>는 파일을 읽을 뿐, 미터나 그림에 대해서는 아무것도 모릅니다."
+ },
+ "f5101de43922": {
+  "en": "An engine of its own, in Rust",
+  "t": "Rust로 직접 만든 엔진"
+ },
+ "f5783e83532f": {
+  "en": "Deovandski, 2026-12-30: “anything factual is stored on the Atlas, not on other places”.",
+  "t": "Deovandski, 2026-12-30: “사실에 해당하는 것은 모두 Atlas에 저장한다. 다른 곳이 아니라.”"
+ },
+ "fd2d0359047e": {
+  "en": "The usual one for Rust came to 711 KB zipped for browsers with WebGL 2, against 23 KB for calling WebGL 2 directly.",
+  "t": "Rust에서 흔히 쓰는 라이브러리는 WebGL 2 브라우저용으로 압축해서 711 KB였습니다. WebGL 2를 직접 부르면 23 KB입니다."
+ }
+}

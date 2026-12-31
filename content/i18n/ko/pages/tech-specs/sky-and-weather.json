@@ -1,0 +1,106 @@
+{
+ "096b74e5f3b4": {
+  "en": "The weather is the Atlas's, worked out again here",
+  "t": "날씨는 Atlas를 따르며, 이곳에서 다시 계산한다"
+ },
+ "0ad963a13d2e": {
+  "en": "The season, and the snow of the last five days",
+  "t": "계절, 그리고 지난 닷새 동안의 눈"
+ },
+ "168ad84e3544": {
+  "en": "The weather of that day",
+  "t": "그날의 날씨"
+ },
+ "31dd1a753ddf": {
+  "en": "Flashes can harm people with photosensitive epilepsy.",
+  "t": "번쩍이는 빛은 광과민성 뇌전증이 있는 사람에게 해로울 수 있습니다."
+ },
+ "3c8cc08bd6ce": {
+  "en": "A storm in Sanbi",
+  "t": "산비의 폭풍"
+ },
+ "3f7d3153068c": {
+  "en": "Deovandski, 2026-12-26: “That way the weather is going to be the same for all games on all those days”.",
+  "t": "Deovandski, 2026-12-26: “그러면 그 모든 날에 모든 게임의 날씨가 같아진다.”"
+ },
+ "4f2a16847e28": {
+  "en": "Deovandski, 2026-12-27: “the night color of the sky is not matching the actual moon color in the story”. The moon of Vraki is green.",
+  "t": "Deovandski, 2026-12-27: “밤하늘의 색이 이야기 속 실제 달의 색과 맞지 않는다.” 브라키의 달은 초록색입니다."
+ },
+ "533ebcaa81f7": {
+  "en": "Snow lies where the weather of the last days left it. Trees turn one kind after the other, so a wood changes tree by tree.",
+  "t": "눈은 지난 며칠의 날씨가 남긴 자리에 쌓여 있습니다. 나무는 종류마다 차례로 물들어서, 숲은 한 그루씩 바뀝니다."
+ },
+ "5df6ca23a1a7": {
+  "en": "Nights are green",
+  "t": "밤은 초록색이다"
+ },
+ "5ffda3c42c48": {
+  "en": "The sky is the Atlas's",
+  "t": "하늘은 Atlas를 따른다"
+ },
+ "6aad7135f217": {
+  "en": "What the sky looks like right now",
+  "t": "지금 하늘은 어떤 모습인가"
+ },
+ "7bbecabd04cb": {
+  "en": "Vraki Wanderer · Sky, weather and seasons",
+  "t": "Vraki Wanderer · 하늘, 날씨, 계절"
+ },
+ "7f5d20fbf5dd": {
+  "en": "The Atlas’s worked examples: 400 for the weather and the wind, and 180 for the seasons",
+  "t": "Atlas가 미리 계산해 둔 예: 날씨와 바람 400개, 계절 180개"
+ },
+ "808723e82b69": {
+  "en": "The date decides the weather",
+  "t": "날씨는 날짜가 정한다"
+ },
+ "84c324d2ffe2": {
+  "en": "The sun rises earlier in the east and later in the west, and a full moon makes a brighter night than none. In a storm the lamps are lit by day.",
+  "t": "해는 동쪽에서는 일찍, 서쪽에서는 늦게 뜨고, 보름달이 뜬 밤은 달이 없는 밤보다 밝습니다. 폭풍이 불면 낮에도 등불이 켜집니다."
+ },
+ "a194895cf12d": {
+  "en": "from the date alone",
+  "t": "날짜만으로"
+ },
+ "a4e953535c0f": {
+  "en": "Where the sun and the moon stand",
+  "t": "해와 달이 있는 자리"
+ },
+ "a88cf5c463b8": {
+  "en": "Storing the weather is what the Atlas avoids, and running the Atlas’s own code here would go against the one way that data flows. The examples prove that both give the same.",
+  "t": "날씨를 저장하는 것은 Atlas가 피하는 일이고, Atlas의 코드를 이곳에서 실행하면 데이터가 한 방향으로만 흐른다는 원칙에 어긋납니다. 둘의 결과가 같다는 것은 예들이 증명합니다."
+ },
+ "af05f7b29e04": {
+  "en": "A day, an hour and a town",
+  "t": "날짜, 시간, 그리고 도시"
+ },
+ "bd0200a6bd47": {
+  "en": "The steps are written again in Rust",
+  "t": "계산 단계는 Rust로 다시 쓴다"
+ },
+ "c49349e5ef95": {
+  "en": "The colours of light, haze and lamps",
+  "t": "빛, 안개, 등불의 색"
+ },
+ "d309d2c17233": {
+  "en": "Both painters use them",
+  "t": "두 화가가 모두 쓴다"
+ },
+ "d8dcab496cee": {
+  "en": "<code translate=\"no\">daylight/</code>, <code translate=\"no\">weather/</code> and <code translate=\"no\">seasons/</code> of the Atlas",
+  "t": "Atlas의 <code translate=\"no\">daylight/</code>, <code translate=\"no\">weather/</code>, <code translate=\"no\">seasons/</code>"
+ },
+ "e5e3a3b81c57": {
+  "en": "There is no lightning",
+  "t": "번개는 없다"
+ },
+ "ef41c9cac98a": {
+  "en": "The seasons are the Atlas's, with its days, its snow and its colours",
+  "t": "계절은 날짜와 눈과 색까지 Atlas를 따른다"
+ },
+ "fd0b340481b5": {
+  "en": "A visit begins on the day of Vraki’s calendar beside today’s, in the year 1039 A.G. The watch in the corner is the Time Keeper of HusbandOutWorld.",
+  "t": "방문은 브라키 달력에서 오늘에 해당하는 날, 1039 A.G.년에 시작합니다. 구석의 시계는 HusbandOutWorld의 시계, 타임 키퍼입니다."
+ }
+}

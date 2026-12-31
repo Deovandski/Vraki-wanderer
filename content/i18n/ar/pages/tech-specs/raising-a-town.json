@@ -1,0 +1,114 @@
+{
+ "0ce985f9299f": {
+  "en": "So that anybody who sees something wrong can find the line of the map that it comes from.",
+  "t": "لكي يستطيع من يرى شيئًا خاطئًا أن يجد سطر الخريطة الذي جاء منه."
+ },
+ "155ecf01f0da": {
+  "en": "Everything has a name, and chance comes from the name",
+  "t": "لكل شيء اسم، والمصادفة تأتي من الاسم"
+ },
+ "25ced8aeb381": {
+  "en": "What happens when a town opens",
+  "t": "ما يحدث حين تُفتح مدينة"
+ },
+ "2ac961576e97": {
+  "en": "Some buildings have a shape of their own, after the World Lore or after a model of the Atlas: Sanbi Castle, Forway’s palace, the Tastyleaf Tree and many more.",
+  "t": "لبعض المباني شكل خاص بها، بحسب «عالم القصة» أو بحسب نموذج من الأطلس: قلعة سانبي وقصر فورواي وشجرة تيستي ليف وغيرها الكثير."
+ },
+ "3bf924aec126": {
+  "en": "Houses between the streets",
+  "t": "بيوت بين الشوارع"
+ },
+ "421645a81aa9": {
+  "en": "The layout of a town",
+  "t": "مخطط المدينة"
+ },
+ "42293f954c7b": {
+  "en": "from the world map",
+  "t": "من خريطة العالم"
+ },
+ "4652d3d5b710": {
+  "en": "A town in metres",
+  "t": "مدينة بالأمتار"
+ },
+ "47b44015b889": {
+  "en": "A house that nobody drew still has a name: its street, its side, its row and its number. That name decides its colour, its windows and its furniture. When its street moves, the house moves with it, and the rest of the city stays as it was.",
+  "t": "حتى البيت الذي لم يرسمه أحد له اسم: شارعه وجهته وصفّه ورقمه. وهذا الاسم يحدّد لونه ونوافذه وأثاثه. وحين ينتقل شارعه ينتقل البيت معه، وتبقى بقية المدينة كما كانت."
+ },
+ "47d8159791b5": {
+  "en": "Raised in the browser, and not stored",
+  "t": "تُبنى في المتصفح ولا تُخزَّن"
+ },
+ "49fcd11f83cd": {
+  "en": "a few KB",
+  "t": "بضعة كيلوبايتات"
+ },
+ "5d672277ec87": {
+  "en": "Sundeath lies under its mountain",
+  "t": "صنديث تقع تحت جبلها"
+ },
+ "6c641bb562ab": {
+  "en": "Nothing: the town is only in memory",
+  "t": "لا شيء: المدينة موجودة في الذاكرة فقط"
+ },
+ "81f18a05394c": {
+  "en": "What the engine finds wrong on the maps",
+  "t": "ما يجده المحرّك خاطئًا في الخرائط"
+ },
+ "8dfa2d294ef5": {
+  "en": "Towns are raised in the browser, not stored",
+  "t": "المدن تُبنى في المتصفح ولا تُخزَّن"
+ },
+ "a180b3aefbe6": {
+  "en": "Gandew is three rings around its mountain",
+  "t": "غانديو ثلاث حلقات حول جبلها"
+ },
+ "a2ba37d2bc02": {
+  "en": "Everything has a source",
+  "t": "لكل شيء مصدر"
+ },
+ "ad18fb1c1eea": {
+  "en": "The country around it",
+  "t": "الأرض المحيطة بها"
+ },
+ "b1ccd89e2074": {
+  "en": "A layout, the scenery of the world map, <code translate=\"no\">models/houses.json</code> and the shops",
+  "t": "مخطط، ومعالم خريطة العالم الطبيعية، و<code translate=\"no\">models/houses.json</code>، والمتاجر"
+ },
+ "b3fef836303f": {
+  "en": "The Atlas draws only the major roads of a city. The engine fills the blocks between them with houses, and the Atlas says how: in Sanbi they stand a little out of line and get lower away from the castle, and in Tolerideme they touch each other, all alike.",
+  "t": "لا يرسم الأطلس إلا الطرق الرئيسية في المدينة. ويملأ المحرّك ما بينها بالبيوت، والأطلس يحدّد كيف: في سانبي تقف خارج الصف قليلًا وتنخفض كلما ابتعدت عن القلعة، وفي توليريديمي تتلاصق وكلها متشابهة."
+ },
+ "be6f944a02b7": {
+  "en": "<code translate=\"no\">cargo test -p town</code>, and <code translate=\"no\">inspect check</code>, which walks to every door of every town",
+  "t": "<code translate=\"no\">cargo test -p town</code>، و<code translate=\"no\">inspect check</code> الذي يمشي إلى كل باب في كل مدينة"
+ },
+ "c0d3d82a31f9": {
+  "en": "Trees, lamps and what one bumps into",
+  "t": "الأشجار والمصابيح وما يصطدم به المرء"
+ },
+ "c507cb89d3c7": {
+  "en": "by the rules for that town",
+  "t": "وفق قواعد تلك المدينة"
+ },
+ "c8d36eff7401": {
+  "en": "Water, streets and named buildings",
+  "t": "الماء والشوارع والمباني المسمّاة"
+ },
+ "ddede80b8ab7": {
+  "en": "Vraki Wanderer · Raising a town",
+  "t": "Vraki Wanderer · بناء مدينة"
+ },
+ "e21ffd6730d8": {
+  "en": "Chance comes from a name",
+  "t": "المصادفة تأتي من اسم"
+ },
+ "f0909fc787f5": {
+  "en": "With one run of dice for the whole town, moving one side street of Sanbi changed about two thirds of its houses. Now every house throws its own dice, by its own name.",
+  "t": "حين كانت المدينة كلها تشترك في سلسلة واحدة من رميات النرد، كان نقل شارع جانبي واحد في سانبي يغيّر نحو ثلثي بيوتها. أما الآن فكل بيت يرمي نرده الخاص، بحسب اسمه."
+ },
+ "f6fbe8734343": {
+  "en": "Sanbi as a finished file came to 773 KB zipped, and its layout is about 4 KB. There is also no made file that has to keep up with the rules.",
+  "t": "بلغ حجم سانبي كملف جاهز 773 كيلوبايت مضغوطًا، أما مخططها فنحو 4 كيلوبايت. وهكذا لا يوجد أيضًا ملف جاهز يجب أن يواكب القواعد."
+ }
+}

@@ -1,0 +1,114 @@
+{
+ "1137a53e74ef": {
+  "en": "the file, the line and the version",
+  "t": "文件、行号和版本"
+ },
+ "12863f1cf7bb": {
+  "en": "The engine sends a ray through the middle of the view and takes the first thing that it meets. Everything knows where it came from: a line of a map, or a rule of this engine. The screen says which of the two it is.",
+  "t": "引擎从视野正中射出一条射线，取它碰到的第一样东西。每样东西都知道自己从哪里来：地图上的一行，或者本引擎的一条规则。界面会说明是这两者中的哪一个。"
+ },
+ "13cb9c24767f": {
+  "en": "The Findings page lists what is odd on the maps: a house in the water, a road that only one of two maps has, a place that nobody can walk to. It is made again at every build, so it is never older than the maps.",
+  "t": "“发现的问题”页面列出地图上的奇怪之处：建在水里的房屋、两张地图中只有一张才有的道路、谁也走不到的地方。每次构建都会重新生成，所以它绝不会比地图旧。"
+ },
+ "15c4b25f29ad": {
+  "en": "Where is the mistake?",
+  "t": "错误在哪里？"
+ },
+ "167a59b68dfc": {
+  "en": "The findings of this build",
+  "t": "这次构建发现的问题"
+ },
+ "1dbbcf19a410": {
+  "en": "A report is filled in, and never sent by itself",
+  "t": "报告会替你填好，但从不自行发送"
+ },
+ "1fa5fd2a4a4b": {
+  "en": "From something odd to the line behind it",
+  "t": "从奇怪之处到它背后的那一行"
+ },
+ "2531b2be2160": {
+  "en": "with the debug screen open",
+  "t": "同时打开调试界面"
+ },
+ "26ce47b4c4c2": {
+  "en": "Under the small map are the last 60 pictures, a bar for each: how long it took, and how much of that the engine needed. It is the performance counter of Sinoi the Fisherman.",
+  "t": "小地图下方是最近的 60 幅画面，每幅一条竖条：它花了多长时间，其中引擎用了多少。这是 Sinoi the Fisherman 的性能计数器。"
+ },
+ "2d0f6f6e9a41": {
+  "en": "In the map",
+  "t": "在地图上"
+ },
+ "30b76f91ef33": {
+  "en": "The source that everything in a town carries with it",
+  "t": "城镇里每样东西自带的来源"
+ },
+ "355d872ec729": {
+  "en": "People and their profiles",
+  "t": "人物与他们的档案"
+ },
+ "365bd3d9962c": {
+  "en": "The screen names its source",
+  "t": "界面说出它的来源"
+ },
+ "367a4257e45e": {
+  "en": "The engine looks for mistakes by itself",
+  "t": "引擎会自己找错"
+ },
+ "4754dcd26b96": {
+  "en": "Report it here",
+  "t": "在这里报告"
+ },
+ "4ad365a3a89f": {
+  "en": "Something looks wrong",
+  "t": "有什么不对劲"
+ },
+ "57f35bddd593": {
+  "en": "It gets fixed at its source",
+  "t": "从源头修好"
+ },
+ "592dcd381553": {
+  "en": "The visitor sees what it says and sends it on GitHub, or doesn’t.",
+  "t": "访客可以看到报告的内容，再决定要不要在 GitHub 上发送。"
+ },
+ "77be2c1244f4": {
+  "en": "Deovandski, 2026-12-27: “We're going to have something like the debug screen of Minecraft as well.” It is on from the start, as he asked.",
+  "t": "Deovandski，2026-12-27：“我们还要有一个像 Minecraft 调试界面那样的东西。”按照 Deovandski 的要求，它从一开始就是打开的。"
+ },
+ "85fbd4473d0a": {
+  "en": "How anybody can find the line of the map behind the house they look at.",
+  "t": "任何人都能从眼前的房屋，找到它背后地图上的那一行。"
+ },
+ "8af1b0b520a0": {
+  "en": "Vraki Wanderer · The debug screen and the findings",
+  "t": "Vraki Wanderer · 调试界面与发现的问题"
+ },
+ "9106bb487271": {
+  "en": "In the engine",
+  "t": "在引擎里"
+ },
+ "9961db2db380": {
+  "en": "A debug screen for everybody",
+  "t": "人人可用的调试界面"
+ },
+ "9b7dea3c76b7": {
+  "en": "To raise a town, it has to understand every line of the map. What it stumbles over is worth knowing for whoever draws the maps.",
+  "t": "要建起一座城镇，它必须读懂地图上的每一行。它在哪里绊倒，对画地图的人来说很值得知道。"
+ },
+ "a538246e5eec": {
+  "en": "Look at it",
+  "t": "看着它"
+ },
+ "a91f68c7c2b1": {
+  "en": "<code translate=\"no\">tools/engine-test.ts</code> reads the debug screen of the finished engine",
+  "t": "<code translate=\"no\">tools/engine-test.ts</code> 读取成品引擎的调试界面"
+ },
+ "b816afb56bef": {
+  "en": "Report it to Vraki Atlas",
+  "t": "报告给 Vraki Atlas"
+ },
+ "b9bf75df04aa": {
+  "en": "<code translate=\"no\">findings.json</code>, the list for the Findings page, at every build",
+  "t": "<code translate=\"no\">findings.json</code>，“发现的问题”页面的列表，每次构建都会写入"
+ }
+}

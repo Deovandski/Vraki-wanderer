@@ -1,0 +1,106 @@
+{
+ "047a94ce99bf": {
+  "en": "A test over the whole map: no step between two pieces, all water level, and a way out of every gate",
+  "t": "Pengujian atas seluruh peta: tidak ada undakan di antara dua potong daratan, semua permukaan air rata, dan ada jalan keluar dari setiap gerbang"
+ },
+ "0643a9af15cc": {
+  "en": "Somebody leaves a town",
+  "t": "Seseorang meninggalkan kota"
+ },
+ "0fcb925a0f8d": {
+  "en": "The Atlas has a height only here and there. The hills in between are this engine’s own, and so are the bends of a road.",
+  "t": "Atlas hanya punya ketinggian di beberapa tempat. Bukit-bukit di antaranya buatan mesin ini sendiri, begitu pula kelokan jalannya."
+ },
+ "2c18fb2c3217": {
+  "en": "The land between the towns is raised piece by piece",
+  "t": "Daratan di antara kota-kota didirikan sepotong demi sepotong"
+ },
+ "2dd849023d6f": {
+  "en": "Fork-point, with a road out of town",
+  "t": "Fork-point, dengan jalan ke luar kota"
+ },
+ "414b3ff2b601": {
+  "en": "An open world",
+  "t": "Dunia terbuka"
+ },
+ "4c1a2c354622": {
+  "en": "They walk in through its gate",
+  "t": "Ia berjalan masuk lewat gerbangnya"
+ },
+ "54cc5ac285b0": {
+  "en": "One large file of the land would be tens of megabytes. A piece takes about a thousandth of a second, so it can be made when somebody comes near and forgotten afterwards.",
+  "t": "Satu berkas besar berisi seluruh daratan akan mencapai puluhan megabita. Satu potong hanya butuh sekitar seperseribu detik, jadi bisa dibuat saat seseorang mendekat dan dilupakan setelahnya."
+ },
+ "582fed7c3e37": {
+  "en": "a little in every picture",
+  "t": "sedikit demi sedikit di setiap gambar"
+ },
+ "5e07aef8f3ad": {
+  "en": "Much smaller than in the novels",
+  "t": "Jauh lebih kecil daripada di novel"
+ },
+ "6340f88472b4": {
+  "en": "The next town is raised in the haze",
+  "t": "Kota berikutnya didirikan di balik kabut tipis"
+ },
+ "63efc1c8bbc3": {
+  "en": "How far one sees depends on the painter: three times as far with a graphics card as without one.",
+  "t": "Seberapa jauh orang bisa melihat bergantung pada pelukisnya: dengan kartu grafis tiga kali lebih jauh daripada tanpanya."
+ },
+ "678aacecae81": {
+  "en": "The walk starts in Sanbi, at the scale Deovandski settled",
+  "t": "Jalan-jalan dimulai di Sanbi, dengan skala yang ditetapkan Deovandski"
+ },
+ "6a4c37ffabd5": {
+  "en": "The scenery, the heights and the roads of the world map",
+  "t": "Pemandangan, ketinggian, dan jalan dari peta dunia"
+ },
+ "844eb99f10d4": {
+  "en": "Room to leave the town later",
+  "t": "Ruang untuk kelak meninggalkan kota"
+ },
+ "98256cb41589": {
+  "en": "Vraki Wanderer · The land between the towns",
+  "t": "Vraki Wanderer · Daratan di antara kota-kota"
+ },
+ "a4b83d487f1e": {
+  "en": "Halfway there, metres are counted from it",
+  "t": "Di tengah jalan, meter mulai dihitung dari kota itu"
+ },
+ "aab170f48242": {
+  "en": "Deovandski chose the scale of Sanbi’s streets for the land. From Forway to Sanbi it is two hours on foot. The clock still counts the days of the Atlas.",
+  "t": "Deovandski memilih skala jalan di Sanbi untuk daratannya. Dari Forway ke Sanbi dua jam berjalan kaki. Jamnya tetap menghitung hari menurut Atlas."
+ },
+ "bdc43c708218": {
+  "en": "Made piece by piece, and not stored",
+  "t": "Dibuat sepotong demi sepotong, dan tidak disimpan"
+ },
+ "bf9aaf33686e": {
+  "en": "one more in every picture",
+  "t": "bertambah satu di setiap gambar"
+ },
+ "c96471cf548f": {
+  "en": "Deovandski, 2026-12-30: “make this truly open world and we allow people to travel between places”.",
+  "t": "Deovandski, 2026-12-30: “jadikan ini benar-benar dunia terbuka dan biarkan orang bepergian antartempat”."
+ },
+ "caa70aec71ad": {
+  "en": "Gandew and Sundeath lie inside their mountains. Whoever comes to the foot of the mountain goes in by its gate.",
+  "t": "Gandew dan Sundeath terletak di dalam gunungnya. Siapa pun yang sampai di kaki gunung masuk lewat gerbangnya."
+ },
+ "d38ddde885db": {
+  "en": "On the way to the next town",
+  "t": "Dalam perjalanan ke kota berikutnya"
+ },
+ "de169f528b22": {
+  "en": "A piece of land is 256 metres wide. Its place on the map alone decides how it looks, so the same hill is there on every visit.",
+  "t": "Sepotong daratan lebarnya 256 meter. Hanya letaknya di peta yang menentukan rupanya, jadi bukit yang sama selalu ada di sana pada setiap kunjungan."
+ },
+ "f25fcfbfc6b7": {
+  "en": "<code translate=\"no\">land.json</code>, where each town lies and ends, at every build",
+  "t": "<code translate=\"no\">land.json</code>, letak dan batas setiap kota, pada setiap build"
+ },
+ "ff3d76f919e9": {
+  "en": "The land comes piece by piece",
+  "t": "Daratan datang sepotong demi sepotong"
+ }
+}

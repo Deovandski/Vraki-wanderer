@@ -1,0 +1,110 @@
+{
+ "00297bcf162a": {
+  "en": "Files are read, and scripts are left alone. So a change in one repository can’t do anything in another.",
+  "t": "Fail dibaca, dan skrip dibiarkan. Jadi perubahan dalam satu repositori tidak boleh berbuat apa-apa dalam repositori lain."
+ },
+ "01ebeb448ce8": {
+  "en": "<code>docs/PIPELINE.md</code> lists what is still only in this engine, so that it can move to the Atlas.",
+  "t": "<code>docs/PIPELINE.md</code> menyenaraikan apa yang masih hanya ada dalam enjin ini, supaya boleh dipindahkan ke Atlas."
+ },
+ "0b049b53465f": {
+  "en": "Nothing to do",
+  "t": "Tiada apa perlu dibuat"
+ },
+ "15ce1ae44a41": {
+  "en": "What the engine doesn’t know in a file, it leaves out, and the pull request says so. A file that it can’t understand at all is refused by name, with its line.",
+  "t": "Apa yang tidak dikenali enjin dalam sesuatu fail akan ditinggalkan, dan pull request menyatakannya. Fail yang langsung tidak dapat difahami ditolak dengan menyebut nama dan barisnya."
+ },
+ "25d3c7e39ddd": {
+  "en": "Can the engine read them all?",
+  "t": "Bolehkah enjin membaca semuanya?"
+ },
+ "2995582a86cb": {
+  "en": "Vraki Wanderer · The daily copy",
+  "t": "Vraki Wanderer · Salinan harian"
+ },
+ "2b7e51f2bb3c": {
+  "en": "Stop, and say which file",
+  "t": "Berhenti, dan nyatakan failnya"
+ },
+ "2c45aaac25d3": {
+  "en": "Worked out afterwards",
+  "t": "Disimpulkan kemudian"
+ },
+ "2e0c3d0176ae": {
+  "en": "Every night at 3:39 AM in Chicago",
+  "t": "Setiap malam pada 3:39 pagi di Chicago"
+ },
+ "415c630cff00": {
+  "en": "Nothing of the Atlas is ever run here",
+  "t": "Tiada apa-apa daripada Atlas dijalankan di sini"
+ },
+ "515c18e77fa1": {
+  "en": "Did anything change?",
+  "t": "Ada apa-apa yang berubah?"
+ },
+ "5c8e261f4842": {
+  "en": "Raising a town",
+  "t": "Membina sebuah bandar"
+ },
+ "5f5211112276": {
+  "en": "Read every file with the engine’s own reader",
+  "t": "Baca setiap fail dengan pembaca enjin sendiri"
+ },
+ "66480e7334d0": {
+  "en": "Fetch Vraki Atlas",
+  "t": "Ambil Vraki Atlas"
+ },
+ "6a8c29afa915": {
+  "en": "Deovandski, 2026-12-27: “this 3D render does not get in the way of the pipeline, but more like it's just another way to see the world”. A broken walk can’t hold up the Atlas or a game, because none of them reads anything from here.",
+  "t": "Deovandski, 2026-12-27: “paparan 3D ini tidak menghalang aliran kerjanya, tetapi lebih kepada satu lagi cara untuk melihat dunia itu”. Jalan-jalan yang rosak tidak boleh melambatkan Atlas atau sesebuah permainan, kerana tiada satu pun membaca apa-apa dari sini."
+ },
+ "6b6eeeb933e9": {
+  "en": "They all take the same version of the world.",
+  "t": "Semuanya mengambil versi dunia yang sama."
+ },
+ "846a7c94ff6f": {
+  "en": "How the newest maps get here every night, and what happens when one of them is broken.",
+  "t": "Bagaimana peta terbaharu sampai ke sini setiap malam, dan apa yang berlaku apabila salah satunya rosak."
+ },
+ "85edac40e15b": {
+  "en": "Deovandski merges it, and the website follows",
+  "t": "Deovandski menggabungkannya, dan laman web turut dikemas kini"
+ },
+ "91cb1a09a2ac": {
+  "en": "The engine’s own reader, then every check that a pull request gets",
+  "t": "Pembaca enjin sendiri, kemudian setiap pemeriksaan yang dilalui pull request"
+ },
+ "98ccf501d55e": {
+  "en": "The copy is never edited here. A wrong fact is changed in Vraki Atlas, and the next copy brings it.",
+  "t": "Salinannya tidak pernah disunting di sini. Fakta yang salah diubah dalam Vraki Atlas, dan salinan seterusnya membawanya ke sini."
+ },
+ "b2edf7f85736": {
+  "en": "Copy them",
+  "t": "Salin semuanya"
+ },
+ "c2a4d35921de": {
+  "en": "Every repository copies at the same minute",
+  "t": "Setiap repositori menyalin pada minit yang sama"
+ },
+ "cca171d85f22": {
+  "en": "<code translate=\"no\">atlas/</code>, with the commit that it came from, and one pull request",
+  "t": "<code translate=\"no\">atlas/</code>, dengan commit asalnya, dan satu pull request"
+ },
+ "d07e84e69d81": {
+  "en": "The files of Vraki Atlas that the engine knows by name",
+  "t": "Fail Vraki Atlas yang dikenali enjin namanya"
+ },
+ "d34ca58336f7": {
+  "en": "Data flows one way",
+  "t": "Data mengalir sehala"
+ },
+ "e826a4a1c92c": {
+  "en": "the website stays as it was",
+  "t": "laman web kekal seperti sedia ada"
+ },
+ "ed8af0c56945": {
+  "en": "One pull request",
+  "t": "Satu pull request"
+ }
+}

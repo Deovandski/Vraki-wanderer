@@ -1,0 +1,142 @@
+{
+ "00b21dd80a27": {
+  "en": "Deovandski, 2026-12-27: “the whole idea of this is more for me to be able to test my technical prowess of architecting, show off skills, and be able to help fix issues.”",
+  "t": "Deovandski, 2026-12-27: “ide dari semua ini lebih supaya saya bisa menguji kemampuan teknis saya dalam merancang arsitektur, memamerkan keterampilan, dan bisa membantu memperbaiki masalah.”"
+ },
+ "0b14a6cee446": {
+  "en": "No graphics library",
+  "t": "Tanpa pustaka grafis"
+ },
+ "13598b5e337b": {
+  "en": "The walk",
+  "t": "Jalan-jalan"
+ },
+ "220796a0db47": {
+  "en": "in Vraki Atlas",
+  "t": "di Vraki Atlas"
+ },
+ "2eae06247aa5": {
+  "en": "with an engine in Rust",
+  "t": "dengan mesin dalam Rust"
+ },
+ "3305087cffb2": {
+  "en": "Data flows one way: copied, checked, never run",
+  "t": "Data mengalir satu arah: disalin, diperiksa, tidak pernah dijalankan"
+ },
+ "385ef9cdcc1c": {
+  "en": "<code>town</code> turns them into a town, and <code>land</code> into the country between the towns. Neither knows a colour.",
+  "t": "<code>town</code> mengubahnya menjadi kota, dan <code>land</code> menjadi daratan di antara kota-kota. Keduanya tidak mengenal warna."
+ },
+ "38efd2acf825": {
+  "en": "Saved to: ",
+  "t": "Disimpan ke:"
+ },
+ "39890dec6c23": {
+  "en": "The engine is a set of small Rust crates in one row, and none of them can see the ones after it. That order is what keeps the parts apart:",
+  "t": "Mesinnya adalah sekumpulan crate Rust kecil dalam satu barisan, dan tidak satu pun bisa melihat crate yang ada sesudahnya. Urutan itulah yang menjaga bagian-bagiannya tetap terpisah:"
+ },
+ "3df2d782e6a3": {
+  "en": "The daily copy",
+  "t": "Salinan harian"
+ },
+ "47635798b40a": {
+  "en": "plain files on GitHub Pages",
+  "t": "berkas statis di GitHub Pages"
+ },
+ "4aaac0d71c75": {
+  "en": "The copy in this repository",
+  "t": "Salinan di repositori ini"
+ },
+ "52cc402d12e4": {
+  "en": "From a map to your screen",
+  "t": "Dari peta ke layar Anda"
+ },
+ "54425c3b81a3": {
+  "en": "<code>soft</code> and <code>web</code> paint: one on the processor, one on the graphics card.",
+  "t": "<code>soft</code> dan <code>web</code> yang melukis: satu di prosesor, satu di kartu grafis."
+ },
+ "5fe4a2f627ae": {
+  "en": "Your browser raises the town",
+  "t": "Peramban Anda mendirikan kotanya"
+ },
+ "66964266c55b": {
+  "en": "The website",
+  "t": "Situs web"
+ },
+ "7547763bb94d": {
+  "en": "How a map that Deovandski draws becomes a town that one can walk through in a browser.",
+  "t": "Bagaimana peta yang digambar Deovandski menjadi kota yang bisa dijelajahi di peramban."
+ },
+ "7b0cff38e8bf": {
+  "en": "You walk through it",
+  "t": "Anda berjalan-jalan di dalamnya"
+ },
+ "8a98d314cbaa": {
+  "en": "The big picture",
+  "t": "Gambaran besar"
+ },
+ "91599b5e51b1": {
+  "en": "<code>walk</code> moves a visitor and knows no pictures.",
+  "t": "<code>walk</code> menggerakkan pengunjung dan tidak mengenal gambar."
+ },
+ "93d2803c3513": {
+  "en": "An engine of its own, in Rust, on WebGL 2",
+  "t": "Mesin sendiri, dalam Rust, di atas WebGL 2"
+ },
+ "98fbd43542e6": {
+  "en": "The page around the picture is TypeScript. It has the words, the keys and the menus, because the engine has no words and knows no keys.",
+  "t": "Halaman di sekeliling gambar ditulis dalam TypeScript. Di situlah kata-kata, tombol, dan menunya, karena mesinnya tidak punya kata-kata dan tidak mengenal tombol."
+ },
+ "9f203e856a93": {
+  "en": "Deovandski changes a map",
+  "t": "Deovandski mengubah sebuah peta"
+ },
+ "bad935a46700": {
+  "en": "Nothing outside this website",
+  "t": "Tidak ada apa pun di luar situs ini"
+ },
+ "c43dd67fcdb5": {
+  "en": "checks the files and opens a pull request",
+  "t": "memeriksa berkas dan membuka pull request"
+ },
+ "c881f3666ebe": {
+  "en": "Vraki Wanderer · The big picture",
+  "t": "Vraki Wanderer · Gambaran besar"
+ },
+ "cb9f6c7154d8": {
+  "en": "<code>look</code> turns both into triangles and light and doesn’t know how they reach a screen.",
+  "t": "<code>look</code> mengubah keduanya menjadi segitiga dan cahaya, dan tidak tahu bagaimana semua itu sampai ke layar."
+ },
+ "cfad2cf0ad95": {
+  "en": "Facts about Vraki stay in Vraki Atlas",
+  "t": "Fakta tentang Vraki tetap di Vraki Atlas"
+ },
+ "d2927ca336b5": {
+  "en": "The maps, models, people, weather and seasons of Vraki Atlas",
+  "t": "Peta, model, orang, cuaca, dan musim dari Vraki Atlas"
+ },
+ "e281e23e3970": {
+  "en": "<code>inspect</code> does all of it without a browser, for the checks.",
+  "t": "<code>inspect</code> melakukan semuanya tanpa peramban, untuk pemeriksaan."
+ },
+ "e6dd79c28301": {
+  "en": "Every town is raised and walked through before a change is merged",
+  "t": "Setiap kota didirikan dan dijelajahi sebelum sebuah perubahan digabungkan"
+ },
+ "ebf3bb4305d5": {
+  "en": "<code>atlas</code> reads the files and knows nothing of metres or pictures.",
+  "t": "<code>atlas</code> membaca berkas dan tidak tahu apa-apa soal meter atau gambar."
+ },
+ "f5101de43922": {
+  "en": "An engine of its own, in Rust",
+  "t": "Mesin sendiri, dalam Rust"
+ },
+ "f5783e83532f": {
+  "en": "Deovandski, 2026-12-30: “anything factual is stored on the Atlas, not on other places”.",
+  "t": "Deovandski, 2026-12-30: “semua yang bersifat fakta disimpan di Atlas, bukan di tempat lain”."
+ },
+ "fd2d0359047e": {
+  "en": "The usual one for Rust came to 711 KB zipped for browsers with WebGL 2, against 23 KB for calling WebGL 2 directly.",
+  "t": "Pustaka yang biasa dipakai untuk Rust berukuran 711 KB setelah dikompresi, untuk peramban dengan WebGL 2, dibandingkan 23 KB jika WebGL 2 dipanggil langsung."
+ }
+}

@@ -1,0 +1,114 @@
+{
+ "0ce985f9299f": {
+  "en": "So that anybody who sees something wrong can find the line of the map that it comes from.",
+  "t": "เพื่อให้ใครก็ตามที่เห็นสิ่งผิดปกติหาบรรทัดในแผนที่ที่เป็นที่มาได้"
+ },
+ "155ecf01f0da": {
+  "en": "Everything has a name, and chance comes from the name",
+  "t": "ทุกสิ่งมีชื่อ และความบังเอิญมาจากชื่อ"
+ },
+ "25ced8aeb381": {
+  "en": "What happens when a town opens",
+  "t": "เกิดอะไรขึ้นเมื่อเมืองเปิด"
+ },
+ "2ac961576e97": {
+  "en": "Some buildings have a shape of their own, after the World Lore or after a model of the Atlas: Sanbi Castle, Forway’s palace, the Tastyleaf Tree and many more.",
+  "t": "อาคารบางหลังมีรูปทรงของตัวเอง ตามตำนานโลกหรือตามโมเดลของ Atlas เช่น ปราสาทซันบี พระราชวังของฟอร์เวย์ ต้นไม้เทสตีลีฟ และอีกมากมาย"
+ },
+ "3bf924aec126": {
+  "en": "Houses between the streets",
+  "t": "บ้านระหว่างถนน"
+ },
+ "421645a81aa9": {
+  "en": "The layout of a town",
+  "t": "ผังของเมือง"
+ },
+ "42293f954c7b": {
+  "en": "from the world map",
+  "t": "จากแผนที่โลก"
+ },
+ "4652d3d5b710": {
+  "en": "A town in metres",
+  "t": "เมืองในหน่วยเมตร"
+ },
+ "47b44015b889": {
+  "en": "A house that nobody drew still has a name: its street, its side, its row and its number. That name decides its colour, its windows and its furniture. When its street moves, the house moves with it, and the rest of the city stays as it was.",
+  "t": "บ้านที่ไม่มีใครวาดก็ยังมีชื่อ คือถนน ฝั่ง แถว และหมายเลขของบ้าน ชื่อนั้นกำหนดสี หน้าต่าง และเฟอร์นิเจอร์ เมื่อถนนย้าย บ้านก็ย้ายตาม และส่วนอื่นของเมืองยังคงเดิม"
+ },
+ "47d8159791b5": {
+  "en": "Raised in the browser, and not stored",
+  "t": "สร้างในเบราว์เซอร์ และไม่เก็บไว้"
+ },
+ "49fcd11f83cd": {
+  "en": "a few KB",
+  "t": "ไม่กี่ KB"
+ },
+ "5d672277ec87": {
+  "en": "Sundeath lies under its mountain",
+  "t": "ซันเดธอยู่ใต้ภูเขาของเมือง"
+ },
+ "6c641bb562ab": {
+  "en": "Nothing: the town is only in memory",
+  "t": "ไม่เขียนอะไร เมืองอยู่ในหน่วยความจำเท่านั้น"
+ },
+ "81f18a05394c": {
+  "en": "What the engine finds wrong on the maps",
+  "t": "สิ่งที่เอนจินพบว่าผิดบนแผนที่"
+ },
+ "8dfa2d294ef5": {
+  "en": "Towns are raised in the browser, not stored",
+  "t": "เมืองถูกสร้างในเบราว์เซอร์ ไม่ได้เก็บไว้"
+ },
+ "a180b3aefbe6": {
+  "en": "Gandew is three rings around its mountain",
+  "t": "แกนดิวคือวงแหวนสามวงรอบภูเขาของเมือง"
+ },
+ "a2ba37d2bc02": {
+  "en": "Everything has a source",
+  "t": "ทุกสิ่งมีที่มา"
+ },
+ "ad18fb1c1eea": {
+  "en": "The country around it",
+  "t": "พื้นที่รอบเมือง"
+ },
+ "b1ccd89e2074": {
+  "en": "A layout, the scenery of the world map, <code translate=\"no\">models/houses.json</code> and the shops",
+  "t": "ผังเมือง ภูมิประเทศของแผนที่โลก <code translate=\"no\">models/houses.json</code> และร้านค้า"
+ },
+ "b3fef836303f": {
+  "en": "The Atlas draws only the major roads of a city. The engine fills the blocks between them with houses, and the Atlas says how: in Sanbi they stand a little out of line and get lower away from the castle, and in Tolerideme they touch each other, all alike.",
+  "t": "Atlas วาดเฉพาะถนนสายหลักของเมือง เอนจินเติมบ้านลงในช่องว่างระหว่างถนน และ Atlas บอกว่าต้องเติมอย่างไร ในซันบี บ้านตั้งเหลื่อมแนวกันเล็กน้อยและเตี้ยลงเมื่ออยู่ห่างจากปราสาท ส่วนในโทเลอริดีม บ้านอยู่ติดกันและเหมือนกันหมด"
+ },
+ "be6f944a02b7": {
+  "en": "<code translate=\"no\">cargo test -p town</code>, and <code translate=\"no\">inspect check</code>, which walks to every door of every town",
+  "t": "<code translate=\"no\">cargo test -p town</code> และ <code translate=\"no\">inspect check</code> ซึ่งเดินไปยังประตูทุกบานของทุกเมือง"
+ },
+ "c0d3d82a31f9": {
+  "en": "Trees, lamps and what one bumps into",
+  "t": "ต้นไม้ โคมไฟ และสิ่งที่เดินชน"
+ },
+ "c507cb89d3c7": {
+  "en": "by the rules for that town",
+  "t": "ตามกฎของเมืองนั้น"
+ },
+ "c8d36eff7401": {
+  "en": "Water, streets and named buildings",
+  "t": "น้ำ ถนน และอาคารที่มีชื่อ"
+ },
+ "ddede80b8ab7": {
+  "en": "Vraki Wanderer · Raising a town",
+  "t": "Vraki Wanderer · การสร้างเมือง"
+ },
+ "e21ffd6730d8": {
+  "en": "Chance comes from a name",
+  "t": "ความบังเอิญมาจากชื่อ"
+ },
+ "f0909fc787f5": {
+  "en": "With one run of dice for the whole town, moving one side street of Sanbi changed about two thirds of its houses. Now every house throws its own dice, by its own name.",
+  "t": "เมื่อทั้งเมืองใช้การทอยลูกเต๋าชุดเดียวกัน การย้ายถนนซอยเส้นเดียวของซันบีทำให้บ้านราวสองในสามเปลี่ยนไป ตอนนี้บ้านทุกหลังทอยลูกเต๋าของตัวเอง ตามชื่อของตัวเอง"
+ },
+ "f6fbe8734343": {
+  "en": "Sanbi as a finished file came to 773 KB zipped, and its layout is about 4 KB. There is also no made file that has to keep up with the rules.",
+  "t": "ซันบีที่เป็นไฟล์สำเร็จมีขนาด 773 KB เมื่อบีบอัด ส่วนผังของเมืองมีเพียงราว 4 KB และไม่มีไฟล์สำเร็จที่ต้องคอยปรับให้ทันกฎด้วย"
+ }
+}

@@ -1,0 +1,106 @@
+{
+ "096b74e5f3b4": {
+  "en": "The weather is the Atlas's, worked out again here",
+  "t": "O clima é o do Atlas, calculado de novo aqui"
+ },
+ "0ad963a13d2e": {
+  "en": "The season, and the snow of the last five days",
+  "t": "A estação, e a neve dos últimos cinco dias"
+ },
+ "168ad84e3544": {
+  "en": "The weather of that day",
+  "t": "O clima daquele dia"
+ },
+ "31dd1a753ddf": {
+  "en": "Flashes can harm people with photosensitive epilepsy.",
+  "t": "Clarões podem fazer mal a pessoas com epilepsia fotossensível."
+ },
+ "3c8cc08bd6ce": {
+  "en": "A storm in Sanbi",
+  "t": "Uma tempestade em Sanbi"
+ },
+ "3f7d3153068c": {
+  "en": "Deovandski, 2026-12-26: “That way the weather is going to be the same for all games on all those days”.",
+  "t": "Deovandski, 2026-12-26: “Assim o clima vai ser o mesmo em todos os jogos em todos esses dias”."
+ },
+ "4f2a16847e28": {
+  "en": "Deovandski, 2026-12-27: “the night color of the sky is not matching the actual moon color in the story”. The moon of Vraki is green.",
+  "t": "Deovandski, 2026-12-27: “a cor do céu à noite não combina com a cor real da lua na história”. A lua de Vraki é verde."
+ },
+ "533ebcaa81f7": {
+  "en": "Snow lies where the weather of the last days left it. Trees turn one kind after the other, so a wood changes tree by tree.",
+  "t": "A neve fica onde o clima dos últimos dias a deixou. As árvores mudam de cor uma espécie depois da outra, então um bosque muda árvore por árvore."
+ },
+ "5df6ca23a1a7": {
+  "en": "Nights are green",
+  "t": "As noites são verdes"
+ },
+ "5ffda3c42c48": {
+  "en": "The sky is the Atlas's",
+  "t": "O céu é o do Atlas"
+ },
+ "6aad7135f217": {
+  "en": "What the sky looks like right now",
+  "t": "Como o céu está agora"
+ },
+ "7bbecabd04cb": {
+  "en": "Vraki Wanderer · Sky, weather and seasons",
+  "t": "Vraki Wanderer · Céu, clima e estações"
+ },
+ "7f5d20fbf5dd": {
+  "en": "The Atlas’s worked examples: 400 for the weather and the wind, and 180 for the seasons",
+  "t": "Os exemplos resolvidos do Atlas: 400 para o clima e o vento, e 180 para as estações"
+ },
+ "808723e82b69": {
+  "en": "The date decides the weather",
+  "t": "A data decide o clima"
+ },
+ "84c324d2ffe2": {
+  "en": "The sun rises earlier in the east and later in the west, and a full moon makes a brighter night than none. In a storm the lamps are lit by day.",
+  "t": "O sol nasce mais cedo no leste e mais tarde no oeste, e uma noite de lua cheia é mais clara do que uma sem lua. Em uma tempestade, os postes ficam acesos de dia."
+ },
+ "a194895cf12d": {
+  "en": "from the date alone",
+  "t": "só a partir da data"
+ },
+ "a4e953535c0f": {
+  "en": "Where the sun and the moon stand",
+  "t": "Onde estão o sol e a lua"
+ },
+ "a88cf5c463b8": {
+  "en": "Storing the weather is what the Atlas avoids, and running the Atlas’s own code here would go against the one way that data flows. The examples prove that both give the same.",
+  "t": "Guardar o clima é o que o Atlas evita, e executar aqui o código do próprio Atlas iria contra a única direção em que os dados vão. Os exemplos provam que os dois dão o mesmo resultado."
+ },
+ "af05f7b29e04": {
+  "en": "A day, an hour and a town",
+  "t": "Um dia, uma hora e uma cidade"
+ },
+ "bd0200a6bd47": {
+  "en": "The steps are written again in Rust",
+  "t": "Os passos são escritos de novo em Rust"
+ },
+ "c49349e5ef95": {
+  "en": "The colours of light, haze and lamps",
+  "t": "As cores da luz, da névoa e das lâmpadas"
+ },
+ "d309d2c17233": {
+  "en": "Both painters use them",
+  "t": "Os dois pintores as usam"
+ },
+ "d8dcab496cee": {
+  "en": "<code translate=\"no\">daylight/</code>, <code translate=\"no\">weather/</code> and <code translate=\"no\">seasons/</code> of the Atlas",
+  "t": "<code translate=\"no\">daylight/</code>, <code translate=\"no\">weather/</code> e <code translate=\"no\">seasons/</code> do Atlas"
+ },
+ "e5e3a3b81c57": {
+  "en": "There is no lightning",
+  "t": "Não há relâmpagos"
+ },
+ "ef41c9cac98a": {
+  "en": "The seasons are the Atlas's, with its days, its snow and its colours",
+  "t": "As estações são as do Atlas, com os dias, a neve e as cores dele"
+ },
+ "fd0b340481b5": {
+  "en": "A visit begins on the day of Vraki’s calendar beside today’s, in the year 1039 A.G. The watch in the corner is the Time Keeper of HusbandOutWorld.",
+  "t": "Uma visita começa no dia do calendário de Vraki que corresponde ao de hoje, no ano 1039 A.G. O relógio no canto é o Time Keeper, o relógio do HusbandOutWorld."
+ }
+}

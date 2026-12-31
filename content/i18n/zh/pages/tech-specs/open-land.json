@@ -1,0 +1,106 @@
+{
+ "047a94ce99bf": {
+  "en": "A test over the whole map: no step between two pieces, all water level, and a way out of every gate",
+  "t": "一项覆盖整张地图的测试：两块之间没有台阶，所有水面都是平的，每座大门外都有路可走"
+ },
+ "0643a9af15cc": {
+  "en": "Somebody leaves a town",
+  "t": "有人离开一座城镇"
+ },
+ "0fcb925a0f8d": {
+  "en": "The Atlas has a height only here and there. The hills in between are this engine’s own, and so are the bends of a road.",
+  "t": "Atlas 只在少数地方给出了高度。其间的山丘是本引擎自己的，道路的弯曲也是。"
+ },
+ "2c18fb2c3217": {
+  "en": "The land between the towns is raised piece by piece",
+  "t": "城镇之间的原野一块一块地建起"
+ },
+ "2dd849023d6f": {
+  "en": "Fork-point, with a road out of town",
+  "t": "福克波因特，有一条路通往城外"
+ },
+ "414b3ff2b601": {
+  "en": "An open world",
+  "t": "开放世界"
+ },
+ "4c1a2c354622": {
+  "en": "They walk in through its gate",
+  "t": "从它的大门走进去"
+ },
+ "54cc5ac285b0": {
+  "en": "One large file of the land would be tens of megabytes. A piece takes about a thousandth of a second, so it can be made when somebody comes near and forgotten afterwards.",
+  "t": "把原野存成一个大文件，会有几十 MB。一块大约只需要千分之一秒，所以可以在有人靠近时生成，之后再忘掉。"
+ },
+ "582fed7c3e37": {
+  "en": "a little in every picture",
+  "t": "每幅画面建一点"
+ },
+ "5e07aef8f3ad": {
+  "en": "Much smaller than in the novels",
+  "t": "比小说里小得多"
+ },
+ "6340f88472b4": {
+  "en": "The next town is raised in the haze",
+  "t": "下一座城镇在雾霭中建起"
+ },
+ "63efc1c8bbc3": {
+  "en": "How far one sees depends on the painter: three times as far with a graphics card as without one.",
+  "t": "能看多远取决于画师：有显卡时，是没有显卡时的三倍。"
+ },
+ "678aacecae81": {
+  "en": "The walk starts in Sanbi, at the scale Deovandski settled",
+  "t": "漫步从桑比开始，比例由 Deovandski 定下"
+ },
+ "6a4c37ffabd5": {
+  "en": "The scenery, the heights and the roads of the world map",
+  "t": "世界地图上的地貌、高度和道路"
+ },
+ "844eb99f10d4": {
+  "en": "Room to leave the town later",
+  "t": "留有余地，日后可以走出城镇"
+ },
+ "98256cb41589": {
+  "en": "Vraki Wanderer · The land between the towns",
+  "t": "Vraki Wanderer · 城镇之间的原野"
+ },
+ "a4b83d487f1e": {
+  "en": "Halfway there, metres are counted from it",
+  "t": "走到一半，米数改从它算起"
+ },
+ "aab170f48242": {
+  "en": "Deovandski chose the scale of Sanbi’s streets for the land. From Forway to Sanbi it is two hours on foot. The clock still counts the days of the Atlas.",
+  "t": "Deovandski 为原野选了桑比街道的比例。从福威走到桑比要两个小时。时钟仍按 Atlas 的天数计算。"
+ },
+ "bdc43c708218": {
+  "en": "Made piece by piece, and not stored",
+  "t": "一块一块地生成，而不存储"
+ },
+ "bf9aaf33686e": {
+  "en": "one more in every picture",
+  "t": "每幅画面多一块"
+ },
+ "c96471cf548f": {
+  "en": "Deovandski, 2026-12-30: “make this truly open world and we allow people to travel between places”.",
+  "t": "Deovandski，2026-12-30：“把它做成真正的开放世界，让大家可以在各地之间旅行”。"
+ },
+ "caa70aec71ad": {
+  "en": "Gandew and Sundeath lie inside their mountains. Whoever comes to the foot of the mountain goes in by its gate.",
+  "t": "甘杜和桑德斯都在各自的山里。走到山脚的人，从山门进去。"
+ },
+ "d38ddde885db": {
+  "en": "On the way to the next town",
+  "t": "去往下一座城镇的路上"
+ },
+ "de169f528b22": {
+  "en": "A piece of land is 256 metres wide. Its place on the map alone decides how it looks, so the same hill is there on every visit.",
+  "t": "一块原野宽 256 米。它的样子只由它在地图上的位置决定，所以每次来都是同一座山丘。"
+ },
+ "f25fcfbfc6b7": {
+  "en": "<code translate=\"no\">land.json</code>, where each town lies and ends, at every build",
+  "t": "<code translate=\"no\">land.json</code>，记录每座城镇在哪里、到哪里为止，每次构建都会写入"
+ },
+ "ff3d76f919e9": {
+  "en": "The land comes piece by piece",
+  "t": "原野一块一块地出现"
+ }
+}

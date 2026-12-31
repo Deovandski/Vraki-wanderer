@@ -1,0 +1,90 @@
+{
+ "17e6a605cfb7": {
+  "en": "Somebody in the crowd",
+  "t": "Jemand aus der Menge"
+ },
+ "1964aa3f323a": {
+  "en": "The town and the time",
+  "t": "Die Stadt und die Uhrzeit"
+ },
+ "1f55bd940e62": {
+  "en": "Everybody has a name",
+  "t": "Alle haben einen Namen"
+ },
+ "205186a5816f": {
+  "en": "Deovandski, 2026-12-30: “Allow the player to see those names and click to interact to see their profile.”",
+  "t": "Deovandski, 2026-12-30: „Lass die Spieler diese Namen sehen und sie anklicken, um ihr Profil zu sehen.“"
+ },
+ "20e3507c9ef0": {
+  "en": "Spoilers are closed at first",
+  "t": "Spoiler sind anfangs zugeklappt"
+ },
+ "21996df2c6b2": {
+  "en": "Their name, and a profile to open",
+  "t": "Der Name und ein Profil zum Öffnen"
+ },
+ "2d595ed623df": {
+  "en": "Who is in the street right now",
+  "t": "Wer gerade auf der Straße ist"
+ },
+ "30afdc0f9a35": {
+  "en": "Names, and a profile on a click",
+  "t": "Namen, und ein Profil per Klick"
+ },
+ "312df6edfc37": {
+  "en": "their race, their clothes, their guards",
+  "t": "Volk, Kleidung und Wachen"
+ },
+ "547a3c615485": {
+  "en": "<code translate=\"no\">models/made/folk.json</code>, <code translate=\"no\">models/made/roster.json</code> and <code translate=\"no\">people/profiles/</code> of the Atlas",
+  "t": "<code translate=\"no\">models/made/folk.json</code>, <code translate=\"no\">models/made/roster.json</code> und <code translate=\"no\">people/profiles/</code> aus dem Atlas"
+ },
+ "64c3ac8e45a2": {
+  "en": "The people of the World Lore stand where the Atlas has them, at the hours that it gives. The king of Sanbi is in his office by day and in his living room in the evening.",
+  "t": "Die Menschen aus der Weltlore stehen dort, wo der Atlas sie hat, zu den Zeiten, die er angibt. Der König von Sanbi ist tagsüber in seinem Büro und abends in seinem Wohnzimmer."
+ },
+ "7128735a1752": {
+  "en": "Vraki Wanderer · People and their profiles",
+  "t": "Vraki Wanderer · Menschen und ihre Profile"
+ },
+ "7450fb61a68f": {
+  "en": "Is it somebody from the World Lore?",
+  "t": "Ist es jemand aus der Weltlore?"
+ },
+ "7a9f26aea907": {
+  "en": "The name and the time say where they are",
+  "t": "Name und Uhrzeit sagen, wo sie sind"
+ },
+ "969274a44dd7": {
+  "en": "Tests that meet people at their hours, and one that keeps what isn’t published out",
+  "t": "Tests, die Menschen zu ihren Zeiten treffen, und einer, der Unveröffentlichtes draußen hält"
+ },
+ "9c4a08fe9dd6": {
+  "en": "The profiles are the words of HusbandOutWorld, in every language that it has. What isn’t published yet is left out before the files come here.",
+  "t": "Die Profile sind die Worte von HusbandOutWorld, in jeder Sprache, die es dort gibt. Was noch nicht veröffentlicht ist, wird weggelassen, bevor die Dateien hierherkommen."
+ },
+ "a263785a4a8f": {
+  "en": "Few people are out at night. Guards walk in groups, and each place has its own: the cities without guards of their own have those of Forway.",
+  "t": "Nachts sind nur wenige Menschen unterwegs. Wachen gehen in Gruppen, und jeder Ort hat seine eigenen: Städte ohne eigene Wachen haben die von Forway."
+ },
+ "aecc285547ad": {
+  "en": "their street and a number",
+  "t": "ihre Straße und eine Nummer"
+ },
+ "c849d3214123": {
+  "en": "What happens in the novels stays shut until somebody opens it.",
+  "t": "Was in den Romanen passiert, bleibt zu, bis jemand es öffnet."
+ },
+ "cb28d08f8167": {
+  "en": "The same second always finds the same people in the same places, and an empty street costs nothing.",
+  "t": "Dieselbe Sekunde findet immer dieselben Menschen an denselben Stellen, und eine leere Straße kostet nichts."
+ },
+ "df44ffc88309": {
+  "en": "The Atlas says who lives here",
+  "t": "Der Atlas sagt, wer hier lebt"
+ },
+ "f295775fef69": {
+  "en": "Nobody is stored",
+  "t": "Niemand wird gespeichert"
+ }
+}

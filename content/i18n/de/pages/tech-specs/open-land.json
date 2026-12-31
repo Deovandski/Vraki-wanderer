@@ -1,0 +1,106 @@
+{
+ "047a94ce99bf": {
+  "en": "A test over the whole map: no step between two pieces, all water level, and a way out of every gate",
+  "t": "Ein Test über die ganze Karte: keine Stufe zwischen zwei Stücken, alles Wasser eben und ein Weg aus jedem Tor hinaus"
+ },
+ "0643a9af15cc": {
+  "en": "Somebody leaves a town",
+  "t": "Jemand verlässt eine Stadt"
+ },
+ "0fcb925a0f8d": {
+  "en": "The Atlas has a height only here and there. The hills in between are this engine’s own, and so are the bends of a road.",
+  "t": "Der Atlas kennt nur hier und da eine Höhe. Die Hügel dazwischen stammen von dieser Engine, und die Kurven einer Straße auch."
+ },
+ "2c18fb2c3217": {
+  "en": "The land between the towns is raised piece by piece",
+  "t": "Das Land zwischen den Städten entsteht Stück für Stück"
+ },
+ "2dd849023d6f": {
+  "en": "Fork-point, with a road out of town",
+  "t": "Fork-point, mit einer Straße aus der Stadt hinaus"
+ },
+ "414b3ff2b601": {
+  "en": "An open world",
+  "t": "Eine offene Welt"
+ },
+ "4c1a2c354622": {
+  "en": "They walk in through its gate",
+  "t": "Man geht durch ihr Tor hinein"
+ },
+ "54cc5ac285b0": {
+  "en": "One large file of the land would be tens of megabytes. A piece takes about a thousandth of a second, so it can be made when somebody comes near and forgotten afterwards.",
+  "t": "Eine große Datei mit dem ganzen Land wäre Dutzende Megabyte groß. Ein Stück braucht etwa eine Tausendstelsekunde, deshalb kann es entstehen, wenn jemand näher kommt, und danach vergessen werden."
+ },
+ "582fed7c3e37": {
+  "en": "a little in every picture",
+  "t": "mit jedem Bild ein wenig"
+ },
+ "5e07aef8f3ad": {
+  "en": "Much smaller than in the novels",
+  "t": "Viel kleiner als in den Romanen"
+ },
+ "6340f88472b4": {
+  "en": "The next town is raised in the haze",
+  "t": "Die nächste Stadt entsteht im Dunst"
+ },
+ "63efc1c8bbc3": {
+  "en": "How far one sees depends on the painter: three times as far with a graphics card as without one.",
+  "t": "Wie weit man sieht, hängt vom Maler ab: mit Grafikkarte dreimal so weit wie ohne."
+ },
+ "678aacecae81": {
+  "en": "The walk starts in Sanbi, at the scale Deovandski settled",
+  "t": "Der Spaziergang beginnt in Sanbi, in dem Maßstab, den Deovandski festgelegt hat"
+ },
+ "6a4c37ffabd5": {
+  "en": "The scenery, the heights and the roads of the world map",
+  "t": "Die Landschaft, die Höhen und die Straßen der Weltkarte"
+ },
+ "844eb99f10d4": {
+  "en": "Room to leave the town later",
+  "t": "Platz, um die Stadt später zu verlassen"
+ },
+ "98256cb41589": {
+  "en": "Vraki Wanderer · The land between the towns",
+  "t": "Vraki Wanderer · Das Land zwischen den Städten"
+ },
+ "a4b83d487f1e": {
+  "en": "Halfway there, metres are counted from it",
+  "t": "Auf halbem Weg zählen die Meter ab dort"
+ },
+ "aab170f48242": {
+  "en": "Deovandski chose the scale of Sanbi’s streets for the land. From Forway to Sanbi it is two hours on foot. The clock still counts the days of the Atlas.",
+  "t": "Deovandski hat für das Land den Maßstab der Straßen von Sanbi gewählt. Von Forway nach Sanbi sind es zwei Stunden zu Fuß. Die Uhr zählt trotzdem die Tage des Atlas."
+ },
+ "bdc43c708218": {
+  "en": "Made piece by piece, and not stored",
+  "t": "Stück für Stück erzeugt, nicht gespeichert"
+ },
+ "bf9aaf33686e": {
+  "en": "one more in every picture",
+  "t": "mit jedem Bild eines mehr"
+ },
+ "c96471cf548f": {
+  "en": "Deovandski, 2026-12-30: “make this truly open world and we allow people to travel between places”.",
+  "t": "Deovandski, 2026-12-30: „Das hier zu einer wirklich offenen Welt machen und Leute zwischen Orten reisen lassen“."
+ },
+ "caa70aec71ad": {
+  "en": "Gandew and Sundeath lie inside their mountains. Whoever comes to the foot of the mountain goes in by its gate.",
+  "t": "Gandew und Sundeath liegen in ihren Bergen. Wer an den Fuß des Berges kommt, geht durch das Tor hinein."
+ },
+ "d38ddde885db": {
+  "en": "On the way to the next town",
+  "t": "Unterwegs zur nächsten Stadt"
+ },
+ "de169f528b22": {
+  "en": "A piece of land is 256 metres wide. Its place on the map alone decides how it looks, so the same hill is there on every visit.",
+  "t": "Ein Stück Land ist 256 Meter breit. Allein sein Platz auf der Karte bestimmt, wie es aussieht, deshalb ist derselbe Hügel bei jedem Besuch da."
+ },
+ "f25fcfbfc6b7": {
+  "en": "<code translate=\"no\">land.json</code>, where each town lies and ends, at every build",
+  "t": "<code translate=\"no\">land.json</code>, wo jede Stadt liegt und endet, bei jedem Build"
+ },
+ "ff3d76f919e9": {
+  "en": "The land comes piece by piece",
+  "t": "Das Land kommt Stück für Stück"
+ }
+}

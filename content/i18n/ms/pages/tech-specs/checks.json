@@ -1,0 +1,110 @@
+{
+ "0335e2de745a": {
+  "en": "<strong>The towns and the land:</strong> each town is raised, and so is the country around it. A check looks for houses in the water, for doors without a free side, and for places that one can’t walk to.",
+  "t": "<strong>Bandar dan tanahnya:</strong> setiap bandar dibina, begitu juga tanah di sekelilingnya. Satu pemeriksaan mencari rumah di dalam air, pintu tanpa sisi yang lapang, dan tempat yang tidak dapat dicapai dengan berjalan."
+ },
+ "04f132f276bf": {
+  "en": "A pull request",
+  "t": "Sebuah pull request"
+ },
+ "06a213204f22": {
+  "en": "The checks need no browser",
+  "t": "Pemeriksaannya tidak memerlukan pelayar"
+ },
+ "097230f60a70": {
+  "en": "<strong>No photo with a location</strong> can be merged, and neither can a key or a password.",
+  "t": "<strong>Tiada foto yang mengandungi lokasi</strong> boleh digabungkan, begitu juga kunci atau kata laluan."
+ },
+ "097ed23ecede": {
+  "en": "What happens between a change and the live website.",
+  "t": "Apa yang berlaku antara sesuatu perubahan dengan laman web yang disiarkan."
+ },
+ "0d2ff9e9baf6": {
+  "en": "The engine runs on the command line with the same code as on the website. So a machine without a screen can walk through every town.",
+  "t": "Enjin berjalan pada baris arahan dengan kod yang sama seperti di laman web. Jadi mesin tanpa skrin pun boleh menjelajahi setiap bandar."
+ },
+ "12220cd987ab": {
+  "en": "The website is built",
+  "t": "Laman web dihasilkan"
+ },
+ "27f442e579c4": {
+  "en": "Vraki Wanderer · Checking and publishing",
+  "t": "Vraki Wanderer · Pemeriksaan dan penerbitan"
+ },
+ "2ed6f9ba6df0": {
+  "en": "From a change to the website",
+  "t": "Daripada perubahan ke laman web"
+ },
+ "36f800782dd2": {
+  "en": "This website",
+  "t": "Laman web ini"
+ },
+ "3e31d7ec81ab": {
+  "en": "GitHub Actions, on every pull request",
+  "t": "GitHub Actions, pada setiap pull request"
+ },
+ "432590330f68": {
+  "en": "and the finished engine walks in it",
+  "t": "dan enjin yang siap berjalan di dalamnya"
+ },
+ "602c96b70232": {
+  "en": "Checking and publishing",
+  "t": "Pemeriksaan dan penerbitan"
+ },
+ "65459f9caf4c": {
+  "en": "Every town is raised and walked through",
+  "t": "Setiap bandar dibina dan dijelajahi"
+ },
+ "6acdd2356f6d": {
+  "en": "The debug screen and the findings",
+  "t": "Skrin nyahpepijat dan penemuan"
+ },
+ "714d96c1d9f7": {
+  "en": "The compiler then rules out a whole family of faults, and nobody has to look for them.",
+  "t": "Dengan itu pengkompil menolak satu keluarga besar kesilapan, dan tiada siapa perlu mencarinya."
+ },
+ "880cc36851be": {
+  "en": "<strong>The website:</strong> the types are checked, every page is built in every language, and each page has a budget for what a visitor downloads.",
+  "t": "<strong>Laman webnya:</strong> jenis datanya diperiksa, setiap halaman dihasilkan dalam semua bahasa, dan setiap halaman ada had untuk apa yang dimuat turun oleh pelawat."
+ },
+ "a68ff2d77fbb": {
+  "en": "<code translate=\"no\">_site/</code>, which goes to GitHub Pages, and pictures of six towns for whoever reviews",
+  "t": "<code translate=\"no\">_site/</code>, yang dihantar ke GitHub Pages, dan gambar enam bandar untuk sesiapa yang menyemak"
+ },
+ "a8633377a0fc": {
+  "en": "Unsafe Rust is forbidden",
+  "t": "Rust yang tidak selamat dilarang"
+ },
+ "c579377848d2": {
+  "en": "Merged and published",
+  "t": "Digabungkan dan diterbitkan"
+ },
+ "e1cb049a8291": {
+  "en": "<strong>The engine:</strong> its layout, the strictest hints of the Rust compiler, and all its tests. The programs for the graphics card are compiled too.",
+  "t": "<strong>Enjinnya:</strong> susun atur kodnya, petunjuk paling ketat daripada pengkompil Rust, dan semua ujiannya. Atur cara untuk kad grafik juga dikompil."
+ },
+ "eeaeb0d7548a": {
+  "en": "Back to work",
+  "t": "Sambung kerja semula"
+ },
+ "f365474e5f0b": {
+  "en": "The repository",
+  "t": "Repositori"
+ },
+ "f8db199dc4fc": {
+  "en": "Every change is a pull request",
+  "t": "Setiap perubahan ialah pull request"
+ },
+ "fa00358ca5ca": {
+  "en": "All green, and Deovandski agrees?",
+  "t": "Semuanya hijau, dan Deovandski bersetuju?"
+ },
+ "fcbc26470444": {
+  "en": "The tests of the engine",
+  "t": "Ujian enjin"
+ },
+ "ff570a0ebec6": {
+  "en": "Deovandski, 2026-12-27: “you should always do pull requests. I can override the pull requests but basically I use them for crosscheck”.",
+  "t": "Deovandski, 2026-12-27: “awak patut sentiasa buat pull request. Saya boleh mengetepikannya, tetapi pada asasnya saya menggunakannya untuk semakan silang”."
+ }
+}

@@ -1,0 +1,142 @@
+{
+ "0265a28be8ae": {
+  "en": "languages",
+  "t": "种语言"
+ },
+ "0cfbed75aa99": {
+  "en": "They come from what was written down at the time. One that was worked out afterwards says so.",
+  "t": "它们来自当时写下的记录。如果是事后推断的，会注明。"
+ },
+ "0dd703cc14d6": {
+  "en": "How 3D models of buildings, furniture, people and lamps get into the town, near and far.",
+  "t": "建筑、家具、人物和灯的 3D 模型如何进入城镇，无论远近。"
+ },
+ "103dc5b9c2c9": {
+  "en": "From the maps to a town",
+  "t": "从地图到城镇"
+ },
+ "1079e8f9ba52": {
+  "en": "Kept current",
+  "t": "保持最新"
+ },
+ "16ddfb1dd15c": {
+  "en": "The way from a map to a town, the 3D engine, the walk itself, and this website",
+  "t": "从地图到城镇的过程、3D 引擎、漫步本身，以及本网站"
+ },
+ "2eb56be3c2d9": {
+  "en": "Sources",
+  "t": "来源"
+ },
+ "3db83b3e089c": {
+  "en": "How one walks out of a town and into the next one, with no loading in between.",
+  "t": "如何走出一座城镇，再走进下一座，中间不用加载。"
+ },
+ "3e75f31584d7": {
+  "en": "This build",
+  "t": "这次构建"
+ },
+ "473d46dd47b5": {
+  "en": "A change to a part changes its spec in the same pull request. The build stops when a spec names a file that is gone.",
+  "t": "更改某个部分时，会在同一个拉取请求里更改它的规格。如果规格里提到的文件已经不在了，构建就会停下。"
+ },
+ "51a349b4ad51": {
+  "en": "tests of the engine before every merge",
+  "t": "项引擎测试，每次合并前都会运行"
+ },
+ "54d6f39ffdb2": {
+  "en": "One scene, two painters",
+  "t": "一个场景，两位画师"
+ },
+ "5dc059c26940": {
+  "en": "lines of Rust",
+  "t": "行 Rust 代码"
+ },
+ "613b24bb40f1": {
+  "en": "Sky, weather and seasons",
+  "t": "天空、天气与季节"
+ },
+ "648f97e32ad4": {
+  "en": "Walking, and riding a Big Winga",
+  "t": "步行，以及骑大温加"
+ },
+ "662b2996a57a": {
+  "en": "How a visitor moves, bumps into things and flies, at the same speed on every computer.",
+  "t": "访客如何移动、碰到东西和飞行，在每台电脑上速度都一样。"
+ },
+ "6d018fd77ed9": {
+  "en": "Why it rains here on the day that it rains in every other game of Vraki.",
+  "t": "为什么这里下雨的日子，弗拉基的其他每款游戏也在下雨。"
+ },
+ "6e23b7391a98": {
+  "en": "How Vraki Wanderer works, and why: a page for each part of its 3D engine, with a flowchart, the files behind it and the reasons.",
+  "t": "Vraki Wanderer 如何运作，以及为什么：3D 引擎的每个部分各有一页，附有流程图、背后的文件和理由。"
+ },
+ "6f44046c786d": {
+  "en": "The pages around the walk, their languages, and what they keep about a visitor.",
+  "t": "漫步周围的页面、它们的语言，以及它们保留哪些关于访客的信息。"
+ },
+ "70dbd1e5b9c0": {
+  "en": "decisions written down",
+  "t": "项写下来的决策"
+ },
+ "72509a618134": {
+  "en": "models from the Atlas",
+  "t": "个来自 Atlas 的模型"
+ },
+ "7a269c05f60b": {
+  "en": "How a town gets onto the screen, on a graphics card or without one.",
+  "t": "城镇如何出现在屏幕上，有显卡或没有显卡都行。"
+ },
+ "87b6d1c312e1": {
+  "en": "places one can walk in",
+  "t": "个可以漫步的地方"
+ },
+ "8db786b84342": {
+  "en": "Checks, and this website",
+  "t": "检查，与本网站"
+ },
+ "967e07024435": {
+  "en": "<a href=\"/debug/\">Stats for nerds</a> has the live numbers, and the code is on <a href=\"https://github.com/Deovandski/Vraki-wanderer\">GitHub</a>",
+  "t": "<a href=\"/debug/\">详细统计信息</a>里有实时数字，代码在 <a href=\"https://github.com/Deovandski/Vraki-wanderer\">GitHub</a> 上"
+ },
+ "a6c44a90337a": {
+  "en": "Covers",
+  "t": "涵盖"
+ },
+ "a927ef2f9fbe": {
+  "en": "How a list of streets and buildings becomes a whole town, the same one on every computer.",
+  "t": "一份街道和建筑的清单如何变成一整座城镇，而且在每台电脑上都一样。"
+ },
+ "bd655080aebe": {
+  "en": "KB to download the engine",
+  "t": "KB 的引擎下载量"
+ },
+ "c3bf84287c91": {
+  "en": "Reasons",
+  "t": "理由"
+ },
+ "c5744c5c17ff": {
+  "en": "The Atlas’s models",
+  "t": "Atlas 的模型"
+ },
+ "cd54be2a66f1": {
+  "en": "How the streets fill with people whom nobody stores, and how one meets the people of the novels.",
+  "t": "街道上如何满是没有被存储下来的人，以及如何遇见小说里的人物。"
+ },
+ "d9c635179b10": {
+  "en": "In the walk",
+  "t": "漫步之中"
+ },
+ "df2d6bca0ea1": {
+  "en": "The code, the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/docs/ENGINE.md\">notes on the engine</a>, and the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/docs/decisions/README.md\">decisions</a>",
+  "t": "代码、<a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/docs/ENGINE.md\">引擎笔记</a>，以及各项<a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/docs/decisions/README.md\">决策</a>"
+ },
+ "e99d19aa283e": {
+  "en": "Vraki Wanderer · Tech Specs",
+  "t": "Vraki Wanderer · 技术规格"
+ },
+ "f2329305ac71": {
+  "en": "How the walk works, and why it works that way. Each part has a page of its own: a flowchart, a spec sheet with the files behind it, and the reasons.",
+  "t": "漫步如何运作，以及为什么这样运作。每个部分都有自己的一页：一张流程图、一份列出背后文件的规格表，以及理由。"
+ }
+}

@@ -1,0 +1,142 @@
+{
+ "0265a28be8ae": {
+  "en": "languages",
+  "t": "Sprachen"
+ },
+ "0cfbed75aa99": {
+  "en": "They come from what was written down at the time. One that was worked out afterwards says so.",
+  "t": "Sie stammen aus dem, was damals aufgeschrieben wurde. Wurde ein Grund erst nachträglich erschlossen, steht das dabei."
+ },
+ "0dd703cc14d6": {
+  "en": "How 3D models of buildings, furniture, people and lamps get into the town, near and far.",
+  "t": "Wie 3D-Modelle von Gebäuden, Möbeln, Menschen und Lampen in die Stadt kommen, nah und fern."
+ },
+ "103dc5b9c2c9": {
+  "en": "From the maps to a town",
+  "t": "Von den Karten zur Stadt"
+ },
+ "1079e8f9ba52": {
+  "en": "Kept current",
+  "t": "Immer aktuell"
+ },
+ "16ddfb1dd15c": {
+  "en": "The way from a map to a town, the 3D engine, the walk itself, and this website",
+  "t": "Den Weg von der Karte zur Stadt, die 3D-Engine, den Spaziergang selbst und diese Website"
+ },
+ "2eb56be3c2d9": {
+  "en": "Sources",
+  "t": "Quellen"
+ },
+ "3db83b3e089c": {
+  "en": "How one walks out of a town and into the next one, with no loading in between.",
+  "t": "Wie man aus einer Stadt hinaus und in die nächste hineingeht, ohne Ladepause dazwischen."
+ },
+ "3e75f31584d7": {
+  "en": "This build",
+  "t": "Dieser Build"
+ },
+ "473d46dd47b5": {
+  "en": "A change to a part changes its spec in the same pull request. The build stops when a spec names a file that is gone.",
+  "t": "Wer einen Teil ändert, ändert im selben Pull Request auch sein Datenblatt. Der Build bricht ab, wenn ein Datenblatt eine Datei nennt, die es nicht mehr gibt."
+ },
+ "51a349b4ad51": {
+  "en": "tests of the engine before every merge",
+  "t": "Tests der Engine vor jedem Merge"
+ },
+ "54d6f39ffdb2": {
+  "en": "One scene, two painters",
+  "t": "Eine Szene, zwei Maler"
+ },
+ "5dc059c26940": {
+  "en": "lines of Rust",
+  "t": "Zeilen Rust"
+ },
+ "613b24bb40f1": {
+  "en": "Sky, weather and seasons",
+  "t": "Himmel, Wetter und Jahreszeiten"
+ },
+ "648f97e32ad4": {
+  "en": "Walking, and riding a Big Winga",
+  "t": "Gehen und einen Big Winga reiten"
+ },
+ "662b2996a57a": {
+  "en": "How a visitor moves, bumps into things and flies, at the same speed on every computer.",
+  "t": "Wie ein Besucher sich bewegt, irgendwo anstößt und fliegt, auf jedem Computer gleich schnell."
+ },
+ "6d018fd77ed9": {
+  "en": "Why it rains here on the day that it rains in every other game of Vraki.",
+  "t": "Warum es hier an demselben Tag regnet wie in jedem anderen Spiel aus Vraki."
+ },
+ "6e23b7391a98": {
+  "en": "How Vraki Wanderer works, and why: a page for each part of its 3D engine, with a flowchart, the files behind it and the reasons.",
+  "t": "Wie Vraki Wanderer funktioniert und warum: eine Seite für jeden Teil der 3D-Engine, mit einem Ablaufdiagramm, den Dateien dahinter und den Gründen."
+ },
+ "6f44046c786d": {
+  "en": "The pages around the walk, their languages, and what they keep about a visitor.",
+  "t": "Die Seiten rund um den Spaziergang, ihre Sprachen und was sie über einen Besucher speichern."
+ },
+ "70dbd1e5b9c0": {
+  "en": "decisions written down",
+  "t": "aufgeschriebene Entscheidungen"
+ },
+ "72509a618134": {
+  "en": "models from the Atlas",
+  "t": "Modelle aus dem Atlas"
+ },
+ "7a269c05f60b": {
+  "en": "How a town gets onto the screen, on a graphics card or without one.",
+  "t": "Wie eine Stadt auf den Bildschirm kommt, mit Grafikkarte oder ohne."
+ },
+ "87b6d1c312e1": {
+  "en": "places one can walk in",
+  "t": "Orte, durch die man gehen kann"
+ },
+ "8db786b84342": {
+  "en": "Checks, and this website",
+  "t": "Prüfungen und diese Website"
+ },
+ "967e07024435": {
+  "en": "<a href=\"/debug/\">Stats for nerds</a> has the live numbers, and the code is on <a href=\"https://github.com/Deovandski/Vraki-wanderer\">GitHub</a>",
+  "t": "<a href=\"/debug/\">Statistiken für Nerds</a> zeigt die aktuellen Zahlen, und der Code liegt auf <a href=\"https://github.com/Deovandski/Vraki-wanderer\">GitHub</a>"
+ },
+ "a6c44a90337a": {
+  "en": "Covers",
+  "t": "Umfasst"
+ },
+ "a927ef2f9fbe": {
+  "en": "How a list of streets and buildings becomes a whole town, the same one on every computer.",
+  "t": "Wie aus einer Liste von Straßen und Gebäuden eine ganze Stadt wird, auf jedem Computer dieselbe."
+ },
+ "bd655080aebe": {
+  "en": "KB to download the engine",
+  "t": "KB Download für die Engine"
+ },
+ "c3bf84287c91": {
+  "en": "Reasons",
+  "t": "Gründe"
+ },
+ "c5744c5c17ff": {
+  "en": "The Atlas’s models",
+  "t": "Die Modelle des Atlas"
+ },
+ "cd54be2a66f1": {
+  "en": "How the streets fill with people whom nobody stores, and how one meets the people of the novels.",
+  "t": "Wie sich die Straßen mit Menschen füllen, die niemand speichert, und wie man den Figuren der Romane begegnet."
+ },
+ "d9c635179b10": {
+  "en": "In the walk",
+  "t": "Im Spaziergang"
+ },
+ "df2d6bca0ea1": {
+  "en": "The code, the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/docs/ENGINE.md\">notes on the engine</a>, and the <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/docs/decisions/README.md\">decisions</a>",
+  "t": "Der Code, die <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/docs/ENGINE.md\">Notizen zur Engine</a> und die <a href=\"https://github.com/Deovandski/Vraki-wanderer/blob/main/docs/decisions/README.md\">Entscheidungen</a>"
+ },
+ "e99d19aa283e": {
+  "en": "Vraki Wanderer · Tech Specs",
+  "t": "Vraki Wanderer · Technische Daten"
+ },
+ "f2329305ac71": {
+  "en": "How the walk works, and why it works that way. Each part has a page of its own: a flowchart, a spec sheet with the files behind it, and the reasons.",
+  "t": "Wie der Spaziergang funktioniert, und warum er so funktioniert. Jeder Teil hat eine eigene Seite: ein Ablaufdiagramm, ein Datenblatt mit den Dateien dahinter und die Gründe."
+ }
+}

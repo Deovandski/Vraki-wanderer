@@ -1,0 +1,106 @@
+{
+ "06f00f5c6cb2": {
+  "en": "Vraki Wanderer · The Atlas’s models",
+  "t": "Vraki Wanderer · نماذج الأطلس"
+ },
+ "145ddda80ab3": {
+  "en": "A person is a model with joints. The engine bends its hips, knees, shoulders and elbows, and the feet decide how high the body is, so nobody sinks into the street.",
+  "t": "الشخص نموذج له مفاصل. يثني المحرّك وركيه وركبتيه وكتفيه ومرفقيه، وتحدّد القدمان ارتفاع الجسم، فلا يغوص أحد في الشارع."
+ },
+ "290503835f3d": {
+  "en": "Colours sit on the corners of a model",
+  "t": "الألوان محفوظة في زوايا النموذج"
+ },
+ "2d3e177824ec": {
+  "en": "How one model is shown",
+  "t": "كيف يُعرض نموذج واحد"
+ },
+ "323abdcfb1d4": {
+  "en": "A model of the Atlas",
+  "t": "نموذج من الأطلس"
+ },
+ "3b47e1054854": {
+  "en": "Packed for the website",
+  "t": "يُحزم للموقع"
+ },
+ "49b2cf9ade90": {
+  "en": "Far",
+  "t": "بعيد"
+ },
+ "5853766f797a": {
+  "en": "cut from the model itself",
+  "t": "مقتطعة من النموذج نفسه"
+ },
+ "58af05c812cf": {
+  "en": "A model of the Atlas comes before anything this engine would build",
+  "t": "نموذج الأطلس يسبق أي شيء قد يبنيه هذا المحرّك"
+ },
+ "65954ecd9474": {
+  "en": "plain colours, no textures",
+  "t": "ألوان بسيطة بلا خامات"
+ },
+ "70f71bf8cb3c": {
+  "en": "Its light version",
+  "t": "نسخته الخفيفة"
+ },
+ "78d1efe042f7": {
+  "en": "The rooms of Sanbi Castle and its three towers come from there too, with their walls, windows, doors and every piece of furniture. What the Atlas has no model of yet is drawn by this engine, in the size that the Atlas gives.",
+  "t": "غرف قلعة سانبي وأبراجها الثلاثة تأتي من هناك أيضًا، بجدرانها ونوافذها وأبوابها وكل قطعة أثاث فيها. وما ليس له نموذج في الأطلس بعد يرسمه هذا المحرّك، بالحجم الذي يحدّده الأطلس."
+ },
+ "7997146b871c": {
+  "en": "<code translate=\"no\">models/made/</code> and <code translate=\"no\">models/places/</code> of the Atlas",
+  "t": "<code translate=\"no\">models/made/</code> و<code translate=\"no\">models/places/</code> من الأطلس"
+ },
+ "89d7e525a91b": {
+  "en": "The daily copy refuses a model that needs more than plain colours",
+  "t": "ترفض النسخة اليومية أي نموذج يحتاج إلى أكثر من ألوان بسيطة"
+ },
+ "a8d4b8fbae2f": {
+  "en": "Painted with the town",
+  "t": "يُرسم مع المدينة"
+ },
+ "bd9add876187": {
+  "en": "Far models are made from the near ones",
+  "t": "النماذج البعيدة تُصنع من القريبة"
+ },
+ "bdede33e34c8": {
+  "en": "Deovandski, 2026-12-30: “we should allow 3D models or something of the sort for a better pipeline structure”.",
+  "t": "Deovandski، ‏2026-12-30: «علينا أن نسمح بنماذج ثلاثية الأبعاد أو ما شابه، من أجل بنية أفضل لخط البيانات»."
+ },
+ "c1d923c0c1e1": {
+  "en": "A model has more colours than there is room for among the engine’s textures.",
+  "t": "في النموذج ألوان أكثر مما يتسع له المكان بين خامات المحرّك."
+ },
+ "c4fcc88e213f": {
+  "en": "The whole model",
+  "t": "النموذج كاملًا"
+ },
+ "c7a5ba000789": {
+  "en": "A new model then needs nothing by hand, and a street with hundreds of lamps still paints fast.",
+  "t": "هكذا لا يحتاج النموذج الجديد إلى أي عمل يدوي، ويبقى الشارع الذي فيه مئات المصابيح سريع الرسم."
+ },
+ "dd011a3eb44b": {
+  "en": "How far away is it?",
+  "t": "كم يبعد؟"
+ },
+ "dff3ff082161": {
+  "en": "The Atlas says where a thing stands, which way it looks and what one bumps into. The engine only reads that.",
+  "t": "يحدّد الأطلس أين يقف الشيء، وإلى أين يتجه، وبماذا يصطدم المرء. والمحرّك يكتفي بقراءة ذلك."
+ },
+ "e5d853e246fc": {
+  "en": "a town fetches only the ones it needs",
+  "t": "لا تجلب المدينة إلا ما تحتاج إليه"
+ },
+ "ec42b1898270": {
+  "en": "A few blocks",
+  "t": "بضع كتل"
+ },
+ "fcc451567343": {
+  "en": "Near",
+  "t": "قريب"
+ },
+ "ff9e40754248": {
+  "en": "Farther",
+  "t": "أبعد"
+ }
+}

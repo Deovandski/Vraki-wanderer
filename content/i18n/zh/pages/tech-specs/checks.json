@@ -1,0 +1,110 @@
+{
+ "0335e2de745a": {
+  "en": "<strong>The towns and the land:</strong> each town is raised, and so is the country around it. A check looks for houses in the water, for doors without a free side, and for places that one can’t walk to.",
+  "t": "<strong>城镇和原野：</strong>每座城镇都会建起来，周围的原野也一样。有一项检查专门寻找建在水里的房屋、没有空出一面的门，以及走不到的地方。"
+ },
+ "04f132f276bf": {
+  "en": "A pull request",
+  "t": "一个拉取请求"
+ },
+ "06a213204f22": {
+  "en": "The checks need no browser",
+  "t": "检查不需要浏览器"
+ },
+ "097230f60a70": {
+  "en": "<strong>No photo with a location</strong> can be merged, and neither can a key or a password.",
+  "t": "<strong>带有位置信息的照片</strong>一律不能合并，密钥和密码也不行。"
+ },
+ "097ed23ecede": {
+  "en": "What happens between a change and the live website.",
+  "t": "从一次更改到上线的网站，中间发生了什么。"
+ },
+ "0d2ff9e9baf6": {
+  "en": "The engine runs on the command line with the same code as on the website. So a machine without a screen can walk through every town.",
+  "t": "引擎在命令行里运行时，用的是和网站上一样的代码。所以没有屏幕的机器也能走遍每座城镇。"
+ },
+ "12220cd987ab": {
+  "en": "The website is built",
+  "t": "构建网站"
+ },
+ "27f442e579c4": {
+  "en": "Vraki Wanderer · Checking and publishing",
+  "t": "Vraki Wanderer · 检查与发布"
+ },
+ "2ed6f9ba6df0": {
+  "en": "From a change to the website",
+  "t": "从一次更改到网站"
+ },
+ "36f800782dd2": {
+  "en": "This website",
+  "t": "本网站"
+ },
+ "3e31d7ec81ab": {
+  "en": "GitHub Actions, on every pull request",
+  "t": "GitHub Actions，每个拉取请求都会运行"
+ },
+ "432590330f68": {
+  "en": "and the finished engine walks in it",
+  "t": "再用成品引擎在里面走一走"
+ },
+ "602c96b70232": {
+  "en": "Checking and publishing",
+  "t": "检查与发布"
+ },
+ "65459f9caf4c": {
+  "en": "Every town is raised and walked through",
+  "t": "建起每座城镇并走一遍"
+ },
+ "6acdd2356f6d": {
+  "en": "The debug screen and the findings",
+  "t": "调试界面与发现的问题"
+ },
+ "714d96c1d9f7": {
+  "en": "The compiler then rules out a whole family of faults, and nobody has to look for them.",
+  "t": "这样编译器就排除了一整类错误，谁也不必再去找它们。"
+ },
+ "880cc36851be": {
+  "en": "<strong>The website:</strong> the types are checked, every page is built in every language, and each page has a budget for what a visitor downloads.",
+  "t": "<strong>网站：</strong>检查类型，用每种语言构建每个页面，而且每个页面都有一份预算，限制访客要下载多少。"
+ },
+ "a68ff2d77fbb": {
+  "en": "<code translate=\"no\">_site/</code>, which goes to GitHub Pages, and pictures of six towns for whoever reviews",
+  "t": "<code translate=\"no\">_site/</code>，它会送往 GitHub Pages，另外还有六座城镇的图片，供审查的人查看"
+ },
+ "a8633377a0fc": {
+  "en": "Unsafe Rust is forbidden",
+  "t": "禁止使用 unsafe Rust"
+ },
+ "c579377848d2": {
+  "en": "Merged and published",
+  "t": "合并并发布"
+ },
+ "e1cb049a8291": {
+  "en": "<strong>The engine:</strong> its layout, the strictest hints of the Rust compiler, and all its tests. The programs for the graphics card are compiled too.",
+  "t": "<strong>引擎：</strong>它的代码格式、Rust 编译器最严格的提示，以及它的全部测试。给显卡用的程序也会编译一遍。"
+ },
+ "eeaeb0d7548a": {
+  "en": "Back to work",
+  "t": "回去继续改"
+ },
+ "f365474e5f0b": {
+  "en": "The repository",
+  "t": "仓库"
+ },
+ "f8db199dc4fc": {
+  "en": "Every change is a pull request",
+  "t": "每次更改都是一个拉取请求"
+ },
+ "fa00358ca5ca": {
+  "en": "All green, and Deovandski agrees?",
+  "t": "全部通过，而且 Deovandski 同意？"
+ },
+ "fcbc26470444": {
+  "en": "The tests of the engine",
+  "t": "引擎的测试"
+ },
+ "ff570a0ebec6": {
+  "en": "Deovandski, 2026-12-27: “you should always do pull requests. I can override the pull requests but basically I use them for crosscheck”.",
+  "t": "Deovandski，2026-12-27：“你应该始终使用拉取请求。我可以越过拉取请求，但基本上我是用它们来交叉核对的”。"
+ }
+}

@@ -1,0 +1,106 @@
+{
+ "06f00f5c6cb2": {
+  "en": "Vraki Wanderer · The Atlas’s models",
+  "t": "Vraki Wanderer · โมเดลของ Atlas"
+ },
+ "145ddda80ab3": {
+  "en": "A person is a model with joints. The engine bends its hips, knees, shoulders and elbows, and the feet decide how high the body is, so nobody sinks into the street.",
+  "t": "คนคือโมเดลที่มีข้อต่อ เอนจินงอสะโพก เข่า ไหล่ และข้อศอก ส่วนเท้าเป็นตัวกำหนดว่าร่างกายอยู่สูงแค่ไหน จึงไม่มีใครจมลงไปในถนน"
+ },
+ "290503835f3d": {
+  "en": "Colours sit on the corners of a model",
+  "t": "สีอยู่ที่มุมของโมเดล"
+ },
+ "2d3e177824ec": {
+  "en": "How one model is shown",
+  "t": "โมเดลหนึ่งตัวถูกแสดงอย่างไร"
+ },
+ "323abdcfb1d4": {
+  "en": "A model of the Atlas",
+  "t": "โมเดลหนึ่งของ Atlas"
+ },
+ "3b47e1054854": {
+  "en": "Packed for the website",
+  "t": "แพ็กไว้สำหรับเว็บไซต์"
+ },
+ "49b2cf9ade90": {
+  "en": "Far",
+  "t": "ไกลมาก"
+ },
+ "5853766f797a": {
+  "en": "cut from the model itself",
+  "t": "ตัดมาจากโมเดลนั้นเอง"
+ },
+ "58af05c812cf": {
+  "en": "A model of the Atlas comes before anything this engine would build",
+  "t": "โมเดลของ Atlas มาก่อนสิ่งใดก็ตามที่เอนจินนี้จะสร้างเอง"
+ },
+ "65954ecd9474": {
+  "en": "plain colours, no textures",
+  "t": "สีเรียบ ไม่มีพื้นผิว"
+ },
+ "70f71bf8cb3c": {
+  "en": "Its light version",
+  "t": "แบบเบาของโมเดล"
+ },
+ "78d1efe042f7": {
+  "en": "The rooms of Sanbi Castle and its three towers come from there too, with their walls, windows, doors and every piece of furniture. What the Atlas has no model of yet is drawn by this engine, in the size that the Atlas gives.",
+  "t": "ห้องต่าง ๆ ของปราสาทซันบีและหอคอยทั้งสามก็มาจากที่นั่นเช่นกัน พร้อมกำแพง หน้าต่าง ประตู และเฟอร์นิเจอร์ทุกชิ้น สิ่งที่ Atlas ยังไม่มีโมเดล เอนจินนี้จะวาดเอง ตามขนาดที่ Atlas ให้ไว้"
+ },
+ "7997146b871c": {
+  "en": "<code translate=\"no\">models/made/</code> and <code translate=\"no\">models/places/</code> of the Atlas",
+  "t": "<code translate=\"no\">models/made/</code> และ <code translate=\"no\">models/places/</code> ของ Atlas"
+ },
+ "89d7e525a91b": {
+  "en": "The daily copy refuses a model that needs more than plain colours",
+  "t": "การคัดลอกรายวันปฏิเสธโมเดลที่ต้องใช้มากกว่าสีเรียบ"
+ },
+ "a8d4b8fbae2f": {
+  "en": "Painted with the town",
+  "t": "วาดไปพร้อมกับเมือง"
+ },
+ "bd9add876187": {
+  "en": "Far models are made from the near ones",
+  "t": "โมเดลไกลทำมาจากโมเดลใกล้"
+ },
+ "bdede33e34c8": {
+  "en": "Deovandski, 2026-12-30: “we should allow 3D models or something of the sort for a better pipeline structure”.",
+  "t": "Deovandski, 2026-12-30: “เราควรรองรับโมเดล 3D หรืออะไรทำนองนั้น เพื่อให้โครงสร้างของไปป์ไลน์ดีขึ้น”"
+ },
+ "c1d923c0c1e1": {
+  "en": "A model has more colours than there is room for among the engine’s textures.",
+  "t": "โมเดลหนึ่งตัวมีสีมากเกินกว่าที่พื้นผิวของเอนจินจะมีที่ให้"
+ },
+ "c4fcc88e213f": {
+  "en": "The whole model",
+  "t": "โมเดลเต็มตัว"
+ },
+ "c7a5ba000789": {
+  "en": "A new model then needs nothing by hand, and a street with hundreds of lamps still paints fast.",
+  "t": "โมเดลใหม่จึงไม่ต้องทำอะไรด้วยมือ และถนนที่มีโคมไฟหลายร้อยดวงก็ยังวาดได้เร็ว"
+ },
+ "dd011a3eb44b": {
+  "en": "How far away is it?",
+  "t": "อยู่ไกลแค่ไหน"
+ },
+ "dff3ff082161": {
+  "en": "The Atlas says where a thing stands, which way it looks and what one bumps into. The engine only reads that.",
+  "t": "Atlas บอกว่าสิ่งของตั้งอยู่ที่ไหน หันไปทางใด และส่วนใดที่เดินชน เอนจินเพียงอ่านตามนั้น"
+ },
+ "e5d853e246fc": {
+  "en": "a town fetches only the ones it needs",
+  "t": "เมืองดึงเฉพาะโมเดลที่ต้องใช้"
+ },
+ "ec42b1898270": {
+  "en": "A few blocks",
+  "t": "บล็อกไม่กี่ก้อน"
+ },
+ "fcc451567343": {
+  "en": "Near",
+  "t": "ใกล้"
+ },
+ "ff9e40754248": {
+  "en": "Farther",
+  "t": "ไกลออกไป"
+ }
+}

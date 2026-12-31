@@ -1,0 +1,142 @@
+{
+ "00b21dd80a27": {
+  "en": "Deovandski, 2026-12-27: “the whole idea of this is more for me to be able to test my technical prowess of architecting, show off skills, and be able to help fix issues.”",
+  "t": "Deovandski, 2026-12-27: “ý tưởng của toàn bộ việc này chủ yếu là để tôi thử sức tay nghề kiến trúc của mình, khoe kỹ năng, và có thể giúp sửa lỗi.”"
+ },
+ "0b14a6cee446": {
+  "en": "No graphics library",
+  "t": "Không dùng thư viện đồ họa"
+ },
+ "13598b5e337b": {
+  "en": "The walk",
+  "t": "Chuyến đi dạo"
+ },
+ "220796a0db47": {
+  "en": "in Vraki Atlas",
+  "t": "trong Vraki Atlas"
+ },
+ "2eae06247aa5": {
+  "en": "with an engine in Rust",
+  "t": "với một engine viết bằng Rust"
+ },
+ "3305087cffb2": {
+  "en": "Data flows one way: copied, checked, never run",
+  "t": "Dữ liệu chảy một chiều: được sao chép, được kiểm tra, không bao giờ được chạy"
+ },
+ "385ef9cdcc1c": {
+  "en": "<code>town</code> turns them into a town, and <code>land</code> into the country between the towns. Neither knows a colour.",
+  "t": "<code>town</code> biến chúng thành một thành phố, còn <code>land</code> thành vùng đất giữa các thành phố. Cả hai đều không biết đến màu sắc."
+ },
+ "38efd2acf825": {
+  "en": "Saved to: ",
+  "t": "Lưu vào:"
+ },
+ "39890dec6c23": {
+  "en": "The engine is a set of small Rust crates in one row, and none of them can see the ones after it. That order is what keeps the parts apart:",
+  "t": "Engine là một tập hợp các crate Rust nhỏ xếp thành một hàng, và không crate nào nhìn thấy những crate đứng sau nó. Chính thứ tự đó giữ cho các phần tách biệt nhau:"
+ },
+ "3df2d782e6a3": {
+  "en": "The daily copy",
+  "t": "Bản sao hằng ngày"
+ },
+ "47635798b40a": {
+  "en": "plain files on GitHub Pages",
+  "t": "các tệp tĩnh trên GitHub Pages"
+ },
+ "4aaac0d71c75": {
+  "en": "The copy in this repository",
+  "t": "Bản sao trong kho mã này"
+ },
+ "52cc402d12e4": {
+  "en": "From a map to your screen",
+  "t": "Từ bản đồ đến màn hình của bạn"
+ },
+ "54425c3b81a3": {
+  "en": "<code>soft</code> and <code>web</code> paint: one on the processor, one on the graphics card.",
+  "t": "<code>soft</code> và <code>web</code> lo việc vẽ: một bên trên bộ xử lý, một bên trên card đồ họa."
+ },
+ "5fe4a2f627ae": {
+  "en": "Your browser raises the town",
+  "t": "Trình duyệt của bạn dựng thành phố"
+ },
+ "66964266c55b": {
+  "en": "The website",
+  "t": "Trang web"
+ },
+ "7547763bb94d": {
+  "en": "How a map that Deovandski draws becomes a town that one can walk through in a browser.",
+  "t": "Một tấm bản đồ do Deovandski vẽ trở thành một thành phố để dạo bước trong trình duyệt như thế nào."
+ },
+ "7b0cff38e8bf": {
+  "en": "You walk through it",
+  "t": "Bạn dạo bước trong đó"
+ },
+ "8a98d314cbaa": {
+  "en": "The big picture",
+  "t": "Toàn cảnh"
+ },
+ "91599b5e51b1": {
+  "en": "<code>walk</code> moves a visitor and knows no pictures.",
+  "t": "<code>walk</code> di chuyển người khách và không biết gì về hình ảnh."
+ },
+ "93d2803c3513": {
+  "en": "An engine of its own, in Rust, on WebGL 2",
+  "t": "Một engine riêng, viết bằng Rust, trên WebGL 2"
+ },
+ "98fbd43542e6": {
+  "en": "The page around the picture is TypeScript. It has the words, the keys and the menus, because the engine has no words and knows no keys.",
+  "t": "Phần trang quanh bức hình được viết bằng TypeScript. Nó giữ chữ, phím và menu, vì engine không có chữ nào và không biết phím nào."
+ },
+ "9f203e856a93": {
+  "en": "Deovandski changes a map",
+  "t": "Deovandski sửa một bản đồ"
+ },
+ "bad935a46700": {
+  "en": "Nothing outside this website",
+  "t": "Không ghi gì bên ngoài trang web này"
+ },
+ "c43dd67fcdb5": {
+  "en": "checks the files and opens a pull request",
+  "t": "kiểm tra các tệp rồi mở một pull request"
+ },
+ "c881f3666ebe": {
+  "en": "Vraki Wanderer · The big picture",
+  "t": "Vraki Wanderer · Toàn cảnh"
+ },
+ "cb9f6c7154d8": {
+  "en": "<code>look</code> turns both into triangles and light and doesn’t know how they reach a screen.",
+  "t": "<code>look</code> biến cả hai thành tam giác và ánh sáng, và không biết chúng lên màn hình bằng cách nào."
+ },
+ "cfad2cf0ad95": {
+  "en": "Facts about Vraki stay in Vraki Atlas",
+  "t": "Những gì là sự thật về Vraki nằm ở Vraki Atlas"
+ },
+ "d2927ca336b5": {
+  "en": "The maps, models, people, weather and seasons of Vraki Atlas",
+  "t": "Bản đồ, mô hình, con người, thời tiết và các mùa của Vraki Atlas"
+ },
+ "e281e23e3970": {
+  "en": "<code>inspect</code> does all of it without a browser, for the checks.",
+  "t": "<code>inspect</code> làm tất cả những việc đó mà không cần trình duyệt, để phục vụ việc kiểm tra."
+ },
+ "e6dd79c28301": {
+  "en": "Every town is raised and walked through before a change is merged",
+  "t": "Mọi thành phố đều được dựng lên và đi qua một lượt trước khi một thay đổi được hợp nhất"
+ },
+ "ebf3bb4305d5": {
+  "en": "<code>atlas</code> reads the files and knows nothing of metres or pictures.",
+  "t": "<code>atlas</code> đọc các tệp và không biết gì về mét hay hình ảnh."
+ },
+ "f5101de43922": {
+  "en": "An engine of its own, in Rust",
+  "t": "Một engine riêng, viết bằng Rust"
+ },
+ "f5783e83532f": {
+  "en": "Deovandski, 2026-12-30: “anything factual is stored on the Atlas, not on other places”.",
+  "t": "Deovandski, 2026-12-30: “mọi thứ thuộc về dữ kiện đều được lưu trên Atlas, không phải ở nơi khác”."
+ },
+ "fd2d0359047e": {
+  "en": "The usual one for Rust came to 711 KB zipped for browsers with WebGL 2, against 23 KB for calling WebGL 2 directly.",
+  "t": "Thư viện thường dùng cho Rust nặng 711 KB khi nén, với các trình duyệt có WebGL 2, so với 23 KB khi gọi thẳng WebGL 2."
+ }
+}

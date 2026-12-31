@@ -3,6 +3,10 @@
   "en": "Work",
   "t": "仕事"
  },
+ "00a5f5989ccf": {
+  "en": "Shut the door",
+  "t": "扉を閉める"
+ },
  "00b7051632fd": {
   "en": "Share this page",
   "t": "このページを共有"
@@ -71,6 +75,10 @@
   "en": "Third Corner Hostel",
   "t": "三つ目の角ホステル"
  },
+ "094090718404": {
+  "en": "Choice: ",
+  "t": "分岐："
+ },
  "09972524c11e": {
   "en": "Previous photo",
   "t": "前の写真"
@@ -131,6 +139,10 @@
   "en": "Hunter",
   "t": "狩人"
  },
+ "14a628e6d319": {
+  "en": "Checked by",
+  "t": "確認方法"
+ },
  "14e766384812": {
   "en": "Raising the town…",
   "t": "町を建てています…"
@@ -163,9 +175,17 @@
   "en": "Stairs up to %",
   "t": "%への上り階段"
  },
+ "1c6674de397a": {
+  "en": "Reads",
+  "t": "読むもの"
+ },
  "1d2679929aeb": {
   "en": "Finger Cake Factory",
   "t": "フィンガーケーキ工場"
+ },
+ "1dd6a17cb403": {
+  "en": "How it works",
+  "t": "しくみ"
  },
  "1e0ecfbb6236": {
   "en": "Toy store",
@@ -178,6 +198,10 @@
  "1f52d275675f": {
   "en": "Glowing Harbor Inn",
   "t": "輝く港の宿"
+ },
+ "21e2caea4476": {
+  "en": "Why",
+  "t": "理由"
  },
  "224dde66bb79": {
   "en": "hardworking",
@@ -258,6 +282,10 @@
  "35a7d3325a57": {
   "en": "Road",
   "t": "道"
+ },
+ "366f8571aa10": {
+  "en": "Open the door",
+  "t": "扉を開ける"
  },
  "369ea1be6998": {
   "en": "Into the mountain: inside %",
@@ -350,6 +378,10 @@
  "53861851a146": {
   "en": "honest",
   "t": "正直"
+ },
+ "5397e0583f14": {
+  "en": "Yes",
+  "t": "はい"
  },
  "5442e2b64fa0": {
   "en": "GitHub",
@@ -471,6 +503,10 @@
   "en": "loyal",
   "t": "忠実"
  },
+ "68e2f22fd3a9": {
+  "en": "Tech Specs",
+  "t": "技術仕様"
+ },
  "6b1a64839b70": {
   "en": "Halfway Inn",
   "t": "中間の宿"
@@ -526,6 +562,10 @@
  "74a1104c5c84": {
   "en": "Hive View Hotel",
   "t": "巣の見えるホテル"
+ },
+ "74f39697ac32": {
+  "en": "Before",
+  "t": "前"
  },
  "769b621b9929": {
   "en": "The 300kg Club",
@@ -594,6 +634,10 @@
  "815a95ad450d": {
   "en": "What you see, with a mark around the thing in the middle",
   "t": "今見えている景色。真ん中のものに印が付いています"
+ },
+ "816c52fd2bdd": {
+  "en": "No",
+  "t": "いいえ"
  },
  "81b444533ae8": {
   "en": "Fruit and herb dryer",
@@ -755,9 +799,17 @@
   "en": "Moneylender",
   "t": "金貸し"
  },
+ "9ad16284d58d": {
+  "en": "Other specs",
+  "t": "ほかの仕様"
+ },
  "9af00c62c396": {
   "en": "OutBalls",
   "t": "アウトボールズ"
+ },
+ "9b1ff2c96b99": {
+  "en": "Writes",
+  "t": "書き出すもの"
  },
  "9b2c1e90d08f": {
   "en": "Tribe hut",
@@ -782,6 +834,10 @@
  "9fc1aa648fa1": {
   "en": "brave",
   "t": "勇敢"
+ },
+ "a0853da24ba2": {
+  "en": "Spec sheet",
+  "t": "仕様書"
  },
  "a1a357330356": {
   "en": "Tailoring School",
@@ -871,6 +927,10 @@
   "en": "fickle",
   "t": "移り気"
  },
+ "ad086cf55b83": {
+  "en": "Read more",
+  "t": "もっと読む"
+ },
  "ad5d75607ae2": {
   "en": "One moment…",
   "t": "少々お待ちください…"
@@ -878,6 +938,10 @@
  "ad84bba3aa06": {
   "en": "No Badge Hostel",
   "t": "身分証なしホステル"
+ },
+ "adac69379a62": {
+  "en": "Code",
+  "t": "コード"
  },
  "aeec0cd4350a": {
   "en": "Green Circle Hotel",
@@ -1002,6 +1066,10 @@
  "bc48045d19ea": {
   "en": "Sleepy Jona",
   "t": "眠たげなジョナ"
+ },
+ "bc981983e7f5": {
+  "en": "Next",
+  "t": "次"
  },
  "bd1cf21678f6": {
   "en": "Installed! Open it from your home screen or app list.",
@@ -1186,6 +1254,10 @@
  "da56f94abdfd": {
   "en": "Back to the walk <kbd class=\"with-keys\">Esc</kbd>",
   "t": "散歩に戻る <kbd class=\"with-keys\">Esc</kbd>"
+ },
+ "dc10b0d3ac89": {
+  "en": "Circle % on the road",
+  "t": "道の%つ目の丸"
  },
  "dc8745ba30be": {
   "en": "House",

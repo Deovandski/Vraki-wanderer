@@ -1,0 +1,114 @@
+{
+ "1137a53e74ef": {
+  "en": "the file, the line and the version",
+  "t": "tệp, dòng và phiên bản"
+ },
+ "12863f1cf7bb": {
+  "en": "The engine sends a ray through the middle of the view and takes the first thing that it meets. Everything knows where it came from: a line of a map, or a rule of this engine. The screen says which of the two it is.",
+  "t": "Engine phóng một tia qua chính giữa tầm nhìn và lấy thứ đầu tiên mà tia gặp. Thứ gì cũng biết mình từ đâu ra: một dòng trên bản đồ, hoặc một quy tắc của engine này. Màn hình cho biết là cái nào."
+ },
+ "13cb9c24767f": {
+  "en": "The Findings page lists what is odd on the maps: a house in the water, a road that only one of two maps has, a place that nobody can walk to. It is made again at every build, so it is never older than the maps.",
+  "t": "Trang Điều phát hiện liệt kê những gì lạ trên bản đồ: một ngôi nhà nằm trong nước, một con đường chỉ có trên một trong hai bản đồ, một nơi không ai đi bộ đến được. Trang được tạo lại ở mỗi bản dựng, nên không bao giờ cũ hơn bản đồ."
+ },
+ "15c4b25f29ad": {
+  "en": "Where is the mistake?",
+  "t": "Lỗi nằm ở đâu?"
+ },
+ "167a59b68dfc": {
+  "en": "The findings of this build",
+  "t": "Các phát hiện của bản dựng này"
+ },
+ "1dbbcf19a410": {
+  "en": "A report is filled in, and never sent by itself",
+  "t": "Báo cáo được điền sẵn, và không bao giờ tự gửi đi"
+ },
+ "1fa5fd2a4a4b": {
+  "en": "From something odd to the line behind it",
+  "t": "Từ một điều lạ đến dòng đứng sau nó"
+ },
+ "2531b2be2160": {
+  "en": "with the debug screen open",
+  "t": "khi màn hình gỡ lỗi đang mở"
+ },
+ "26ce47b4c4c2": {
+  "en": "Under the small map are the last 60 pictures, a bar for each: how long it took, and how much of that the engine needed. It is the performance counter of Sinoi the Fisherman.",
+  "t": "Dưới bản đồ nhỏ là 60 hình gần nhất, mỗi hình một vạch: mất bao lâu, và engine cần bao nhiêu trong số đó. Đây là bộ đo hiệu năng của Sinoi the Fisherman."
+ },
+ "2d0f6f6e9a41": {
+  "en": "In the map",
+  "t": "Trong bản đồ"
+ },
+ "30b76f91ef33": {
+  "en": "The source that everything in a town carries with it",
+  "t": "Nguồn gốc mà mọi thứ trong thành phố đều mang theo"
+ },
+ "355d872ec729": {
+  "en": "People and their profiles",
+  "t": "Con người và hồ sơ của họ"
+ },
+ "365bd3d9962c": {
+  "en": "The screen names its source",
+  "t": "Màn hình nêu nguồn của nó"
+ },
+ "367a4257e45e": {
+  "en": "The engine looks for mistakes by itself",
+  "t": "Engine tự tìm lỗi"
+ },
+ "4754dcd26b96": {
+  "en": "Report it here",
+  "t": "Báo ở đây"
+ },
+ "4ad365a3a89f": {
+  "en": "Something looks wrong",
+  "t": "Có gì đó trông không đúng"
+ },
+ "57f35bddd593": {
+  "en": "It gets fixed at its source",
+  "t": "Nó được sửa tận gốc"
+ },
+ "592dcd381553": {
+  "en": "The visitor sees what it says and sends it on GitHub, or doesn’t.",
+  "t": "Khách xem nội dung rồi gửi trên GitHub, hoặc không gửi."
+ },
+ "77be2c1244f4": {
+  "en": "Deovandski, 2026-12-27: “We're going to have something like the debug screen of Minecraft as well.” It is on from the start, as he asked.",
+  "t": "Deovandski, 2026-12-27: “Chúng ta cũng sẽ có một thứ như màn hình gỡ lỗi của Minecraft.” Nó được bật ngay từ đầu, đúng như anh yêu cầu."
+ },
+ "85fbd4473d0a": {
+  "en": "How anybody can find the line of the map behind the house they look at.",
+  "t": "Làm sao để ai cũng tìm được dòng trên bản đồ đứng sau ngôi nhà mình đang nhìn."
+ },
+ "8af1b0b520a0": {
+  "en": "Vraki Wanderer · The debug screen and the findings",
+  "t": "Vraki Wanderer · Màn hình gỡ lỗi và các phát hiện"
+ },
+ "9106bb487271": {
+  "en": "In the engine",
+  "t": "Trong engine"
+ },
+ "9961db2db380": {
+  "en": "A debug screen for everybody",
+  "t": "Màn hình gỡ lỗi cho mọi người"
+ },
+ "9b7dea3c76b7": {
+  "en": "To raise a town, it has to understand every line of the map. What it stumbles over is worth knowing for whoever draws the maps.",
+  "t": "Để dựng một thành phố, nó phải hiểu từng dòng của bản đồ. Những chỗ nó vấp phải đáng để người vẽ bản đồ biết."
+ },
+ "a538246e5eec": {
+  "en": "Look at it",
+  "t": "Nhìn vào nó"
+ },
+ "a91f68c7c2b1": {
+  "en": "<code translate=\"no\">tools/engine-test.ts</code> reads the debug screen of the finished engine",
+  "t": "<code translate=\"no\">tools/engine-test.ts</code> đọc màn hình gỡ lỗi của engine hoàn chỉnh"
+ },
+ "b816afb56bef": {
+  "en": "Report it to Vraki Atlas",
+  "t": "Báo cho Vraki Atlas"
+ },
+ "b9bf75df04aa": {
+  "en": "<code translate=\"no\">findings.json</code>, the list for the Findings page, at every build",
+  "t": "<code translate=\"no\">findings.json</code>, danh sách cho trang Điều phát hiện, ở mỗi bản dựng"
+ }
+}

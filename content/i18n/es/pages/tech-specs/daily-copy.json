@@ -1,0 +1,110 @@
+{
+ "00297bcf162a": {
+  "en": "Files are read, and scripts are left alone. So a change in one repository can’t do anything in another.",
+  "t": "Los archivos se leen y los scripts no se tocan. Así, un cambio en un repositorio no puede hacer nada en otro."
+ },
+ "01ebeb448ce8": {
+  "en": "<code>docs/PIPELINE.md</code> lists what is still only in this engine, so that it can move to the Atlas.",
+  "t": "<code>docs/PIPELINE.md</code> enumera lo que todavía está solo en este motor, para que pueda pasar al Atlas."
+ },
+ "0b049b53465f": {
+  "en": "Nothing to do",
+  "t": "Nada que hacer"
+ },
+ "15ce1ae44a41": {
+  "en": "What the engine doesn’t know in a file, it leaves out, and the pull request says so. A file that it can’t understand at all is refused by name, with its line.",
+  "t": "Lo que el motor no conoce de un archivo lo deja fuera, y la pull request lo dice. Un archivo que no entiende en absoluto se rechaza por su nombre, con la línea."
+ },
+ "25d3c7e39ddd": {
+  "en": "Can the engine read them all?",
+  "t": "¿Puede leerlos todos el motor?"
+ },
+ "2995582a86cb": {
+  "en": "Vraki Wanderer · The daily copy",
+  "t": "Vraki Wanderer · La copia diaria"
+ },
+ "2b7e51f2bb3c": {
+  "en": "Stop, and say which file",
+  "t": "Parar y decir qué archivo es"
+ },
+ "2c45aaac25d3": {
+  "en": "Worked out afterwards",
+  "t": "Deducido después"
+ },
+ "2e0c3d0176ae": {
+  "en": "Every night at 3:39 AM in Chicago",
+  "t": "Cada noche a las 3:39, hora de Chicago"
+ },
+ "415c630cff00": {
+  "en": "Nothing of the Atlas is ever run here",
+  "t": "Aquí nunca se ejecuta nada del Atlas"
+ },
+ "515c18e77fa1": {
+  "en": "Did anything change?",
+  "t": "¿Ha cambiado algo?"
+ },
+ "5c8e261f4842": {
+  "en": "Raising a town",
+  "t": "Levantar una ciudad"
+ },
+ "5f5211112276": {
+  "en": "Read every file with the engine’s own reader",
+  "t": "Leer cada archivo con el lector del propio motor"
+ },
+ "66480e7334d0": {
+  "en": "Fetch Vraki Atlas",
+  "t": "Descargar Vraki Atlas"
+ },
+ "6a8c29afa915": {
+  "en": "Deovandski, 2026-12-27: “this 3D render does not get in the way of the pipeline, but more like it's just another way to see the world”. A broken walk can’t hold up the Atlas or a game, because none of them reads anything from here.",
+  "t": "Deovandski, 2026-12-27: «este render 3D no estorba al flujo de datos, sino que es más bien otra forma de ver el mundo». Un paseo roto no puede frenar al Atlas ni a ningún juego, porque ninguno de ellos lee nada de aquí."
+ },
+ "6b6eeeb933e9": {
+  "en": "They all take the same version of the world.",
+  "t": "Todos toman la misma versión del mundo."
+ },
+ "846a7c94ff6f": {
+  "en": "How the newest maps get here every night, and what happens when one of them is broken.",
+  "t": "Cómo llegan aquí cada noche los mapas más nuevos, y qué pasa cuando uno de ellos está roto."
+ },
+ "85edac40e15b": {
+  "en": "Deovandski merges it, and the website follows",
+  "t": "Deovandski la acepta, y el sitio web la sigue"
+ },
+ "91cb1a09a2ac": {
+  "en": "The engine’s own reader, then every check that a pull request gets",
+  "t": "El lector del propio motor, y después todas las comprobaciones de cualquier pull request"
+ },
+ "98ccf501d55e": {
+  "en": "The copy is never edited here. A wrong fact is changed in Vraki Atlas, and the next copy brings it.",
+  "t": "La copia nunca se edita aquí. Un dato equivocado se cambia en Vraki Atlas, y la siguiente copia lo trae."
+ },
+ "b2edf7f85736": {
+  "en": "Copy them",
+  "t": "Copiarlos"
+ },
+ "c2a4d35921de": {
+  "en": "Every repository copies at the same minute",
+  "t": "Todos los repositorios copian en el mismo minuto"
+ },
+ "cca171d85f22": {
+  "en": "<code translate=\"no\">atlas/</code>, with the commit that it came from, and one pull request",
+  "t": "<code translate=\"no\">atlas/</code>, con el commit del que viene, y una pull request"
+ },
+ "d07e84e69d81": {
+  "en": "The files of Vraki Atlas that the engine knows by name",
+  "t": "Los archivos de Vraki Atlas que el motor conoce por su nombre"
+ },
+ "d34ca58336f7": {
+  "en": "Data flows one way",
+  "t": "Los datos van en una sola dirección"
+ },
+ "e826a4a1c92c": {
+  "en": "the website stays as it was",
+  "t": "el sitio web se queda como estaba"
+ },
+ "ed8af0c56945": {
+  "en": "One pull request",
+  "t": "Una sola pull request"
+ }
+}

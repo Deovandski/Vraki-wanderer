@@ -1,0 +1,110 @@
+{
+ "0335e2de745a": {
+  "en": "<strong>The towns and the land:</strong> each town is raised, and so is the country around it. A check looks for houses in the water, for doors without a free side, and for places that one can’t walk to.",
+  "t": "<strong>町と土地：</strong>すべての町を建て、まわりの土地も作ります。水の中の家、あいた面のない扉、歩いて行けない場所がないかも調べます。"
+ },
+ "04f132f276bf": {
+  "en": "A pull request",
+  "t": "プルリクエスト"
+ },
+ "06a213204f22": {
+  "en": "The checks need no browser",
+  "t": "確認にブラウザはいらない"
+ },
+ "097230f60a70": {
+  "en": "<strong>No photo with a location</strong> can be merged, and neither can a key or a password.",
+  "t": "<strong>位置情報の入った写真</strong>はマージできません。鍵やパスワードも同じです。"
+ },
+ "097ed23ecede": {
+  "en": "What happens between a change and the live website.",
+  "t": "変更が公開中のウェブサイトになるまでに起こること。"
+ },
+ "0d2ff9e9baf6": {
+  "en": "The engine runs on the command line with the same code as on the website. So a machine without a screen can walk through every town.",
+  "t": "エンジンは、ウェブサイトと同じコードのままコマンドラインで動きます。だから、画面のないマシンでもすべての町を歩けます。"
+ },
+ "12220cd987ab": {
+  "en": "The website is built",
+  "t": "ウェブサイトをビルドする"
+ },
+ "27f442e579c4": {
+  "en": "Vraki Wanderer · Checking and publishing",
+  "t": "Vraki Wanderer · 確認と公開"
+ },
+ "2ed6f9ba6df0": {
+  "en": "From a change to the website",
+  "t": "変更からウェブサイトまで"
+ },
+ "36f800782dd2": {
+  "en": "This website",
+  "t": "このウェブサイト"
+ },
+ "3e31d7ec81ab": {
+  "en": "GitHub Actions, on every pull request",
+  "t": "GitHub Actions、すべてのプルリクエストで"
+ },
+ "432590330f68": {
+  "en": "and the finished engine walks in it",
+  "t": "完成したエンジンがその中を歩く"
+ },
+ "602c96b70232": {
+  "en": "Checking and publishing",
+  "t": "確認と公開"
+ },
+ "65459f9caf4c": {
+  "en": "Every town is raised and walked through",
+  "t": "すべての町を建てて歩き通す"
+ },
+ "6acdd2356f6d": {
+  "en": "The debug screen and the findings",
+  "t": "デバッグ画面と、見つかった問題"
+ },
+ "714d96c1d9f7": {
+  "en": "The compiler then rules out a whole family of faults, and nobody has to look for them.",
+  "t": "そうすればコンパイラーがある種の不具合をまるごと防いでくれるので、誰も探さなくて済みます。"
+ },
+ "880cc36851be": {
+  "en": "<strong>The website:</strong> the types are checked, every page is built in every language, and each page has a budget for what a visitor downloads.",
+  "t": "<strong>ウェブサイト：</strong>型を確かめ、すべてのページをすべての言語でビルドします。訪れた人がダウンロードする量には、ページごとに上限があります。"
+ },
+ "a68ff2d77fbb": {
+  "en": "<code translate=\"no\">_site/</code>, which goes to GitHub Pages, and pictures of six towns for whoever reviews",
+  "t": "GitHub Pages へ送る <code translate=\"no\">_site/</code> と、レビューする人のための六つの町の絵"
+ },
+ "a8633377a0fc": {
+  "en": "Unsafe Rust is forbidden",
+  "t": "unsafe な Rust は禁止"
+ },
+ "c579377848d2": {
+  "en": "Merged and published",
+  "t": "マージして公開"
+ },
+ "e1cb049a8291": {
+  "en": "<strong>The engine:</strong> its layout, the strictest hints of the Rust compiler, and all its tests. The programs for the graphics card are compiled too.",
+  "t": "<strong>エンジン：</strong>コードの書式、Rust コンパイラーのいちばん厳しい指摘、そしてすべてのテスト。グラフィックカード用のプログラムもコンパイルします。"
+ },
+ "eeaeb0d7548a": {
+  "en": "Back to work",
+  "t": "作業に戻る"
+ },
+ "f365474e5f0b": {
+  "en": "The repository",
+  "t": "リポジトリ"
+ },
+ "f8db199dc4fc": {
+  "en": "Every change is a pull request",
+  "t": "変更はすべてプルリクエストにする"
+ },
+ "fa00358ca5ca": {
+  "en": "All green, and Deovandski agrees?",
+  "t": "すべて合格し、Deovandski も賛成？"
+ },
+ "fcbc26470444": {
+  "en": "The tests of the engine",
+  "t": "エンジンのテスト"
+ },
+ "ff570a0ebec6": {
+  "en": "Deovandski, 2026-12-27: “you should always do pull requests. I can override the pull requests but basically I use them for crosscheck”.",
+  "t": "Deovandski、2026-12-27：「いつもプルリクエストにしてほしい。プルリクエストは自分の判断で押し切ることもできるけれど、基本的にはクロスチェックに使っているんだ」"
+ }
+}

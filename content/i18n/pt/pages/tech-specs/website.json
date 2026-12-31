@@ -1,0 +1,90 @@
+{
+ "16d3169e4977": {
+  "en": "The language, the text size, a few choices of the walk, and the pages that were visited, for when there is no connection",
+  "t": "O idioma, o tamanho do texto, algumas escolhas do passeio e as páginas visitadas, para quando não há conexão"
+ },
+ "20b0f7844191": {
+  "en": "The walk is a page like any other. Its engine is fetched only when that page opens, so the rest of the website stays light.",
+  "t": "O passeio é uma página como qualquer outra. O motor dele só é buscado quando essa página se abre, então o resto do site continua leve."
+ },
+ "246ea1f9a90a": {
+  "en": "A page in English",
+  "t": "Uma página em inglês"
+ },
+ "2573cc19b2d5": {
+  "en": "The type check finds a mistake before a page breaks. The whole discussion is in <code translate=\"no\">docs/ARCHITECTURE.md</code>.",
+  "t": "A verificação de tipos acha um erro antes que uma página quebre. A discussão toda está em <code translate=\"no\">docs/ARCHITECTURE.md</code>."
+ },
+ "2bc966fe99d1": {
+  "en": "Cut into sentences and headings",
+  "t": "Cortada em frases e títulos"
+ },
+ "2f938f46cdb7": {
+  "en": "A sentence that doesn’t change is never translated twice. When the English changes, only that sentence shows in English until it has a new translation.",
+  "t": "Uma frase que não muda nunca é traduzida duas vezes. Quando o inglês muda, só aquela frase aparece em inglês até ter uma nova tradução."
+ },
+ "377f415dafbf": {
+  "en": "Use it",
+  "t": "Usar a tradução"
+ },
+ "3b50aad9dd12": {
+  "en": "GitHub Pages",
+  "t": "GitHub Pages"
+ },
+ "3f42a45fbc21": {
+  "en": "A copy of the page for each language",
+  "t": "Uma cópia da página para cada idioma"
+ },
+ "4610fa592653": {
+  "en": "What the site remembers stays in the visitor’s own browser.",
+  "t": "O que o site lembra fica no navegador do próprio visitante."
+ },
+ "483d1d1a68ab": {
+  "en": "Vraki Wanderer · This website",
+  "t": "Vraki Wanderer · Este site"
+ },
+ "49c0dfde4d29": {
+  "en": "There is no server and no database. Whatever a page shows was built beforehand or is worked out in the browser.",
+  "t": "Não há servidor nem banco de dados. Tudo o que uma página mostra foi montado antes ou é calculado no navegador."
+ },
+ "5066a07ecc25": {
+  "en": "A page then opens at once in any language, and nothing that a visitor reads goes to a translation service.",
+  "t": "Assim, uma página abre na hora em qualquer idioma, e nada do que um visitante lê vai para um serviço de tradução."
+ },
+ "63a9683a91d6": {
+  "en": "From one English page to every language",
+  "t": "De uma página em inglês a todos os idiomas"
+ },
+ "7537b8ff0e3f": {
+  "en": "Leave it in English",
+  "t": "Deixar em inglês"
+ },
+ "9610eab0364e": {
+  "en": "Translations are written ahead of time",
+  "t": "As traduções são escritas com antecedência"
+ },
+ "9c9961994792": {
+  "en": "No cookies, no analytics and no ads",
+  "t": "Sem cookies, sem análises e sem anúncios"
+ },
+ "b67c194d9575": {
+  "en": "Plain files, a Markdown copy of each page, and a list of them for AI tools",
+  "t": "Arquivos simples, uma cópia em Markdown de cada página e uma lista delas para ferramentas de IA"
+ },
+ "bd33f6d4f40c": {
+  "en": "Astro and TypeScript",
+  "t": "Astro e TypeScript"
+ },
+ "cdfb6c888f8a": {
+  "en": "<code translate=\"no\">src/</code> and <code translate=\"no\">content/i18n/</code>",
+  "t": "<code translate=\"no\">src/</code> e <code translate=\"no\">content/i18n/</code>"
+ },
+ "ebbffbd4100d": {
+  "en": "Is there a translation?",
+  "t": "Existe uma tradução?"
+ },
+ "fd2ccead310d": {
+  "en": "<code translate=\"no\">npm run check</code>, <code translate=\"no\">npm run build</code> and <code translate=\"no\">npm run perf</code>",
+  "t": "<code translate=\"no\">npm run check</code>, <code translate=\"no\">npm run build</code> e <code translate=\"no\">npm run perf</code>"
+ }
+}

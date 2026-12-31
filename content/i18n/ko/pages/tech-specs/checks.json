@@ -1,0 +1,110 @@
+{
+ "0335e2de745a": {
+  "en": "<strong>The towns and the land:</strong> each town is raised, and so is the country around it. A check looks for houses in the water, for doors without a free side, and for places that one can’t walk to.",
+  "t": "<strong>도시와 땅:</strong> 모든 도시를 세우고, 그 둘레의 땅도 만듭니다. 물속에 있는 집, 비어 있는 면이 없는 문, 걸어서 갈 수 없는 곳이 있는지 찾아봅니다."
+ },
+ "04f132f276bf": {
+  "en": "A pull request",
+  "t": "풀 리퀘스트"
+ },
+ "06a213204f22": {
+  "en": "The checks need no browser",
+  "t": "확인에는 브라우저가 필요 없다"
+ },
+ "097230f60a70": {
+  "en": "<strong>No photo with a location</strong> can be merged, and neither can a key or a password.",
+  "t": "<strong>위치가 담긴 사진</strong>은 병합할 수 없습니다. 키나 비밀번호도 마찬가지입니다."
+ },
+ "097ed23ecede": {
+  "en": "What happens between a change and the live website.",
+  "t": "변경이 공개된 웹사이트가 되기까지 일어나는 일."
+ },
+ "0d2ff9e9baf6": {
+  "en": "The engine runs on the command line with the same code as on the website. So a machine without a screen can walk through every town.",
+  "t": "엔진은 웹사이트와 똑같은 코드로 명령줄에서도 돌아갑니다. 그래서 화면이 없는 컴퓨터도 모든 도시를 걸을 수 있습니다."
+ },
+ "12220cd987ab": {
+  "en": "The website is built",
+  "t": "웹사이트를 빌드한다"
+ },
+ "27f442e579c4": {
+  "en": "Vraki Wanderer · Checking and publishing",
+  "t": "Vraki Wanderer · 확인과 공개"
+ },
+ "2ed6f9ba6df0": {
+  "en": "From a change to the website",
+  "t": "변경에서 웹사이트까지"
+ },
+ "36f800782dd2": {
+  "en": "This website",
+  "t": "이 웹사이트"
+ },
+ "3e31d7ec81ab": {
+  "en": "GitHub Actions, on every pull request",
+  "t": "GitHub Actions, 모든 풀 리퀘스트마다"
+ },
+ "432590330f68": {
+  "en": "and the finished engine walks in it",
+  "t": "완성된 엔진이 그 안을 걷는다"
+ },
+ "602c96b70232": {
+  "en": "Checking and publishing",
+  "t": "확인과 공개"
+ },
+ "65459f9caf4c": {
+  "en": "Every town is raised and walked through",
+  "t": "모든 도시를 세우고 걸어 본다"
+ },
+ "6acdd2356f6d": {
+  "en": "The debug screen and the findings",
+  "t": "디버그 화면과 발견한 문제"
+ },
+ "714d96c1d9f7": {
+  "en": "The compiler then rules out a whole family of faults, and nobody has to look for them.",
+  "t": "그러면 컴파일러가 한 부류의 오류를 통째로 막아 주어, 아무도 그것을 찾아다닐 필요가 없습니다."
+ },
+ "880cc36851be": {
+  "en": "<strong>The website:</strong> the types are checked, every page is built in every language, and each page has a budget for what a visitor downloads.",
+  "t": "<strong>웹사이트:</strong> 타입을 확인하고, 모든 페이지를 모든 언어로 빌드합니다. 방문자가 내려받는 양에는 페이지마다 한도가 있습니다."
+ },
+ "a68ff2d77fbb": {
+  "en": "<code translate=\"no\">_site/</code>, which goes to GitHub Pages, and pictures of six towns for whoever reviews",
+  "t": "GitHub Pages로 가는 <code translate=\"no\">_site/</code>와, 검토하는 사람을 위한 도시 여섯 곳의 그림"
+ },
+ "a8633377a0fc": {
+  "en": "Unsafe Rust is forbidden",
+  "t": "unsafe Rust는 금지"
+ },
+ "c579377848d2": {
+  "en": "Merged and published",
+  "t": "병합하고 공개"
+ },
+ "e1cb049a8291": {
+  "en": "<strong>The engine:</strong> its layout, the strictest hints of the Rust compiler, and all its tests. The programs for the graphics card are compiled too.",
+  "t": "<strong>엔진:</strong> 코드 서식, Rust 컴파일러의 가장 엄격한 지적, 그리고 모든 테스트를 확인합니다. 그래픽 카드용 프로그램도 컴파일합니다."
+ },
+ "eeaeb0d7548a": {
+  "en": "Back to work",
+  "t": "다시 작업으로"
+ },
+ "f365474e5f0b": {
+  "en": "The repository",
+  "t": "저장소"
+ },
+ "f8db199dc4fc": {
+  "en": "Every change is a pull request",
+  "t": "모든 변경은 풀 리퀘스트로"
+ },
+ "fa00358ca5ca": {
+  "en": "All green, and Deovandski agrees?",
+  "t": "모두 통과했고, Deovandski도 동의하나요?"
+ },
+ "fcbc26470444": {
+  "en": "The tests of the engine",
+  "t": "엔진 테스트"
+ },
+ "ff570a0ebec6": {
+  "en": "Deovandski, 2026-12-27: “you should always do pull requests. I can override the pull requests but basically I use them for crosscheck”.",
+  "t": "Deovandski, 2026-12-27: “항상 풀 리퀘스트를 해야 한다. 내가 풀 리퀘스트를 무시하고 넘어갈 수도 있지만, 기본적으로는 교차 확인용으로 쓰고 있다.”"
+ }
+}

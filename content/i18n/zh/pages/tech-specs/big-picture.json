@@ -1,0 +1,142 @@
+{
+ "00b21dd80a27": {
+  "en": "Deovandski, 2026-12-27: “the whole idea of this is more for me to be able to test my technical prowess of architecting, show off skills, and be able to help fix issues.”",
+  "t": "Deovandski，2026-12-27：“这整件事更多是为了让我检验自己做架构的技术实力，展示技能，并且能帮忙解决问题。”"
+ },
+ "0b14a6cee446": {
+  "en": "No graphics library",
+  "t": "不用图形库"
+ },
+ "13598b5e337b": {
+  "en": "The walk",
+  "t": "漫步"
+ },
+ "220796a0db47": {
+  "en": "in Vraki Atlas",
+  "t": "在 Vraki Atlas 里"
+ },
+ "2eae06247aa5": {
+  "en": "with an engine in Rust",
+  "t": "用一个 Rust 写的引擎"
+ },
+ "3305087cffb2": {
+  "en": "Data flows one way: copied, checked, never run",
+  "t": "数据只朝一个方向流动：复制、检查，从不运行"
+ },
+ "385ef9cdcc1c": {
+  "en": "<code>town</code> turns them into a town, and <code>land</code> into the country between the towns. Neither knows a colour.",
+  "t": "<code>town</code> 把文件变成城镇，<code>land</code> 把文件变成城镇之间的原野。两者都不知道颜色。"
+ },
+ "38efd2acf825": {
+  "en": "Saved to: ",
+  "t": "保存到："
+ },
+ "39890dec6c23": {
+  "en": "The engine is a set of small Rust crates in one row, and none of them can see the ones after it. That order is what keeps the parts apart:",
+  "t": "引擎由一排小型 Rust crate 组成，每一个都看不到排在它后面的。正是这个顺序让各部分彼此分开："
+ },
+ "3df2d782e6a3": {
+  "en": "The daily copy",
+  "t": "每日复制"
+ },
+ "47635798b40a": {
+  "en": "plain files on GitHub Pages",
+  "t": "GitHub Pages 上的普通文件"
+ },
+ "4aaac0d71c75": {
+  "en": "The copy in this repository",
+  "t": "本仓库里的副本"
+ },
+ "52cc402d12e4": {
+  "en": "From a map to your screen",
+  "t": "从一张地图到你的屏幕"
+ },
+ "54425c3b81a3": {
+  "en": "<code>soft</code> and <code>web</code> paint: one on the processor, one on the graphics card.",
+  "t": "<code>soft</code> 和 <code>web</code> 负责作画：一个用处理器，一个用显卡。"
+ },
+ "5fe4a2f627ae": {
+  "en": "Your browser raises the town",
+  "t": "你的浏览器建起城镇"
+ },
+ "66964266c55b": {
+  "en": "The website",
+  "t": "网站"
+ },
+ "7547763bb94d": {
+  "en": "How a map that Deovandski draws becomes a town that one can walk through in a browser.",
+  "t": "Deovandski 画的一张地图，如何变成可以在浏览器里漫步的城镇。"
+ },
+ "7b0cff38e8bf": {
+  "en": "You walk through it",
+  "t": "你在其中漫步"
+ },
+ "8a98d314cbaa": {
+  "en": "The big picture",
+  "t": "全局概览"
+ },
+ "91599b5e51b1": {
+  "en": "<code>walk</code> moves a visitor and knows no pictures.",
+  "t": "<code>walk</code> 让访客移动，对画面一无所知。"
+ },
+ "93d2803c3513": {
+  "en": "An engine of its own, in Rust, on WebGL 2",
+  "t": "自己的引擎，用 Rust 写成，基于 WebGL 2"
+ },
+ "98fbd43542e6": {
+  "en": "The page around the picture is TypeScript. It has the words, the keys and the menus, because the engine has no words and knows no keys.",
+  "t": "画面周围的页面用 TypeScript 写成。文字、按键和菜单都在那里，因为引擎里没有文字，也不认识按键。"
+ },
+ "9f203e856a93": {
+  "en": "Deovandski changes a map",
+  "t": "Deovandski 修改一张地图"
+ },
+ "bad935a46700": {
+  "en": "Nothing outside this website",
+  "t": "不写入本网站以外的任何东西"
+ },
+ "c43dd67fcdb5": {
+  "en": "checks the files and opens a pull request",
+  "t": "检查文件，并打开一个拉取请求"
+ },
+ "c881f3666ebe": {
+  "en": "Vraki Wanderer · The big picture",
+  "t": "Vraki Wanderer · 全局概览"
+ },
+ "cb9f6c7154d8": {
+  "en": "<code>look</code> turns both into triangles and light and doesn’t know how they reach a screen.",
+  "t": "<code>look</code> 把两者变成三角形和光，但不知道它们如何到达屏幕。"
+ },
+ "cfad2cf0ad95": {
+  "en": "Facts about Vraki stay in Vraki Atlas",
+  "t": "关于弗拉基的事实都留在 Vraki Atlas"
+ },
+ "d2927ca336b5": {
+  "en": "The maps, models, people, weather and seasons of Vraki Atlas",
+  "t": "Vraki Atlas 的地图、模型、人物、天气和季节"
+ },
+ "e281e23e3970": {
+  "en": "<code>inspect</code> does all of it without a browser, for the checks.",
+  "t": "<code>inspect</code> 不用浏览器就能完成这一切，供检查使用。"
+ },
+ "e6dd79c28301": {
+  "en": "Every town is raised and walked through before a change is merged",
+  "t": "每次更改在合并之前，每座城镇都会建起来并走一遍"
+ },
+ "ebf3bb4305d5": {
+  "en": "<code>atlas</code> reads the files and knows nothing of metres or pictures.",
+  "t": "<code>atlas</code> 读取文件，对米数和画面一无所知。"
+ },
+ "f5101de43922": {
+  "en": "An engine of its own, in Rust",
+  "t": "用 Rust 写自己的引擎"
+ },
+ "f5783e83532f": {
+  "en": "Deovandski, 2026-12-30: “anything factual is stored on the Atlas, not on other places”.",
+  "t": "Deovandski，2026-12-30：“凡是事实都存放在 Atlas 上，而不是别的地方”。"
+ },
+ "fd2d0359047e": {
+  "en": "The usual one for Rust came to 711 KB zipped for browsers with WebGL 2, against 23 KB for calling WebGL 2 directly.",
+  "t": "Rust 常用的那个图形库，为支持 WebGL 2 的浏览器压缩后有 711 KB，而直接调用 WebGL 2 只要 23 KB。"
+ }
+}

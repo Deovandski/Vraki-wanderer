@@ -43,6 +43,10 @@
   "en": "Sends about 1850 KB when you press it.",
   "t": "按下后会传送约 1850 KB。"
  },
+ "5688abf39e89": {
+  "en": "Open it, or shut it",
+  "t": "打开它，或关上它"
+ },
  "573dd2c2ed95": {
   "en": "Mouse",
   "t": "鼠标"
@@ -74,6 +78,14 @@
  "747bcc37b96a": {
   "en": "Walk through Vraki",
   "t": "漫步弗拉基"
+ },
+ "7808c17fc12d": {
+  "en": "Open a door, or shut it",
+  "t": "打开一扇门，或关上它"
+ },
+ "7ace2505312e": {
+  "en": "Tap a door",
+  "t": "轻触一扇门"
  },
  "801c31f12382": {
   "en": "Menu <kbd class=\"with-keys\">Esc</kbd>",
@@ -114,6 +126,10 @@
  "b1e723223f72": {
   "en": "Down, on the Big Winga",
   "t": "下降（骑大温加时）"
+ },
+ "b2c7c0caa10a": {
+  "en": "U",
+  "t": "U"
  },
  "b9a0b9a60e28": {
   "en": "Look around: click the picture first",

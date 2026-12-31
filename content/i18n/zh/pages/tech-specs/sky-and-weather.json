@@ -1,0 +1,106 @@
+{
+ "096b74e5f3b4": {
+  "en": "The weather is the Atlas's, worked out again here",
+  "t": "天气以 Atlas 为准，在这里重新算出"
+ },
+ "0ad963a13d2e": {
+  "en": "The season, and the snow of the last five days",
+  "t": "季节，以及最近五天的雪"
+ },
+ "168ad84e3544": {
+  "en": "The weather of that day",
+  "t": "那一天的天气"
+ },
+ "31dd1a753ddf": {
+  "en": "Flashes can harm people with photosensitive epilepsy.",
+  "t": "闪光可能伤害患有光敏性癫痫的人。"
+ },
+ "3c8cc08bd6ce": {
+  "en": "A storm in Sanbi",
+  "t": "桑比的一场暴风雨"
+ },
+ "3f7d3153068c": {
+  "en": "Deovandski, 2026-12-26: “That way the weather is going to be the same for all games on all those days”.",
+  "t": "Deovandski，2026-12-26：“这样一来，在所有这些日子里，所有游戏的天气都会一样”。"
+ },
+ "4f2a16847e28": {
+  "en": "Deovandski, 2026-12-27: “the night color of the sky is not matching the actual moon color in the story”. The moon of Vraki is green.",
+  "t": "Deovandski，2026-12-27：“夜空的颜色和故事里月亮的真实颜色对不上”。弗拉基的月亮是绿色的。"
+ },
+ "533ebcaa81f7": {
+  "en": "Snow lies where the weather of the last days left it. Trees turn one kind after the other, so a wood changes tree by tree.",
+  "t": "雪留在最近几天的天气让它落下的地方。树木一种接一种地变色，所以树林是一棵树一棵树变的。"
+ },
+ "5df6ca23a1a7": {
+  "en": "Nights are green",
+  "t": "夜晚是绿色的"
+ },
+ "5ffda3c42c48": {
+  "en": "The sky is the Atlas's",
+  "t": "天空以 Atlas 为准"
+ },
+ "6aad7135f217": {
+  "en": "What the sky looks like right now",
+  "t": "此刻天空是什么样子"
+ },
+ "7bbecabd04cb": {
+  "en": "Vraki Wanderer · Sky, weather and seasons",
+  "t": "Vraki Wanderer · 天空、天气与季节"
+ },
+ "7f5d20fbf5dd": {
+  "en": "The Atlas’s worked examples: 400 for the weather and the wind, and 180 for the seasons",
+  "t": "Atlas 算好的示例：天气和风有 400 个，季节有 180 个"
+ },
+ "808723e82b69": {
+  "en": "The date decides the weather",
+  "t": "日期决定天气"
+ },
+ "84c324d2ffe2": {
+  "en": "The sun rises earlier in the east and later in the west, and a full moon makes a brighter night than none. In a storm the lamps are lit by day.",
+  "t": "太阳在东边升得早，在西边升得晚；有满月的夜晚比没有月亮时更亮。暴风雨时，白天也会点灯。"
+ },
+ "a194895cf12d": {
+  "en": "from the date alone",
+  "t": "只由日期决定"
+ },
+ "a4e953535c0f": {
+  "en": "Where the sun and the moon stand",
+  "t": "太阳和月亮在哪里"
+ },
+ "a88cf5c463b8": {
+  "en": "Storing the weather is what the Atlas avoids, and running the Atlas’s own code here would go against the one way that data flows. The examples prove that both give the same.",
+  "t": "存储天气正是 Atlas 要避免的，而在这里运行 Atlas 自己的代码，又会违背数据的单向流动。那些示例证明两者给出的结果相同。"
+ },
+ "af05f7b29e04": {
+  "en": "A day, an hour and a town",
+  "t": "一天、一个时辰和一座城镇"
+ },
+ "bd0200a6bd47": {
+  "en": "The steps are written again in Rust",
+  "t": "用 Rust 把这些步骤重写一遍"
+ },
+ "c49349e5ef95": {
+  "en": "The colours of light, haze and lamps",
+  "t": "光、雾霭和灯的颜色"
+ },
+ "d309d2c17233": {
+  "en": "Both painters use them",
+  "t": "两位画师都使用它们"
+ },
+ "d8dcab496cee": {
+  "en": "<code translate=\"no\">daylight/</code>, <code translate=\"no\">weather/</code> and <code translate=\"no\">seasons/</code> of the Atlas",
+  "t": "Atlas 的 <code translate=\"no\">daylight/</code>、<code translate=\"no\">weather/</code> 和 <code translate=\"no\">seasons/</code>"
+ },
+ "e5e3a3b81c57": {
+  "en": "There is no lightning",
+  "t": "没有闪电"
+ },
+ "ef41c9cac98a": {
+  "en": "The seasons are the Atlas's, with its days, its snow and its colours",
+  "t": "季节以 Atlas 为准，连同它的日期、雪和颜色"
+ },
+ "fd0b340481b5": {
+  "en": "A visit begins on the day of Vraki’s calendar beside today’s, in the year 1039 A.G. The watch in the corner is the Time Keeper of HusbandOutWorld.",
+  "t": "每次到访都从弗拉基历法中与今天对应的那一天开始，年份是 1039 A.G.。角落里的表是 HusbandOutWorld 的时计。"
+ }
+}

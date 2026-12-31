@@ -1,0 +1,110 @@
+{
+ "0335e2de745a": {
+  "en": "<strong>The towns and the land:</strong> each town is raised, and so is the country around it. A check looks for houses in the water, for doors without a free side, and for places that one can’t walk to.",
+  "t": "<strong>Las ciudades y el campo:</strong> se levanta cada ciudad, y también el campo que la rodea. Una comprobación busca casas en el agua, puertas sin un lado libre y lugares a los que no se puede llegar a pie."
+ },
+ "04f132f276bf": {
+  "en": "A pull request",
+  "t": "Una pull request"
+ },
+ "06a213204f22": {
+  "en": "The checks need no browser",
+  "t": "Las comprobaciones no necesitan navegador"
+ },
+ "097230f60a70": {
+  "en": "<strong>No photo with a location</strong> can be merged, and neither can a key or a password.",
+  "t": "<strong>Ninguna foto con ubicación</strong> puede entrar, y tampoco una clave ni una contraseña."
+ },
+ "097ed23ecede": {
+  "en": "What happens between a change and the live website.",
+  "t": "Qué pasa entre un cambio y el sitio web publicado."
+ },
+ "0d2ff9e9baf6": {
+  "en": "The engine runs on the command line with the same code as on the website. So a machine without a screen can walk through every town.",
+  "t": "El motor funciona en la línea de comandos con el mismo código que en el sitio web. Así, una máquina sin pantalla puede pasear por todas las ciudades."
+ },
+ "12220cd987ab": {
+  "en": "The website is built",
+  "t": "Se construye el sitio web"
+ },
+ "27f442e579c4": {
+  "en": "Vraki Wanderer · Checking and publishing",
+  "t": "Vraki Wanderer · Comprobar y publicar"
+ },
+ "2ed6f9ba6df0": {
+  "en": "From a change to the website",
+  "t": "De un cambio al sitio web"
+ },
+ "36f800782dd2": {
+  "en": "This website",
+  "t": "Este sitio web"
+ },
+ "3e31d7ec81ab": {
+  "en": "GitHub Actions, on every pull request",
+  "t": "GitHub Actions, en cada pull request"
+ },
+ "432590330f68": {
+  "en": "and the finished engine walks in it",
+  "t": "y el motor terminado pasea por él"
+ },
+ "602c96b70232": {
+  "en": "Checking and publishing",
+  "t": "Comprobar y publicar"
+ },
+ "65459f9caf4c": {
+  "en": "Every town is raised and walked through",
+  "t": "Se levantan todas las ciudades y se pasea por ellas"
+ },
+ "6acdd2356f6d": {
+  "en": "The debug screen and the findings",
+  "t": "La pantalla de depuración y los hallazgos"
+ },
+ "714d96c1d9f7": {
+  "en": "The compiler then rules out a whole family of faults, and nobody has to look for them.",
+  "t": "Así el compilador descarta toda una familia de fallos, y nadie tiene que buscarlos."
+ },
+ "880cc36851be": {
+  "en": "<strong>The website:</strong> the types are checked, every page is built in every language, and each page has a budget for what a visitor downloads.",
+  "t": "<strong>El sitio web:</strong> se comprueban los tipos, se construye cada página en todos los idiomas, y cada página tiene un límite para lo que descarga quien la visita."
+ },
+ "a68ff2d77fbb": {
+  "en": "<code translate=\"no\">_site/</code>, which goes to GitHub Pages, and pictures of six towns for whoever reviews",
+  "t": "<code translate=\"no\">_site/</code>, que va a GitHub Pages, e imágenes de seis ciudades para quien revise"
+ },
+ "a8633377a0fc": {
+  "en": "Unsafe Rust is forbidden",
+  "t": "El Rust inseguro está prohibido"
+ },
+ "c579377848d2": {
+  "en": "Merged and published",
+  "t": "Aceptado y publicado"
+ },
+ "e1cb049a8291": {
+  "en": "<strong>The engine:</strong> its layout, the strictest hints of the Rust compiler, and all its tests. The programs for the graphics card are compiled too.",
+  "t": "<strong>El motor:</strong> su formato, los avisos más estrictos del compilador de Rust y todas sus pruebas. También se compilan los programas para la tarjeta gráfica."
+ },
+ "eeaeb0d7548a": {
+  "en": "Back to work",
+  "t": "De vuelta al trabajo"
+ },
+ "f365474e5f0b": {
+  "en": "The repository",
+  "t": "El repositorio"
+ },
+ "f8db199dc4fc": {
+  "en": "Every change is a pull request",
+  "t": "Cada cambio es una pull request"
+ },
+ "fa00358ca5ca": {
+  "en": "All green, and Deovandski agrees?",
+  "t": "¿Todo en verde y Deovandski está de acuerdo?"
+ },
+ "fcbc26470444": {
+  "en": "The tests of the engine",
+  "t": "Las pruebas del motor"
+ },
+ "ff570a0ebec6": {
+  "en": "Deovandski, 2026-12-27: “you should always do pull requests. I can override the pull requests but basically I use them for crosscheck”.",
+  "t": "Deovandski, 2026-12-27: «siempre deberías hacer pull requests. Puedo saltarme las pull requests, pero básicamente las uso para contrastar»."
+ }
+}

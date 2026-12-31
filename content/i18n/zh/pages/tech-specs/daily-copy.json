@@ -1,0 +1,110 @@
+{
+ "00297bcf162a": {
+  "en": "Files are read, and scripts are left alone. So a change in one repository can’t do anything in another.",
+  "t": "只读取文件，不碰脚本。所以一个仓库里的更改，不会在另一个仓库里做出任何事。"
+ },
+ "01ebeb448ce8": {
+  "en": "<code>docs/PIPELINE.md</code> lists what is still only in this engine, so that it can move to the Atlas.",
+  "t": "<code>docs/PIPELINE.md</code> 列出了哪些东西还只存在于这个引擎里，好让它们搬到 Atlas 去。"
+ },
+ "0b049b53465f": {
+  "en": "Nothing to do",
+  "t": "无事可做"
+ },
+ "15ce1ae44a41": {
+  "en": "What the engine doesn’t know in a file, it leaves out, and the pull request says so. A file that it can’t understand at all is refused by name, with its line.",
+  "t": "文件里引擎不认识的内容，它会略过，并在拉取请求里说明。完全读不懂的文件会被拒收，并指出文件名和出错的那一行。"
+ },
+ "25d3c7e39ddd": {
+  "en": "Can the engine read them all?",
+  "t": "引擎全都读得懂吗？"
+ },
+ "2995582a86cb": {
+  "en": "Vraki Wanderer · The daily copy",
+  "t": "Vraki Wanderer · 每日复制"
+ },
+ "2b7e51f2bb3c": {
+  "en": "Stop, and say which file",
+  "t": "停下，并说明是哪个文件"
+ },
+ "2c45aaac25d3": {
+  "en": "Worked out afterwards",
+  "t": "事后推断"
+ },
+ "2e0c3d0176ae": {
+  "en": "Every night at 3:39 AM in Chicago",
+  "t": "每晚芝加哥时间凌晨 3:39"
+ },
+ "415c630cff00": {
+  "en": "Nothing of the Atlas is ever run here",
+  "t": "这里从不运行 Atlas 的任何东西"
+ },
+ "515c18e77fa1": {
+  "en": "Did anything change?",
+  "t": "有什么变化吗？"
+ },
+ "5c8e261f4842": {
+  "en": "Raising a town",
+  "t": "建起一座城镇"
+ },
+ "5f5211112276": {
+  "en": "Read every file with the engine’s own reader",
+  "t": "用引擎自己的读取器读每个文件"
+ },
+ "66480e7334d0": {
+  "en": "Fetch Vraki Atlas",
+  "t": "获取 Vraki Atlas"
+ },
+ "6a8c29afa915": {
+  "en": "Deovandski, 2026-12-27: “this 3D render does not get in the way of the pipeline, but more like it's just another way to see the world”. A broken walk can’t hold up the Atlas or a game, because none of them reads anything from here.",
+  "t": "Deovandski，2026-12-27：“这个 3D 渲染不会妨碍整条流水线，它更像是看这个世界的另一种方式”。漫步就算坏了，也拖累不了 Atlas 或任何一款游戏，因为它们都不从这里读取任何东西。"
+ },
+ "6b6eeeb933e9": {
+  "en": "They all take the same version of the world.",
+  "t": "它们拿到的都是同一个版本的世界。"
+ },
+ "846a7c94ff6f": {
+  "en": "How the newest maps get here every night, and what happens when one of them is broken.",
+  "t": "最新的地图每晚如何来到这里，以及其中一张坏掉时会怎样。"
+ },
+ "85edac40e15b": {
+  "en": "Deovandski merges it, and the website follows",
+  "t": "Deovandski 合并它，网站随之更新"
+ },
+ "91cb1a09a2ac": {
+  "en": "The engine’s own reader, then every check that a pull request gets",
+  "t": "先用引擎自己的读取器，再做拉取请求都要过的每一项检查"
+ },
+ "98ccf501d55e": {
+  "en": "The copy is never edited here. A wrong fact is changed in Vraki Atlas, and the next copy brings it.",
+  "t": "副本从不在这里编辑。错误的事实要在 Vraki Atlas 里改，下一次复制就会把它带过来。"
+ },
+ "b2edf7f85736": {
+  "en": "Copy them",
+  "t": "复制它们"
+ },
+ "c2a4d35921de": {
+  "en": "Every repository copies at the same minute",
+  "t": "每个仓库都在同一分钟复制"
+ },
+ "cca171d85f22": {
+  "en": "<code translate=\"no\">atlas/</code>, with the commit that it came from, and one pull request",
+  "t": "<code translate=\"no\">atlas/</code>，附上它来自哪个提交，再加一个拉取请求"
+ },
+ "d07e84e69d81": {
+  "en": "The files of Vraki Atlas that the engine knows by name",
+  "t": "Vraki Atlas 中引擎叫得出名字的那些文件"
+ },
+ "d34ca58336f7": {
+  "en": "Data flows one way",
+  "t": "数据只朝一个方向流动"
+ },
+ "e826a4a1c92c": {
+  "en": "the website stays as it was",
+  "t": "网站保持原样"
+ },
+ "ed8af0c56945": {
+  "en": "One pull request",
+  "t": "一个拉取请求"
+ }
+}

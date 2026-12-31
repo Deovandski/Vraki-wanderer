@@ -1,0 +1,90 @@
+{
+ "16d3169e4977": {
+  "en": "The language, the text size, a few choices of the walk, and the pages that were visited, for when there is no connection",
+  "t": "Bahasa, ukuran teks, beberapa pilihan jalan-jalan, dan halaman yang pernah dikunjungi, untuk saat tidak ada koneksi"
+ },
+ "20b0f7844191": {
+  "en": "The walk is a page like any other. Its engine is fetched only when that page opens, so the rest of the website stays light.",
+  "t": "Jalan-jalan adalah halaman seperti yang lain. Mesinnya baru diambil saat halaman itu dibuka, jadi bagian lain situs web tetap ringan."
+ },
+ "246ea1f9a90a": {
+  "en": "A page in English",
+  "t": "Halaman bahasa Inggris"
+ },
+ "2573cc19b2d5": {
+  "en": "The type check finds a mistake before a page breaks. The whole discussion is in <code translate=\"no\">docs/ARCHITECTURE.md</code>.",
+  "t": "Pemeriksaan tipe menemukan kesalahan sebelum sebuah halaman rusak. Pembahasan lengkapnya ada di <code translate=\"no\">docs/ARCHITECTURE.md</code>."
+ },
+ "2bc966fe99d1": {
+  "en": "Cut into sentences and headings",
+  "t": "Dipotong menjadi kalimat dan judul"
+ },
+ "2f938f46cdb7": {
+  "en": "A sentence that doesn’t change is never translated twice. When the English changes, only that sentence shows in English until it has a new translation.",
+  "t": "Kalimat yang tidak berubah tidak pernah diterjemahkan dua kali. Kalau bahasa Inggrisnya berubah, hanya kalimat itu yang tampil dalam bahasa Inggris sampai ada terjemahan barunya."
+ },
+ "377f415dafbf": {
+  "en": "Use it",
+  "t": "Pakai itu"
+ },
+ "3b50aad9dd12": {
+  "en": "GitHub Pages",
+  "t": "GitHub Pages"
+ },
+ "3f42a45fbc21": {
+  "en": "A copy of the page for each language",
+  "t": "Satu salinan halaman untuk setiap bahasa"
+ },
+ "4610fa592653": {
+  "en": "What the site remembers stays in the visitor’s own browser.",
+  "t": "Apa yang diingat situs ini tetap berada di peramban pengunjung sendiri."
+ },
+ "483d1d1a68ab": {
+  "en": "Vraki Wanderer · This website",
+  "t": "Vraki Wanderer · Situs web ini"
+ },
+ "49c0dfde4d29": {
+  "en": "There is no server and no database. Whatever a page shows was built beforehand or is worked out in the browser.",
+  "t": "Tidak ada server dan tidak ada basis data. Apa pun yang ditampilkan sebuah halaman sudah dibuat sebelumnya atau dihitung di peramban."
+ },
+ "5066a07ecc25": {
+  "en": "A page then opens at once in any language, and nothing that a visitor reads goes to a translation service.",
+  "t": "Dengan begitu halaman langsung terbuka dalam bahasa apa pun, dan tidak ada yang dibaca pengunjung yang dikirim ke layanan terjemahan."
+ },
+ "63a9683a91d6": {
+  "en": "From one English page to every language",
+  "t": "Dari satu halaman bahasa Inggris ke semua bahasa"
+ },
+ "7537b8ff0e3f": {
+  "en": "Leave it in English",
+  "t": "Biarkan dalam bahasa Inggris"
+ },
+ "9610eab0364e": {
+  "en": "Translations are written ahead of time",
+  "t": "Terjemahan ditulis lebih dulu"
+ },
+ "9c9961994792": {
+  "en": "No cookies, no analytics and no ads",
+  "t": "Tanpa kuki, tanpa analitik, dan tanpa iklan"
+ },
+ "b67c194d9575": {
+  "en": "Plain files, a Markdown copy of each page, and a list of them for AI tools",
+  "t": "Berkas statis, salinan Markdown setiap halaman, dan daftarnya untuk alat AI"
+ },
+ "bd33f6d4f40c": {
+  "en": "Astro and TypeScript",
+  "t": "Astro dan TypeScript"
+ },
+ "cdfb6c888f8a": {
+  "en": "<code translate=\"no\">src/</code> and <code translate=\"no\">content/i18n/</code>",
+  "t": "<code translate=\"no\">src/</code> dan <code translate=\"no\">content/i18n/</code>"
+ },
+ "ebbffbd4100d": {
+  "en": "Is there a translation?",
+  "t": "Apakah ada terjemahannya?"
+ },
+ "fd2ccead310d": {
+  "en": "<code translate=\"no\">npm run check</code>, <code translate=\"no\">npm run build</code> and <code translate=\"no\">npm run perf</code>",
+  "t": "<code translate=\"no\">npm run check</code>, <code translate=\"no\">npm run build</code>, dan <code translate=\"no\">npm run perf</code>"
+ }
+}

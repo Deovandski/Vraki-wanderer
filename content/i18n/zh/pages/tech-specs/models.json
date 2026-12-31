@@ -1,0 +1,106 @@
+{
+ "06f00f5c6cb2": {
+  "en": "Vraki Wanderer · The Atlas’s models",
+  "t": "Vraki Wanderer · Atlas 的模型"
+ },
+ "145ddda80ab3": {
+  "en": "A person is a model with joints. The engine bends its hips, knees, shoulders and elbows, and the feet decide how high the body is, so nobody sinks into the street.",
+  "t": "人物是带关节的模型。引擎弯曲髋部、膝盖、肩膀和手肘，再由双脚决定身体有多高，所以谁也不会陷进街道里。"
+ },
+ "290503835f3d": {
+  "en": "Colours sit on the corners of a model",
+  "t": "颜色放在模型的各个角上"
+ },
+ "2d3e177824ec": {
+  "en": "How one model is shown",
+  "t": "一个模型如何显示出来"
+ },
+ "323abdcfb1d4": {
+  "en": "A model of the Atlas",
+  "t": "Atlas 的一个模型"
+ },
+ "3b47e1054854": {
+  "en": "Packed for the website",
+  "t": "为网站打包"
+ },
+ "49b2cf9ade90": {
+  "en": "Far",
+  "t": "远"
+ },
+ "5853766f797a": {
+  "en": "cut from the model itself",
+  "t": "直接从模型切出来"
+ },
+ "58af05c812cf": {
+  "en": "A model of the Atlas comes before anything this engine would build",
+  "t": "Atlas 的模型优先于本引擎自己造的任何东西"
+ },
+ "65954ecd9474": {
+  "en": "plain colours, no textures",
+  "t": "只有纯色，没有贴图"
+ },
+ "70f71bf8cb3c": {
+  "en": "Its light version",
+  "t": "它的轻量版本"
+ },
+ "78d1efe042f7": {
+  "en": "The rooms of Sanbi Castle and its three towers come from there too, with their walls, windows, doors and every piece of furniture. What the Atlas has no model of yet is drawn by this engine, in the size that the Atlas gives.",
+  "t": "桑比城堡的房间和它的三座塔楼也来自那里，连同墙壁、窗户、门和每一件家具。Atlas 还没有模型的东西，由本引擎按照 Atlas 给出的尺寸来画。"
+ },
+ "7997146b871c": {
+  "en": "<code translate=\"no\">models/made/</code> and <code translate=\"no\">models/places/</code> of the Atlas",
+  "t": "Atlas 的 <code translate=\"no\">models/made/</code> 和 <code translate=\"no\">models/places/</code>"
+ },
+ "89d7e525a91b": {
+  "en": "The daily copy refuses a model that needs more than plain colours",
+  "t": "如果一个模型除了纯色还需要别的，每日复制就会拒收"
+ },
+ "a8d4b8fbae2f": {
+  "en": "Painted with the town",
+  "t": "和城镇一起画出来"
+ },
+ "bd9add876187": {
+  "en": "Far models are made from the near ones",
+  "t": "远处的模型由近处的模型生成"
+ },
+ "bdede33e34c8": {
+  "en": "Deovandski, 2026-12-30: “we should allow 3D models or something of the sort for a better pipeline structure”.",
+  "t": "Deovandski，2026-12-30：“我们应该允许使用 3D 模型之类的东西，让流水线的结构更好”。"
+ },
+ "c1d923c0c1e1": {
+  "en": "A model has more colours than there is room for among the engine’s textures.",
+  "t": "一个模型的颜色很多，引擎的贴图里放不下。"
+ },
+ "c4fcc88e213f": {
+  "en": "The whole model",
+  "t": "完整的模型"
+ },
+ "c7a5ba000789": {
+  "en": "A new model then needs nothing by hand, and a street with hundreds of lamps still paints fast.",
+  "t": "这样，新模型不需要任何手工处理，有几百盏灯的街道也画得很快。"
+ },
+ "dd011a3eb44b": {
+  "en": "How far away is it?",
+  "t": "它有多远？"
+ },
+ "dff3ff082161": {
+  "en": "The Atlas says where a thing stands, which way it looks and what one bumps into. The engine only reads that.",
+  "t": "一样东西立在哪里、朝向哪边、哪里会碰到人，都由 Atlas 说了算。引擎只是读取这些。"
+ },
+ "e5d853e246fc": {
+  "en": "a town fetches only the ones it needs",
+  "t": "城镇只获取它需要的那些"
+ },
+ "ec42b1898270": {
+  "en": "A few blocks",
+  "t": "几个方块"
+ },
+ "fcc451567343": {
+  "en": "Near",
+  "t": "近"
+ },
+ "ff9e40754248": {
+  "en": "Farther",
+  "t": "较远"
+ }
+}

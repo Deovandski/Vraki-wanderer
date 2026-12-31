@@ -1,0 +1,90 @@
+{
+ "17e6a605cfb7": {
+  "en": "Somebody in the crowd",
+  "t": "Một người trong đám đông"
+ },
+ "1964aa3f323a": {
+  "en": "The town and the time",
+  "t": "Thành phố và thời gian"
+ },
+ "1f55bd940e62": {
+  "en": "Everybody has a name",
+  "t": "Ai cũng có một cái tên"
+ },
+ "205186a5816f": {
+  "en": "Deovandski, 2026-12-30: “Allow the player to see those names and click to interact to see their profile.”",
+  "t": "Deovandski, 2026-12-30: “Cho người chơi thấy những cái tên đó và nhấp để tương tác, xem hồ sơ của họ.”"
+ },
+ "20e3507c9ef0": {
+  "en": "Spoilers are closed at first",
+  "t": "Phần tiết lộ cốt truyện ban đầu được đóng"
+ },
+ "21996df2c6b2": {
+  "en": "Their name, and a profile to open",
+  "t": "Tên của họ, và một hồ sơ để mở"
+ },
+ "2d595ed623df": {
+  "en": "Who is in the street right now",
+  "t": "Ai đang ở trên phố ngay lúc này"
+ },
+ "30afdc0f9a35": {
+  "en": "Names, and a profile on a click",
+  "t": "Tên, và hồ sơ khi nhấp vào"
+ },
+ "312df6edfc37": {
+  "en": "their race, their clothes, their guards",
+  "t": "chủng tộc, trang phục, lính gác"
+ },
+ "547a3c615485": {
+  "en": "<code translate=\"no\">models/made/folk.json</code>, <code translate=\"no\">models/made/roster.json</code> and <code translate=\"no\">people/profiles/</code> of the Atlas",
+  "t": "<code translate=\"no\">models/made/folk.json</code>, <code translate=\"no\">models/made/roster.json</code> và <code translate=\"no\">people/profiles/</code> của Atlas"
+ },
+ "64c3ac8e45a2": {
+  "en": "The people of the World Lore stand where the Atlas has them, at the hours that it gives. The king of Sanbi is in his office by day and in his living room in the evening.",
+  "t": "Những người trong Thế giới quan đứng ở nơi Atlas đặt họ, vào những giờ Atlas ghi. Ban ngày vua Sanbi ở trong văn phòng, buổi tối thì ở phòng khách của mình."
+ },
+ "7128735a1752": {
+  "en": "Vraki Wanderer · People and their profiles",
+  "t": "Vraki Wanderer · Con người và hồ sơ của họ"
+ },
+ "7450fb61a68f": {
+  "en": "Is it somebody from the World Lore?",
+  "t": "Đó có phải người trong Thế giới quan không?"
+ },
+ "7a9f26aea907": {
+  "en": "The name and the time say where they are",
+  "t": "Tên và thời gian cho biết họ đang ở đâu"
+ },
+ "969274a44dd7": {
+  "en": "Tests that meet people at their hours, and one that keeps what isn’t published out",
+  "t": "Các bài kiểm thử gặp từng người vào giờ của họ, và một bài giữ lại những gì chưa xuất bản"
+ },
+ "9c4a08fe9dd6": {
+  "en": "The profiles are the words of HusbandOutWorld, in every language that it has. What isn’t published yet is left out before the files come here.",
+  "t": "Các hồ sơ là lời văn của HusbandOutWorld, bằng mọi ngôn ngữ mà trang đó có. Những gì chưa xuất bản đều được bỏ ra trước khi các tệp đến đây."
+ },
+ "a263785a4a8f": {
+  "en": "Few people are out at night. Guards walk in groups, and each place has its own: the cities without guards of their own have those of Forway.",
+  "t": "Ban đêm có ít người ra ngoài. Lính gác đi theo nhóm, và mỗi nơi có lính gác riêng: thành phố nào không có thì dùng lính gác của Forway."
+ },
+ "aecc285547ad": {
+  "en": "their street and a number",
+  "t": "con phố của họ và một con số"
+ },
+ "c849d3214123": {
+  "en": "What happens in the novels stays shut until somebody opens it.",
+  "t": "Những gì xảy ra trong tiểu thuyết vẫn đóng cho đến khi có người mở ra."
+ },
+ "cb28d08f8167": {
+  "en": "The same second always finds the same people in the same places, and an empty street costs nothing.",
+  "t": "Cùng một giây thì luôn gặp cùng những người ở cùng những chỗ, và một con phố vắng không tốn gì cả."
+ },
+ "df44ffc88309": {
+  "en": "The Atlas says who lives here",
+  "t": "Atlas cho biết ai sống ở đây"
+ },
+ "f295775fef69": {
+  "en": "Nobody is stored",
+  "t": "Không ai được lưu lại"
+ }
+}

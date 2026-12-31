@@ -126,11 +126,15 @@ One walks or flies out of a town, over the land and into the next one: [decision
 - **Rivers** (`rivers.rs`) are where the Atlas has the lane of a boat and its scenery has dry ground. They are as low as the sea, with a valley around them.
 - **Rides** ([decision 18](decisions/18-one-ride-over-land-and-water.md)) are in `trips.rs`: `Land::stations` has where a Shared Wagon waits, `Land::moor` the boats at the docks, and `Land::trips` every place that one can ride to from there. A `Trip` is one line over roads and lanes. `web/src/rides.rs` moves whoever sits on it, and `look/src/rides.rs` paints the wagon and the boat.
 
+- **Whom one meets** ([decision 20](decisions/20-the-atlass-dice-say-who-is-on-the-road.md)) is in `travellers.rs`. `Land::going` throws the Atlas's own dice for a day and gives everybody who is under way, and `Land::seen` says where one of them is at a moment. Traders go by wagon and by boat, and groups of guards patrol on foot. `web/src/company.rs` keeps those who are near: nobody comes or goes before one's eyes, and nobody jumps when a circle makes it a day later. A ride goes around whoever is slower, once nobody comes the other way.
+
 ![A Shared Wagon before Forway, the road from its roof, two Shared Boats at Deltacross, and the river from one of them](pictures/rides.png)
+
+![A trader's wagon on the road, a patrol of Freeish, a camp beside a Shared Wagon in the evening, and a patrol of Forway](pictures/travellers.png)
 
 ![A signpost and its campfire, a road inn, a bridge, and the fires of the next Sunpathing Towers by night](pictures/on-the-road.png)
 
-`inspect/src/out.rs` holds all of this to the whole of the Atlas: no town lies on another, there is no step between two pieces or between a town and the land, all water is level, every road goes on where a town ends, one walks out of every gate and every road from end to end, nothing stands on one, none is steep, and every ride keeps to a road or to water.
+`inspect/src/out.rs` holds all of this to the whole of the Atlas: no town lies on another, there is no step between two pieces or between a town and the land, all water is level, every road goes on where a town ends, one walks out of every gate and every road from end to end, nothing stands on one, none is steep, every ride keeps to a road or to water, nobody on the road jumps, and every patrol is in a zone where the Atlas has it.
 
 To see it without a browser: `inspect land atlas map.png` draws all of it from above, and `inspect land atlas map.png 66000 27000 14000` 14 km around a spot. With `OUTLINE=public/world/land.json`, `inspect picture` paints the land around a town, also from a spot far outside of it. `FAR=1260` sees as far as a graphics card does.
 

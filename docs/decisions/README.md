@@ -23,3 +23,4 @@ One file for each choice that shapes the engine: what was asked, what was weighe
 | [17](17-what-stands-on-the-road.md) | What stands on the road goes by the Atlas's circles | Deovandski |
 | [18](18-one-ride-over-land-and-water.md) | One ride goes over land and water | Deovandski |
 | [19](19-what-one-hears.md) | The engine says what one hears, and most sounds are made in code | Claude |
+| [20](20-the-atlass-dice-say-who-is-on-the-road.md) | The Atlas's dice say who is on the road | Claude |

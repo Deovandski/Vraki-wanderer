@@ -2,6 +2,7 @@
 //! frame. The page owns the keys, the thumbs and the words; everything about the world is in here.
 
 mod coming;
+mod company;
 mod debug;
 mod gl;
 mod heard;
@@ -61,6 +62,7 @@ pub struct Wanderer {
     /// On a wagon or a boat of the kingdom.
     drive: Option<rides::Drive>,
     shores: rides::Shores,
+    company: company::Company,
     /// How high everything is, for whoever flies over it.
     roofs: Roofs,
     clock: Clock,
@@ -190,6 +192,7 @@ impl Wanderer {
             ride: None,
             drive: None,
             shores: rides::Shores::default(),
+            company: company::Company::default(),
             roofs: Roofs::default(),
             clock: Clock::default(),
             textures: textures(),
@@ -525,6 +528,7 @@ impl Wanderer {
         let steed = me.ridden.and_then(|_| self.steed());
         let coach = self.coach();
         let boats = self.boats();
+        let others = self.others();
         let from = self.sees_from();
         let today = self.date().floor() as i64;
         let date = self.heavens.calendar.date(self.date());
@@ -572,6 +576,9 @@ impl Wanderer {
                 street.zip_line(line, &riders, camera.eye, camera.far);
             }
             scene.rising(street, &camera, air.wind, self.lived);
+            for other in &others {
+                other.paint(street, &see);
+            }
             for coach in coach.iter().chain(&boats) {
                 street.coach(coach);
             }

@@ -12,6 +12,7 @@ mod faces;
 mod folk;
 mod houses;
 mod layout;
+mod life;
 mod looks;
 mod models;
 mod roads;
@@ -34,6 +35,7 @@ pub use folk::{
 };
 pub use houses::{Habits, Houses, Where};
 pub use layout::{Exit, Frame, Layout, Origin, Part, Roads, Shape, Space, Spot, Surface, Told};
+pub use life::{Life, Trader, dice};
 pub use looks::{Look, Looks, Quarters};
 pub use models::{
     Below, Body, Corner, Gap, Index, Light, Listed, Model, Opening, Pattern, Placed, Row, Rows,

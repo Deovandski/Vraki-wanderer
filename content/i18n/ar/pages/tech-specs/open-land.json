@@ -3,6 +3,10 @@
   "en": "Some boats of the Atlas go where its map shows dry ground. The walk has a river there.",
   "t": "تمرّ بعض قوارب الأطلس حيث تُظهر خريطته أرضًا يابسة. وفي هذه الجولة نهر هناك."
  },
+ "046668973a02": {
+  "en": "The Atlas's dice say who is on the road",
+  "t": "نرد الأطلس يحدد من على الطريق"
+ },
  "0643a9af15cc": {
   "en": "Somebody leaves a town",
   "t": "شخص يغادر مدينة"
@@ -19,6 +23,14 @@
   "en": "Fork-point, with a road out of town",
   "t": "فورك بوينت، حيث يخرج طريق من المدينة"
  },
+ "33ea985d9a31": {
+  "en": "A test over the whole map: no step between two pieces, all water level, a way out of every gate, every road open from end to end and none of them steep, every ride on a road or on water, and nobody who jumps",
+  "t": "اختبار على الخريطة كلها: لا درجة بين قطعتين، وكل الماء مستوٍ، ومخرج من كل بوابة، وكل طريق سالك من أوله إلى آخره وليس فيه انحدار شديد، وكل رحلة على طريق أو على ماء، ولا أحد يقفز من مكان إلى آخر"
+ },
+ "3ca30b3a29d9": {
+  "en": "Traders are on the way with their wagons and boats, and guards patrol the roads. The walk throws the same dice as the Atlas, so they are the same traders on the same days as on its map.",
+  "t": "التجار في الطريق بعرباتهم وقواربهم، والحراس يجوبون الطرق. ترمي هذه الجولة النرد نفسه الذي يرميه الأطلس، فهم التجار أنفسهم في الأيام نفسها كما على خريطته."
+ },
  "414b3ff2b601": {
   "en": "An open world",
   "t": "عالم مفتوح"
@@ -30,10 +42,6 @@
  "54cc5ac285b0": {
   "en": "One large file of the land would be tens of megabytes. A piece takes about a thousandth of a second, so it can be made when somebody comes near and forgotten afterwards.",
   "t": "ملف واحد كبير للأرض سيبلغ عشرات الميغابايت. أما القطعة فتستغرق نحو جزء من ألف من الثانية، فيمكن صنعها حين يقترب أحد ونسيانها بعد ذلك."
- },
- "573bd0479746": {
-  "en": "A test over the whole map: no step between two pieces, all water level, a way out of every gate, every road open from end to end and none of them steep, and every ride on a road or on water",
-  "t": "اختبار على الخريطة كلها: لا درجة بين قطعتين، وكل الماء مستوٍ، ومخرج من كل بوابة، وكل طريق سالك من أوله إلى آخره وليس فيه انحدار شديد، وكل رحلة على طريق أو على ماء"
  },
  "582fed7c3e37": {
   "en": "a little in every picture",

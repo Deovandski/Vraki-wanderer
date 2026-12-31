@@ -3,6 +3,10 @@
   "en": "Some boats of the Atlas go where its map shows dry ground. The walk has a river there.",
   "t": "Beberapa perahu di Atlas melintas di tempat yang pada petanya berupa tanah kering. Di sana ada sungai dalam jelajah ini."
  },
+ "046668973a02": {
+  "en": "The Atlas's dice say who is on the road",
+  "t": "Dadu Atlas menentukan siapa yang ada di jalan"
+ },
  "0643a9af15cc": {
   "en": "Somebody leaves a town",
   "t": "Seseorang meninggalkan kota"
@@ -19,6 +23,14 @@
   "en": "Fork-point, with a road out of town",
   "t": "Fork-point, dengan jalan ke luar kota"
  },
+ "33ea985d9a31": {
+  "en": "A test over the whole map: no step between two pieces, all water level, a way out of every gate, every road open from end to end and none of them steep, every ride on a road or on water, and nobody who jumps",
+  "t": "Pengujian atas seluruh peta: tidak ada undakan di antara dua potong daratan, semua permukaan air rata, ada jalan keluar dari setiap gerbang, setiap jalan bisa dilalui dari ujung ke ujung dan tidak ada yang curam, dan setiap perjalanan lewat jalan atau air, serta tidak ada yang melompat"
+ },
+ "3ca30b3a29d9": {
+  "en": "Traders are on the way with their wagons and boats, and guards patrol the roads. The walk throws the same dice as the Atlas, so they are the same traders on the same days as on its map.",
+  "t": "Para pedagang bepergian dengan kereta dan perahu mereka, dan para penjaga berpatroli di jalan. Jelajah ini melempar dadu yang sama dengan Atlas, jadi pedagangnya sama pada hari yang sama seperti di petanya."
+ },
  "414b3ff2b601": {
   "en": "An open world",
   "t": "Dunia terbuka"
@@ -30,10 +42,6 @@
  "54cc5ac285b0": {
   "en": "One large file of the land would be tens of megabytes. A piece takes about a thousandth of a second, so it can be made when somebody comes near and forgotten afterwards.",
   "t": "Satu berkas besar berisi seluruh daratan akan mencapai puluhan megabita. Satu potong hanya butuh sekitar seperseribu detik, jadi bisa dibuat saat seseorang mendekat dan dilupakan setelahnya."
- },
- "573bd0479746": {
-  "en": "A test over the whole map: no step between two pieces, all water level, a way out of every gate, every road open from end to end and none of them steep, and every ride on a road or on water",
-  "t": "Pengujian atas seluruh peta: tidak ada undakan di antara dua potong daratan, semua permukaan air rata, ada jalan keluar dari setiap gerbang, setiap jalan bisa dilalui dari ujung ke ujung dan tidak ada yang curam, dan setiap perjalanan lewat jalan atau air"
  },
  "582fed7c3e37": {
   "en": "a little in every picture",

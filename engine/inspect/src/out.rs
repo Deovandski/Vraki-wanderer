@@ -639,3 +639,87 @@ fn an_outline_brings_the_roads_along() {
     }
     assert!(far * 200 < all, "{far} of {all} spots lie elsewhere");
 }
+
+/// Traders cover a circle a day and rest at each, and nobody jumps: "people jumping and vanishing" was the first thing that
+/// Deovandski saw on his phone (2026-12-31).
+#[test]
+fn nobody_on_the_road_jumps() {
+    let (files, land) = world();
+    let light = [0.25, 0.75];
+    // The walk begins on day 379,595 of the Atlas
+    let first = 1039 * 365 + 360;
+    let mut seen = [0; 3];
+    for day in first..first + 6 {
+        let all = land.going(day, light);
+        let now = day as f64 + 0.5;
+        let there: Vec<_> = all.iter().filter(|g| g.on_the_way(now)).collect();
+        assert!(
+            there.len() > 60,
+            "{} are under way on day {day}",
+            there.len()
+        );
+        for g in there {
+            // Ten seconds of the walk, all day long.
+            let step = 10.0 / (24.0 * 60.0);
+            let mut before = land.seen(g, day as f64);
+            let mut time = day as f64;
+            while time < day as f64 + 1.0 {
+                time += step;
+                let s = land.seen(g, time);
+                let far = (s.at[0] - before.at[0]).hypot(s.at[1] - before.at[1]);
+                let name = &land.route(g).name;
+                // Before it leaves and after it is there it isn't painted.
+                let under_way = g.on_the_way(time) && g.on_the_way(time - step);
+                assert!(
+                    !under_way || far < 130.0,
+                    "{name} goes {far} m in ten seconds"
+                );
+                before = s;
+            }
+            let s = land.seen(g, now);
+            assert!(!s.rests, "at noon nobody sleeps");
+            seen[if s.patrol { 2 } else { usize::from(s.afloat) }] += 1;
+            if land.nearest(s.at).is_some_and(|(_, off)| off <= 0.0) {
+                continue;
+            }
+            let kind = land.kind(files.scenery(), s.at);
+            let fits = if s.afloat {
+                kind.wet() || kind == Kind::Beach || kind == Kind::Planks
+            } else {
+                road(kind)
+            };
+            assert!(fits, "{} is on {kind:?} at {:?}", land.route(g).name, s.at);
+        }
+    }
+    println!(
+        "in six days: {} wagons, {} boats and {} patrols",
+        seen[0], seen[1], seen[2]
+    );
+    assert!(seen.iter().all(|n| *n > 40));
+}
+
+/// The guards who patrol a road have a model wherever somebody can see them, and none goes where the Atlas doesn't have them.
+#[test]
+fn every_patrol_can_be_seen() {
+    let (files, land) = world();
+    let first = 1039 * 365 + 360;
+    let mut seen = std::collections::BTreeSet::new();
+    for day in first..first + 30 {
+        for g in land.going(day, [0.25, 0.75]) {
+            let route = land.route(&g);
+            let Some(kind) = &route.patrol else {
+                assert!(!route.name.contains("hifuna"), "no trader goes to Hifuna");
+                continue;
+            };
+            for hour in [7.0, 9.0, 12.0, 15.0] {
+                let s = land.seen(&g, day as f64 + hour / 24.0);
+                let (seat, _) = land.nearest(s.at).unwrap();
+                let here = files.guards_near(&seat.site.id);
+                assert!(here.contains(kind), "{} near {}", route.name, seat.site.id);
+            }
+            seen.insert(kind.clone());
+        }
+    }
+    let all = ["forway", "freeish", "gandew", "sanbi", "tolerideme"];
+    assert_eq!(seen, all.map(String::from).into());
+}

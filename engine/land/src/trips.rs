@@ -68,34 +68,62 @@ impl Trip {
         (on(far), [0, 1].map(|i| (b[i] - a[i]) / long))
     }
 
-    /// Is it a boat there, or a wagon?
-    pub fn afloat(&self, land: &Land, far: f64) -> bool {
+    /// How long each of its pieces is.
+    pub(crate) fn lengths(&self) -> impl Iterator<Item = f64> {
+        self.legs.iter().map(|l| l.long)
+    }
+
+    /// Half as wide as the road is there.
+    pub(crate) fn half(&self, land: &Land, far: f64) -> f64 {
+        self.leg(far)
+            .map_or(0.0, |(leg, _)| land.network(leg.way).half)
+    }
+
+    /// The piece of it so many metres after it began, and how far along that is.
+    fn leg(&self, far: f64) -> Option<(&Leg, f64)> {
         let mut far = far.clamp(0.0, self.long);
         for (n, leg) in self.legs.iter().enumerate() {
             if far <= leg.long || n + 1 == self.legs.len() {
-                let way = land.network(leg.way);
-                let far = if leg.back { leg.long - far } else { far };
-                return way.kind == Kind::Water
-                    && !way.dry.iter().any(|[a, b]| far > *a && far < *b);
+                let far = far.min(leg.long);
+                return Some((leg, if leg.back { leg.long - far } else { far }));
             }
             far -= leg.long;
         }
-        false
+        None
     }
 
-    fn on(&self, land: &Land, mut far: f64) -> Spot {
-        for (n, leg) in self.legs.iter().enumerate() {
-            if far <= leg.long || n + 1 == self.legs.len() {
-                let far = if leg.back { leg.long - far } else { far };
-                return land.network(leg.way).at(far.clamp(0.0, leg.long)).0;
-            }
-            far -= leg.long;
-        }
-        [0.0; 2]
+    /// Is it a boat there, or a wagon?
+    pub fn afloat(&self, land: &Land, far: f64) -> bool {
+        self.leg(far).is_some_and(|(leg, far)| {
+            let way = land.network(leg.way);
+            way.kind == Kind::Water && !way.dry.iter().any(|[a, b]| far > *a && far < *b)
+        })
+    }
+
+    fn on(&self, land: &Land, far: f64) -> Spot {
+        let leg = self.leg(far);
+        leg.map_or([0.0; 2], |(leg, far)| land.network(leg.way).at(far).0)
     }
 }
 
 impl Land {
+    /// A trip over some ways, each with whether it goes back on it.
+    pub(crate) fn trip_over(&self, ways: &[(usize, bool)]) -> Trip {
+        let leg = |(way, back): &(usize, bool)| Leg {
+            way: *way,
+            back: *back,
+            long: self.network(*way).long(),
+        };
+        let legs: Vec<Leg> = ways.iter().map(leg).collect();
+        Trip {
+            to: String::new(),
+            days: 0,
+            fare: 0,
+            long: legs.iter().map(|l| l.long).sum(),
+            legs,
+        }
+    }
+
     /// The roads, and after them the lanes.
     fn network(&self, n: usize) -> &Way {
         let roads = self.ways.len();

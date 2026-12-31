@@ -2,11 +2,11 @@
 
 use crate::check;
 use atlas::{
-    Calendar, Creatures, End, Faces, Folk, Ground, Houses, Index, Layout, Listed, Look, Looks,
-    MapPlace, Model, Paths, Roster, Rows, Scenery, Seasons, Shops, Sides, Sky, Things, TravelRules,
-    View, Weathers, Word, WorldMap, Zones,
+    Calendar, Creatures, End, Faces, Folk, Ground, Houses, Index, Layout, Life, Listed, Look,
+    Looks, MapPlace, Model, Paths, Roster, Rows, Scenery, Seasons, Shops, Sides, Sky, Things,
+    TravelRules, View, Weathers, Word, WorldMap, Zones,
 };
-use land::{Circle, Land, Link, Outline, Site, Stop};
+use land::{Circle, Land, Link, Outline, Route, Site, Stop};
 use look::Bodies;
 use std::collections::{BTreeMap, HashMap};
 use std::fs;
@@ -18,6 +18,51 @@ pub struct Files {
     folder: PathBuf,
     country: Country,
     index: Index,
+}
+
+/// The guards keep to the land, where people travel.
+fn patrolled(path: &&atlas::Path) -> bool {
+    path.on == "land" && path.who.iter().any(|w| w == "shared")
+}
+
+/// Which kinds of guard one can meet on the roads around each place. `places` has where each of them is on the map.
+fn guards_around(
+    folk: &Folk,
+    world: &WorldMap,
+    paths: &Paths,
+    places: &BTreeMap<String, atlas::Point>,
+) -> BTreeMap<String, Vec<String>> {
+    let spot = |e: &End| match e {
+        End::Circle(n) => {
+            let circle = world.circles.iter().find(|c| c.id == *n);
+            circle.map(|c| [c.x, c.y])
+        }
+        End::Place(id) => places.get(id).copied(),
+    };
+    let mut found: BTreeMap<String, Vec<String>> = BTreeMap::new();
+    for path in paths.paths.iter().filter(patrolled) {
+        let Some((a, b)) = spot(&path.a).zip(spot(&path.b)) else {
+            continue;
+        };
+        for t in 0..=8 {
+            let t = f64::from(t) / 8.0;
+            let at = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+            let far = |p: &atlas::Point| (p[0] - at[0]).hypot(p[1] - at[1]);
+            // The nearest by its edge may be another one than the nearest by its middle.
+            let mut near: Vec<_> = places.iter().collect();
+            near.sort_by(|p, q| far(p.1).total_cmp(&far(q.1)));
+            for (place, _) in near.into_iter().take(4) {
+                let kinds = found.entry(place.clone()).or_default();
+                for guard in &folk.guards {
+                    let on = guard.patrol.as_ref().is_some_and(|r| r.on(path));
+                    if on && !kinds.contains(&guard.id) {
+                        kinds.push(guard.id.clone());
+                    }
+                }
+            }
+        }
+    }
+    found
 }
 
 impl Files {
@@ -64,18 +109,19 @@ impl Files {
         } else {
             Roster::default()
         };
+        let map = WorldMap::read(world, &read(world)?).map_err(words)?;
         let things = things(folder)?;
         let index = index(folder)?;
         let mut models = HashMap::new();
         for listed in &index.models {
             models.insert(listed.id.clone(), Arc::new(shape(folder, listed)?));
         }
-        Ok(Files {
+        let mut files = Files {
             index,
             country: Country {
                 scenery: Scenery::read(scenery, &read(scenery)?).map_err(words)?,
                 looks: Looks::read(looks, &read(looks)?).map_err(words)?,
-                names: WorldMap::read(world, &read(world)?).map_err(words)?.names(),
+                names: map.names(),
                 sides: Sides::read(sides, &read(sides)?).map_err(words)?,
                 houses,
                 shops,
@@ -87,7 +133,34 @@ impl Files {
                 models,
             },
             folder: folder.into(),
-        })
+        };
+        if folder.join("world/paths.json").exists() {
+            files.country.folk.roads = files.guards_around(&map)?;
+        }
+        Ok(files)
+    }
+
+    fn guards_around(&self, map: &WorldMap) -> Result<BTreeMap<String, Vec<String>>, String> {
+        let towns = map.places.iter();
+        let towns = towns.filter(|p| p.kind == "city" || p.kind == "village");
+        let mut places: BTreeMap<_, _> = towns.map(|p| (p.id.clone(), [p.x, p.y])).collect();
+        // Some villages have no name, and only their layout says where they are.
+        for id in self.ids()? {
+            if let Some(at) = self.layout(&id)?.frame.at {
+                places.insert(id, at);
+            }
+        }
+        Ok(guards_around(
+            &self.country.folk,
+            map,
+            &self.paths()?,
+            &places,
+        ))
+    }
+
+    fn layout(&self, id: &str) -> Result<Layout, String> {
+        let file = format!("drafts/layouts/{id}.json");
+        Layout::read(&file, &read(&self.folder.join(&file))?).map_err(|e| e.0)
     }
 
     /// Every place with a layout, in the order of the alphabet.
@@ -278,12 +351,83 @@ impl Files {
             circles: circles.collect(),
             stops,
             laid: None,
+            routes: self.routes(&world)?,
         };
         let land = Land::new(outline.clone(), &self.ground()?, &self.country.scenery);
         outline.links = land.courses(&self.country.scenery, &outline.links);
         let land = Land::new(outline.clone(), &self.ground()?, &self.country.scenery);
         outline.laid = Some(land.laid(&self.country.scenery));
         Ok(outline)
+    }
+
+    /// Where the traders go, by the Atlas's rules and with its names, and the patrols of the guards.
+    fn routes(&self, world: &WorldMap) -> Result<Vec<Route>, String> {
+        let file = "life/life.json";
+        let trader = Life::read(file, &self.text(file)?).map_err(|e| e.0)?.trader;
+        let fares = self.travel_rules()?.fares;
+        let main = |a: &str, b: &str| {
+            let two = |[p, q]: &[String; 2]| p == a && q == b || p == b && q == a;
+            fares.main_roads.iter().any(two)
+        };
+        let mut all = vec![];
+        for (n, road) in world.routes.iter().chain(&world.lanes).enumerate() {
+            let ends = [&road.from, &road.to];
+            if ends.iter().any(|e| trader.never_to.contains(e)) {
+                continue;
+            }
+            let chance = if ends.iter().any(|e| **e == "cruro") {
+                trader.cruro
+            } else if main(&road.from, &road.to) {
+                trader.main
+            } else {
+                trader.other
+            };
+            let circles = road.ids.iter().map(|id| End::Circle(*id));
+            let mut over = vec![End::Place(road.from.clone())];
+            over.extend(circles);
+            over.push(End::Place(road.to.clone()));
+            for (a, b) in [(&road.from, &road.to), (&road.to, &road.from)] {
+                all.push(Route {
+                    name: format!("trader {n} {a} {b}"),
+                    over: over.clone(),
+                    chance,
+                    leaves: trader.leaves,
+                    patrol: None,
+                });
+                over.reverse();
+            }
+        }
+        let paths = self.paths()?;
+        let name = |e: &End| match e {
+            End::Circle(n) => n.to_string(),
+            End::Place(id) => id.clone(),
+        };
+        for p in paths.paths.iter().filter(patrolled) {
+            for (n, guard) in self.country.folk.guards.iter().enumerate() {
+                let Some(rounds) = guard.patrol.as_ref().filter(|r| r.on(p)) else {
+                    continue;
+                };
+                let mut over = vec![p.a.clone(), p.b.clone()];
+                // Two kinds who share a road begin at both ends.
+                if n > 0 {
+                    over.reverse();
+                }
+                all.push(Route {
+                    name: format!("patrol {} {}~{}", guard.id, name(&p.a), name(&p.b)),
+                    over,
+                    chance: 1.0 / f64::from(rounds.every),
+                    leaves: trader.leaves,
+                    patrol: Some(guard.id.clone()),
+                });
+            }
+        }
+        Ok(all)
+    }
+
+    /// Which kinds of guard one can meet on the roads around a place.
+    #[cfg(test)]
+    pub fn guards_near(&self, id: &str) -> &[String] {
+        self.country.folk.roads.get(id).map_or(&[], Vec::as_slice)
     }
 
     /// The same for a test.
@@ -347,8 +491,7 @@ impl Files {
     }
 
     pub fn raise(&self, id: &str) -> Result<Town, String> {
-        let file = format!("drafts/layouts/{id}.json");
-        let layout = Layout::read(&file, &read(&self.folder.join(&file))?).map_err(|e| e.0)?;
+        let layout = self.layout(id)?;
         let file = format!("views/{id}.json");
         let path = self.folder.join(&file);
         let view = if path.exists() {

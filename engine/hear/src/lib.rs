@@ -35,6 +35,8 @@ pub struct Listener {
     pub beats: Option<(f64, f32)>,
     /// The wagon or the boat that they ride on.
     pub rides: Option<Ride>,
+    /// The wagon or the boat of the nearest trader who is on the road.
+    pub meets: Option<Ride>,
     /// How fast they go through the air, in metres a second. 0 on the ground.
     pub flies: f32,
     /// The room they are in.
@@ -130,7 +132,7 @@ pub struct Ears {
     /// How often the wings under them had beaten.
     beats: f64,
     /// How many hooves have come down before the wagon under them.
-    trot: f64,
+    trot: [f64; 2],
     /// Which doors near them were open.
     doors: HashMap<usize, bool>,
 }

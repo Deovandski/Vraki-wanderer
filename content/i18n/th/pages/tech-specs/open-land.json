@@ -3,6 +3,10 @@
   "en": "Some boats of the Atlas go where its map shows dry ground. The walk has a river there.",
   "t": "เรือบางลำของ Atlas ผ่านจุดที่แผนที่แสดงเป็นพื้นดินแห้ง ในการเดินชมนี้มีแม่น้ำอยู่ตรงนั้น"
  },
+ "046668973a02": {
+  "en": "The Atlas's dice say who is on the road",
+  "t": "ลูกเต๋าของ Atlas บอกว่าใครอยู่บนถนน"
+ },
  "0643a9af15cc": {
   "en": "Somebody leaves a town",
   "t": "มีคนออกจากเมือง"
@@ -19,6 +23,14 @@
   "en": "Fork-point, with a road out of town",
   "t": "ฟอร์กพอยต์ ที่มีถนนออกจากเมือง"
  },
+ "33ea985d9a31": {
+  "en": "A test over the whole map: no step between two pieces, all water level, a way out of every gate, every road open from end to end and none of them steep, every ride on a road or on water, and nobody who jumps",
+  "t": "การทดสอบทั่วทั้งแผนที่ ไม่มีรอยต่างระดับระหว่างสองชิ้น น้ำทุกแห่งราบเสมอกัน มีทางออกจากทุกประตูเมือง เดินได้ทุกถนนตั้งแต่ต้นจนสุดทางและไม่มีถนนใดชัน และการเดินทางทุกเที่ยวอยู่บนถนนหรือบนน้ำ และไม่มีใครกระโดดข้ามตำแหน่ง"
+ },
+ "3ca30b3a29d9": {
+  "en": "Traders are on the way with their wagons and boats, and guards patrol the roads. The walk throws the same dice as the Atlas, so they are the same traders on the same days as on its map.",
+  "t": "พ่อค้าเดินทางด้วยเกวียนและเรือของตน และทหารยามลาดตระเวนตามถนน การเดินชมนี้ทอยลูกเต๋าชุดเดียวกับ Atlas จึงเป็นพ่อค้าคนเดียวกันในวันเดียวกันกับบนแผนที่ของ Atlas"
+ },
  "414b3ff2b601": {
   "en": "An open world",
   "t": "โลกเปิด"
@@ -30,10 +42,6 @@
  "54cc5ac285b0": {
   "en": "One large file of the land would be tens of megabytes. A piece takes about a thousandth of a second, so it can be made when somebody comes near and forgotten afterwards.",
   "t": "ไฟล์ผืนดินขนาดใหญ่ไฟล์เดียวจะหนักหลายสิบเมกะไบต์ แต่ละชิ้นใช้เวลาราวหนึ่งในพันวินาที จึงสร้างเมื่อมีคนเข้ามาใกล้แล้วลืมไปทีหลังได้"
- },
- "573bd0479746": {
-  "en": "A test over the whole map: no step between two pieces, all water level, a way out of every gate, every road open from end to end and none of them steep, and every ride on a road or on water",
-  "t": "การทดสอบทั่วทั้งแผนที่ ไม่มีรอยต่างระดับระหว่างสองชิ้น น้ำทุกแห่งราบเสมอกัน มีทางออกจากทุกประตูเมือง เดินได้ทุกถนนตั้งแต่ต้นจนสุดทางและไม่มีถนนใดชัน และการเดินทางทุกเที่ยวอยู่บนถนนหรือบนน้ำ"
  },
  "582fed7c3e37": {
   "en": "a little in every picture",

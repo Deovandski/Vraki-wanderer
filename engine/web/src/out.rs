@@ -258,6 +258,7 @@ impl Wanderer {
 
     /// What comes of having gone on: more land, a day for every circle, and the next town.
     pub(crate) fn get_on(&mut self) {
+        self.pass_by();
         self.went();
         self.spread_out(false);
         self.count_circles();
@@ -320,6 +321,7 @@ impl Wanderer {
         if self.stage.1 >= 1.0 {
             self.stage.1 -= 1.0;
             self.clock.pass(24.0);
+            self.company.skip(1.0);
         }
     }
 
@@ -418,6 +420,7 @@ impl Wanderer {
                     self.around.len()
                 ),
             ),
+            ("on the road", self.company.words(land, there)),
             (
                 "country",
                 format!(

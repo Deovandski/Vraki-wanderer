@@ -11,6 +11,11 @@ use wasm_bindgen::prelude::*;
 const PACE: [f64; 2] = [7.0, 28.0];
 /// How fast it gets there, in metres a second for every second.
 const GAINS: f64 = 5.0;
+/// How far to the right of the middle of the road it keeps, and how fast it changes sides to get past somebody.
+const RIGHT: f64 = 1.45;
+const ASIDE: f64 = 2.4;
+/// How fast it goes behind somebody.
+const BEHIND: f64 = 2.0;
 /// How high the eyes of somebody on a bench are over it, in metres.
 const EYES: f32 = 1.05;
 /// How near one has to be to a wagon that waits, to a gate, and to a boat, in metres.
@@ -29,6 +34,8 @@ pub struct Drive {
     pace: f64,
     /// Which way it went before.
     way: Spot,
+    /// How far to the right of the middle of the road it is.
+    side: f64,
 }
 
 #[wasm_bindgen]
@@ -63,6 +70,7 @@ impl Wanderer {
             far,
             pace: 0.0,
             way,
+            side: RIGHT,
         });
         self.go_along(0.0, false);
         true
@@ -186,12 +194,23 @@ impl Wanderer {
     pub(crate) fn go_along(&mut self, seconds: f64, run: bool) {
         // A slow frame doesn't throw anybody ahead.
         let seconds = seconds.min(0.25);
+        let there = self.drive.as_ref().zip(self.land.as_ref());
+        let there = there.map(|(d, land)| d.trip.at(land, d.far));
+        let [slower, comes] = there.map_or([false; 2], |(at, way)| self.before(at, way));
         let (Some(drive), Some(land)) = (&mut self.drive, &self.land) else {
             return;
         };
         let left = drive.trip.long - drive.far;
-        // It slows down before it gets there.
+        // It slows down before it gets there, and stays behind somebody until nobody comes the other way.
         let most = PACE[usize::from(run)].min((left * GAINS * 2.0).max(0.0).sqrt().max(1.0));
+        let most = if slower && comes {
+            BEHIND.min(most)
+        } else {
+            most
+        };
+        let side = if slower && !comes { -RIGHT } else { RIGHT };
+        let shift = ASIDE * seconds * (1.0 + drive.pace / 12.0);
+        drive.side += (side - drive.side).clamp(-shift, shift);
         let gains = GAINS * seconds * if run { 3.0 } else { 1.0 };
         drive.pace = if drive.pace < most {
             (drive.pace + gains).min(most)
@@ -213,7 +232,11 @@ impl Wanderer {
         let Some(seat) = self.land.as_ref().and_then(|l| l.seat(&here)) else {
             return;
         };
-        self.walker.at = seat.own([at[0] - way[0] * back, at[1] - way[1] * back]);
+        let side = self.drive.as_ref().map_or(0.0, |d| d.side);
+        self.walker.at = seat.own([
+            at[0] - way[0] * back - way[1] * side,
+            at[1] - way[1] * back + way[0] * side,
+        ]);
         if there {
             self.arrive();
         }
@@ -270,7 +293,7 @@ impl Wanderer {
         let open = self.open_country(scene);
         let beside = |far: f64| seat.own([at[0] - way[1] * far, at[1] + way[0] * far]);
         let free = |at: &Spot| walk::Land::holds(&open, *at);
-        let spots = [2.4, -2.4, 4.0, -4.0, 0.0].map(beside);
+        let spots = [4.2, -2.4, 5.4, -4.0, 0.0].map(beside);
         let spot = spots.into_iter().find(free).unwrap_or(spots[4]);
         self.walker = Walker::new(spot, yaw);
     }
@@ -281,7 +304,9 @@ impl Wanderer {
         let scene = self.scene.as_ref()?;
         let field = self.open_country(scene).field?;
         let (at, way) = drive.trip.at(land, drive.far);
-        let own = field.seat.own(at);
+        let own = field
+            .seat
+            .own([at[0] - way[1] * drive.side, at[1] + way[0] * drive.side]);
         Some(Coach {
             at: [own[0], field.height(own), own[1]].map(|v| v as f32),
             way: way.map(|v| v as f32),

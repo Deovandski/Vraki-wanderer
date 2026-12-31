@@ -2,7 +2,7 @@
 //! are on duty there. What they look like is in `models/made/`. The Atlas works all of it out from `models/folk.json` and
 //! `people/`.
 
-use crate::{Hinge, Refused, read_format};
+use crate::{Hinge, Path, Refused, read_format};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
@@ -22,6 +22,10 @@ pub struct Folk {
     pub bodies: Vec<Figure>,
     /// Who lives where.
     pub places: Vec<Home>,
+    /// Which kinds of guard one can meet on the roads around a place. The Atlas has the zones that each patrols, and
+    /// `inspect` works this out from them.
+    #[serde(default)]
+    pub roads: BTreeMap<String, Vec<String>>,
 }
 
 /// Colours, as six letters each, and how many in a hundred have each.
@@ -93,6 +97,16 @@ pub struct Rounds {
     pub many: [u8; 2],
     /// How rare they are: on a day one place in so many has one.
     pub every: f32,
+    /// The zones of the map that they go through. They may not cross into others.
+    #[serde(default, skip_serializing)]
+    pub zones: Vec<String>,
+}
+
+impl Rounds {
+    /// Do they come along this stretch?
+    pub fn on(&self, path: &Path) -> bool {
+        path.zones.iter().any(|z| self.zones.contains(z))
+    }
 }
 
 /// How a model moves.

@@ -69,6 +69,23 @@ pub struct WorldMap {
     /// The trails to the villages.
     #[serde(default)]
     pub small_roads: Vec<SmallRoad>,
+    /// The roads from town to town.
+    #[serde(default)]
+    pub routes: Vec<Road>,
+    /// Those over the water to a land that the map doesn't have. The Atlas counts them after the roads.
+    #[serde(default)]
+    pub lanes: Vec<Road>,
+}
+
+/// A road from one town to another.
+#[derive(Debug, Clone, Deserialize)]
+pub struct Road {
+    /// The place that it begins at.
+    pub from: String,
+    /// The one that it ends at.
+    pub to: String,
+    /// The circles on it.
+    pub ids: Vec<u32>,
 }
 
 impl WorldMap {

@@ -38,6 +38,19 @@ impl Mesh {
         self.higher(mesh, c.at[1]);
     }
 
+    /// Adds a trader who is on the way: with a wagon and an Egua, or by boat.
+    pub fn trader(&mut self, c: &Coach) {
+        let own = Own::facing([c.at[0], c.at[2]], c.way);
+        let mut mesh = Mesh::default();
+        if c.afloat {
+            mesh.merchant_boat(&own, Some(c.step));
+        } else {
+            mesh.wagon(&own, c.step);
+            mesh.egua(&own, Some(c.step), true);
+        }
+        self.higher(mesh, c.at[1]);
+    }
+
     /// Its body is behind the middle, and its team in front of it.
     pub(crate) fn shared_wagon(&mut self, own: &Own, step: Option<f32>) {
         const HALF: f32 = 1.12;
@@ -139,6 +152,44 @@ impl Mesh {
         }
         let pole = [own.spot(0.0, 0.95, FRONT), own.spot(0.0, 0.95, -4.0)];
         self.beam(pole[0], pole[1], 0.12, Layer::Beam);
+    }
+
+    /// A small flat boat with its goods and a bunk under a cloth, and one Egua that walks on the water before it.
+    fn merchant_boat(&mut self, own: &Own, step: Option<f32>) {
+        const DECK: f32 = 0.45;
+        const HALF: f32 = 1.1;
+        const FRONT: f32 = -1.9;
+        const BACK: f32 = 3.1;
+        let (mid, deep) = ((FRONT + BACK) / 2.0, (BACK - FRONT) / 2.0);
+        let wood = Layer::Boards;
+        self.oblong(own, [0.0, mid], [HALF, deep], [-0.3, DECK], wood, 1.3);
+        for side in [-1.0, 1.0] {
+            let (bow, corner) = (own.at(0.0, FRONT - 1.0), own.at(side * HALF, FRONT));
+            self.wall(corner, bow, [-0.3, DECK], wood, [1.0, 0.5], 0.8);
+        }
+        let deck = [
+            (-HALF, FRONT),
+            (0.0, FRONT - 1.0),
+            (HALF, FRONT),
+            (0.0, FRONT + 0.1),
+        ];
+        let uv = [[0.0, 0.5], [0.5, 0.0], [1.0, 0.5], [0.5, 0.6]];
+        self.quad(
+            [0, 1, 2, 3].map(|k| (own.spot(deck[k].0, DECK, deck[k].1), uv[k])),
+            wood,
+            0.9,
+        );
+        self.cover(own, [0.1, BACK - 0.15], HALF - 0.1, DECK);
+        for (at, half, high) in [([-0.55, -0.7], 0.36, 0.7), ([0.5, -1.1], 0.3, 0.55)] {
+            self.oblong(own, at, [half; 2], [DECK, DECK + high], wood, 1.1);
+        }
+        let team = own.beside(0.0, -3.4);
+        self.egua(&team, step, true);
+        let rope = [
+            team.spot(0.0, 1.2, 1.0),
+            own.spot(0.0, DECK + 0.2, FRONT - 0.7),
+        ];
+        self.beam(rope[0], rope[1], 0.07, Layer::Cloth);
     }
 
     /// A flat boat with a cabin for its bunks, and two Eguas that walk on the water before it.

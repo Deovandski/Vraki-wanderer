@@ -57,6 +57,7 @@ impl Wanderer {
                 pace: self.drives_at(),
                 afloat: c.afloat,
             }),
+            meets: self.trader_near(),
             flies: match (flight, self.ride) {
                 (Some(f), _) => self.walker.pace().hypot(f.rise()) as f32,
                 (_, Some(_)) => ZIP,

@@ -36,6 +36,7 @@ fn standing(at: V2) -> Listener {
         steps: None,
         beats: None,
         rides: None,
+        meets: None,
         flies: 0.0,
         room: None,
         street: Some(at),
@@ -283,6 +284,13 @@ fn who_rides_hears_hooves_and_wheels_on_land_and_water_in_a_boat() {
         "{fast} hooves in ten seconds"
     );
     assert_eq!(count(&on(7.0, true)), still);
+    // A trader who comes by sounds the same.
+    let trader = Listener {
+        meets: on(3.0, false).rides,
+        ..standing(town.start.0)
+    };
+    let met = count(&trader) - still;
+    assert!((45.0..56.0).contains(&met), "{met} hooves in ten seconds");
     let boat = listen(&town, &on(7.0, true), &NOON, 2.0);
     assert!(boat["river"] > 0.1, "{boat:?}");
 }

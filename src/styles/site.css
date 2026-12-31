@@ -233,10 +233,18 @@ html[lang^="zh"] body, html[lang="ja"] body, html[lang="ko"] body, html[lang="th
 .walk-debug[hidden] { display: none; }
 /* Its lines end over the Time Keeper: 26 of them share the height that is left. */
 .walk-debug > div { max-width: 50%; font-size: clamp(9px * var(--scale), (100cqh - 95px) / 38, 13px * var(--scale)); }
-.walk-debug > div + div { text-align: right; margin-top: 90px; }
+.walk-debug > div + div { text-align: right; margin-top: calc(clamp(120px, 18vw, 200px) * 12 / 17 - 52px); }
+/* The last second of frames (src/scripts/walk/frames.ts), right under the small map. The looks are Sinoi the Fisherman's:
+   half see-through, and two pixels to a dot. */
+.walk-frames { width: 128px; margin: 0 0 6px auto; padding: 2px 3px 3px; border: 1px solid #5a6988; background: rgb(10, 18, 31); opacity: .7; font-size: 11px; line-height: 1.3; }
+.walk-debug .walk-frames p { display: flex; justify-content: space-between; min-height: 0; color: #eef6fa; white-space: pre; }
+.walk-debug .walk-frames :is(span, b) { padding: 0; background: none; color: inherit; }
+.walk-debug .walk-frames b[data-some] { color: #ff6b78; }
+.walk-frames canvas { display: block; width: 120px; height: 32px; image-rendering: pixelated; }
 /* From right to left, the map and the list of keys change sides, so its two columns do too. */
 html[dir="rtl"] .walk-debug { flex-direction: row-reverse; text-align: right; }
 html[dir="rtl"] .walk-debug > div + div { text-align: left; }
+html[dir="rtl"] .walk-frames { margin-inline: 0 auto; }
 .walk-debug p { min-height: 1.45em; }
 .walk-debug span { background: rgba(7, 9, 10, .66); padding: 1px 5px; box-decoration-break: clone; -webkit-box-decoration-break: clone; overflow-wrap: anywhere; }
 .walk-debug b { color: #7fe3e8; font-weight: 600; }

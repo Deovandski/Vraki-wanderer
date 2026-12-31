@@ -4,7 +4,7 @@
 // Place names and the debug screen are translate="no": the names are the Atlas's, and the rest is machine output.
 import fs from 'node:fs';
 import Base from '../layouts/Base.astro';
-import { REPO_URL, SITE_NAME } from '../lib/site';
+import { REPO_URL, SITE_NAME, url } from '../lib/site';
 import WalkKeys from '../components/WalkKeys.astro';
 
 const read = (file: string): string => (fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '{}');
@@ -90,6 +90,8 @@ const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
         <button type="button" data-walk="menu-report">Report what you see <kbd class="with-keys">R</kbd></button>
         <button type="button" data-walk="menu-debug" aria-pressed="true">Debug screen <kbd class="with-keys">F3</kbd></button>
         <button type="button" data-walk="menu-keys" aria-pressed="true">List of keys <kbd class="with-keys">H</kbd></button>
+        <button type="button" data-walk="menu-sound" aria-pressed="true">Sound <kbd class="with-keys">L</kbd></button>
+        <label class="walk-volume">Volume <input type="range" data-walk="volume" min="0" max="100" step="5" value="70"></label>
         <button type="button" data-walk="menu-full">Full screen <kbd class="with-keys">Enter</kbd></button>
       </form>
     </dialog>
@@ -144,12 +146,14 @@ const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
     </dialog>
   </div>
   <p class="walk-after">Something looks wrong? Look straight at it and press R, or choose "Report what you see" in the menu. That fills in <a href={`${REPO_URL}/issues`}>a GitHub issue</a> for you. The page's address always holds the spot where you stand.</p>
+  <p class="walk-after">Who made the sounds, and under which license: <a href={url('sounds/')}>the sounds of the walk</a>.</p>
 
   <Fragment slot="ui-strings">
     <span data-k="loading">Raising the town…</span>
     <span data-k="failed">This place could not be opened. Try again, or go to another one.</span>
     <span data-k="copied">The picture is copied. Paste it into the issue.</span>
     <span data-k="saved">The picture is saved as a file. Drag it into the issue.</span>
+    <span data-k="sound-on">The sound is on</span><span data-k="sound-off">The sound is off</span>
     <span data-k="door-open">Open the door</span>
     <span data-k="door-shut">Shut the door</span>
     <span data-k="winga-no-sky">A Big Winga needs the open sky</span>

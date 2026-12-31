@@ -115,6 +115,8 @@ struct Heavens {
 
 /// How far one sees, in metres.
 const FAR: f32 = 420.0;
+/// How far away one stands from somebody whom an address names.
+const NEAR: f32 = 1.6;
 /// How far below a zip line the eyes of its rider are.
 const UNDER_LINE: f32 = 1.0;
 /// Who comes out on a lookout looks down at the town a little, in half pictures.
@@ -724,6 +726,22 @@ impl Wanderer {
             self.walker = Walker::new([x, z], yaw);
             self.ride = None;
         }
+    }
+
+    /// Stands the walker before somebody with a name, if they are in this town now.
+    pub fn stand_before(&mut self, who: &str) -> bool {
+        let date = self.heavens.calendar.date(self.date());
+        let Some(scene) = &mut self.scene else {
+            return false;
+        };
+        scene.town.date = date;
+        let hour = self.clock.hour as f32;
+        let Some((at, yaw)) = scene.town.face_to_face(who, self.lived, hour, NEAR) else {
+            return false;
+        };
+        self.walker = Walker::new(at.map(f64::from), yaw.into());
+        self.ride = None;
+        true
     }
 
     /// The picture as somebody sees it now, in the Atlas's own numbers, as its `world/waypoints.json` has them. Without a

@@ -119,10 +119,6 @@
   "en": "The engine painted these itself. Press one to see it bigger, or its name to stand there.",
   "t": "المحرّك نفسه هو من رسم هذه الصور. اضغط على صورة لتكبيرها، أو على اسمها لتقف هناك."
  },
- "4d83c2092f88": {
-  "en": "<strong>It keeps Vraki's time.</strong> The date, the weather, the moon and the season are the ones that Vraki Atlas shows for today. Press N in the walk for the next season.",
-  "t": "<strong>تتبع توقيت فراكي.</strong> التاريخ والطقس والقمر والفصل هي نفسها التي يعرضها Vraki Atlas لهذا اليوم. اضغط N أثناء الجولة للانتقال إلى الفصل التالي."
- },
  "4db7664f85bb": {
   "en": "Two guards in blue, with helmets and bows, at the gate of Sanbi Castle",
   "t": "حارسان بالزي الأزرق، بخوذتين وقوسين، عند بوابة قلعة سانبي"
@@ -154,6 +150,10 @@
  "5faccb69ac03": {
   "en": "A pasture with a fence in front of a barn, where big Woolies with brown fleece and long horns graze",
   "t": "مرعى مسيّج أمام حظيرة، ترعى فيه حيوانات وولي كبيرة بصوف بني وقرون طويلة"
+ },
+ "60c80c35db8f": {
+  "en": "<strong>It keeps Vraki's time.</strong> A walk begins on the day beside today's in Vraki's calendar, in the year that its people live in. That day's weather, moon and season come from Vraki Atlas. Press N in the walk for the next season.",
+  "t": "<strong>تتبع توقيت فراكي.</strong> تبدأ الجولة في اليوم المقابل لهذا اليوم في تقويم فراكي، في السنة التي يعيش فيها أهلها. ويأتي طقس ذلك اليوم وقمره وفصله من Vraki Atlas. اضغط N أثناء الجولة للانتقال إلى الفصل التالي."
  },
  "621aeee3bb59": {
   "en": "The Finger Cake Factory of Waterfall",

@@ -119,10 +119,6 @@
   "en": "The engine painted these itself. Press one to see it bigger, or its name to stand there.",
   "t": "모두 엔진이 직접 그린 그림입니다. 그림을 누르면 크게 보이고, 이름을 누르면 그곳에 서게 됩니다."
  },
- "4d83c2092f88": {
-  "en": "<strong>It keeps Vraki's time.</strong> The date, the weather, the moon and the season are the ones that Vraki Atlas shows for today. Press N in the walk for the next season.",
-  "t": "<strong>브라키의 시간을 따릅니다.</strong> 날짜, 날씨, 달, 계절은 Vraki Atlas가 오늘로 보여 주는 것과 같습니다. 산책 중에 N을 누르면 다음 계절로 넘어갑니다."
- },
  "4db7664f85bb": {
   "en": "Two guards in blue, with helmets and bows, at the gate of Sanbi Castle",
   "t": "산비 성 문 앞에 선, 투구를 쓰고 활을 멘 파란 옷의 경비병 두 명"
@@ -154,6 +150,10 @@
  "5faccb69ac03": {
   "en": "A pasture with a fence in front of a barn, where big Woolies with brown fleece and long horns graze",
   "t": "헛간 앞 울타리를 두른 목초지에서 갈색 털과 긴 뿔을 가진 커다란 울리들이 풀을 뜯는 모습"
+ },
+ "60c80c35db8f": {
+  "en": "<strong>It keeps Vraki's time.</strong> A walk begins on the day beside today's in Vraki's calendar, in the year that its people live in. That day's weather, moon and season come from Vraki Atlas. Press N in the walk for the next season.",
+  "t": "<strong>브라키의 시간을 따릅니다.</strong> 산책은 브라키 달력에서 오늘에 해당하는 날, 그곳 사람들이 살고 있는 해에 시작됩니다. 그날의 날씨와 달과 계절은 Vraki Atlas에서 옵니다. 산책 중에 N을 누르면 다음 계절로 넘어갑니다."
  },
  "621aeee3bb59": {
   "en": "The Finger Cake Factory of Waterfall",

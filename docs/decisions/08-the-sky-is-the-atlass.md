@@ -8,7 +8,7 @@ The first version had a table of hours with colours that this engine made up, an
 
 So the sun rises earlier in the east and later in the west, summer days are longer, and a full moon makes a brighter green than none. The moon is drawn where it stands, with the part of it that is lit. All of Vraki has one clock, as in the Atlas.
 
-A visit begins on the Vraki day beside today's (`world/calendar.json`), at ten in the morning.
+A visit begins on the Vraki day beside today's (`world/calendar.json`), at ten in the morning, in the year that the Atlas has its people in (1039 A.G.; Deovandski, 2026-12-31).
 
 How dark each part of the picture gets is this engine's own rule, in `engine/look/src/light.rs`: the Atlas's numbers are for a shade that lies over a map.
 

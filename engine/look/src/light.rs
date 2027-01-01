@@ -1,7 +1,7 @@
 //! The light of a moment, from where the sun and the moon stand.
 
 use crate::palette::rgb;
-use crate::{Air, Camera, LINES};
+use crate::{Air, Camera, Quality};
 use atlas::{Heavens, Seen, Sky};
 
 type Rgb = [f32; 3];
@@ -258,15 +258,15 @@ impl Spread {
 
     /// Of a line of the picture that shows the ground so many metres away, `over` metres under one's eyes. `ground.frag`
     /// in the web crate does the same: change both.
-    pub fn of(deep: f32, over: f32) -> Spread {
-        let wide = deep * Camera::HALF * 2.0 / LINES as f32;
-        Spread::over(wide * deep / over.max(0.1), wide)
+    pub fn of(deep: f32, over: f32, quality: &Quality) -> Spread {
+        let wide = deep * Camera::HALF * 2.0 / quality.lines as f32;
+        Spread::over(wide * deep / over.max(0.1), wide, quality)
     }
 
     /// Of a pixel that covers so many metres of ground one way, and so many across.
-    pub fn over(long: f32, wide: f32) -> Spread {
+    pub fn over(long: f32, wide: f32, quality: &Quality) -> Spread {
         Spread {
-            taps: (long / 0.15).ceil().clamp(1.0, 8.0) as u8,
+            taps: (long / 0.15).ceil().clamp(1.0, quality.taps.into()) as u8,
             long,
             even: ((long - 1.0) / 1.5)
                 .max((wide - 0.25) / 0.5)

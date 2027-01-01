@@ -59,6 +59,8 @@ pub struct Scene {
     pub town: Town,
     /// Is it night outside? One sees that through the windows of a room.
     pub dark: bool,
+    /// How much farther than usual one sees the models themselves: [`crate::Quality`].
+    pub detail: f32,
     /// What is loaded of the town's [`Town::outfits`], in the same order.
     pub bodies: Vec<Option<Arc<Body>>>,
     squares: BTreeMap<Square, Vec<u32>>,
@@ -161,6 +163,7 @@ impl Scene {
             rising: town.things.iter().filter(moves).copied().collect(),
             town,
             dark: false,
+            detail: 1.0,
             bodies: vec![],
             squares,
             models,
@@ -271,7 +274,8 @@ impl Scene {
                 && !self.town.hides(here, [t.x, t.z], reach)
                 && camera.sees(t.x, t.z, reach);
             if sees {
-                let light = away > LIGHT_FROM && self.shape(t).is_some_and(|s| s.light.is_some());
+                let light = away > LIGHT_FROM * self.detail
+                    && self.shape(t).is_some_and(|s| s.light.is_some());
                 let square = (MODEL, *n as i32 * 4 + i32::from(light) * LIGHT);
                 seen.push(((away / SQUARE).powi(2) as i32, square));
             }
@@ -288,10 +292,13 @@ impl Scene {
             if !sees {
                 continue;
             }
+            // What is a few blocks usually is only that farther away, in a finer picture.
+            let [light_from, blocks_from, few_from] =
+                [ROW_LIGHT_FROM, ROW_BLOCKS_FROM, ROW_FEW_FROM].map(|v| v * self.detail);
             let few = (mid[0] - here[0])
                 .hypot(mid[1] - here[1])
                 .hypot(camera.eye[1])
-                > ROW_FEW_FROM;
+                > few_from;
             // Something in a row next to whoever looks is painted on its own, and then so is all the rest of its square.
             let far = (i - cx).pow(2) + (j - cz).pow(2);
             let up = camera.eye[1];
@@ -300,15 +307,15 @@ impl Scene {
                 let flat = (t.x - here[0]).hypot(t.z - here[1]);
                 flat.hypot((up - t.high).max(0.0))
             };
-            if things.iter().all(|n| away(n) > ROW_BLOCKS_FROM) {
+            if things.iter().all(|n| away(n) > blocks_from) {
                 seen.push((far, (ROWS, k as i32 * 2 + i32::from(few))));
                 continue;
             }
             for n in things {
                 let t = &self.town.things[*n as usize];
                 let how = match away(n) {
-                    v if v > ROW_BLOCKS_FROM => BLOCKS,
-                    v if v > ROW_LIGHT_FROM => LIGHT,
+                    v if v > blocks_from => BLOCKS,
+                    v if v > light_from => LIGHT,
                     v if v > HALO_FROM => 0,
                     _ => CLOSE,
                 };

@@ -31,10 +31,6 @@
   "en": "A long house with cogs of wood on its front, and people at a table full of cakes that are shaped like fingers",
   "t": "อาคารยาวที่มีเฟืองไม้อยู่ด้านหน้า และผู้คนยืนอยู่ที่โต๊ะซึ่งเต็มไปด้วยเค้กรูปนิ้วมือ"
  },
- "15cb35cd7938": {
-  "en": "Your Language and Text size choices, whether you turned off the walk's debug screen, its list of keys or its sound, how loud that is, and the spots you keep for the novels' pictures are saved in this browser only, so the site remembers them next time. None of it leaves your device, unless you send the spots to GitHub yourself.",
-  "t": "ภาษาและขนาดตัวอักษรที่คุณเลือก การที่คุณปิดหน้าจอดีบัก รายการปุ่ม หรือเสียงของการเดินชมไว้หรือไม่ ความดังของเสียง และจุดที่คุณเก็บไว้สำหรับภาพในนิยาย จะบันทึกไว้ในเบราว์เซอร์นี้เท่านั้น เพื่อให้เว็บไซต์จำได้ในครั้งถัดไป ข้อมูลเหล่านี้ไม่ออกจากอุปกรณ์ของคุณ เว้นแต่คุณจะส่งจุดเหล่านั้นไปยัง GitHub เอง"
- },
  "198def4d787e": {
   "en": "<strong>Checked before it ships.</strong> The tests open every door, walk through it and back out again, and climb the stairs of every castle, palace and embassy.",
   "t": "<strong>ตรวจสอบก่อนเผยแพร่</strong> การทดสอบเปิดประตูทุกบาน เดินเข้าแล้วเดินออก และขึ้นบันไดของปราสาท พระราชวัง และสถานทูตทุกแห่ง"
@@ -294,6 +290,10 @@
  "c6742bf8dd01": {
   "en": "Hands in yellow sleeves on the reins of a giant blue parrot, with its colorful wing raised, over the roofs around Sanbi Castle",
   "t": "มือในแขนเสื้อสีเหลืองจับบังเหียนนกแก้วยักษ์สีน้ำเงินที่ยกปีกหลากสี เหนือหลังคาบ้านรอบปราสาทซันบี"
+ },
+ "caf5fbd3f68c": {
+  "en": "Your Language and Text size choices, whether you turned off the walk's debug screen, its list of keys or its sound, how loud that is, its graphics, and the spots you keep for the novels' pictures are saved in this browser only, so the site remembers them next time. None of it leaves your device, unless you send the spots to GitHub yourself.",
+  "t": "ภาษาและขนาดตัวอักษรที่คุณเลือก การที่คุณปิดหน้าจอดีบัก รายการปุ่ม หรือเสียงของการเดินชมไว้หรือไม่ ความดังของเสียง กราฟิก และจุดที่คุณเก็บไว้สำหรับภาพในนิยาย จะบันทึกไว้ในเบราว์เซอร์นี้เท่านั้น เพื่อให้เว็บไซต์จำได้ในครั้งถัดไป ข้อมูลเหล่านี้ไม่ออกจากอุปกรณ์ของคุณ เว้นแต่คุณจะส่งจุดเหล่านั้นไปยัง GitHub เอง"
  },
  "d187be30f40e": {
   "en": "A small 3D engine that raises the towns of <a href=\"https://husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a> from their official maps, so you can walk their streets in a browser. It starts in Sanbi, outside the castle's gate, and more than a hundred other places are a journey away.",

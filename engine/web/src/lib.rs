@@ -19,7 +19,7 @@ use coming::Coming;
 use gl::GlPainter;
 use land::{Around, Land};
 use look::{
-    Air, Beyond, Bodies, Camera, Dress, LINES, Light, Mesh, Moving, Myself, Ridden, Roofs, Scene,
+    Air, Beyond, Bodies, Camera, Dress, Light, Mesh, Moving, Myself, Quality, Ridden, Roofs, Scene,
     Watching, textures,
 };
 use out::{Heights, Next};
@@ -73,7 +73,12 @@ pub struct Wanderer {
     textures: Vec<u8>,
     width: usize,
     raised_in: f64,
+    /// How far one sees inside a mountain, and with the software painter.
     far: f32,
+    /// How far one sees with a graphics card, and how far away one sees people and animals, in metres.
+    sight: f32,
+    people_far: f32,
+    quality: Quality,
     steady: bool,
     /// Seconds since the visit began, which the people in the street go by.
     lived: f64,
@@ -131,6 +136,8 @@ struct Heavens {
 
 /// How far one sees, in metres.
 const FAR: f32 = 420.0;
+/// The farthest that anybody can ask for.
+const MOST_SIGHT: f32 = 2520.0;
 /// How far away one stands from somebody whom an address names.
 const NEAR: f32 = 1.6;
 /// How far below a zip line the eyes of its rider are.
@@ -170,7 +177,7 @@ impl Wanderer {
         let today = heavens.calendar.beside(year, of).floor();
         heavens.first = heavens.calendar.in_year(heavens.year, today);
         let width = canvas.width() as usize;
-        canvas.set_height(LINES as u32);
+        canvas.set_height(Quality::USUAL.lines as u32);
         Ok(Wanderer {
             painter: painter(canvas, webgl)?,
             country: Arc::new(Country {
@@ -211,6 +218,9 @@ impl Wanderer {
             width,
             raised_in: 0.0,
             far: FAR,
+            sight: out::FAR_OUT,
+            people_far: PEOPLE_FAR,
+            quality: Quality::USUAL,
             steady: false,
             lived: 0.0,
             watched: town::Watched::default(),
@@ -314,8 +324,12 @@ impl Wanderer {
     /// Swaps the painter for one on another canvas. The town and the walker stay.
     pub fn repaint(&mut self, canvas: HtmlCanvasElement, webgl: bool) -> Result<(), JsValue> {
         canvas.set_width(self.width as u32);
-        canvas.set_height(LINES as u32);
+        canvas.set_height(self.quality.lines as u32);
         self.painter = painter(canvas, webgl)?;
+        if let Painter::Gl(gl) = &mut self.painter {
+            gl.quality = self.quality;
+        }
+        self.resize(self.width);
         (self.dress, self.dressed_at) = (None, None);
         if let (Painter::Gl(gl), Some(scene)) = (&mut self.painter, &self.scene) {
             gl.open(scene)?;
@@ -331,9 +345,27 @@ impl Wanderer {
     pub fn resize(&mut self, width: usize) {
         self.width = width;
         if let Painter::Soft(soft, _) = &mut self.painter {
-            **soft = Soft::new(width);
+            **soft = Soft::of(width, self.quality);
             (self.dress, self.dressed_at) = (None, None);
         }
+    }
+
+    /// How much work a picture may be: how many lines it has, how far one sees on a clear day, how far away one sees people
+    /// and animals, how much farther than usual one sees the models themselves, and how many spots a dot of the picture
+    /// takes the mean of at most. The weather takes its part of how far one sees, as always. The page has made the canvas as
+    /// high as that already, and calls [`Wanderer::resize`] after this.
+    pub fn graphics(&mut self, lines: usize, sight: f32, people: f32, detail: f32, taps: u8) {
+        self.sight = sight.clamp(FAR, MOST_SIGHT);
+        self.people_far = people.clamp(40.0, FAR);
+        self.quality = Quality {
+            lines: lines.clamp(100, 2160),
+            detail: detail.clamp(0.25, 4.0),
+            taps: taps.clamp(1, 16),
+        };
+        if let Painter::Gl(gl) = &mut self.painter {
+            gl.quality = self.quality;
+        }
+        self.resize(self.width);
     }
 
     /// Turns the head: radians clockwise, and half pictures up.
@@ -580,6 +612,10 @@ impl Wanderer {
             return Ok(());
         };
         scene.dark = dark;
+        scene.detail = self.quality.detail;
+        if let Some(next) = &mut self.next {
+            next.scene.detail = self.quality.detail;
+        }
         let see = Watching {
             camera: &camera,
             bodies: &scene.bodies,
@@ -594,9 +630,9 @@ impl Wanderer {
             street.swarming(&stings, from);
             street.beasts(&beasts, from);
             street.boats(&scene.town.boats(at, BOATS_FAR, self.lived), from);
-            let bathers = scene.town.bathers(at, PEOPLE_FAR, hour, summer);
+            let bathers = scene.town.bathers(at, self.people_far, hour, summer);
             street.bathing(&bathers, &see);
-            street.watching(&scene.town.crowd(at, PEOPLE_FAR, hour), &see);
+            street.watching(&scene.town.crowd(at, self.people_far, hour), &see);
             if let Some(line) = scene.town.line() {
                 let riders = scene.town.riders(self.lived, hour);
                 street.zip_line(line, &riders, camera.eye, camera.far);
@@ -614,7 +650,7 @@ impl Wanderer {
         }
         let mut leaves = Moving::default();
         scene.doors(&mut leaves, &camera);
-        for (people, up) in scene.beyond_the_well(camera.eye, PEOPLE_FAR, self.lived, hour) {
+        for (people, up) in scene.beyond_the_well(camera.eye, self.people_far, self.lived, hour) {
             leaves.rooms.higher(Mesh::of_people(&people, &see), up);
         }
         moving.rooms.corners.append(&mut leaves.rooms.corners);
@@ -1086,7 +1122,7 @@ fn pin(view: &str, room: &str, at: [f64; 2]) -> town::Pin {
     }
 }
 
-/// How far away one still sees people: farther than this they would be a pixel or two.
+/// How far away one still sees people, unless the page says otherwise: farther than this they would be a pixel or two.
 const PEOPLE_FAR: f32 = 160.0;
 /// How far away one sees a big boat.
 const BOATS_FAR: f32 = 400.0;
@@ -1146,9 +1182,9 @@ impl Wanderer {
     fn people(&self, at: town::V2) -> Vec<town::Person> {
         self.scene.as_ref().map_or_else(Vec::new, |s| {
             let hour = self.clock.hour as f32;
-            let mut all = s.town.people_now(at, PEOPLE_FAR, self.now());
+            let mut all = s.town.people_now(at, self.people_far, self.now());
             if self.in_season() == Season::Winter {
-                all.extend(s.town.with_roundies(at, PEOPLE_FAR, hour));
+                all.extend(s.town.with_roundies(at, self.people_far, hour));
             }
             all
         })
@@ -1158,16 +1194,16 @@ impl Wanderer {
     fn stings(&self, at: town::V2) -> Vec<town::Sting> {
         self.scene.as_ref().map_or_else(Vec::new, |s| {
             s.town
-                .stings(at, PEOPLE_FAR, self.lived, self.clock.hour as f32)
+                .stings(at, self.people_far, self.lived, self.clock.hour as f32)
         })
     }
 
     /// Every animal near enough to be seen.
     fn animals(&self, at: town::V2) -> Vec<town::Beast> {
         self.scene.as_ref().map_or_else(Vec::new, |s| {
-            let mut all = s.town.animals_now(at, PEOPLE_FAR, self.now());
+            let mut all = s.town.animals_now(at, self.people_far, self.now());
             if self.in_season() == Season::Winter {
-                all.extend(s.town.roundies(at, PEOPLE_FAR, self.lived));
+                all.extend(s.town.roundies(at, self.people_far, self.lived));
             }
             all
         })
@@ -1305,7 +1341,7 @@ impl Wanderer {
             eye: [x, eye, z],
             yaw: self.walker.yaw as f32,
             pitch: self.walker.pitch as f32,
-            shape: self.width as f32 / LINES as f32,
+            shape: self.width as f32 / self.quality.lines as f32,
             far: self.sees_as_far_as(eye),
         }
     }

@@ -1,0 +1,122 @@
+{
+ "014aafd687c1": {
+  "en": "The walk times its own pictures",
+  "t": "Jalan-jalan mengukur waktu gambarnya sendiri"
+ },
+ "0b64d6840518": {
+  "en": "A first guess",
+  "t": "Tebakan pertama"
+ },
+ "0e64ac46ec61": {
+  "en": "Deovandski, 2027-01-01: “propose a cluster of settings that allows the user to change, such as drawing distance, resolution, etc. And develop an auto-detection algorithm that has a low, medium, high range.”",
+  "t": "Deovandski, 2027-01-01: “usulkan sekelompok pengaturan yang bisa diubah pengguna, seperti jarak gambar, resolusi, dll. Dan kembangkan algoritma deteksi otomatis yang punya rentang rendah, sedang, tinggi.”"
+ },
+ "15b6fcc10071": {
+  "en": "A single slow picture changes nothing. The walk goes a level down only when most pictures of some seconds come too late.",
+  "t": "Satu gambar yang lambat tidak mengubah apa-apa. Jalan-jalan hanya turun satu tingkat kalau sebagian besar gambar dalam beberapa detik terlambat."
+ },
+ "1a288b172809": {
+  "en": "Somebody presses Walk",
+  "t": "Seseorang menekan Jalan"
+ },
+ "1d0c075d31cc": {
+  "en": "The debug screen says which level it is and why.",
+  "t": "Layar debug mengatakan tingkat mana dan mengapa."
+ },
+ "2462f2869a7c": {
+  "en": "Vraki Wanderer · How fine the picture is",
+  "t": "Vraki Wanderer · Sehalus apa gambarnya"
+ },
+ "2e73e55f2f5a": {
+  "en": "What the browser tells about the device, and how long each picture takes",
+  "t": "Apa yang diberitahukan peramban tentang perangkatnya, dan berapa lama setiap gambar"
+ },
+ "38d887b61bc6": {
+  "en": "The walk measures itself",
+  "t": "Jalan-jalan mengukur dirinya sendiri"
+ },
+ "42a6d50f060f": {
+  "en": "Low, medium or high",
+  "t": "Rendah, sedang, atau tinggi"
+ },
+ "4dcd110b5b27": {
+  "en": "What the visitor chose, and the level that was found, in the browser",
+  "t": "Apa yang dipilih pengunjung, dan tingkat yang ditemukan, di peramban"
+ },
+ "63101c5c9776": {
+  "en": "Three levels, a first guess and a watch",
+  "t": "Tiga tingkat, tebakan pertama, dan pengamat"
+ },
+ "6c6f556b55e0": {
+  "en": "It is the look, not a way to save work. Whoever wants a sharper picture can choose it.",
+  "t": "Itulah gayanya, bukan cara menghemat kerja. Siapa yang mau gambar lebih tajam bisa memilihnya."
+ },
+ "778eb8ebf6e6": {
+  "en": "Who picks the level",
+  "t": "Siapa yang memilih tingkat"
+ },
+ "7d1754764e53": {
+  "en": "A level higher",
+  "t": "Satu tingkat lebih tinggi"
+ },
+ "7e16965601cf": {
+  "en": "<code translate=\"no\">tools/graphics-test.ts</code> walks on pretended devices, from an old phone to a fast computer",
+  "t": "<code translate=\"no\">tools/graphics-test.ts</code> berjalan di perangkat pura-pura, dari ponsel lama sampai komputer cepat"
+ },
+ "931b57b75b39": {
+  "en": "Settings, and a level that is found",
+  "t": "Pengaturan, dan tingkat yang ditemukan sendiri"
+ },
+ "9920ca2fa6ec": {
+  "en": "Too late",
+  "t": "Terlambat"
+ },
+ "99e9c80961a8": {
+  "en": "A level lower",
+  "t": "Satu tingkat lebih rendah"
+ },
+ "aadc175e2cfc": {
+  "en": "How every device gets a picture that it can paint in time, and what a visitor can change.",
+  "t": "Bagaimana setiap perangkat mendapat gambar yang sempat dilukisnya, dan apa yang bisa diubah pengunjung."
+ },
+ "b3b45235bd64": {
+  "en": "unless somebody chose",
+  "t": "kecuali seseorang sudah memilih"
+ },
+ "c5834d3aed7e": {
+  "en": "With time to spare",
+  "t": "Masih ada waktu"
+ },
+ "cff6b2a1c9ff": {
+  "en": "It never tries a level again that was too slow, so it doesn’t go up and down all the time. On the next visit it begins with what it found.",
+  "t": "Tingkat yang terlalu lambat tidak pernah dicoba lagi, jadi tidak naik turun terus. Pada kunjungan berikutnya ia mulai dari yang sudah ditemukan."
+ },
+ "d8267fa0c14d": {
+  "en": "Do they come in time?",
+  "t": "Apakah gambarnya tepat waktu?"
+ },
+ "df3defb8221a": {
+  "en": "A level sets four things: how far one sees, how far away one sees people and animals, how soon things far away become simpler, and how smooth the ground is there.",
+  "t": "Satu tingkat menentukan empat hal: seberapa jauh kita melihat, seberapa jauh kita melihat orang dan hewan, seberapa cepat benda yang jauh menjadi lebih sederhana, dan seberapa halus tanah di sana."
+ },
+ "e4f5ff7d35ab": {
+  "en": "The same pixel art on every level",
+  "t": "Seni piksel yang sama di setiap tingkat"
+ },
+ "e9540e29cca6": {
+  "en": "The walk, with Graphics in its menu",
+  "t": "Jalan-jalan, dengan Grafis di menunya"
+ },
+ "f9c04970f6f3": {
+  "en": "A browser tells little about its device, and some tell nothing. How long a picture takes is always true.",
+  "t": "Peramban hanya memberi tahu sedikit tentang perangkatnya, dan ada yang tidak memberi tahu apa-apa. Berapa lama sebuah gambar dibuat selalu benar."
+ },
+ "fcf159a9813e": {
+  "en": "by the graphics card, the memory and the processor",
+  "t": "berdasarkan kartu grafis, memori, dan prosesor"
+ },
+ "fdb3d55cdb26": {
+  "en": "How fine the picture is",
+  "t": "Sehalus apa gambarnya"
+ }
+}

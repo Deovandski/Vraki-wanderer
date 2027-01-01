@@ -6,8 +6,8 @@ import type { World } from './engine';
 import { seen, thing, toAtlas, toWalk } from './issue';
 
 interface Parts { dialog: HTMLDialogElement; picture: HTMLCanvasElement; what: HTMLElement; told: HTMLElement; copy: HTMLButtonElement; atlas: HTMLAnchorElement; walk: HTMLAnchorElement }
-/** How much larger the picture is in the issue than the engine paints it. */
-const TIMES = 3;
+/** About how high the picture is in the issue: the engine's own is smaller. */
+const HIGH = 600;
 
 export class Report {
   private el: Parts;
@@ -24,7 +24,8 @@ export class Report {
   open(view: HTMLCanvasElement, debug: string, here: string): void {
     const s = seen(debug);
     const { picture, what, told, atlas, walk, dialog } = this.el;
-    [picture.width, picture.height] = [view.width * TIMES, view.height * TIMES];
+    const times = Math.max(1, Math.round(HIGH / view.height));
+    [picture.width, picture.height] = [view.width * times, view.height * times];
     const ctx = picture.getContext('2d')!;
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(view, 0, 0, picture.width, picture.height);

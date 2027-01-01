@@ -38,7 +38,7 @@ bind   makes the browser's file out of `web`
 1. `atlas` reads a layout. Each item keeps its line, its basis and its source in the Atlas's words.
 2. `town::raise` makes it metres. The country around the town comes from the world map, then water, streets, buildings, a city's lots, and trees, in that order.
 3. `look` turns the town into triangles, in squares of 64 m, and only the squares near the camera.
-4. A painter draws it 200 lines high. The page enlarges it with hard pixels.
+4. A painter draws it 200 lines high, unless somebody chose more. The page enlarges it with hard pixels.
 
 **A dot takes the mean of what it covers.** From the fountain, one dot of the picture covers several rows of tiles on Sanbi Castle's roof. Until 2026-12-31 it showed just one of them, and wide bands crawled over the roof as one turned. Now `Cover` (`look/src/sizes.rs`) says how many texels a dot covers and in which direction, and the painter takes the mean along that way, from a smaller size of the texture if need be. The ground has no texture, so `Spread` (`look/src/light.rs`) does the same with its pattern. Near by, a dot covers less than one texel and stays as hard as it was. What is see-through keeps its hard edge, and what shines at night keeps its own colour.
 
@@ -596,6 +596,17 @@ The Atlas has a list of the 88 pictures of volumes 1 to 3, `world/waypoints.json
 The kept spots stay in the browser. "Copy the spots for the Atlas" gives them as JSON, one line for each picture, with the fields that the Atlas's list has: `place`, `view`, `room`, `at`, `eye`, `bearing`, `pitch` and `fov`. The walk never writes to the Atlas, and its `basis` isn't in there: whether a spot counts is Deovandski's to say.
 
 `town/src/chart.rs` turns a spot of the town into the Atlas's own numbers and back (`Town::pin`, `Town::unpin`). In the streets those are the layout's units, inside Sanbi Castle's walls and in its rooms the units of those plans. An embassy is cut open there, so the Atlas has the floor and how far to the right one stands, and no depth. A floor without a plan, like the upper ones of an inn, has no numbers, and the walk says so. The camera slides its picture instead of tilting it, so `pitch` is the angle of the middle of the picture.
+
+## How much work a picture is
+
+The menu of the walk has a Graphics window: a level, what the level sets, the resolution and a frame rate limit ([decision 27](decisions/27-three-levels-and-a-watch.md)). `Wanderer::graphics` takes the numbers, and `look::Quality` carries those that a painter needs: the lines of the picture, how much farther than usual things keep their full shape, and how many spots a dot takes the mean of. Both painters go by it.
+
+- **The choices and the three levels** are in `src/scripts/walk/levels.ts`, once. The window (`src/components/WalkGraphics.astro`) is made from the same list.
+- **The level that a device gets** is a first guess by its graphics card, memory and processor, and then what `watch.ts` measures while somebody walks. The line "graphics" on the debug screen says both.
+- **To try one,** choose it in the window. To have the walk look again, choose Automatic again.
+- **The tests** pretend to be all kinds of devices: `tools/graphics-test.ts`.
+
+![Above, Sanbi from a Big Winga on low, medium and high. Below, its fountain in 200, 400 and 800 lines](pictures/graphics-levels.png)
 
 ## When the walk is slow
 

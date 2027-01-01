@@ -31,10 +31,6 @@
   "en": "A long house with cogs of wood on its front, and people at a table full of cakes that are shaped like fingers",
   "t": "Ein langes Haus mit hölzernen Zahnrädern an der Front und Menschen an einem Tisch voller Kuchen in Fingerform"
  },
- "15cb35cd7938": {
-  "en": "Your Language and Text size choices, whether you turned off the walk's debug screen, its list of keys or its sound, how loud that is, and the spots you keep for the novels' pictures are saved in this browser only, so the site remembers them next time. None of it leaves your device, unless you send the spots to GitHub yourself.",
-  "t": "Deine Sprache, deine Textgröße, ob du den Debug-Bildschirm, die Tastenliste oder den Ton des Spaziergangs ausgeschaltet hast, wie laut er ist, und die Stellen, die du dir für die Bilder der Romane merkst, werden nur in diesem Browser gespeichert, damit die Seite sie beim nächsten Mal kennt. Nichts davon verlässt dein Gerät, es sei denn, du schickst die Stellen selbst an GitHub."
- },
  "198def4d787e": {
   "en": "<strong>Checked before it ships.</strong> The tests open every door, walk through it and back out again, and climb the stairs of every castle, palace and embassy.",
   "t": "<strong>Geprüft, bevor es online geht.</strong> Die Tests öffnen jede Tür, gehen hindurch und wieder hinaus und steigen die Treppen jeder Burg, jedes Palasts und jeder Botschaft hinauf."
@@ -294,6 +290,10 @@
  "c6742bf8dd01": {
   "en": "Hands in yellow sleeves on the reins of a giant blue parrot, with its colorful wing raised, over the roofs around Sanbi Castle",
   "t": "Hände in gelben Ärmeln an den Zügeln eines riesigen blauen Papageis mit erhobenem buntem Flügel, über den Dächern rund um die Burg Sanbi"
+ },
+ "caf5fbd3f68c": {
+  "en": "Your Language and Text size choices, whether you turned off the walk's debug screen, its list of keys or its sound, how loud that is, its graphics, and the spots you keep for the novels' pictures are saved in this browser only, so the site remembers them next time. None of it leaves your device, unless you send the spots to GitHub yourself.",
+  "t": "Deine Sprache, deine Textgröße, ob du den Debug-Bildschirm, die Tastenliste oder den Ton des Spaziergangs ausgeschaltet hast, wie laut er ist, seine Grafik, und die Stellen, die du dir für die Bilder der Romane merkst, werden nur in diesem Browser gespeichert, damit die Seite sie beim nächsten Mal kennt. Nichts davon verlässt dein Gerät, es sei denn, du schickst die Stellen selbst an GitHub."
  },
  "d187be30f40e": {
   "en": "A small 3D engine that raises the towns of <a href=\"https://husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a> from their official maps, so you can walk their streets in a browser. It starts in Sanbi, outside the castle's gate, and more than a hundred other places are a journey away.",

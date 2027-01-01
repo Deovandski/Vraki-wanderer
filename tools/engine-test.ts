@@ -69,6 +69,29 @@ for (const id of ['cocona-island', 'cliffbay', 'sanbi', 'unnamed-16']) {
   console.log(`${id}: raised, painted, walked ${far.toFixed(1)} m, looked at ${file}, ${Math.round(performance.now() - started)} ms`);
 }
 
+// Somebody chooses other graphics: a finer picture, and how far one sees. What they don't choose stays.
+{
+  const w = make(false);
+  w.open(world('drafts/layouts/cocona-island.json'), undefined, undefined, () => performance.now());
+  const line = (name: string): string | undefined => w.debug().split('\n').find((l) => l.split('\t')[1] === name)?.split('\t')[2];
+  w.paint();
+  const usual = shown;
+  assert.equal(line('people')?.split(' within ')[1], '160 m');
+  for (const [lines, people] of [[400, 80], [200, 160]]) {
+    w.graphics(lines, 1260, people, 1, 8);
+    w.resize(lines * 1.6);
+    w.paint();
+    assert.equal(shown.length, lines * 1.6 * lines * 4, `a picture of ${lines} lines`);
+    assert.equal(line('picture'), `${lines * 1.6} x ${lines}`);
+    assert.equal(line('people')?.split(' within ')[1], `${people} m`);
+  }
+  assert.deepEqual(shown, usual, 'and back to the same picture');
+  w.graphics(5, 9e9, -1, NaN, 0);
+  w.resize(160);
+  w.paint();
+  assert.equal(shown.length, 160 * 100 * 4, 'nobody gets a picture without lines');
+}
+
 // Whom one can know by name has a name over them, and a window with what is known.
 {
   const people = world('people/towns/sanbi.json');

@@ -3,6 +3,10 @@
   "en": "Work",
   "t": "Travail"
  },
+ "008a93b2c8de": {
+  "en": "A level sets the four lists above. Fog, rain and snow still shorten how far you see.",
+  "t": "Un niveau fixe les quatre listes ci-dessus. Le brouillard, la pluie et la neige réduisent quand même la vue."
+ },
  "00a5f5989ccf": {
   "en": "Shut the door",
   "t": "Fermer la porte"
@@ -30,6 +34,10 @@
  "049901e0b612": {
   "en": "vengeful",
   "t": "rancune"
+ },
+ "0547300ec7cb": {
+  "en": "Drawing distance<select name=\"sight\" translate=\"no\"><option value=\"420\">420 m</option><option value=\"630\">630 m</option><option value=\"840\">840 m</option><option value=\"1260\">1260 m</option><option value=\"1890\">1890 m</option><option value=\"2520\">2520 m</option></select>",
+  "t": "Distance d’affichage<select name=\"sight\" translate=\"no\"><option value=\"420\">420 m</option><option value=\"630\">630 m</option><option value=\"840\">840 m</option><option value=\"1260\">1260 m</option><option value=\"1890\">1890 m</option><option value=\"2520\">2520 m</option></select>"
  },
  "055b9a4cd714": {
   "en": "humble",
@@ -223,6 +231,10 @@
   "en": "hardworking",
   "t": "ardeur au travail"
  },
+ "226c6e1d012a": {
+  "en": "Level<select name=\"level\"><option value=\"auto\">Automatic</option><option value=\"low\">Low</option><option value=\"medium\">Medium</option><option value=\"high\">High</option><option value=\"own\">My own</option></select>",
+  "t": "Niveau<select name=\"level\"><option value=\"auto\">Automatique</option><option value=\"low\">Bas</option><option value=\"medium\">Moyen</option><option value=\"high\">Élevé</option><option value=\"own\">Le mien</option></select>"
+ },
  "22fb76e46f64": {
   "en": "Travel",
   "t": "Voyager"
@@ -323,6 +335,10 @@
   "en": "Long Bridge Rest",
   "t": "Halte du Long Pont"
  },
+ "3c7e2aed9be0": {
+  "en": "For this device the walk picked medium.",
+  "t": "Pour cet appareil, la balade a choisi le niveau moyen."
+ },
  "3cc6e124a8e4": {
   "en": "Text size",
   "t": "Taille du texte"
@@ -398,6 +414,10 @@
  "4e4f44332e54": {
   "en": "The picture is copied. Paste it into the issue.",
   "t": "L’image est copiée. Collez-la dans le ticket."
+ },
+ "4ffd7dabf417": {
+  "en": "Detail of things far away<select name=\"detail\"><option value=\"0.5\">Less</option><option value=\"1\">Normal</option><option value=\"2\">More</option></select>",
+  "t": "Détail des choses lointaines<select name=\"detail\"><option value=\"0.5\">Moins</option><option value=\"1\">Normal</option><option value=\"2\">Plus</option></select>"
  },
  "50b918557025": {
   "en": "Embassy",
@@ -711,6 +731,10 @@
   "en": "Glassmaker",
   "t": "Verrerie"
  },
+ "8603b3f819ad": {
+  "en": "Frame rate limit<select name=\"limit\"><option value=\"0\">No limit</option><option value=\"30\">30</option><option value=\"60\">60</option></select>",
+  "t": "Limite d’images par seconde<select name=\"limit\"><option value=\"0\">Aucune limite</option><option value=\"30\">30</option><option value=\"60\">60</option></select>"
+ },
  "87a7f609bd3a": {
   "en": "Shared Wagon",
   "t": "Chariot Partagé"
@@ -823,6 +847,10 @@
   "en": "gloomy",
   "t": "morosité"
  },
+ "93c2ca526471": {
+  "en": "200 lines are the pixel art of the Atlas. More of them are sharper and take more work.",
+  "t": "200 lignes, c’est le pixel art de l’Atlas. Davantage de lignes donnent une image plus nette et plus de travail."
+ },
  "93d57f40c99a": {
   "en": "In from the terrace: %",
   "t": "Rentrer de la terrasse : %"
@@ -899,6 +927,10 @@
   "en": "Spec sheet",
   "t": "Fiche technique"
  },
+ "a10f313ab103": {
+  "en": "For this device the walk picked high.",
+  "t": "Pour cet appareil, la balade a choisi le niveau élevé."
+ },
  "a1a357330356": {
   "en": "Tailoring School",
   "t": "École de Couture"
@@ -906,6 +938,10 @@
  "a2c1a3d6bc23": {
   "en": "Both open GitHub with the place, the file and the spot filled in. Say what is wrong and paste the picture. Nothing is posted until you submit it there, with your own GitHub account.",
   "t": "Les deux ouvrent GitHub avec le lieu, le fichier et l’endroit déjà remplis. Dites ce qui ne va pas et collez l’image. Rien n’est publié tant que vous ne l’envoyez pas là-bas, avec votre propre compte GitHub."
+ },
+ "a2c310525b21": {
+  "en": "For this device the walk picked low.",
+  "t": "Pour cet appareil, la balade a choisi le niveau bas."
  },
  "a2f8cb4fe695": {
   "en": "Cocona Inn",
@@ -975,6 +1011,10 @@
   "en": "Fish Gut Hostel",
   "t": "Auberge des Tripes de Poisson"
  },
+ "ab255c27aec8": {
+  "en": "Graphics",
+  "t": "Graphismes"
+ },
  "ac21a4765ce8": {
   "en": "Accountant",
   "t": "Comptabilité"
@@ -1030,6 +1070,10 @@
  "b0e11c035f6d": {
   "en": "Inn",
   "t": "Auberge"
+ },
+ "b13fada718f9": {
+  "en": "People and animals<select name=\"people\" translate=\"no\"><option value=\"80\">80 m</option><option value=\"160\">160 m</option><option value=\"240\">240 m</option><option value=\"320\">320 m</option></select>",
+  "t": "Gens et animaux<select name=\"people\" translate=\"no\"><option value=\"80\">80 m</option><option value=\"160\">160 m</option><option value=\"240\">240 m</option><option value=\"320\">320 m</option></select>"
  },
  "b1b0b8de8a62": {
   "en": "patient",
@@ -1154,6 +1198,10 @@
  "bf218730a9e9": {
   "en": "Couldn’t share it here. The address is {url}",
   "t": "Impossible de partager ici. L’adresse est {url}"
+ },
+ "bf9c238f8d48": {
+  "en": "Resolution, in lines<select name=\"lines\" translate=\"no\"><option value=\"150\">150</option><option value=\"200\">200</option><option value=\"300\">300</option><option value=\"400\">400</option><option value=\"600\">600</option><option value=\"800\">800</option></select>",
+  "t": "Résolution, en lignes<select name=\"lines\" translate=\"no\"><option value=\"150\">150</option><option value=\"200\">200</option><option value=\"300\">300</option><option value=\"400\">400</option><option value=\"600\">600</option><option value=\"800\">800</option></select>"
  },
  "bfc28e7c9e09": {
   "en": "Winga tamer",
@@ -1471,6 +1519,10 @@
   "en": "Road maintainer",
   "t": "Entretien des routes"
  },
+ "f62583c3e40b": {
+  "en": "30 a second saves battery.",
+  "t": "30 par seconde économisent la batterie."
+ },
  "f69572fee87a": {
   "en": "On the Atlas",
   "t": "Dans l’Atlas"
@@ -1478,6 +1530,10 @@
  "f6ed6f9e7dd0": {
   "en": "Boat to the other side",
   "t": "Bateau vers l’autre rive"
+ },
+ "f782dfd462fa": {
+  "en": "Smoothing of what is far away<select name=\"smooth\"><option value=\"2\">Less</option><option value=\"8\">Normal</option></select>",
+  "t": "Lissage de ce qui est loin<select name=\"smooth\"><option value=\"2\">Moins</option><option value=\"8\">Normal</option></select>"
  },
  "f8a9289d923c": {
   "en": "Tanner",

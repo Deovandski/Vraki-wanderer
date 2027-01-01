@@ -5,6 +5,8 @@ import { Controls } from './controls';
 import { DebugScreen } from './debug';
 import { KEYS, type Pressed } from './keys';
 import { arrange, BELOW, padSize } from './layout';
+import { Graphics } from './graphics';
+import { LINES } from './levels';
 import { Library, type Place, type Wanderer, type World } from './engine';
 import { Minimap } from './minimap';
 import { Doorways } from './doorways';
@@ -25,8 +27,6 @@ const library = new Library(document.documentElement.dataset.base ?? '', stage.d
 const FIRST = 'sanbi';
 /** The hour at which every walk begins (engine/walk/src/clock.rs). */
 const BEGINS = 10;
-/** The picture is always this high. How wide it is, and where it stands on the screen: layout.ts. */
-const LINES = 200;
 /** A phone or a tablet that is held upright has room for touch pads. `?pads` shows them on every screen, to look at them. */
 const UPRIGHT = matchMedia('(pointer: coarse) and (orientation: portrait)');
 const PADS = new URLSearchParams(location.search).has('pads');
@@ -73,6 +73,7 @@ class Walk {
   private report!: Report;
   private pictures!: Pictures;
   private names!: Names;
+  private graphics?: Graphics;
   private doorways = new Doorways($('doorways'));
   private keeper?: TimeKeeper;
   private sound?: Sound;
@@ -135,6 +136,7 @@ class Walk {
         this.go(to.id, from).then(() => this.wanderer.pass(days * 24)).catch(failed);
       },
     });
+    this.graphics = new Graphics($<HTMLDialogElement>('graphics'), this.wanderer, this.canvas, () => this.fit());
     this.report = new Report({
       dialog: $<HTMLDialogElement>('report'), picture: $<HTMLCanvasElement>('report-picture'), what: $('report-what'), told: $('report-told'),
       copy: $<HTMLButtonElement>('report-copy'), atlas: $<HTMLAnchorElement>('report-atlas'), walk: $<HTMLAnchorElement>('report-walk'),
@@ -206,6 +208,7 @@ class Walk {
     this.walking = true;
     this.last = 0;
     this.debug.arrived();
+    this.graphics?.arrived();
     this.fit();
     stage.focus({ preventScroll: true });
     requestAnimationFrame((now) => this.frame(now));
@@ -249,8 +252,7 @@ class Walk {
   /** A canvas can only ever have one kind of painter, so another painter gets another canvas. */
   private fresh(): HTMLCanvasElement {
     const canvas = document.createElement('canvas');
-    canvas.width = this.wide();
-    canvas.height = LINES;
+    [canvas.width, canvas.height] = this.size();
     canvas.setAttribute('role', 'img');
     canvas.setAttribute('aria-label', t('picture'));
     // A phone that needs its graphics card for something else takes it away. The processor goes on.
@@ -259,20 +261,24 @@ class Walk {
     return (this.canvas = canvas);
   }
 
-  private wide(): number {
+  /** How many dots the picture has. How wide it is for its height, and where it stands on the screen: layout.ts. */
+  private size(): [wide: number, high: number] {
     const { width, height } = stage.getBoundingClientRect();
     const upright = PADS || UPRIGHT.matches;
     const { above, high, shape, strip } = arrange(width, height, upright, !!this.debug?.on);
     stage.toggleAttribute('data-upright', upright);
     stage.toggleAttribute('data-strip', strip);
     for (const [name, size] of [['--above', above], ['--high', high], ['--below', BELOW], ['--pad', padSize(width)]] as const) stage.style.setProperty(name, `${size}px`);
-    return Math.round(LINES * shape);
+    // More lines than the screen has there would cost for nothing.
+    const lines = Math.min(this.graphics?.lines ?? LINES, Math.max(LINES, Math.round(high * devicePixelRatio)));
+    return [Math.round(lines * shape), lines];
   }
 
   private fit(): void {
-    const width = this.wide();
-    if (!this.canvas || width === this.canvas.width) return;
-    this.canvas.width = width;
+    const [width, lines] = this.size();
+    if (!this.canvas || (width === this.canvas.width && lines === this.canvas.height)) return;
+    [this.canvas.width, this.canvas.height] = [width, lines];
+    this.graphics?.tell(lines);
     this.wanderer.resize(width);
     this.wanderer.paint();
   }
@@ -313,6 +319,7 @@ class Walk {
 
   private frame(now: number): void {
     if (!this.walking) return;
+    if (this.graphics && !this.graphics.pace.ready(now)) return void requestAnimationFrame((n) => this.frame(n));
     const seconds = this.last ? (now - this.last) / 1000 : 0;
     this.last = now;
     const i = this.controls.intent;
@@ -329,8 +336,10 @@ class Walk {
     this.doorways.show(this.wanderer.doorways());
     this.sound?.frame(now, () => this.wanderer.heard());
     this.debug.frame(now, { ms: seconds * 1000, steps: stepped - started, paint: painted - stepped });
+    if (seconds) this.graphics?.frame(seconds * 1000, painted - started);
     if (now - this.slow > 120) {
       this.slow = now;
+      if (this.graphics) this.debug.notes.set('graphics', this.graphics.says);
       const away = this.trip.paint(now);
       if (!away) this.map.paint($<HTMLCanvasElement>('minimap'));
       if (stage.hasAttribute('data-trip') !== away) stage.toggleAttribute('data-trip', away);
@@ -527,6 +536,7 @@ class Walk {
     from('menu-winga', () => this.winga());
     from('menu-season', season);
     from('menu-report', report);
+    from('menu-graphics', () => { this.controls.letGo(); this.graphics?.open(); });
     from('menu-full', () => full());
     $('menu-debug').addEventListener('click', debug);
     $('menu-keys').addEventListener('click', () => list());
@@ -625,7 +635,7 @@ class Walk {
     });
     // The address asked for is the event's own: by now the walk may have written the spot where one stands over it.
     addEventListener('hashchange', (e) => { const a = address(new URL(e.newURL).hash); if (a.id !== this.place?.id || a.spot) void this.go(a.id, undefined, a.spot).catch(failed); });
-    for (const d of [dialog, menu, $<HTMLDialogElement>('travel'), $<HTMLDialogElement>('report'), $<HTMLDialogElement>('pictures'), $<HTMLDialogElement>('profile')]) d.addEventListener('close', () => stage.focus({ preventScroll: true }));
+    for (const d of [dialog, menu, $<HTMLDialogElement>('travel'), $<HTMLDialogElement>('report'), $<HTMLDialogElement>('pictures'), $<HTMLDialogElement>('profile'), $<HTMLDialogElement>('graphics')]) d.addEventListener('close', () => stage.focus({ preventScroll: true }));
   }
 }
 

@@ -31,6 +31,7 @@ mod novels;
 pub mod palette;
 mod pick;
 mod pieces;
+mod quality;
 mod rider;
 mod rides;
 mod roofs;
@@ -58,6 +59,7 @@ pub use doorways::{Doorway, FAR as ICONS_FROM, doorways};
 pub use light::{Light, Lights, MOON_SIZE, SUN_SIZE, Spread, chance, cobble};
 pub use mesh::{Mesh, Vertex, colour_of};
 pub use pick::{Hit, Known, known, pick, read};
+pub use quality::Quality;
 pub use rider::{Myself, Ridden};
 pub use rides::{Coach, SEATS};
 pub use roofs::Roofs;
@@ -69,5 +71,5 @@ pub use textures::{GLOWS, HALO, LAYERS, Layer, RAINLIT, TEXELS, textures};
 pub use vista::{Beyond, Corner, Key, Patch, Vista, growth, relief};
 pub use ways::read_beside_the_road;
 
-/// How many lines high a picture is. The page enlarges it with hard pixels.
+/// How many lines high a picture is, unless somebody wants another ([`Quality`]). The page enlarges it with hard pixels.
 pub const LINES: usize = 200;

@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import Base from '../layouts/Base.astro';
 import { REPO_URL, SITE_NAME, url } from '../lib/site';
+import WalkGraphics from '../components/WalkGraphics.astro';
 import WalkKeys from '../components/WalkKeys.astro';
 
 const read = (file: string): string => (fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '{}');
@@ -104,9 +105,12 @@ const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
         <button type="button" data-walk="menu-keys" aria-pressed="true">List of keys <kbd class="with-keys">H</kbd></button>
         <button type="button" data-walk="menu-sound" aria-pressed="true">Sound <kbd class="with-keys">L</kbd></button>
         <label class="walk-volume">Volume <input type="range" data-walk="volume" min="0" max="100" step="5" value="70"></label>
+        <button type="button" data-walk="menu-graphics">Graphics</button>
         <button type="button" data-walk="menu-full">Full screen <kbd class="with-keys">Enter</kbd></button>
       </form>
     </dialog>
+
+    <WalkGraphics />
 
     <dialog class="walk-map" data-walk="map" aria-labelledby="walk-map-title">
       <form method="dialog"><h2 id="walk-map-title" data-walk="map-title" translate="no"></h2><button aria-label="Close" autofocus>✕</button></form>

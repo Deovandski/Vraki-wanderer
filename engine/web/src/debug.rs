@@ -32,7 +32,8 @@ pub fn screen(w: &Wanderer) -> String {
     let (triangles, draws, kept) = w.painted();
     let mut left: Vec<Line> = vec![
         ("painter", w.painter_name().into()),
-        ("picture", format!("{} x {}", w.width, look::LINES)),
+        ("picture", format!("{} x {}", w.width, w.quality.lines)),
+        ("one sees", format!("{:.0} m on a clear day", camera.far)),
         ("triangles", format!("{triangles} in {draws} draws")),
         ("squares", format!("{kept} kept of {}", scene.squares())),
         ("raised in", format!("{:.0} ms", w.raised_in)),
@@ -155,15 +156,17 @@ pub fn screen(w: &Wanderer) -> String {
         (
             "people",
             format!(
-                "{} within 160 m",
-                w.people(w.walker.at.map(|v| v as f32)).len()
+                "{} within {:.0} m",
+                w.people(w.walker.at.map(|v| v as f32)).len(),
+                w.people_far
             ),
         ),
         (
             "animals",
             format!(
-                "{} within 160 m",
-                w.animals(w.walker.at.map(|v| v as f32)).len()
+                "{} within {:.0} m",
+                w.animals(w.walker.at.map(|v| v as f32)).len(),
+                w.people_far
             ),
         ),
     ]);

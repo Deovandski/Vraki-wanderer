@@ -9,6 +9,6 @@ The engine turns a town into a scene: triangles, textures and light, with no wor
 
 The second one is there because it needs nothing. It runs in CI, where there is no graphics card, and paints each town from fixed spots, so a pull request can show before and after. It runs in a browser without WebGL 2, so nobody meets a black page. And on the debug screen one key swaps the two: if only one of them draws something wrong, the fault is in that painter, and if both do, it is in the town.
 
-The picture is 200 lines high on purpose, so the software painter keeps up.
+The picture is 200 lines high on purpose, so the software painter keeps up. Since 2027-01-01 a visitor can choose more ([decision 27](27-three-levels-and-a-watch.md)).
 
 **What it costs:** the ground's pattern, the haze and the mean of what a dot covers are written twice, once in Rust and once in the shader. They are small, they sit next to each other in `engine/look`, and each says so.

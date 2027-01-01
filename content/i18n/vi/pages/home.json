@@ -31,10 +31,6 @@
   "en": "A long house with cogs of wood on its front, and people at a table full of cakes that are shaped like fingers",
   "t": "Một ngôi nhà dài có những bánh răng bằng gỗ ở mặt trước, và mọi người bên chiếc bàn đầy bánh hình ngón tay"
  },
- "15cb35cd7938": {
-  "en": "Your Language and Text size choices, whether you turned off the walk's debug screen, its list of keys or its sound, how loud that is, and the spots you keep for the novels' pictures are saved in this browser only, so the site remembers them next time. None of it leaves your device, unless you send the spots to GitHub yourself.",
-  "t": "Ngôn ngữ, cỡ chữ, việc bạn có tắt màn hình gỡ lỗi, danh sách phím hay âm thanh của chuyến đi hay không, âm lượng, và các vị trí bạn giữ cho những bức tranh trong tiểu thuyết chỉ được lưu trong trình duyệt này, để trang nhớ cho lần sau. Không có gì rời khỏi thiết bị của bạn, trừ khi chính bạn gửi các vị trí đó lên GitHub."
- },
  "198def4d787e": {
   "en": "<strong>Checked before it ships.</strong> The tests open every door, walk through it and back out again, and climb the stairs of every castle, palace and embassy.",
   "t": "<strong>Được kiểm tra trước khi đưa lên.</strong> Các bài kiểm thử mở mọi cánh cửa, đi vào rồi đi ra, và leo hết cầu thang của mọi lâu đài, cung điện và đại sứ quán."
@@ -294,6 +290,10 @@
  "c6742bf8dd01": {
   "en": "Hands in yellow sleeves on the reins of a giant blue parrot, with its colorful wing raised, over the roofs around Sanbi Castle",
   "t": "Đôi tay áo vàng cầm dây cương của một con vẹt xanh khổng lồ đang giương cánh sặc sỡ, phía trên những mái nhà quanh lâu đài Sanbi"
+ },
+ "caf5fbd3f68c": {
+  "en": "Your Language and Text size choices, whether you turned off the walk's debug screen, its list of keys or its sound, how loud that is, its graphics, and the spots you keep for the novels' pictures are saved in this browser only, so the site remembers them next time. None of it leaves your device, unless you send the spots to GitHub yourself.",
+  "t": "Ngôn ngữ, cỡ chữ, việc bạn có tắt màn hình gỡ lỗi, danh sách phím hay âm thanh của chuyến đi hay không, âm lượng, đồ họa, và các vị trí bạn giữ cho những bức tranh trong tiểu thuyết chỉ được lưu trong trình duyệt này, để trang nhớ cho lần sau. Không có gì rời khỏi thiết bị của bạn, trừ khi chính bạn gửi các vị trí đó lên GitHub."
  },
  "d187be30f40e": {
   "en": "A small 3D engine that raises the towns of <a href=\"https://husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a> from their official maps, so you can walk their streets in a browser. It starts in Sanbi, outside the castle's gate, and more than a hundred other places are a journey away.",

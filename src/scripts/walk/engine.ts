@@ -33,6 +33,9 @@ export interface Wanderer {
   /** The land around a spot: so many cells of so many metres each. */
   land_map(x: number, z: number, cell: number, wide: number, high: number): Uint8Array;
   repaint(canvas: HTMLCanvasElement, webgl: boolean): void;
+  /** How many lines the picture has, how far one sees and sees people in metres, how much farther than usual things keep
+   *  their full shape, and how many spots a dot takes the mean of. `resize` comes after it. */
+  graphics(lines: number, sight: number, people: number, detail: number, taps: number): void;
   resize(width: number): void;
   look(clockwise: number, up: number): void;
   go(seconds: number, ahead: number, aside: number, turn: number, run: boolean, climb?: number): void;

@@ -1,0 +1,122 @@
+{
+ "014aafd687c1": {
+  "en": "The walk times its own pictures",
+  "t": "산책이 자기 그림의 시간을 잰다"
+ },
+ "0b64d6840518": {
+  "en": "A first guess",
+  "t": "첫 짐작"
+ },
+ "0e64ac46ec61": {
+  "en": "Deovandski, 2027-01-01: “propose a cluster of settings that allows the user to change, such as drawing distance, resolution, etc. And develop an auto-detection algorithm that has a low, medium, high range.”",
+  "t": "Deovandski, 2027-01-01: “그리기 거리, 해상도 등 사용자가 바꿀 수 있는 설정 묶음을 제안해 줘. 그리고 낮음, 중간, 높음 범위가 있는 자동 감지 알고리즘을 개발해 줘.”"
+ },
+ "15b6fcc10071": {
+  "en": "A single slow picture changes nothing. The walk goes a level down only when most pictures of some seconds come too late.",
+  "t": "느린 그림 한 장으로는 아무것도 바뀌지 않습니다. 몇 초 동안의 그림 대부분이 너무 늦을 때만 산책이 한 단계 내려갑니다."
+ },
+ "1a288b172809": {
+  "en": "Somebody presses Walk",
+  "t": "누군가 ‘걷기’를 누른다"
+ },
+ "1d0c075d31cc": {
+  "en": "The debug screen says which level it is and why.",
+  "t": "디버그 화면이 지금 단계와 그 이유를 알려 줍니다."
+ },
+ "2462f2869a7c": {
+  "en": "Vraki Wanderer · How fine the picture is",
+  "t": "Vraki Wanderer · 그림이 얼마나 고운가"
+ },
+ "2e73e55f2f5a": {
+  "en": "What the browser tells about the device, and how long each picture takes",
+  "t": "브라우저가 기기에 대해 알려 주는 것과, 그림 한 장에 걸리는 시간"
+ },
+ "38d887b61bc6": {
+  "en": "The walk measures itself",
+  "t": "산책이 스스로 잰다"
+ },
+ "42a6d50f060f": {
+  "en": "Low, medium or high",
+  "t": "낮음, 중간 또는 높음"
+ },
+ "4dcd110b5b27": {
+  "en": "What the visitor chose, and the level that was found, in the browser",
+  "t": "방문자가 고른 것과 찾아낸 단계를 브라우저에"
+ },
+ "63101c5c9776": {
+  "en": "Three levels, a first guess and a watch",
+  "t": "세 단계, 첫 짐작, 그리고 지켜보기"
+ },
+ "6c6f556b55e0": {
+  "en": "It is the look, not a way to save work. Whoever wants a sharper picture can choose it.",
+  "t": "그것이 이 산책의 모습이지, 일을 줄이려는 방법이 아닙니다. 더 선명한 그림을 원하면 고를 수 있습니다."
+ },
+ "778eb8ebf6e6": {
+  "en": "Who picks the level",
+  "t": "누가 단계를 고르는가"
+ },
+ "7d1754764e53": {
+  "en": "A level higher",
+  "t": "한 단계 높게"
+ },
+ "7e16965601cf": {
+  "en": "<code translate=\"no\">tools/graphics-test.ts</code> walks on pretended devices, from an old phone to a fast computer",
+  "t": "<code translate=\"no\">tools/graphics-test.ts</code>가 오래된 휴대전화부터 빠른 컴퓨터까지 가상의 기기에서 걸어 본다"
+ },
+ "931b57b75b39": {
+  "en": "Settings, and a level that is found",
+  "t": "바꿀 수 있는 설정과 스스로 찾는 단계"
+ },
+ "9920ca2fa6ec": {
+  "en": "Too late",
+  "t": "너무 늦다"
+ },
+ "99e9c80961a8": {
+  "en": "A level lower",
+  "t": "한 단계 낮게"
+ },
+ "aadc175e2cfc": {
+  "en": "How every device gets a picture that it can paint in time, and what a visitor can change.",
+  "t": "모든 기기가 제때 그릴 수 있는 그림을 받는 방법과, 방문자가 바꿀 수 있는 것."
+ },
+ "b3b45235bd64": {
+  "en": "unless somebody chose",
+  "t": "누군가 직접 고르지 않았다면"
+ },
+ "c5834d3aed7e": {
+  "en": "With time to spare",
+  "t": "시간이 남는다"
+ },
+ "cff6b2a1c9ff": {
+  "en": "It never tries a level again that was too slow, so it doesn’t go up and down all the time. On the next visit it begins with what it found.",
+  "t": "너무 느렸던 단계는 다시 시도하지 않으므로 계속 오르내리지 않습니다. 다음 방문은 찾아 둔 단계에서 시작합니다."
+ },
+ "d8267fa0c14d": {
+  "en": "Do they come in time?",
+  "t": "제때 나오는가?"
+ },
+ "df3defb8221a": {
+  "en": "A level sets four things: how far one sees, how far away one sees people and animals, how soon things far away become simpler, and how smooth the ground is there.",
+  "t": "단계는 네 가지를 정합니다. 얼마나 멀리 보이는지, 사람과 동물이 얼마나 멀리서 보이는지, 먼 것이 얼마나 빨리 단순해지는지, 그리고 먼 땅이 얼마나 매끄러운지입니다."
+ },
+ "e4f5ff7d35ab": {
+  "en": "The same pixel art on every level",
+  "t": "모든 단계에서 같은 픽셀 아트"
+ },
+ "e9540e29cca6": {
+  "en": "The walk, with Graphics in its menu",
+  "t": "산책, 메뉴에 ‘그래픽’이 있음"
+ },
+ "f9c04970f6f3": {
+  "en": "A browser tells little about its device, and some tell nothing. How long a picture takes is always true.",
+  "t": "브라우저는 기기에 대해 조금만 알려 주고, 어떤 것은 아무것도 알려 주지 않습니다. 그림 한 장에 걸리는 시간은 언제나 사실입니다."
+ },
+ "fcf159a9813e": {
+  "en": "by the graphics card, the memory and the processor",
+  "t": "그래픽 카드, 메모리, 프로세서를 보고"
+ },
+ "fdb3d55cdb26": {
+  "en": "How fine the picture is",
+  "t": "그림이 얼마나 고운가"
+ }
+}

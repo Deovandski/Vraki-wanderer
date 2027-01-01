@@ -1,0 +1,122 @@
+{
+ "014aafd687c1": {
+  "en": "The walk times its own pictures",
+  "t": "漫步给自己的画面计时"
+ },
+ "0b64d6840518": {
+  "en": "A first guess",
+  "t": "先猜一次"
+ },
+ "0e64ac46ec61": {
+  "en": "Deovandski, 2027-01-01: “propose a cluster of settings that allows the user to change, such as drawing distance, resolution, etc. And develop an auto-detection algorithm that has a low, medium, high range.”",
+  "t": "Deovandski，2027-01-01：“提出一组用户可以更改的设置，比如绘制距离、分辨率等等。再开发一个自动检测算法，分低、中、高三档。”"
+ },
+ "15b6fcc10071": {
+  "en": "A single slow picture changes nothing. The walk goes a level down only when most pictures of some seconds come too late.",
+  "t": "单单一幅慢的画面不会改变什么。只有几秒内大多数画面都来得太晚，漫步才会降一档。"
+ },
+ "1a288b172809": {
+  "en": "Somebody presses Walk",
+  "t": "有人按下“漫步”"
+ },
+ "1d0c075d31cc": {
+  "en": "The debug screen says which level it is and why.",
+  "t": "调试界面会说明现在是哪个档位，以及为什么。"
+ },
+ "2462f2869a7c": {
+  "en": "Vraki Wanderer · How fine the picture is",
+  "t": "Vraki Wanderer · 画面有多精细"
+ },
+ "2e73e55f2f5a": {
+  "en": "What the browser tells about the device, and how long each picture takes",
+  "t": "浏览器透露的设备信息，以及每幅画面花了多久"
+ },
+ "38d887b61bc6": {
+  "en": "The walk measures itself",
+  "t": "漫步自己测量"
+ },
+ "42a6d50f060f": {
+  "en": "Low, medium or high",
+  "t": "低、中或高"
+ },
+ "4dcd110b5b27": {
+  "en": "What the visitor chose, and the level that was found, in the browser",
+  "t": "访客选了什么，以及找到的档位，都留在浏览器里"
+ },
+ "63101c5c9776": {
+  "en": "Three levels, a first guess and a watch",
+  "t": "三个档位、先猜一次，再边走边看"
+ },
+ "6c6f556b55e0": {
+  "en": "It is the look, not a way to save work. Whoever wants a sharper picture can choose it.",
+  "t": "这是它的风格，不是省力的办法。想要更清晰的画面，可以自己选。"
+ },
+ "778eb8ebf6e6": {
+  "en": "Who picks the level",
+  "t": "谁来选档位"
+ },
+ "7d1754764e53": {
+  "en": "A level higher",
+  "t": "升一档"
+ },
+ "7e16965601cf": {
+  "en": "<code translate=\"no\">tools/graphics-test.ts</code> walks on pretended devices, from an old phone to a fast computer",
+  "t": "<code translate=\"no\">tools/graphics-test.ts</code> 在假想的设备上漫步，从旧手机到高速电脑"
+ },
+ "931b57b75b39": {
+  "en": "Settings, and a level that is found",
+  "t": "可以改的设置，和自动找到的档位"
+ },
+ "9920ca2fa6ec": {
+  "en": "Too late",
+  "t": "太慢"
+ },
+ "99e9c80961a8": {
+  "en": "A level lower",
+  "t": "降一档"
+ },
+ "aadc175e2cfc": {
+  "en": "How every device gets a picture that it can paint in time, and what a visitor can change.",
+  "t": "每台设备怎样得到来得及画出的画面，访客又能改些什么。"
+ },
+ "b3b45235bd64": {
+  "en": "unless somebody chose",
+  "t": "除非有人自己选了"
+ },
+ "c5834d3aed7e": {
+  "en": "With time to spare",
+  "t": "还有余裕"
+ },
+ "cff6b2a1c9ff": {
+  "en": "It never tries a level again that was too slow, so it doesn’t go up and down all the time. On the next visit it begins with what it found.",
+  "t": "太慢的档位它不会再试，所以不会一直升升降降。下次来访时，它从上次找到的档位开始。"
+ },
+ "d8267fa0c14d": {
+  "en": "Do they come in time?",
+  "t": "画面来得及吗？"
+ },
+ "df3defb8221a": {
+  "en": "A level sets four things: how far one sees, how far away one sees people and animals, how soon things far away become simpler, and how smooth the ground is there.",
+  "t": "一个档位决定四件事：能看多远，多远还能看见人和动物，远处的东西多早变得简单，以及远处的地面有多平滑。"
+ },
+ "e4f5ff7d35ab": {
+  "en": "The same pixel art on every level",
+  "t": "每个档位都是同样的像素画"
+ },
+ "e9540e29cca6": {
+  "en": "The walk, with Graphics in its menu",
+  "t": "漫步，菜单里有“画面”"
+ },
+ "f9c04970f6f3": {
+  "en": "A browser tells little about its device, and some tell nothing. How long a picture takes is always true.",
+  "t": "浏览器对设备说得很少，有些什么都不说。而画一幅画面要多久，永远是真的。"
+ },
+ "fcf159a9813e": {
+  "en": "by the graphics card, the memory and the processor",
+  "t": "根据显卡、内存和处理器"
+ },
+ "fdb3d55cdb26": {
+  "en": "How fine the picture is",
+  "t": "画面有多精细"
+ }
+}

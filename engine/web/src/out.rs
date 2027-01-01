@@ -8,9 +8,9 @@ use town::{Kind, Town};
 use walk::{Field, NEAR_THE_EDGE, Open, Sky, Spot};
 use wasm_bindgen::prelude::*;
 
-/// How far one sees with a graphics card, in metres: "We can definitely do 3x distance view" (Deovandski, 2026-12-31, by
+/// How far one sees with a graphics card, in metres, unless somebody wants it otherwise: "We can definitely do 3x distance view" (Deovandski, 2026-12-31, by
 /// what his phone showed). The processor paints as far as before.
-const FAR_OUT: f32 = 3.0 * FAR;
+pub(crate) const FAR_OUT: f32 = 3.0 * FAR;
 /// A town is raised when its ground is this much farther away than one sees, in metres.
 const BEFORE: f64 = 260.0;
 /// So much nearer another town has to be than the one that is raised already.
@@ -207,8 +207,8 @@ impl Wanderer {
         };
         let usual = look::far(eye - ground, self.far);
         match self.painter {
-            Painter::Gl(_) => usual.max(FAR_OUT),
-            Painter::Soft(..) => usual,
+            Painter::Gl(_) => self.sight,
+            Painter::Soft(..) => usual.min(self.sight),
         }
     }
 

@@ -31,10 +31,6 @@
   "en": "A long house with cogs of wood on its front, and people at a table full of cakes that are shaped like fingers",
   "t": "एक लंबा मकान, जिसके सामने लकड़ी के दाँतेदार पहिये लगे हैं, और उँगलियों के आकार के केक से भरी मेज़ के पास लोग"
  },
- "15cb35cd7938": {
-  "en": "Your Language and Text size choices, whether you turned off the walk's debug screen, its list of keys or its sound, how loud that is, and the spots you keep for the novels' pictures are saved in this browser only, so the site remembers them next time. None of it leaves your device, unless you send the spots to GitHub yourself.",
-  "t": "आपकी भाषा और टेक्स्ट के आकार की पसंद, यह कि आपने सैर की डीबग स्क्रीन, बटनों की सूची या आवाज़ बंद की है या नहीं, आवाज़ कितनी तेज़ है, और उपन्यासों की तस्वीरों के लिए आपकी रखी जगहें सिर्फ़ इसी ब्राउज़र में सहेजी जाती हैं, ताकि साइट अगली बार याद रखे। इनमें से कुछ भी आपके डिवाइस से बाहर नहीं जाता, जब तक आप ख़ुद जगहें GitHub को न भेजें।"
- },
  "198def4d787e": {
   "en": "<strong>Checked before it ships.</strong> The tests open every door, walk through it and back out again, and climb the stairs of every castle, palace and embassy.",
   "t": "<strong>ऑनलाइन जाने से पहले जाँचा हुआ।</strong> टेस्ट हर दरवाज़ा खोलकर अंदर जाते और बाहर आते हैं, और हर क़िले, महल और दूतावास की सीढ़ियाँ चढ़ते हैं।"
@@ -294,6 +290,10 @@
  "c6742bf8dd01": {
   "en": "Hands in yellow sleeves on the reins of a giant blue parrot, with its colorful wing raised, over the roofs around Sanbi Castle",
   "t": "सनबी क़िले के आसपास की छतों के ऊपर, रंगीन पंख उठाए एक विशाल नीले तोते की लगाम थामे पीली आस्तीनों वाले हाथ"
+ },
+ "caf5fbd3f68c": {
+  "en": "Your Language and Text size choices, whether you turned off the walk's debug screen, its list of keys or its sound, how loud that is, its graphics, and the spots you keep for the novels' pictures are saved in this browser only, so the site remembers them next time. None of it leaves your device, unless you send the spots to GitHub yourself.",
+  "t": "आपकी भाषा और टेक्स्ट के आकार की पसंद, यह कि आपने सैर की डीबग स्क्रीन, बटनों की सूची या आवाज़ बंद की है या नहीं, आवाज़ कितनी तेज़ है, उसके ग्राफ़िक्स, और उपन्यासों की तस्वीरों के लिए आपकी रखी जगहें सिर्फ़ इसी ब्राउज़र में सहेजी जाती हैं, ताकि साइट अगली बार याद रखे। इनमें से कुछ भी आपके डिवाइस से बाहर नहीं जाता, जब तक आप ख़ुद जगहें GitHub को न भेजें।"
  },
  "d187be30f40e": {
   "en": "A small 3D engine that raises the towns of <a href=\"https://husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a> from their official maps, so you can walk their streets in a browser. It starts in Sanbi, outside the castle's gate, and more than a hundred other places are a journey away.",

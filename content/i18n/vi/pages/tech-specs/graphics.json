@@ -1,0 +1,122 @@
+{
+ "014aafd687c1": {
+  "en": "The walk times its own pictures",
+  "t": "Chuyến đi tự bấm giờ các hình ảnh của mình"
+ },
+ "0b64d6840518": {
+  "en": "A first guess",
+  "t": "Phỏng đoán đầu tiên"
+ },
+ "0e64ac46ec61": {
+  "en": "Deovandski, 2027-01-01: “propose a cluster of settings that allows the user to change, such as drawing distance, resolution, etc. And develop an auto-detection algorithm that has a low, medium, high range.”",
+  "t": "Deovandski, 2027-01-01: “đề xuất một nhóm cài đặt mà người dùng có thể thay đổi, như khoảng cách vẽ, độ phân giải, v.v. Và phát triển một thuật toán tự phát hiện có các mức thấp, trung bình, cao.”"
+ },
+ "15b6fcc10071": {
+  "en": "A single slow picture changes nothing. The walk goes a level down only when most pictures of some seconds come too late.",
+  "t": "Chỉ một hình ảnh chậm thì không thay đổi gì. Chuyến đi chỉ xuống một mức khi phần lớn hình ảnh trong vài giây đến quá muộn."
+ },
+ "1a288b172809": {
+  "en": "Somebody presses Walk",
+  "t": "Ai đó nhấn Đi dạo"
+ },
+ "1d0c075d31cc": {
+  "en": "The debug screen says which level it is and why.",
+  "t": "Màn hình gỡ lỗi cho biết đang ở mức nào và vì sao."
+ },
+ "2462f2869a7c": {
+  "en": "Vraki Wanderer · How fine the picture is",
+  "t": "Vraki Wanderer · Hình ảnh mịn đến đâu"
+ },
+ "2e73e55f2f5a": {
+  "en": "What the browser tells about the device, and how long each picture takes",
+  "t": "Những gì trình duyệt cho biết về thiết bị, và mỗi hình ảnh mất bao lâu"
+ },
+ "38d887b61bc6": {
+  "en": "The walk measures itself",
+  "t": "Chuyến đi tự đo chính mình"
+ },
+ "42a6d50f060f": {
+  "en": "Low, medium or high",
+  "t": "Thấp, trung bình hoặc cao"
+ },
+ "4dcd110b5b27": {
+  "en": "What the visitor chose, and the level that was found, in the browser",
+  "t": "Lựa chọn của người ghé thăm và mức đã tìm được, trong trình duyệt"
+ },
+ "63101c5c9776": {
+  "en": "Three levels, a first guess and a watch",
+  "t": "Ba mức, một phỏng đoán đầu tiên và một bộ theo dõi"
+ },
+ "6c6f556b55e0": {
+  "en": "It is the look, not a way to save work. Whoever wants a sharper picture can choose it.",
+  "t": "Đó là phong cách, không phải cách để bớt việc. Ai muốn hình ảnh sắc nét hơn thì có thể chọn."
+ },
+ "778eb8ebf6e6": {
+  "en": "Who picks the level",
+  "t": "Ai chọn mức"
+ },
+ "7d1754764e53": {
+  "en": "A level higher",
+  "t": "Cao hơn một mức"
+ },
+ "7e16965601cf": {
+  "en": "<code translate=\"no\">tools/graphics-test.ts</code> walks on pretended devices, from an old phone to a fast computer",
+  "t": "<code translate=\"no\">tools/graphics-test.ts</code> đi dạo trên các thiết bị giả định, từ điện thoại cũ đến máy tính nhanh"
+ },
+ "931b57b75b39": {
+  "en": "Settings, and a level that is found",
+  "t": "Cài đặt, và một mức được tự tìm ra"
+ },
+ "9920ca2fa6ec": {
+  "en": "Too late",
+  "t": "Quá muộn"
+ },
+ "99e9c80961a8": {
+  "en": "A level lower",
+  "t": "Thấp hơn một mức"
+ },
+ "aadc175e2cfc": {
+  "en": "How every device gets a picture that it can paint in time, and what a visitor can change.",
+  "t": "Cách mỗi thiết bị nhận được hình ảnh mà nó vẽ kịp, và những gì người ghé thăm có thể thay đổi."
+ },
+ "b3b45235bd64": {
+  "en": "unless somebody chose",
+  "t": "trừ khi ai đó đã tự chọn"
+ },
+ "c5834d3aed7e": {
+  "en": "With time to spare",
+  "t": "Còn dư thời gian"
+ },
+ "cff6b2a1c9ff": {
+  "en": "It never tries a level again that was too slow, so it doesn’t go up and down all the time. On the next visit it begins with what it found.",
+  "t": "Nó không bao giờ thử lại mức đã quá chậm, nên không lên xuống liên tục. Lần ghé thăm sau, nó bắt đầu từ mức đã tìm được."
+ },
+ "d8267fa0c14d": {
+  "en": "Do they come in time?",
+  "t": "Chúng có đến kịp không?"
+ },
+ "df3defb8221a": {
+  "en": "A level sets four things: how far one sees, how far away one sees people and animals, how soon things far away become simpler, and how smooth the ground is there.",
+  "t": "Một mức quyết định bốn điều: nhìn được bao xa, thấy người và động vật từ bao xa, những thứ ở xa trở nên đơn giản sớm đến đâu, và mặt đất ở đó mịn đến đâu."
+ },
+ "e4f5ff7d35ab": {
+  "en": "The same pixel art on every level",
+  "t": "Cùng một kiểu pixel art ở mọi mức"
+ },
+ "e9540e29cca6": {
+  "en": "The walk, with Graphics in its menu",
+  "t": "Chuyến đi dạo, có mục Đồ họa trong menu"
+ },
+ "f9c04970f6f3": {
+  "en": "A browser tells little about its device, and some tell nothing. How long a picture takes is always true.",
+  "t": "Trình duyệt cho biết rất ít về thiết bị, và có cái không cho biết gì. Còn thời gian vẽ một hình ảnh thì luôn đúng."
+ },
+ "fcf159a9813e": {
+  "en": "by the graphics card, the memory and the processor",
+  "t": "dựa vào card đồ họa, bộ nhớ và bộ xử lý"
+ },
+ "fdb3d55cdb26": {
+  "en": "How fine the picture is",
+  "t": "Hình ảnh mịn đến đâu"
+ }
+}

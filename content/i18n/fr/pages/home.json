@@ -31,10 +31,6 @@
   "en": "A long house with cogs of wood on its front, and people at a table full of cakes that are shaped like fingers",
   "t": "Une longue maison avec des engrenages en bois sur sa façade, et des gens devant une table pleine de gâteaux en forme de doigts"
  },
- "15cb35cd7938": {
-  "en": "Your Language and Text size choices, whether you turned off the walk's debug screen, its list of keys or its sound, how loud that is, and the spots you keep for the novels' pictures are saved in this browser only, so the site remembers them next time. None of it leaves your device, unless you send the spots to GitHub yourself.",
-  "t": "Vos choix de langue et de taille du texte, le fait d’avoir masqué l’écran de débogage ou la liste des touches de la balade ou d’en avoir coupé le son, son volume, et les endroits que vous gardez pour les images des romans sont enregistrés dans ce navigateur uniquement, pour que le site s’en souvienne la prochaine fois. Rien de tout cela ne quitte votre appareil, sauf si vous envoyez vous-même les endroits à GitHub."
- },
  "198def4d787e": {
   "en": "<strong>Checked before it ships.</strong> The tests open every door, walk through it and back out again, and climb the stairs of every castle, palace and embassy.",
   "t": "<strong>Vérifié avant d’être mis en ligne.</strong> Les tests ouvrent chaque porte, la franchissent, en ressortent, et montent les escaliers de chaque château, palais et ambassade."
@@ -294,6 +290,10 @@
  "c6742bf8dd01": {
   "en": "Hands in yellow sleeves on the reins of a giant blue parrot, with its colorful wing raised, over the roofs around Sanbi Castle",
   "t": "Des mains aux manches jaunes tiennent les rênes d’un perroquet bleu géant, son aile colorée levée, au-dessus des toits autour du château de Sanbi"
+ },
+ "caf5fbd3f68c": {
+  "en": "Your Language and Text size choices, whether you turned off the walk's debug screen, its list of keys or its sound, how loud that is, its graphics, and the spots you keep for the novels' pictures are saved in this browser only, so the site remembers them next time. None of it leaves your device, unless you send the spots to GitHub yourself.",
+  "t": "Vos choix de langue et de taille du texte, le fait d’avoir masqué l’écran de débogage ou la liste des touches de la balade ou d’en avoir coupé le son, son volume, ses graphismes, et les endroits que vous gardez pour les images des romans sont enregistrés dans ce navigateur uniquement, pour que le site s’en souvienne la prochaine fois. Rien de tout cela ne quitte votre appareil, sauf si vous envoyez vous-même les endroits à GitHub."
  },
  "d187be30f40e": {
   "en": "A small 3D engine that raises the towns of <a href=\"https://husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a> from their official maps, so you can walk their streets in a browser. It starts in Sanbi, outside the castle's gate, and more than a hundred other places are a journey away.",

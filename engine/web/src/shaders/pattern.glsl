@@ -7,6 +7,7 @@ precision highp usampler2D;
 
 uniform vec4 view;    // half a picture's height at one metre, width over height, pitch, far
 uniform vec4 field;   // the raster's west edge, its north edge, the size of a cell, and how the picture uses it
+uniform vec2 quality;  // how many lines the picture has, and the most spots that a dot takes the mean of
 uniform vec3 haze, sun;
 uniform vec3 tones[105];
 uniform usampler2D kinds;
@@ -78,7 +79,7 @@ vec4 pattern(vec2 at, float even) {
 // long and `wide` metres across. `Spread` in the look crate says how, and `Soft::ground` in the soft crate does the same
 // in Rust.
 vec4 ground(vec2 at, vec2 along, float far, float wide, float deep, float shade) {
-  float taps = clamp(ceil(far / 0.15), 1.0, 8.0);
+  float taps = clamp(ceil(far / 0.15), 1.0, quality.y);
   float even = clamp(max((far - 1.0) / 1.5, (wide - 0.25) / 0.5), 0.0, 1.0);
   vec4 sum = vec4(0.0);
   for (float n = 0.5; n < taps; n++) sum += pattern(at + along * (n / taps - 0.5), even);

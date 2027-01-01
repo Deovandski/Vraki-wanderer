@@ -31,10 +31,6 @@
   "en": "A long house with cogs of wood on its front, and people at a table full of cakes that are shaped like fingers",
   "t": "正面に木の歯車がついた長い建物。指の形のケーキがいっぱい並ぶ台のまわりに人々がいる"
  },
- "15cb35cd7938": {
-  "en": "Your Language and Text size choices, whether you turned off the walk's debug screen, its list of keys or its sound, how loud that is, and the spots you keep for the novels' pictures are saved in this browser only, so the site remembers them next time. None of it leaves your device, unless you send the spots to GitHub yourself.",
-  "t": "言語と文字サイズの設定、散歩のデバッグ画面やキー一覧、音を消したかどうか、音の大きさ、そして小説の絵のために残した地点は、次回も覚えておけるように、このブラウザにだけ保存されます。ご自身で地点を GitHub に送らないかぎり、お使いの端末の外に出ることはありません。"
- },
  "198def4d787e": {
   "en": "<strong>Checked before it ships.</strong> The tests open every door, walk through it and back out again, and climb the stairs of every castle, palace and embassy.",
   "t": "<strong>公開の前に確かめています。</strong>テストがすべての扉を開け、中へ入ってまた出て、すべての城、宮殿、大使館の階段を上ります。"
@@ -294,6 +290,10 @@
  "c6742bf8dd01": {
   "en": "Hands in yellow sleeves on the reins of a giant blue parrot, with its colorful wing raised, over the roofs around Sanbi Castle",
   "t": "サンビ城のまわりの屋根の上、色とりどりの翼を上げた巨大な青いオウムの手綱を握る、黄色い袖の両手"
+ },
+ "caf5fbd3f68c": {
+  "en": "Your Language and Text size choices, whether you turned off the walk's debug screen, its list of keys or its sound, how loud that is, its graphics, and the spots you keep for the novels' pictures are saved in this browser only, so the site remembers them next time. None of it leaves your device, unless you send the spots to GitHub yourself.",
+  "t": "言語と文字サイズの設定、散歩のデバッグ画面やキー一覧、音を消したかどうか、音の大きさ、グラフィックの設定、そして小説の絵のために残した地点は、次回も覚えておけるように、このブラウザにだけ保存されます。ご自身で地点を GitHub に送らないかぎり、お使いの端末の外に出ることはありません。"
  },
  "d187be30f40e": {
   "en": "A small 3D engine that raises the towns of <a href=\"https://husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a> from their official maps, so you can walk their streets in a browser. It starts in Sanbi, outside the castle's gate, and more than a hundred other places are a journey away.",

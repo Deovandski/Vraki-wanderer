@@ -31,10 +31,6 @@
   "en": "A long house with cogs of wood on its front, and people at a table full of cakes that are shaped like fingers",
   "t": "Sebuah rumah panjang dengan gear kayu di bahagian hadapannya, dan orang di sebuah meja yang penuh dengan kek berbentuk jari"
  },
- "15cb35cd7938": {
-  "en": "Your Language and Text size choices, whether you turned off the walk's debug screen, its list of keys or its sound, how loud that is, and the spots you keep for the novels' pictures are saved in this browser only, so the site remembers them next time. None of it leaves your device, unless you send the spots to GitHub yourself.",
-  "t": "Pilihan Bahasa dan Saiz teks anda, sama ada anda telah menutup skrin nyahpepijat, senarai kekunci atau bunyinya, kelantangannya, dan titik yang anda simpan untuk gambar-gambar novel disimpan dalam pelayar ini sahaja, supaya laman ini mengingatinya lain kali. Semuanya tidak meninggalkan peranti anda, kecuali anda sendiri menghantar titik itu ke GitHub."
- },
  "198def4d787e": {
   "en": "<strong>Checked before it ships.</strong> The tests open every door, walk through it and back out again, and climb the stairs of every castle, palace and embassy.",
   "t": "<strong>Diperiksa sebelum diterbitkan.</strong> Ujiannya membuka setiap pintu, masuk dan keluar semula, dan menaiki tangga setiap istana dan kedutaan."
@@ -294,6 +290,10 @@
  "c6742bf8dd01": {
   "en": "Hands in yellow sleeves on the reins of a giant blue parrot, with its colorful wing raised, over the roofs around Sanbi Castle",
   "t": "Tangan berlengan baju kuning memegang tali kekang burung nuri biru gergasi dengan sayap berwarna-warni terangkat, di atas bumbung di sekeliling Istana Sanbi"
+ },
+ "caf5fbd3f68c": {
+  "en": "Your Language and Text size choices, whether you turned off the walk's debug screen, its list of keys or its sound, how loud that is, its graphics, and the spots you keep for the novels' pictures are saved in this browser only, so the site remembers them next time. None of it leaves your device, unless you send the spots to GitHub yourself.",
+  "t": "Pilihan Bahasa dan Saiz teks anda, sama ada anda telah menutup skrin nyahpepijat, senarai kekunci atau bunyinya, kelantangannya, grafiknya, dan titik yang anda simpan untuk gambar-gambar novel disimpan dalam pelayar ini sahaja, supaya laman ini mengingatinya lain kali. Semuanya tidak meninggalkan peranti anda, kecuali anda sendiri menghantar titik itu ke GitHub."
  },
  "d187be30f40e": {
   "en": "A small 3D engine that raises the towns of <a href=\"https://husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a> from their official maps, so you can walk their streets in a browser. It starts in Sanbi, outside the castle's gate, and more than a hundred other places are a journey away.",

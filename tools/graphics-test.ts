@@ -1,6 +1,7 @@
 // The walk's graphics (src/scripts/walk/levels.ts and watch.ts), with pretended devices: npm run engine:test runs it.
 import assert from 'node:assert/strict';
-import { guess, LEVELS, ORDER, valid, type Level } from '../src/scripts/walk/levels.ts';
+import { readFileSync } from 'node:fs';
+import { bits, EXTRAS, extrasOf, guess, LADDER, LEVELS, LIGHT, ORDER, STEPS, valid, type Level, type Step } from '../src/scripts/walk/levels.ts';
 import { Pace, Watch } from '../src/scripts/walk/watch.ts';
 
 // The first guess. The names are as browsers write them.
@@ -44,19 +45,19 @@ assert.deepEqual(valid({ level: 'own', own: LEVELS.high }).own, LEVELS.high);
 for (const l of ORDER) assert.deepEqual(valid({ level: 'own', own: LEVELS[l] }).own, LEVELS[l], `the lists have every number of ${l}`);
 
 /** Somebody walks for so many seconds on a device that takes so long for a picture of each level. Says where it ends, and every step. */
-function walk(from: Level, takes: (level: Level, seconds: number) => { ms: number; work: number }, seconds = 120, limit = 0): { ends: Level; steps: Level[] } {
-  const watch = new Watch(from);
+function walk<S extends Step = Level>(from: S, takes: (step: S, seconds: number) => { ms: number; work: number }, seconds = 120, limit = 0, ladder: readonly Step[] = ORDER): { ends: Step; steps: Step[] } {
+  const watch = new Watch(from, ladder);
   watch.limit = limit;
-  const steps: Level[] = [];
+  const steps: Step[] = [];
   for (let t = 0, n = 0; t < seconds * 1000; n++) {
-    const { ms, work } = takes(watch.level, t / 1000);
+    const { ms, work } = takes(watch.step as S, t / 1000);
     // A little uneven, as on every screen, and a hitch now and then.
     const real = n % 97 === 0 ? ms + 90 : ms + (n % 3 - 1) * 0.4;
     t += real;
     const to = watch.frame(real, work);
     if (to) steps.push(to);
   }
-  return { ends: watch.level, steps };
+  return { ends: watch.step, steps };
 }
 /** A screen of 60 a second shows a picture at the next of its ticks. */
 const tick = (ms: number): number => Math.ceil(ms / (1000 / 60) - 0.01) * (1000 / 60);
@@ -87,5 +88,34 @@ for (const [screen, limit, real] of [[60, 30, 30], [60, 60, 60], [144, 60, 60], 
   let shown = 0;
   for (let n = 0; n < screen * 20; n++) shown += Number(pace.ready(1e5 + (n * 1000) / screen));
   assert.ok(Math.abs(shown / 20 - real) < 1, `${shown / 20} a second, on a screen of ${screen} with a limit of ${limit}`);
+}
+// The extras: one bit each, in the order that the engine has.
+{
+  const rust = readFileSync('engine/look/src/extras.rs', 'utf8');
+  const engine = [...rust.matchAll(/^ +(\w+): on\((\d+)\),$/gm)];
+  assert.deepEqual(engine.map((m) => m[1]), [...EXTRAS], 'the page and the engine name the same extras');
+  assert.deepEqual(engine.map((m) => 1 << Number(m[2])), EXTRAS.map((e) => bits([e])));
+  assert.equal(bits([]), 0);
+  assert.equal(bits(['glow', 'shadows']), 17);
+  assert.equal(valid({}).extras, undefined, 'the walk decides until somebody does');
+  // Everybody has all five, but for the slow ones.
+  assert.deepEqual(extrasOf('medium'), EXTRAS);
+  assert.deepEqual(extrasOf('high'), EXTRAS);
+  assert.deepEqual(extrasOf('own'), EXTRAS);
+  assert.deepEqual(extrasOf('low'), LIGHT);
+  const on = { lowest: 8, low: 9, middle: 15, medium: 22, high: 40 };
+  const phone = (much: number) => (step: Step) => ({ ms: tick(on[step] * much), work: 7 });
+  const all = (from: Step, much: number) => walk<Step>(from, phone(much), 200, 0, LADDER);
+  assert.deepEqual(all('medium', 0.7), { ends: 'medium', steps: [] }, 'one that can keeps all of them');
+  assert.deepEqual(all('medium', 1), { ends: 'middle', steps: ['middle'] }, 'shadows and lamps go first, and one sees as far as before');
+  assert.deepEqual(all('medium', 1.5), { ends: 'low', steps: ['middle', 'lowest', 'low'] }, 'then the distance: a screen shows no difference on the way, so it climbs from below');
+  assert.deepEqual(all('high', 2), { ends: 'lowest', steps: ['medium', 'middle', 'low', 'lowest'] }, 'the slowest has the walk without any');
+  assert.deepEqual(walk<Step>('medium', () => ({ ms: 1000 / 30, work: 4 }), 200, 0, LADDER), { ends: 'medium', steps: ['middle', 'lowest', 'medium'] }, 'a phone that saves its battery keeps its extras');
+  assert.equal(new Watch('middle', ORDER).step, 'medium', 'who picked their extras only changes levels');
+  assert.equal(new Watch('lowest', ORDER).step, 'low');
+  for (const s of LADDER) assert.equal(valid({ found: s }).found, s);
+  assert.ok(ORDER.every((l) => STEPS[l].level === l), 'what was found before there were extras still holds');
+  assert.deepEqual(valid({ extras: ['glow', 'nonsense', 'shadows', 'glow'] }).extras, ['shadows', 'glow']);
+  assert.equal(valid({ extras: 'glow' }).extras, undefined);
 }
 console.log(`The graphics: ${cards.length} cards are known, and the watch finds the level of every pretended device.`);

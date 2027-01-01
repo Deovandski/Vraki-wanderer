@@ -331,6 +331,14 @@
   "en": "All In Inn",
   "t": "Quán trọ Tất Tay"
  },
+ "3af2e1dd0752": {
+  "en": "Each of them makes the picture finer and takes more work. Until you choose some yourself, the walk turns off those that your device is too slow for.",
+  "t": "Mỗi tùy chọn làm hình ảnh đẹp hơn và tốn nhiều công xử lý hơn. Khi bạn chưa tự chọn, chuyến đi sẽ tắt những tùy chọn mà thiết bị của bạn quá chậm để chạy."
+ },
+ "3b7782ff05e2": {
+  "en": "Extras",
+  "t": "Tùy chọn thêm"
+ },
  "3bfc0e010d63": {
   "en": "Long Bridge Rest",
   "t": "Trạm nghỉ Cầu Dài"
@@ -414,6 +422,10 @@
  "4e4f44332e54": {
   "en": "The picture is copied. Paste it into the issue.",
   "t": "Hình đã được sao chép. Hãy dán vào issue."
+ },
+ "4ed784f7bd22": {
+  "en": "They need a graphics card that this browser can use.",
+  "t": "Chúng cần một card đồ họa mà trình duyệt này dùng được."
  },
  "4ffd7dabf417": {
   "en": "Detail of things far away<select name=\"detail\"><option value=\"0.5\">Less</option><option value=\"1\">Normal</option><option value=\"2\">More</option></select>",
@@ -610,6 +622,10 @@
  "721f96629429": {
   "en": "Map <kbd class=\"with-keys\">M</kbd>",
   "t": "Bản đồ <kbd class=\"with-keys\">M</kbd>"
+ },
+ "725821d956df": {
+  "en": "<input type=\"checkbox\" name=\"extras\" value=\"shadows\">Shadows of the sun and the moon",
+  "t": "<input type=\"checkbox\" name=\"extras\" value=\"shadows\">Bóng của mặt trời và mặt trăng"
  },
  "7270d1c0a255": {
   "en": "The Biggest Catch",
@@ -947,6 +963,10 @@
   "en": "Cocona Inn",
   "t": "Quán trọ Cocona"
  },
+ "a2fa96278cd4": {
+  "en": "<input type=\"checkbox\" name=\"extras\" value=\"water\">Moving water with the sky in it",
+  "t": "<input type=\"checkbox\" name=\"extras\" value=\"water\">Nước chuyển động và phản chiếu bầu trời"
+ },
  "a31a61e94f37": {
   "en": "clever",
   "t": "thông minh"
@@ -1207,6 +1227,10 @@
   "en": "Winga tamer",
   "t": "Người thuần hóa winga"
  },
+ "c01ad7f54c06": {
+  "en": "<input type=\"checkbox\" name=\"extras\" value=\"lamps\">Lamps light the street at night",
+  "t": "<input type=\"checkbox\" name=\"extras\" value=\"lamps\">Đèn chiếu sáng đường phố ban đêm"
+ },
  "c0e3b918c774": {
   "en": "superstitious",
   "t": "mê tín"
@@ -1427,6 +1451,10 @@
   "en": "Goods store",
   "t": "Cửa hàng tạp hóa"
  },
+ "e296e4f39f01": {
+  "en": "<input type=\"checkbox\" name=\"extras\" value=\"corners\">Darker corners",
+  "t": "<input type=\"checkbox\" name=\"extras\" value=\"corners\">Góc tối hơn"
+ },
  "e2ef9ce45e3a": {
   "en": "Accounting School",
   "t": "Trường Kế Toán"
@@ -1554,6 +1582,10 @@
  "fb0449e88a8c": {
   "en": "Spots kept here: %",
   "t": "Số vị trí giữ ở đây: %"
+ },
+ "fb7d62da683f": {
+  "en": "<input type=\"checkbox\" name=\"extras\" value=\"glow\">A glow around lamps and the sun",
+  "t": "<input type=\"checkbox\" name=\"extras\" value=\"glow\">Quầng sáng quanh đèn và mặt trời"
  },
  "fc4a695f02a8": {
   "en": "App",

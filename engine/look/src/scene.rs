@@ -47,6 +47,25 @@ const ROW_FEW_FROM: f32 = 110.0;
 /// From this far on, in metres, one sees the light model of a thing that has one.
 const LIGHT_FROM: f32 = 60.0;
 
+/// Where the lamps of a town are, and how high that is on its hills: the middle of whatever glows in a model, and the lamps
+/// beside the doors of its houses.
+fn glowing(town: &Town) -> Vec<[f32; 3]> {
+    let middles: Vec<Option<[f32; 3]>> = (town.models.iter())
+        .map(|m| crate::mesh::middle_of_its_light(m.shape.light()))
+        .collect();
+    (town.things.iter())
+        .filter_map(|t| match t.stand {
+            Stand::Model(n) => middles[usize::from(n)].map(|[x, y, z]| {
+                let [east, south] = town::turned(t, [x, z]);
+                [east, y, south]
+            }),
+            Stand::Building(b) if b.lamp => Some(crate::mesh::light_of_a_door(t, b)),
+            _ => None,
+        })
+        .map(|[x, y, z]| [x, y + town.rise([x, z]), z])
+        .collect()
+}
+
 fn square_of(t: &Thing) -> Square {
     let cell = |v: f32| (v / SQUARE).floor() as i32;
     (cell(t.x), cell(t.z))
@@ -77,6 +96,8 @@ pub struct Scene {
     houses: BTreeMap<u32, usize>,
     /// The ground of its hills.
     hills: Vec<crate::Corner>,
+    /// Where its models glow once lamps are lit: [`Scene::lamps`].
+    pub(crate) glowing: Vec<[f32; 3]>,
 }
 
 /// What moves in a picture, on both sides of the doors: each has its own light.
@@ -160,6 +181,7 @@ impl Scene {
         Scene {
             houses: houses.collect(),
             hills: crate::hills::ground(&town),
+            glowing: glowing(&town),
             rising: town.things.iter().filter(moves).copied().collect(),
             town,
             dark: false,
@@ -234,6 +256,35 @@ impl Scene {
             seen.push((WELL, floor * 2 + i32::from(self.dark)));
         }
         seen
+    }
+
+    /// The squares of the street with something this near a spot, wherever the eye looks.
+    pub(crate) fn around_a_spot(&self, at: V2, reach: f32) -> Vec<Square> {
+        let near = |p: V2, more: f32| {
+            (p[0] - at[0]).hypot(p[1] - at[1]) < reach + more && self.town.plan.in_reach(at, p)
+        };
+        let middle = |(i, j): Square| [i, j].map(|n| (n as f32 + 0.5) * SQUARE);
+        let [low, high] = [-1.0, 1.0].map(|s| {
+            let edge = at.map(|v| ((v + s * (reach + SQUARE)) / SQUARE).floor() as i32);
+            (edge[0], edge[1])
+        });
+        let squares = (self.squares.range((low.0, i32::MIN)..=(high.0, i32::MAX)))
+            .filter(|(s, _)| (low.1..=high.1).contains(&s.1) && near(middle(**s), SQUARE * 0.71))
+            .map(|(s, _)| *s);
+        let models = (self.models.iter())
+            .filter(|n| {
+                let t = &self.town.things[**n as usize];
+                near([t.x, t.z], t.w.hypot(t.d) / 2.0)
+            })
+            .map(|n| {
+                let light = self.shape(&self.town.things[*n as usize]);
+                let light = light.is_some_and(|s| s.light.is_some());
+                (MODEL, *n as i32 * 4 + i32::from(light) * LIGHT)
+            });
+        let rows = (self.rows.iter().enumerate())
+            .filter(|(_, (s, _))| near(middle(*s), SQUARE * 0.71))
+            .map(|(k, _)| (ROWS, k as i32 * 2));
+        squares.chain(models).chain(rows).collect()
     }
 
     /// The squares of the street with something in them, near ones first.

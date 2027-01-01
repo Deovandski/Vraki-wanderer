@@ -608,6 +608,21 @@ The menu of the walk has a Graphics window: a level, what the level sets, the re
 
 ![Above, Sanbi from a Big Winga on low, medium and high. Below, its fountain in 200, 400 and 800 lines](pictures/graphics-levels.png)
 
+## The extras of the picture
+
+The same window has five extras: shadows, darker corners, moving water, the light of lamps, and a glow ([decision 28](decisions/28-finer-pictures-are-extras.md)). `Wanderer::extras` takes one bit for each, in the order of `look::Extras` and of `EXTRAS` in `levels.ts`. Only the WebGL painter has them. Everybody begins with all five, or with the three light ones on an old or cheap card. `STEPS` in `levels.ts` is the ladder that the watch goes up and down, until somebody picks their own.
+
+- **The shaders** get a `#define` for each, and `extras.glsl` at their end (`engine/web/src/shaders.rs`). With none, they have none of its lines. `sky.glsl` is the sky of `ground.frag`, which the water of the land needs too.
+- **Shadows:** `Light::casts` says whether the sun or the moon throws them and how dark they are. `Shadows` paints what stands within 70 metres of a spot before the eye as the sun sees it, 2048 dots wide, and `lit_at` looks there whether something is nearer to the sun. `Scene::casters` also finds what stands behind the eye.
+- **Lamps:** `Scene::lamps` has the 16 nearest in sight, from the models that glow and the lamps beside doors. The last ones fade out.
+- **Water:** `watered` turns the way one looks back at the waves and asks the sky for its colour there.
+- **Corners and glow** need the whole picture, so it is painted beside the page first (`After`): `corners.frag` counts for each dot how much around it is behind something, `blur.frag` spreads what shines, and `finish.frag` puts all of it on the page. What shines has less than 1 as its alpha there.
+- **Seen from the eye:** all of this counts in metres from the eye and not from a town's middle, because the land, its pieces and the towns each have metres of their own.
+
+CI compiles the shaders of every choice of extras, but no test paints them, because it has no WebGL. Whoever changes a shader looks at the walk in a browser, by day and by night. The debug screen says which ones are on, and why if none can be.
+
+![Left without, right with an extra: shadows, darker corners, the light of lamps with a glow, and moving water](pictures/graphics-extras.png)
+
 ## When the walk is slow
 
 Under the small map the debug screen has the last 60 frames, a bar for each (`src/scripts/walk/frames.ts`). It is the performance counter of Sinoi the Fisherman, with the same colours and limits, because Deovandski asked on 2026-12-31 to "add a performance counter (steal the one from sinoi) that shows fps over time".

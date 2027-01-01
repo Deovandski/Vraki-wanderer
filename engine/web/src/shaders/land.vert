@@ -10,6 +10,9 @@ out vec2 own;
 out vec2 off;
 out float deep;
 flat out float shade;
+#ifdef EXTRAS
+out float high;
+#endif
 
 void main() {
   vec2 d = at.xz - eye.xz;
@@ -19,6 +22,9 @@ void main() {
   off = d;
   shade = at.w;
   deep = z;
+#ifdef EXTRAS
+  high = at.y - eye.y;
+#endif
   gl_Position = vec4(
     dot(d, ways.zw) / (view.x * view.y),
     (at.y - eye.y) / view.x - view.z * z,

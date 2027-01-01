@@ -86,6 +86,8 @@ for (const id of ['cocona-island', 'cliffbay', 'sanbi', 'unnamed-16']) {
     assert.equal(line('people')?.split(' within ')[1], `${people} m`);
   }
   assert.deepEqual(shown, usual, 'and back to the same picture');
+  w.extras(0);
+  assert.throws(() => w.extras(1), 'only a graphics card has extras');
   w.graphics(5, 9e9, -1, NaN, 0);
   w.resize(160);
   w.paint();

@@ -331,6 +331,14 @@
   "en": "All In Inn",
   "t": "Auberge Tapis"
  },
+ "3af2e1dd0752": {
+  "en": "Each of them makes the picture finer and takes more work. Until you choose some yourself, the walk turns off those that your device is too slow for.",
+  "t": "Chacune rend l’image plus fine et demande plus de travail. Tant que vous n’en choisissez pas vous-même, la balade désactive celles pour lesquelles votre appareil est trop lent."
+ },
+ "3b7782ff05e2": {
+  "en": "Extras",
+  "t": "Options supplémentaires"
+ },
  "3bfc0e010d63": {
   "en": "Long Bridge Rest",
   "t": "Halte du Long Pont"
@@ -414,6 +422,10 @@
  "4e4f44332e54": {
   "en": "The picture is copied. Paste it into the issue.",
   "t": "L’image est copiée. Collez-la dans le ticket."
+ },
+ "4ed784f7bd22": {
+  "en": "They need a graphics card that this browser can use.",
+  "t": "Elles ont besoin d’une carte graphique que ce navigateur peut utiliser."
  },
  "4ffd7dabf417": {
   "en": "Detail of things far away<select name=\"detail\"><option value=\"0.5\">Less</option><option value=\"1\">Normal</option><option value=\"2\">More</option></select>",
@@ -610,6 +622,10 @@
  "721f96629429": {
   "en": "Map <kbd class=\"with-keys\">M</kbd>",
   "t": "Carte <kbd class=\"with-keys\">M</kbd>"
+ },
+ "725821d956df": {
+  "en": "<input type=\"checkbox\" name=\"extras\" value=\"shadows\">Shadows of the sun and the moon",
+  "t": "<input type=\"checkbox\" name=\"extras\" value=\"shadows\">Ombres du soleil et de la lune"
  },
  "7270d1c0a255": {
   "en": "The Biggest Catch",
@@ -947,6 +963,10 @@
   "en": "Cocona Inn",
   "t": "Auberge Cocona"
  },
+ "a2fa96278cd4": {
+  "en": "<input type=\"checkbox\" name=\"extras\" value=\"water\">Moving water with the sky in it",
+  "t": "<input type=\"checkbox\" name=\"extras\" value=\"water\">Eau qui bouge et reflète le ciel"
+ },
  "a31a61e94f37": {
   "en": "clever",
   "t": "intelligence"
@@ -1207,6 +1227,10 @@
   "en": "Winga tamer",
   "t": "Dressage de wingas"
  },
+ "c01ad7f54c06": {
+  "en": "<input type=\"checkbox\" name=\"extras\" value=\"lamps\">Lamps light the street at night",
+  "t": "<input type=\"checkbox\" name=\"extras\" value=\"lamps\">Les lampes éclairent la rue la nuit"
+ },
  "c0e3b918c774": {
   "en": "superstitious",
   "t": "superstition"
@@ -1427,6 +1451,10 @@
   "en": "Goods store",
   "t": "Magasin général"
  },
+ "e296e4f39f01": {
+  "en": "<input type=\"checkbox\" name=\"extras\" value=\"corners\">Darker corners",
+  "t": "<input type=\"checkbox\" name=\"extras\" value=\"corners\">Coins plus sombres"
+ },
  "e2ef9ce45e3a": {
   "en": "Accounting School",
   "t": "École de Comptabilité"
@@ -1554,6 +1582,10 @@
  "fb0449e88a8c": {
   "en": "Spots kept here: %",
   "t": "Endroits gardés ici : %"
+ },
+ "fb7d62da683f": {
+  "en": "<input type=\"checkbox\" name=\"extras\" value=\"glow\">A glow around lamps and the sun",
+  "t": "<input type=\"checkbox\" name=\"extras\" value=\"glow\">Un halo autour des lampes et du soleil"
  },
  "fc4a695f02a8": {
   "en": "App",

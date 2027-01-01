@@ -35,6 +35,10 @@
   "en": "The walk measures itself",
   "t": "La passeggiata misura sé stessa"
  },
+ "3a40946ef0b9": {
+  "en": "Five extras make the picture finer on any level: shadows, darker corners, moving water, lamps that light the street, and a glow. They need a graphics card.",
+  "t": "Cinque extra rendono l’immagine più curata a ogni livello: ombre, angoli più scuri, acqua in movimento, lampade che illuminano la strada e un bagliore. Hanno bisogno di una scheda grafica."
+ },
  "42a6d50f060f": {
   "en": "Low, medium or high",
   "t": "Basso, medio o alto"
@@ -50,6 +54,10 @@
  "6c6f556b55e0": {
   "en": "It is the look, not a way to save work. Whoever wants a sharper picture can choose it.",
   "t": "È lo stile, non un modo per risparmiare lavoro. Chi vuole un'immagine più nitida può sceglierla."
+ },
+ "74472e0e9c0e": {
+  "en": "Everybody has all five. A device that is too slow for them first loses the shadows and the light of the lamps, then it sees less far, and at last it has none. Whoever picks their own extras keeps them.",
+  "t": "Tutti hanno tutti e cinque. Un dispositivo troppo lento perde prima le ombre e la luce delle lampade, poi vede meno lontano e alla fine non ne ha nessuno. Chi sceglie i propri extra li mantiene."
  },
  "778eb8ebf6e6": {
   "en": "Who picks the level",
@@ -75,6 +83,10 @@
   "en": "A level lower",
   "t": "Un livello più in basso"
  },
+ "a5362b7e6027": {
+  "en": "Five extras make the picture finer, for everybody whose device can",
+  "t": "Cinque extra rendono l’immagine più curata, per tutti i dispositivi che ce la fanno"
+ },
  "aadc175e2cfc": {
   "en": "How every device gets a picture that it can paint in time, and what a visitor can change.",
   "t": "Come ogni dispositivo riceve un'immagine che riesce a dipingere in tempo, e che cosa può cambiare chi visita."
@@ -95,6 +107,10 @@
   "en": "Do they come in time?",
   "t": "Arrivano in tempo?"
  },
+ "db8fdaf56df1": {
+  "en": "Deovandski, 2027-01-01: “if there's additional shaders or something else that can improve the graphics, also offer that too”, and then, asked which of them everyone should see: “All five”.",
+  "t": "Deovandski, 2027-01-01: «se ci sono altri shader o qualcos’altro che può migliorare la grafica, proponi anche quello», e poi, alla domanda su quali dovrebbero vedere tutti: «Tutti e cinque»."
+ },
  "df3defb8221a": {
   "en": "A level sets four things: how far one sees, how far away one sees people and animals, how soon things far away become simpler, and how smooth the ground is there.",
   "t": "Un livello stabilisce quattro cose: quanto lontano si vede, fino a dove si vedono persone e animali, quanto presto le cose lontane diventano più semplici, e quanto è liscio il terreno laggiù."
@@ -110,6 +126,10 @@
  "f9c04970f6f3": {
   "en": "A browser tells little about its device, and some tell nothing. How long a picture takes is always true.",
   "t": "Un browser dice poco del suo dispositivo, e alcuni non dicono niente. Quanto ci mette un'immagine è sempre vero."
+ },
+ "fbbda6edca70": {
+  "en": "Everybody gets all five extras",
+  "t": "Tutti hanno tutti e cinque gli extra"
  },
  "fcf159a9813e": {
   "en": "by the graphics card, the memory and the processor",

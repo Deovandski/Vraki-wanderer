@@ -35,6 +35,10 @@
   "en": "The walk measures itself",
   "t": "सैर ख़ुद को नापती है"
  },
+ "3a40946ef0b9": {
+  "en": "Five extras make the picture finer on any level: shadows, darker corners, moving water, lamps that light the street, and a glow. They need a graphics card.",
+  "t": "पाँच अतिरिक्त प्रभाव हर स्तर पर तस्वीर को और बारीक बनाते हैं: परछाइयाँ, ज़्यादा गहरे कोने, हिलता पानी, सड़क को रोशन करते लैंप और एक चमक। इनके लिए ग्राफ़िक्स कार्ड चाहिए।"
+ },
  "42a6d50f060f": {
   "en": "Low, medium or high",
   "t": "कम, मध्यम या ज़्यादा"
@@ -50,6 +54,10 @@
  "6c6f556b55e0": {
   "en": "It is the look, not a way to save work. Whoever wants a sharper picture can choose it.",
   "t": "यही इसका रूप है, काम बचाने का तरीक़ा नहीं। जिसे ज़्यादा साफ़ तस्वीर चाहिए, वह चुन सकता है।"
+ },
+ "74472e0e9c0e": {
+  "en": "Everybody has all five. A device that is too slow for them first loses the shadows and the light of the lamps, then it sees less far, and at last it has none. Whoever picks their own extras keeps them.",
+  "t": "सबको पाँचों मिलते हैं। जो डिवाइस बहुत धीमा है, उसमें पहले परछाइयाँ और लैंप की रोशनी हटती है, फिर कम दूर तक दिखता है, और आख़िर में एक भी नहीं बचता। जो अपने अतिरिक्त प्रभाव ख़ुद चुनता है, उसके पास वे बने रहते हैं।"
  },
  "778eb8ebf6e6": {
   "en": "Who picks the level",
@@ -75,6 +83,10 @@
   "en": "A level lower",
   "t": "एक स्तर नीचे"
  },
+ "a5362b7e6027": {
+  "en": "Five extras make the picture finer, for everybody whose device can",
+  "t": "पाँच अतिरिक्त प्रभाव तस्वीर को और बारीक बनाते हैं, उन सबके लिए जिनका डिवाइस चला सके"
+ },
  "aadc175e2cfc": {
   "en": "How every device gets a picture that it can paint in time, and what a visitor can change.",
   "t": "हर डिवाइस को ऐसी तस्वीर कैसे मिलती है जो वह समय पर बना सके, और देखने वाला क्या बदल सकता है।"
@@ -95,6 +107,10 @@
   "en": "Do they come in time?",
   "t": "क्या वे समय पर आती हैं?"
  },
+ "db8fdaf56df1": {
+  "en": "Deovandski, 2027-01-01: “if there's additional shaders or something else that can improve the graphics, also offer that too”, and then, asked which of them everyone should see: “All five”.",
+  "t": "Deovandski, 2027-01-01: “अगर कोई और शेडर या कुछ और है जो ग्राफ़िक्स को बेहतर बना सके, तो वह भी पेश करो”, और फिर, यह पूछे जाने पर कि सबको कौन-से दिखने चाहिए: “पाँचों”।"
+ },
  "df3defb8221a": {
   "en": "A level sets four things: how far one sees, how far away one sees people and animals, how soon things far away become simpler, and how smooth the ground is there.",
   "t": "एक स्तर चार बातें तय करता है: कितनी दूर तक दिखता है, लोग और जानवर कितनी दूर से दिखते हैं, दूर की चीज़ें कितनी जल्दी सादी हो जाती हैं, और वहाँ की ज़मीन कितनी चिकनी है।"
@@ -110,6 +126,10 @@
  "f9c04970f6f3": {
   "en": "A browser tells little about its device, and some tell nothing. How long a picture takes is always true.",
   "t": "ब्राउज़र अपने डिवाइस के बारे में कम बताता है, और कुछ तो कुछ भी नहीं बताते। एक तस्वीर में कितना समय लगता है, यह हमेशा सच होता है।"
+ },
+ "fbbda6edca70": {
+  "en": "Everybody gets all five extras",
+  "t": "सबको पाँचों अतिरिक्त प्रभाव मिलते हैं"
  },
  "fcf159a9813e": {
   "en": "by the graphics card, the memory and the processor",

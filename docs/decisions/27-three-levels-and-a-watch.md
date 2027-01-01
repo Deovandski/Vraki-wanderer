@@ -1,4 +1,4 @@
-# 26. Three levels, a first guess and a watch
+# 27. Three levels, a first guess and a watch
 
 **Decided by Deovandski, 2027-01-01,** in the large: "propose a cluster of settings that allows the user to change, such as drawing distance, resolution, etc. And develop an auto-detection algorithm that has a low, medium, high range." Which settings there are, their numbers and how the walk picks a level is Claude's choice.
 
@@ -23,7 +23,7 @@ The times are from a processor that stood in for a graphics card, on one compute
 ## How the walk picks a level
 
 1. **A first guess** (`levels.ts`), from what the browser tells: the name of the graphics card, the memory and the processor cores. A phone's or computer's card for games since about 2022 begins on high, an old or cheap one on low, and everything else on medium. Safari calls every card of Apple's "Apple GPU", and Firefox and Safari don't tell the memory. So it is only a guess.
-2. **A watch** (`watch.ts`), which counts for more: it times the real pictures while somebody walks. Three slow windows of four lead a level down, and five in a row with time to spare a level up. A level that was too slow isn't tried again during the visit. When a lower one is no faster, as on a phone that saves its battery, the better one comes back.
+2. **A watch** (`watch.ts`), which counts for more: it times the real pictures while somebody walks. Three slow windows of four lead a level down, and five in a row with time to spare a level up. A level that was too slow isn't tried again during the visit. When a lower one is no faster, as on a phone that saves its battery, the better one comes back. Since [decision 28](28-finer-pictures-are-extras.md) its steps are a level with its extras.
 
 What it found stays in the browser for the next visit. The debug screen says which level it is and why.
 

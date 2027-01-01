@@ -36,6 +36,8 @@ export interface Wanderer {
   /** How many lines the picture has, how far one sees and sees people in metres, how much farther than usual things keep
    *  their full shape, and how many spots a dot takes the mean of. `resize` comes after it. */
   graphics(lines: number, sight: number, people: number, detail: number, taps: number): void;
+  /** What makes the picture finer, one bit each (`bits` in levels.ts). A painter that can't throws, and goes on as before. */
+  extras(bits: number): void;
   resize(width: number): void;
   look(clockwise: number, up: number): void;
   go(seconds: number, ahead: number, aside: number, turn: number, run: boolean, climb?: number): void;

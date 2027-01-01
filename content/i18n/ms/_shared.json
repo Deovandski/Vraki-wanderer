@@ -331,6 +331,14 @@
   "en": "All In Inn",
   "t": "Rumah Tumpangan Habis-habisan"
  },
+ "3af2e1dd0752": {
+  "en": "Each of them makes the picture finer and takes more work. Until you choose some yourself, the walk turns off those that your device is too slow for.",
+  "t": "Setiap satu menjadikan gambar lebih halus dan menambah kerja. Selagi anda belum memilih sendiri, jalan-jalan ini mematikan yang terlalu berat untuk peranti anda."
+ },
+ "3b7782ff05e2": {
+  "en": "Extras",
+  "t": "Tambahan"
+ },
  "3bfc0e010d63": {
   "en": "Long Bridge Rest",
   "t": "Hentian Jambatan Panjang"
@@ -414,6 +422,10 @@
  "4e4f44332e54": {
   "en": "The picture is copied. Paste it into the issue.",
   "t": "Gambar sudah disalin. Tampalkan ke dalam isu."
+ },
+ "4ed784f7bd22": {
+  "en": "They need a graphics card that this browser can use.",
+  "t": "Semuanya memerlukan kad grafik yang boleh digunakan oleh pelayar ini."
  },
  "4ffd7dabf417": {
   "en": "Detail of things far away<select name=\"detail\"><option value=\"0.5\">Less</option><option value=\"1\">Normal</option><option value=\"2\">More</option></select>",
@@ -610,6 +622,10 @@
  "721f96629429": {
   "en": "Map <kbd class=\"with-keys\">M</kbd>",
   "t": "Peta <kbd class=\"with-keys\">M</kbd>"
+ },
+ "725821d956df": {
+  "en": "<input type=\"checkbox\" name=\"extras\" value=\"shadows\">Shadows of the sun and the moon",
+  "t": "<input type=\"checkbox\" name=\"extras\" value=\"shadows\">Bayang-bayang matahari dan bulan"
  },
  "7270d1c0a255": {
   "en": "The Biggest Catch",
@@ -947,6 +963,10 @@
   "en": "Cocona Inn",
   "t": "Rumah Tumpangan Cocona"
  },
+ "a2fa96278cd4": {
+  "en": "<input type=\"checkbox\" name=\"extras\" value=\"water\">Moving water with the sky in it",
+  "t": "<input type=\"checkbox\" name=\"extras\" value=\"water\">Air bergerak yang memantulkan langit"
+ },
  "a31a61e94f37": {
   "en": "clever",
   "t": "bijak"
@@ -1207,6 +1227,10 @@
   "en": "Winga tamer",
   "t": "Penjinak winga"
  },
+ "c01ad7f54c06": {
+  "en": "<input type=\"checkbox\" name=\"extras\" value=\"lamps\">Lamps light the street at night",
+  "t": "<input type=\"checkbox\" name=\"extras\" value=\"lamps\">Lampu menerangi jalan pada waktu malam"
+ },
  "c0e3b918c774": {
   "en": "superstitious",
   "t": "percaya karut"
@@ -1427,6 +1451,10 @@
   "en": "Goods store",
   "t": "Kedai barangan"
  },
+ "e296e4f39f01": {
+  "en": "<input type=\"checkbox\" name=\"extras\" value=\"corners\">Darker corners",
+  "t": "<input type=\"checkbox\" name=\"extras\" value=\"corners\">Sudut yang lebih gelap"
+ },
  "e2ef9ce45e3a": {
   "en": "Accounting School",
   "t": "Sekolah Perakaunan"
@@ -1554,6 +1582,10 @@
  "fb0449e88a8c": {
   "en": "Spots kept here: %",
   "t": "Titik yang disimpan di sini: %"
+ },
+ "fb7d62da683f": {
+  "en": "<input type=\"checkbox\" name=\"extras\" value=\"glow\">A glow around lamps and the sun",
+  "t": "<input type=\"checkbox\" name=\"extras\" value=\"glow\">Sinaran di sekeliling lampu dan matahari"
  },
  "fc4a695f02a8": {
   "en": "App",

@@ -35,6 +35,10 @@
   "en": "The walk measures itself",
   "t": "Jalan-jalan mengukur dirinya sendiri"
  },
+ "3a40946ef0b9": {
+  "en": "Five extras make the picture finer on any level: shadows, darker corners, moving water, lamps that light the street, and a glow. They need a graphics card.",
+  "t": "Lima ekstra membuat gambar lebih halus di tingkat mana pun: bayangan, sudut yang lebih gelap, air yang bergerak, lampu yang menerangi jalan, dan pendar cahaya. Semuanya memerlukan kartu grafis."
+ },
  "42a6d50f060f": {
   "en": "Low, medium or high",
   "t": "Rendah, sedang, atau tinggi"
@@ -50,6 +54,10 @@
  "6c6f556b55e0": {
   "en": "It is the look, not a way to save work. Whoever wants a sharper picture can choose it.",
   "t": "Itulah gayanya, bukan cara menghemat kerja. Siapa yang mau gambar lebih tajam bisa memilihnya."
+ },
+ "74472e0e9c0e": {
+  "en": "Everybody has all five. A device that is too slow for them first loses the shadows and the light of the lamps, then it sees less far, and at last it has none. Whoever picks their own extras keeps them.",
+  "t": "Semua orang mendapat kelimanya. Perangkat yang terlalu lambat mula-mula kehilangan bayangan dan cahaya lampu, lalu jarak pandangnya berkurang, dan akhirnya tidak punya satu pun. Siapa pun yang memilih ekstranya sendiri tetap memilikinya."
  },
  "778eb8ebf6e6": {
   "en": "Who picks the level",
@@ -75,6 +83,10 @@
   "en": "A level lower",
   "t": "Satu tingkat lebih rendah"
  },
+ "a5362b7e6027": {
+  "en": "Five extras make the picture finer, for everybody whose device can",
+  "t": "Lima ekstra membuat gambar lebih halus, untuk semua yang perangkatnya sanggup"
+ },
  "aadc175e2cfc": {
   "en": "How every device gets a picture that it can paint in time, and what a visitor can change.",
   "t": "Bagaimana setiap perangkat mendapat gambar yang sempat dilukisnya, dan apa yang bisa diubah pengunjung."
@@ -95,6 +107,10 @@
   "en": "Do they come in time?",
   "t": "Apakah gambarnya tepat waktu?"
  },
+ "db8fdaf56df1": {
+  "en": "Deovandski, 2027-01-01: “if there's additional shaders or something else that can improve the graphics, also offer that too”, and then, asked which of them everyone should see: “All five”.",
+  "t": "Deovandski, 2027-01-01: “kalau ada shader tambahan atau hal lain yang bisa memperbaiki grafis, tawarkan juga”, lalu, ketika ditanya mana yang sebaiknya dilihat semua orang: “Kelimanya”."
+ },
  "df3defb8221a": {
   "en": "A level sets four things: how far one sees, how far away one sees people and animals, how soon things far away become simpler, and how smooth the ground is there.",
   "t": "Satu tingkat menentukan empat hal: seberapa jauh kita melihat, seberapa jauh kita melihat orang dan hewan, seberapa cepat benda yang jauh menjadi lebih sederhana, dan seberapa halus tanah di sana."
@@ -110,6 +126,10 @@
  "f9c04970f6f3": {
   "en": "A browser tells little about its device, and some tell nothing. How long a picture takes is always true.",
   "t": "Peramban hanya memberi tahu sedikit tentang perangkatnya, dan ada yang tidak memberi tahu apa-apa. Berapa lama sebuah gambar dibuat selalu benar."
+ },
+ "fbbda6edca70": {
+  "en": "Everybody gets all five extras",
+  "t": "Semua orang mendapat kelima ekstra"
  },
  "fcf159a9813e": {
   "en": "by the graphics card, the memory and the processor",

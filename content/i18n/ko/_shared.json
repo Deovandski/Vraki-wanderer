@@ -331,6 +331,14 @@
   "en": "All In Inn",
   "t": "올인 여관"
  },
+ "3af2e1dd0752": {
+  "en": "Each of them makes the picture finer and takes more work. Until you choose some yourself, the walk turns off those that your device is too slow for.",
+  "t": "하나하나가 화면을 더 섬세하게 만들고 작업량을 늘립니다. 직접 고르기 전까지는 기기가 감당하기에 너무 느린 것을 산책이 알아서 끕니다."
+ },
+ "3b7782ff05e2": {
+  "en": "Extras",
+  "t": "추가 효과"
+ },
  "3bfc0e010d63": {
   "en": "Long Bridge Rest",
   "t": "긴 다리 쉼터"
@@ -414,6 +422,10 @@
  "4e4f44332e54": {
   "en": "The picture is copied. Paste it into the issue.",
   "t": "그림을 복사했습니다. 이슈에 붙여 넣으세요."
+ },
+ "4ed784f7bd22": {
+  "en": "They need a graphics card that this browser can use.",
+  "t": "이 브라우저가 쓸 수 있는 그래픽 카드가 필요합니다."
  },
  "4ffd7dabf417": {
   "en": "Detail of things far away<select name=\"detail\"><option value=\"0.5\">Less</option><option value=\"1\">Normal</option><option value=\"2\">More</option></select>",
@@ -610,6 +622,10 @@
  "721f96629429": {
   "en": "Map <kbd class=\"with-keys\">M</kbd>",
   "t": "지도 <kbd class=\"with-keys\">M</kbd>"
+ },
+ "725821d956df": {
+  "en": "<input type=\"checkbox\" name=\"extras\" value=\"shadows\">Shadows of the sun and the moon",
+  "t": "<input type=\"checkbox\" name=\"extras\" value=\"shadows\">해와 달의 그림자"
  },
  "7270d1c0a255": {
   "en": "The Biggest Catch",
@@ -947,6 +963,10 @@
   "en": "Cocona Inn",
   "t": "코코나 여관"
  },
+ "a2fa96278cd4": {
+  "en": "<input type=\"checkbox\" name=\"extras\" value=\"water\">Moving water with the sky in it",
+  "t": "<input type=\"checkbox\" name=\"extras\" value=\"water\">하늘이 비치는 움직이는 물"
+ },
  "a31a61e94f37": {
   "en": "clever",
   "t": "영리함"
@@ -1207,6 +1227,10 @@
   "en": "Winga tamer",
   "t": "윙가 조련사"
  },
+ "c01ad7f54c06": {
+  "en": "<input type=\"checkbox\" name=\"extras\" value=\"lamps\">Lamps light the street at night",
+  "t": "<input type=\"checkbox\" name=\"extras\" value=\"lamps\">밤에 등불이 거리를 비춤"
+ },
  "c0e3b918c774": {
   "en": "superstitious",
   "t": "미신을 믿음"
@@ -1427,6 +1451,10 @@
   "en": "Goods store",
   "t": "잡화점"
  },
+ "e296e4f39f01": {
+  "en": "<input type=\"checkbox\" name=\"extras\" value=\"corners\">Darker corners",
+  "t": "<input type=\"checkbox\" name=\"extras\" value=\"corners\">더 어두운 구석"
+ },
  "e2ef9ce45e3a": {
   "en": "Accounting School",
   "t": "회계 학교"
@@ -1554,6 +1582,10 @@
  "fb0449e88a8c": {
   "en": "Spots kept here: %",
   "t": "여기에 남긴 지점: %"
+ },
+ "fb7d62da683f": {
+  "en": "<input type=\"checkbox\" name=\"extras\" value=\"glow\">A glow around lamps and the sun",
+  "t": "<input type=\"checkbox\" name=\"extras\" value=\"glow\">등불과 해 주위의 빛 번짐"
  },
  "fc4a695f02a8": {
   "en": "App",

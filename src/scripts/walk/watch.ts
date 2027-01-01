@@ -1,5 +1,5 @@
-// Finds the level a device can do, while somebody walks: it times the real pictures, and goes a level down when they come
-// too late or a level up when there is time to spare. It knows nothing of a page, so tools/graphics-test.ts can call it
+// Finds what a device can do, while somebody walks: it times the real pictures, and goes a step down when they come too late
+// or a step up when there is time to spare. A step is a level with its extras (`STEPS` in levels.ts). It knows nothing of a page, so tools/graphics-test.ts can call it
 // with pretended devices.
 //
 // How it decides, after the performance monitors of drei and of the three.js forum (the links are in
@@ -10,10 +10,12 @@
 //   graphics card then.
 // - Down: three of the last four windows are slower than 48 pictures a second.
 // - Up: five windows in a row are in time for 60 a second, and the engine needs less than 40% of that time itself.
-// - A level that was too slow isn't tried again during the visit. So it can't go up and down for ever.
-// - When a lower level is no faster, something else holds the pictures back, like a phone that saves its battery. Then the
-//   better level comes back and stays.
-import { ORDER, type Level } from './levels.ts'; // with its ending, for tools/graphics-test.ts
+// - A step that was too slow isn't tried again during the visit. So it can't go up and down for ever.
+// - A screen shows a picture at its next tick, so a lower step can be no faster for the eye although it is less work. Then
+//   it looks at the lowest step right away. When that one is in time, it climbs from there as far as it can. When even that
+//   is no faster, something else holds the pictures back, like a phone that saves its battery: the first step comes back
+//   and stays.
+import { LADDER, STEPS, type Step } from './levels.ts'; // with its ending, for tools/graphics-test.ts
 
 const WINDOW = 60;
 /** How long it doesn't look, in milliseconds. */
@@ -22,40 +24,46 @@ const IN_TIME = 1000 / 60;
 const LATE = IN_TIME * 1.25;
 const ON_TIME = IN_TIME * 1.1;
 const TO_SPARE = IN_TIME * 0.4;
-/** A lower level has to be this much faster to be worth it. */
+/** A lower step has to be this much faster to be worth it. */
 const WORTH = 0.9;
 
 export class Watch {
   /** What it did last, for the debug screen. */
   says = '';
   private at: number;
-  private from = ORDER[0];
-  /** The lowest and the highest level it still goes to. */
+  private ladder: readonly Step[];
+  /** The lowest and the highest step it still goes to. */
   private low = 0;
-  private high = ORDER.length - 1;
+  private high: number;
   private ms: number[] = [];
   private work: number[] = [];
   /** How long a picture took in the last windows, and the time to spare in them. */
   private windows: { ms: number; work: number }[] = [];
   private wait = SETTLE;
-  /** After a step down: how long a picture took before it. */
-  private before?: number;
+  /** After a step down: how long a picture took before it, and on which step. */
+  private before?: { ms: number; at: number };
+  /** It climbs from the lowest step: then being in time is enough to try the next one. */
+  private climbs = false;
   /** The most pictures a second that somebody allows, or 0. */
   limit = 0;
 
-  constructor(level: Level) {
-    this.at = ORDER.indexOf(level);
+  /** Somebody who picked their extras only needs the steps that change the level. */
+  constructor(step: Step, ladder: readonly Step[] = LADDER) {
+    this.ladder = ladder;
+    const same = ladder.findIndex((s) => STEPS[s].level === STEPS[step].level);
+    this.at = ladder.includes(step) ? ladder.indexOf(step) : same;
+    this.high = ladder.length - 1;
   }
 
-  get level(): Level { return ORDER[this.at]; }
+  get step(): Step { return this.ladder[this.at]; }
 
   /** Something else than walking takes time now: loading, or a menu. It looks again after a while. */
   rest(): void {
     [this.ms, this.work, this.windows, this.wait] = [[], [], [], SETTLE];
   }
 
-  /** One more picture: how long it was since the last one, and what the engine took of that. Says the level to go to. */
-  frame(ms: number, work: number): Level | undefined {
+  /** One more picture: how long it was since the last one, and what the engine took of that. Says the step to go to. */
+  frame(ms: number, work: number): Step | undefined {
     if (this.wait > 0) { this.wait -= ms; return undefined; }
     this.ms.push(ms);
     this.work.push(work);
@@ -66,36 +74,44 @@ export class Watch {
     return this.decide();
   }
 
-  private decide(): Level | undefined {
+  private decide(): Step | undefined {
     // Somebody who allows only 30 a second has longer for each.
     const longer = this.limit ? Math.max(1, 1000 / this.limit / IN_TIME) : 1;
     const last = this.windows.slice(-4);
     const ms = part(last.map((w) => w.ms), 0.5);
     const late = last.filter((w) => w.ms > LATE * longer).length >= 3;
-    if (this.before !== undefined && last.length >= 3) {
+    if (this.before && last.length >= 3) {
       const was = this.before;
-      this.before = undefined;
-      if (late && ms > was * WORTH) {
-        this.low = this.at + 1;
-        return this.go(this.at + 1, `no faster on ${this.level} (${ms.toFixed(0)} ms a picture, ${was.toFixed(0)} before), so something else holds it back`);
+      if (late && ms > was.ms * WORTH) {
+        const why = `no faster on ${this.name} (${ms.toFixed(0)} ms a picture, ${was.ms.toFixed(0)} before)`;
+        if (this.at > this.low) {
+          [this.high, this.climbs] = [this.at - 1, true];
+          return this.go(this.low, why);
+        }
+        this.before = undefined;
+        [this.low, this.high, this.climbs] = [was.at, was.at, false];
+        return this.go(was.at, `${why}, so something else holds it back`);
       }
+      this.before = undefined;
     }
     if (late) {
       if (this.at <= this.low) return undefined;
-      this.high = this.at - 1;
-      this.before = ms;
-      return this.go(this.at - 1, `${ms.toFixed(0)} ms a picture on ${this.level} was too slow`);
+      [this.high, this.before, this.climbs] = [this.at - 1, { ms, at: this.at }, false];
+      return this.go(this.at - 1, `${ms.toFixed(0)} ms a picture on ${this.name} was too slow`);
     }
-    const early = this.windows.length === 5 && this.windows.every((w) => w.ms <= ON_TIME * longer && w.work <= TO_SPARE);
+    const early = this.windows.length === 5 && this.windows.every((w) => w.ms <= ON_TIME * longer && (this.climbs || w.work <= TO_SPARE));
     if (!early || this.at >= this.high) return undefined;
-    return this.go(this.at + 1, `${part(this.windows.map((w) => w.work), 0.5).toFixed(1)} ms of work a picture on ${this.level} left time to spare`);
+    return this.go(this.at + 1, `${part(this.windows.map((w) => w.work), 0.5).toFixed(1)} ms of work a picture on ${this.name} left time to spare`);
   }
 
-  private go(to: number, why: string): Level {
-    [this.from, this.at] = [this.level, to];
-    this.says = `${this.from} to ${this.level}: ${why}`;
+  private get name(): string { return STEPS[this.step].says; }
+
+  private go(to: number, why: string): Step {
+    const from = this.name;
+    this.at = to;
+    this.says = `${from} to ${this.name}: ${why}`;
     this.rest();
-    return this.level;
+    return this.step;
   }
 }
 

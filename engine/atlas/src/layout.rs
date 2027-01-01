@@ -194,6 +194,9 @@ pub struct Gate {
     pub kind: String,
     /// Where it is.
     pub at: Point,
+    /// The street that leads to it, by its id.
+    #[serde(default)]
+    pub way: Option<String>,
 }
 
 /// One town, as the Atlas has it.

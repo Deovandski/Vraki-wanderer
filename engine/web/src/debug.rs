@@ -184,6 +184,7 @@ fn looked_at(town: &Town, hit: Hit) -> Vec<Line> {
     let (source, what, far, extra) = match hit {
         Hit::Thing(t, far) => {
             let what = match t.stand {
+                Stand::Building(b) if b.gothic.is_some() => "a building of Forway's own".into(),
                 Stand::Building(b) => {
                     format!("a building, {} roof, {:?} walls", b.roof.name(), b.wall).to_lowercase()
                 }

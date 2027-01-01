@@ -1,10 +1,10 @@
-//! `life/life.json`: who is on the road, and how often.
+//! `life/life.json`: who is on the road, who is in the streets, and how often.
 //!
 //! "Where everybody is comes from the date alone, so every game that follows these rules sees the same" trader "on the
 //! same road on the same day." So this engine throws the Atlas's own dice.
 
 use crate::{Refused, refuse};
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
 /// The rules for the traders.
 #[derive(Debug, Clone, Deserialize)]
@@ -21,6 +21,44 @@ pub struct Trader {
     pub never_to: Vec<String>,
 }
 
+/// How many walk and drive through a town by day.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Crowd {
+    /// The metres of a street for each person in it.
+    pub person_every: f32,
+    /// The metres of a wide street for each covered wagon.
+    pub wagon_every: f32,
+    /// The towns where some streets have more.
+    #[serde(default)]
+    busier: Vec<Busier>,
+}
+
+/// A town with streets that are busier than others.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+struct Busier {
+    place: String,
+    /// Their ids in the layout of the town.
+    ways: Vec<String>,
+    /// How many times as many people and wagons they have.
+    times: f32,
+}
+
+impl Crowd {
+    /// How many times as many there are in a street of a town as elsewhere.
+    pub fn times(&self, town: &str, way: &str) -> f32 {
+        let of = self.busier.iter().filter(|b| b.place == town);
+        let of = of.filter(|b| b.ways.iter().any(|w| w == way));
+        of.map(|b| b.times).fold(1.0, f32::max)
+    }
+
+    /// Numbers that would fill a street or a town for good are a mistake in the file.
+    fn fits(&self) -> bool {
+        self.person_every >= 2.0
+            && self.wagon_every >= 20.0
+            && self.busier.iter().all(|b| (1.0..=8.0).contains(&b.times))
+    }
+}
+
 /// The part of the file that this engine reads.
 #[derive(Debug, Clone, Deserialize)]
 pub struct Life {
@@ -28,6 +66,8 @@ pub struct Life {
     version: u32,
     /// The traders.
     pub trader: Trader,
+    /// Who is in the streets.
+    pub town: Crowd,
 }
 
 impl Life {
@@ -39,6 +79,9 @@ impl Life {
                 "{file} is {} {}, and this engine reads vraki-life 1",
                 life.format, life.version
             ));
+        }
+        if !life.town.fits() {
+            return refuse(format!("{file} has far too many people or wagons"));
         }
         Ok(life)
     }
@@ -61,6 +104,17 @@ pub fn dice(word: &str) -> impl FnMut() -> f64 + use<> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn forways_main_roads_are_busier() {
+        let file = concat!(env!("CARGO_MANIFEST_DIR"), "/../../atlas/life/life.json");
+        let life = Life::read("life.json", &std::fs::read_to_string(file).unwrap()).unwrap();
+        let town = &life.town;
+        assert_eq!([town.person_every, town.wagon_every], [16.0, 130.0]);
+        assert_eq!(town.times("forway", "street-3"), 2.0);
+        assert_eq!(town.times("forway", "street-4"), 1.0);
+        assert_eq!(town.times("sanbi", "street-3"), 1.0);
+    }
 
     #[test]
     fn it_throws_the_same_as_the_atlas() {

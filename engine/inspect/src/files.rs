@@ -2,9 +2,9 @@
 
 use crate::check;
 use atlas::{
-    Calendar, Creatures, End, Faces, Folk, Ground, Homes, Houses, Index, Layout, Life, Listed,
-    Look, Looks, MapPlace, Model, Paths, Roster, Rows, Scenery, Seasons, Shops, Sides, Sky, Things,
-    TravelRules, View, Weathers, Word, WorldMap, Zones,
+    Calendar, Creatures, Crowd, End, Faces, Folk, Ground, Homes, Houses, Index, Layout, Life,
+    Listed, Look, Looks, MapPlace, Model, Paths, Roster, Rows, Scenery, Seasons, Shops, Sides, Sky,
+    Things, TravelRules, View, Weathers, Word, WorldMap, Zones,
 };
 use land::{Circle, Land, Link, Outline, Route, Site, Stop};
 use look::Bodies;
@@ -131,6 +131,7 @@ impl Files {
                 looks: Looks::read(looks, &read(looks)?).map_err(words)?,
                 names: map.names(),
                 sides: Sides::read(sides, &read(sides)?).map_err(words)?,
+                crowd: life(folder)?.town,
                 houses,
                 homes,
                 shops,
@@ -262,6 +263,10 @@ impl Files {
         &self.country.homes
     }
 
+    pub fn crowd(&self) -> &Crowd {
+        &self.country.crowd
+    }
+
     pub fn houses(&self) -> &Houses {
         &self.country.houses
     }
@@ -375,8 +380,7 @@ impl Files {
 
     /// Where the traders go, by the Atlas's rules and with its names, and the patrols of the guards.
     fn routes(&self, world: &WorldMap) -> Result<Vec<Route>, String> {
-        let file = "life/life.json";
-        let trader = Life::read(file, &self.text(file)?).map_err(|e| e.0)?.trader;
+        let trader = life(&self.folder)?.trader;
         let fares = self.travel_rules()?.fares;
         let main = |a: &str, b: &str| {
             let two = |[p, q]: &[String; 2]| p == a && q == b || p == b && q == a;
@@ -524,6 +528,12 @@ fn read(path: &Path) -> Result<String, String> {
 pub const MADE: &str = "models/made";
 
 /// `models/places/`, by the id of each view. The Atlas had none of it until 2026-12-30.
+/// Who is in the streets and on the roads.
+fn life(folder: &Path) -> Result<Life, String> {
+    let file = "life/life.json";
+    Life::read(file, &read(&folder.join(file))?).map_err(|e| e.0)
+}
+
 fn things(folder: &Path) -> Result<HashMap<String, Things>, String> {
     let mut all = HashMap::new();
     let words = folder.join("models/kinds.json");

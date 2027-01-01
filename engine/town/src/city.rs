@@ -227,6 +227,7 @@ async fn fill_row(
                 floors,
                 stilts: false,
                 lamp: r.door_lamps(),
+                gothic: None,
             });
             r.things.push(Thing {
                 stand,

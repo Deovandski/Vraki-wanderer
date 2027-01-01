@@ -22,6 +22,8 @@ pub(crate) struct Path {
     pub long: f32,
     /// How many metres of it there are for each of its people.
     pub apart: f32,
+    /// And for each of its wagons.
+    pub wagons: f32,
     pub family: Dice,
     /// How far to either side of its middle nobody walks, because something stands there.
     pub middle: f32,
@@ -49,6 +51,7 @@ impl Path {
             half,
             long,
             apart: 16.0,
+            wagons: 130.0,
             family,
             middle: 0.0,
             carts: false,

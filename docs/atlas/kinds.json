@@ -7,8 +7,7 @@
   "kinds": {
     "Anvil": {"what": "An anvil on its block", "basis": "proposed", "source": "Education.md; the trade only", "atlas": "place"},
     "Arcade": {"what": "A piece of the wall with arches around Lonida Stadium", "basis": "proposed", "source": "City.md has the stadium; the Atlas draws it round, of pale stone", "atlas": "model"},
-    "Arch": {"what": "An arch over a road. Its size is a pick", "basis": "drawn", "source": "The Atlas's picture; Kingdoms.md › the Goodbye Cliff", "atlas": "model"},
-    "Ballista": {"what": "Gandew's ballista, with a dent for each baby in its slide. That there are 16 in two rows is a pick", "basis": "stated", "source": "Kingdoms.md › Goodbye Cliff, with its drawing; Deovandski, 2026-12-31, issue 118: \"it should have spaces that fit babies, like an indent on the wood that each fits a baby\"", "atlas": "model"},
+    "Arch": {"what": "An arch over a road. Its size is a pick", "basis": "drawn", "source": "The Atlas's picture", "atlas": "model"},
     "BarStand": {"what": "A stand of the Delta Bar, in the water", "basis": "stated", "source": "City.md › Deltacross", "atlas": "place"},
     "Barn": {"what": "Boards under a roof of straw", "basis": "proposed", "source": "The farms only", "atlas": "place"},
     "Barrel": {"what": "A barrel", "basis": "proposed", "source": "The taverns only", "atlas": "place"},
@@ -104,7 +103,6 @@
     "Rampart": {"what": "A stretch of town wall. The line is the Atlas's, how high and thick is a pick", "basis": "drawn", "source": "The Atlas's layouts", "atlas": "place"},
     "RedPlanks": {"what": "Boards sawn from them", "basis": "stated", "source": "Kingdoms.md › Redtree Processing Center", "atlas": "place"},
     "RedTimber": {"what": "A heap of redtree trunks", "basis": "stated", "source": "Kingdoms.md › Redtree Processing Center", "atlas": "place"},
-    "RedWinga": {"what": "Wingarest's Red Winga, as its symbol on the world map. That it is 8 metres high is a pick", "basis": "stated", "source": "Deovandski, 2026-12-31, issue 118: \"On the world map zoom into the winga rest and you can see the symbolic point. That exact statue is what the statue in the city is\"", "atlas": "model"},
     "Rod": {"what": "A fishing rod", "basis": "proposed", "source": "The lore of the fishing places", "atlas": "place"},
     "Rowboat": {"what": "A boat with oars", "basis": "proposed", "source": "The Atlas marks the docks", "atlas": "place"},
     "Rug": {"what": "A carpet", "basis": "proposed", "source": "", "atlas": "place"},

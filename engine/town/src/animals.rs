@@ -71,8 +71,7 @@ pub(crate) struct Herd {
     pub family: Dice,
 }
 
-/// How many metres of street there are for each wagon, and the least width of half a street that has any.
-const APART: f32 = 130.0;
+/// The least width of half a street that has any wagons.
 const WIDE: f32 = 2.2;
 /// A wagon and its Egua, from the middle to either end, and how far from the end of a street it turns.
 const REACH: f32 = 3.0;
@@ -128,7 +127,7 @@ impl Town {
             for round in self.drives(p, CORNER) {
                 // Up the street, around at its end, and down again.
                 let long = round.long();
-                let count = (many + long / 2.0 / APART) as i64;
+                let count = (many + long / 2.0 / p.wagons) as i64;
                 let begin = street.roll();
                 for n in 0..count {
                     let number = last + n;

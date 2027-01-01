@@ -61,6 +61,7 @@ impl Raising<'_> {
             floors: 2,
             stilts: false,
             lamp: self.door_lamps(),
+            gothic: None,
         });
         let m = spot(-4.0, 11.5);
         self.things.push(Thing {

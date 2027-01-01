@@ -300,6 +300,15 @@ impl Mesh {
 
     /// A house. When it has a door that opens, there is a hole in its wall for that.
     pub(crate) fn building(&mut self, t: &Thing, b: Building, opens: Option<&Door>) {
+        if let Some(g) = b.gothic {
+            self.gothic(t, b, g, opens);
+            if b.lamp {
+                let (own, w, d) = (Own::of(t), t.w / 2.0, t.d / 2.0);
+                let p = [own.at(-w, -d), own.at(w, -d), own.at(w, d), own.at(-w, d)];
+                self.door_lamp(p, usize::from(b.door), 0.0, t.high);
+            }
+            return;
+        }
         let own = Own::of(t);
         let (w, d) = (t.w / 2.0, t.d / 2.0);
         let foot = if b.stilts { 1.6 } else { 0.0 };
@@ -1891,6 +1900,7 @@ mod tests {
             floors: 2,
             stilts: false,
             lamp: false,
+            gothic: None,
         };
         let mut m = Mesh::default();
         m.stand(&thing(Stand::Building(house)));
@@ -1971,7 +1981,6 @@ mod tests {
             Stand::Sight(town::Sight::Blocks),
             Stand::Sight(town::Sight::Crane),
             Stand::Sight(town::Sight::Mine { cold: true }),
-            Stand::Sight(town::Sight::RedWinga),
             Stand::Sight(town::Sight::GreatBrunto),
             Stand::Sight(town::Sight::Sunshade),
             Stand::Sight(town::Sight::Face { far: true }),
@@ -1989,7 +1998,6 @@ mod tests {
             Stand::Sight(town::Sight::MudBeast),
             Stand::Sight(town::Sight::MudSayna),
             Stand::Sight(town::Sight::Cactus),
-            Stand::Sight(town::Sight::Ballista),
             Stand::Sight(town::Sight::Triangle),
             Stand::Sight(town::Sight::Pillar),
             Stand::Sight(town::Sight::TriangleRoof),

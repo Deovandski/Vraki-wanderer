@@ -16,6 +16,9 @@ fn town(id: &str) -> Town {
         looks: Looks::read("looks", &text("drafts/pixel.json")).unwrap(),
         names: names.names(),
         sides: Sides::read("sides", &text("drafts/sides.json")).unwrap(),
+        crowd: atlas::Life::read("life", &text("life/life.json"))
+            .unwrap()
+            .town,
         houses: Houses::read("houses", &text("models/houses.json")).unwrap(),
         homes: atlas::Homes::default(),
         shops: Shops::read("shops", &text("shops/shops.json")).unwrap(),

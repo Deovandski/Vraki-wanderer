@@ -40,6 +40,7 @@ impl Raising<'_> {
                 floors,
                 stilts: false,
                 lamp: self.door_lamps(),
+                gothic: None,
             }),
             x: at[0],
             z: at[1],

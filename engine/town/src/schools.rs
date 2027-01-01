@@ -1,7 +1,7 @@
 //! Forway's nine specialized schools, each with a yard where one sees what is taught there.
 //!
-//! What they teach is the World Lore's (Education.md). It has no word on how they look: the yards, the signs and what
-//! stands in the yards are this engine's own.
+//! What they teach is the World Lore's (Education.md), and how they are built is the Atlas's (`styles` in
+//! `models/houses.json`). The yards, the signs and what stands in the yards are this engine's own.
 
 use crate::folk::Build;
 use crate::ground::Kind;
@@ -9,7 +9,7 @@ use crate::people::{LOOKS, Person};
 use crate::raise::Raising;
 use crate::sights::{Sight, beside};
 use crate::signs::Words;
-use crate::thing::{Building, Furniture, Roof, SourceId, Sprite, Stand, Thing};
+use crate::thing::{Building, Furniture, Gothic, Roof, SourceId, Sprite, Stand, Thing};
 use std::f32::consts::{FRAC_PI_2, PI};
 
 use crate::geometry::V2;
@@ -141,6 +141,11 @@ impl Raising<'_> {
         let mut dice = self.dice(SCHOOLS[usize::from(n)]);
         let roof = roof.unwrap_or(*dice.pick(&self.roofs));
         let wall = self.wall(&mut dice);
+        // "Should be more Forway architecture" (Deovandski, 2026-12-31, issue 118): black, with red corners.
+        let full = format!("{}-{}", self.layout.id, SCHOOLS[usize::from(n)]);
+        let manner = self.country.houses.manner(&self.layout.id, &full);
+        let floors = manner.as_ref().and_then(|m| m.storeys).map_or(2, |s| s[0]);
+        let gothic = manner.as_ref().and_then(Gothic::of);
         let front = 1.5;
         let on = |u: f32, out: f32| spot(u, front - out);
         let yard = [(-HALF, 0.0), (HALF, 0.0), (HALF, DEEP), (-HALF, DEEP)];
@@ -152,16 +157,17 @@ impl Raising<'_> {
                 roof,
                 wall,
                 door: 0,
-                floors: 2,
+                floors,
                 stilts: false,
                 lamp: self.door_lamps(),
+                gothic,
             }),
             x: house[0],
             z: house[1],
             w: LONG * size,
             d: THICK * size,
             turn,
-            high: 6.0,
+            high: 3.0 * f32::from(floors),
             source,
             lot: None,
         });
@@ -170,7 +176,7 @@ impl Raising<'_> {
             house,
             turn,
             [LONG * size, THICK * size],
-            2,
+            floors,
             source,
         );
         // A fence around the yard, open in the middle of its front.

@@ -34,6 +34,8 @@ mod homes;
 mod indoors;
 mod land_map;
 #[cfg(test)]
+mod models;
+#[cfg(test)]
 mod out;
 mod pack;
 mod picture;

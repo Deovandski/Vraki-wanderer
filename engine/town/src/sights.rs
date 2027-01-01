@@ -40,8 +40,6 @@ pub enum Sight {
         /// Does snow lie on it?
         cold: bool,
     },
-    /// Wingarest's Red Winga.
-    RedWinga,
     /// Endlessfog's statue of the Brunto who taught people to plant Lonllows.
     GreatBrunto,
     /// A sunshade with two loungers under it.
@@ -103,8 +101,6 @@ pub enum Sight {
     MudSayna,
     /// A cactus.
     Cactus,
-    /// Gandew's ballista. It aims at what lies in front of it.
-    Ballista,
     /// `monuments.rs`: the original triangle, on its stone.
     Triangle,
     /// A pillar of the hall around it.
@@ -271,7 +267,6 @@ impl Sight {
             Sight::Blocks => "cut stone",
             Sight::Crane => "a crane",
             Sight::Mine { .. } => "a mine",
-            Sight::RedWinga => "the Red Winga Statue",
             Sight::GreatBrunto => "the statue of the great Brunto",
             Sight::Sunshade => "a sunshade",
             Sight::Tent => "a tent",
@@ -297,7 +292,6 @@ impl Sight {
             Sight::MudBeast => "a beast of mud with eyes of Fost stone",
             Sight::MudSayna => "a Sayna of mud with eyes of Fost stone",
             Sight::Cactus => "a cactus",
-            Sight::Ballista => "a ballista",
             Sight::Triangle => "the original triangle",
             Sight::Pillar | Sight::TriangleRoof => "the Triangle Hall",
             Sight::WhiteBell => "a white bell",
@@ -392,7 +386,6 @@ impl Sight {
                 | Sight::MudBeast
                 | Sight::MudSayna
                 | Sight::Tent
-                | Sight::Ballista
                 | Sight::Barn
                 | Sight::HallRoof
                 | Sight::HallSide
@@ -590,15 +583,6 @@ impl Raising<'_> {
         [at[0] + v[0] * out, at[1] + v[1] * out]
     }
 
-    /// "The only thing to see on Wingarest if you're a tourist" (the World Lore, City.md). As high as four people,
-    /// and its wings are as wide for that as on the world map.
-    pub(crate) fn red_winga(&mut self, at: V2, source: SourceId) -> V2 {
-        let at = self.settle(at, 6.0);
-        let (turn, v) = self.facing(at);
-        self.sight(Sight::RedWinga, at, [9.2, 2.8, 8.0], turn, source);
-        [at[0] + v[0] * 9.0, at[1] + v[1] * 9.0]
-    }
-
     /// Three tents around a fire.
     pub(crate) fn camp(&mut self, at: V2, source: SourceId) -> V2 {
         const FAR: f32 = 6.0;
@@ -698,27 +682,21 @@ impl Raising<'_> {
     }
 
     /// "A colossal ballista mounted on the cliff edge launches Wozefaries and Sorefaries babies, and troublemakers [...]
-    /// into the desert" (the World Lore, Kingdoms.md, the Goodbye Cliff). It stands beside the arch.
-    pub(crate) fn ballista(&mut self, arch: V2, turn: f32, source: SourceId) {
-        /// How far it can be from the arch, and from the edge.
-        const ASIDE: [f32; 6] = [11.0, 14.0, 18.0, 23.0, 29.0, 36.0];
+    /// into the desert" (the World Lore, Kingdoms.md, the Goodbye Cliff). It is the Atlas's model. The Atlas has it on a
+    /// flat map, so where the edge of the terrace is, and that it looks over that, is this engine's.
+    pub(crate) fn ballista(&mut self, at: V2, source: SourceId, id: &str) -> Option<V2> {
+        /// From its middle to the edge.
         const BACK: f32 = 5.5;
-        let (s, c) = turn.sin_cos();
-        // The arch looks at the street, and the ballista away from it.
-        let at = ASIDE
-            .into_iter()
-            .flat_map(|u| [-u, u])
-            .map(|u| [arch[0] + u * c + BACK * s, arch[1] + u * s - BACK * c])
-            .find(|p| {
-                self.ground.at(p[0], p[1]).walkable()
-                    && self.things.iter().all(|t| {
-                        let far = crate::geometry::gap([t.x, t.z], *p);
-                        // The low wall along the edge is no hindrance.
-                        t.stand == Stand::Rampart || far > 5.2 + t.w.hypot(t.d) / 2.0
-                    })
-            });
-        if let Some(at) = at {
-            self.sight(Sight::Ballista, at, [6.0, 9.0, 6.0], turn + PI, source);
-        }
+        let placed = self.country.things.get(&self.layout.id)?.at(id)?;
+        let shape = self.country.models.get(placed.model.as_ref()?)?;
+        let edge = self.plan.terraces.as_ref().map_or(at, |t| t.edge(at));
+        let (turn, v) = self.facing(edge);
+        let at = [0, 1].map(|i| edge[i] + v[i] * BACK);
+        let placed = atlas::Placed {
+            faces: turn.to_degrees() + 180.0,
+            ..placed.clone()
+        };
+        crate::models::stand(self, &placed, shape, at, source);
+        Some([0, 1].map(|i| at[i] + v[i] * 9.0))
     }
 }

@@ -35,9 +35,9 @@ pub use folk::{
     Both, Colours, Duty, Figure, Folk, Guard, Hold, Holds, Home, Post, Race, Rounds, Stock, colour,
 };
 pub use homes::Homes;
-pub use houses::{Habits, Houses, Where};
+pub use houses::{Habits, Houses, Manner, Where};
 pub use layout::{Exit, Frame, Layout, Origin, Part, Roads, Shape, Space, Spot, Surface, Told};
-pub use life::{Life, Trader, dice};
+pub use life::{Crowd, Life, Trader, dice};
 pub use looks::{Look, Looks, Quarters};
 pub use models::{
     Below, Body, Corner, Gap, Index, Light, Listed, Model, Opening, Pattern, Placed, Row, Rows,

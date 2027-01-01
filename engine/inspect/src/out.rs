@@ -197,7 +197,14 @@ fn the_land_is_as_high_as_the_atlas_says() {
 fn a_lake_on_a_mountain_stays_there() {
     let (files, land) = world();
     let high = |x: f64, y: f64| land.height(files.scenery(), [x, y].map(|v| v * land::SCALE));
-    for (x, y, level) in [(2320.0, 470.0, 217.0), (2360.0, 1400.0, 0.0)] {
+    // The Tolerideme Sea, Sweetlake, the Blood Lakes, the Woodland Lakes and the sea.
+    for (x, y, level) in [
+        (2320.0, 470.0, 217.0),
+        (70.0, 1530.0, 70.0),
+        (960.0, 1710.0, 110.0),
+        (20.0, 1845.0, 40.0),
+        (2360.0, 1400.0, 0.0),
+    ] {
         for n in 0..20 {
             let to = f64::from(n) * 0.1;
             assert!((high(x + to, y - to) - level).abs() < 0.01, "at {x}, {y}");

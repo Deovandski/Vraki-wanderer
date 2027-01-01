@@ -23,7 +23,7 @@ The last one.
 - A town lies as high as the nearest water, because its own water goes on in that, and else where the Atlas has it.
 - A cliff is about 30 metres wide, and nobody climbs it on foot. A road that the Atlas's line leads over the edge of one and back is laid anew on top of it.
 
-The wind still reads `weather/ground.json`. Whether that should follow the new heights is a question of the Atlas's ([issue 157](https://github.com/Deovandski/vraki-atlas/issues/157)).
+The wind follows the same heights since 2027-01-01 (Deovandski's answer on the Atlas's [issue 157](https://github.com/Deovandski/vraki-atlas/issues/157)). It still reads `weather/ground.json`, which the Atlas now makes from `elevation.json`, so nothing changed in this engine.
 
 ## What would change it
 

@@ -62,6 +62,7 @@ fn every_town_has_its_own_sights() {
         ("wingarest", Sight::RedWinga, 1),
         ("endlessfog", Sight::GreatBrunto, 1),
         ("gandew", Sight::Ballista, 1),
+        ("freeish", Sight::Ballista, 0),
         ("fork-point", Sight::Tent, 3),
         ("gandew", Sight::Barn, 2),
         ("deltacross", Sight::HallRoof, 6),

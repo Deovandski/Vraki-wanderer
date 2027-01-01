@@ -590,11 +590,12 @@ impl Raising<'_> {
         [at[0] + v[0] * out, at[1] + v[1] * out]
     }
 
-    /// "The only thing to see on Wingarest if you're a tourist" (the World Lore, City.md). As high as three people.
+    /// "The only thing to see on Wingarest if you're a tourist" (the World Lore, City.md). As high as four people,
+    /// and its wings are as wide for that as on the world map.
     pub(crate) fn red_winga(&mut self, at: V2, source: SourceId) -> V2 {
-        let at = self.settle(at, 5.0);
+        let at = self.settle(at, 6.0);
         let (turn, v) = self.facing(at);
-        self.sight(Sight::RedWinga, at, [4.6, 4.6, 8.0], turn, source);
+        self.sight(Sight::RedWinga, at, [9.2, 2.8, 8.0], turn, source);
         [at[0] + v[0] * 9.0, at[1] + v[1] * 9.0]
     }
 

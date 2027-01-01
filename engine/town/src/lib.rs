@@ -115,7 +115,8 @@ pub use steed::{BIG_WINGA, Steed};
 pub use steps::Rising;
 pub use stings::Sting;
 pub use thing::{
-    Bay, Building, Finish, Furniture, Lot, Roof, Source, SourceId, Sprite, Stand, Thing, Wall,
+    Bay, Building, Finish, Furniture, Gothic, Lot, Roof, Source, SourceId, Sprite, Stand, Thing,
+    Wall,
 };
 pub use told::{BETWEEN, Coat, Face, Fit, Hole, Inner, Leaf, Made, Part, Print};
 pub use watched::{Moment, Watched};

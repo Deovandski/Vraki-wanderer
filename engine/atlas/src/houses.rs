@@ -42,6 +42,63 @@ pub struct Houses {
     #[serde(default)]
     kingdoms: Vec<Kingdom>,
     facts: Vec<Fact>,
+    #[serde(default)]
+    styles: Vec<Style>,
+}
+
+/// How the named buildings at some spots of a town are built, all of them alike.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+struct Style {
+    place: String,
+    spots: Vec<String>,
+    facts: Vec<Fact>,
+}
+
+/// What a [`Style`] says, as far as this engine knows its words. Nothing, or not, where it isn't told.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Manner {
+    /// The colour of its walls, as `0xrrggbb`.
+    pub walls: Option<u32>,
+    /// Of its corners, from the ground to the top.
+    pub corners: Option<u32>,
+    /// Of the band that runs round it at each floor.
+    pub bands: Option<u32>,
+    /// Does its upper part stand back from the lower one?
+    pub steps: bool,
+    /// Is its roof flat, with battlements around it?
+    pub battlements: bool,
+    /// The least and the most storeys, without the small one on top.
+    pub storeys: Option<[u8; 2]>,
+}
+
+impl Manner {
+    /// Takes what a fact says, and says whether it is one that this engine knows.
+    fn take(&mut self, fact: &Fact) -> bool {
+        let colour = || colours(&fact.is)?.first().copied();
+        match (fact.about.as_str(), fact.is.as_str()) {
+            // What they are called, and that nothing is round: every building of this engine has hard edges.
+            ("style", Some("gothic")) | ("edges", Some("hard")) => {}
+            ("shape", Some("steps")) => self.steps = true,
+            ("top", Some("battlements")) => self.battlements = true,
+            ("walls", None) => self.walls = colour(),
+            ("corners", None) => self.corners = colour(),
+            ("bands", None) => self.bands = colour(),
+            ("storeys", None) => self.storeys = storeys(&fact.is),
+            _ => return false,
+        }
+        match fact.about.as_str() {
+            "walls" | "corners" | "bands" => colour().is_some(),
+            "storeys" => self.storeys.is_some(),
+            _ => true,
+        }
+    }
+}
+
+/// The least and the most storeys.
+fn storeys(v: &Value) -> Option<[u8; 2]> {
+    let [low, high]: [u8; 2] = serde_json::from_value(v.clone()).ok()?;
+    // More than 12 would be a mistake in the file, and no house of Vraki.
+    (low >= 1 && high >= low && high <= 12).then_some([low, high])
 }
 
 /// Where in a town something is true.
@@ -166,14 +223,7 @@ impl Fact {
             ("order", Some("strict")) => Said::Order(true),
             ("order", Some("loose")) => Said::Order(false),
             ("gap", Some("none")) => Said::Glued,
-            ("storeys", None) => {
-                let [low, high]: [u8; 2] = serde_json::from_value(self.is.clone()).ok()?;
-                // More than 12 would be a mistake in the file, and no house of Vraki.
-                if low < 1 || high < low || high > 12 {
-                    return None;
-                }
-                Said::Storeys([low, high])
-            }
+            ("storeys", None) => Said::Storeys(storeys(&self.is)?),
             (word, None) if place == Where::All && Measure::named(word).is_some() => {
                 let (of, [least, most]) = Measure::named(word)?;
                 let [low, high]: [f32; 2] = serde_json::from_value(self.is.clone()).ok()?;
@@ -255,10 +305,23 @@ impl Houses {
         habits
     }
 
+    /// How the named building at a spot of a town is built. Nothing where the Atlas doesn't tell.
+    pub fn manner(&self, town: &str, spot: &str) -> Option<Manner> {
+        let mut all = self.styles.iter().filter(|s| s.place == town);
+        let style = all.find(|s| s.spots.iter().any(|p| p == spot))?;
+        let mut manner = Manner::default();
+        for fact in &style.facts {
+            manner.take(fact);
+        }
+        Some(manner)
+    }
+
     /// The ids of the facts that this engine has no use for yet.
     pub fn unknown(&self) -> Vec<&str> {
         let facts = self.facts.iter().filter(|f| f.said().is_none());
-        facts.map(|f| f.id.as_str()).collect()
+        let styles = self.styles.iter().flat_map(|s| &s.facts);
+        let styles = styles.filter(|f| !Manner::default().take(f));
+        facts.chain(styles).map(|f| f.id.as_str()).collect()
     }
 }
 
@@ -315,6 +378,27 @@ mod tests {
             [(Where::All, [1, 2])],
             "not the five of the city"
         );
+    }
+
+    #[test]
+    fn forways_schools_are_black_with_red_corners() {
+        let file = concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../atlas/models/houses.json"
+        );
+        let all = Houses::read("houses.json", &std::fs::read_to_string(file).unwrap()).unwrap();
+        let school = all.manner("forway", "forway-cooking-school").unwrap();
+        let told = Manner {
+            walls: Some(0x32323c),
+            corners: Some(0xa01c28),
+            bands: Some(0x4a4a58),
+            steps: true,
+            battlements: true,
+            storeys: Some([2, 2]),
+        };
+        assert_eq!(school, told);
+        assert_eq!(all.manner("forway", "forway-palace"), None);
+        assert!(all.unknown().iter().all(|id| !id.starts_with("forway")));
     }
 
     #[test]

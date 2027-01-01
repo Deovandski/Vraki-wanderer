@@ -260,6 +260,37 @@ pub struct Building {
     pub stilts: bool,
     /// With a fost lamp on the wall beside its door.
     pub lamp: bool,
+    /// How it is built, when it is one of Forway's own.
+    pub gothic: Option<Gothic>,
+}
+
+/// A building of Forway's own, such as a school: black stone in two steps, with flat roofs and hard corners in red, like
+/// the embassies. Its colours are the Atlas's, as `0xrrggbb`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Gothic {
+    /// Of its walls.
+    pub walls: u32,
+    /// Of its corners, from the ground to the top.
+    pub corners: u32,
+    /// Of the band at each floor.
+    pub bands: u32,
+}
+
+impl Gothic {
+    /// How high the small storey on top of it is, and the battlements around each roof.
+    pub const TOP: f32 = 2.6;
+    /// See [`Gothic::TOP`].
+    pub const BATTLEMENTS: f32 = 0.9;
+
+    /// Nothing for a building that hasn't all of it.
+    pub(crate) fn of(m: &atlas::Manner) -> Option<Gothic> {
+        (m.steps && m.battlements).then_some(())?;
+        Some(Gothic {
+            walls: m.walls?,
+            corners: m.corners?,
+            bands: m.bands?,
+        })
+    }
 }
 
 /// What a thing is, for whoever draws it.

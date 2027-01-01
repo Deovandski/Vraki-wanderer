@@ -19,6 +19,9 @@ fn written(id: &str) -> (Layout, View, Country) {
             .unwrap()
             .names(),
         sides: Sides::read("sides", &read("drafts/sides.json")).unwrap(),
+        crowd: atlas::Life::read("life", &read("life/life.json"))
+            .unwrap()
+            .town,
         houses: Houses::read("houses", &read("models/houses.json")).unwrap(),
         homes: atlas::Homes::default(),
         shops: Shops::read("shops", &read("shops/shops.json")).unwrap(),

@@ -129,6 +129,7 @@ pub fn pack(atlas: &Path, to: &Path) -> Result<(), String> {
         "year": files.roster().year,
         "names": world.names(),
         "sides": files.sides(),
+        "crowd": files.crowd(),
         "houses": files.houses(),
         "homes": files.homes(),
         "shops": files.shops(),

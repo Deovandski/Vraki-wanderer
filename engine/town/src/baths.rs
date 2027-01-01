@@ -76,6 +76,7 @@ impl Raising<'_> {
                 floors: 2,
                 stilts: false,
                 lamp: self.door_lamps(),
+                gothic: None,
             }),
             x: house[0],
             z: house[1],

@@ -11,9 +11,9 @@ mod rides;
 mod trip;
 
 use atlas::{
-    Calendar, Climate, Creatures, Faces, Folk, Ground, Homes, Houses, Listed, Looks, Model, Roster,
-    Rows, Scenery, Season, Seasons, Shops, Sides, Sky, Sort, Things, Turn, View, Weather, Weathers,
-    Wind,
+    Calendar, Climate, Creatures, Crowd, Faces, Folk, Ground, Homes, Houses, Listed, Looks, Model,
+    Roster, Rows, Scenery, Season, Seasons, Shops, Sides, Sky, Sort, Things, Turn, View, Weather,
+    Weathers, Wind,
 };
 use coming::Coming;
 use gl::GlPainter;
@@ -103,6 +103,8 @@ struct Heavens {
     year: i32,
     names: HashMap<String, String>,
     sides: Sides,
+    /// How many walk and drive through a town.
+    crowd: Crowd,
     houses: Houses,
     #[serde(default)]
     homes: Homes,
@@ -176,6 +178,7 @@ impl Wanderer {
                 looks: Looks::read("drafts/pixel.json", looks).map_err(words)?,
                 names: std::mem::take(&mut heavens.names),
                 sides: std::mem::take(&mut heavens.sides),
+                crowd: heavens.crowd.clone(),
                 houses: std::mem::take(&mut heavens.houses),
                 homes: std::mem::take(&mut heavens.homes),
                 shops: std::mem::take(&mut heavens.shops),

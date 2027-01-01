@@ -28,8 +28,8 @@ use crate::{
     stings, terraces,
 };
 use atlas::{
-    Creatures, Folk, Front, Homes, Houses, Layout, Look, Looks, Origin, Part, Refused, Roster,
-    Rows, Scenery, Shops, Sides, Surface, Things, View,
+    Creatures, Crowd, Folk, Front, Homes, Houses, Layout, Look, Looks, Origin, Part, Refused,
+    Roster, Rows, Scenery, Shops, Sides, Surface, Things, View,
 };
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -45,6 +45,8 @@ pub struct Country {
     pub names: HashMap<String, String>,
     /// What is inside of the great buildings.
     pub sides: Sides,
+    /// How many walk and drive through a town.
+    pub crowd: Crowd,
     /// How the towns build their houses.
     pub houses: Houses,
     /// What is inside of those without a name.
@@ -1050,14 +1052,6 @@ impl Raising<'_> {
         self.pave_streets().await;
     }
 
-    /// "Forway is busier on the main roads" (Deovandski, 2026-12-31): its three rings, and the streets that lead to a gate.
-    /// Twice as many people as in other streets is a guess.
-    fn busy(&self, s: &Street) -> bool {
-        let mut gates = self.layout.gates.iter();
-        self.layout.id == "forway"
-            && (s.kind == "ring-road" || gates.any(|g| g.way.as_deref() == Some(s.id.as_str())))
-    }
-
     async fn pave_streets(&mut self) {
         // Edges first, then the lanes, then the streets, so the wider road always runs through.
         let mut streets = self.streets.clone();
@@ -1279,6 +1273,7 @@ impl Raising<'_> {
                     floors,
                     stilts,
                     lamp: self.door_lamps(),
+                    gothic: None,
                 })
             };
             let t = match b.kind.as_str() {
@@ -1377,7 +1372,10 @@ impl Raising<'_> {
             });
             let (at, begin) = match what {
                 // What the Atlas has a model of comes before anything that this engine knows.
-                _ if let Some((t, shape)) = placed => {
+                // Gandew's ballista stands at the edge of its terrace: `sights.rs`.
+                _ if let Some((t, shape)) = placed
+                    && !matches!(what, Place::Ballista) =>
+                {
                     (models::stand(self, t, shape, at, source), None)
                 }
                 Place::SanbiCastle => {
@@ -1554,7 +1552,6 @@ impl Raising<'_> {
             Place::Geyser => self.geyser(at, source, id.contains("skin-peeler")),
             Place::Quarry => self.quarry(at, source),
             Place::Mine => self.mine(at, source),
-            Place::RedWinga => self.red_winga(at, source),
             Place::HouseOfBruntos => {
                 let roof = roof.unwrap_or(self.roofs[0]);
                 self.house_of_bruntos(at, source, roof)
@@ -1706,15 +1703,10 @@ impl Raising<'_> {
                 push(self, Stand::SmartLadies, at, 10.0, 4.4, turn, 7.0);
                 [at[0] + v[0] * 5.0, at[1] + v[1] * 5.0]
             }
+            Place::Ballista => self.ballista(at, source, id).unwrap_or(at),
             Place::Arch => {
-                // The Goodbye Cliff: at the very edge.
-                let at = self.plan.terraces.as_ref().map_or(at, |t| t.edge(at));
                 let (turn, v) = self.facing(at);
                 push(self, Stand::Arch, at, 9.0, 1.8, turn, 7.0);
-                // Another arch, such as the one of Freeish's Crossroads, has no ballista.
-                if id.contains("cliff") {
-                    self.ballista(at, turn, source);
-                }
                 [at[0] + v[0] * 4.0, at[1] + v[1] * 4.0]
             }
             Place::Mill => {
@@ -1765,6 +1757,7 @@ impl Raising<'_> {
                     floors: told,
                     stilts: false,
                     lamp: self.door_lamps(),
+                    gothic: None,
                 });
                 let high = self.habits.high(told, &mut own);
                 push(self, stand, at, w, d, turn, high);
@@ -2123,13 +2116,16 @@ impl Raising<'_> {
         pause().await;
         let start = self.start(&spots, &solids);
         pause().await;
+        let crowd = &self.country.crowd;
         let streets = self.streets.iter().map(|s| {
+            let times = crowd.times(&layout.id, &s.id);
             let family = self.dice(&format!("{}/people", s.id));
             Path {
                 // No wagon fills the first thing that somebody sees whose walk begins on a street.
                 carts: s.is_street() && nearest_on(&s.line, start.0).is_none_or(|n| n.1 > 8.0),
                 middle: s.middle,
-                apart: if self.busy(s) { 8.0 } else { 16.0 },
+                apart: crowd.person_every / times,
+                wagons: crowd.wagon_every / times,
                 ..Path::street(s.line.clone(), s.half, family)
             }
         });
@@ -2334,6 +2330,7 @@ enum Place {
     Pyramid,
     SmartLadies,
     Arch,
+    Ballista,
     Mill,
     /// Rows of seats around a floor.
     Arena,
@@ -2342,7 +2339,6 @@ enum Place {
     Geyser,
     Quarry,
     Mine,
-    RedWinga,
     Camp,
     Farm,
     Herd,
@@ -2422,7 +2418,6 @@ impl Place {
                 "geyser" => Place::Geyser,
                 // The Atlas's fountain here is a stand-in: "The main fireplaces on the city center".
                 "fountain" if id.contains("fireplaces") => Place::Fireplaces,
-                "statue" if id == "red-winga-statue" => Place::RedWinga,
                 // The Atlas draws its stalls, and the World Lore says what it is.
                 "market" if id.contains("sorefaries-line") => Place::Line,
                 "market" => Place::Market,
@@ -2432,6 +2427,8 @@ impl Place {
                 "house-of-bruntos" => Place::HouseOfBruntos,
                 "central-farm" => Place::Farm,
                 "central-herd" => Place::Herd,
+                // However the Atlas draws it.
+                _ if let Some(n) = schools::number(id) => Place::School(n),
                 "embassy" => Place::Embassy,
                 "sanbi-castle" => Place::SanbiCastle,
                 "palace" => Place::ForwayPalace,
@@ -2446,9 +2443,6 @@ impl Place {
                 "hall" if id == "the-300kg-club" => Place::HeavyClub,
                 "hall" if ["ronaldo-lazyeye", "purple-magina", "angry-jin"].contains(&id) => {
                     Place::Mansion
-                }
-                "hall" if schools::number(id).is_some() => {
-                    schools::number(id).map_or(Place::ANY, Place::School)
                 }
                 "workshop" | "lender" | "restaurant" | "scientist" | "tailor" | "hall" => {
                     house(13.0, 10.0, 2)
@@ -2476,6 +2470,7 @@ impl Place {
                 "pyramid" => Place::Pyramid,
                 "smart-ladies" => Place::SmartLadies,
                 "arch" => Place::Arch,
+                "ballista" => Place::Ballista,
                 "mill" => Place::Mill,
                 "statue" => Place::Round {
                     wide: 3.0,

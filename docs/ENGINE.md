@@ -167,11 +167,13 @@ Aldemeri, Cruro, Endlessboil, Fuhrair and Hifuna are a landmark or two in open c
 
 ## Geysers, fireplaces and other sights
 
-Some landmarks are in one town or two only: Flatland's geysers, Blood City's fireplaces and quarries, the mines, the Red Winga Statue, a camp, the ballista on Gandew's Goodbye Cliff. `town/src/sights.rs` says how each is laid out, with the words of the World Lore that it goes by, and `look/src/sights.rs` how it is built and what rises from it. Smoke, steam, water and flames are flat pictures that go by the time alone, like the rain, so nothing is kept from one frame to the next. The wind of the day bends them. Sizes are this engine's, unless the World Lore has one.
+Some landmarks are in one town or two only: Flatland's geysers, Blood City's fireplaces and quarries, the mines, a camp. `town/src/sights.rs` says how each is laid out, with the words of the World Lore that it goes by, and `look/src/sights.rs` how it is built and what rises from it. Smoke, steam, water and flames are flat pictures that go by the time alone, like the rain, so nothing is kept from one frame to the next. The wind of the day bends them. Sizes are this engine's, unless the World Lore has one.
 
-The Red Winga Statue is the bird that Wingarest has as its symbol on the world map, dot by dot (`look/src/red_winga.rs`). The ballista's slide has a dent for each baby.
+The Red Winga Statue and the ballista of Gandew's Goodbye Cliff are the Atlas's own models (`models/places/`). The ballista stands at the edge of its terrace and looks over it.
 
-![The Skin Peeler Geyser, Blood City's fireplaces at night, the ballista, the Red Winga Statue, a quarry and a mine](pictures/sights.png)
+![The Red Winga Statue in Wingarest, and the ballista at the edge of the Goodbye Cliff](pictures/red-winga-and-ballista.png)
+
+![The Skin Peeler Geyser, Blood City's fireplaces at night, a quarry and a mine, and the ballista and the statue as they were before the Atlas had models of them](pictures/sights.png)
 
 What a landmark stands up as goes by the Atlas's drawing of it, then its kind, then a word in its id, in the Atlas's own order (`Place::of` in `town/src/raise.rs`). A landmark that none of them knows is a plain house. When the Atlas learns a new word, that list needs it too.
 
@@ -289,14 +291,14 @@ Flatland's two famous bathhouses face each other, each on the Atlas's own spot f
 
 ## Forway's schools and Triangle's mansions
 
-`town/src/schools.rs` builds both. The Atlas draws them all as ordinary halls.
+`town/src/schools.rs` builds both. The Atlas draws the mansions as ordinary halls. How the schools are built is in its `models/houses.json` (`styles`): black stone with red corners in two steps, with a band at each floor and battlements, like an embassy made small (`look/src/gothic.rs`).
 
 - **Forway's nine specialized schools** (Education.md, E1 to E9) have a fenced yard each, with a sign, a teacher with pupils by day, and what one learns with: pots over fires, cloth on lines, a crane, desks, a ruin, anvils, dummies of straw, a camp, Fost stones. All of that is this engine's, after the subjects that the World Lore names.
 - **The mansions of Triangle's three guilds** (City.md) are great houses with two wings, like the White Bell's homestead, with a three-sided bed of flowers. Their roofs have the Atlas's colours.
 
 No tree stands between a named house and the spot from where one looks at it (`town/src/plants.rs`).
 
-![Four of the schools, a yard from inside, and a mansion](pictures/schools.png)
+![A school from the side, two more with their yards, and one at night](pictures/schools.png)
 
 ## Sanbi's harbour
 

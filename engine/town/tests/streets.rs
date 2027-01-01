@@ -14,6 +14,9 @@ fn town(id: &str) -> Town {
             .unwrap()
             .names(),
         sides: Sides::read("sides", &read("drafts/sides.json")).unwrap(),
+        crowd: atlas::Life::read("life", &read("life/life.json"))
+            .unwrap()
+            .town,
         houses: Houses::read("houses", &read("models/houses.json")).unwrap(),
         homes: atlas::Homes::default(),
         shops: Shops::read("shops", &read("shops/shops.json")).unwrap(),
@@ -191,12 +194,12 @@ fn bentis_live_along_the_streets_by_day() {
     }
 }
 
-/// "Forway is busier on the main roads by the way" (Deovandski, 2026-12-31): its rings, and the streets to its gates. With
-/// somebody for every 16 metres of all of its streets, 3766 people walk there.
+/// "Forway is busier on the main roads by the way" (Deovandski, 2026-12-31): the four streets to its gates, by the Atlas's
+/// `life.json`. With somebody for every 16 metres of all of its streets, 3766 people walk there.
 #[test]
 fn the_main_roads_of_forway_are_busier() {
     let town = town("forway");
     let people = town.people(town.start.0, 5000.0, 0.0, 12.0);
     let walking = people.iter().filter(|p| !p.stays).count();
-    assert!((5000..7000).contains(&walking), "{walking}");
+    assert!((4200..5200).contains(&walking), "{walking}");
 }

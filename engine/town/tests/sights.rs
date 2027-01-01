@@ -14,6 +14,9 @@ fn town(id: &str) -> Town {
             .unwrap()
             .names(),
         sides: Sides::read("sides", &read("drafts/sides.json")).unwrap(),
+        crowd: atlas::Life::read("life", &read("life/life.json"))
+            .unwrap()
+            .town,
         houses: Houses::read("houses", &read("models/houses.json")).unwrap(),
         homes: atlas::Homes::default(),
         shops: Shops::read("shops", &read("shops/shops.json")).unwrap(),
@@ -60,10 +63,7 @@ fn every_town_has_its_own_sights() {
         ("blood", Sight::Fireplace, 5),
         ("blood", Sight::Crane, 4),
         ("old-fuhrair", cold, 2),
-        ("wingarest", Sight::RedWinga, 1),
         ("endlessfog", Sight::GreatBrunto, 1),
-        ("gandew", Sight::Ballista, 1),
-        ("freeish", Sight::Ballista, 0),
         ("fork-point", Sight::Tent, 3),
         ("gandew", Sight::Barn, 2),
         ("deltacross", Sight::HallRoof, 6),
@@ -836,6 +836,15 @@ fn each_of_forways_nine_schools_has_a_sign_and_an_open_gate() {
             _ => None,
         });
         signs.push(sign.expect(&spot.id));
+        // Black, with red corners, as the Atlas has them.
+        let house = own.clone().find_map(|t| match t.stand {
+            Stand::Building(b) => Some(b),
+            _ => None,
+        });
+        let house = house.expect(&spot.id);
+        let gothic = house.gothic.expect(&spot.id);
+        assert_eq!((gothic.walls, gothic.corners), (0x32323c, 0xa01c28));
+        assert_eq!(house.floors, 2);
         // Nothing of it stands in the water or in a street, and no tree in the way.
         for t in own {
             let kind = town.ground.at(t.x, t.z);

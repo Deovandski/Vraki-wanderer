@@ -138,6 +138,7 @@ pub fn road_inn(name: &str, turn: f32, stilts: bool) -> Vec<Thing> {
         floors: FLOORS,
         stilts,
         lamp: true,
+        gothic: None,
     });
     let mut all = vec![stand(house, 0.0, ROAD_INN, f32::from(FLOORS) * 3.0)];
     // Under stilts nobody could read it.

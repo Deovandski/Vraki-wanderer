@@ -32,6 +32,8 @@ As everything of the Atlas: the daily copy takes it, reads it, and never runs it
 | `models/creatures.json` | 2026-12-30, for the creature that one rides | How fast and how high it flies, where its rider's eyes are and where its wings turn. How the wings beat is this engine's | This engine's own bird and its numbers |
 | `shops/shops.json` | 2026-12-30 | Puts an awning, a board with its sign, and a smoking chimney on the house at every spot whose `kind` is a shop, and says on screen what kind it is. A town in its `at_market` gets a stall at the market for it | A plain house for each, and the plain stalls of four markets |
 | `life/life.json`, `trader` | 2026-12-31 | Throws the same dice as the Atlas's map, so the same traders leave on the same days, by wagon or by boat | Nothing: the roads were empty |
+| `life/life.json`, `town` | 2027-01-01 | Has somebody for every `person_every` metres of a street, and a wagon for every `wagon_every` of a wide one. The `ways` of `busier` have `times` as many | The same numbers, and Forway's three ring roads among its busy ones |
+| `models/houses.json`, `styles` | 2027-01-01 | Builds the schools of Forway by it: black walls, red corners, a band at each floor, two steps and battlements | The plain houses that they were |
 | `models/made/folk.json`, `patrol.zones` | 2026-12-31 | Sends each kind of guard along the roads of its zones, on one of `every` days | Nothing |
 | `models/kinds.json` | not yet | A kind without a model gets this engine's own drawing, in the Atlas's `size` | Nothing |
 

@@ -1,7 +1,7 @@
 //! What is in the middle of the view? The debug screen asks.
 
 use crate::{Camera, Layer, TEXELS};
-use town::{Bay, Furniture, Person, Stand, Thing, Town, V2, Way};
+use town::{Bay, Furniture, Gothic, Person, Stand, Thing, Town, V2, Way};
 
 /// What a ray met first.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -225,6 +225,10 @@ impl Ray {
                 return self.within(&box_planes(t, [t.w / 2.0, t.d / 2.0], up));
             }
             Stand::Sprite(s) => return self.meets_picture(t, Layer::Sprite(s), camera, textures),
+            Stand::Building(b) if b.gothic.is_some() => {
+                let up = [0.0, t.high + Gothic::TOP + Gothic::BATTLEMENTS];
+                return self.within(&box_planes(t, [t.w / 2.0, t.d / 2.0], up));
+            }
             Stand::Building(b) => {
                 let foot = if b.stilts { 1.6 } else { 0.0 };
                 return self.meets_house(t, foot);

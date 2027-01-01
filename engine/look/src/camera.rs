@@ -1,5 +1,7 @@
 //! Where one looks from.
 
+use crate::Quality;
+
 /// An eye in a town. x to the east, y up, z to the south.
 ///
 /// Looking up or down slides the picture instead of turning it, as the games of 1996 did. Walls stay upright, and the
@@ -16,6 +18,8 @@ pub struct Camera {
     pub shape: f32,
     /// Where everything has faded into the haze, in metres.
     pub far: f32,
+    /// How fine the picture is.
+    pub quality: Quality,
 }
 
 impl Camera {
@@ -69,6 +73,7 @@ mod tests {
         pitch: 0.0,
         shape: 1.6,
         far: 100.0,
+        quality: Quality::USUAL,
     };
 
     #[test]

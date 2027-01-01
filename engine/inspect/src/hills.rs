@@ -82,6 +82,7 @@ fn whoever_looks_up_a_hill_sees_it_and_what_stands_on_it() {
         pitch: 0.0,
         shape: 1.6,
         far: 420.0,
+        quality: look::Quality::USUAL,
     };
     let textures = textures();
     // Right ahead is the slope, and not the level ground under the hill.

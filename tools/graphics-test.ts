@@ -1,0 +1,91 @@
+// The walk's graphics (src/scripts/walk/levels.ts and watch.ts), with pretended devices: npm run engine:test runs it.
+import assert from 'node:assert/strict';
+import { guess, LEVELS, ORDER, valid, type Level } from '../src/scripts/walk/levels.ts';
+import { Pace, Watch } from '../src/scripts/walk/watch.ts';
+
+// The first guess. The names are as browsers write them.
+const cards: [card: string | undefined, level: Level, memory?: number, cores?: number][] = [
+  [undefined, 'low'],
+  ['ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)', 'low', 8, 8],
+  ['ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11)', 'low', 8, 8],
+  ['Mali-G52', 'low', 4, 8],
+  ['Mali-G57 MC2', 'low', 8, 8],
+  ['Adreno (TM) 619', 'low', 8, 8],
+  ['PowerVR Rogue GE8320', 'low', 4, 8],
+  ['ANGLE (Intel, Intel(R) HD Graphics 4000 (0x00000166) Direct3D11 vs_5_0 ps_5_0, D3D11)', 'low', 8, 4],
+  ['Adreno (TM) 740', 'low', 2, 8],
+  ['Adreno (TM) 650', 'medium', 8, 8],
+  ['Adreno (TM) 710', 'medium', 8, 8],
+  ['Mali-G68 MC4', 'medium', 4, 8],
+  ['Mali-G610', 'medium', 8, 8],
+  ['Apple GPU', 'medium', undefined, 6],
+  ['ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00005917) Direct3D11 vs_5_0 ps_5_0, D3D11)', 'medium', 8, 8],
+  ['ANGLE (Intel, Intel(R) HD Graphics 620 (0x00005916) Direct3D11 vs_5_0 ps_5_0, D3D11)', 'medium', 8, 4],
+  ['ANGLE (Intel, Mesa Intel(R) Iris(R) Xe Graphics (TGL GT2), OpenGL 4.6)', 'medium', 8, 8],
+  ['a card nobody has heard of', 'medium'],
+  ['ANGLE (Qualcomm, Adreno (TM) 740, OpenGL ES 3.2)', 'high', 8, 8],
+  ['Adreno (TM) 830', 'high', 8, 8],
+  ['Adreno (TM) 740', 'medium', 4, 8],
+  ['Mali-G715-Immortalis MC11', 'high', 8, 9],
+  ['Mali-G710', 'high', 8, 8],
+  ['ANGLE (Samsung Xclipse 940) on Vulkan 1.3.231', 'high', 8, 10],
+  ['ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)', 'high', 8, 8],
+  ['ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11)', 'high', 32, 12],
+  ['GeForce GTX 1060, or similar', 'high', undefined, 12],
+  ['ANGLE (AMD, AMD Radeon RX 6600 (0x000073FF) Direct3D11 vs_5_0 ps_5_0, D3D11)', 'high', 16, 12],
+];
+for (const [card, level, memory, cores] of cards) assert.equal(guess({ card, memory, cores }).level, level, `${card}, ${memory} GB, ${cores} cores`);
+assert.equal(guess({ card: cards[18][0] }).why, 'Adreno (TM) 740', 'and it says which card that is');
+
+// What a browser kept may be anything.
+assert.deepEqual(valid(undefined), valid({ level: 'huge', lines: 7, limit: '30', found: 3, own: { sight: 1 } }));
+assert.equal(valid({ level: 'own' }).level, undefined, 'a choice of one\'s own without one is none');
+assert.deepEqual(valid({ level: 'own', own: LEVELS.high }).own, LEVELS.high);
+for (const l of ORDER) assert.deepEqual(valid({ level: 'own', own: LEVELS[l] }).own, LEVELS[l], `the lists have every number of ${l}`);
+
+/** Somebody walks for so many seconds on a device that takes so long for a picture of each level. Says where it ends, and every step. */
+function walk(from: Level, takes: (level: Level, seconds: number) => { ms: number; work: number }, seconds = 120, limit = 0): { ends: Level; steps: Level[] } {
+  const watch = new Watch(from);
+  watch.limit = limit;
+  const steps: Level[] = [];
+  for (let t = 0, n = 0; t < seconds * 1000; n++) {
+    const { ms, work } = takes(watch.level, t / 1000);
+    // A little uneven, as on every screen, and a hitch now and then.
+    const real = n % 97 === 0 ? ms + 90 : ms + (n % 3 - 1) * 0.4;
+    t += real;
+    const to = watch.frame(real, work);
+    if (to) steps.push(to);
+  }
+  return { ends: watch.level, steps };
+}
+/** A screen of 60 a second shows a picture at the next of its ticks. */
+const tick = (ms: number): number => Math.ceil(ms / (1000 / 60) - 0.01) * (1000 / 60);
+const device = (low: number, medium: number, high: number, share = 0.3) => (level: Level) => {
+  const all = { low, medium, high }[level];
+  return { ms: tick(all), work: all * share };
+};
+
+assert.deepEqual(walk('medium', device(5, 8, 12)), { ends: 'high', steps: ['high'] }, 'a fast one goes up');
+assert.deepEqual(walk('medium', device(9, 14, 22, 0.35)), { ends: 'medium', steps: ['high', 'medium'] }, 'up, too slow, and back for good');
+assert.deepEqual(walk('medium', device(12, 21, 40, 0.5)), { ends: 'low', steps: ['low'] }, 'a slow one goes down and stays');
+assert.deepEqual(walk('high', device(14, 30, 60, 0.5)), { ends: 'low', steps: ['medium', 'low'] }, 'one level after the other');
+assert.deepEqual(walk('medium', device(9, 14, 22, 0.8)), { ends: 'medium', steps: [] }, 'in time, with nothing to spare');
+assert.deepEqual(walk('medium', () => ({ ms: 1000 / 30, work: 4 })), { ends: 'medium', steps: ['low', 'medium'] }, 'a phone that saves its battery shows 30 a second on every level');
+assert.deepEqual(walk('medium', () => ({ ms: 1000 / 30, work: 4 }), 120, 30).steps[0], 'high', 'who allows only 30 has them in time');
+assert.deepEqual(walk('medium', () => ({ ms: 1000 / 120, work: 9 })), { ends: 'medium', steps: [] }, 'a screen of 120 a second changes nothing about what is late');
+// Arriving is slow everywhere, and isn't looked at.
+assert.deepEqual(walk('medium', (_, s) => ({ ms: s < 3 ? 60 : 1000 / 60, work: 8 }), 30), { ends: 'medium', steps: [] });
+{
+  const watch = new Watch('high');
+  for (let n = 0; n < 4000; n++) { if (n % 200 === 0) watch.rest(); assert.equal(watch.frame(18, 5), undefined, 'whoever opens the map again and again is left alone'); }
+}
+
+// So many pictures a second and no more, on any screen.
+for (const [screen, limit, real] of [[60, 30, 30], [60, 60, 60], [144, 60, 60], [120, 30, 30], [90, 60, 60], [60, 0, 60], [50, 60, 50]]) {
+  const pace = new Pace();
+  pace.limit = limit;
+  let shown = 0;
+  for (let n = 0; n < screen * 20; n++) shown += Number(pace.ready(1e5 + (n * 1000) / screen));
+  assert.ok(Math.abs(shown / 20 - real) < 1, `${shown / 20} a second, on a screen of ${screen} with a limit of ${limit}`);
+}
+console.log(`The graphics: ${cards.length} cards are known, and the watch finds the level of every pretended device.`);

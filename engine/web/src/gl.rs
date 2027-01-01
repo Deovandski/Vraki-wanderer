@@ -3,8 +3,8 @@
 
 use land::{KINDS, PIECE, Piece as LandPiece};
 use look::{
-    Beyond, Camera, Corner, Dress, Key, LAYERS, LINES, Light, Lights, MOON_SIZE, Mesh, Moving,
-    SUN_SIZE, Scene, Square, TEXELS, Vista, growth, palette, relief, sizes, textures,
+    Beyond, Camera, Corner, Dress, Key, LAYERS, Light, Lights, MOON_SIZE, Mesh, Moving, SUN_SIZE,
+    Scene, Square, TEXELS, Vista, growth, palette, relief, sizes, textures,
 };
 use std::collections::{HashMap, hash_map::Entry};
 use town::{Ground, Kind};
@@ -79,7 +79,7 @@ pub struct GlPainter {
 
 const PATTERN: &str = include_str!("shaders/pattern.glsl");
 const VIEW: [&str; 3] = ["eye", "ways", "view"];
-const LIGHT: [&str; 2] = ["haze", "sun"];
+const LIGHT: [&str; 3] = ["haze", "sun", "quality"];
 const SKY: [&str; 7] = [
     "sky", "sun_at", "moon_at", "moon", "heavens", "clouds", "drift",
 ];
@@ -267,7 +267,12 @@ impl GlPainter {
             Some(_) => (&lights.street, *beyond),
             None => (&lights.rooms, Beyond::default()),
         };
-        gl.viewport(0, 0, self.canvas.width() as i32, LINES as i32);
+        gl.viewport(
+            0,
+            0,
+            self.canvas.width() as i32,
+            camera.quality.lines as i32,
+        );
         gl.clear_depth(1.0);
         gl.enable(Gl::DEPTH_TEST);
         gl.clear(Gl::DEPTH_BUFFER_BIT);
@@ -411,7 +416,7 @@ impl GlPainter {
         self.things.look_through(gl, camera, light);
         gl.uniform2f(self.things.at.get("lamps"), light.lamps, light.wet);
         let pieces = &mut self.towns[town].pieces;
-        if pieces.len() + seen.len() > KEPT {
+        if pieces.len() + seen.len() > KEPT.max(seen.len() * 3) {
             pieces.retain(|s, p| {
                 let stays = seen.contains(s);
                 if !stays {
@@ -611,6 +616,8 @@ impl Program {
         gl.uniform3f(self.at.get("eye"), c.eye[0], c.eye[1], c.eye[2]);
         gl.uniform4f(self.at.get("ways"), ahead[0], ahead[1], right[0], right[1]);
         gl.uniform4f(self.at.get("view"), Camera::HALF, c.shape, c.pitch, c.far);
+        let (lines, taps) = (c.quality.lines as f32, f32::from(c.quality.taps));
+        gl.uniform2f(self.at.get("quality"), lines, taps);
         let [r, g, b] = light.haze;
         gl.uniform3f(self.at.get("haze"), r, g, b);
         let [r, g, b] = light.sun;

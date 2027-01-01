@@ -412,6 +412,7 @@ mod tests {
         pitch: 0.0,
         shape: 1.6,
         far: 100.0,
+        quality: crate::Quality::USUAL,
     };
 
     fn bird() -> Steed {

@@ -20,6 +20,7 @@ fn before(town: &Town, at: V2, into: V2, back: f32, textures: &[u8]) -> Vec<Door
         pitch: 0.0,
         shape: 1.6,
         far: 420.0,
+        quality: look::Quality::USUAL,
     };
     doorways(town, &camera, textures)
 }

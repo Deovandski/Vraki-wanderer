@@ -149,6 +149,7 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
         pitch: env("PITCH", if looks_down { -0.35 } else { 0.0 }),
         shape: WIDTH as f32 / LINES as f32,
         far: env("FAR", if looks_down { 840.0 } else { 420.0 }),
+        quality: look::Quality::USUAL,
     };
     // RIDE says how many seconds somebody has been on the zip line.
     let ride = std::env::var("RIDE").ok().and_then(|v| v.parse().ok());

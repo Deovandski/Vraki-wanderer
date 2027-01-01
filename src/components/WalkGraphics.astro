@@ -1,0 +1,43 @@
+---
+// The Graphics window of the walk: what one can choose, from the one list in src/scripts/walk/levels.ts.
+// src/scripts/walk/graphics.ts fills it in and keeps what was chosen.
+import { CHOICES, LINES } from '../scripts/walk/levels';
+const metres = (list: readonly number[]) => list.map((v) => ({ value: v, says: `${v} m` }));
+---
+<dialog class="walk-map walk-graphics" data-walk="graphics" aria-labelledby="walk-graphics-title">
+  <form method="dialog"><h2 id="walk-graphics-title">Graphics</h2><button aria-label="Close" autofocus>✕</button></form>
+  <label>Level
+    <select name="level">
+      <option value="auto">Automatic</option>
+      <option value="low">Low</option>
+      <option value="medium">Medium</option>
+      <option value="high">High</option>
+      <option value="own">My own</option>
+    </select>
+  </label>
+  <p class="walk-note" data-found="low" hidden>For this device the walk picked low.</p>
+  <p class="walk-note" data-found="medium" hidden>For this device the walk picked medium.</p>
+  <p class="walk-note" data-found="high" hidden>For this device the walk picked high.</p>
+  <p class="walk-note" data-walk="graphics-says" translate="no" lang="en" dir="ltr"></p>
+  <label>Drawing distance
+    <select name="sight" translate="no">{metres(CHOICES.sight).map((o) => <option value={o.value}>{o.says}</option>)}</select>
+  </label>
+  <label>People and animals
+    <select name="people" translate="no">{metres(CHOICES.people).map((o) => <option value={o.value}>{o.says}</option>)}</select>
+  </label>
+  <label>Detail of things far away
+    <select name="detail"><option value="0.5">Less</option><option value="1">Normal</option><option value="2">More</option></select>
+  </label>
+  <label>Smoothing of what is far away
+    <select name="smooth"><option value="2">Less</option><option value="8">Normal</option></select>
+  </label>
+  <p class="walk-note">A level sets the four lists above. Fog, rain and snow still shorten how far you see.</p>
+  <label>Resolution, in lines
+    <select name="lines" translate="no">{CHOICES.lines.map((v) => <option value={v}>{v}</option>)}</select>
+  </label>
+  <p class="walk-note">{LINES} lines are the pixel art of the Atlas. More of them are sharper and take more work.</p>
+  <label>Frame rate limit
+    <select name="limit"><option value="0">No limit</option><option value="30">30</option><option value="60">60</option></select>
+  </label>
+  <p class="walk-note">30 a second saves battery.</p>
+</dialog>

@@ -4,7 +4,9 @@
 
 The website at https://wanderer.husbandoutworld.com/ has no cookies, no analytics and no ads. Everything on it runs in your browser; nothing you type is sent anywhere. The site is hosted on GitHub Pages, so [GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement) sees your IP address when it sends you the page.
 
-The Settings menu (the gear, top right) saves your Language and Text size choices in your browser's local storage, under the key `Vraki-wanderer-site`, so they are remembered next time. The walk saves five more there: whether you turned its debug screen off, whether you hid its list of keys, whether you turned its sound off, how loud it is, and the spots that you keep for the novels' pictures. They never leave your device, unless you send the spots to GitHub yourself (below); clearing the site's data removes them.
+The Settings menu (the gear, top right) saves your Language and Text size choices in your browser's local storage, under the key `Vraki-wanderer-site`, so they are remembered next time. The walk saves six more there: whether you turned its debug screen off, whether you hid its list of keys, whether you turned its sound off, how loud it is, its graphics (what you chose, and the level it found for your device), and the spots that you keep for the novels' pictures. They never leave your device, unless you send the spots to GitHub yourself (below); clearing the site's data removes them.
+
+**Graphics.** To pick a level for your device, the walk reads what your browser tells about it: the name of the graphics card, roughly how much memory there is and how many processor cores. It also times its own pictures. All of that stays on the page, and only the level is saved.
 
 **Offline copies.** So the site (and the app, if you install it) opens without a connection, a service worker saves copies of the home page and of every page you open, with their styles, scripts and fonts, in your browser's Cache Storage. Images and anything from other websites are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.
 

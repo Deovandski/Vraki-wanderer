@@ -191,7 +191,7 @@ impl Wanderer {
             if let Some(kind) = &route.patrol {
                 // One only sees them from as far as anybody else.
                 let far = (own[0] - eye[0]).hypot(own[1] - eye[1]);
-                if far > f64::from(crate::PEOPLE_FAR) {
+                if far > f64::from(self.people_far) {
                     return None;
                 }
                 let town = &scene.town;

@@ -17,6 +17,7 @@ use town::{Ground, Kind, V2};
 pub struct Soft {
     /// How many pixels wide the picture is.
     pub width: usize,
+    lines: usize,
     /// The picture: four bytes a pixel, red, green, blue and 255, from the top left.
     pub picture: Vec<u8>,
     /// How many triangles the last picture had in sight.
@@ -64,13 +65,19 @@ impl Slope {
 }
 
 impl Soft {
-    /// A painter for a picture this wide.
+    /// A painter for a picture this wide and as many lines high as usual.
     pub fn new(width: usize) -> Soft {
+        Soft::sized(width, LINES)
+    }
+
+    /// A painter for a picture of this size. The camera's [`look::Quality`] has to have as many lines.
+    pub fn sized(width: usize, lines: usize) -> Soft {
         Soft {
             width,
-            picture: vec![255; width * LINES * 4],
+            lines,
+            picture: vec![255; width * lines * 4],
             triangles: 0,
-            near: vec![0.0; width * LINES],
+            near: vec![0.0; width * lines],
             textures: textures(),
             sizes: colours(&textures()),
             tones: Kind::ALL.map(|k| palette::ground(k).map(palette::rgb)),
@@ -276,7 +283,7 @@ impl Soft {
                     let [right, below] = [0, 1].map(|n| slope.step(n, [x, z], deep));
                     let [a, b] = [right, below].map(|v| v[0].hypot(v[1]));
                     let along = if a > b { right } else { below };
-                    let spread = Spread::over(a.max(b), a.min(b));
+                    let spread = Spread::over(a.max(b), a.min(b), &camera.quality);
                     let c = soft.ground([x, z], along, &spread, cell, &kind);
                     let c = c.map_or(light.haze, |c| {
                         mix(lit(c, light.sun, shade), light.haze, fade(deep, camera.far))
@@ -345,8 +352,8 @@ impl Soft {
         let [x0, z0, x1, z1] = ground.oblong([0.0; 2]);
         let over = camera.eye[1] - scene.ground(camera);
         let half = Camera::HALF;
-        for line in 0..LINES {
-            let y = 1.0 - (line as f32 + 0.5) / LINES as f32 * 2.0;
+        for line in 0..self.lines {
+            let y = 1.0 - (line as f32 + 0.5) / self.lines as f32 * 2.0;
             let down = -(y + camera.pitch) * half;
             let row = line * self.width;
             if down <= 0.0 || over <= 0.0 {
@@ -370,7 +377,7 @@ impl Soft {
             }
             let deep = over / down;
             let faded = fade(deep, camera.far);
-            let spread = Spread::of(deep, over);
+            let spread = Spread::of(deep, over, &camera.quality);
             for x in 0..self.width {
                 let side = ((x as f32 + 0.5) / self.width as f32 * 2.0 - 1.0) * half * camera.shape;
                 // From one's eyes to a spot, for every metre ahead.
@@ -490,7 +497,7 @@ impl Soft {
                 n += 1;
             }
         }
-        let (w, h) = (self.width as f32 / 2.0, LINES as f32 / 2.0);
+        let (w, h) = (self.width as f32 / 2.0, self.lines as f32 / 2.0);
         let half = Camera::HALF;
         for q in &mut cut[..n] {
             let near = 1.0 / q[2];
@@ -524,7 +531,7 @@ impl Soft {
             let high = a[i].max(b[i]).max(c[i]).min(most as f32 - 1.0);
             (low, high)
         };
-        let ((x0, x1), (y0, y1)) = (span(0, self.width), span(1, LINES));
+        let ((x0, x1), (y0, y1)) = (span(0, self.width), span(1, self.lines));
         if x1 < 0.0 || y1 < 0.0 {
             return;
         }
@@ -575,7 +582,7 @@ impl Soft {
             let step = |n: usize| slope.step(n, uv, deep).map(|v| v * TEXELS as f32);
             // What shines in its own colour keeps it.
             if !(matches!(how, GLOWS | HALO) && light.lamps > 0.0)
-                && let Some(cover) = Cover::of(step(0), step(1))
+                && let Some(cover) = Cover::of(step(0), step(1), camera.quality.taps)
             {
                 c = mix(c, soft.mean(usize::from(v.layer), uv, &cover), cover.much);
             }

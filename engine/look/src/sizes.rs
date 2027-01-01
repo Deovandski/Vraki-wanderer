@@ -76,7 +76,7 @@ pub struct Cover {
 impl Cover {
     /// Of a pixel, from how many texels it is to the next one to the right and to the one below. Nothing if it covers
     /// one texel at most. `things.frag` in the web crate does the same: change both.
-    pub fn of(right: [f32; 2], below: [f32; 2]) -> Option<Cover> {
+    pub fn of(right: [f32; 2], below: [f32; 2], taps: u8) -> Option<Cover> {
         let long = |v: [f32; 2]| v[0] * v[0] + v[1] * v[1];
         let (a, b) = (long(right), long(below));
         if a.max(b) <= 1.0 {
@@ -84,7 +84,7 @@ impl Cover {
         }
         let (most, least, along) = if a > b { (a, b, right) } else { (b, a, below) };
         let (most, least) = (most.sqrt(), least.sqrt());
-        let taps = (most / least.max(1.0)).ceil().clamp(1.0, TAPS as f32);
+        let taps = (most / least.max(1.0)).ceil().clamp(1.0, taps.into());
         Some(Cover {
             taps: taps as usize,
             along,
@@ -143,10 +143,10 @@ mod tests {
 
     #[test]
     fn a_pixel_takes_the_mean_only_of_more_than_one_texel() {
-        assert_eq!(Cover::of([0.9, 0.0], [0.0, 1.0]), None);
-        let slant = Cover::of([1.0, 0.0], [0.0, 6.0]).unwrap();
+        assert_eq!(Cover::of([0.9, 0.0], [0.0, 1.0], 8), None);
+        let slant = Cover::of([1.0, 0.0], [0.0, 6.0], 8).unwrap();
         assert_eq!((slant.taps, slant.size, slant.much), (6, 0.0, 1.0));
-        let far = Cover::of([8.0, 0.0], [0.0, 8.0]).unwrap();
+        let far = Cover::of([8.0, 0.0], [0.0, 8.0], 8).unwrap();
         assert_eq!((far.taps, far.size), (1, 3.0));
     }
 }

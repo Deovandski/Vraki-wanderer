@@ -8,6 +8,7 @@ in float shade;
 in float deep;
 in vec3 dye;
 uniform vec4 view;
+uniform vec2 quality;  // `pattern.glsl` says what
 uniform vec3 haze, sun, lamplight;
 uniform vec2 lamps;  // whether windows are lit, and whether what shines in the rain is
 uniform sampler2DArray textures;
@@ -19,7 +20,7 @@ vec3 mean(vec3 near, vec2 right, vec2 below) {
   float a = dot(right, right), b = dot(below, below);
   if (max(a, b) <= 1.0) return near;
   float most = sqrt(max(a, b)), least = sqrt(min(a, b));
-  float taps = clamp(ceil(most / max(least, 1.0)), 1.0, 8.0);
+  float taps = clamp(ceil(most / max(least, 1.0)), 1.0, quality.y);
   float size = min(log2(max(max(least, most / taps), 1.0)), 5.0);
   vec2 along = (a > b ? right : below) / 32.0;
   vec3 sum = vec3(0.0);

@@ -89,7 +89,8 @@ impl Vista<'_> {
                     _ if flat(p) => GRID as u8,
                     v if v < 380.0 => 1,
                     v if v < 800.0 => 2,
-                    _ => 4,
+                    v if v < 1600.0 => 4,
+                    _ => 8,
                 };
                 let key = p.key;
                 sees.then_some((away, Patch { key, step, at }))

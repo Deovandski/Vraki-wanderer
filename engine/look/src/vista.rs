@@ -150,7 +150,7 @@ pub fn relief(piece: &Piece, step: u8) -> Vec<Corner> {
 
 /// The light on a slope: `rise` is how much it goes up to the east and to the south, over `long` metres. Level ground is
 /// as bright as a town's.
-fn light(rise: [f32; 2], long: f32) -> f32 {
+pub(crate) fn light(rise: [f32; 2], long: f32) -> f32 {
     let [x, z] = rise.map(|v| v / long);
     // From the north west, as the shading of a map has it.
     let bright = 1.0 + (x * 0.6 + z * 0.8) * 0.9;

@@ -18,6 +18,7 @@ pub fn pick(town: &Town, camera: &Camera, [x, y]: [f32; 2], textures: &[u8]) -> 
     let mut best: Option<(f32, &Thing)> = None;
     let here = [ray.from[0], ray.from[2]];
     let own = town.room_around(ray.from);
+    let hilly = !town.hills.is_empty();
     let here_things = match own {
         Some(room) => &town.rooms[room].things,
         None => &town.things,
@@ -40,13 +41,20 @@ pub fn pick(town: &Town, camera: &Camera, [x, y]: [f32; 2], textures: &[u8]) -> 
         if off > size * ray.flat || d[0].hypot(d[1]) > camera.far + size {
             continue;
         }
-        if let Some(far) = ray.meets(t, camera, textures)
+        // Whatever stands on a hill is that much higher.
+        let up = if hilly { town.rise([t.x, t.z]) } else { 0.0 };
+        if let Some(far) = ray.lower(up).meets(t, camera, textures)
             && best.is_none_or(|b| far < b.0)
         {
             best = Some((far, t));
         }
     }
     let ground = (ray.way[1] < -1e-4).then(|| -ray.from[1] / ray.way[1]);
+    let ground = if hilly {
+        ray.hill(town, ground.unwrap_or(camera.far)).or(ground)
+    } else {
+        ground
+    };
     match (best, ground) {
         (Some((far, n)), g) if g.is_none_or(|g| far < g) => Some(Hit::Thing(*n, far)),
         (_, Some(far)) if far < camera.far * 2.0 => {
@@ -75,10 +83,11 @@ pub fn read<'a>(town: &'a Town, camera: &Camera, textures: &[u8]) -> Option<(&'a
         let Some((says, [low, high])) = town.says(t) else {
             continue;
         };
+        let up = town.rise([t.x, t.z]);
         let (s, c) = t.turn.sin_cos();
         for part in [-0.4, -0.2, 0.0, 0.2, 0.4] {
             let u = part * t.w;
-            let p = [t.x + u * c, (low + high) / 2.0, t.z + u * s];
+            let p = [t.x + u * c, up + (low + high) / 2.0, t.z + u * s];
             let Some(([x, y], deep)) = on_picture(camera, p) else {
                 continue;
             };
@@ -136,7 +145,7 @@ pub fn known(town: &Town, people: &[Person], camera: &Camera, textures: &[u8]) -
             if far > FAR {
                 return None;
             }
-            let low = p.build.lift;
+            let low = p.build.lift + town.rise(p.at);
             let spot = |up: f32| on_picture(camera, [p.at[0], low + up, p.at[1]]);
             let ((head, deep), (feet, _)) = (spot(p.build.high)?, spot(0.0)?);
             if head[0].abs() > 1.0 || head[1] < -1.0 || feet[1] > 1.0 {
@@ -164,6 +173,7 @@ pub fn known(town: &Town, people: &[Person], camera: &Camera, textures: &[u8]) -
     all
 }
 
+#[derive(Clone, Copy)]
 struct Ray {
     from: [f32; 3],
     way: [f32; 3],
@@ -182,6 +192,26 @@ impl Ray {
         }
     }
 
+    /// The same ray, for something that stands this much higher than the level ground.
+    fn lower(&self, up: f32) -> Ray {
+        let [x, y, z] = self.from;
+        Ray {
+            from: [x, y - up, z],
+            ..*self
+        }
+    }
+
+    /// How far away the ray goes into a hill of a town, before it has gone so far.
+    fn hill(&self, town: &Town, most: f32) -> Option<f32> {
+        const STEP: f32 = 0.5;
+        let under = |far: f32| {
+            let [x, y, z] = self.at(far);
+            y < town.rise([x, z])
+        };
+        let steps = (most.min(400.0) / STEP) as u16;
+        (1..=steps).map(|n| f32::from(n) * STEP).find(|f| under(*f))
+    }
+
     fn at(&self, far: f32) -> [f32; 3] {
         [0, 1, 2].map(|i| self.from[i] + self.way[i] * far)
     }
@@ -192,13 +222,14 @@ impl Ray {
         let door = doors.find(|d| {
             let side = usize::from(own.is_some());
             let out = d.way == Way::House && d.passable() && own.is_none_or(|n| n == d.room);
+            let up = town.rise(d.sides[side].at);
             let on = self.way[0] * d.into[0] + self.way[2] * d.into[1];
             let far = -d.own(side, [self.from[0], self.from[2]])[1] / on;
             let [x, y, z] = self.at(far);
             let into = (on > 0.0) == own.is_none();
             out && into
                 && far > 0.0
-                && y < d.high
+                && y - up < d.high
                 && d.own(side, [x, z])[0].abs() < d.sides[side].half
         });
         door.map(|d| d.room)

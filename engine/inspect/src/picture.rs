@@ -137,30 +137,18 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
     // On a step, whoever comes from as high as UP says.
     let up = match (&land, outside) {
         (Some(land), Some((seat, at))) => (land.height(files.scenery(), at) - seat.level) as f32,
-        _ => town.height([x, z]) + town.step([x, z], env("UP", 0.0)),
+        _ => town.height([x, z]) + town.step([x, z], env("UP", 0.0)) + town.rise([x, z]),
     };
+    let looks_down =
+        outside.is_none() && town.height([x, z]) + town.step([x, z], env("UP", 0.0)) > 0.0;
     let here = [x, z];
     let [x, z] = town.sees_from([x, z].map(f64::from)).map(|v| v as f32);
     let mut camera = Camera {
         eye: [x, up + env("EYE", 1.7), z],
         yaw,
-        pitch: env(
-            "PITCH",
-            if up > 0.0 && outside.is_none() {
-                -0.35
-            } else {
-                0.0
-            },
-        ),
+        pitch: env("PITCH", if looks_down { -0.35 } else { 0.0 }),
         shape: WIDTH as f32 / LINES as f32,
-        far: env(
-            "FAR",
-            if up > 0.0 && outside.is_none() {
-                840.0
-            } else {
-                420.0
-            },
-        ),
+        far: env("FAR", if looks_down { 840.0 } else { 420.0 }),
     };
     // RIDE says how many seconds somebody has been on the zip line.
     let ride = std::env::var("RIDE").ok().and_then(|v| v.parse().ok());
@@ -269,12 +257,18 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
             street.zip_line(line, &riders, camera.eye, camera.far);
         }
         scene.rising(street, &camera, air.wind, seconds);
+        street.on_hills(&scene.town);
         scene.falling(street, &air, &camera, seconds);
     }
+    let mut leaves = Moving::default();
     for (people, up) in scene.beyond_the_well(camera.eye, 160.0, seconds, hour) {
-        moving.rooms.higher(Mesh::of_people(&people, &see), up);
+        leaves.rooms.higher(Mesh::of_people(&people, &see), up);
     }
-    scene.doors(&mut moving, &camera);
+    scene.doors(&mut leaves, &camera);
+    moving.rooms.corners.append(&mut leaves.rooms.corners);
+    moving.rooms.on_hills(&scene.town);
+    leaves.street.on_hills(&scene.town);
+    moving.street.corners.append(&mut leaves.street.corners);
     if let Some(me) = &me {
         let mine = if own {
             &mut moving.rooms

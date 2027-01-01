@@ -20,6 +20,7 @@ mod falls;
 mod farms;
 mod gothic;
 mod harbour;
+mod hills;
 mod homes;
 mod light;
 mod line;

@@ -95,6 +95,10 @@
   "en": "The castles, the palace and the embassies are larger inside than a hole in a wall can show. Whoever opens one of their front doors stands behind it at once.",
   "t": "القلاع والقصر والسفارات أكبر من الداخل مما يمكن أن تُظهره فتحة في جدار. من يفتح أحد أبوابها الأمامية يجد نفسه خلفه في الحال."
  },
+ "da3c037487bb": {
+  "en": "The engine has one ground at every spot, and that keeps both painters fast. Stairs lead there, and nobody sees the jump.",
+  "t": "للمحرك أرض واحدة فقط في كل موضع، وهذا يبقي الرسّامَين سريعَين. تقود السلالم إلى هناك، ولا يرى أحد القفزة."
+ },
  "db16453a90aa": {
   "en": "What stands in a home is a list of facts for each town or kingdom, in the format of the Atlas. The engine builds from that list, so new furniture needs no new code.",
   "t": "ما يوجد داخل المسكن هو قائمة حقائق لكل بلدة أو مملكة، بتنسيق الأطلس. يبني المحرّك من تلك القائمة، لذا لا يحتاج الأثاث الجديد إلى شيفرة جديدة."
@@ -118,9 +122,5 @@
  "f4813c8386b8": {
   "en": "What the Atlas lacks is proposed in its own format",
   "t": "ما ينقص الأطلس يُقترح بتنسيقه نفسه"
- },
- "fb523cfbab2b": {
-  "en": "The ground of the engine is flat, and that keeps both painters fast. Stairs lead there, and nobody sees the jump.",
-  "t": "أرض المحرّك مسطّحة، وهذا يُبقي الرسّامين سريعين. تؤدي الأدراج إلى هناك، ولا يرى أحد القفزة."
  }
 }

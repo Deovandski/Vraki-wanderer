@@ -137,6 +137,7 @@ impl Soft {
             let camera = camera.from(at);
             self.sky_and_ground(other, &camera, &lights.street, Plane::Other);
             let street = other.in_sight(&camera).street.unwrap_or_default();
+            self.hills(other, &camera, &lights.street);
             self.squares(1, other, street, &camera, &lights.street);
         }
         if let Some(land) = beyond.land {
@@ -151,6 +152,9 @@ impl Soft {
                     self.patch(piece, &patch, &own, camera, &lights.street);
                 }
             }
+        }
+        if seen.street.is_some() {
+            self.hills(scene, camera, &lights.street);
         }
         let street = seen.street.unwrap_or_default();
         // Each side of a door in its own light.
@@ -216,6 +220,39 @@ impl Soft {
         let corners =
             (land.entry((patch.key, patch.step))).or_insert_with(|| relief(piece, patch.step));
         self.triangles += corners.len() / 3;
+        let cell = (PIECE / KINDS as f64) as f32;
+        let kind = |x: f32, z: f32| piece.kind(x.into(), z.into());
+        let hidden = |[x, z]: V2| {
+            let mut own = own.iter();
+            own.any(|o| x > o[0] && z > o[1] && x < o[2] && z < o[3])
+        };
+        self.relief(corners, &camera, light, cell, kind, hidden);
+        self.land = land;
+        let mut trees = std::mem::take(&mut self.trees);
+        let mesh = trees.entry(patch.key).or_insert_with(|| growth(piece));
+        self.mesh(mesh, &camera, light);
+        self.trees = trees;
+    }
+
+    /// Paints the ground of a town's hills, over its level ground.
+    fn hills(&mut self, scene: &Scene, camera: &Camera, light: &Light) {
+        let corners = scene.hills();
+        self.triangles += corners.len() / 3;
+        let ground = &scene.town.ground;
+        let kind = |x: f32, z: f32| ground.at(x, z);
+        self.relief(corners, camera, light, ground.cell, kind, |_| false);
+    }
+
+    /// Paints ground that isn't level: what kind it is at every spot of it, in cells this wide, and where it isn't painted.
+    fn relief(
+        &mut self,
+        corners: &[Corner],
+        camera: &Camera,
+        light: &Light,
+        cell: f32,
+        kind: impl Fn(f32, f32) -> Kind,
+        hidden: impl Fn(V2) -> bool,
+    ) {
         let (ahead, right) = camera.ways();
         for t in corners.as_chunks::<3>().0 {
             let p = t.map(|[x, y, z, _]| {
@@ -229,23 +266,18 @@ impl Soft {
                 ]
             });
             let shade = t[0][3];
-            self.cut(p, &camera, |soft, corners| {
+            self.cut(p, camera, |soft, corners| {
                 soft.each_pixel(corners, |soft, i, near, [x, z], slope| {
-                    if own
-                        .iter()
-                        .any(|o| x > o[0] && z > o[1] && x < o[2] && z < o[3])
-                    {
+                    if hidden([x, z]) {
                         return;
                     }
                     let deep = 1.0 / near;
-                    let cell = (PIECE / KINDS as f64) as f32;
-                    let kind = |x: f32, z: f32| piece.kind(x.into(), z.into());
                     // As in `land.frag`: the longer way of the two that the pixel covers.
                     let [right, below] = [0, 1].map(|n| slope.step(n, [x, z], deep));
                     let [a, b] = [right, below].map(|v| v[0].hypot(v[1]));
                     let along = if a > b { right } else { below };
                     let spread = Spread::over(a.max(b), a.min(b));
-                    let c = soft.ground([x, z], along, &spread, cell, kind);
+                    let c = soft.ground([x, z], along, &spread, cell, &kind);
                     let c = c.map_or(light.haze, |c| {
                         mix(lit(c, light.sun, shade), light.haze, fade(deep, camera.far))
                     });
@@ -254,11 +286,6 @@ impl Soft {
                 });
             });
         }
-        self.land = land;
-        let mut trees = std::mem::take(&mut self.trees);
-        let mesh = trees.entry(patch.key).or_insert_with(|| growth(piece));
-        self.mesh(mesh, &camera, light);
-        self.trees = trees;
     }
 
     /// The colour of the ground as the mean of what a pixel covers, from half of `along` before a spot to half of it

@@ -11,6 +11,10 @@
   "en": "What happens when a town opens",
   "t": "शहर खुलने पर क्या होता है"
  },
+ "29e2b0a4feac": {
+  "en": "A town is built level and then lifted",
+  "t": "शहर समतल बनता है और फिर उठाया जाता है"
+ },
  "2ac961576e97": {
   "en": "Some buildings have a shape of their own, after the World Lore or after a model of the Atlas: Sanbi Castle, Forway’s palace, the Tastyleaf Tree and many more.",
   "t": "कुछ इमारतों का अपना अलग आकार है, संसार के हिसाब से या Atlas के किसी मॉडल के हिसाब से: सनबी क़िला, फ़ॉरवे का महल, टेस्टीलीफ़ का पेड़ और बहुत-सी और।"
@@ -67,9 +71,17 @@
   "en": "Everything has a source",
   "t": "हर चीज़ का एक स्रोत है"
  },
+ "ab241ae6165a": {
+  "en": "Built level, and then lifted",
+  "t": "समतल बनाया गया, फिर उठाया गया"
+ },
  "ad18fb1c1eea": {
   "en": "The country around it",
   "t": "उसके आसपास का इलाक़ा"
+ },
+ "b0549c0dc788": {
+  "en": "A town is built on flat ground, and a grid of heights lifts all of it at the end. So no house, person or door has to know about a hill.",
+  "t": "शहर समतल ज़मीन पर बनता है, और अंत में ऊँचाइयों का एक ग्रिड सब कुछ उठा देता है। इसलिए किसी घर, व्यक्ति या दरवाज़े को पहाड़ी के बारे में जानना नहीं पड़ता।"
  },
  "b1ccd89e2074": {
   "en": "A layout, the scenery of the world map, <code translate=\"no\">models/houses.json</code> and the shops",

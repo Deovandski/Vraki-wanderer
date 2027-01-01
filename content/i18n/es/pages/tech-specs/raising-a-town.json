@@ -11,6 +11,10 @@
   "en": "What happens when a town opens",
   "t": "Qué pasa cuando se abre una ciudad"
  },
+ "29e2b0a4feac": {
+  "en": "A town is built level and then lifted",
+  "t": "Una ciudad se construye en llano y luego se eleva"
+ },
  "2ac961576e97": {
   "en": "Some buildings have a shape of their own, after the World Lore or after a model of the Atlas: Sanbi Castle, Forway’s palace, the Tastyleaf Tree and many more.",
   "t": "Algunos edificios tienen una forma propia, según el Lore del mundo o según un modelo del Atlas: el castillo de Sanbi, el palacio de Forway, el árbol Tastyleaf y muchos más."
@@ -67,9 +71,17 @@
   "en": "Everything has a source",
   "t": "Todo tiene un origen"
  },
+ "ab241ae6165a": {
+  "en": "Built level, and then lifted",
+  "t": "Construida en llano y luego elevada"
+ },
  "ad18fb1c1eea": {
   "en": "The country around it",
   "t": "El campo que la rodea"
+ },
+ "b0549c0dc788": {
+  "en": "A town is built on flat ground, and a grid of heights lifts all of it at the end. So no house, person or door has to know about a hill.",
+  "t": "Una ciudad se construye sobre suelo plano, y al final una cuadrícula de alturas lo eleva todo. Así, ninguna casa, persona o puerta tiene que saber nada de una colina."
  },
  "b1ccd89e2074": {
   "en": "A layout, the scenery of the world map, <code translate=\"no\">models/houses.json</code> and the shops",

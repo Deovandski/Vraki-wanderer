@@ -73,6 +73,8 @@ pub struct Scene {
     rising: Vec<Thing>,
     /// The houses with a door that opens, by the number of the house's thing, and the number of the door.
     houses: BTreeMap<u32, usize>,
+    /// The ground of its hills.
+    hills: Vec<crate::Corner>,
 }
 
 /// What moves in a picture, on both sides of the doors: each has its own light.
@@ -155,6 +157,7 @@ impl Scene {
             });
         Scene {
             houses: houses.collect(),
+            hills: crate::hills::ground(&town),
             rising: town.things.iter().filter(moves).copied().collect(),
             town,
             dark: false,
@@ -320,6 +323,13 @@ impl Scene {
 
     /// The triangles of one square.
     pub fn mesh(&self, square: Square) -> Mesh {
+        let mut mesh = self.on_the_level(square);
+        mesh.on_hills(&self.town);
+        mesh
+    }
+
+    /// The same, as if the town had no hills.
+    fn on_the_level(&self, square: Square) -> Mesh {
         let mut mesh = Mesh::default();
         if square.0 == ROOM {
             let (n, part) = (square.1 / (2 * PARTS), square.1 / 2 % PARTS);
@@ -470,7 +480,10 @@ impl Scene {
     pub fn ground(&self, camera: &Camera) -> f32 {
         let room = self.town.room_around(camera.eye);
         let shaft = room.map_or(vec![], |n| self.shaft(n));
-        shaft.iter().map(|w| w.rise).fold(0.0, f32::min)
+        let low = shaft.iter().map(|w| w.rise).fold(0.0, f32::min);
+        // The level ground of the town lies lower than a house on a hill.
+        let up = self.town.rise([camera.eye[0], camera.eye[2]]);
+        if low < 0.0 { (low + up).min(0.0) } else { 0.0 }
     }
 
     /// Who is on the floors that one sees through holes from this one, as they are seen from here, and how much higher they
@@ -579,6 +592,11 @@ impl Scene {
                 street.corners.extend(drop);
             }
         }
+    }
+
+    /// The ground of the town's hills, three corners to a triangle, in the metres of the town.
+    pub fn hills(&self) -> &[crate::Corner] {
+        &self.hills
     }
 
     /// How many squares have something in them.

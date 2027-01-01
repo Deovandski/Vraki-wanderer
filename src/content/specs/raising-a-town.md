@@ -16,12 +16,13 @@ sheet:
   reads: "A layout, the scenery of the world map, `models/houses.json` and the shops"
   writes: "Nothing: the town is only in memory"
   checked: "`cargo test -p town`, and `inspect check`, which walks to every door of every town"
-  code: ["engine/town/src/raise.rs", "engine/town/src/city.rs", "engine/town/src/dice.rs", "engine/town/src/check.rs"]
+  code: ["engine/town/src/raise.rs", "engine/town/src/city.rs", "engine/town/src/dice.rs", "engine/town/src/hills.rs", "engine/town/src/check.rs"]
 why:
   - { what: "Raised in the browser, and not stored", because: "Sanbi as a finished file came to 773 KB zipped, and its layout is about 4 KB. There is also no made file that has to keep up with the rules." }
   - { what: "Chance comes from a name", because: "With one run of dice for the whole town, moving one side street of Sanbi changed about two thirds of its houses. Now every house throws its own dice, by its own name." }
   - { what: "Everything has a source", because: "So that anybody who sees something wrong can find the line of the map that it comes from." }
-decisions: [3, 4, 10, 13]
+  - { what: "Built level, and then lifted", because: "A town is built on flat ground, and a grid of heights lifts all of it at the end. So no house, person or door has to know about a hill." }
+decisions: [3, 4, 10, 13, 24]
 see: { page: "findings/", name: "What the engine finds wrong on the maps" }
 ---
 

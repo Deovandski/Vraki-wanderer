@@ -11,6 +11,10 @@
   "en": "What happens when a town opens",
   "t": "打开一座城镇时发生了什么"
  },
+ "29e2b0a4feac": {
+  "en": "A town is built level and then lifted",
+  "t": "城镇先在平地上建，再抬高"
+ },
  "2ac961576e97": {
   "en": "Some buildings have a shape of their own, after the World Lore or after a model of the Atlas: Sanbi Castle, Forway’s palace, the Tastyleaf Tree and many more.",
   "t": "有些建筑有自己的形状，依据的是世界观或 Atlas 的模型：桑比城堡、福威的宫殿、泰斯蒂利夫树，还有许多别的。"
@@ -67,9 +71,17 @@
   "en": "Everything has a source",
   "t": "每样东西都有来源"
  },
+ "ab241ae6165a": {
+  "en": "Built level, and then lifted",
+  "t": "先在平地上建，再抬高"
+ },
  "ad18fb1c1eea": {
   "en": "The country around it",
   "t": "周围的原野"
+ },
+ "b0549c0dc788": {
+  "en": "A town is built on flat ground, and a grid of heights lifts all of it at the end. So no house, person or door has to know about a hill.",
+  "t": "城镇先建在平坦的地面上，最后由一张高度网格把整体抬高。所以房屋、人和门都不需要知道山丘的存在。"
  },
  "b1ccd89e2074": {
   "en": "A layout, the scenery of the world map, <code translate=\"no\">models/houses.json</code> and the shops",

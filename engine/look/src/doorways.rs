@@ -53,7 +53,7 @@ pub fn doorways(town: &Town, camera: &Camera, textures: &[u8]) -> Vec<Doorway> {
             if across < least * away(d.at, eye) {
                 return None;
             }
-            let up = d.foot + (d.high * 0.75).min(1.75);
+            let up = d.foot + (d.high * 0.75).min(1.75) + town.rise(d.at);
             let (at, deep) = on_picture(camera, [d.at[0], up, d.at[1]])?;
             if at.iter().any(|v| v.abs() > 1.0) {
                 return None;
@@ -81,6 +81,7 @@ fn near(town: &Town, [x, y, z]: [f32; 3]) -> Vec<(Painted, Option<Thing>)> {
     /// A door farther over or under one's own feet than this is another floor's. A house on stilts has its door up here.
     const LEVEL: f32 = 2.2;
     let room = town.room_around([x, y, z]);
+    let y = y - town.rise([x, z]);
     let mut all: Vec<(Painted, Option<Thing>)> = vec![];
     let mut open: Vec<V2> = vec![];
     for d in &town.doors {

@@ -50,12 +50,15 @@ impl Sky for Heights<'_> {
         let roof = f64::from(self.roofs.top(at.map(|v| v as f32), body as f32));
         match self.open.out(at) {
             Some(field) => field.top(at, body).max(roof),
-            None => roof,
+            None => roof.max(self.open.town.rise(at.map(|v| v as f32)).into()),
         }
     }
 
     fn floor(&self, at: Spot) -> f64 {
-        self.open.out(at).map_or(0.0, |field| field.height(at))
+        let rise = self.open.town.rise(at.map(|v| v as f32));
+        self.open
+            .out(at)
+            .map_or(rise.into(), |field| field.height(at))
     }
 
     fn ground(&self, at: Spot) -> Spot {

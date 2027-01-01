@@ -18,7 +18,7 @@ sheet:
 why:
   - { what: "Doors before the open land", because: "Deovandski asked on 2026-12-30 how to “allow people to travel between places and go open doors and stuff like that”, and said yes to doors first." }
   - { what: "A real hole in the wall", because: "The room already lies where its house stands, and is as large. So one can see in, and there is no jump from the street into the room." }
-  - { what: "Upper floors lie beside the town", because: "The ground of the engine is flat, and that keeps both painters fast. Stairs lead there, and nobody sees the jump." }
+  - { what: "Upper floors lie beside the town", because: "The engine has one ground at every spot, and that keeps both painters fast. Stairs lead there, and nobody sees the jump." }
 decisions: [11, 12, 15, 21, 23]
 see: { page: "walk/", name: "The walk" }
 ---

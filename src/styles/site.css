@@ -186,12 +186,12 @@ html[lang^="zh"] body, html[lang="ja"] body, html[lang="ko"] body, html[lang="th
 .page-walk .wrap { max-width: 1600px; }
 .stage:fullscreen { height: 100dvh; border-radius: 0; }
 .stage:focus-visible { outline-offset: -3px; }
-.walk-view { position: relative; width: 100%; }
+.walk-view { position: absolute; top: var(--above, 0px); width: 100%; height: var(--high, 100%); }
 .walk-view canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
 .stage p { margin: 0; }
 .stage button { font: 600 calc(14px * var(--scale)) var(--sans); }
 /* Which parts show: the panel until the walk begins, everything else from then on. */
-.stage:not([data-state="walking"]) :is(.walk-keys-here, .walk-sign, .walk-corner, .walk-cross, .walk-says, .walk-foot, .walk-watch, .walk-stick, .walk-debug) { display: none; }
+.stage:not([data-state="walking"]) :is(.walk-keys-here, .walk-sign, .walk-corner, .walk-cross, .walk-says, .walk-foot, .walk-watch, .walk-stick, .walk-pads, .walk-debug) { display: none; }
 .stage[data-state="walking"] .walk-panel { display: none; }
 .walk-panel { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 16px; padding: 20px; text-align: center; overflow: auto; background-color: var(--night); background-image: radial-gradient(circle at center, rgba(160, 230, 232, .22) 1.3px, transparent 1.6px); background-size: 26px 26px; }
 .walk-town { font-size: calc(clamp(28px, 5vw, 48px) * var(--scale)); font-weight: 800; line-height: 1.1; }
@@ -210,11 +210,11 @@ html[lang^="zh"] body, html[lang="ja"] body, html[lang="ko"] body, html[lang="th
 .with-thumbs { display: none !important; }
 @media (pointer: coarse) { .with-keys { display: none !important; } .walk-keys .with-thumbs { display: flex !important; } }
 /* Words on the picture are readable over snow and at night: white on a dark edge. */
-.walk-sign { position: absolute; top: 12px; inset-inline-start: 14px; max-width: calc(100% - var(--map-wide) - 40px); font-size: calc(16px * var(--scale)); line-height: 1.35; text-shadow: 0 0 3px #000, 0 1px 2px #000, 0 0 8px #000; pointer-events: none; }
+.walk-sign { position: absolute; top: calc(var(--above, 0px) + 12px); inset-inline-start: 14px; max-width: calc(100% - var(--map-wide) - 40px); font-size: calc(16px * var(--scale)); line-height: 1.35; text-shadow: 0 0 3px #000, 0 1px 2px #000, 0 0 8px #000; pointer-events: none; }
 /* The small map. On the way from one town to the next it is larger, with a bar under it and two buttons to zoom. */
 .stage { --map-wide: clamp(120px, 18vw, 200px); --map-high: calc(var(--map-wide) * 12 / 17); }
 .stage[data-trip] { --map-wide: clamp(190px, 32vw, 340px); --map-high: calc(var(--map-wide) * 17 / 25 + 24px); }
-.walk-corner { position: absolute; top: 12px; inset-inline-end: 12px; width: calc(var(--map-wide) + 4px); }
+.walk-corner { position: absolute; top: calc(var(--above, 0px) + 12px); inset-inline-end: 12px; width: calc(var(--map-wide) + 4px); }
 .walk-minimap { padding: 0; border: 2px solid rgba(7, 9, 10, .8); border-radius: 8px; overflow: hidden; background: #07090a; cursor: pointer; line-height: 0; }
 .walk-minimap canvas { width: var(--map-wide); aspect-ratio: 17 / 12; image-rendering: pixelated; }
 .stage[data-trip] .walk-minimap canvas { aspect-ratio: 25 / 17; }
@@ -231,9 +231,9 @@ html[lang^="zh"] body, html[lang="ja"] body, html[lang="ko"] body, html[lang="th
 .walk-trip i::after { content: ""; position: absolute; left: calc(var(--done) * 100%); top: 50%; width: 11px; height: 14px; transform: translate(-50%, -50%); background: #ffd23f; clip-path: polygon(0 0, 45% 0, 100% 50%, 45% 100%, 0 100%, 50% 50%); }
 html[dir="rtl"] .walk-trip i { transform: scaleX(-1); }
 /* What a sign says, under the middle of the picture. */
-.walk-says { position: absolute; left: 50%; top: 58%; transform: translateX(-50%); max-width: min(80%, 560px); margin: 0; padding: 5px 16px; border: 2px solid #733e39; border-radius: 6px; background: rgba(246, 236, 212, .94); color: #2b1a17; font-size: calc(17px * var(--scale)); font-weight: 700; line-height: 1.35; text-align: center; pointer-events: none; }
+.walk-says { position: absolute; left: 50%; top: calc(var(--above, 0px) + var(--high, 100%) * .58); transform: translateX(-50%); max-width: min(80%, 560px); margin: 0; padding: 5px 16px; border: 2px solid #733e39; border-radius: 6px; background: rgba(246, 236, 212, .94); color: #2b1a17; font-size: calc(17px * var(--scale)); font-weight: 700; line-height: 1.35; text-align: center; pointer-events: none; }
 .walk-says:empty { display: none; }
-.walk-cross { position: absolute; left: 50%; top: 0; width: 4px; height: 4px; margin: -2px; background: rgba(255, 255, 255, .75); mix-blend-mode: difference; pointer-events: none; }
+.walk-cross { position: absolute; left: 50%; top: calc(var(--above, 0px) + var(--high, 100%) / 2); width: 4px; height: 4px; margin: -2px; background: rgba(255, 255, 255, .75); mix-blend-mode: difference; pointer-events: none; }
 /* The keys and the buttons stand on each other, so a second row of buttons pushes the keys up. */
 .walk-foot { position: absolute; bottom: 12px; inset-inline-end: 12px; max-width: calc(100% - 150px); display: grid; justify-items: end; gap: 10px; pointer-events: none; }
 .walk-buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
@@ -253,6 +253,9 @@ html[dir="rtl"] .walk-trip i { transform: scaleX(-1); }
 .walk-stick { position: absolute; left: 0; top: 0; width: 104px; height: 104px; margin: -52px; border: 2px solid rgba(242, 251, 251, .5); border-radius: 50%; background: rgba(7, 9, 10, .25); pointer-events: none; opacity: 0; }
 .walk-stick[data-held] { opacity: 1; }
 .walk-stick::after { content: ""; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px; border-radius: 50%; background: rgba(242, 251, 251, .75); transform: translate(var(--x, 0), var(--y, 0)); }
+/* An upright phone: a row of buttons and two pads under the picture, and the debug screen's lines over it
+   (src/scripts/walk/layout.ts). */
+.walk-pads { display: none; }
 .walk-debug { position: absolute; inset: 74px 8px 60px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; direction: ltr; text-align: left; font: calc(13px * var(--scale))/1.45 ui-monospace, "Cascadia Mono", Consolas, monospace; pointer-events: none; container-type: size; }
 .walk-debug[hidden] { display: none; }
 /* Its lines end over the Time Keeper: 26 of them share the height that is left. */
@@ -303,14 +306,14 @@ html[dir="rtl"] .walk-frames { margin-inline: 0 auto; }
 .walk-after { max-width: 52rem; margin: 18px 0 0; color: var(--ink-soft); font-size: calc(15px * var(--scale)); }
 .walk-buttons kbd, .walk-choices kbd, .walk-sign kbd { font: 700 .85em ui-monospace, Consolas, monospace; border: 1px solid currentColor; border-radius: 4px; padding: 0 5px; opacity: .8; }
 /* The icon before a door that is near: can one go in? Its picture is 16 dots wide, and each is two to four pixels. */
-.walk-doorways { position: absolute; inset: 0 0 auto; overflow: hidden; pointer-events: none; }
+.walk-doorways { position: absolute; inset: var(--above, 0px) 0 auto; height: var(--high, 100%); overflow: hidden; pointer-events: none; }
 .stage:not([data-state="walking"]) .walk-doorways { display: none; }
 .walk-doorways i { position: absolute; width: 32px; height: 32px; transform: translate(-50%, -50%); background: url('../assets/door-shut.png') center / 100% 100% no-repeat; image-rendering: pixelated; }
 .walk-doorways i[data-goes] { background-image: url('../assets/door-open.png'); }
 .walk-doorways i[data-near] { width: 48px; height: 48px; }
 @media (min-width: 900px) { .walk-doorways i { width: 48px; height: 48px; } .walk-doorways i[data-near] { width: 64px; height: 64px; } }
 /* The names over those whom one knows, and what is known about them. */
-.walk-names { position: absolute; inset: 0 0 auto; overflow: hidden; pointer-events: none; }
+.walk-names { position: absolute; inset: var(--above, 0px) 0 auto; height: var(--high, 100%); overflow: hidden; pointer-events: none; }
 .stage:not([data-state="walking"]) .walk-names { display: none; }
 .walk-names button { position: absolute; transform: translate(-50%, -100%); min-height: 32px; padding: 4px 10px; border: 0; border-radius: 999px; background: rgba(7, 9, 10, .6); color: #f2fbfb; font: inherit; font-size: calc(14px * var(--scale)); font-weight: 600; line-height: 1.2; white-space: nowrap; pointer-events: auto; cursor: pointer; }
 .walk-names button[data-looked] { z-index: 1; background: rgba(7, 9, 10, .88); outline: 2px solid #ffd23f; }
@@ -326,7 +329,7 @@ html[dir="rtl"] .walk-frames { margin-inline: 0 auto; }
 .walk-profile summary::before { content: "▸"; margin-inline-end: 8px; }
 .walk-profile details[open] summary::before { content: "▾"; }
 /* A picture of the novels over the walk, and the bar to find its spot with. */
-.walk-over { position: absolute; inset: 0 0 auto; width: 100%; object-fit: contain; pointer-events: none; }
+.walk-over { position: absolute; inset: var(--above, 0px) 0 auto; width: 100%; height: var(--high, 100%); object-fit: contain; pointer-events: none; }
 .walk-over[hidden], .walk-bar[hidden], .stage:not([data-state="walking"]) :is(.walk-over, .walk-bar) { display: none; }
 .walk-bar { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: min(560px, calc(100% - 480px)); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 12px; background: rgba(7, 9, 10, .8); color: #f2fbfb; font-size: calc(14px * var(--scale)); }
 .walk-bar p { flex: 1 1 100%; margin: 0; text-align: center; font-weight: 600; }
@@ -334,7 +337,7 @@ html[dir="rtl"] .walk-frames { margin-inline: 0 auto; }
 .walk-bar button[aria-pressed="true"] { background: #f2fbfb; color: #0b1012; }
 .walk-bar kbd { font: 700 .85em ui-monospace, Consolas, monospace; border: 1px solid currentColor; border-radius: 4px; padding: 0 5px; opacity: .8; }
 .walk-bar input { width: 120px; accent-color: #ffd23f; }
-@media (max-width: 900px) { .walk-bar { top: 150px; width: calc(100% - 24px); padding: 8px; } }
+@media (max-width: 900px) { .walk-bar { top: calc(var(--above, 0px) + 150px); width: calc(100% - 24px); padding: 8px; } }
 .walk-pictures h3 { margin: 14px 0 0; font-size: calc(16px * var(--scale)); }
 .walk-pictures [data-walk="pictures-list"] { max-height: 46vh; overflow: auto; }
 .walk-pictures .walk-places { max-height: none; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
@@ -363,3 +366,30 @@ html[dir="rtl"] .walk-frames { margin-inline: 0 auto; }
   .walk-keys-here { font-size: calc(12px * var(--scale)); padding: 6px 10px; }
 }
 @media (max-width: 520px) { .walk-buttons { max-width: none; } .walk-buttons kbd { display: none; } }
+/* Some phones have their own bar over the last lines of the page, where the pads would be. */
+.page-walk .stage[data-upright]:not(:fullscreen) { height: max(420px, calc(100dvh - 146px)); }
+.stage[data-upright] .walk-pads { position: absolute; inset: auto 0 0; height: calc(var(--below) - 60px); display: flex; justify-content: space-between; align-items: center; padding: 0 10px; direction: ltr; pointer-events: none; }
+.stage[data-upright]:not([data-state="walking"]) .walk-pads { display: none; }
+.walk-pad { position: relative; width: var(--pad, 134px); height: var(--pad, 134px); border: 2px solid rgba(242, 251, 251, .5); border-radius: 50%; background: #10181a; cursor: pointer; pointer-events: auto; }
+.walk-pad[data-held] { border-color: #ffd23f; }
+.walk-pad::after { content: ""; position: absolute; left: 50%; top: 50%; width: 48px; height: 48px; margin: -24px; border-radius: 50%; background: rgba(242, 251, 251, .8); transform: translate(var(--x, 0), var(--y, 0)); }
+.walk-pad span { position: absolute; inset: auto 26px 12px; font-size: 12px; font-weight: 600; line-height: 1.15; text-align: center; color: #b9c8c9; pointer-events: none; }
+.stage[data-upright] .walk-foot { inset: auto 0 calc(var(--below) - 60px); max-width: none; grid-template-columns: minmax(0, 1fr); justify-items: stretch; }
+.stage[data-upright] .walk-keys-here { justify-self: end; margin-inline-end: 10px; }
+/* One row, and a finger pushes it along when it is longer than the screen. */
+.stage[data-upright] .walk-buttons { min-height: 60px; margin: 0; padding: 10px; flex-wrap: nowrap; justify-content: flex-start; align-items: center; overflow-x: auto; touch-action: pan-x; pointer-events: auto; scrollbar-width: none; }
+.stage[data-upright] .walk-buttons button { flex: none; }
+.stage[data-upright] .walk-watch { inset: auto auto 0 50%; height: calc(var(--below) - 60px); translate: -50% 0; align-content: center; justify-items: center; }
+.stage[data-upright] .walk-watch > span { max-width: 92px; padding: 0; background: none; font-size: 12px; line-height: 1.25; text-align: center; white-space: normal; }
+.stage[data-upright] .walk-debug { inset: calc(var(--above) + 82px) 8px var(--below); }
+/* On a trip the small map is larger, and the lines begin under it. */
+.stage[data-upright][data-trip]:not([data-strip]) .walk-debug { inset-block-start: calc(var(--above) + var(--map-high) + 24px); }
+.stage[data-upright][data-trip]:not([data-strip]) .walk-debug > div + div { margin-top: 0; }
+.stage[data-strip] .walk-debug { inset: calc(var(--above) - 92px) 8px auto; height: 88px; display: grid; grid-template-columns: minmax(0, 1fr) 128px; grid-template-rows: auto auto; column-gap: 8px; align-content: center; font-size: 9.5px; }
+.stage[data-strip] .walk-debug > div { max-width: none; font-size: 1em; text-align: left; }
+.stage[data-strip] .walk-debug > div + div { display: contents; }
+.stage[data-strip] .walk-debug .walk-frames { grid-area: 1 / 2 / 3 / 3; align-self: center; margin: 0; opacity: 1; }
+.stage[data-strip] .walk-debug [data-walk="debug-right"] { grid-area: 2 / 1 / 3 / 2; min-width: 0; text-align: left; }
+.stage[data-strip] .walk-debug p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stage[data-strip] .walk-debug p[data-line]:not([data-line="frames"], [data-line="painter"], [data-line="position"], [data-line="looking at"], [data-line="item"], [data-line="file"]) { display: none; }
+.stage[data-strip] .walk-debug span { padding: 0; background: none; }

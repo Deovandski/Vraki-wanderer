@@ -17,7 +17,7 @@ sheet:
   reads: "What one bumps into in the town, and how a Big Winga flies from the Atlas"
   keeps: "Whether the debug screen and the list of keys are shown, and how loud the sound is"
   checked: "`cargo test -p walk`, and a walk through a few towns with the finished engine"
-  code: ["engine/walk/src/walker.rs", "engine/walk/src/flight.rs", "engine/walk/src/land.rs", "src/scripts/walk/controls.ts", "src/scripts/walk/keys.ts"]
+  code: ["engine/walk/src/walker.rs", "engine/walk/src/flight.rs", "engine/walk/src/land.rs", "src/scripts/walk/controls.ts", "src/scripts/walk/layout.ts", "src/scripts/walk/keys.ts"]
 why:
   - { what: "Small steps that are always the same", because: "A slow phone and a fast computer then walk the same way." }
   - { what: "The walker doesn’t know what a town is", because: "Deovandski, 2026-12-27: “setup the engine to allow actually going outside the city and travel by wagon, foot, etc”. The land between the towns came later, and the walker stayed as it was." }
@@ -33,3 +33,5 @@ The walker only asks three things of the ground: may one stand here, how high is
 How high a roof is comes from the same triangles that are painted. So a Big Winga can’t fly through anything that one can see, and it can land on any roof.
 
 On a phone, the left thumb walks and the right one looks around.
+
+A phone that is held upright has two pads for that under the picture. The picture takes all the room that is left, and the debug screen gets a strip over it.

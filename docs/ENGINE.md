@@ -44,6 +44,8 @@ bind   makes the browser's file out of `web`
 
 ![Sanbi Castle from the fountain in four directions on a phone, before above and now below](pictures/bands.png)
 
+On a phone that is held upright, the picture takes all the room over a row of buttons and two touch pads, and the debug screen gets a strip over it (`src/scripts/walk/layout.ts`). The left pad walks, and the right one turns the head: slowly near its middle, to aim, and fast at its edge. To see them on a computer, add `?pads` to the address: `/walk/?pads#sanbi`.
+
 `walk` runs between frames, in fixed steps of 1/120 of a second, so a slow phone and a fast computer walk the same way.
 
 ## Tracing a picture back to the Atlas

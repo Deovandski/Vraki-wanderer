@@ -71,6 +71,10 @@ const atlas: { commit?: string } = JSON.parse(read('atlas/version.json'));
     <p class="walk-says" data-walk="says" role="status" translate="no"></p>
     <i class="walk-cross" data-walk="cross" aria-hidden="true"></i>
     <div class="walk-stick" data-walk="stick" aria-hidden="true"></div>
+    <div class="walk-pads" aria-hidden="true">
+      <div class="walk-pad" data-walk="pad-walk"><span>Walk</span></div>
+      <div class="walk-pad" data-walk="pad-look"><span>Look around</span></div>
+    </div>
     <div class="walk-foot">
     <ul class="walk-keys walk-keys-here" data-walk="keys"><WalkKeys debug /></ul>
     <div class="walk-buttons">

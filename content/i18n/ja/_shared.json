@@ -331,6 +331,10 @@
   "en": "All In Inn",
   "t": "全賭けの宿"
  },
+ "3b7782ff05e2": {
+  "en": "Extras",
+  "t": "追加効果"
+ },
  "3bfc0e010d63": {
   "en": "Long Bridge Rest",
   "t": "長い橋の休み処"
@@ -414,6 +418,10 @@
  "4e4f44332e54": {
   "en": "The picture is copied. Paste it into the issue.",
   "t": "画像をコピーしました。issue に貼り付けてください。"
+ },
+ "4ed784f7bd22": {
+  "en": "They need a graphics card that this browser can use.",
+  "t": "このブラウザで使えるグラフィックカードが必要です。"
  },
  "4ffd7dabf417": {
   "en": "Detail of things far away<select name=\"detail\"><option value=\"0.5\">Less</option><option value=\"1\">Normal</option><option value=\"2\">More</option></select>",
@@ -610,6 +618,10 @@
  "721f96629429": {
   "en": "Map <kbd class=\"with-keys\">M</kbd>",
   "t": "地図 <kbd class=\"with-keys\">M</kbd>"
+ },
+ "725821d956df": {
+  "en": "<input type=\"checkbox\" name=\"extras\" value=\"shadows\">Shadows of the sun and the moon",
+  "t": "<input type=\"checkbox\" name=\"extras\" value=\"shadows\">太陽と月の影"
  },
  "7270d1c0a255": {
   "en": "The Biggest Catch",
@@ -947,6 +959,10 @@
   "en": "Cocona Inn",
   "t": "ココナの宿"
  },
+ "a2fa96278cd4": {
+  "en": "<input type=\"checkbox\" name=\"extras\" value=\"water\">Moving water with the sky in it",
+  "t": "<input type=\"checkbox\" name=\"extras\" value=\"water\">空を映して動く水"
+ },
  "a31a61e94f37": {
   "en": "clever",
   "t": "利口"
@@ -1207,6 +1223,10 @@
   "en": "Winga tamer",
   "t": "ウィンガの調教師"
  },
+ "c01ad7f54c06": {
+  "en": "<input type=\"checkbox\" name=\"extras\" value=\"lamps\">Lamps light the street at night",
+  "t": "<input type=\"checkbox\" name=\"extras\" value=\"lamps\">夜にランプが通りを照らす"
+ },
  "c0e3b918c774": {
   "en": "superstitious",
   "t": "迷信深い"
@@ -1427,6 +1447,10 @@
   "en": "Goods store",
   "t": "雑貨店"
  },
+ "e296e4f39f01": {
+  "en": "<input type=\"checkbox\" name=\"extras\" value=\"corners\">Darker corners",
+  "t": "<input type=\"checkbox\" name=\"extras\" value=\"corners\">暗めの隅"
+ },
  "e2ef9ce45e3a": {
   "en": "Accounting School",
   "t": "会計学校"
@@ -1539,6 +1563,10 @@
   "en": "Tanner",
   "t": "革なめし職人"
  },
+ "f9561b65aef2": {
+  "en": "Each of them makes the picture finer and takes more work, on every level.",
+  "t": "どれも画面をよりきれいにしますが、どのレベルでも処理が増えます。"
+ },
  "f99d8be996c9": {
   "en": "Pier",
   "t": "桟橋"
@@ -1554,6 +1582,10 @@
  "fb0449e88a8c": {
   "en": "Spots kept here: %",
   "t": "ここに残した地点: %"
+ },
+ "fb7d62da683f": {
+  "en": "<input type=\"checkbox\" name=\"extras\" value=\"glow\">A glow around lamps and the sun",
+  "t": "<input type=\"checkbox\" name=\"extras\" value=\"glow\">ランプと太陽のまわりの光のにじみ"
  },
  "fc4a695f02a8": {
   "en": "App",

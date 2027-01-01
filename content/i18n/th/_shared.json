@@ -331,6 +331,10 @@
   "en": "All In Inn",
   "t": "โรงเตี๊ยมหมดหน้าตัก"
  },
+ "3b7782ff05e2": {
+  "en": "Extras",
+  "t": "ส่วนเสริม"
+ },
  "3bfc0e010d63": {
   "en": "Long Bridge Rest",
   "t": "ที่พักสะพานยาว"
@@ -414,6 +418,10 @@
  "4e4f44332e54": {
   "en": "The picture is copied. Paste it into the issue.",
   "t": "คัดลอกภาพแล้ว วางลงใน issue ได้เลย"
+ },
+ "4ed784f7bd22": {
+  "en": "They need a graphics card that this browser can use.",
+  "t": "ส่วนเสริมเหล่านี้ต้องใช้การ์ดจอที่เบราว์เซอร์นี้ใช้ได้"
  },
  "4ffd7dabf417": {
   "en": "Detail of things far away<select name=\"detail\"><option value=\"0.5\">Less</option><option value=\"1\">Normal</option><option value=\"2\">More</option></select>",
@@ -610,6 +618,10 @@
  "721f96629429": {
   "en": "Map <kbd class=\"with-keys\">M</kbd>",
   "t": "แผนที่ <kbd class=\"with-keys\">M</kbd>"
+ },
+ "725821d956df": {
+  "en": "<input type=\"checkbox\" name=\"extras\" value=\"shadows\">Shadows of the sun and the moon",
+  "t": "<input type=\"checkbox\" name=\"extras\" value=\"shadows\">เงาของดวงอาทิตย์และดวงจันทร์"
  },
  "7270d1c0a255": {
   "en": "The Biggest Catch",
@@ -947,6 +959,10 @@
   "en": "Cocona Inn",
   "t": "โรงเตี๊ยมโคโคนา"
  },
+ "a2fa96278cd4": {
+  "en": "<input type=\"checkbox\" name=\"extras\" value=\"water\">Moving water with the sky in it",
+  "t": "<input type=\"checkbox\" name=\"extras\" value=\"water\">น้ำที่เคลื่อนไหวและสะท้อนท้องฟ้า"
+ },
  "a31a61e94f37": {
   "en": "clever",
   "t": "ฉลาด"
@@ -1207,6 +1223,10 @@
   "en": "Winga tamer",
   "t": "คนฝึกวิงกา"
  },
+ "c01ad7f54c06": {
+  "en": "<input type=\"checkbox\" name=\"extras\" value=\"lamps\">Lamps light the street at night",
+  "t": "<input type=\"checkbox\" name=\"extras\" value=\"lamps\">โคมไฟส่องถนนตอนกลางคืน"
+ },
  "c0e3b918c774": {
   "en": "superstitious",
   "t": "เชื่อโชคลาง"
@@ -1427,6 +1447,10 @@
   "en": "Goods store",
   "t": "ร้านขายของชำ"
  },
+ "e296e4f39f01": {
+  "en": "<input type=\"checkbox\" name=\"extras\" value=\"corners\">Darker corners",
+  "t": "<input type=\"checkbox\" name=\"extras\" value=\"corners\">มุมที่มืดลง"
+ },
  "e2ef9ce45e3a": {
   "en": "Accounting School",
   "t": "โรงเรียนบัญชี"
@@ -1539,6 +1563,10 @@
   "en": "Tanner",
   "t": "ช่างฟอกหนัง"
  },
+ "f9561b65aef2": {
+  "en": "Each of them makes the picture finer and takes more work, on every level.",
+  "t": "แต่ละอย่างทำให้ภาพละเอียดขึ้นและใช้การประมวลผลมากขึ้นในทุกระดับ"
+ },
  "f99d8be996c9": {
   "en": "Pier",
   "t": "สะพานท่าเรือ"
@@ -1554,6 +1582,10 @@
  "fb0449e88a8c": {
   "en": "Spots kept here: %",
   "t": "จุดที่เก็บไว้ที่นี่: %"
+ },
+ "fb7d62da683f": {
+  "en": "<input type=\"checkbox\" name=\"extras\" value=\"glow\">A glow around lamps and the sun",
+  "t": "<input type=\"checkbox\" name=\"extras\" value=\"glow\">แสงเรืองรอบโคมไฟและดวงอาทิตย์"
  },
  "fc4a695f02a8": {
   "en": "App",

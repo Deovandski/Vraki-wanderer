@@ -35,6 +35,10 @@
   "en": "The walk measures itself",
   "t": "산책이 스스로 잰다"
  },
+ "3a40946ef0b9": {
+  "en": "Five extras make the picture finer on any level: shadows, darker corners, moving water, lamps that light the street, and a glow. They need a graphics card.",
+  "t": "다섯 가지 추가 효과가 어느 단계에서든 화면을 더 섬세하게 만듭니다. 그림자, 더 어두운 구석, 움직이는 물, 거리를 비추는 등불, 그리고 빛 번짐입니다. 그래픽 카드가 필요합니다."
+ },
  "42a6d50f060f": {
   "en": "Low, medium or high",
   "t": "낮음, 중간 또는 높음"
@@ -63,6 +67,10 @@
   "en": "<code translate=\"no\">tools/graphics-test.ts</code> walks on pretended devices, from an old phone to a fast computer",
   "t": "<code translate=\"no\">tools/graphics-test.ts</code>가 오래된 휴대전화부터 빠른 컴퓨터까지 가상의 기기에서 걸어 본다"
  },
+ "87270b72eb0c": {
+  "en": "What makes the picture finer is an extra, and off",
+  "t": "화면을 더 섬세하게 만드는 것은 추가 효과이며 꺼져 있다"
+ },
  "931b57b75b39": {
   "en": "Settings, and a level that is found",
   "t": "바꿀 수 있는 설정과 스스로 찾는 단계"
@@ -74,6 +82,10 @@
  "99e9c80961a8": {
   "en": "A level lower",
   "t": "한 단계 낮게"
+ },
+ "a474167cd40d": {
+  "en": "Extras that are off until somebody wants them",
+  "t": "누군가 원할 때까지 꺼져 있는 추가 효과"
  },
  "aadc175e2cfc": {
   "en": "How every device gets a picture that it can paint in time, and what a visitor can change.",
@@ -106,6 +118,10 @@
  "e9540e29cca6": {
   "en": "The walk, with Graphics in its menu",
   "t": "산책, 메뉴에 ‘그래픽’이 있음"
+ },
+ "f39998a9b1af": {
+  "en": "Deovandski, 2027-01-01: “if there's additional shaders or something else that can improve the graphics, also offer that too”. Which of them are on for everybody is his to say.",
+  "t": "Deovandski, 2027-01-01: “그래픽을 개선할 수 있는 셰이더나 다른 것이 더 있다면 그것도 제안해 줘”. 어떤 것을 모두에게 켤지는 Deovandski가 정합니다."
  },
  "f9c04970f6f3": {
   "en": "A browser tells little about its device, and some tell nothing. How long a picture takes is always true.",

@@ -35,6 +35,10 @@
   "en": "The walk measures itself",
   "t": "การเดินชมวัดตัวเอง"
  },
+ "3a40946ef0b9": {
+  "en": "Five extras make the picture finer on any level: shadows, darker corners, moving water, lamps that light the street, and a glow. They need a graphics card.",
+  "t": "ส่วนเสริมห้าอย่างทำให้ภาพละเอียดขึ้นในทุกระดับ ได้แก่ เงา มุมที่มืดลง น้ำที่เคลื่อนไหว โคมไฟที่ส่องถนน และแสงเรือง ส่วนเสริมเหล่านี้ต้องใช้การ์ดจอ"
+ },
  "42a6d50f060f": {
   "en": "Low, medium or high",
   "t": "ต่ำ กลาง หรือสูง"
@@ -63,6 +67,10 @@
   "en": "<code translate=\"no\">tools/graphics-test.ts</code> walks on pretended devices, from an old phone to a fast computer",
   "t": "<code translate=\"no\">tools/graphics-test.ts</code> เดินบนอุปกรณ์สมมติ ตั้งแต่โทรศัพท์เก่าไปจนถึงคอมพิวเตอร์ที่เร็ว"
  },
+ "87270b72eb0c": {
+  "en": "What makes the picture finer is an extra, and off",
+  "t": "สิ่งที่ทำให้ภาพละเอียดขึ้นเป็นส่วนเสริม และปิดไว้"
+ },
  "931b57b75b39": {
   "en": "Settings, and a level that is found",
   "t": "การตั้งค่า และระดับที่หาได้เอง"
@@ -74,6 +82,10 @@
  "99e9c80961a8": {
   "en": "A level lower",
   "t": "ลดลงหนึ่งระดับ"
+ },
+ "a474167cd40d": {
+  "en": "Extras that are off until somebody wants them",
+  "t": "ส่วนเสริมที่ปิดไว้จนกว่าจะมีคนต้องการ"
  },
  "aadc175e2cfc": {
   "en": "How every device gets a picture that it can paint in time, and what a visitor can change.",
@@ -106,6 +118,10 @@
  "e9540e29cca6": {
   "en": "The walk, with Graphics in its menu",
   "t": "การเดินชม ที่มี “กราฟิก” ในเมนู"
+ },
+ "f39998a9b1af": {
+  "en": "Deovandski, 2027-01-01: “if there's additional shaders or something else that can improve the graphics, also offer that too”. Which of them are on for everybody is his to say.",
+  "t": "Deovandski, 2027-01-01: “ถ้ามีเชดเดอร์เพิ่มเติมหรืออย่างอื่นที่ทำให้กราฟิกดีขึ้นได้ ก็เสนอมาด้วย” ส่วนเสริมใดจะเปิดให้ทุกคน Deovandski เป็นผู้ตัดสิน"
  },
  "f9c04970f6f3": {
   "en": "A browser tells little about its device, and some tell nothing. How long a picture takes is always true.",

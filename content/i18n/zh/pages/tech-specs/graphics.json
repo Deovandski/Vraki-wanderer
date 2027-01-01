@@ -35,6 +35,10 @@
   "en": "The walk measures itself",
   "t": "漫步自己测量"
  },
+ "3a40946ef0b9": {
+  "en": "Five extras make the picture finer on any level: shadows, darker corners, moving water, lamps that light the street, and a glow. They need a graphics card.",
+  "t": "五个附加效果能让任何档位的画面更精细：阴影、更暗的角落、流动的水、照亮街道的灯，以及光晕。它们需要显卡。"
+ },
  "42a6d50f060f": {
   "en": "Low, medium or high",
   "t": "低、中或高"
@@ -63,6 +67,10 @@
   "en": "<code translate=\"no\">tools/graphics-test.ts</code> walks on pretended devices, from an old phone to a fast computer",
   "t": "<code translate=\"no\">tools/graphics-test.ts</code> 在假想的设备上漫步，从旧手机到高速电脑"
  },
+ "87270b72eb0c": {
+  "en": "What makes the picture finer is an extra, and off",
+  "t": "让画面更精细的都是附加效果，默认关闭"
+ },
  "931b57b75b39": {
   "en": "Settings, and a level that is found",
   "t": "可以改的设置，和自动找到的档位"
@@ -74,6 +82,10 @@
  "99e9c80961a8": {
   "en": "A level lower",
   "t": "降一档"
+ },
+ "a474167cd40d": {
+  "en": "Extras that are off until somebody wants them",
+  "t": "附加效果默认关闭，直到有人想用"
  },
  "aadc175e2cfc": {
   "en": "How every device gets a picture that it can paint in time, and what a visitor can change.",
@@ -106,6 +118,10 @@
  "e9540e29cca6": {
   "en": "The walk, with Graphics in its menu",
   "t": "漫步，菜单里有“画面”"
+ },
+ "f39998a9b1af": {
+  "en": "Deovandski, 2027-01-01: “if there's additional shaders or something else that can improve the graphics, also offer that too”. Which of them are on for everybody is his to say.",
+  "t": "Deovandski，2027-01-01：“如果还有别的着色器或其他能改善画面的东西，也一并提供”。哪些对所有人开启，由 Deovandski 决定。"
  },
  "f9c04970f6f3": {
   "en": "A browser tells little about its device, and some tell nothing. How long a picture takes is always true.",

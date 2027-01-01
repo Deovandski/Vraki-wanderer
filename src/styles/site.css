@@ -348,6 +348,10 @@ html[dir="rtl"] .walk-frames { margin-inline: 0 auto; }
 .walk-graphics { width: min(520px, calc(100vw - 24px)); }
 .walk-graphics label { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 10px; font-size: calc(16px * var(--scale)); }
 .walk-graphics select { flex: none; max-width: 50%; min-height: 40px; padding: 6px 10px; border: 1px solid #5a686a; border-radius: 8px; background: #07090a; color: inherit; font: inherit; font-size: max(16px, 1em); }
+.walk-graphics fieldset { margin: 16px 0 0; padding: 0 0 4px; border: 0; border-block-start: 1px solid #2a3236; }
+.walk-graphics legend { padding-inline-end: 10px; font-weight: 700; }
+.walk-graphics fieldset label { flex-direction: row-reverse; min-height: 40px; margin-top: 0; }
+.walk-graphics input { flex: none; width: 22px; height: 22px; accent-color: #f2fbfb; }
 .walk-map.walk-graphics .walk-note { margin: 4px 0 0; }
 .walk-menu { width: min(420px, calc(100vw - 24px)); }
 .walk-map .walk-choices { display: grid; justify-content: stretch; align-items: stretch; gap: 8px; margin: 0 0 14px; }

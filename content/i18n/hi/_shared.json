@@ -331,6 +331,10 @@
   "en": "All In Inn",
   "t": "सब दाँव पर सराय"
  },
+ "3b7782ff05e2": {
+  "en": "Extras",
+  "t": "अतिरिक्त प्रभाव"
+ },
  "3bfc0e010d63": {
   "en": "Long Bridge Rest",
   "t": "लंबा पुल विश्राम"
@@ -414,6 +418,10 @@
  "4e4f44332e54": {
   "en": "The picture is copied. Paste it into the issue.",
   "t": "तस्वीर कॉपी हो गई। उसे इश्यू में चिपकाएँ।"
+ },
+ "4ed784f7bd22": {
+  "en": "They need a graphics card that this browser can use.",
+  "t": "इनके लिए ऐसा ग्राफ़िक्स कार्ड चाहिए जिसे यह ब्राउज़र इस्तेमाल कर सके।"
  },
  "4ffd7dabf417": {
   "en": "Detail of things far away<select name=\"detail\"><option value=\"0.5\">Less</option><option value=\"1\">Normal</option><option value=\"2\">More</option></select>",
@@ -610,6 +618,10 @@
  "721f96629429": {
   "en": "Map <kbd class=\"with-keys\">M</kbd>",
   "t": "नक़्शा <kbd class=\"with-keys\">M</kbd>"
+ },
+ "725821d956df": {
+  "en": "<input type=\"checkbox\" name=\"extras\" value=\"shadows\">Shadows of the sun and the moon",
+  "t": "<input type=\"checkbox\" name=\"extras\" value=\"shadows\">सूरज और चाँद की परछाइयाँ"
  },
  "7270d1c0a255": {
   "en": "The Biggest Catch",
@@ -947,6 +959,10 @@
   "en": "Cocona Inn",
   "t": "कोकोना सराय"
  },
+ "a2fa96278cd4": {
+  "en": "<input type=\"checkbox\" name=\"extras\" value=\"water\">Moving water with the sky in it",
+  "t": "<input type=\"checkbox\" name=\"extras\" value=\"water\">हिलता पानी, जिसमें आसमान दिखता है"
+ },
  "a31a61e94f37": {
   "en": "clever",
   "t": "होशियारी"
@@ -1207,6 +1223,10 @@
   "en": "Winga tamer",
   "t": "विंगा को पालतू बनाना"
  },
+ "c01ad7f54c06": {
+  "en": "<input type=\"checkbox\" name=\"extras\" value=\"lamps\">Lamps light the street at night",
+  "t": "<input type=\"checkbox\" name=\"extras\" value=\"lamps\">रात में लैंप सड़क को रोशन करते हैं"
+ },
  "c0e3b918c774": {
   "en": "superstitious",
   "t": "अंधविश्वास"
@@ -1427,6 +1447,10 @@
   "en": "Goods store",
   "t": "किराने की दुकान"
  },
+ "e296e4f39f01": {
+  "en": "<input type=\"checkbox\" name=\"extras\" value=\"corners\">Darker corners",
+  "t": "<input type=\"checkbox\" name=\"extras\" value=\"corners\">ज़्यादा गहरे कोने"
+ },
  "e2ef9ce45e3a": {
   "en": "Accounting School",
   "t": "लेखा पाठशाला"
@@ -1539,6 +1563,10 @@
   "en": "Tanner",
   "t": "चमड़ा बनाने वाला"
  },
+ "f9561b65aef2": {
+  "en": "Each of them makes the picture finer and takes more work, on every level.",
+  "t": "इनमें से हर एक तस्वीर को और बारीक बनाता है और हर स्तर पर ज़्यादा काम लेता है।"
+ },
  "f99d8be996c9": {
   "en": "Pier",
   "t": "जेटी"
@@ -1554,6 +1582,10 @@
  "fb0449e88a8c": {
   "en": "Spots kept here: %",
   "t": "यहाँ रखी जगहें: %"
+ },
+ "fb7d62da683f": {
+  "en": "<input type=\"checkbox\" name=\"extras\" value=\"glow\">A glow around lamps and the sun",
+  "t": "<input type=\"checkbox\" name=\"extras\" value=\"glow\">लैंप और सूरज के चारों ओर चमक"
  },
  "fc4a695f02a8": {
   "en": "App",

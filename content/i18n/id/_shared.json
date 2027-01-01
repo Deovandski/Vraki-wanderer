@@ -331,6 +331,10 @@
   "en": "All In Inn",
   "t": "Penginapan Habis-habisan"
  },
+ "3b7782ff05e2": {
+  "en": "Extras",
+  "t": "Ekstra"
+ },
  "3bfc0e010d63": {
   "en": "Long Bridge Rest",
   "t": "Peristirahatan Jembatan Panjang"
@@ -414,6 +418,10 @@
  "4e4f44332e54": {
   "en": "The picture is copied. Paste it into the issue.",
   "t": "Gambar sudah disalin. Tempelkan ke issue."
+ },
+ "4ed784f7bd22": {
+  "en": "They need a graphics card that this browser can use.",
+  "t": "Semuanya memerlukan kartu grafis yang bisa dipakai peramban ini."
  },
  "4ffd7dabf417": {
   "en": "Detail of things far away<select name=\"detail\"><option value=\"0.5\">Less</option><option value=\"1\">Normal</option><option value=\"2\">More</option></select>",
@@ -610,6 +618,10 @@
  "721f96629429": {
   "en": "Map <kbd class=\"with-keys\">M</kbd>",
   "t": "Peta <kbd class=\"with-keys\">M</kbd>"
+ },
+ "725821d956df": {
+  "en": "<input type=\"checkbox\" name=\"extras\" value=\"shadows\">Shadows of the sun and the moon",
+  "t": "<input type=\"checkbox\" name=\"extras\" value=\"shadows\">Bayangan matahari dan bulan"
  },
  "7270d1c0a255": {
   "en": "The Biggest Catch",
@@ -947,6 +959,10 @@
   "en": "Cocona Inn",
   "t": "Penginapan Cocona"
  },
+ "a2fa96278cd4": {
+  "en": "<input type=\"checkbox\" name=\"extras\" value=\"water\">Moving water with the sky in it",
+  "t": "<input type=\"checkbox\" name=\"extras\" value=\"water\">Air bergerak yang memantulkan langit"
+ },
  "a31a61e94f37": {
   "en": "clever",
   "t": "cerdas"
@@ -1207,6 +1223,10 @@
   "en": "Winga tamer",
   "t": "Penjinak winga"
  },
+ "c01ad7f54c06": {
+  "en": "<input type=\"checkbox\" name=\"extras\" value=\"lamps\">Lamps light the street at night",
+  "t": "<input type=\"checkbox\" name=\"extras\" value=\"lamps\">Lampu menerangi jalan pada malam hari"
+ },
  "c0e3b918c774": {
   "en": "superstitious",
   "t": "percaya takhayul"
@@ -1427,6 +1447,10 @@
   "en": "Goods store",
   "t": "Toko kelontong"
  },
+ "e296e4f39f01": {
+  "en": "<input type=\"checkbox\" name=\"extras\" value=\"corners\">Darker corners",
+  "t": "<input type=\"checkbox\" name=\"extras\" value=\"corners\">Sudut yang lebih gelap"
+ },
  "e2ef9ce45e3a": {
   "en": "Accounting School",
   "t": "Sekolah Akuntansi"
@@ -1539,6 +1563,10 @@
   "en": "Tanner",
   "t": "Penyamak kulit"
  },
+ "f9561b65aef2": {
+  "en": "Each of them makes the picture finer and takes more work, on every level.",
+  "t": "Masing-masing membuat gambar lebih halus dan menambah kerja, di setiap tingkat."
+ },
  "f99d8be996c9": {
   "en": "Pier",
   "t": "Jeti"
@@ -1554,6 +1582,10 @@
  "fb0449e88a8c": {
   "en": "Spots kept here: %",
   "t": "Titik yang disimpan di sini: %"
+ },
+ "fb7d62da683f": {
+  "en": "<input type=\"checkbox\" name=\"extras\" value=\"glow\">A glow around lamps and the sun",
+  "t": "<input type=\"checkbox\" name=\"extras\" value=\"glow\">Pendar cahaya di sekitar lampu dan matahari"
  },
  "fc4a695f02a8": {
   "en": "App",

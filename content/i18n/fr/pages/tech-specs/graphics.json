@@ -35,6 +35,10 @@
   "en": "The walk measures itself",
   "t": "La balade se mesure elle-même"
  },
+ "3a40946ef0b9": {
+  "en": "Five extras make the picture finer on any level: shadows, darker corners, moving water, lamps that light the street, and a glow. They need a graphics card.",
+  "t": "Cinq options rendent l’image plus fine à tous les niveaux : des ombres, des coins plus sombres, une eau qui bouge, des lampes qui éclairent la rue et un halo. Elles ont besoin d’une carte graphique."
+ },
  "42a6d50f060f": {
   "en": "Low, medium or high",
   "t": "Bas, moyen ou élevé"
@@ -63,6 +67,10 @@
   "en": "<code translate=\"no\">tools/graphics-test.ts</code> walks on pretended devices, from an old phone to a fast computer",
   "t": "<code translate=\"no\">tools/graphics-test.ts</code> se promène sur des appareils imaginaires, du vieux téléphone à l’ordinateur rapide"
  },
+ "87270b72eb0c": {
+  "en": "What makes the picture finer is an extra, and off",
+  "t": "Ce qui rend l’image plus fine est une option, et désactivé"
+ },
  "931b57b75b39": {
   "en": "Settings, and a level that is found",
   "t": "Des réglages, et un niveau qui se trouve tout seul"
@@ -74,6 +82,10 @@
  "99e9c80961a8": {
   "en": "A level lower",
   "t": "Un niveau de moins"
+ },
+ "a474167cd40d": {
+  "en": "Extras that are off until somebody wants them",
+  "t": "Des options désactivées tant que personne ne les demande"
  },
  "aadc175e2cfc": {
   "en": "How every device gets a picture that it can paint in time, and what a visitor can change.",
@@ -106,6 +118,10 @@
  "e9540e29cca6": {
   "en": "The walk, with Graphics in its menu",
   "t": "La balade, avec Graphismes dans son menu"
+ },
+ "f39998a9b1af": {
+  "en": "Deovandski, 2027-01-01: “if there's additional shaders or something else that can improve the graphics, also offer that too”. Which of them are on for everybody is his to say.",
+  "t": "Deovandski, 2027-01-01 : « s’il y a d’autres shaders ou autre chose qui peut améliorer les graphismes, propose-le aussi ». C’est à Deovandski de dire lesquelles sont activées pour tout le monde."
  },
  "f9c04970f6f3": {
   "en": "A browser tells little about its device, and some tell nothing. How long a picture takes is always true.",

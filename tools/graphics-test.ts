@@ -1,6 +1,7 @@
 // The walk's graphics (src/scripts/walk/levels.ts and watch.ts), with pretended devices: npm run engine:test runs it.
 import assert from 'node:assert/strict';
-import { guess, LEVELS, ORDER, valid, type Level } from '../src/scripts/walk/levels.ts';
+import { readFileSync } from 'node:fs';
+import { bits, EXTRAS, guess, LEVELS, ORDER, valid, type Level } from '../src/scripts/walk/levels.ts';
 import { Pace, Watch } from '../src/scripts/walk/watch.ts';
 
 // The first guess. The names are as browsers write them.
@@ -87,5 +88,17 @@ for (const [screen, limit, real] of [[60, 30, 30], [60, 60, 60], [144, 60, 60], 
   let shown = 0;
   for (let n = 0; n < screen * 20; n++) shown += Number(pace.ready(1e5 + (n * 1000) / screen));
   assert.ok(Math.abs(shown / 20 - real) < 1, `${shown / 20} a second, on a screen of ${screen} with a limit of ${limit}`);
+}
+// The extras: one bit each, in the order that the engine has.
+{
+  const rust = readFileSync('engine/look/src/extras.rs', 'utf8');
+  const engine = [...rust.matchAll(/^ +(\w+): on\((\d+)\),$/gm)];
+  assert.deepEqual(engine.map((m) => m[1]), [...EXTRAS], 'the page and the engine name the same extras');
+  assert.deepEqual(engine.map((m) => 1 << Number(m[2])), EXTRAS.map((e) => bits([e])));
+  assert.equal(bits([]), 0);
+  assert.equal(bits(['glow', 'shadows']), 17);
+  assert.equal(valid({}).extras, undefined, 'off until somebody wants them');
+  assert.deepEqual(valid({ extras: ['glow', 'nonsense', 'shadows', 'glow'] }).extras, ['shadows', 'glow']);
+  assert.equal(valid({ extras: 'glow' }).extras, undefined);
 }
 console.log(`The graphics: ${cards.length} cards are known, and the watch finds the level of every pretended device.`);

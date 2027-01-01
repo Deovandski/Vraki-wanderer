@@ -13,6 +13,17 @@ uniform vec3 tones[105];
 uniform usampler2D kinds;
 out vec4 colour;
 
+#ifdef EXTRAS
+// `extras.glsl` has them.
+vec3 from_eye;  // the spot of the ground, from the eye: east, up and south
+vec3 lit_at(vec3 light, vec3 off, vec3 faces);
+#ifdef WATER
+float water = 0.0;  // how many of the spots that a dot took the mean of are water
+vec2 waves(vec2 at);
+vec3 watered(vec3 c, vec2 at, float wide);
+#endif
+#endif
+
 uint chance(ivec2 p) {
   uint h = uint(p.x * 374761393 + p.y * 668265263);
   h = (h ^ (h >> 13)) * 1274126177u;
@@ -61,6 +72,13 @@ vec4 pattern(vec2 at, float even) {
   cell = clamp(cell, ivec2(0), textureSize(kinds, 0) - 1);
   int kind = int(texelFetch(kinds, cell, 0).r);
   if (kind == 25) return vec4(0.0);  // Kind::Air
+#ifdef WATER
+  if (WET(kind)) {
+    water += 1.0;
+    at += waves(at) * 3.0;
+    texel = floor(at * 4.0);
+  }
+#endif
   int tone;
   vec3 shares;
   if (kind == 34) {  // Kind::Cobble
@@ -84,5 +102,13 @@ vec4 ground(vec2 at, vec2 along, float far, float wide, float deep, float shade)
   vec4 sum = vec4(0.0);
   for (float n = 0.5; n < taps; n++) sum += pattern(at + along * (n / taps - 0.5), even);
   if (sum.w == 0.0) return vec4(haze, 1.0);  // One looks past the edge
+#ifdef EXTRAS
+  vec3 c = sum.rgb / sum.w * lit_at(sun * shade, from_eye, vec3(0.0, 1.0, 0.0));
+#ifdef WATER
+  if (water > 0.0) c = mix(c, watered(c, at, wide), water / sum.w);
+#endif
+  return vec4(mix(c, haze, fade(deep)), 1.0);
+#else
   return vec4(mix(sum.rgb / sum.w * sun * shade, haze, fade(deep)), 1.0);
+#endif
 }

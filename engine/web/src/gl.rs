@@ -1,10 +1,11 @@
 //! The WebGL 2 painter: one draw for the sky and the ground, and one for each square of the town in sight and for each
 //! piece of the land.
 
+use crate::extras::{self, After, Around, Shadows, UNIFORMS, shader};
 use land::{KINDS, PIECE, Piece as LandPiece};
 use look::{
-    Beyond, Camera, Corner, Dress, Key, LAYERS, Light, Lights, MOON_SIZE, Mesh, Moving, Quality,
-    SUN_SIZE, Scene, Square, TEXELS, Vista, growth, palette, relief, sizes, textures,
+    Beyond, Camera, Corner, Dress, Extras, Key, LAYERS, Light, Lights, MOON_SIZE, Mesh, Moving,
+    Quality, SUN_SIZE, Scene, Square, TEXELS, Vista, growth, palette, relief, sizes, textures,
 };
 use std::collections::{HashMap, hash_map::Entry};
 use town::{Ground, Kind};
@@ -26,15 +27,15 @@ const LAID_A_FRAME: usize = 2;
 /// The first picture of a town waits for everything this near, in metres.
 const AT_ONCE: f32 = 420.0;
 
-struct Program {
-    program: WebGlProgram,
-    at: HashMap<&'static str, WebGlUniformLocation>,
+pub struct Program {
+    pub program: WebGlProgram,
+    pub at: HashMap<&'static str, WebGlUniformLocation>,
 }
 
-struct Piece {
+pub struct Piece {
     corners: WebGlBuffer,
     list: WebGlVertexArrayObject,
-    count: i32,
+    pub count: i32,
 }
 
 /// What a town has on the graphics card.
@@ -73,6 +74,15 @@ pub struct GlPainter {
     moving: [Piece; 2],
     /// How fine the picture is.
     pub quality: Quality,
+    /// What makes it finer still: [`GlPainter::wants`].
+    extras: Extras,
+    shadows: Option<Shadows>,
+    after: Option<After>,
+    around: Around,
+    /// How long the walk has been going on, in seconds: the waves go by it.
+    pub seconds: f64,
+    /// The colours of the ground, for programs that come later.
+    tones: Vec<f32>,
     /// How many triangles the last picture had in sight.
     pub triangles: usize,
     /// How many draws it took.
@@ -92,42 +102,11 @@ impl GlPainter {
             .get_context("webgl2")?
             .ok_or("this browser has no WebGL 2")?
             .dyn_into()?;
-        let ground = Program::new(
-            &gl,
-            include_str!("shaders/ground.vert"),
-            &[PATTERN, include_str!("shaders/ground.frag")].concat(),
-            &[
-                &VIEW[..],
-                &LIGHT[..],
-                &["field", "tones", "kinds"],
-                &SKY[..],
-            ]
-            .concat(),
-        )?;
-        let land = Program::new(
-            &gl,
-            include_str!("shaders/land.vert"),
-            &[PATTERN, include_str!("shaders/land.frag")].concat(),
-            &[&VIEW[..], &LIGHT[..], &["field", "tones", "kinds", "towns"]].concat(),
-        )?;
-        let things = Program::new(
-            &gl,
-            include_str!("shaders/things.vert"),
-            include_str!("shaders/things.frag"),
-            &[&VIEW[..], &LIGHT[..], &["lamplight", "lamps", "textures"]].concat(),
-        )?;
+        let [ground, land, things] = programs(&gl, &Extras::default())?;
         let empty = gl.create_vertex_array().ok_or("no vertex array")?;
         let textures = Self::skins(&gl)?;
         let nothing = || Piece::new(&gl, &Mesh::default());
         let moving = [nothing()?, nothing()?];
-        for program in [&ground, &land] {
-            gl.use_program(Some(&program.program));
-            gl.uniform1i(program.at.get("kinds"), 0);
-        }
-        gl.use_program(Some(&things.program));
-        gl.uniform1i(things.at.get("textures"), 1);
-        let light = palette::rgb(palette::LAMPLIGHT);
-        gl.uniform3f(things.at.get("lamplight"), light[0], light[1], light[2]);
         GlPainter {
             gl,
             canvas,
@@ -142,6 +121,12 @@ impl GlPainter {
             first: true,
             moving,
             quality: Quality::USUAL,
+            extras: Extras::default(),
+            shadows: None,
+            after: None,
+            around: Around::default(),
+            seconds: 0.0,
+            tones: vec![],
             triangles: 0,
             draws: 0,
         }
@@ -149,23 +134,20 @@ impl GlPainter {
     }
 
     /// Ready to paint, as everything looks in summer.
-    fn dressed(self) -> Result<GlPainter, JsValue> {
+    fn dressed(mut self) -> Result<GlPainter, JsValue> {
         self.wear(&Dress::SUMMER, &textures())?;
         Ok(self)
     }
 
     /// Paints in a season's colours from now on, with the textures that [`Dress::textures`] made.
-    pub fn wear(&self, dress: &Dress, textures: &[u8]) -> Result<(), JsValue> {
-        let gl = &self.gl;
-        let tones: Vec<f32> = Kind::ALL
+    pub fn wear(&mut self, dress: &Dress, textures: &[u8]) -> Result<(), JsValue> {
+        self.tones = Kind::ALL
             .iter()
             .flat_map(|k| dress.ground(*k))
             .flat_map(palette::rgb)
             .collect();
-        for program in [&self.ground, &self.land] {
-            gl.use_program(Some(&program.program));
-            gl.uniform3fv_with_f32_array(program.at.get("tones"), &tones);
-        }
+        self.tone();
+        let gl = &self.gl;
         gl.active_texture(Gl::TEXTURE1);
         gl.bind_texture(Gl::TEXTURE_2D_ARRAY, Some(&self.textures));
         for (n, size) in sizes(textures).iter().enumerate() {
@@ -182,6 +164,60 @@ impl GlPainter {
                 Some(size),
             )?;
         }
+        Ok(())
+    }
+
+    /// Tells the programs of the ground its colours.
+    fn tone(&self) {
+        for program in [&self.ground, &self.land] {
+            self.gl.use_program(Some(&program.program));
+            (self.gl).uniform3fv_with_f32_array(program.at.get("tones"), &self.tones);
+        }
+    }
+
+    /// Paints with these extras from now on. Where the card can't do them, everything stays as it was, and it says why.
+    pub fn wants(&mut self, extras: Extras) -> Result<(), JsValue> {
+        if extras == self.extras {
+            return Ok(());
+        }
+        let gl = self.gl.clone();
+        let fresh = programs(&gl, &extras)?;
+        let shadows = (extras.shadows)
+            .then(|| {
+                let things = include_str!("shaders/things.vert");
+                let seen = include_str!("shaders/things.frag");
+                let [vertex, fragment] =
+                    [things, seen].map(|t| shader(&[t], &Extras::default(), &["CASTS"]));
+                Shadows::new(&gl, &vertex, &fragment)
+            })
+            .transpose();
+        let after = (extras.afterwards())
+            .then(|| {
+                let samples = gl.get_parameter(Gl::SAMPLES)?.as_f64().unwrap_or(0.0);
+                let mut after = After::new(&gl, extras, samples as i32)?;
+                // Whether the card can do it shows now, and not in the middle of a walk.
+                after.begin([self.canvas.width() as i32, self.quality.lines as i32])?;
+                Ok::<After, JsValue>(after)
+            })
+            .transpose();
+        gl.bind_framebuffer(Gl::FRAMEBUFFER, None);
+        let (shadows, after) = match (shadows, after) {
+            (Ok(shadows), Ok(after)) => (shadows, after),
+            (Err(why), _) | (_, Err(why)) => {
+                fresh.iter().for_each(|p| p.delete(&gl));
+                return Err(why);
+            }
+        };
+        let [ground, land, things] = fresh;
+        for (old, new) in [
+            (&mut self.ground, ground),
+            (&mut self.land, land),
+            (&mut self.things, things),
+        ] {
+            std::mem::replace(old, new).delete(&gl);
+        }
+        (self.shadows, self.after, self.extras) = (shadows, after, extras);
+        self.tone();
         Ok(())
     }
 
@@ -270,28 +306,32 @@ impl GlPainter {
             Some(_) => (&lights.street, *beyond),
             None => (&lights.rooms, Beyond::default()),
         };
-        gl.viewport(0, 0, self.canvas.width() as i32, self.quality.lines as i32);
+        for (piece, moving) in self.moving.iter_mut().zip([&moving.rooms, &moving.street]) {
+            if !moving.corners.is_empty() {
+                piece.fill(&gl, moving, Gl::DYNAMIC_DRAW);
+            }
+        }
+        // The first picture of a town waits for what is near. After that a few new squares a frame are enough, near ones
+        // first, and the far ones come out of the haze anyway.
+        let mut may_make = MADE_A_FRAME;
+        (self.triangles, self.draws) = (0, 1);
+        let outside = seen.street.is_some();
+        if self.extras != Extras::default() {
+            let moves = !moving.street.corners.is_empty();
+            self.look_around(scene, camera, light, outside, &beyond, moves, &mut may_make)?;
+        }
+        let size = [self.canvas.width() as i32, self.quality.lines as i32];
+        if let Some(after) = &mut self.after {
+            after.begin(size)?;
+        }
+        gl.viewport(0, 0, size[0], size[1]);
         gl.clear_depth(1.0);
         gl.enable(Gl::DEPTH_TEST);
         gl.clear(Gl::DEPTH_BUFFER_BIT);
-        (self.triangles, self.draws) = (0, 1);
 
         // The sky goes over all of the picture, and puts down how deep the ground is.
         gl.depth_func(Gl::ALWAYS);
-        self.ground.look_through(&gl, camera, light, &self.quality);
-        let at = &self.ground.at;
-        let (sun_at, moon_at) = (light.sun_at, light.moon_at);
-        for (name, [x, y, z]) in SKY
-            .into_iter()
-            .zip([light.sky, sun_at, moon_at, light.moon])
-        {
-            gl.uniform3f(at.get(name), x, y, z);
-        }
-        let heavens = at.get("heavens");
-        gl.uniform4f(heavens, light.night, light.halo, MOON_SIZE, SUN_SIZE);
-        let [r, g, b] = light.cloud;
-        gl.uniform4f(at.get("clouds"), r, g, b, light.covers);
-        gl.uniform2f(at.get("drift"), light.drift[0], light.drift[1]);
+        self.look(&self.ground, camera, light, outside);
         gl.bind_vertex_array(Some(&self.empty));
         self.plane(
             0,
@@ -306,9 +346,6 @@ impl GlPainter {
 
         gl.active_texture(Gl::TEXTURE1);
         gl.bind_texture(Gl::TEXTURE_2D_ARRAY, Some(&self.textures));
-        // The first picture of a town waits for what is near. After that a few new squares a frame are enough, near ones
-        // first, and the far ones come out of the haze anyway.
-        let mut may_make = MADE_A_FRAME;
         if let Some(land) = &beyond.land {
             let mut towns = vec![scene.town.ground.oblong([0.0; 2])];
             towns
@@ -327,11 +364,9 @@ impl GlPainter {
             (seen.rooms, &moving.rooms, &lights.rooms, 0),
             (street, &moving.street, &lights.street, 1),
         ] {
-            self.squares(0, scene, seen, camera, light, &mut may_make)?;
+            self.squares((0, n == 1), scene, seen, camera, light, &mut may_make)?;
             if !moving.corners.is_empty() {
-                let piece = &mut self.moving[n];
-                piece.fill(&gl, moving, Gl::DYNAMIC_DRAW);
-                piece.draw(&gl);
+                self.moving[n].draw(&gl);
                 self.triangles += moving.triangles();
                 self.draws += 1;
             }
@@ -339,7 +374,17 @@ impl GlPainter {
         if let Some((other, at)) = beyond.other {
             let camera = camera.from(at);
             let street = other.in_sight(&camera).street.unwrap_or_default();
-            self.squares(1, other, street, &camera, &lights.street, &mut may_make)?;
+            self.squares(
+                (1, true),
+                other,
+                street,
+                &camera,
+                &lights.street,
+                &mut may_make,
+            )?;
+        }
+        if let Some(after) = &self.after {
+            after.finish(camera, &self.empty);
         }
         gl.bind_vertex_array(None);
         self.first = false;
@@ -350,6 +395,67 @@ impl GlPainter {
     pub fn unmake(&mut self, square: Square) {
         if let Some(piece) = self.towns[0].pieces.remove(&square) {
             piece.delete(&self.gl);
+        }
+    }
+
+    /// Gets ready what the extras need to know, and paints the picture that the sun sees.
+    #[expect(clippy::too_many_arguments, reason = "a picture is made of all this")]
+    fn look_around(
+        &mut self,
+        scene: &Scene,
+        camera: &Camera,
+        light: &Light,
+        outside: bool,
+        beyond: &Beyond,
+        moves: bool,
+        may_make: &mut usize,
+    ) -> Result<(), JsValue> {
+        let casting = light.casts().filter(|_| outside && self.extras.shadows);
+        self.around = Around {
+            casting: casting.map(|c| (c, Shadows::middle(camera, &c))),
+            lamps: if outside && self.extras.lamps && light.lamps > 0.0 {
+                scene.lamps(camera)
+            } else {
+                vec![]
+            },
+            // The waves begin anew every hour, or there would be no steps left between two numbers.
+            seconds: self.seconds.rem_euclid(3600.0) as f32,
+        };
+        let (Some(shadows), true) = (&self.shadows, casting.is_some()) else {
+            return Ok(());
+        };
+        let gl = &self.gl;
+        gl.active_texture(Gl::TEXTURE1);
+        gl.bind_texture(Gl::TEXTURE_2D_ARRAY, Some(&self.textures));
+        let (spot, reach) = Shadows::around(camera);
+        let squares = scene.casters(spot, reach);
+        for s in &squares {
+            let waits = !Scene::small(*s) && !self.first;
+            made(gl, &mut self.towns[0].pieces, scene, *s, waits, may_make)?;
+        }
+        shadows.begin(&self.around);
+        shadows.eye(camera.eye);
+        let pieces = squares.iter().filter_map(|s| self.towns[0].pieces.get(s));
+        let moving = moves.then_some(&self.moving[1]);
+        let mut all = vec![extras::cast(gl, pieces.chain(moving))];
+        for p in beyond.land.iter().flat_map(|land| land.near(spot, reach)) {
+            shadows.eye(camera.from(p.at).eye);
+            let trees = self.patches.get(&p.key).map(|p| &p.trees);
+            all.push(extras::cast(gl, trees.into_iter()));
+        }
+        shadows.end();
+        for (triangles, draws) in all {
+            self.triangles += triangles;
+            self.draws += draws;
+        }
+        Ok(())
+    }
+
+    /// Looks through a program at the street or a room.
+    fn look(&self, program: &Program, camera: &Camera, light: &Light, street: bool) {
+        program.look_through(&self.gl, camera, light, &self.quality);
+        if self.extras != Extras::default() {
+            self.around.tell(&self.gl, program, street);
         }
     }
 
@@ -379,11 +485,11 @@ impl GlPainter {
             return Ok(());
         }
         let gl = &self.gl;
-        let Town { kinds, hills, .. } = &mut self.towns[town];
-        if hills.is_none() {
-            *hills = Some(Piece::relief(gl, scene.hills())?);
+        if self.towns[town].hills.is_none() {
+            self.towns[town].hills = Some(Piece::relief(gl, scene.hills())?);
         }
-        self.land.look_through(gl, camera, light, &self.quality);
+        self.look(&self.land, camera, light, true);
+        let Town { kinds, hills, .. } = &self.towns[town];
         let at = &self.land.at;
         // Nothing hides a part of it.
         let edges = [1.0f32, 1.0, -1.0, -1.0].repeat(2);
@@ -400,18 +506,18 @@ impl GlPainter {
         Ok(())
     }
 
-    /// Squares of one of the two towns.
+    /// Squares of one of the two towns, in its street or in its rooms.
     fn squares(
         &mut self,
-        town: usize,
+        (town, street): (usize, bool),
         scene: &Scene,
         seen: Vec<Square>,
         camera: &Camera,
         light: &Light,
         may_make: &mut usize,
     ) -> Result<(), JsValue> {
+        self.look(&self.things, camera, light, street);
         let gl = &self.gl;
-        self.things.look_through(gl, camera, light, &self.quality);
         gl.uniform2f(self.things.at.get("lamps"), light.lamps, light.wet);
         let pieces = &mut self.towns[town].pieces;
         if pieces.len() + seen.len() > KEPT.max(seen.len() * 3) {
@@ -424,19 +530,9 @@ impl GlPainter {
             });
         }
         for s in seen {
-            let piece = match pieces.entry(s) {
-                Entry::Occupied(p) => p.into_mut(),
-                Entry::Vacant(place) => {
-                    let waits =
-                        !Scene::small(s) && !(self.first && scene.away(s, camera) < AT_ONCE);
-                    if waits && *may_make == 0 {
-                        continue;
-                    }
-                    if waits {
-                        *may_make -= 1;
-                    }
-                    place.insert(Piece::new(gl, &scene.mesh(s))?)
-                }
+            let waits = !Scene::small(s) && !(self.first && scene.away(s, camera) < AT_ONCE);
+            let Some(piece) = made(gl, pieces, scene, s, waits, may_make)? else {
+                continue;
             };
             piece.draw(gl);
             self.triangles += piece.count as usize / 3;
@@ -487,7 +583,7 @@ impl GlPainter {
                 _ => {}
             }
         }
-        self.land.look_through(gl, camera, light, &self.quality);
+        self.look(&self.land, camera, light, true);
         let at = &self.land.at;
         let mut edges = [1.0f32, 1.0, -1.0, -1.0].repeat(2);
         for (edge, town) in edges.as_chunks_mut::<4>().0.iter_mut().zip(towns) {
@@ -514,7 +610,7 @@ impl GlPainter {
             self.triangles += patch.ground.1.count as usize / 3;
             self.draws += 1;
         }
-        self.things.look_through(gl, camera, light, &self.quality);
+        self.look(&self.things, camera, light, true);
         gl.uniform2f(self.things.at.get("lamps"), light.lamps, light.wet);
         for p in &seen {
             let Some(patch) = self.patches.get(&p.key).filter(|p| p.trees.count > 0) else {
@@ -541,6 +637,91 @@ impl Patch {
         self.trees.delete(gl);
         gl.delete_texture(Some(&self.kinds));
     }
+}
+
+/// The programs for the sky and the ground of a town, for the land, and for what stands on both.
+fn programs(gl: &Gl, extras: &Extras) -> Result<[Program; 3], JsValue> {
+    let some = *extras != Extras::default();
+    let sky = include_str!("shaders/sky.glsl");
+    let more = if some {
+        include_str!("shaders/extras.glsl")
+    } else {
+        ""
+    };
+    let text = |parts: &[&str]| shader(parts, extras, &[]);
+    let field = ["field", "tones", "kinds"];
+    let ground = Program::new(
+        gl,
+        include_str!("shaders/ground.vert"),
+        &text(&[PATTERN, sky, include_str!("shaders/ground.frag"), more]),
+        &[&VIEW[..], &LIGHT, &field, &SKY, &UNIFORMS].concat(),
+    )?;
+    let land = Program::new(
+        gl,
+        &text(&[include_str!("shaders/land.vert")]),
+        &text(&[
+            PATTERN,
+            if extras.water { sky } else { "" },
+            include_str!("shaders/land.frag"),
+            more,
+        ]),
+        &[&VIEW[..], &LIGHT, &field, &["towns"], &SKY, &UNIFORMS].concat(),
+    )?;
+    let things = Extras {
+        water: false,
+        ..*extras
+    };
+    let things = Program::new(
+        gl,
+        &text(&[include_str!("shaders/things.vert")]),
+        &shader(
+            &[include_str!("shaders/things.frag"), more],
+            &things,
+            if some { &["EXTRAS"] } else { &[] },
+        ),
+        &[
+            &VIEW[..],
+            &LIGHT,
+            &["lamplight", "lamps", "textures"],
+            &UNIFORMS,
+        ]
+        .concat(),
+    )?;
+    for (program, name, at) in [
+        (&ground, "kinds", 0),
+        (&land, "kinds", 0),
+        (&things, "textures", 1),
+    ] {
+        gl.use_program(Some(&program.program));
+        gl.uniform1i(program.at.get(name), at);
+        gl.uniform1i(program.at.get("shadows"), extras::SHADOWS_AT as i32);
+        let [r, g, b] = palette::rgb(palette::LAMPLIGHT);
+        for name in ["lamplight", "lamp_colour"] {
+            gl.uniform3f(program.at.get(name), r, g, b);
+        }
+    }
+    Ok([ground, land, things])
+}
+
+/// A square that is on the graphics card, or is put there now. Nothing if it has to wait for another frame.
+fn made<'a>(
+    gl: &Gl,
+    pieces: &'a mut HashMap<Square, Piece>,
+    scene: &Scene,
+    square: Square,
+    waits: bool,
+    may_make: &mut usize,
+) -> Result<Option<&'a Piece>, JsValue> {
+    Ok(match pieces.entry(square) {
+        Entry::Occupied(p) => Some(p.into_mut()),
+        Entry::Vacant(_) if waits && *may_make == 0 => None,
+        Entry::Vacant(place) => {
+            if waits {
+                *may_make -= 1;
+            }
+            Some(place.insert(Piece::new(gl, &scene.mesh(square))?))
+        }
+    })
 }
 
 /// A raster of kinds of ground, as a texture.
@@ -577,7 +758,11 @@ fn fill_rows(gl: &Gl, w: usize, from: usize, kinds: &[u8]) -> Result<(), JsValue
 }
 
 impl Program {
-    fn new(
+    pub fn delete(&self, gl: &Gl) {
+        gl.delete_program(Some(&self.program));
+    }
+
+    pub fn new(
         gl: &Gl,
         vertex: &str,
         fragment: &str,
@@ -594,6 +779,8 @@ impl Program {
                 return Err(format!("a shader doesn't compile: {why}").into());
             }
             gl.attach_shader(&program, &shader);
+            // It goes with the program.
+            gl.delete_shader(Some(&shader));
         }
         gl.link_program(&program);
         let done = gl.get_program_parameter(&program, Gl::LINK_STATUS);
@@ -620,6 +807,24 @@ impl Program {
         gl.uniform3f(self.at.get("haze"), r, g, b);
         let [r, g, b] = light.sun;
         gl.uniform3f(self.at.get("sun"), r, g, b);
+        if let Some(heavens) = self.at.get("heavens") {
+            self.sky(gl, light);
+            gl.uniform4f(Some(heavens), light.night, light.halo, MOON_SIZE, SUN_SIZE);
+        }
+    }
+
+    /// The sky, for whatever paints it.
+    fn sky(&self, gl: &Gl, light: &Light) {
+        let (sun_at, moon_at) = (light.sun_at, light.moon_at);
+        for (name, [x, y, z]) in SKY
+            .into_iter()
+            .zip([light.sky, sun_at, moon_at, light.moon])
+        {
+            gl.uniform3f(self.at.get(name), x, y, z);
+        }
+        let [r, g, b] = light.cloud;
+        gl.uniform4f(self.at.get("clouds"), r, g, b, light.covers);
+        gl.uniform2f(self.at.get("drift"), light.drift[0], light.drift[1]);
     }
 }
 
@@ -672,7 +877,7 @@ impl Piece {
         })
     }
 
-    fn draw(&self, gl: &Gl) {
+    pub fn draw(&self, gl: &Gl) {
         gl.bind_vertex_array(Some(&self.list));
         gl.draw_arrays(Gl::TRIANGLES, 0, self.count);
     }

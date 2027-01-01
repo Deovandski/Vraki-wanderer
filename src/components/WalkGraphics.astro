@@ -1,7 +1,14 @@
 ---
 // The Graphics window of the walk: what one can choose, from the one list in src/scripts/walk/levels.ts.
 // src/scripts/walk/graphics.ts fills it in and keeps what was chosen.
-import { CHOICES, LINES } from '../scripts/walk/levels';
+import { CHOICES, LINES, type Extra } from '../scripts/walk/levels';
+const extras: { is: Extra; says: string }[] = [
+  { is: 'shadows', says: 'Shadows of the sun and the moon' },
+  { is: 'corners', says: 'Darker corners' },
+  { is: 'water', says: 'Moving water with the sky in it' },
+  { is: 'lamps', says: 'Lamps light the street at night' },
+  { is: 'glow', says: 'A glow around lamps and the sun' },
+];
 const metres = (list: readonly number[]) => list.map((v) => ({ value: v, says: `${v} m` }));
 ---
 <dialog class="walk-map walk-graphics" data-walk="graphics" aria-labelledby="walk-graphics-title">
@@ -40,4 +47,10 @@ const metres = (list: readonly number[]) => list.map((v) => ({ value: v, says: `
     <select name="limit"><option value="0">No limit</option><option value="30">30</option><option value="60">60</option></select>
   </label>
   <p class="walk-note">30 a second saves battery.</p>
+  <fieldset>
+    <legend>Extras</legend>
+    {extras.map((e) => <label><input type="checkbox" name="extras" value={e.is}>{e.says}</label>)}
+    <p class="walk-note">Each of them makes the picture finer and takes more work, on every level.</p>
+    <p class="walk-note" data-walk="graphics-unable" hidden>They need a graphics card that this browser can use.</p>
+  </fieldset>
 </dialog>

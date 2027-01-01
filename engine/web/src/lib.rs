@@ -4,6 +4,7 @@
 mod coming;
 mod company;
 mod debug;
+mod extras;
 mod gl;
 mod heard;
 mod out;
@@ -368,6 +369,16 @@ impl Wanderer {
         self.resize(self.width);
     }
 
+    /// What makes the picture finer than usual, one bit for each: shadows, darker corners, water that moves, light around lamps
+    /// and a glow. A painter that can't do so says why, and goes on as before.
+    pub fn extras(&mut self, bits: u32) -> Result<(), JsValue> {
+        match &mut self.painter {
+            Painter::Gl(gl) => gl.wants(look::Extras::of(bits)),
+            Painter::Soft(..) if bits == 0 => Ok(()),
+            Painter::Soft(..) => Err("the software painter has no extras".into()),
+        }
+    }
+
     /// Turns the head: radians clockwise, and half pictures up.
     pub fn look(&mut self, clockwise: f64, up: f64) {
         self.walker.look(clockwise, up);
@@ -685,7 +696,10 @@ impl Wanderer {
             vista.rising(street, land, &camera, air.wind, self.lived, dark);
         }
         match &mut self.painter {
-            Painter::Gl(gl) => gl.paint(scene, &moving, &camera, &lights, &beyond),
+            Painter::Gl(gl) => {
+                gl.seconds = self.lived;
+                gl.paint(scene, &moving, &camera, &lights, &beyond)
+            }
             Painter::Soft(soft, canvas) => {
                 soft.paint(scene, &moving, &camera, &lights, &beyond);
                 let picture = wasm_bindgen::Clamped(&soft.picture[..]);

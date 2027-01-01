@@ -35,6 +35,10 @@
   "en": "The walk measures itself",
   "t": "散歩が自分で計る"
  },
+ "3a40946ef0b9": {
+  "en": "Five extras make the picture finer on any level: shadows, darker corners, moving water, lamps that light the street, and a glow. They need a graphics card.",
+  "t": "5つの追加効果が、どのレベルでも画面をよりきれいにします。影、暗めの隅、動く水、通りを照らすランプ、そして光のにじみです。グラフィックカードが必要です。"
+ },
  "42a6d50f060f": {
   "en": "Low, medium or high",
   "t": "低、中、または高"
@@ -63,6 +67,10 @@
   "en": "<code translate=\"no\">tools/graphics-test.ts</code> walks on pretended devices, from an old phone to a fast computer",
   "t": "<code translate=\"no\">tools/graphics-test.ts</code> が、古いスマホから速いパソコンまで、仮の端末の上を歩く"
  },
+ "87270b72eb0c": {
+  "en": "What makes the picture finer is an extra, and off",
+  "t": "画面をよりきれいにするものは追加効果で、オフになっている"
+ },
  "931b57b75b39": {
   "en": "Settings, and a level that is found",
   "t": "変えられる設定と、自動で見つかるレベル"
@@ -74,6 +82,10 @@
  "99e9c80961a8": {
   "en": "A level lower",
   "t": "ひとつ下のレベル"
+ },
+ "a474167cd40d": {
+  "en": "Extras that are off until somebody wants them",
+  "t": "誰かが望むまでオフの追加効果"
  },
  "aadc175e2cfc": {
   "en": "How every device gets a picture that it can paint in time, and what a visitor can change.",
@@ -106,6 +118,10 @@
  "e9540e29cca6": {
   "en": "The walk, with Graphics in its menu",
   "t": "散歩。メニューに「グラフィック」があります"
+ },
+ "f39998a9b1af": {
+  "en": "Deovandski, 2027-01-01: “if there's additional shaders or something else that can improve the graphics, also offer that too”. Which of them are on for everybody is his to say.",
+  "t": "Deovandski、2027-01-01：「ほかにもグラフィックをよくできるシェーダーなどがあれば、それも提案して」。どれを全員にオンにするかは Deovandski が決めます。"
  },
  "f9c04970f6f3": {
   "en": "A browser tells little about its device, and some tell nothing. How long a picture takes is always true.",

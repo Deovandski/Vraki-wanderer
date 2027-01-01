@@ -34,6 +34,14 @@ export const CHOICES = {
   limit: [0, 30, 60],
 } as const;
 
+/** What makes the picture finer, in the order of `Extras` in the engine's look crate. All of them are off until somebody wants
+ * them, on every level. */
+export const EXTRAS = ['shadows', 'corners', 'water', 'lamps', 'glow'] as const;
+export type Extra = (typeof EXTRAS)[number];
+
+/** The same as the engine takes it: one bit for each. */
+export const bits = (extras: readonly Extra[]): number => extras.reduce((all, e) => all | (1 << EXTRAS.indexOf(e)), 0);
+
 /** How many lines high the picture is until somebody chooses: the Atlas's pixel art, on every level. */
 export const LINES = 200;
 
@@ -45,6 +53,7 @@ export interface Choice {
   lines?: number;
   /** The most pictures a second, or 0. */
   limit?: number;
+  extras?: Extra[];
   /** The level that the walk found for this device. */
   found?: Level;
 }
@@ -62,6 +71,7 @@ export function valid(c: unknown): Choice {
     own: reach,
     lines: of<number>(CHOICES.lines, from.lines),
     limit: of<number>(CHOICES.limit, from.limit),
+    extras: Array.isArray(from.extras) ? EXTRAS.filter((e) => from.extras!.includes(e)) : undefined,
     found: of<Level>(ORDER, from.found),
   };
 }

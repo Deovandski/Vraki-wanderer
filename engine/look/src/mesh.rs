@@ -65,6 +65,48 @@ pub(crate) fn walls(finish: Finish) -> [Layer; 3] {
     }
 }
 
+/// The middle of whatever glows in a model, if something does.
+pub(crate) fn middle_of_its_light(model: &atlas::Model) -> Option<[f32; 3]> {
+    let lit = || model.corners.iter().filter(|c| c.glows);
+    let count = lit().count() as f32;
+    (count > 0.0).then(|| [0, 1, 2].map(|k| lit().map(|c| c.at[k]).sum::<f32>() / count))
+}
+
+/// Half the width of the lamp beside a door, how tall it is, and how high over the foot of the wall it hangs, in metres.
+const LAMP_HALF: f32 = 0.19;
+const LAMP_TALL: f32 = 0.62;
+const LAMP_UP: f32 = 1.75;
+
+/// How far along its wall the lamp beside a door hangs, and the spot that far along it and this far out of it.
+fn beside_the_door(p: [[f32; 2]; 4], side: usize) -> (f32, impl Fn(f32, f32) -> [f32; 2]) {
+    let (m, n) = (p[side], p[(side + 1) % 4]);
+    let long = (n[0] - m[0]).hypot(n[1] - m[1]);
+    let along = [(n[0] - m[0]) / long, (n[1] - m[1]) / long];
+    // Its walls go clockwise, so this is the way out of the house.
+    let out = [along[1], -along[0]];
+    let bays = (long / FLOOR).round().max(1.0);
+    let bay = long / bays;
+    // Where the bay of the door begins, on the beam there.
+    let u = ((bays / 2.0).floor() * bay).max(LAMP_HALF + 0.1);
+    (u, move |u, far| {
+        [0, 1].map(|k| m[k] + along[k] * u + out[k] * far)
+    })
+}
+
+/// Where the light of the lamp beside the door of a house comes from: east, over the ground, and south.
+pub(crate) fn light_of_a_door(t: &Thing, b: Building) -> [f32; 3] {
+    let (own, w, d) = (Own::of(t), t.w / 2.0, t.d / 2.0);
+    let p = [own.at(-w, -d), own.at(w, -d), own.at(w, d), own.at(-w, d)];
+    let (u, spot) = beside_the_door(p, usize::from(b.door));
+    let foot = if b.stilts && b.gothic.is_none() {
+        1.6
+    } else {
+        0.0
+    };
+    let [east, south] = spot(u, 0.6);
+    [east, foot + LAMP_UP + LAMP_TALL / 2.0, south]
+}
+
 /// The light on a wall, by which way it runs.
 pub(crate) fn shade_of(way: [f32; 2]) -> f32 {
     0.72 + 0.28 * way[0].abs()
@@ -112,12 +154,9 @@ impl Mesh {
     /// times as many dots.
     pub(crate) fn shine(&mut self, t: &Thing, model: &atlas::Model, near: bool) {
         const LIT: f32 = 1.1;
-        let lit = || model.corners.iter().filter(|c| c.glows);
-        let count = lit().count() as f32;
-        if count == 0.0 {
+        let Some([x, y, z]) = middle_of_its_light(model) else {
             return;
-        }
-        let [x, y, z] = [0, 1, 2].map(|k| lit().map(|c| c.at[k]).sum::<f32>() / count);
+        };
         let [east, south] = town::turned(t, [x, z]);
         let mut piece = |layer: Layer, [s0, s1]: [f32; 2], [u0, u1]: [f32; 2]| {
             let q = [
@@ -382,21 +421,12 @@ impl Mesh {
 
     /// The fost lamp on the wall beside a door, with its light on the wall behind it.
     fn door_lamp(&mut self, p: [[f32; 2]; 4], side: usize, foot: f32, high: f32) {
-        const HALF: f32 = 0.19;
-        const TALL: f32 = 0.62;
+        const HALF: f32 = LAMP_HALF;
+        const TALL: f32 = LAMP_TALL;
         const LIT: f32 = 1.5;
-        let (m, n) = (p[side], p[(side + 1) % 4]);
-        let long = (n[0] - m[0]).hypot(n[1] - m[1]);
-        let along = [(n[0] - m[0]) / long, (n[1] - m[1]) / long];
-        // Its walls go clockwise, so this is the way out of the house.
-        let out = [along[1], -along[0]];
-        let bays = (long / FLOOR).round().max(1.0);
-        let bay = long / bays;
-        // Where the bay of the door begins, on the beam there.
-        let u = ((bays / 2.0).floor() * bay).max(HALF + 0.1);
+        let (u, spot) = beside_the_door(p, side);
         // Beside the door, for the name of a place hangs over it.
-        let y = foot + 1.75;
-        let spot = |u: f32, far: f32| [0, 1].map(|k| m[k] + along[k] * u + out[k] * far);
+        let y = foot + LAMP_UP;
         let up = [y, y + TALL];
         let deep = 2.0 * HALF;
         self.wall(

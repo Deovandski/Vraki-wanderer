@@ -40,7 +40,7 @@ const make = (webgl: boolean): Wanderer => new module.Wanderer(new HTMLCanvasEle
 
 assert.throws(() => make(true), 'without WebGL 2 the engine says so, and the page takes the other painter');
 const w = make(false);
-w.spread(world('land.json'));
+w.spread(world('land.json'), world('heights.json'));
 const colours = (): number => new Set(new Uint32Array(shown.buffer)).size;
 
 for (const id of ['cocona-island', 'cliffbay', 'sanbi', 'unnamed-16']) {
@@ -159,7 +159,7 @@ for (const id of ['cocona-island', 'cliffbay', 'sanbi', 'unnamed-16']) {
 {
   const files = (id: string): [string, string | undefined] => [world(`drafts/layouts/${id}.json`), index.places.find((p) => p.id === id)?.picture ? world(`views/${id}.json`) : undefined];
   const w = make(false);
-  w.spread(world('land.json'));
+  w.spread(world('land.json'), world('heights.json'));
   w.open(...files('fork-point'), undefined, () => performance.now());
   assert.ok(!w.outside() && w.place() === 'fork-point');
   w.stand(225, 92, Math.PI / 2);
@@ -240,7 +240,7 @@ for (const id of ['cocona-island', 'cliffbay', 'sanbi', 'unnamed-16']) {
   const files = (id: string): [string, string | undefined] => [world(`drafts/layouts/${id}.json`), index.places.find((p) => p.id === id)?.picture ? world(`views/${id}.json`) : undefined];
   const page = fs.readFileSync(path.join(PUBLIC, '../src/pages/walk.astro'), 'utf8');
   const w = make(false);
-  w.spread(world('land.json'));
+  w.spread(world('land.json'), world('heights.json'));
   w.open(...files('forway'), undefined, () => performance.now());
   w.stand(2723, -3460, 0);
   assert.equal(w.door(), 'board', 'a wagon waits north of Forway');
@@ -312,7 +312,7 @@ assert.throws(() => w.open('{"format": 99}', undefined, undefined, () => 0), /fo
 w.paint(); // and the engine goes on
 // The start screen says how much one press loads. GitHub Pages sends everything but pictures packed.
 const says = Number(/Sends about (\d+) KB/.exec(fs.readFileSync(path.join(PUBLIC, '../src/pages/walk.astro'), 'utf8'))![1]);
-const loads = [`engine/${name}.js`, `engine/${name}_bg.wasm`, ...['places.json', 'country.json', 'land.json', 'drafts/scenery.json', 'drafts/pixel.json', 'drafts/layouts/sanbi.json', 'people/towns/sanbi.json', 'views/sanbi.json', 'views/pixel/sanbi.png', ...index.places.find((p) => p.id === 'sanbi')!.models!.flatMap((m) => [m.file, m.light!.file]).map((f) => `models/made/${f}.gz`), ...[...index.ride, ...index.places.find((p) => p.id === 'sanbi')!.folk!].map((m) => `models/made/${m.light!.file}.gz`)].map((f) => `world/${f}`)]
+const loads = [`engine/${name}.js`, `engine/${name}_bg.wasm`, ...['places.json', 'country.json', 'land.json', 'heights.json', 'drafts/scenery.json', 'drafts/pixel.json', 'drafts/layouts/sanbi.json', 'people/towns/sanbi.json', 'views/sanbi.json', 'views/pixel/sanbi.png', ...index.places.find((p) => p.id === 'sanbi')!.models!.flatMap((m) => [m.file, m.light!.file]).map((f) => `models/made/${f}.gz`), ...[...index.ride, ...index.places.find((p) => p.id === 'sanbi')!.folk!].map((m) => `models/made/${m.light!.file}.gz`)].map((f) => `world/${f}`)]
   .map((f) => ({ f, bytes: fs.readFileSync(path.join(PUBLIC, f)) }))
   .reduce((sum, { f, bytes }) => sum + (/\.(png|gz)$/.test(f) ? bytes : gzipSync(bytes)).length, 0) / 1000;
 assert.ok(Math.abs(loads / says - 1) < 0.1, `one press loads ${loads.toFixed(0)} KB, and the walk page says ${says}`);

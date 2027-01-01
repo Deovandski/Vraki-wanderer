@@ -12,7 +12,7 @@ export interface Wanderer {
   know(roster: string): void;
   open(layout: string, view: string | undefined, door: string | undefined, now: () => number): void;
   /** Takes the land between the towns. Without it a town ends at its edge. */
-  spread(outline: string): void;
+  spread(outline: string, heights: string): void;
   /** The id of the town one is at, or that is the nearest. It changes on the way from one to the next. */
   place(): string;
   /** The town one comes near, whose files `prepare` needs. Nothing most of the time. */
@@ -184,16 +184,16 @@ export class Library {
   /** The engine, on this canvas. Without WebGL 2 the processor paints, and `why` says what was wrong. */
   async engine(name: string, canvas: (webgl: boolean) => HTMLCanvasElement, webgl: boolean): Promise<{ wanderer: Wanderer; why?: unknown }> {
     const at = `${this.base}/engine/${name}`;
-    const [module, scenery, looks, country, land] = await Promise.all([
+    const [module, scenery, looks, country, land, heights] = await Promise.all([
       (import(/* @vite-ignore */ `${at}.js`) as Promise<Module>).then(async (m) => { await m.default({ module_or_path: `${at}_bg.wasm` }); return m; }),
-      this.text('drafts/scenery.json'), this.text('drafts/pixel.json'), this.text('country.json'), this.text('land.json'),
+      this.text('drafts/scenery.json'), this.text('drafts/pixel.json'), this.text('country.json'), this.text('land.json'), this.text('heights.json'),
     ]);
     // The Vraki day beside today, by UTC, as the Atlas's own map counts it. The engine takes it to the year of the walk.
     const now = new Date(), year = now.getUTCFullYear();
     const of = Math.floor((now.getTime() - Date.UTC(year, 0, 1)) / 86_400_000);
     const make = (gl: boolean): Wanderer => {
       const wanderer = new module.Wanderer(canvas(gl), gl, scenery, looks, country, year, of);
-      wanderer.spread(land);
+      wanderer.spread(land, heights);
       return wanderer;
     };
     if (webgl) {

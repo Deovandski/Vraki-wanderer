@@ -205,14 +205,21 @@ impl Way {
 
     /// How high it is so many metres from its beginning.
     pub(crate) fn height(&self, far: f64) -> f64 {
+        // It comes down to a bridge, which lies on the water.
+        let down = self.bridges.iter().map(|[from, to]| {
+            let on = far.clamp(*from, *to);
+            self.level(on) + (far - on).abs() * TO_A_BRIDGE
+        });
+        down.fold(self.level(far), f64::min)
+    }
+
+    /// The same by its own levels alone.
+    fn level(&self, far: f64) -> f64 {
         let n = self.far.partition_point(|f| *f <= far);
         let n = n.clamp(1, self.line.len() - 1);
         let t = (far - self.far[n - 1]) / (self.far[n] - self.far[n - 1]).max(1e-9);
         let [a, b] = [n - 1, n].map(|n| self.levels.get(n).copied().unwrap_or(0.0));
-        // It comes down to a bridge, which lies on the water.
-        let off = |b: &[f64; 2]| (b[0] - far).max(far - b[1]).max(0.0);
-        let down = self.bridges.iter().map(|b| off(b) * TO_A_BRIDGE);
-        down.fold(a + (b - a) * t.clamp(0.0, 1.0), f64::min)
+        a + (b - a) * t.clamp(0.0, 1.0)
     }
 
     /// The spot so many metres from its beginning, and which way it goes there, one metre long.
@@ -249,6 +256,11 @@ impl Way {
 pub(crate) struct Near<'a>(Vec<(&'a Way, usize)>);
 
 impl<'a> Near<'a> {
+    /// Does none come by?
+    pub fn is_empty(&self) -> bool {
+        self.0.is_empty()
+    }
+
     pub fn new(ways: &'a [Way], at: Spot, reach: f64) -> Near<'a> {
         let ways = ways.iter().filter(|w| w.near(at, reach));
         let pieces = ways.flat_map(|w| (1..w.line.len()).map(move |n| (w, n)));

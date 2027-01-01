@@ -14,7 +14,7 @@ use std::collections::{BinaryHeap, HashMap};
 use town::Kind;
 
 /// How much a road rises at the most, in metres for every metre.
-const RISE: f64 = 0.13;
+pub(crate) const RISE: f64 = 0.13;
 /// How much farther than the road itself its height reaches on each side, in metres: no less than a corner of a piece's
 /// grid is wide, or its edges would lean.
 const SHOULDER: f64 = 5.5;
@@ -28,7 +28,7 @@ pub(crate) const HEAP: f64 = 20.0;
 const CROSSING: f64 = 11.0;
 
 /// Where a road is heaped up in the water this many metres high, there is land.
-const LAND: f64 = 0.25;
+const LAND: f64 = 0.6;
 /// How far from the ground of a town a road is as high as that.
 const OFF: f64 = 24.0;
 /// How many spots of a road have one height in an outline.
@@ -180,20 +180,14 @@ impl Land {
         let mut fixed = vec![];
         for (way, first) in self.ways.iter().zip(&roads.first) {
             let last = way.line.len() - 1;
+            let bridges = self.over_water(scenery, way);
             for (k, at) in way.line.iter().enumerate() {
-                let bridge = way
-                    .bridges
-                    .iter()
-                    .any(|b| way.far[k] > b[0] && way.far[k] < b[1]);
+                let bridge = bridges[k].is_some();
                 let gate =
                     |n: usize| matches!(&way.ends[n], End::Place(id) if self.seat(id).is_some());
                 let n = first + k;
-                // Water is as high as the sea, and a town is as high as it is.
-                natural[n] = if bridge {
-                    0.0
-                } else {
-                    self.unpaved(scenery, *at)
-                };
+                // A bridge is as high as its water, and a town is as high as it is.
+                natural[n] = bridges[k].unwrap_or_else(|| self.unpaved(scenery, *at));
                 let near = || self.about(*at, 0.0).any(|s| s.off(*at) < OFF);
                 if bridge || k == 0 && gate(0) || k == last && gate(1) || near() {
                     fixed.push((n, natural[n]));
@@ -217,9 +211,38 @@ impl Land {
         }
     }
 
-    /// What a road that is heaped up beside the water makes of that.
-    pub(crate) fn heaped(&self, kind: Kind, ways: &Near, at: Spot) -> Kind {
-        if kind.wet() && self.levelled(0.0, ways, at) > LAND {
+    /// How high the water under every spot of a road stands: nothing where it isn't on a bridge.
+    fn over_water(&self, scenery: &Scenery, way: &Way) -> Vec<Option<f64>> {
+        let mut all = vec![None; way.line.len()];
+        for b in &way.bridges {
+            let on = |k: &usize| way.far[*k] > b[0] && way.far[*k] < b[1];
+            let spots: Vec<usize> = (0..way.line.len()).filter(on).collect();
+            // Its ends lie on the shore, which is higher.
+            let high = |k: &usize| (*k, self.unpaved(scenery, way.line[*k]));
+            let found: Vec<(usize, f64)> = spots.iter().map(high).collect();
+            let wet = |(k, _): &&(usize, f64)| {
+                let about: Vec<_> = self.about(way.line[*k], 0.0).collect();
+                let rivers = Near::new(&self.rivers, way.line[*k], HEAP);
+                let plain = self.plain(scenery, &about, way.line[*k]);
+                self.watered(plain, &rivers, way.line[*k]).wet()
+            };
+            let water: Vec<&(usize, f64)> = found.iter().filter(wet).collect();
+            let least = found.iter().map(|f| f.1).fold(f64::INFINITY, f64::min);
+            for k in spots {
+                let near = water.iter().min_by_key(|w| w.0.abs_diff(k));
+                all[k] = Some(near.map_or(least, |w| w.1));
+            }
+        }
+        all
+    }
+
+    /// What a road that is heaped up beside the water makes of that, where the water is so high.
+    pub(crate) fn heaped(&self, kind: Kind, ways: &Near, at: Spot, high: impl Fn() -> f64) -> Kind {
+        if !kind.wet() || ways.is_empty() {
+            return kind;
+        }
+        let water = high();
+        if self.levelled(water, ways, at) > water + LAND {
             Kind::Beach
         } else {
             kind

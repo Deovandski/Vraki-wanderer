@@ -205,7 +205,7 @@ pub struct Seat {
     pub site: Site,
     /// Where the middle of its metres is on the land.
     pub at: Spot,
-    /// How high it lies over the sea, in metres. One by the water lies as high as that.
+    /// How high it lies over the sea, in metres.
     pub level: f64,
     /// How far around it the land goes by it, in metres.
     pub ring: f64,
@@ -233,29 +233,29 @@ impl Seat {
         [own[0] + self.at[0], own[1] + self.at[1]]
     }
 
-    /// Finds out how high it lies. Whoever has water at the edge lies by the sea, for all water is as high as that.
+    /// Finds out how high it lies. Whoever has water near is as high as that, so that its own water goes on in it. All
+    /// others lie where the Atlas has them.
     pub(crate) fn settle(&mut self, relief: &Relief, scenery: &Scenery) {
         const EVERY: f64 = 40.0;
-        let wet = |k: &Kind| k.wet();
-        let mut low = self.site.edge.0.iter().flatten().any(wet) || !self.site.docks.is_empty();
+        const CLIFF: f64 = 30.0;
         let from = self.there([0, 1].map(|i| self.site.low[i] - self.ring));
         let size = [0, 1].map(|i| self.site.high[i] - self.site.low[i] + self.ring * 2.0);
         let steps = size.map(|v| (v / EVERY) as usize);
-        let (mut sum, mut many) = (0.0, 0.0);
-        for j in 0..=steps[1] {
-            for i in 0..=steps[0] {
-                let at = [from[0] + i as f64 * EVERY, from[1] + j as f64 * EVERY];
-                if low || self.off(at) > self.ring {
-                    continue;
-                }
-                low = Kind::of_letter(scenery.at(at.map(|v| v / SCALE))).wet();
-                if i % 4 == 0 && j % 4 == 0 {
-                    sum += relief.at(scenery, at);
-                    many += 1.0;
-                }
+        let place = relief.place(&self.site.id);
+        // A town at the foot of a cliff doesn't lie by the lake on top of it.
+        let fits = |water: &f64| place.is_none_or(|place| (water - place).abs() < CLIFF);
+        let mut nearest = (self.ring, None);
+        for (i, j) in (0..=steps[1]).flat_map(|j| (0..=steps[0]).map(move |i| (i, j))) {
+            let at = [from[0] + i as f64 * EVERY, from[1] + j as f64 * EVERY];
+            let off = self.off(at).max(0.0);
+            if off < nearest.0
+                && let Some(water) = relief.water(scenery, at).filter(fits)
+            {
+                nearest = (off, Some(water));
             }
         }
-        self.level = if low { 0.0 } else { sum / f64::max(many, 1.0) };
+        let level = nearest.1.or(place);
+        self.level = level.unwrap_or_else(|| relief.at(scenery, self.at));
     }
 
     /// The kind of ground around it that goes by its own edge: all of it right there, and less and less of it farther

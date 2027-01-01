@@ -141,6 +141,7 @@ pub fn pack(atlas: &Path, to: &Path) -> Result<(), String> {
         "metres_per_pixel": world.metres_per_pixel(),
     });
     write(to, "country.json", &country)?;
+    write(to, "heights.json", &json!(files.heights()?))?;
     // The land between the towns: where each lies, what is at its edge, and the roads.
     write(to, "land.json", &json!(files.outline_of(sites)?))?;
     write(

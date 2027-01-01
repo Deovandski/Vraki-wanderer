@@ -4,9 +4,10 @@
 //! over the Atlas's own ground, as its small roads were found. It takes a moment, so `inspect pack` does it once and the
 //! walk reads what came out ([`crate::Link::guess`]). As soon as the Atlas has the course of a road, that goes first.
 
+use crate::grades::RISE;
 use crate::ways::{self, Link};
-use crate::{Land, Spot};
-use atlas::Scenery;
+use crate::{Land, SCALE, Spot};
+use atlas::{End, Scenery};
 use std::cmp::Reverse;
 use std::collections::{BinaryHeap, HashMap};
 use town::Kind;
@@ -15,6 +16,10 @@ use town::Kind;
 const STEP: f64 = 48.0;
 /// How many steps to every side of its two ends a road may go around something.
 const ROOM: i32 = 22;
+
+/// What it costs to cut a road so many metres deep into a slope, where a meadow costs 100 for a step: it rather goes
+/// around a mountain, and up a cliff only when there is no other way.
+const CUT: f64 = 20.0;
 
 /// How hard a step over some ground is. A meadow is 10, and so is the sea for a boat.
 fn hard(kind: Kind, water: bool) -> u32 {
@@ -41,6 +46,11 @@ impl Land {
             .iter()
             .map(|l| Link {
                 guess: vec![],
+                over: if self.falls_off(scenery, l) {
+                    vec![]
+                } else {
+                    l.over.clone()
+                },
                 ..l.clone()
             })
             .collect();
@@ -60,6 +70,38 @@ impl Land {
         all.map(guess).collect()
     }
 
+    /// Does a road fall off a cliff on the way between two places that both lie on top of it? The Atlas's lines are
+    /// older than its cliffs, and a few of them cut a corner.
+    fn falls_off(&self, scenery: &Scenery, link: &Link) -> bool {
+        /// How deep a fall is, in metres, and how far apart two looks are.
+        const DEEP: f64 = 60.0;
+        const LOOK: f64 = 16.0;
+        let end = |end: &End| match end {
+            End::Place(id) => self.seat(id).map(|s| (s.at, s.level)),
+            End::Circle(id) => {
+                let found = self.circles.iter().find(|c| c.id == *id)?;
+                Some((found.at, self.unpaved(scenery, found.at)))
+            }
+        };
+        let [Some(a), Some(b)] = link.ends.each_ref().map(end) else {
+            return false;
+        };
+        if link.water || link.over.is_empty() {
+            return false;
+        }
+        let over = link.over.iter().map(|p| p.map(|v| v * SCALE));
+        let line: Vec<Spot> = [a.0].into_iter().chain(over).chain([b.0]).collect();
+        let least = a.1.min(b.1) - DEEP;
+        line.windows(2).any(|s| {
+            let many = (ways::gap(s[0], s[1]) / LOOK).ceil().max(1.0);
+            (0..many as usize).any(|k| {
+                let t = k as f64 / many;
+                let at = [0, 1].map(|i| s[0][i] + (s[1][i] - s[0][i]) * t);
+                self.unpaved(scenery, at) < least
+            })
+        })
+    }
+
     fn easiest(&self, scenery: &Scenery, [from, to]: [Spot; 2], water: bool) -> Vec<Spot> {
         let cell = |p: Spot| p.map(|v| (v / STEP).round() as i32);
         let (a, b) = (cell(from), cell(to));
@@ -75,6 +117,11 @@ impl Land {
                 let town = about.iter().any(|s| s.off(at) < 60.0);
                 hard(self.wild(scenery, &about, at), water) + if town { 200 } else { 0 }
             })
+        };
+        let mut heights: HashMap<[i32; 2], f64> = HashMap::new();
+        let mut high_at = |c: [i32; 2]| {
+            let high = || self.unpaved(scenery, spot(c));
+            *heights.entry(c).or_insert_with(high)
         };
         let left = |c: [i32; 2]| {
             let [x, y] = [0, 1].map(|i| (c[i] - b[i]).unsigned_abs());
@@ -96,7 +143,12 @@ impl Land {
                     continue;
                 }
                 let long = if dx != 0 && dy != 0 { 14 } else { 10 };
-                let cost = here + long * (hard_at(at) + hard_at(to)) / 2;
+                let mut cost = here + long * (hard_at(at) + hard_at(to)) / 2;
+                if !water {
+                    let rise = (high_at(at) - high_at(to)).abs();
+                    let steep = rise - f64::from(long) / 10.0 * STEP * RISE;
+                    cost += (steep.max(0.0) * CUT) as u32;
+                }
                 if best.get(&to).is_none_or(|b| cost < b.0) {
                     best.insert(to, (cost, at));
                     open.push(Reverse((cost + left(to), to)));

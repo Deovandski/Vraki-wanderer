@@ -69,15 +69,14 @@ impl Sky for Heights<'_> {
 
 #[wasm_bindgen]
 impl Wanderer {
-    /// Takes the land between the towns: the file `land.json` of `inspect pack`. Without it a town ends at its edge.
-    pub fn spread(&mut self, outline: &str) -> Result<(), JsValue> {
+    /// Takes the land between the towns: the files `land.json` and `heights.json` of `inspect pack`. Without them a town
+    /// ends at its edge.
+    pub fn spread(&mut self, outline: &str, heights: &str) -> Result<(), JsValue> {
         let outline: Outline = serde_json::from_str(outline)
             .map_err(|e| JsValue::from_str(&format!("land.json: {e}")))?;
-        self.land = Some(Land::new(
-            outline,
-            &self.heavens.ground,
-            &self.country.scenery,
-        ));
+        let heights: atlas::Heights = serde_json::from_str(heights)
+            .map_err(|e| JsValue::from_str(&format!("heights.json: {e}")))?;
+        self.land = Some(Land::new(outline, &heights, &self.country.scenery));
         Ok(())
     }
 

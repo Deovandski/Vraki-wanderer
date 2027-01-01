@@ -184,7 +184,7 @@ impl Wanderer {
                 return None;
             }
             let own = field.seat.own(s.at);
-            let high = if s.afloat { 0.0 } else { field.height(own) } as f32;
+            let high = field.height(own) as f32;
             let [x, z] = own.map(|v| v as f32);
             let way = s.way.map(|v| v as f32);
             let route = land.route(&met.going);

@@ -100,7 +100,7 @@ impl Land {
     }
 
     /// Lets the rivers flow.
-    pub(crate) fn flow(&self, rivers: &[River]) -> Vec<Way> {
+    pub(crate) fn flow(&self, scenery: &Scenery, rivers: &[River]) -> Vec<Way> {
         let way = |r: &River| {
             let lane = self.lanes.get(r.lane)?;
             let to = if r.ends[1] + 1.0 > lane.long() {
@@ -109,9 +109,37 @@ impl Land {
                 r.ends[1]
             };
             let kind = if r.hot { Kind::HotWater } else { Kind::Water };
-            Some(lane.piece(r.ends[0], to, kind))
+            let mut river = lane.piece(r.ends[0], to, kind);
+            river.levels = self.falls(scenery, &river);
+            Some(river)
         };
         rivers.iter().filter_map(way).collect()
+    }
+
+    /// How high a river stands at each of its spots: as high as the water that the map has there, and between two of
+    /// those it falls evenly.
+    fn falls(&self, scenery: &Scenery, river: &Way) -> Vec<f64> {
+        const BESIDE: f64 = 40.0;
+        let last = river.line.len() - 1;
+        let known = |k: usize| {
+            let at = river.line[k];
+            let about: Vec<&Seat> = self.about(at, 0.0).collect();
+            // Right beside a town it is as high as the town's own water.
+            if let Some(town) = about.iter().find(|s| s.off(at) <= BESIDE) {
+                return Some((river.far[k], town.level));
+            }
+            let known = self.relief.water(scenery, at).is_some();
+            (known || k == 0 || k == last).then(|| (river.far[k], self.unpaved(scenery, at)))
+        };
+        let known: Vec<(f64, f64)> = (0..=last).filter_map(known).collect();
+        let on = |far: &f64| {
+            let n = known.partition_point(|k| k.0 <= *far);
+            let n = n.clamp(1, known.len() - 1);
+            let (a, b) = (known[n - 1], known[n]);
+            let t = (far - a.0) / (b.0 - a.0).max(1e-9);
+            a.1 + (b.1 - a.1) * t.clamp(0.0, 1.0)
+        };
+        river.far.iter().map(on).collect()
     }
 
     /// The roads where a lane goes over land.
@@ -124,30 +152,32 @@ impl Land {
         self.lanes.iter().flat_map(of).collect()
     }
 
-    /// How far a spot is from the bank of the nearest river, less than nothing in it, and what is in that.
-    fn bank(&self, rivers: &Near, at: Spot) -> Option<(f64, Kind)> {
-        let (off, _, river) = rivers.nearest(at)?;
+    /// How far a spot is from the bank of the nearest river, less than nothing in it, what is in that, and how high it
+    /// stands there.
+    fn bank(&self, rivers: &Near, at: Spot) -> Option<(f64, Kind, f64)> {
+        let (off, far, river) = rivers.nearest(at)?;
         let bend = self.edges.at(at[0] as f32 + 70.0, at[1] as f32, BENDS)[0];
-        Some((off - HALF - (f64::from(bend) - 0.5) * WANDERS, river.kind))
+        let off = off - HALF - (f64::from(bend) - 0.5) * WANDERS;
+        Some((off, river.kind, river.height(far)))
     }
 
     /// What a river makes of the ground at a spot.
     pub(crate) fn watered(&self, kind: Kind, rivers: &Near, at: Spot) -> Kind {
         match self.bank(rivers, at) {
-            Some((far, water)) if far < 0.0 && !kind.wet() => water,
-            Some((far, _)) if far < SAND && !kind.wet() => Kind::Beach,
+            Some((far, water, _)) if far < 0.0 && !kind.wet() => water,
+            Some((far, _, _)) if far < SAND && !kind.wet() => Kind::Beach,
             _ => kind,
         }
     }
 
-    /// How high the ground is with the valley of a river in it. All water here is as high as the sea.
+    /// How high the ground is with the valley of a river in it.
     pub(crate) fn valley(&self, high: f64, rivers: &Near, at: Spot) -> f64 {
-        let Some((far, _)) = self.bank(rivers, at) else {
+        let Some((far, _, water)) = self.bank(rivers, at) else {
             return high;
         };
-        let wide = (VALLEY[0] + VALLEY[1] * high.max(0.0)).min(VALLEY[2]);
+        let wide = (VALLEY[0] + VALLEY[1] * (high - water).abs()).min(VALLEY[2]);
         let t = ((far - 1.0) / wide).clamp(0.0, 1.0);
-        high * t * t * (3.0 - 2.0 * t)
+        water + (high - water) * t * t * (3.0 - 2.0 * t)
     }
 }
 

@@ -35,7 +35,7 @@ pub use travellers::{Going, Route, Seen};
 pub use trips::{Station, Trip};
 pub use ways::{Circle, Link, Way};
 
-use atlas::{Ground, Scenery};
+use atlas::{Heights, Scenery};
 use relief::Relief;
 use town::{Drift, Kind};
 use ways::Near;
@@ -93,8 +93,8 @@ pub struct Land {
 
 impl Land {
     /// Puts every town in its place, and joins them by the roads.
-    pub fn new(outline: Outline, ground: &Ground, scenery: &Scenery) -> Land {
-        let relief = Relief::new(ground);
+    pub fn new(outline: Outline, heights: &Heights, scenery: &Scenery) -> Land {
+        let relief = Relief::new(heights);
         let mut seats = site::seat(outline.sites);
         for s in &mut seats {
             s.settle(&relief, scenery);
@@ -123,7 +123,7 @@ impl Land {
         land.lanes = lay(&land, &lanes);
         let laid = outline.laid.as_ref();
         let found = laid.map_or_else(|| land.find_rivers(scenery), |l| l.rivers.clone());
-        land.rivers = land.flow(&found);
+        land.rivers = land.flow(scenery, &found);
         land.stops = land.settle(scenery, outline.stops);
         land.ways = lay(&land, &roads);
         land.ways.extend(land.ashore());
@@ -192,7 +192,8 @@ impl Land {
         if !kind.wet() {
             return kind;
         }
-        self.heaped(kind, &Near::new(&self.ways, at, grades::HEAP), at)
+        let ways = Near::new(&self.ways, at, grades::HEAP);
+        self.heaped(kind, &ways, at, || self.uncut(scenery, about, at))
     }
 
     /// The same without the rivers.

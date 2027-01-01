@@ -15,10 +15,6 @@
   "en": "On the way from one town to the next, the small map gets larger and shows the whole trip, with a chevron where you are. You can zoom in and out.",
   "t": "从一座城镇前往下一座的路上，小地图会变大，显示整段旅程，并在你所在之处标出一个 V 形箭头。你可以放大和缩小。"
  },
- "2799e66d99e5": {
-  "en": "The Atlas has a height only here and there. The hills in between are this engine’s own.",
-  "t": "Atlas 只在少数地方给出了高度。其间的山丘是本引擎自己的。"
- },
  "2c18fb2c3217": {
   "en": "The land between the towns is raised piece by piece",
   "t": "城镇之间的原野一块一块地建起"
@@ -50,6 +46,10 @@
  "582fed7c3e37": {
   "en": "a little in every picture",
   "t": "每幅画面建一点"
+ },
+ "5b1c92cf8494": {
+  "en": "How high the land is comes from the Atlas, with its lakes and its cliffs. The walk has it a tenth as high, so a mountain of 6 kilometres is 600 metres here. Hills too small for the Atlas are this engine’s own.",
+  "t": "地势的高低来自 Atlas，包括湖泊和悬崖。这里的高度是原来的十分之一，所以6公里高的山在这里是600米。对 Atlas 来说太小的山丘由本引擎自行生成。"
  },
  "5e07aef8f3ad": {
   "en": "Much smaller than in the novels",
@@ -134,6 +134,10 @@
  "f25fcfbfc6b7": {
   "en": "<code translate=\"no\">land.json</code>, where each town lies and ends, at every build",
   "t": "<code translate=\"no\">land.json</code>，记录每座城镇在哪里、到哪里为止，每次构建都会写入"
+ },
+ "f9d621d5e9cc": {
+  "en": "The heights of the land are the Atlas's",
+  "t": "地势的高低来自 Atlas"
  },
  "ff3d76f919e9": {
   "en": "The land comes piece by piece",

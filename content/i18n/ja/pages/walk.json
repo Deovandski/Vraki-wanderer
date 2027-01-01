@@ -23,6 +23,10 @@
   "en": "Hold to run",
   "t": "押している間走る"
  },
+ "2d8d3ff86d1d": {
+  "en": "Sends about 2300 KB when you press it.",
+  "t": "押すと約 2300 KB を受信します。"
+ },
  "368e8081b781": {
   "en": "Turn",
   "t": "向きを変える"
@@ -126,10 +130,6 @@
  "9fdff9cca26f": {
   "en": "Debug screen",
   "t": "デバッグ画面"
- },
- "a4d12eebaca9": {
-  "en": "Sends about 2050 KB when you press it.",
-  "t": "押すと約 2050 KB を受信します。"
  },
  "a6aa2eb5a06b": {
   "en": "Open or shut a door, get on or off a wagon",

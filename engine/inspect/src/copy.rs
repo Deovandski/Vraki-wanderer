@@ -12,7 +12,7 @@ use std::path::Path;
 use std::process::Command;
 
 /// What is copied: a folder of the Atlas, and which files in it.
-const WANTED: [(&str, Which); 15] = [
+const WANTED: [(&str, Which); 16] = [
     (
         "models",
         Which::Named(&["houses.json", "homes.json", "creatures.json", "kinds.json"]),
@@ -42,6 +42,7 @@ const WANTED: [(&str, Which); 15] = [
         "weather",
         Which::Named(&["weather.json", "ground.json", "examples.json"]),
     ),
+    ("elevation/made", Which::Named(&["elevation.json"])),
     ("seasons", Which::Named(&["seasons.json", "examples.json"])),
     ("views", Which::Ending(".json")),
     ("views/pixel", Which::Ending(".png")),
@@ -173,6 +174,7 @@ fn ready(folder: &Path) -> Result<BTreeSet<String>, String> {
     files.calendar()?;
     files.weathers()?;
     files.ground()?;
+    files.heights()?;
     files.zones()?;
     towns(&files)
 }

@@ -398,6 +398,40 @@ mod tests {
         assert!(w.at[0] < 200.0 && w.at[0] > 199.0, "{:?}", w.at);
     }
 
+    /// The Buhraies Plains lie 200 metres over what is at their foot, and nobody flies higher than 120 over the ground.
+    #[test]
+    fn it_gets_up_a_cliff_higher_than_it_flies() {
+        struct Plains;
+        impl Sky for Plains {
+            fn open(&self, _: Spot) -> bool {
+                true
+            }
+            fn top(&self, at: Spot, _: f64) -> f64 {
+                let t = (at[0] / 32.0).clamp(0.0, 1.0);
+                214.0 * t * t * (3.0 - 2.0 * t)
+            }
+            fn floor(&self, at: Spot) -> f64 {
+                self.top(at, 0.0)
+            }
+            fn ground(&self, at: Spot) -> Spot {
+                at
+            }
+        }
+        let mut w = up([-50.0, 0.0], std::f64::consts::FRAC_PI_2);
+        let climbing = Intent {
+            climb: 1.0,
+            ..AHEAD
+        };
+        let mut last = height(&w);
+        for _ in 0..60 * 60 {
+            w.fly(&Plains, &climbing, 1.0 / 60.0);
+            let now = height(&w);
+            assert!((now - last).abs() < 1.0, "it jumps from {last} to {now}");
+            last = now;
+        }
+        assert!(w.at[0] > 60.0 && last > 214.0, "{:?}, {last} m", w.at);
+    }
+
     #[test]
     fn whoever_gets_on_beside_a_wall_goes_up_along_it() {
         let mut w = Walker::new([0.0, 10.5], 0.0);

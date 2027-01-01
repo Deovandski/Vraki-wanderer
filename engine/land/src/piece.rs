@@ -1,6 +1,6 @@
 //! One square of the land.
 
-use crate::relief::Relief;
+use crate::relief::{Cell, Relief};
 use crate::site::Seat;
 use crate::stops::{Board, Built, TRODDEN, trodden};
 use crate::ways::{Near, gap};
@@ -81,7 +81,7 @@ struct Around<'a> {
     built: Vec<&'a Built>,
     first: (i64, i64),
     across: i64,
-    cells: Vec<[f64; 3]>,
+    cells: Vec<Cell>,
 }
 
 impl Around<'_> {
@@ -153,7 +153,7 @@ impl Land {
         let across = last.0 - first.0 + 1;
         let cells = (first.1..=last.1)
             .flat_map(|y| (first.0..=last.0).map(move |x| (x, y)))
-            .map(|c| Relief::cell(scenery, c))
+            .map(|c| self.relief.cell(scenery, c))
             .collect();
         let near = Around {
             seats: self.about(middle, HALF).collect(),
@@ -189,7 +189,8 @@ impl Land {
                 heights.push(self.raised(&near, cuts, at) as f32);
             }
         }
-        let kinds = self.kinds(scenery, &near, from);
+        let mut kinds = self.kinds(scenery, &near, from);
+        bare(&mut kinds, &heights);
         let mut piece = Piece {
             key,
             heights,
@@ -205,14 +206,18 @@ impl Land {
     }
 
     fn raised(&self, near: &Around, [grades, rivers]: &[Near; 2], at: Spot) -> f64 {
+        let high = self.levelled(self.unbuilt(near, rivers, at), grades, at);
+        near.built.iter().fold(high, |high, b| b.levels(at, high))
+    }
+
+    /// How high it would be without any road.
+    fn unbuilt(&self, near: &Around, rivers: &Near, at: Spot) -> f64 {
         let natural = self.relief.high(at, |(x, y)| {
             near.cells[((y - near.first.1) * near.across + x - near.first.0) as usize]
         });
         let seat = nearest(&near.seats, at);
         let high = seat.map_or(natural, |s| s.level_with(at, natural, &self.relief));
-        let high = self.valley(high, rivers, at);
-        let high = self.levelled(high, grades, at);
-        near.built.iter().fold(high, |high, b| b.levels(at, high))
+        self.valley(high, rivers, at)
     }
 
     fn kinds(&self, scenery: &Scenery, near: &Around, from: Spot) -> Vec<Kind> {
@@ -261,7 +266,7 @@ impl Land {
                 let there = [from[0] + x, from[1] + z];
                 let (ways, [rivers, grades], built) = &built[j / BLOCK * blocks + i / BLOCK];
                 let k = self.watered(k, rivers, there);
-                let k = self.heaped(k, grades, there);
+                let k = self.heaped(k, grades, there, || self.unbuilt(near, rivers, there));
                 let k = built.iter().fold(k, |k, b| trodden(b, there, k));
                 kinds.push(self.paved(k, ways, there).0);
             }
@@ -309,6 +314,44 @@ impl Land {
             }
         }
         all
+    }
+}
+
+/// Nothing grows on a slope that is too steep, and nobody climbs it: it is bare rock. A river falls down there.
+fn bare(kinds: &mut [Kind], heights: &[f32]) {
+    /// How many metres it rises in one.
+    const STEEP: f64 = 1.3;
+    let across = GRID + 1;
+    // How steep it is at every corner of the grid, as far as this piece knows.
+    let slope = |n: usize| {
+        let (i, j) = (n % across, n / across);
+        let rise = |a: usize, b: usize, apart: usize| {
+            f64::from(heights[b] - heights[a]) / apart as f64 * GRID as f64 / PIECE
+        };
+        let round = |k: usize| (k.saturating_sub(1), (k + 1).min(GRID));
+        let ((w, e), (u, d)) = (round(i), round(j));
+        rise(j * across + w, j * across + e, e - w).hypot(rise(
+            u * across + i,
+            d * across + i,
+            d - u,
+        ))
+    };
+    let slopes: Vec<f64> = (0..across * across).map(slope).collect();
+    if slopes.iter().all(|s| *s < STEEP) {
+        return;
+    }
+    for (n, k) in kinds.iter_mut().enumerate() {
+        let on = [n % KINDS, n / KINDS].map(|v| (v as f64 + 0.5) * GRID as f64 / KINDS as f64);
+        let [i, j] = on.map(|v| v as usize);
+        let [u, v] = [on[0] - i as f64, on[1] - j as f64];
+        let row = |j: usize| {
+            let (a, b) = (slopes[j * across + i], slopes[j * across + i + 1]);
+            a + (b - a) * u
+        };
+        let steep = row(j) + (row(j + 1) - row(j)) * v;
+        if steep > STEEP && k.country() && !k.wet() {
+            *k = Kind::Cliff;
+        }
     }
 }
 

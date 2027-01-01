@@ -272,9 +272,9 @@ In one of those pictures two guards stand before the pipe. They do here, at ever
 
 ## OutBalls and InBalls
 
-Flatland's two famous bathhouses stand side by side, because the Atlas has one spot for both (`town/src/baths.rs`). OutBalls has "the biggest hot spring", InBalls the smaller one (City.md). One goes in under the banner and wades into the water, in every season. The screens, the houses and the banners are this engine's, and so is the way that leads there: the map has the spot on a cliff, which the findings page says too. The table with ball-shaped soap is there because of the children who renamed the banner.
+Flatland's two famous bathhouses face each other, each on the Atlas's own spot for it, with a lane from gate to gate (`town/src/baths.rs`). OutBalls has "the biggest hot spring", InBalls the smaller one (City.md). One goes in under the banner and wades into the water, in every season. The screens, the houses and the banners are this engine's, and so is the way that leads there: where the map has a spot on a cliff, the findings page says so too. The table with ball-shaped soap is there because of the children who renamed the banner.
 
-![OutBalls from its gate and by its hot spring, by day and at night, and both from above](pictures/baths.png)
+![OutBalls from its gate and by its hot spring, by day and at night, and both from above, when they still stood side by side](pictures/baths.png)
 
 ## The Finger Cake Factory and the 300kg Club
 

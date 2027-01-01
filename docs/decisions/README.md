@@ -30,3 +30,5 @@ One file for each choice that shapes the engine: what was asked, what was weighe
 | [24](24-a-town-is-built-level-and-then-lifted.md) | A town is built level and then lifted | Claude |
 | [25](25-the-heights-are-the-atlass.md) | The heights of the land are the Atlas's | Deovandski |
 | [26](26-one-cliff-between-the-halves-of-waterfall.md) | One cliff between the two halves of Waterfall | Deovandski |
+| [27](27-three-levels-and-a-watch.md) | Three levels, a first guess and a watch | Deovandski |
+| [28](28-finer-pictures-are-extras.md) | Five extras make the picture finer, for everybody whose device can | Deovandski |

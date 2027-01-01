@@ -385,7 +385,7 @@ html[dir="rtl"] .walk-frames { margin-inline: 0 auto; }
 /* On a trip the small map is larger, and the lines begin under it. */
 .stage[data-upright][data-trip]:not([data-strip]) .walk-debug { inset-block-start: calc(var(--above) + var(--map-high) + 24px); }
 .stage[data-upright][data-trip]:not([data-strip]) .walk-debug > div + div { margin-top: 0; }
-.stage[data-strip] .walk-debug { inset: calc(var(--above) - 92px) 8px auto; height: 88px; display: grid; grid-template-columns: minmax(0, 1fr) 128px; grid-template-rows: auto auto; column-gap: 8px; align-content: center; font-size: 9.5px; }
+.stage[data-strip] .walk-debug { inset: calc(var(--above) - 92px) 8px auto; height: 88px; display: grid; grid-template-columns: minmax(0, 1fr) 128px; grid-template-rows: auto auto; gap: 0 8px; align-content: center; font-size: 9.5px; }
 .stage[data-strip] .walk-debug > div { max-width: none; font-size: 1em; text-align: left; }
 .stage[data-strip] .walk-debug > div + div { display: contents; }
 .stage[data-strip] .walk-debug .walk-frames { grid-area: 1 / 2 / 3 / 3; align-self: center; margin: 0; opacity: 1; }

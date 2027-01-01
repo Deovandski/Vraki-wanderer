@@ -3,7 +3,7 @@
 // with pretended devices.
 //
 // How it decides, after the performance monitors of drei and of the three.js forum (the links are in
-// docs/decisions/26-three-levels-and-a-watch.md):
+// docs/decisions/27-three-levels-and-a-watch.md):
 // - It looks at windows of 60 pictures, and at the one of each that three of four are faster than. So a single hitch
 //   changes nothing.
 // - For a few seconds after one arrives somewhere, or after a change, it doesn't look: the town and the land come onto the

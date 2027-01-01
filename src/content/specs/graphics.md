@@ -22,7 +22,7 @@ why:
   - { what: "Settings, and a level that is found", because: "Deovandski, 2027-01-01: “propose a cluster of settings that allows the user to change, such as drawing distance, resolution, etc. And develop an auto-detection algorithm that has a low, medium, high range.”" }
   - { what: "The walk measures itself", because: "A browser tells little about its device, and some tell nothing. How long a picture takes is always true." }
   - { what: "The same pixel art on every level", because: "It is the look, not a way to save work. Whoever wants a sharper picture can choose it." }
-decisions: [26]
+decisions: [27]
 see: { page: "walk/", name: "The walk, with Graphics in its menu" }
 ---
 

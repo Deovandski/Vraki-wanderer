@@ -597,7 +597,7 @@ The kept spots stay in the browser. "Copy the spots for the Atlas" gives them as
 
 ## How much work a picture is
 
-The menu of the walk has a Graphics window: a level, what the level sets, the resolution and a frame rate limit ([decision 26](decisions/26-three-levels-and-a-watch.md)). `Wanderer::graphics` takes the numbers, and `look::Quality` in the `Camera` carries those that a painter needs: the lines of the picture, how much farther than usual things keep their full shape, and how many spots a dot takes the mean of. Both painters go by it.
+The menu of the walk has a Graphics window: a level, what the level sets, the resolution and a frame rate limit ([decision 27](decisions/27-three-levels-and-a-watch.md)). `Wanderer::graphics` takes the numbers, and `look::Quality` in the `Camera` carries those that a painter needs: the lines of the picture, how much farther than usual things keep their full shape, and how many spots a dot takes the mean of. Both painters go by it.
 
 - **The choices and the three levels** are in `src/scripts/walk/levels.ts`, once. The window (`src/components/WalkGraphics.astro`) is made from the same list.
 - **The level that a device gets** is a first guess by its graphics card, memory and processor, and then what `watch.ts` measures while somebody walks. The line "graphics" on the debug screen says both.

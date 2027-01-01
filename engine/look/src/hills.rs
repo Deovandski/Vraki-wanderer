@@ -1,4 +1,4 @@
-//! The hills inside a town. Everything in a [`crate::Scene`] is made as if its ground were level, and lifted afterwards,
+//! The hills inside a town, and the high ground over Waterfall's cliff. Everything in a [`crate::Scene`] is made as if its ground were level, and lifted afterwards,
 //! corner by corner, by how high the ground is there ([`town::Town::rise`]).
 
 use crate::Mesh;
@@ -8,7 +8,7 @@ use town::{HILL_STEP, Town};
 impl Mesh {
     /// Puts everything as high as the ground under it is.
     pub fn on_hills(&mut self, town: &Town) {
-        if town.hills.is_empty() {
+        if town.is_level() {
             return;
         }
         for v in &mut self.corners {
@@ -35,6 +35,10 @@ pub(crate) fn ground(town: &Town) -> Vec<Corner> {
                 corners.extend([a, b, c, b, d, c].map(|[x, y, z]| [x, y, z, shade]));
             }
         }
+    }
+    for (spots, high) in town.cliff.iter().flat_map(|c| c.tops()) {
+        let [a, b, c, d] = spots.map(|[x, z]| [x, high, z, light([0.0; 2], 1.0)]);
+        corners.extend([a, b, d, b, c, d]);
     }
     corners
 }

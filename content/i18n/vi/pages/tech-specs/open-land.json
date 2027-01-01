@@ -59,6 +59,10 @@
   "en": "A Shared Wagon waits before the gates and at the circles, and a Shared Boat lies at the docks. One picks a place, and the ride goes there by itself over roads and water. The roads, the days and the fares are the Atlas’s. A seat costs pearls, and you walk as Deovandski, whose purse never gets empty.",
   "t": "Xe ngựa chung đợi trước các cổng và ở các vòng tròn, còn thuyền chung đậu ở bến. Người chơi chọn một nơi, và chuyến đi tự đến đó qua đường bộ và đường nước. Đường đi, số ngày và giá vé là của Atlas. Một chỗ ngồi tốn pearl, và bạn đi trong vai Deovandski, người có túi tiền không bao giờ cạn."
  },
+ "5fa3559e4743": {
+  "en": "The city of Waterfall lies on two heights, as on the Atlas: its upper half stands on top of a cliff of 215 metres, and its rivers fall down in the middle of the city.",
+  "t": "Thành phố Waterfall nằm ở hai độ cao, như trên Atlas: nửa trên đứng trên đỉnh một vách đá cao 215 mét, và các dòng sông đổ xuống ngay giữa thành phố."
+ },
  "6340f88472b4": {
   "en": "The next town is raised in the haze",
   "t": "Thành phố kế tiếp được dựng trong màn sương mờ"
@@ -126,6 +130,10 @@
  "de169f528b22": {
   "en": "A piece of land is 256 metres wide. Its place on the map alone decides how it looks, so the same hill is there on every visit.",
   "t": "Mỗi mảnh đất rộng 256 mét. Chỉ riêng vị trí của nó trên bản đồ quyết định hình dạng, nên lần nào ghé lại cũng gặp đúng ngọn đồi ấy."
+ },
+ "e0d3c9888d01": {
+  "en": "One cliff between the two halves of Waterfall",
+  "t": "Một vách đá duy nhất giữa hai nửa của Waterfall"
  },
  "e9d44e1b8ff1": {
   "en": "What stands on the road goes by the Atlas's circles",

@@ -59,6 +59,10 @@
   "en": "A Shared Wagon waits before the gates and at the circles, and a Shared Boat lies at the docks. One picks a place, and the ride goes there by itself over roads and water. The roads, the days and the fares are the Atlas’s. A seat costs pearls, and you walk as Deovandski, whose purse never gets empty.",
   "t": "Ein Sammelwagen wartet vor den Toren und an den Kreisen, und ein Sammelboot liegt an den Anlegestellen. Man sucht sich einen Ort aus, und die Fahrt geht von selbst über Straßen und Wasser dorthin. Die Straßen, die Tage und die Fahrpreise stammen aus dem Atlas. Ein Platz kostet Pearls, und du gehst als Deovandski, dessen Geldbeutel nie leer wird."
  },
+ "5fa3559e4743": {
+  "en": "The city of Waterfall lies on two heights, as on the Atlas: its upper half stands on top of a cliff of 215 metres, and its rivers fall down in the middle of the city.",
+  "t": "Die Stadt Waterfall liegt auf zwei Höhen, wie im Atlas: Ihre obere Hälfte steht auf einer 215 Meter hohen Klippe, und ihre Flüsse stürzen mitten in der Stadt hinab."
+ },
  "6340f88472b4": {
   "en": "The next town is raised in the haze",
   "t": "Die nächste Stadt entsteht im Dunst"
@@ -126,6 +130,10 @@
  "de169f528b22": {
   "en": "A piece of land is 256 metres wide. Its place on the map alone decides how it looks, so the same hill is there on every visit.",
   "t": "Ein Stück Land ist 256 Meter breit. Allein sein Platz auf der Karte bestimmt, wie es aussieht, deshalb ist derselbe Hügel bei jedem Besuch da."
+ },
+ "e0d3c9888d01": {
+  "en": "One cliff between the two halves of Waterfall",
+  "t": "Eine einzige Klippe zwischen den beiden Hälften von Waterfall"
  },
  "e9d44e1b8ff1": {
   "en": "What stands on the road goes by the Atlas's circles",

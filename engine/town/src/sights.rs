@@ -67,14 +67,17 @@ pub enum Sight {
     /// The frame at the lower end of the line.
     LineEnd,
     /// A piece of the cliff that Waterfall lies above and below.
-    Face {
-        /// Does one see it from far away? Not the piece behind the inn half way up.
-        far: bool,
-    },
+    Face,
     /// The same, with water that falls down in front of it.
-    Falls {
-        /// See [`Sight::Face`].
-        far: bool,
+    Falls,
+    /// Where it leaves the ground of the town, and goes on as a slope of the land.
+    CliffEnd,
+    /// The rock under the ledge half way up that cliff.
+    Buttress,
+    /// A piece of the cables of its elevators, which goes up by so many centimetres.
+    Cable {
+        /// See [`Sight::Cable`].
+        up: i16,
     },
     /// Where that water goes over the edge.
     Spray,
@@ -279,8 +282,9 @@ impl Sight {
             Sight::BarStand => "a stand of the Delta Bar",
             Sight::Spur | Sight::Porch => "a spur of the mountain",
             Sight::LineEnd => "the end of the Sorefaries Line",
-            Sight::Face { .. } => "the great cliff",
-            Sight::Falls { .. } | Sight::Spray => "the Rainy Waterfalls",
+            Sight::Face | Sight::Buttress | Sight::CliffEnd => "the great cliff",
+            Sight::Cable { .. } => "the cables of an elevator",
+            Sight::Falls | Sight::Spray => "the Rainy Waterfalls",
             Sight::Cloud => "a cloud",
             Sight::Fence => "a fence",
             Sight::Vines => "Rakuja vines",
@@ -390,8 +394,11 @@ impl Sight {
                 | Sight::HallRoof
                 | Sight::HallSide
                 | Sight::Porch
-                | Sight::Face { .. }
-                | Sight::Falls { .. }
+                | Sight::Face
+                | Sight::Falls
+                | Sight::Buttress
+                | Sight::CliffEnd
+                | Sight::Cable { .. }
                 | Sight::LineEnd
                 | Sight::Fence
                 | Sight::Vines
@@ -440,7 +447,8 @@ impl Sight {
         )
     }
 
-    /// Does something rise from it that moves: smoke, steam, water or a flame?
+    /// Does something rise from it that moves: smoke, steam, water or a flame? A cable is painted with these, because a
+    /// Big Winga flies under it, and can't fly under anything that stands still.
     pub fn moves(self) -> bool {
         matches!(
             self,
@@ -448,10 +456,11 @@ impl Sight {
                 | Sight::Geyser
                 | Sight::SkinPeeler
                 | Sight::Campfire
-                | Sight::Face { .. }
-                | Sight::Falls { .. }
+                | Sight::Face
+                | Sight::Falls
                 | Sight::Spray
                 | Sight::Cloud
+                | Sight::Cable { .. }
                 | Sight::Outfall
                 | Sight::Spring
                 | Sight::Smokestack

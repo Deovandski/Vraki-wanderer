@@ -126,7 +126,7 @@ impl Land {
             let about: Vec<&Seat> = self.about(at, 0.0).collect();
             // Right beside a town it is as high as the town's own water.
             if let Some(town) = about.iter().find(|s| s.off(at) <= BESIDE) {
-                return Some((river.far[k], town.level));
+                return Some((river.far[k], town.high(at)));
             }
             let known = self.relief.water(scenery, at).is_some();
             (known || k == 0 || k == last).then(|| (river.far[k], self.unpaved(scenery, at)))

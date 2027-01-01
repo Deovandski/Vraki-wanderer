@@ -59,6 +59,10 @@
   "en": "A Shared Wagon waits before the gates and at the circles, and a Shared Boat lies at the docks. One picks a place, and the ride goes there by itself over roads and water. The roads, the days and the fares are the Atlas’s. A seat costs pearls, and you walk as Deovandski, whose purse never gets empty.",
   "t": "Kereta Tumpangan menunggu di depan gerbang dan di lingkaran, dan Perahu Tumpangan ada di dermaga. Orang memilih satu tempat, lalu perjalanan berlangsung sendiri ke sana lewat jalan dan air. Jalan, hari, dan ongkosnya berasal dari Atlas. Satu kursi berharga beberapa pearl, dan kamu berjalan sebagai Deovandski, yang kantongnya tidak pernah kosong."
  },
+ "5fa3559e4743": {
+  "en": "The city of Waterfall lies on two heights, as on the Atlas: its upper half stands on top of a cliff of 215 metres, and its rivers fall down in the middle of the city.",
+  "t": "Kota Waterfall berada di dua ketinggian, seperti di Atlas: paruh atasnya berdiri di puncak tebing setinggi 215 meter, dan sungai-sungainya terjun di tengah kota."
+ },
  "6340f88472b4": {
   "en": "The next town is raised in the haze",
   "t": "Kota berikutnya didirikan di balik kabut tipis"
@@ -126,6 +130,10 @@
  "de169f528b22": {
   "en": "A piece of land is 256 metres wide. Its place on the map alone decides how it looks, so the same hill is there on every visit.",
   "t": "Sepotong daratan lebarnya 256 meter. Hanya letaknya di peta yang menentukan rupanya, jadi bukit yang sama selalu ada di sana pada setiap kunjungan."
+ },
+ "e0d3c9888d01": {
+  "en": "One cliff between the two halves of Waterfall",
+  "t": "Satu tebing di antara kedua paruh Waterfall"
  },
  "e9d44e1b8ff1": {
   "en": "What stands on the road goes by the Atlas's circles",

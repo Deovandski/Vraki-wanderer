@@ -107,6 +107,8 @@ pub struct Shape {
     pub closed: bool,
     /// Metres, on a line.
     pub width: Option<f64>,
+    /// How many metres a level of a town lies over the lowest one.
+    pub height: Option<f64>,
     /// What a road is made of, when the Atlas says.
     pub surface: Option<Surface>,
     /// What a field grows, when the Atlas says.

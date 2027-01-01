@@ -377,13 +377,79 @@ fn one_climbs_the_cliff_walk_past_the_inn() {
             assert!((p.hours * 60.0 - minutes / 2.0).abs() < 0.01, "{p:?}");
         }
     }
-    // Around its ledge there is nothing to stand on, and nobody comes with a boat.
-    assert_eq!(town.ground.at(inn.at[0], inn.at[1] + 80.0), Kind::Air);
-    assert!(
-        town.passages
-            .iter()
-            .all(|p| p.kind != "ferry" || far(p.at, inn.at) > 300.0)
-    );
+    // Its ledge ends in the air, nobody comes there with a boat, and no boat goes over the falls.
+    assert!(!town.ground.at(inn.at[0], inn.at[1] + 28.0).walkable());
+    let ledge = town.cliff.as_ref().unwrap().half();
+    for p in town.passages.iter().filter(|p| p.kind.starts_with("ferry")) {
+        assert_eq!(town.rise(p.at), town.rise(p.to.0), "{p:?}");
+        assert!(town.rise(p.at) != ledge, "{p:?}");
+    }
+}
+
+/// "10,764 steps of 20 cm each, from the lower city to the upper one" are 2,153 metres, and the walk is a tenth as high as
+/// the Atlas. The Halfway Inn is half way up.
+#[test]
+fn the_upper_city_lies_on_top_of_its_cliff() {
+    let town = town("waterfall");
+    let cliff = town.cliff.as_ref().unwrap();
+    assert!((cliff.high - 215.3).abs() < 1e-3);
+    for (id, high) in [
+        ("waterfall-elevator-guild", cliff.high),
+        ("waterfall-above-the-clouds-hotel", cliff.high),
+        ("waterfall-finger-cake-factory", cliff.high),
+        ("waterfall-halfway-inn", cliff.half()),
+        ("waterfall-drunk-step-bar", 0.0),
+        ("waterfall-longing-for-sun-hotel", 0.0),
+    ] {
+        let spot = town.spots.iter().find(|s| s.id == id).unwrap();
+        assert_eq!(town.rise(spot.at), high, "{id}");
+    }
+    // Every house stands on one height, with all of its corners.
+    for t in town
+        .things
+        .iter()
+        .filter(|t| matches!(t.stand, Stand::Building(_)))
+    {
+        let (s, c) = t.turn.sin_cos();
+        for (u, v) in [(-0.5, -0.5), (0.5, -0.5), (0.5, 0.5), (-0.5, 0.5)] {
+            let (u, v) = (u * t.w, v * t.d);
+            let corner = [t.x + u * c - v * s, t.z + u * s + v * c];
+            assert_eq!(town.rise(corner), town.rise([t.x, t.z]), "{t:?}");
+        }
+    }
+    // Nobody walks over an edge: between two heights lies ground that one cannot stand on.
+    let g = &town.ground;
+    for n in 0..g.kinds.len() - g.w {
+        for m in [n + 1, n + g.w] {
+            let both = [n, m].map(|n| g.kinds[n].walkable());
+            let (p, q) = (g.spot(n), g.spot(m));
+            assert!(
+                both != [true, true] || p[0] > q[0] || town.rise(p) == town.rise(q),
+                "one falls from {p:?} to {q:?}"
+            );
+        }
+    }
+}
+
+/// The cables go from the one station to the other, and high over everybody's head.
+#[test]
+fn the_cables_of_the_elevators_go_up_to_the_upper_city() {
+    let town = town("waterfall");
+    let cables: Vec<(&Thing, f32)> = (sights(&town).into_iter())
+        .filter_map(|(s, t)| match s {
+            Sight::Cable { up } => Some((t, f32::from(up) / 100.0)),
+            _ => None,
+        })
+        .collect();
+    assert!(cables.len() > 8 * 20, "{}", cables.len());
+    for (t, up) in &cables {
+        assert!(t.high.min(t.high + up) > 12.0, "{t:?}");
+    }
+    let over = |t: &Thing| t.high + town.rise([t.x, t.z]);
+    let (low, high) = cables.iter().fold((f32::MAX, 0.0_f32), |m, c| {
+        (m.0.min(over(c.0)), m.1.max(over(c.0) + c.1))
+    });
+    assert!(low < 35.0 && high > 238.0, "from {low} to {high}");
 }
 
 /// Both rivers go over the edge above and come down in front of the wall below.
@@ -392,7 +458,7 @@ fn the_water_falls_where_the_map_has_it() {
     let town = town("waterfall");
     let falls: Vec<&Thing> = sights(&town)
         .into_iter()
-        .filter(|s| s.0 == Sight::Falls { far: true })
+        .filter(|s| s.0 == Sight::Falls)
         .map(|s| s.1)
         .collect();
     let rivers = 1 + falls.windows(2).filter(|t| t[1].x - t[0].x > 30.0).count();
@@ -403,7 +469,9 @@ fn the_water_falls_where_the_map_has_it() {
     );
     for t in &falls {
         assert!(town.ground.at(t.x, t.z + 14.0).wet(), "{t:?} falls on land");
-        assert_eq!(town.ground.at(t.x, t.z - 14.0), Kind::Air, "{t:?}");
+        let (above, below) = ([t.x, t.z - 10.0], [t.x, t.z + 10.0]);
+        assert!(town.ground.at(above[0], above[1]).wet(), "{t:?} is dry");
+        assert!(town.rise(above) - town.rise(below) > 215.0, "{t:?}");
     }
     // The walk begins in the city, and not on the ledge of the inn.
     assert!(town.start.0[1] > falls[0].z);

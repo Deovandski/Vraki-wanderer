@@ -1,7 +1,7 @@
 //! Waterfall's cliff, the water that falls down in front of it, and the clouds that it makes.
 
 use crate::{Layer, Mesh, mesh::Own, sights::Stuff};
-use town::{CLIFF_PIECE, Thing};
+use town::{CLIFF_PIECE, Cliff, Thing};
 
 /// How many metres of rock or of water one repeat of a texture shows.
 const ROCK: f32 = 21.0;
@@ -30,6 +30,78 @@ fn joint(t: &Thing, along: f32, out: f32) -> [f32; 2] {
 }
 
 impl Mesh {
+    /// The rock under the ledge half way up: rough, and narrower the higher it gets.
+    pub(crate) fn buttress(&mut self, t: &Thing) {
+        const SIDES: i32 = Cliff::SIDES as i32;
+        const STEPS: [f32; 5] = [0.0, 0.2, 0.45, 0.75, 1.0];
+        let [x0, z0] = [t.x, t.z - t.d / 2.0];
+        let spot = |k: i32, j: usize| {
+            let up = STEPS[j] * t.high;
+            let narrow = 1.0 + (Cliff::NARROWER - 1.0) * STEPS[j];
+            let [half, deep] = [t.w / 2.0, t.d].map(|v| v * narrow);
+            // Its upper end is the edge of the ledge, and nothing of it lies under that.
+            let end = j + 1 == STEPS.len();
+            let rough = 1.01
+                + if end {
+                    0.0
+                } else {
+                    0.14 * own(k, j as i32 + 31)
+                };
+            let (s, c) = (std::f32::consts::PI * k as f32 / SIDES as f32).sin_cos();
+            // Back into the wall, so that no gap is left beside it.
+            let back = if k == 0 || k == SIDES { -8.0 } else { 0.0 };
+            let at = [x0 - c * half * rough, up, z0 + s * deep * rough + back];
+            (at, [k as f32 * 10.0 / ROCK, -up / ROCK])
+        };
+        for k in 0..SIDES {
+            for j in 0..STEPS.len() - 1 {
+                let shade = 0.74 + 0.26 * own(k + 191, j as i32 + 17);
+                let q = [(k, j), (k + 1, j), (k + 1, j + 1), (k, j + 1)].map(|(k, j)| spot(k, j));
+                self.quad(q, Layer::Crag, shade);
+            }
+        }
+    }
+
+    /// The side of the cliff where the ground of the town ends. In the land it is a slope, so here one would look into it
+    /// from both sides.
+    pub(crate) fn cliff_end(&mut self, t: &Thing) {
+        /// How far the slope goes to both sides, at most.
+        const SLOPE: f32 = 36.0;
+        // What lies on the high ground is lifted by all of its height.
+        let back = -Cliff::BACK - 0.05;
+        let sides = [
+            [
+                [-SLOPE, -t.high],
+                [back, -t.high],
+                [back, 0.0],
+                [-SLOPE, 0.0],
+            ],
+            [
+                [back + 0.1, 0.0],
+                [SLOPE, 0.0],
+                [SLOPE, 0.0],
+                [back + 0.1, t.high],
+            ],
+        ];
+        for side in sides {
+            let q = side.map(|[v, y]| ([t.x, y, t.z + v], [v / ROCK, -y / ROCK]));
+            self.quad(q, Layer::Crag, 0.8);
+        }
+    }
+
+    /// A piece of a cable.
+    pub(crate) fn cable(&mut self, t: &Thing, up: i16) {
+        let own = Own::of(t);
+        let [a, b] = [-t.w / 2.0, t.w / 2.0].map(|u| own.at(u, 0.0));
+        let ends = [t.high, t.high + f32::from(up) / 100.0];
+        self.beam(
+            [a[0], ends[0], a[1]],
+            [b[0], ends[1], b[1]],
+            t.d,
+            Layer::Bark,
+        );
+    }
+
     /// A piece of the wall, in columns and steps that go on in the next piece.
     pub(crate) fn cliff_face(&mut self, t: &Thing, light: f32) {
         const COLUMNS: i32 = 2;
@@ -88,7 +160,8 @@ impl Mesh {
 
     /// The wall as one sees it from so far away that nothing else shows any more: pale, but there. A cliff of two
     /// kilometres doesn't end where the haze hides a house.
-    pub(crate) fn far_face(&mut self, t: &Thing, falls: bool, eye: [f32; 2], far: f32) {
+    pub(crate) fn far_face(&mut self, t: &Thing, falls: bool, [x, up, z]: [f32; 3], far: f32) {
+        let eye = [x, z];
         let me = Own::of(t);
         let (from, away) = (me.at(0.0, 0.0), me.at(0.0, 1.0));
         let front =
@@ -103,7 +176,7 @@ impl Mesh {
         let spot = |u: f32, high: f32| {
             let p = me.at(u, 0.0);
             let [x, z] = [0, 1].map(|i| eye[i] + (p[i] - eye[i]) * near);
-            [x, high * near, z]
+            [x, up + (high - up) * near, z]
         };
         // Wide enough that nobody looks through between two that stand at an angle.
         let w = t.w / 2.0 + 5.0;
@@ -123,8 +196,10 @@ impl Mesh {
         ];
         self.quad(q, layer, 0.8 + 0.2 * own(number(t), 61));
         let n = number(t);
-        let [x, y, z] = spot(20.0 * own(n, 63) - 10.0, t.high * (0.78 + 0.1 * own(n, 65)));
+        let y = t.high * (0.78 + 0.1 * own(n, 65));
+        let [x, _, z] = spot(20.0 * own(n, 63) - 10.0, y);
         let wide = (70.0 + 50.0 * own(n, 67)) * near;
+        let y = up + (y - up) * near;
         // Just before the wall.
         let m = [(x, eye[0]), (z, eye[1])].map(|(v, e)| e + (v - e) * 0.985);
         self.hang(m, y, [wide, wide * 0.55], Layer::Sight(Stuff::Steam));
@@ -156,7 +231,7 @@ impl Mesh {
             ];
             let wide = 44.0 + 40.0 * own(n, k + 31);
             let high = wide * (0.1 + 0.08 * own(n, k + 41));
-            self.hang(m, 0.0, [wide, high], Layer::Sight(Stuff::Steam));
+            self.hang(m, t.high, [wide, high], Layer::Sight(Stuff::Steam));
         }
     }
 }

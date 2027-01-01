@@ -251,8 +251,7 @@ fn every_sound_is_heard_somewhere() {
     }
     for (id, what) in [("waterfall", "falls"), ("sweetlake", "stings")] {
         let town = files.raise(id).unwrap();
-        let near =
-            |t: &&town::Thing| matches!(t.stand, Stand::Nest | Stand::Sight(Sight::Falls { .. }));
+        let near = |t: &&town::Thing| matches!(t.stand, Stand::Nest | Stand::Sight(Sight::Falls));
         let at = town.things.iter().find(near).map(|t| [t.x, t.z]).unwrap();
         let heard = listen(&town, &standing(at), &NOON, 3.0);
         assert!(heard.contains_key(what), "{id}: {heard:?}");

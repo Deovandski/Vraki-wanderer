@@ -21,6 +21,8 @@ pub struct Heights {
     water: Vec<Vec<u8>>,
     lakes: Vec<f64>,
     cliffs: Vec<Vec<Point>>,
+    /// Areas that a reader has raised to the top of a cliff: [`Heights::lift`].
+    lifted: Vec<Vec<Point>>,
     places: BTreeMap<String, f64>,
     /// How many metres there are between a valley and a hilltop near a spot.
     hilly: Vec<Vec<i32>>,
@@ -147,12 +149,35 @@ impl From<Packed> for Heights {
             cliffs: p.cliffs,
             places: p.places,
             hilly: p.hilly.iter().map(|r| sums(r)).collect(),
+            lifted: vec![],
             broken: vec![],
             top: vec![],
         };
         heights.find_cliffs();
         heights
     }
+}
+
+/// How far inside of some rings a spot is: less than nothing outside of them.
+fn inside_by(rings: &[Vec<Point>], at: Point) -> f64 {
+    let mut inside = false;
+    let mut far = f64::INFINITY;
+    for ring in rings {
+        for (n, a) in ring.iter().enumerate() {
+            let b = ring[(n + 1) % ring.len()];
+            if (a[1] > at[1]) != (b[1] > at[1])
+                && at[0] < (b[0] - a[0]) * (at[1] - a[1]) / (b[1] - a[1]) + a[0]
+            {
+                inside = !inside;
+            }
+            let d = [b[0] - a[0], b[1] - a[1]];
+            let long = (d[0] * d[0] + d[1] * d[1]).max(1e-9);
+            let t = ((at[0] - a[0]) * d[0] + (at[1] - a[1]) * d[1]) / long;
+            let t = t.clamp(0.0, 1.0);
+            far = far.min((at[0] - a[0] - d[0] * t).hypot(at[1] - a[1] - d[1] * t));
+        }
+    }
+    if inside { far } else { -far }
 }
 
 impl Heights {
@@ -198,11 +223,29 @@ impl Heights {
             lakes: f.waters.iter().map(|w| w.level).collect(),
             cliffs: f.cliffs.into_iter().flat_map(|c| c.rings).collect(),
             places: f.places.into_iter().map(|p| (p.id, p.height)).collect(),
+            lifted: vec![],
             broken: vec![],
             top: vec![],
         };
         heights.find_cliffs();
         Ok(heights)
+    }
+
+    /// Raises whatever lies at the foot of a cliff inside of an area to its top, where the ground is so many metres high.
+    /// No lake changes.
+    pub fn lift(&mut self, area: Vec<Point>, high: f64) {
+        let ring = std::slice::from_ref(&area);
+        for j in 0..self.ground.len() {
+            for i in 0..self.ground[j].len() {
+                let at = [i, j].map(|n| n as f64 * self.step);
+                let low = !self.top[j][i] && !matches!(self.wet(i, j), Some(Wet::Level(_)));
+                if low && inside_by(ring, at) > 0.0 {
+                    self.ground[j][i] = high.round() as i32;
+                }
+            }
+        }
+        self.lifted.push(area);
+        self.find_cliffs();
     }
 
     /// The same for somebody who never dives: every spot in the sea or in a lake is as high as its surface, and not as
@@ -227,7 +270,7 @@ impl Heights {
             .map(|j| (0..wide).map(|i| top(i, j)).collect())
             .collect();
         let step = self.step;
-        for ring in &self.cliffs {
+        for ring in self.cliffs.iter().chain(&self.lifted) {
             for (n, a) in ring.iter().enumerate() {
                 let b = ring[(n + 1) % ring.len()];
                 let many = ((a[0] - b[0]).hypot(a[1] - b[1]) / step * 2.0).ceil() as usize;
@@ -250,24 +293,9 @@ impl Heights {
     /// How far on top of a cliff a spot is, in pixels of the map: less than nothing at its foot, and nowhere near one a
     /// lot.
     fn over(&self, at: Point) -> f64 {
-        let mut inside = false;
-        let mut far = f64::INFINITY;
-        for ring in &self.cliffs {
-            for (n, a) in ring.iter().enumerate() {
-                let b = ring[(n + 1) % ring.len()];
-                if (a[1] > at[1]) != (b[1] > at[1])
-                    && at[0] < (b[0] - a[0]) * (at[1] - a[1]) / (b[1] - a[1]) + a[0]
-                {
-                    inside = !inside;
-                }
-                let d = [b[0] - a[0], b[1] - a[1]];
-                let long = (d[0] * d[0] + d[1] * d[1]).max(1e-9);
-                let t = ((at[0] - a[0]) * d[0] + (at[1] - a[1]) * d[1]) / long;
-                let t = t.clamp(0.0, 1.0);
-                far = far.min((at[0] - a[0] - d[0] * t).hypot(at[1] - a[1] - d[1] * t));
-            }
-        }
-        if inside { far } else { -far }
+        let lifted = self.lifted.iter().map(std::slice::from_ref);
+        let lifted = lifted.map(|ring| inside_by(ring, at));
+        lifted.fold(inside_by(&self.cliffs, at), f64::max)
     }
 
     /// The square of the grid that a spot is in, and where in it.

@@ -1,7 +1,7 @@
 //! What is in the middle of the view? The debug screen asks.
 
 use crate::{Camera, Layer, TEXELS};
-use town::{Bay, Furniture, Gothic, Person, Stand, Thing, Town, V2, Way};
+use town::{Bay, Furniture, Gothic, Person, Sight, Stand, Thing, Town, V2, Way};
 
 /// What a ray met first.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -18,7 +18,7 @@ pub fn pick(town: &Town, camera: &Camera, [x, y]: [f32; 2], textures: &[u8]) -> 
     let mut best: Option<(f32, &Thing)> = None;
     let here = [ray.from[0], ray.from[2]];
     let own = town.room_around(ray.from);
-    let hilly = !town.hills.is_empty();
+    let hilly = !town.is_level();
     let here_things = match own {
         Some(room) => &town.rooms[room].things,
         None => &town.things,
@@ -256,6 +256,12 @@ impl Ray {
                 return self.within(&box_planes(t, [t.w / 2.0, t.d / 2.0], up));
             }
             Stand::Sprite(s) => return self.meets_picture(t, Layer::Sprite(s), camera, textures),
+            // Nobody means a cable who looks past it. Under a ledge and at its side is the same cliff.
+            Stand::Sight(Sight::Cable { .. } | Sight::Buttress | Sight::CliffEnd) => return None,
+            Stand::Sight(Sight::Cloud) => {
+                let up = [t.high, t.high + 8.0];
+                return self.within(&box_planes(t, [t.w / 2.0, t.d / 2.0], up));
+            }
             Stand::Building(b) if b.gothic.is_some() => {
                 let up = [0.0, t.high + Gothic::TOP + Gothic::BATTLEMENTS];
                 return self.within(&box_planes(t, [t.w / 2.0, t.d / 2.0], up));

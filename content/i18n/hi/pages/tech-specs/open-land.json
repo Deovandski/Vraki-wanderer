@@ -59,6 +59,10 @@
   "en": "A Shared Wagon waits before the gates and at the circles, and a Shared Boat lies at the docks. One picks a place, and the ride goes there by itself over roads and water. The roads, the days and the fares are the Atlas’s. A seat costs pearls, and you walk as Deovandski, whose purse never gets empty.",
   "t": "साझा गाड़ी फाटकों के सामने और घेरों पर इंतज़ार करती है, और साझा नाव घाटों पर रहती है। कोई जगह चुनिए, और सवारी सड़कों और पानी से होकर अपने आप वहाँ जाती है। सड़कें, दिन और किराए Atlas के हैं। एक सीट पर्ल में मिलती है, और आप Deovandski बनकर चलते हैं, जिनका बटुआ कभी ख़ाली नहीं होता।"
  },
+ "5fa3559e4743": {
+  "en": "The city of Waterfall lies on two heights, as on the Atlas: its upper half stands on top of a cliff of 215 metres, and its rivers fall down in the middle of the city.",
+  "t": "वॉटरफ़ॉल शहर दो ऊँचाइयों पर बसा है, जैसा Atlas में है: उसका ऊपरी आधा हिस्सा 215 मीटर ऊँची खड़ी चट्टान पर है, और उसकी नदियाँ शहर के बीच में नीचे गिरती हैं।"
+ },
  "6340f88472b4": {
   "en": "The next town is raised in the haze",
   "t": "अगला शहर धुंध में खड़ा होता है"
@@ -126,6 +130,10 @@
  "de169f528b22": {
   "en": "A piece of land is 256 metres wide. Its place on the map alone decides how it looks, so the same hill is there on every visit.",
   "t": "ज़मीन का एक टुकड़ा 256 मीटर चौड़ा है। वह कैसा दिखे, यह सिर्फ़ नक़्शे पर उसकी जगह तय करती है, इसलिए हर बार वही पहाड़ी वहीं मिलती है।"
+ },
+ "e0d3c9888d01": {
+  "en": "One cliff between the two halves of Waterfall",
+  "t": "वॉटरफ़ॉल के दोनों हिस्सों के बीच एक ही खड़ी चट्टान"
  },
  "e9d44e1b8ff1": {
   "en": "What stands on the road goes by the Atlas's circles",

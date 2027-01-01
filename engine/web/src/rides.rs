@@ -175,11 +175,15 @@ impl Wanderer {
         let Some(seat) = land.seat(&here) else {
             return vec![];
         };
-        // At a dock a boat lies on its town's own water.
+        // At a dock a boat lies on its town's own water, which is as high as the ground there.
         let high = |at: Spot| {
-            let scene = self.scene.as_ref().filter(|_| seat.off(at) > 0.0);
+            let own = seat.own(at);
+            let scene = self.scene.as_ref();
+            if seat.off(at) <= 0.0 {
+                return scene.map_or(0.0, |s| s.town.rise(own.map(|v| v as f32)).into());
+            }
             let field = scene.and_then(|s| self.open_country(s).field);
-            field.map_or(0.0, |f| f.height(seat.own(at)))
+            field.map_or(0.0, |f| f.height(own))
         };
         let boat = |(_, at, way): &(Station, Spot, Spot)| Coach {
             at: [seat.own(*at)[0], high(*at), seat.own(*at)[1]].map(|v| v as f32),

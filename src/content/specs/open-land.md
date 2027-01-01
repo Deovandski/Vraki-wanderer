@@ -20,13 +20,15 @@ why:
   - { what: "An open world", because: "Deovandski, 2026-12-30: “make this truly open world and we allow people to travel between places”." }
   - { what: "Made piece by piece, and not stored", because: "One large file of the land would be tens of megabytes. A piece takes about a thousandth of a second, so it can be made when somebody comes near and forgotten afterwards." }
   - { what: "Much smaller than in the novels", because: "Deovandski chose the scale of Sanbi’s streets for the land. From Forway to Sanbi it is two hours on foot. The clock still counts the days of the Atlas." }
-decisions: [6, 7, 16, 17, 18, 20, 22, 25]
+decisions: [6, 7, 16, 17, 18, 20, 22, 25, 26]
 see: { page: "walk/#fork-point", name: "Fork-point, with a road out of town" }
 ---
 
 A piece of land is 256 metres wide. Its place on the map alone decides how it looks, so the same hill is there on every visit.
 
 How high the land is comes from the Atlas, with its lakes and its cliffs. The walk has it a tenth as high, so a mountain of 6 kilometres is 600 metres here. Hills too small for the Atlas are this engine’s own.
+
+The city of Waterfall lies on two heights, as on the Atlas: its upper half stands on top of a cliff of 215 metres, and its rivers fall down in the middle of the city.
 
 The Atlas says which places a road joins, and not where it runs. So the build looks for the easiest way over the Atlas’s own ground, around lakes and mountains, and puts a bridge where a road still comes to water. At each circle of the world map stand a signpost and a campfire.
 

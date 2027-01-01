@@ -59,6 +59,10 @@
   "en": "A Shared Wagon waits before the gates and at the circles, and a Shared Boat lies at the docks. One picks a place, and the ride goes there by itself over roads and water. The roads, the days and the fares are the Atlas’s. A seat costs pearls, and you walk as Deovandski, whose purse never gets empty.",
   "t": "Un Carro Condiviso aspetta davanti alle porte e ai cerchi, e una Barca Condivisa sta ai moli. Si sceglie un luogo, e il viaggio ci va da solo, per strade e per acqua. Le strade, i giorni e le tariffe sono quelli dell'Atlas. Un posto costa dei pearls, e cammini nei panni di Deovandski, la cui borsa non si svuota mai."
  },
+ "5fa3559e4743": {
+  "en": "The city of Waterfall lies on two heights, as on the Atlas: its upper half stands on top of a cliff of 215 metres, and its rivers fall down in the middle of the city.",
+  "t": "La città di Waterfall sta su due altezze, come nell’Atlas: la sua metà superiore sorge in cima a una scogliera di 215 metri, e i suoi fiumi cadono nel mezzo della città."
+ },
  "6340f88472b4": {
   "en": "The next town is raised in the haze",
   "t": "La prossima città viene innalzata nella foschia"
@@ -126,6 +130,10 @@
  "de169f528b22": {
   "en": "A piece of land is 256 metres wide. Its place on the map alone decides how it looks, so the same hill is there on every visit.",
   "t": "Un pezzo di campagna è largo 256 metri. Il suo aspetto dipende solo dal suo posto sulla mappa, così la stessa collina è lì a ogni visita."
+ },
+ "e0d3c9888d01": {
+  "en": "One cliff between the two halves of Waterfall",
+  "t": "Una sola scogliera tra le due metà di Waterfall"
  },
  "e9d44e1b8ff1": {
   "en": "What stands on the road goes by the Atlas's circles",

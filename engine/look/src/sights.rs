@@ -204,7 +204,7 @@ impl Stuff {
 }
 
 /// How far from the eye something still rises.
-const FAR: f32 = 420.0;
+pub(crate) const FAR: f32 = 420.0;
 
 /// Something between 0 and 1 that belongs to a spot.
 fn own_time(t: &Thing) -> f32 {
@@ -244,9 +244,11 @@ impl Mesh {
             Sight::Spur => self.spur(t),
             Sight::Porch => self.porch(t, [t.w / 2.0, t.d / 2.0], 0.0, t.high),
             Sight::LineEnd => self.line_end(t),
-            Sight::Face { .. } => self.cliff_face(t, 1.0),
-            Sight::Falls { .. } => self.cliff_face(t, 0.6),
-            Sight::Spray | Sight::Cloud => {}
+            Sight::Face => self.cliff_face(t, 1.0),
+            Sight::Falls => self.cliff_face(t, 0.6),
+            Sight::Buttress => self.buttress(t),
+            Sight::CliffEnd => self.cliff_end(t),
+            Sight::Spray | Sight::Cloud | Sight::Cable { .. } => {}
             Sight::Fence => self.fence(t),
             Sight::Vines => self.vines(t),
             Sight::Slope { n } => self.slope(t, n),
@@ -329,6 +331,7 @@ impl Mesh {
         &mut self,
         sights: impl IntoIterator<Item = &'a Thing>,
         eye: [f32; 2],
+        far: f32,
         wind: [f32; 2],
         seconds: f64,
     ) {
@@ -336,7 +339,13 @@ impl Mesh {
             let Stand::Sight(sight) = t.stand else {
                 continue;
             };
-            if (t.x - eye[0]).hypot(t.z - eye[1]) > FAR {
+            // A great cliff one sees as far as anything.
+            let great = matches!(
+                sight,
+                Sight::Face | Sight::Falls | Sight::Cloud | Sight::Cable { .. }
+            );
+            let far = if great { far.max(FAR) } else { FAR };
+            if (t.x - eye[0]).hypot(t.z - eye[1]) > far {
                 continue;
             }
             let m = [t.x, t.z];
@@ -376,8 +385,8 @@ impl Mesh {
                     }
                     self.puffs(t, m, [t.high * 0.8, 30.0], 3.6, wind, seconds);
                 }
-                Sight::Face { .. } => self.high_clouds(t, seconds),
-                Sight::Falls { .. } => {
+                Sight::Face => self.high_clouds(t, seconds),
+                Sight::Falls => {
                     self.falling_water(t, seconds);
                     self.high_clouds(t, seconds);
                     let foot = Own::of(t).at(0.0, 9.0);
@@ -394,6 +403,7 @@ impl Mesh {
                 }
                 Sight::Spray => self.puffs(t, m, [0.0, 15.0], 4.5, wind, seconds),
                 Sight::Cloud => self.low_cloud(t, seconds),
+                Sight::Cable { up } => self.cable(t, up),
                 Sight::Outfall => self.slurry(t, seconds),
                 Sight::Spring => {
                     for n in 0..3u8 {
@@ -413,13 +423,13 @@ impl Mesh {
     pub fn beyond<'a>(
         &mut self,
         sights: impl IntoIterator<Item = &'a Thing>,
-        eye: [f32; 2],
+        eye: [f32; 3],
         far: f32,
     ) {
         for t in sights {
             match t.stand {
-                Stand::Sight(Sight::Face { far: true }) => self.far_face(t, false, eye, far),
-                Stand::Sight(Sight::Falls { far: true }) => self.far_face(t, true, eye, far),
+                Stand::Sight(Sight::Face) => self.far_face(t, false, eye, far),
+                Stand::Sight(Sight::Falls) => self.far_face(t, true, eye, far),
                 _ => {}
             }
         }
@@ -946,12 +956,12 @@ mod tests {
         let t = geyser();
         for n in 0..200 {
             let mut m = Mesh::default();
-            m.rising([&t], [0.0; 2], [2.0, -1.0], f64::from(n) * 0.37);
+            m.rising([&t], [0.0; 2], FAR, [2.0, -1.0], f64::from(n) * 0.37);
             assert!(m.triangles() >= 18);
             assert!(m.corners.iter().all(|c| c.at[1] >= 0.0));
         }
         let mut m = Mesh::default();
-        m.rising([&t], [5000.0, 0.0], [0.0; 2], 3.0);
+        m.rising([&t], [5000.0, 0.0], FAR, [0.0; 2], 3.0);
         assert_eq!(m.triangles(), 0);
     }
 }

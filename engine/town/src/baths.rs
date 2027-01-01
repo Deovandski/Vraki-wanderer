@@ -34,7 +34,7 @@ const INBALLS: Court = Court {
 };
 /// How far a court reaches around its middle.
 const ROUND: f32 = 26.5;
-/// Where their screens begin, on the side of the street, and where their houses do.
+/// Where their screens begin, on the side of the gate, and where their houses do.
 const FRONT: f32 = -16.0;
 const BACK: f32 = 11.5;
 /// How wide a gate is.

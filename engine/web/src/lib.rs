@@ -11,8 +11,9 @@ mod rides;
 mod trip;
 
 use atlas::{
-    Calendar, Climate, Creatures, Faces, Folk, Ground, Houses, Listed, Looks, Model, Roster, Rows,
-    Scenery, Season, Seasons, Shops, Sides, Sky, Sort, Things, Turn, View, Weather, Weathers, Wind,
+    Calendar, Climate, Creatures, Faces, Folk, Ground, Homes, Houses, Listed, Looks, Model, Roster,
+    Rows, Scenery, Season, Seasons, Shops, Sides, Sky, Sort, Things, Turn, View, Weather, Weathers,
+    Wind,
 };
 use coming::Coming;
 use gl::GlPainter;
@@ -103,6 +104,8 @@ struct Heavens {
     names: HashMap<String, String>,
     sides: Sides,
     houses: Houses,
+    #[serde(default)]
+    homes: Homes,
     shops: Shops,
     /// What stands where, by the id of each view (`models/places/` of the Atlas).
     things: HashMap<String, Things>,
@@ -174,6 +177,7 @@ impl Wanderer {
                 names: std::mem::take(&mut heavens.names),
                 sides: std::mem::take(&mut heavens.sides),
                 houses: std::mem::take(&mut heavens.houses),
+                homes: std::mem::take(&mut heavens.homes),
                 shops: std::mem::take(&mut heavens.shops),
                 things: std::mem::take(&mut heavens.things),
                 rows: std::mem::take(&mut heavens.rows),

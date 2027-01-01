@@ -654,79 +654,6 @@ impl Mesh {
         self.wall(a, b, [0.0, high], mouth, [1.0, 1.0], 1.0);
     }
 
-    /// A bird on a stone, about to fly, in the colours of the Atlas's `sprites.ts`.
-    fn red_winga(&mut self, t: &Thing) {
-        const SIDES: usize = 8;
-        let own = Own::of(t);
-        let half = t.w / 2.0;
-        self.oblong(&own, [0.0; 2], [half, half], [0.0, 0.7], Layer::Stone, 2.0);
-        let (thin, foot) = (half * 0.66, 2.4);
-        self.oblong(&own, [0.0; 2], [thin, thin], [0.7, foot], Layer::Stone, 2.0);
-        let m = own.m;
-        let red = Layer::Sight(Stuff::RedCrust);
-        for u in [-0.35, 0.35] {
-            let leg = own.at(u, 0.0);
-            self.ring(leg, [0.12, 0.12], [foot, foot + 0.9], Layer::Hat, 0.5, 5);
-        }
-        let body = [
-            (0.35, 0.8),
-            (0.95, 1.5),
-            (1.05, 2.4),
-            (0.6, 3.4),
-            (0.42, 3.9),
-        ];
-        for pair in body.windows(2) {
-            let ((r0, y0), (r1, y1)) = (pair[0], pair[1]);
-            self.ring(m, [r0, r1], [foot + y0, foot + y1], Layer::Clay, 0.6, SIDES);
-        }
-        let head = own.at(0.0, -0.25);
-        let up = foot + 3.8;
-        self.ring(head, [0.42, 0.6], [up, up + 0.45], red, 0.4, SIDES);
-        self.ring(head, [0.6, 0.1], [up + 0.45, up + 1.1], red, 0.4, SIDES);
-        let beak = |u: f32, y: f32, v: f32| {
-            let p = own.at(u, v);
-            [p[0], y, p[1]]
-        };
-        self.beam(
-            beak(0.0, up + 0.45, -0.7),
-            beak(0.0, up + 0.25, -1.5),
-            0.3,
-            Layer::Sight(Stuff::YellowCrust),
-        );
-        // The wings go up and back, and the tail down behind it.
-        let wing = Layer::Sight(Stuff::RedWing);
-        for side in [-1.0, 1.0] {
-            let corner = |u: f32, y: f32, v: f32| {
-                let p = own.at(side * u, v);
-                [p[0], foot + y, p[1]]
-            };
-            self.quad(
-                [
-                    (corner(0.6, 1.3, 0.3), [0.0, 1.0]),
-                    (corner(4.4, 3.6, 1.5), [1.0, 1.0]),
-                    (corner(4.0, 6.6, 1.3), [1.0, 0.0]),
-                    (corner(0.5, 3.3, 0.1), [0.0, 0.0]),
-                ],
-                wing,
-                0.95,
-            );
-        }
-        let tail = |u: f32, y: f32, v: f32| {
-            let p = own.at(u, v);
-            [p[0], foot + y, p[1]]
-        };
-        self.quad(
-            [
-                (tail(-0.4, 1.6, 0.7), [0.0, 1.0]),
-                (tail(-1.1, 0.5, 2.6), [1.0, 1.0]),
-                (tail(1.1, 0.5, 2.6), [1.0, 0.0]),
-                (tail(0.4, 1.6, 0.7), [0.0, 0.0]),
-            ],
-            wing,
-            0.8,
-        );
-    }
-
     fn tent(&mut self, t: &Thing) {
         let own = Own::of(t);
         let (w, d) = (t.w / 2.0, t.d / 2.0);
@@ -778,7 +705,8 @@ impl Mesh {
     }
 
     /// Two towers of rope with an arm in each, a slide between them, and a frame under all that. The World Lore has a
-    /// drawing of such a one.
+    /// drawing of such a one. This one throws babies, so there are "spaces that fit babies, like an indent on the wood that
+    /// each fits a baby" (Deovandski, 2026-12-31, issue 118).
     fn ballista(&mut self, t: &Thing) {
         let own = Own::of(t);
         let at = |u: f32, y: f32, v: f32| {
@@ -797,10 +725,8 @@ impl Mesh {
         let front = -d * 0.45;
         let deck = high * 0.42;
         self.oblong(&own, [0.0, front], [1.0, 1.0], [0.5, deck], wood, 1.5);
-        // The slide leans: low where it is loaded, high where it aims.
-        let (low, tip) = (at(0.0, 0.9, d * 0.95), at(0.0, high * 0.72, -d * 1.1));
-        self.beam(low, tip, 0.75, wood);
-        for u in [-1.35, 1.35] {
+        self.slide(&own, [(d * 0.95, 0.75), (-d * 1.1, high * 0.72)]);
+        for u in [-1.5, 1.5] {
             let post = [deck - 0.3, high];
             self.oblong(&own, [u, front], [0.42, 0.5], post, dark, 1.2);
             let rope = [deck + 0.3, high - 0.4];
@@ -818,8 +744,161 @@ impl Mesh {
         let arm = high * 0.7;
         for side in [-1.0, 1.0] {
             let end = at(side * w * 1.25, arm, front + 1.6);
-            self.beam(at(side * 1.4, arm, front - 0.3), end, 0.3, dark);
+            self.beam(at(side * 1.55, arm, front - 0.3), end, 0.3, dark);
             self.beam(end, at(0.0, 2.0, d * 0.45), 0.07, Layer::Cloth);
+        }
+    }
+
+    /// The slide of the ballista, which leans: low where it is loaded, high where it aims. Two rows of dents lie in it, each
+    /// as long and as deep as a baby, with rounded ends. `ends` are how far back and how high its floor begins and ends.
+    fn slide(&mut self, own: &Own, ends: [(f32, f32); 2]) {
+        /// Half of its width, how thick it is, and how deep a dent is.
+        const HALF: f32 = 0.98;
+        const THICK: f32 = 0.55;
+        const DEEP: f32 = 0.3;
+        /// How long and how wide a dent is, and how far it is to the next.
+        const DENT: [f32; 2] = [0.78, 0.66];
+        const NEXT: f32 = 1.0;
+        /// How much of its length has dents: before that lies what pushes them.
+        const FROM: f32 = 0.9;
+        let [(v0, y0), (v1, y1)] = ends;
+        let long = (v1 - v0).hypot(y1 - y0);
+        let (along, up) = ((v1 - v0) / long, (y1 - y0) / long);
+        // Across it, along it and out of it.
+        let at = |u: f32, l: f32, h: f32| {
+            own.spot(u, y0 + up * l + along.abs() * h, v0 + along * l + up * h)
+        };
+        let mut board = |c: [[f32; 3]; 4], layer: Layer, shade: f32| {
+            let [w, l] = [(0, 1), (1, 2)].map(|(a, b): (usize, usize)| {
+                (0..3)
+                    .map(|i| (c[a][i] - c[b][i]).powi(2))
+                    .sum::<f32>()
+                    .sqrt()
+                    / 2.0
+            });
+            self.quad(
+                [
+                    (c[0], [0.0, l]),
+                    (c[1], [w, l]),
+                    (c[2], [w, 0.0]),
+                    (c[3], [0.0, 0.0]),
+                ],
+                layer,
+                shade,
+            );
+        };
+        let wood = Layer::Boards;
+        // Its sides, its ends and what one sees from below.
+        for u in [-HALF, HALF] {
+            board(
+                [
+                    at(u, 0.0, 0.0),
+                    at(u, long, 0.0),
+                    at(u, long, THICK),
+                    at(u, 0.0, THICK),
+                ],
+                wood,
+                0.8,
+            );
+        }
+        for l in [0.0, long] {
+            board(
+                [
+                    at(-HALF, l, 0.0),
+                    at(HALF, l, 0.0),
+                    at(HALF, l, THICK),
+                    at(-HALF, l, THICK),
+                ],
+                wood,
+                0.7,
+            );
+        }
+        board(
+            [
+                at(-HALF, 0.0, 0.0),
+                at(HALF, 0.0, 0.0),
+                at(HALF, long, 0.0),
+                at(-HALF, long, 0.0),
+            ],
+            wood,
+            0.6,
+        );
+        // The top, around the dents.
+        let count = ((long - FROM) / NEXT) as usize;
+        let mut top = |[u0, u1]: [f32; 2], [l0, l1]: [f32; 2]| {
+            board(
+                [
+                    at(u0, l0, THICK),
+                    at(u1, l0, THICK),
+                    at(u1, l1, THICK),
+                    at(u0, l1, THICK),
+                ],
+                wood,
+                1.0,
+            );
+        };
+        let [l, w] = DENT;
+        let rows = [-HALF / 2.0, HALF / 2.0];
+        top([-HALF, HALF], [0.0, FROM]);
+        top([-HALF, HALF], [FROM + count as f32 * NEXT, long]);
+        for [a, b] in [
+            [-HALF, rows[0] - w / 2.0],
+            [rows[0] + w / 2.0, rows[1] - w / 2.0],
+            [rows[1] + w / 2.0, HALF],
+        ] {
+            top([a, b], [FROM, FROM + count as f32 * NEXT]);
+        }
+        // Where each dent begins, and its middle across.
+        let dents: Vec<[f32; 2]> = (0..count)
+            .flat_map(|n| rows.map(|u| [u, FROM + (n as f32 + 0.5) * NEXT - l / 2.0]))
+            .collect();
+        for &[u, dent] in &dents {
+            let rest = (NEXT - l) / 2.0;
+            top([u - w / 2.0, u + w / 2.0], [dent - rest, dent]);
+            top([u - w / 2.0, u + w / 2.0], [dent + l, dent + l + rest]);
+        }
+        for [u, dent] in dents {
+            let half = [w / 2.0, l / 2.0];
+            self.dent(&at, [u, dent + l / 2.0], half, [THICK, THICK - DEEP]);
+        }
+    }
+
+    /// A round hollow: a rim of wood in the corners of its opening, a wall that gets narrower, and a floor.
+    fn dent(
+        &mut self,
+        at: &impl Fn(f32, f32, f32) -> [f32; 3],
+        [u, l]: [f32; 2],
+        [w, h]: [f32; 2],
+        [top, floor]: [f32; 2],
+    ) {
+        const SIDES: usize = 8;
+        let ring = |k: usize, part: f32, up: f32| {
+            let (s, c) = ((k as f32 + 0.5) / SIDES as f32 * TAU).sin_cos();
+            // A little squarer than an oval.
+            let wide = |v: f32| (v * 1.12).clamp(-1.0, 1.0) * part;
+            at(u + wide(c) * w, l + wide(s) * h, up)
+        };
+        let uv = |k: usize| [k as f32 * 0.25, 0.0];
+        for k in 0..SIDES {
+            let corner = {
+                let (s, c) = ((k as f32 + 0.5) / SIDES as f32 * TAU).sin_cos();
+                at(u + w * c.signum(), l + h * s.signum(), top)
+            };
+            if k % 2 == 0 {
+                let rim = [ring(k, 1.0, top), ring(k + 1, 1.0, top), corner, corner];
+                self.quad(rim.map(|p| (p, [0.2, 0.2])), Layer::Boards, 1.0);
+            }
+            let wall = [
+                (ring(k, 0.78, floor), [0.0, 0.3]),
+                (ring(k + 1, 0.78, floor), [0.25, 0.3]),
+                (ring(k + 1, 1.0, top), [0.25, 0.0]),
+                (ring(k, 1.0, top), [0.0, 0.0]),
+            ];
+            self.quad(wall, Layer::Boards, 0.72);
+        }
+        for k in [0, 2, 4] {
+            let q = [0, k + 1, k + 2, k + 3].map(|k| (ring(k, 0.78, floor), uv(k)));
+            self.quad(q, Layer::Boards, 0.52);
         }
     }
 

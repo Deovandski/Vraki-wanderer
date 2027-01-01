@@ -95,6 +95,10 @@
   "en": "The castles, the palace and the embassies are larger inside than a hole in a wall can show. Whoever opens one of their front doors stands behind it at once.",
   "t": "Bagian dalam kastil, istana, dan kedutaan lebih luas daripada yang bisa ditunjukkan lubang di dinding. Siapa pun yang membuka pintu depannya langsung berdiri di baliknya."
  },
+ "db16453a90aa": {
+  "en": "What stands in a home is a list of facts for each town or kingdom, in the format of the Atlas. The engine builds from that list, so new furniture needs no new code.",
+  "t": "Isi sebuah rumah tinggal adalah daftar fakta untuk setiap kota atau kerajaan, dalam format Atlas. Mesin membangun dari daftar itu, jadi perabot baru tidak memerlukan kode baru."
+ },
  "e0e48e8d67d0": {
   "en": "Which houses the Atlas names, how many floors each house has, and the inside views of the great buildings",
   "t": "Rumah mana yang diberi nama oleh Atlas, berapa lantai tiap rumah, dan tampilan dalam bangunan-bangunan besar"
@@ -110,6 +114,10 @@
  "f17772e6ab8b": {
   "en": "A real hole in the wall",
   "t": "Lubang sungguhan di dinding"
+ },
+ "f4813c8386b8": {
+  "en": "What the Atlas lacks is proposed in its own format",
+  "t": "Apa yang belum dimiliki Atlas diusulkan dalam formatnya sendiri"
  },
  "fb523cfbab2b": {
   "en": "The ground of the engine is flat, and that keeps both painters fast. Stairs lead there, and nobody sees the jump.",

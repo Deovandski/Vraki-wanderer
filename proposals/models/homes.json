@@ -1,0 +1,66 @@
+{
+ "format": 1,
+ "_about": [
+  "What is inside of a house that has no name: which rooms are on which floor, what stands in them, and who is at home. Vraki-Wanderer raises every home from this file, and a home that isn't told about here doesn't open.",
+  "A plan says which room is on which floor. The plan of a town comes before the one of its kingdom, and that before the one for everywhere. The kingdoms are those of houses.json.",
+  "How large a house is and how many floors it has is in houses.json. How things fit into a room is the reader's: it leaves out what has no room.",
+  "Everything here is an estimate until Deovandski rules on it, but for what says 'stated'."
+ ],
+ "woods": ["8a5a34", "7a4a2c", "9a6a3c", "6b4028"],
+ "cloths": ["8f2436", "3a5fa8", "5a7a4c", "a8443f", "7a4a7c", "b98a4a"],
+ "plans": [
+  {"id": "home", "walls": "cream", "only": "one-room", "ground": "kitchen", "over": "bedroom", "top": "attic", "say": "The kitchen and the parlor are behind the door, the bedrooms over them, and the attic under the roof of a house with three floors or more. A house with one floor has one room for all of it.", "basis": "proposed", "source": "Volume 3 has the bedrooms of a home upstairs. The rest is Claude's pick"},
+  {"id": "home-in-sanbi", "place": "sanbi", "walls": "white", "only": "one-room", "ground": "kitchen", "over": "bedroom", "top": "attic", "say": "The same with white walls.", "basis": "proposed", "source": "The walls of Sanbi Castle and of the houses outside are white"}
+ ],
+ "rooms": [
+  {"id": "kitchen", "name": "Kitchen and parlor", "basis": "proposed", "source": "The brick stove and the sink are as in the homes of volume 3", "things": [
+   {"kind": "oven", "size": [1.1, 0.75, 2.0], "colour": "b98a76", "at": ["back"]},
+   {"kind": "sink", "size": [0.7, 0.55, 0.88], "colour": "e8ecec", "at": ["back"]},
+   {"kind": "worktop", "size": [0.9, 0.55, 0.88], "colour": "wood", "at": ["back"]},
+   {"kind": "table", "size": [1.1, 0.75, 0.76], "colour": "wood", "at": ["middle"], "room": [2.3, 1.6], "with": [
+    {"kind": "rug", "size": [1.9, 1.5, 0.02], "colour": "cloth", "off": [0, 0]},
+    {"kind": "chair", "size": [0.42, 0.42, 0.95], "colour": "wood", "off": [-0.82, 0], "faces": [1, 0]},
+    {"kind": "chair", "size": [0.42, 0.42, 0.95], "colour": "wood", "off": [0.82, 0], "faces": [-1, 0]}
+   ]},
+   {"person": true, "before": "oven", "chance": 0.45},
+   {"kind": "cabinet", "size": [1.1, 0.42, 1.9], "colour": "wood", "at": ["outer"], "along": [0.8, 0]},
+   {"kind": "couch", "size": [1.7, 0.8, 0.85], "colour": "cloth", "at": ["outer"]},
+   {"kind": "bookshelf", "size": [0.9, 0.32, 1.9], "colour": "wood", "at": ["front"], "chance": 0.6},
+   {"kind": "barrel", "size": [0.55, 0.55, 0.8], "colour": "wood", "at": ["back"], "along": [1, 0]}
+  ]},
+  {"id": "one-room", "name": "Kitchen, parlor and bedroom in one", "basis": "proposed", "source": "Claude's pick for a house with one floor", "things": [
+   {"kind": "oven", "size": [1.1, 0.75, 2.0], "colour": "b98a76", "at": ["back"]},
+   {"kind": "sink", "size": [0.7, 0.55, 0.88], "colour": "e8ecec", "at": ["back"]},
+   {"kind": "worktop", "size": [0.9, 0.55, 0.88], "colour": "wood", "at": ["back"]},
+   {"kind": "bed", "size": [0.95, 2.0, 0.55], "colour": "cloth", "at": ["inner"], "along": [1, 0]},
+   {"kind": "bed", "size": [0.95, 2.0, 0.55], "colour": "cloth", "at": ["inner"], "along": [1, 0], "from_area": 36},
+   {"kind": "chest", "size": [0.9, 0.5, 0.5], "colour": "wood", "at": ["inner"], "along": [1, 0]},
+   {"kind": "table", "size": [1.1, 0.75, 0.76], "colour": "wood", "at": ["middle"], "room": [2.3, 1.6], "with": [
+    {"kind": "rug", "size": [1.9, 1.5, 0.02], "colour": "cloth", "off": [0, 0]},
+    {"kind": "chair", "size": [0.42, 0.42, 0.95], "colour": "wood", "off": [-0.82, 0], "faces": [1, 0]},
+    {"kind": "chair", "size": [0.42, 0.42, 0.95], "colour": "wood", "off": [0.82, 0], "faces": [-1, 0]}
+   ]},
+   {"person": true, "before": "oven", "chance": 0.45},
+   {"kind": "cabinet", "size": [1.1, 0.42, 1.9], "colour": "wood", "at": ["outer"], "along": [0.8, 0]},
+   {"kind": "bookshelf", "size": [0.9, 0.32, 1.9], "colour": "wood", "at": ["front"], "chance": 0.6},
+   {"kind": "barrel", "size": [0.55, 0.55, 0.8], "colour": "wood", "at": ["back"], "along": [1, 0]}
+  ]},
+  {"id": "bedroom", "name": "Bedroom", "basis": "proposed", "source": "Claude's pick", "things": [
+   {"kind": "bed", "size": [1.5, 2.0, 0.55], "colour": "cloth", "at": ["outer", "back", "front"], "chance": 0.5, "from_wide": 2.6},
+   {"kind": "bed", "size": [0.95, 2.0, 0.55], "colour": "cloth", "at": ["outer", "back", "front"], "unless": "bed"},
+   {"kind": "wardrobe", "size": [1.1, 0.5, 2.0], "colour": "wood", "at": ["back"]},
+   {"kind": "chest", "size": [0.8, 0.45, 0.5], "colour": "wood", "at": ["front"]},
+   {"kind": "stool", "size": [0.38, 0.38, 0.46], "colour": "wood", "at": ["outer"], "along": [1, 0]},
+   {"kind": "rug", "size": [1.2, 0.8, 0.02], "colour": "cloth", "at": ["middle"]},
+   {"person": true, "chance": 0.12}
+  ]},
+  {"id": "attic", "name": "Attic", "basis": "proposed", "source": "Claude's pick", "things": [
+   {"times": 3, "at": ["front", "back", "outer", "inner"], "each": true, "along": "any", "one_of": [
+    {"kind": "crate", "size": [0.7, 0.7, 0.65], "colour": "wood"},
+    {"kind": "barrel", "size": [0.6, 0.6, 0.85], "colour": "wood"},
+    {"kind": "chest", "size": [0.9, 0.5, 0.5], "colour": "wood"},
+    {"kind": "shelf", "size": [1.4, 0.4, 1.8], "colour": "wood"}
+   ]}
+  ]}
+ ]
+}

@@ -15,7 +15,7 @@ use std::process::Command;
 const WANTED: [(&str, Which); 15] = [
     (
         "models",
-        Which::Named(&["houses.json", "creatures.json", "kinds.json"]),
+        Which::Named(&["houses.json", "homes.json", "creatures.json", "kinds.json"]),
     ),
     ("shops", Which::Named(&["shops.json"])),
     ("life", Which::Named(&["life.json"])),
@@ -123,12 +123,14 @@ pub fn copy(from: &Path, to: &Path) -> Result<(), String> {
         &before.difference(&after).collect::<Vec<_>>(),
     );
     let files = Files::open(to)?;
-    let unknown: Vec<String> = files
+    let unknown = files
         .houses()
         .unknown()
         .into_iter()
-        .map(|id| format!("{id} (models/houses.json)"))
-        .collect();
+        .map(|id| format!("{id} (models/houses.json)"));
+    let homes = files.homes().unknown().into_iter();
+    let unknown = unknown.chain(homes.map(|id| format!("{id} (models/homes.json)")));
+    let unknown: Vec<String> = unknown.collect();
     list(
         "Left out, because this engine doesn't know the words yet",
         &unknown.iter().collect::<Vec<_>>(),

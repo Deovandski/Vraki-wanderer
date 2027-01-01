@@ -169,6 +169,8 @@ Aldemeri, Cruro, Endlessboil, Fuhrair and Hifuna are a landmark or two in open c
 
 Some landmarks are in one town or two only: Flatland's geysers, Blood City's fireplaces and quarries, the mines, the Red Winga Statue, a camp, the ballista on Gandew's Goodbye Cliff. `town/src/sights.rs` says how each is laid out, with the words of the World Lore that it goes by, and `look/src/sights.rs` how it is built and what rises from it. Smoke, steam, water and flames are flat pictures that go by the time alone, like the rain, so nothing is kept from one frame to the next. The wind of the day bends them. Sizes are this engine's, unless the World Lore has one.
 
+The Red Winga Statue is the bird that Wingarest has as its symbol on the world map, dot by dot (`look/src/red_winga.rs`). The ballista's slide has a dent for each baby.
+
 ![The Skin Peeler Geyser, Blood City's fireplaces at night, the ballista, the Red Winga Statue, a quarry and a mine](pictures/sights.png)
 
 What a landmark stands up as goes by the Atlas's drawing of it, then its kind, then a word in its id, in the Atlas's own order (`Place::of` in `town/src/raise.rs`). A landmark that none of them knows is a plain house. When the Atlas learns a new word, that list needs it too.
@@ -431,6 +433,8 @@ Inns and hostels have stairs in the corner behind the hearth, up to where the gu
 ## At home
 
 Every other house is somebody's home, and opens as well (`town/src/homes.rs`). There are about 109,000 of them in all towns, so none has rooms before somebody opens its door: `Town::open_home` makes them then, in about two milliseconds, and [decision 21](decisions/21-a-home-is-made-when-its-door-opens.md) says why. Chance from the spot of the house picks what stands where, so a home is the same on every visit.
+
+Which rooms there are, what stands in them and who is at home are facts, and come from `models/homes.json` (`atlas::Homes`). The Atlas doesn't have that file yet, so the one in [`proposals/`](../proposals/README.md) stands in for it ([decision 23](decisions/23-what-the-atlas-lacks-is-proposed-in-its-own-format.md)). `homes.rs` builds a home from it, and what follows is what the proposal says.
 
 - **Downstairs** are the kitchen and the parlor in one: a brick stove and a sink as in the homes of volume 3, a table, a couch, books. A home with a single floor has its beds there too.
 - **The stairs** are climbed step by step. The hole over them shows the next floor, and a railing goes around it up there.

@@ -197,15 +197,17 @@ impl Houses {
         read_format(file, text, 1)
     }
 
+    /// The ids of the kingdoms that a town builds like.
+    pub fn kingdoms(&self, town: &str) -> Vec<&str> {
+        let has = self.kingdoms.iter();
+        let has = has.filter(|k| k.places.iter().any(|p| p == town));
+        has.map(|k| k.id.as_str()).collect()
+    }
+
     /// The habits of a town. What is told about the town itself comes before what is told about its kingdom, and that before
     /// what is true everywhere.
     pub fn of(&self, town: &str) -> Habits {
-        let kingdoms: Vec<&str> = self
-            .kingdoms
-            .iter()
-            .filter(|k| k.places.iter().any(|p| p == town))
-            .map(|k| k.id.as_str())
-            .collect();
+        let kingdoms = self.kingdoms(town);
         let own = |f: &&Fact| f.place.as_deref() == Some(town);
         let shared = |f: &&Fact| f.kingdom.as_deref().is_some_and(|k| kingdoms.contains(&k));
         let everywhere = |f: &&Fact| f.place.is_none() && f.kingdom.is_none();

@@ -29,6 +29,7 @@ mod novels;
 pub mod palette;
 mod pick;
 mod pieces;
+mod red_winga;
 mod rider;
 mod rides;
 mod roofs;

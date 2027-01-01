@@ -1,0 +1,122 @@
+{
+ "014aafd687c1": {
+  "en": "The walk times its own pictures",
+  "t": "散歩が自分の絵の時間を計る"
+ },
+ "0b64d6840518": {
+  "en": "A first guess",
+  "t": "最初の見当"
+ },
+ "0e64ac46ec61": {
+  "en": "Deovandski, 2027-01-01: “propose a cluster of settings that allows the user to change, such as drawing distance, resolution, etc. And develop an auto-detection algorithm that has a low, medium, high range.”",
+  "t": "Deovandski、2027-01-01：「描画距離や解像度など、ユーザーが変えられる設定をひとまとまり提案して。それから、低・中・高の幅を持つ自動検出のアルゴリズムを作って」"
+ },
+ "15b6fcc10071": {
+  "en": "A single slow picture changes nothing. The walk goes a level down only when most pictures of some seconds come too late.",
+  "t": "遅い絵が一枚あっても何も変わりません。数秒のあいだの絵の大半が遅れたときだけ、散歩はレベルをひとつ下げます。"
+ },
+ "1a288b172809": {
+  "en": "Somebody presses Walk",
+  "t": "誰かが「歩く」を押す"
+ },
+ "1d0c075d31cc": {
+  "en": "The debug screen says which level it is and why.",
+  "t": "デバッグ画面に、いまのレベルとその理由が出ます。"
+ },
+ "2462f2869a7c": {
+  "en": "Vraki Wanderer · How fine the picture is",
+  "t": "Vraki Wanderer · 絵の細かさ"
+ },
+ "2e73e55f2f5a": {
+  "en": "What the browser tells about the device, and how long each picture takes",
+  "t": "ブラウザが端末について伝えることと、一枚の絵にかかる時間"
+ },
+ "38d887b61bc6": {
+  "en": "The walk measures itself",
+  "t": "散歩が自分で計る"
+ },
+ "42a6d50f060f": {
+  "en": "Low, medium or high",
+  "t": "低、中、または高"
+ },
+ "4dcd110b5b27": {
+  "en": "What the visitor chose, and the level that was found, in the browser",
+  "t": "訪れた人が選んだものと、見つかったレベルを、ブラウザの中に"
+ },
+ "63101c5c9776": {
+  "en": "Three levels, a first guess and a watch",
+  "t": "三つのレベル、最初の見当、そして見張り"
+ },
+ "6c6f556b55e0": {
+  "en": "It is the look, not a way to save work. Whoever wants a sharper picture can choose it.",
+  "t": "これは見た目であって、手間を省くためではありません。もっとくっきりした絵がほしい人は選べます。"
+ },
+ "778eb8ebf6e6": {
+  "en": "Who picks the level",
+  "t": "誰がレベルを選ぶか"
+ },
+ "7d1754764e53": {
+  "en": "A level higher",
+  "t": "ひとつ上のレベル"
+ },
+ "7e16965601cf": {
+  "en": "<code translate=\"no\">tools/graphics-test.ts</code> walks on pretended devices, from an old phone to a fast computer",
+  "t": "<code translate=\"no\">tools/graphics-test.ts</code> が、古いスマホから速いパソコンまで、仮の端末の上を歩く"
+ },
+ "931b57b75b39": {
+  "en": "Settings, and a level that is found",
+  "t": "変えられる設定と、自動で見つかるレベル"
+ },
+ "9920ca2fa6ec": {
+  "en": "Too late",
+  "t": "遅すぎる"
+ },
+ "99e9c80961a8": {
+  "en": "A level lower",
+  "t": "ひとつ下のレベル"
+ },
+ "aadc175e2cfc": {
+  "en": "How every device gets a picture that it can paint in time, and what a visitor can change.",
+  "t": "どの端末にも間に合って描ける絵を届けるしくみと、訪れた人が変えられること。"
+ },
+ "b3b45235bd64": {
+  "en": "unless somebody chose",
+  "t": "誰かが自分で選んでいなければ"
+ },
+ "c5834d3aed7e": {
+  "en": "With time to spare",
+  "t": "余裕がある"
+ },
+ "cff6b2a1c9ff": {
+  "en": "It never tries a level again that was too slow, so it doesn’t go up and down all the time. On the next visit it begins with what it found.",
+  "t": "遅すぎたレベルは二度と試さないので、上がったり下がったりをくり返しません。次の訪問では、前に見つけたレベルから始まります。"
+ },
+ "d8267fa0c14d": {
+  "en": "Do they come in time?",
+  "t": "間に合っているか？"
+ },
+ "df3defb8221a": {
+  "en": "A level sets four things: how far one sees, how far away one sees people and animals, how soon things far away become simpler, and how smooth the ground is there.",
+  "t": "レベルが決めるのは四つです。どこまで見えるか、人や動物がどこまで見えるか、遠くのものがどのくらい早く簡単な形になるか、そして遠くの地面がどのくらいなめらかか。"
+ },
+ "e4f5ff7d35ab": {
+  "en": "The same pixel art on every level",
+  "t": "どのレベルでも同じピクセルアート"
+ },
+ "e9540e29cca6": {
+  "en": "The walk, with Graphics in its menu",
+  "t": "散歩。メニューに「グラフィック」があります"
+ },
+ "f9c04970f6f3": {
+  "en": "A browser tells little about its device, and some tell nothing. How long a picture takes is always true.",
+  "t": "ブラウザは端末のことを少ししか伝えず、何も伝えないものもあります。一枚の絵にかかる時間は、いつでも本当です。"
+ },
+ "fcf159a9813e": {
+  "en": "by the graphics card, the memory and the processor",
+  "t": "グラフィックカード、メモリ、プロセッサから"
+ },
+ "fdb3d55cdb26": {
+  "en": "How fine the picture is",
+  "t": "絵の細かさ"
+ }
+}

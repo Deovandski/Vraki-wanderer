@@ -1,0 +1,122 @@
+{
+ "014aafd687c1": {
+  "en": "The walk times its own pictures",
+  "t": "सैर अपनी ही तस्वीरों का समय नापती है"
+ },
+ "0b64d6840518": {
+  "en": "A first guess",
+  "t": "पहला अंदाज़ा"
+ },
+ "0e64ac46ec61": {
+  "en": "Deovandski, 2027-01-01: “propose a cluster of settings that allows the user to change, such as drawing distance, resolution, etc. And develop an auto-detection algorithm that has a low, medium, high range.”",
+  "t": "Deovandski, 2027-01-01: “ऐसी सेटिंग्स का एक समूह सुझाओ जिन्हें उपयोगकर्ता बदल सके, जैसे दिखने की दूरी, रिज़ॉल्यूशन वग़ैरह। और अपने आप पहचानने वाला एक एल्गोरिदम बनाओ जिसमें कम, मध्यम, ज़्यादा की श्रेणी हो।”"
+ },
+ "15b6fcc10071": {
+  "en": "A single slow picture changes nothing. The walk goes a level down only when most pictures of some seconds come too late.",
+  "t": "एक अकेली धीमी तस्वीर से कुछ नहीं बदलता। सैर एक स्तर नीचे तभी जाती है जब कुछ सेकंड की ज़्यादातर तस्वीरें बहुत देर से आएँ।"
+ },
+ "1a288b172809": {
+  "en": "Somebody presses Walk",
+  "t": "कोई “चलें” दबाता है"
+ },
+ "1d0c075d31cc": {
+  "en": "The debug screen says which level it is and why.",
+  "t": "डीबग स्क्रीन बताती है कि कौन सा स्तर है और क्यों।"
+ },
+ "2462f2869a7c": {
+  "en": "Vraki Wanderer · How fine the picture is",
+  "t": "Vraki Wanderer · तस्वीर कितनी बारीक है"
+ },
+ "2e73e55f2f5a": {
+  "en": "What the browser tells about the device, and how long each picture takes",
+  "t": "ब्राउज़र डिवाइस के बारे में क्या बताता है, और हर तस्वीर में कितना समय लगता है"
+ },
+ "38d887b61bc6": {
+  "en": "The walk measures itself",
+  "t": "सैर ख़ुद को नापती है"
+ },
+ "42a6d50f060f": {
+  "en": "Low, medium or high",
+  "t": "कम, मध्यम या ज़्यादा"
+ },
+ "4dcd110b5b27": {
+  "en": "What the visitor chose, and the level that was found, in the browser",
+  "t": "देखने वाले ने क्या चुना और कौन सा स्तर मिला, ब्राउज़र में"
+ },
+ "63101c5c9776": {
+  "en": "Three levels, a first guess and a watch",
+  "t": "तीन स्तर, पहला अंदाज़ा और एक नज़र"
+ },
+ "6c6f556b55e0": {
+  "en": "It is the look, not a way to save work. Whoever wants a sharper picture can choose it.",
+  "t": "यही इसका रूप है, काम बचाने का तरीक़ा नहीं। जिसे ज़्यादा साफ़ तस्वीर चाहिए, वह चुन सकता है।"
+ },
+ "778eb8ebf6e6": {
+  "en": "Who picks the level",
+  "t": "स्तर कौन चुनता है"
+ },
+ "7d1754764e53": {
+  "en": "A level higher",
+  "t": "एक स्तर ऊपर"
+ },
+ "7e16965601cf": {
+  "en": "<code translate=\"no\">tools/graphics-test.ts</code> walks on pretended devices, from an old phone to a fast computer",
+  "t": "<code translate=\"no\">tools/graphics-test.ts</code> काल्पनिक डिवाइसों पर सैर करता है, पुराने फ़ोन से लेकर तेज़ कंप्यूटर तक"
+ },
+ "931b57b75b39": {
+  "en": "Settings, and a level that is found",
+  "t": "सेटिंग्स, और अपने आप मिलने वाला स्तर"
+ },
+ "9920ca2fa6ec": {
+  "en": "Too late",
+  "t": "बहुत देर से"
+ },
+ "99e9c80961a8": {
+  "en": "A level lower",
+  "t": "एक स्तर नीचे"
+ },
+ "aadc175e2cfc": {
+  "en": "How every device gets a picture that it can paint in time, and what a visitor can change.",
+  "t": "हर डिवाइस को ऐसी तस्वीर कैसे मिलती है जो वह समय पर बना सके, और देखने वाला क्या बदल सकता है।"
+ },
+ "b3b45235bd64": {
+  "en": "unless somebody chose",
+  "t": "जब तक किसी ने ख़ुद न चुना हो"
+ },
+ "c5834d3aed7e": {
+  "en": "With time to spare",
+  "t": "समय बचाकर"
+ },
+ "cff6b2a1c9ff": {
+  "en": "It never tries a level again that was too slow, so it doesn’t go up and down all the time. On the next visit it begins with what it found.",
+  "t": "जो स्तर बहुत धीमा था उसे वह दोबारा नहीं आज़माती, इसलिए वह हर समय ऊपर-नीचे नहीं होती। अगली बार वह वहीं से शुरू करती है जो उसे मिला था।"
+ },
+ "d8267fa0c14d": {
+  "en": "Do they come in time?",
+  "t": "क्या वे समय पर आती हैं?"
+ },
+ "df3defb8221a": {
+  "en": "A level sets four things: how far one sees, how far away one sees people and animals, how soon things far away become simpler, and how smooth the ground is there.",
+  "t": "एक स्तर चार बातें तय करता है: कितनी दूर तक दिखता है, लोग और जानवर कितनी दूर से दिखते हैं, दूर की चीज़ें कितनी जल्दी सादी हो जाती हैं, और वहाँ की ज़मीन कितनी चिकनी है।"
+ },
+ "e4f5ff7d35ab": {
+  "en": "The same pixel art on every level",
+  "t": "हर स्तर पर वही पिक्सेल आर्ट"
+ },
+ "e9540e29cca6": {
+  "en": "The walk, with Graphics in its menu",
+  "t": "सैर, जिसके मेन्यू में ग्राफ़िक्स है"
+ },
+ "f9c04970f6f3": {
+  "en": "A browser tells little about its device, and some tell nothing. How long a picture takes is always true.",
+  "t": "ब्राउज़र अपने डिवाइस के बारे में कम बताता है, और कुछ तो कुछ भी नहीं बताते। एक तस्वीर में कितना समय लगता है, यह हमेशा सच होता है।"
+ },
+ "fcf159a9813e": {
+  "en": "by the graphics card, the memory and the processor",
+  "t": "ग्राफ़िक्स कार्ड, मेमोरी और प्रोसेसर से"
+ },
+ "fdb3d55cdb26": {
+  "en": "How fine the picture is",
+  "t": "तस्वीर कितनी बारीक है"
+ }
+}

@@ -31,10 +31,6 @@
   "en": "A long house with cogs of wood on its front, and people at a table full of cakes that are shaped like fingers",
   "t": "정면에 나무 톱니바퀴가 달린 긴 건물. 손가락 모양 케이크가 가득한 탁자 곁에 사람들이 있다"
  },
- "15cb35cd7938": {
-  "en": "Your Language and Text size choices, whether you turned off the walk's debug screen, its list of keys or its sound, how loud that is, and the spots you keep for the novels' pictures are saved in this browser only, so the site remembers them next time. None of it leaves your device, unless you send the spots to GitHub yourself.",
-  "t": "언어와 글자 크기 설정, 산책의 디버그 화면이나 키 목록, 소리를 껐는지, 소리가 얼마나 큰지, 그리고 소설 그림을 위해 남겨 둔 지점은 다음에도 기억할 수 있도록 이 브라우저에만 저장됩니다. 직접 지점을 GitHub에 보내지 않는 한 기기 밖으로 나가지 않습니다."
- },
  "198def4d787e": {
   "en": "<strong>Checked before it ships.</strong> The tests open every door, walk through it and back out again, and climb the stairs of every castle, palace and embassy.",
   "t": "<strong>공개하기 전에 확인합니다.</strong> 테스트가 모든 문을 열고 들어갔다 다시 나오며, 모든 성과 궁과 대사관의 계단을 오릅니다."
@@ -294,6 +290,10 @@
  "c6742bf8dd01": {
   "en": "Hands in yellow sleeves on the reins of a giant blue parrot, with its colorful wing raised, over the roofs around Sanbi Castle",
   "t": "산비 성 주변 지붕 위에서, 알록달록한 날개를 치켜든 거대한 파란 앵무새의 고삐를 쥔 노란 소매의 두 손"
+ },
+ "caf5fbd3f68c": {
+  "en": "Your Language and Text size choices, whether you turned off the walk's debug screen, its list of keys or its sound, how loud that is, its graphics, and the spots you keep for the novels' pictures are saved in this browser only, so the site remembers them next time. None of it leaves your device, unless you send the spots to GitHub yourself.",
+  "t": "언어와 글자 크기 설정, 산책의 디버그 화면이나 키 목록, 소리를 껐는지, 소리가 얼마나 큰지, 그래픽 설정, 그리고 소설 그림을 위해 남겨 둔 지점은 다음에도 기억할 수 있도록 이 브라우저에만 저장됩니다. 직접 지점을 GitHub에 보내지 않는 한 기기 밖으로 나가지 않습니다."
  },
  "d187be30f40e": {
   "en": "A small 3D engine that raises the towns of <a href=\"https://husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a> from their official maps, so you can walk their streets in a browser. It starts in Sanbi, outside the castle's gate, and more than a hundred other places are a journey away.",

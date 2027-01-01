@@ -1,0 +1,122 @@
+{
+ "014aafd687c1": {
+  "en": "The walk times its own pictures",
+  "t": "O passeio cronometra as próprias imagens"
+ },
+ "0b64d6840518": {
+  "en": "A first guess",
+  "t": "Um primeiro palpite"
+ },
+ "0e64ac46ec61": {
+  "en": "Deovandski, 2027-01-01: “propose a cluster of settings that allows the user to change, such as drawing distance, resolution, etc. And develop an auto-detection algorithm that has a low, medium, high range.”",
+  "t": "Deovandski, 2027-01-01: “proponha um conjunto de configurações que o usuário possa mudar, como distância de renderização, resolução etc. E desenvolva um algoritmo de detecção automática com uma faixa baixa, média e alta.”"
+ },
+ "15b6fcc10071": {
+  "en": "A single slow picture changes nothing. The walk goes a level down only when most pictures of some seconds come too late.",
+  "t": "Uma única imagem lenta não muda nada. O passeio só desce um nível quando a maioria das imagens de alguns segundos chega tarde demais."
+ },
+ "1a288b172809": {
+  "en": "Somebody presses Walk",
+  "t": "Alguém aperta Passear"
+ },
+ "1d0c075d31cc": {
+  "en": "The debug screen says which level it is and why.",
+  "t": "A tela de depuração diz qual é o nível e por quê."
+ },
+ "2462f2869a7c": {
+  "en": "Vraki Wanderer · How fine the picture is",
+  "t": "Vraki Wanderer · Quão fina é a imagem"
+ },
+ "2e73e55f2f5a": {
+  "en": "What the browser tells about the device, and how long each picture takes",
+  "t": "O que o navegador conta sobre o aparelho, e quanto tempo cada imagem leva"
+ },
+ "38d887b61bc6": {
+  "en": "The walk measures itself",
+  "t": "O passeio mede a si mesmo"
+ },
+ "42a6d50f060f": {
+  "en": "Low, medium or high",
+  "t": "Baixo, médio ou alto"
+ },
+ "4dcd110b5b27": {
+  "en": "What the visitor chose, and the level that was found, in the browser",
+  "t": "O que o visitante escolheu e o nível encontrado, no navegador"
+ },
+ "63101c5c9776": {
+  "en": "Three levels, a first guess and a watch",
+  "t": "Três níveis, um primeiro palpite e um vigia"
+ },
+ "6c6f556b55e0": {
+  "en": "It is the look, not a way to save work. Whoever wants a sharper picture can choose it.",
+  "t": "É o visual, não um jeito de poupar trabalho. Quem quiser uma imagem mais nítida pode escolher."
+ },
+ "778eb8ebf6e6": {
+  "en": "Who picks the level",
+  "t": "Quem escolhe o nível"
+ },
+ "7d1754764e53": {
+  "en": "A level higher",
+  "t": "Um nível acima"
+ },
+ "7e16965601cf": {
+  "en": "<code translate=\"no\">tools/graphics-test.ts</code> walks on pretended devices, from an old phone to a fast computer",
+  "t": "<code translate=\"no\">tools/graphics-test.ts</code> passeia em aparelhos de mentira, de um celular velho a um computador rápido"
+ },
+ "931b57b75b39": {
+  "en": "Settings, and a level that is found",
+  "t": "Configurações, e um nível que se encontra sozinho"
+ },
+ "9920ca2fa6ec": {
+  "en": "Too late",
+  "t": "Tarde demais"
+ },
+ "99e9c80961a8": {
+  "en": "A level lower",
+  "t": "Um nível abaixo"
+ },
+ "aadc175e2cfc": {
+  "en": "How every device gets a picture that it can paint in time, and what a visitor can change.",
+  "t": "Como cada aparelho recebe uma imagem que consegue pintar a tempo, e o que o visitante pode mudar."
+ },
+ "b3b45235bd64": {
+  "en": "unless somebody chose",
+  "t": "a não ser que alguém tenha escolhido"
+ },
+ "c5834d3aed7e": {
+  "en": "With time to spare",
+  "t": "Com tempo de sobra"
+ },
+ "cff6b2a1c9ff": {
+  "en": "It never tries a level again that was too slow, so it doesn’t go up and down all the time. On the next visit it begins with what it found.",
+  "t": "Ele nunca tenta de novo um nível que foi lento demais, então não fica subindo e descendo. Na próxima visita, começa com o que encontrou."
+ },
+ "d8267fa0c14d": {
+  "en": "Do they come in time?",
+  "t": "Elas chegam a tempo?"
+ },
+ "df3defb8221a": {
+  "en": "A level sets four things: how far one sees, how far away one sees people and animals, how soon things far away become simpler, and how smooth the ground is there.",
+  "t": "Um nível define quatro coisas: até onde se vê, até onde se veem pessoas e animais, quão cedo as coisas distantes ficam mais simples, e quão suave é o chão lá longe."
+ },
+ "e4f5ff7d35ab": {
+  "en": "The same pixel art on every level",
+  "t": "A mesma pixel art em todos os níveis"
+ },
+ "e9540e29cca6": {
+  "en": "The walk, with Graphics in its menu",
+  "t": "O passeio, com Gráficos no menu"
+ },
+ "f9c04970f6f3": {
+  "en": "A browser tells little about its device, and some tell nothing. How long a picture takes is always true.",
+  "t": "Um navegador conta pouco sobre o aparelho, e alguns não contam nada. Quanto tempo uma imagem leva é sempre verdade."
+ },
+ "fcf159a9813e": {
+  "en": "by the graphics card, the memory and the processor",
+  "t": "pela placa de vídeo, pela memória e pelo processador"
+ },
+ "fdb3d55cdb26": {
+  "en": "How fine the picture is",
+  "t": "Quão fina é a imagem"
+ }
+}

@@ -31,10 +31,6 @@
   "en": "A long house with cogs of wood on its front, and people at a table full of cakes that are shaped like fingers",
   "t": "一座长长的房子，正面装着木齿轮，人们围在一张摆满手指形蛋糕的桌子旁"
  },
- "15cb35cd7938": {
-  "en": "Your Language and Text size choices, whether you turned off the walk's debug screen, its list of keys or its sound, how loud that is, and the spots you keep for the novels' pictures are saved in this browser only, so the site remembers them next time. None of it leaves your device, unless you send the spots to GitHub yourself.",
-  "t": "你选择的语言和文字大小、你是否关闭了漫步的调试界面、按键列表或声音、声音有多大，以及你为小说插图保留的位置，都只保存在这个浏览器里，方便网站下次记得。除非你自己把这些位置发到 GitHub，否则它们不会离开你的设备。"
- },
  "198def4d787e": {
   "en": "<strong>Checked before it ships.</strong> The tests open every door, walk through it and back out again, and climb the stairs of every castle, palace and embassy.",
   "t": "<strong>上线前先检查。</strong>测试会打开每一扇门，走进去再走出来，并爬遍每座城堡、宫殿和大使馆的楼梯。"
@@ -294,6 +290,10 @@
  "c6742bf8dd01": {
   "en": "Hands in yellow sleeves on the reins of a giant blue parrot, with its colorful wing raised, over the roofs around Sanbi Castle",
   "t": "桑比城堡周围的屋顶上空，一双黄袖子的手握着巨大蓝鹦鹉的缰绳，它彩色的翅膀高高扬起"
+ },
+ "caf5fbd3f68c": {
+  "en": "Your Language and Text size choices, whether you turned off the walk's debug screen, its list of keys or its sound, how loud that is, its graphics, and the spots you keep for the novels' pictures are saved in this browser only, so the site remembers them next time. None of it leaves your device, unless you send the spots to GitHub yourself.",
+  "t": "你选择的语言和文字大小、你是否关闭了漫步的调试界面、按键列表或声音、声音有多大、它的画面设置，以及你为小说插图保留的位置，都只保存在这个浏览器里，方便网站下次记得。除非你自己把这些位置发到 GitHub，否则它们不会离开你的设备。"
  },
  "d187be30f40e": {
   "en": "A small 3D engine that raises the towns of <a href=\"https://husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a> from their official maps, so you can walk their streets in a browser. It starts in Sanbi, outside the castle's gate, and more than a hundred other places are a journey away.",

@@ -31,10 +31,6 @@
   "en": "A long house with cogs of wood on its front, and people at a table full of cakes that are shaped like fingers",
   "t": "مبنى طويل على واجهته تروس خشبية، وأناس عند طاولة مليئة بكعك على شكل أصابع"
  },
- "15cb35cd7938": {
-  "en": "Your Language and Text size choices, whether you turned off the walk's debug screen, its list of keys or its sound, how loud that is, and the spots you keep for the novels' pictures are saved in this browser only, so the site remembers them next time. None of it leaves your device, unless you send the spots to GitHub yourself.",
-  "t": "اختيارك للغة وحجم النص، وما إذا كنت قد أخفيت شاشة التنقيح أو قائمة المفاتيح أو أطفأت صوت الجولة، ومدى ارتفاع الصوت، والمواضع التي تحتفظ بها لصور الروايات، تُحفظ في هذا المتصفح فقط، ليتذكّرها الموقع في المرة القادمة. ولا يغادر شيء منها جهازك، إلا إذا أرسلت المواضع بنفسك إلى GitHub."
- },
  "198def4d787e": {
   "en": "<strong>Checked before it ships.</strong> The tests open every door, walk through it and back out again, and climb the stairs of every castle, palace and embassy.",
   "t": "<strong>يُفحص قبل النشر.</strong> تفتح الاختبارات كل باب وتدخل منه ثم تخرج، وتصعد أدراج كل قلعة وقصر وسفارة."
@@ -294,6 +290,10 @@
  "c6742bf8dd01": {
   "en": "Hands in yellow sleeves on the reins of a giant blue parrot, with its colorful wing raised, over the roofs around Sanbi Castle",
   "t": "يدان بأكمام صفراء على لجام ببغاء أزرق عملاق رافعٍ جناحه الملوّن، فوق الأسطح حول قلعة سانبي"
+ },
+ "caf5fbd3f68c": {
+  "en": "Your Language and Text size choices, whether you turned off the walk's debug screen, its list of keys or its sound, how loud that is, its graphics, and the spots you keep for the novels' pictures are saved in this browser only, so the site remembers them next time. None of it leaves your device, unless you send the spots to GitHub yourself.",
+  "t": "اختيارك للغة وحجم النص، وما إذا كنت قد أخفيت شاشة التنقيح أو قائمة المفاتيح أو أطفأت صوت الجولة، ومدى ارتفاع الصوت، وإعدادات الرسوميات، والمواضع التي تحتفظ بها لصور الروايات، تُحفظ في هذا المتصفح فقط، ليتذكّرها الموقع في المرة القادمة. ولا يغادر شيء منها جهازك، إلا إذا أرسلت المواضع بنفسك إلى GitHub."
  },
  "d187be30f40e": {
   "en": "A small 3D engine that raises the towns of <a href=\"https://husbandoutworld.com/\" translate=\"no\">#HusbandOutWorld</a> from their official maps, so you can walk their streets in a browser. It starts in Sanbi, outside the castle's gate, and more than a hundred other places are a journey away.",

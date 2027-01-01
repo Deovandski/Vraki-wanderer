@@ -1,0 +1,122 @@
+{
+ "014aafd687c1": {
+  "en": "The walk times its own pictures",
+  "t": "การเดินชมจับเวลาภาพของตัวเอง"
+ },
+ "0b64d6840518": {
+  "en": "A first guess",
+  "t": "การเดาครั้งแรก"
+ },
+ "0e64ac46ec61": {
+  "en": "Deovandski, 2027-01-01: “propose a cluster of settings that allows the user to change, such as drawing distance, resolution, etc. And develop an auto-detection algorithm that has a low, medium, high range.”",
+  "t": "Deovandski, 2027-01-01: “เสนอชุดการตั้งค่าที่ให้ผู้ใช้เปลี่ยนได้ เช่น ระยะการวาด ความละเอียด ฯลฯ และพัฒนาอัลกอริทึมตรวจจับอัตโนมัติที่มีช่วงต่ำ กลาง สูง”"
+ },
+ "15b6fcc10071": {
+  "en": "A single slow picture changes nothing. The walk goes a level down only when most pictures of some seconds come too late.",
+  "t": "ภาพช้าเพียงภาพเดียวไม่เปลี่ยนอะไร การเดินชมจะลดระดับก็ต่อเมื่อภาพส่วนใหญ่ในช่วงไม่กี่วินาทีมาช้าเกินไป"
+ },
+ "1a288b172809": {
+  "en": "Somebody presses Walk",
+  "t": "มีคนกด “เดิน”"
+ },
+ "1d0c075d31cc": {
+  "en": "The debug screen says which level it is and why.",
+  "t": "หน้าจอดีบักบอกว่าเป็นระดับไหนและเพราะอะไร"
+ },
+ "2462f2869a7c": {
+  "en": "Vraki Wanderer · How fine the picture is",
+  "t": "Vraki Wanderer · ภาพละเอียดแค่ไหน"
+ },
+ "2e73e55f2f5a": {
+  "en": "What the browser tells about the device, and how long each picture takes",
+  "t": "สิ่งที่เบราว์เซอร์บอกเกี่ยวกับอุปกรณ์ และเวลาที่แต่ละภาพใช้"
+ },
+ "38d887b61bc6": {
+  "en": "The walk measures itself",
+  "t": "การเดินชมวัดตัวเอง"
+ },
+ "42a6d50f060f": {
+  "en": "Low, medium or high",
+  "t": "ต่ำ กลาง หรือสูง"
+ },
+ "4dcd110b5b27": {
+  "en": "What the visitor chose, and the level that was found, in the browser",
+  "t": "สิ่งที่ผู้มาเยือนเลือกและระดับที่พบ เก็บไว้ในเบราว์เซอร์"
+ },
+ "63101c5c9776": {
+  "en": "Three levels, a first guess and a watch",
+  "t": "สามระดับ การเดาครั้งแรก และการเฝ้าดู"
+ },
+ "6c6f556b55e0": {
+  "en": "It is the look, not a way to save work. Whoever wants a sharper picture can choose it.",
+  "t": "นี่คือรูปลักษณ์ ไม่ใช่วิธีประหยัดงาน ใครอยากได้ภาพคมกว่านี้ก็เลือกได้"
+ },
+ "778eb8ebf6e6": {
+  "en": "Who picks the level",
+  "t": "ใครเป็นคนเลือกระดับ"
+ },
+ "7d1754764e53": {
+  "en": "A level higher",
+  "t": "เพิ่มขึ้นหนึ่งระดับ"
+ },
+ "7e16965601cf": {
+  "en": "<code translate=\"no\">tools/graphics-test.ts</code> walks on pretended devices, from an old phone to a fast computer",
+  "t": "<code translate=\"no\">tools/graphics-test.ts</code> เดินบนอุปกรณ์สมมติ ตั้งแต่โทรศัพท์เก่าไปจนถึงคอมพิวเตอร์ที่เร็ว"
+ },
+ "931b57b75b39": {
+  "en": "Settings, and a level that is found",
+  "t": "การตั้งค่า และระดับที่หาได้เอง"
+ },
+ "9920ca2fa6ec": {
+  "en": "Too late",
+  "t": "ช้าเกินไป"
+ },
+ "99e9c80961a8": {
+  "en": "A level lower",
+  "t": "ลดลงหนึ่งระดับ"
+ },
+ "aadc175e2cfc": {
+  "en": "How every device gets a picture that it can paint in time, and what a visitor can change.",
+  "t": "ทุกอุปกรณ์ได้ภาพที่วาดทันได้อย่างไร และผู้มาเยือนเปลี่ยนอะไรได้บ้าง"
+ },
+ "b3b45235bd64": {
+  "en": "unless somebody chose",
+  "t": "เว้นแต่มีคนเลือกเอง"
+ },
+ "c5834d3aed7e": {
+  "en": "With time to spare",
+  "t": "มีเวลาเหลือ"
+ },
+ "cff6b2a1c9ff": {
+  "en": "It never tries a level again that was too slow, so it doesn’t go up and down all the time. On the next visit it begins with what it found.",
+  "t": "มันไม่ลองระดับที่เคยช้าเกินไปอีก จึงไม่ขึ้น ๆ ลง ๆ ตลอดเวลา ครั้งหน้าที่มาเยือน มันจะเริ่มจากระดับที่พบไว้"
+ },
+ "d8267fa0c14d": {
+  "en": "Do they come in time?",
+  "t": "ภาพมาทันไหม"
+ },
+ "df3defb8221a": {
+  "en": "A level sets four things: how far one sees, how far away one sees people and animals, how soon things far away become simpler, and how smooth the ground is there.",
+  "t": "ระดับหนึ่งกำหนดสี่อย่าง คือมองเห็นได้ไกลแค่ไหน เห็นผู้คนและสัตว์ได้ไกลแค่ไหน สิ่งที่อยู่ไกลจะเรียบง่ายลงเร็วแค่ไหน และพื้นตรงนั้นเรียบเนียนแค่ไหน"
+ },
+ "e4f5ff7d35ab": {
+  "en": "The same pixel art on every level",
+  "t": "พิกเซลอาร์ตแบบเดียวกันในทุกระดับ"
+ },
+ "e9540e29cca6": {
+  "en": "The walk, with Graphics in its menu",
+  "t": "การเดินชม ที่มี “กราฟิก” ในเมนู"
+ },
+ "f9c04970f6f3": {
+  "en": "A browser tells little about its device, and some tell nothing. How long a picture takes is always true.",
+  "t": "เบราว์เซอร์บอกเรื่องอุปกรณ์เพียงเล็กน้อย และบางตัวไม่บอกอะไรเลย แต่เวลาที่ภาพหนึ่งใช้นั้นเป็นความจริงเสมอ"
+ },
+ "fcf159a9813e": {
+  "en": "by the graphics card, the memory and the processor",
+  "t": "จากการ์ดจอ หน่วยความจำ และโปรเซสเซอร์"
+ },
+ "fdb3d55cdb26": {
+  "en": "How fine the picture is",
+  "t": "ภาพละเอียดแค่ไหน"
+ }
+}

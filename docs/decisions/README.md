@@ -29,4 +29,3 @@ One file for each choice that shapes the engine: what was asked, what was weighe
 | [23](23-what-the-atlas-lacks-is-proposed-in-its-own-format.md) | What the Atlas lacks is proposed in its own format | Deovandski |
 | [24](24-a-town-is-built-level-and-then-lifted.md) | A town is built level and then lifted | Claude |
 | [25](25-the-heights-are-the-atlass.md) | The heights of the land are the Atlas's | Deovandski |
-| [27](27-three-levels-and-a-watch.md) | Three levels of graphics, a first guess and a watch | Deovandski |

@@ -4,7 +4,7 @@
 use crate::mesh::Own;
 use crate::pick::on_picture;
 use crate::sights::Stuff;
-use crate::{Camera, Layer, Mesh, Vista};
+use crate::{Camera, LINES, Layer, Mesh, Vista};
 use land::{Board, Land, Piece};
 use town::{Sight, Stand, Thing};
 
@@ -150,7 +150,7 @@ impl Vista<'_> {
             let at = [0, 1].map(|i| eye[i] + to[i] as f32 * part);
             let y = camera.eye[1] + (up as f32 - camera.eye[1]) * part;
             // At least as large as four dots of the picture.
-            let dots = near.min(far) as f32 * Camera::HALF * 8.0 / camera.quality.lines as f32;
+            let dots = near.min(far) as f32 * Camera::HALF * 8.0 / LINES as f32;
             let ([wide, high], stuff) = if dark {
                 ([1.9, 3.4], Stuff::Flame)
             } else {

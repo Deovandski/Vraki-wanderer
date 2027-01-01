@@ -233,14 +233,16 @@ Where the Atlas marks no crossing, `town/src/boats.rs` still adds the small boat
 
 ## Waterfall
 
-The Atlas draws Waterfall's cliff from the front, as a wide strip between the upper city and the lower one. The World Lore says how high it is: the Cliff Walk has 10,764 steps of 20 cm, and the falls "are so big and tall that they create clouds over the entire region" (City.md). `town/src/falls.rs` turns the strip into what it stands for, and `look/src/falls.rs` draws it.
+The Atlas draws Waterfall's cliff from the front, as a wide strip between the upper city and the lower one, and has the upper one 2,153 metres higher: the Cliff Walk has 10,764 steps of 20 cm. Here that is a tenth, 215.3 metres. The falls "are so big and tall that they create clouds over the entire region" (City.md). `town/src/falls.rs` turns the strip into one wall of rock, and `look/src/falls.rs` draws it ([decision 26](decisions/26-one-cliff-between-the-halves-of-waterfall.md)).
 
-- **From below** one looks up at a wall of rock along the north of the lower city, with a fall wherever the map has water. Clouds take it from 170 metres on, and the elevators go up into them.
+- **One line** (`Cliff::line`) goes along the edge of the upper city in the west, past the Halfway Inn, and along the back of the lower city in the east. North of it everything is as high as the upper city (`Town::rise`), and its ground is a mesh like that of a hill. The land goes on at both heights, and the river comes out of the Tolerideme Sea right at the height of the upper city.
+- **From below** one looks up at the wall, with a fall wherever the map has water, and with clouds before its upper part.
 - **From far away** the wall doesn't end where the haze hides a house. `Mesh::far_face` draws it nearer and as much smaller, so its picture on the screen is the right one, only pale.
-- **From above** there is nothing but air beyond the edge (`Kind::Air`), with clouds that drift by and spray where the rivers go over.
-- **Half way** the Halfway Inn stands on a ledge of its own. The Cliff Walk is a way through the rock (`Passage`), from the foot to the inn and from there on to the top. It takes the four hours up and the two and a half down that the World Lore gives it, half of them on each side of the inn.
+- **From above** one comes to within a few metres of the edge, with clouds that drift by and spray where the rivers go over. Near it one sees as far as from a tower.
+- **Half way** the Halfway Inn stands on a ledge, with rock under it down to the foot. The Cliff Walk is a way through the rock (`Passage`), from the foot to the inn and from there on to the top. It takes the four hours up and the two and a half down that the World Lore gives it, half of them on each side of the inn.
+- **The elevators** have a station at each end, where the Atlas has them, and two cables between those. A Big Winga flies under them.
 
-![The left fall from the lower city, the ledge of the Halfway Inn, the elevators, and the edge of the upper city](pictures/waterfall.png)
+![The falls from a street of the lower city, the cliff with the inn on its ledge and the cables, the edge of the upper city from the air, and the lower city from the ledge of the inn](pictures/waterfall.png)
 
 ## The White Roundies
 
@@ -281,7 +283,7 @@ Flatland's two famous bathhouses face each other, each on the Atlas's own spot f
 
 ![OutBalls from its gate and by its hot spring, by day and at night, and both from above, when they still stood side by side](pictures/baths.png)
 
-"We could put each one in a different hill" (Deovandski, 2026-12-31), so each has one, with a valley between them. They are the only hills inside a town so far: a town is built on level ground and lifted at the end ([decision 24](decisions/24-a-town-is-built-level-and-then-lifted.md)). Each is 6 metres high, its slopes go 22 metres out where there is room, and OutBalls has a steep bank to the lake behind it. Those numbers are this engine's, all in `BATHS` in `town/src/hills.rs`, until the Atlas has heights.
+"We could put each one in a different hill" (Deovandski, 2026-12-31), so each has one, with a valley between them. They are the only hills inside a town so far, and Waterfall has its cliff: a town is built on level ground and lifted at the end ([decision 24](decisions/24-a-town-is-built-level-and-then-lifted.md)). Each is 6 metres high, its slopes go 22 metres out where there is room, and OutBalls has a steep bank to the lake behind it. Those numbers are this engine's, all in `BATHS` in `town/src/hills.rs`, until the Atlas has heights.
 
 ![OutBalls and InBalls on their hills from the valley, InBalls from the gate of OutBalls, and OutBalls with its bank from over the lake](pictures/bathhouse-hills.png)
 

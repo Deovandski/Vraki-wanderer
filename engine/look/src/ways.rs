@@ -3,7 +3,7 @@
 
 use crate::mesh::Own;
 use crate::pick::on_picture;
-use crate::sights::Stuff;
+use crate::sights::{FAR, Stuff};
 use crate::{Camera, LINES, Layer, Mesh, Vista};
 use land::{Board, Land, Piece};
 use town::{Sight, Stand, Thing};
@@ -125,7 +125,7 @@ impl Vista<'_> {
                     z: t.z + p.at[2],
                     ..*t
                 };
-                own.rising([&t], eye, wind, seconds);
+                own.rising([&t], eye, FAR, wind, seconds);
                 moving.higher(own, high + p.at[1]);
             }
         }

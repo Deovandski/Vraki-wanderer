@@ -55,7 +55,10 @@ impl Sky for Heights<'_> {
     }
 
     fn floor(&self, at: Spot) -> f64 {
-        let rise = self.open.town.rise(at.map(|v| v as f32));
+        let here = at.map(|v| v as f32);
+        let town = self.open.town;
+        let cliff = town.cliff.as_ref().map_or(0.0, |c| c.under_wings(here));
+        let rise = town.rise(here).max(cliff);
         self.open
             .out(at)
             .map_or(rise.into(), |field| field.height(at))
@@ -186,15 +189,21 @@ impl Wanderer {
     /// How far one sees with the eyes this high over the ground.
     pub(crate) fn sees_as_far_as(&self, eye: f32) -> f32 {
         let scene = self.scene.as_ref();
+        // From the edge of a cliff one looks down from all of its height, and from the streets behind it one doesn't.
+        let here = self.walker.at.map(|v| v as f32);
+        let over = scene.map_or(0.0, |s| {
+            let edge = s.town.cliff.as_ref().map_or(0.0, |c| c.overlooks(here));
+            s.town.rise(here) * (1.0 - edge)
+        });
         let field = scene.and_then(|s| self.open_country(s).field);
         let Some(field) = field else {
-            return look::far(eye, self.far);
+            return look::far(eye - over, self.far);
         };
         let ground = field.height(self.walker.at).max(0.0) as f32;
         let ground = if field.outside(self.walker.at) {
             ground
         } else {
-            0.0
+            over
         };
         let usual = look::far(eye - ground, self.far);
         match self.painter {

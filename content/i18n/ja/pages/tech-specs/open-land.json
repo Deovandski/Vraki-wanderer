@@ -59,6 +59,10 @@
   "en": "A Shared Wagon waits before the gates and at the circles, and a Shared Boat lies at the docks. One picks a place, and the ride goes there by itself over roads and water. The roads, the days and the fares are the Atlas’s. A seat costs pearls, and you walk as Deovandski, whose purse never gets empty.",
   "t": "乗合馬車は門の前とサークルで待ち、乗合船は船着き場にいます。場所を選ぶと、道と水の上をひとりでにそこへ向かいます。道と日数と運賃は Atlas のものです。一席にはパールがかかり、あなたは財布が決して空にならないDeovandski として歩きます。"
  },
+ "5fa3559e4743": {
+  "en": "The city of Waterfall lies on two heights, as on the Atlas: its upper half stands on top of a cliff of 215 metres, and its rivers fall down in the middle of the city.",
+  "t": "ウォーターフォールの街は、Atlasのとおり2つの高さにあります。上の半分は高さ215メートルの崖の上に立ち、川は街の真ん中で流れ落ちます。"
+ },
  "6340f88472b4": {
   "en": "The next town is raised in the haze",
   "t": "次の町がかすみの中に建つ"
@@ -126,6 +130,10 @@
  "de169f528b22": {
   "en": "A piece of land is 256 metres wide. Its place on the map alone decides how it looks, so the same hill is there on every visit.",
   "t": "土地のひとかけらは幅 256 メートルです。見た目は地図の上の位置だけで決まるので、いつ来ても同じ丘がそこにあります。"
+ },
+ "e0d3c9888d01": {
+  "en": "One cliff between the two halves of Waterfall",
+  "t": "ウォーターフォールの2つの半分の間にある1つの崖"
  },
  "e9d44e1b8ff1": {
   "en": "What stands on the road goes by the Atlas's circles",

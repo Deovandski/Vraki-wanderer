@@ -3,7 +3,7 @@
 //! Towns are as large as the Atlas measured them, and the land between them is smaller than its map says. Most have room
 //! enough. Those few that would lie on each other move apart, which is this engine's own rule.
 
-use crate::relief::Relief;
+use crate::relief::{Relief, ease};
 use crate::{SCALE, Spot};
 use atlas::Scenery;
 use serde::{Deserialize, Serialize};
@@ -68,6 +68,64 @@ impl<'de> Deserialize<'de> for Edge {
     }
 }
 
+/// The cliff that a town lies above and below, in its own metres.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct Step {
+    /// Where its face is, from west to east. The high ground is north of it.
+    pub line: Vec<Spot>,
+    /// How high it is.
+    pub high: f64,
+}
+
+impl Step {
+    fn of(cliff: &town::Cliff) -> Step {
+        let spots = cliff.line.iter().map(|p| p.map(f64::from));
+        let mut line: Vec<Spot> = vec![];
+        for p in spots {
+            // A spot in the middle of a straight line says nothing.
+            if let [.., a, b] = line[..]
+                && ((b[0] - a[0]) * (p[1] - b[1]) - (b[1] - a[1]) * (p[0] - b[0])).abs() < 1.0
+            {
+                line.pop();
+            }
+            line.push(p.map(|v| (v * 100.0).round() / 100.0));
+        }
+        Step {
+            line,
+            high: f64::from(cliff.high),
+        }
+    }
+
+    /// Its line, as far as this beyond both of its ends.
+    fn wider(&self, by: f64) -> Vec<Spot> {
+        let ends = (self.line.first(), self.line.last());
+        let (Some(a), Some(b)) = ends else {
+            return vec![];
+        };
+        let mut line = vec![[a[0] - by, a[1]]];
+        line.extend(&self.line);
+        line.push([b[0] + by, b[1]]);
+        line
+    }
+
+    /// How far on top of it a spot is, in metres: less than nothing at its foot.
+    fn over(&self, at: Spot) -> f64 {
+        let line = self.wider(10_000.0);
+        let (mut far, mut top) = (f64::INFINITY, false);
+        for s in line.windows(2) {
+            let d = [s[1][0] - s[0][0], s[1][1] - s[0][1]];
+            let long = (d[0] * d[0] + d[1] * d[1]).max(1e-9);
+            let off = [at[0] - s[0][0], at[1] - s[0][1]];
+            let t = ((off[0] * d[0] + off[1] * d[1]) / long).clamp(0.0, 1.0);
+            far = far.min((off[0] - d[0] * t).hypot(off[1] - d[1] * t));
+            if off[0] >= 0.0 && at[0] < s[1][0] {
+                top = off[1] < d[1] * off[0] / d[0];
+            }
+        }
+        if top { far } else { -far }
+    }
+}
+
 /// What the land has to know of a town that isn't raised yet. `inspect pack` works it out.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Site {
@@ -86,6 +144,9 @@ pub struct Site {
     /// Where its boats do.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub docks: Vec<Gate>,
+    /// The cliff that it lies above and below.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub cliff: Option<Step>,
     /// It lies inside a mountain, so nobody walks over its edge: one goes in by its gate.
     pub closed: bool,
 }
@@ -151,6 +212,7 @@ impl Site {
             edge: Edge([side(0), side(1), side(2), side(3)]),
             gates: gates(false),
             docks: gates(true),
+            cliff: town.cliff.as_ref().map(Step::of),
             closed,
         }
     }
@@ -205,7 +267,7 @@ pub struct Seat {
     pub site: Site,
     /// Where the middle of its metres is on the land.
     pub at: Spot,
-    /// How high it lies over the sea, in metres.
+    /// How high it lies over the sea, in metres. The lower half of it, where it has two.
     pub level: f64,
     /// How far around it the land goes by it, in metres.
     pub ring: f64,
@@ -254,8 +316,45 @@ impl Seat {
                 nearest = (off, Some(water));
             }
         }
-        let level = nearest.1.or(place);
+        // The upper half of a town by a cliff is as high as the lake beside it, where it has one.
+        let lake = self.site.cliff.as_ref().and_then(|cliff| {
+            let mut nearest = (self.ring, None);
+            for (i, j) in (0..=steps[1]).flat_map(|j| (0..=steps[0]).map(move |i| (i, j))) {
+                let at = [from[0] + i as f64 * EVERY, from[1] + j as f64 * EVERY];
+                let off = self.off(at).max(0.0);
+                if off < nearest.0
+                    && cliff.over(self.own(at)) > 0.0
+                    && let Some(lake) = relief.lake(scenery, at)
+                {
+                    nearest = (off, Some(lake - cliff.high).filter(fits));
+                }
+            }
+            nearest.1
+        });
+        let level = lake.or(nearest.1).or(place);
         self.level = level.unwrap_or_else(|| relief.at(scenery, self.at));
+    }
+
+    /// How high the ground of the town is that lies nearest to a spot of the land.
+    pub(crate) fn high(&self, at: Spot) -> f64 {
+        /// How many metres a cliff is wide, as in the land around it.
+        const WIDE: f64 = 32.0;
+        let up = self.site.cliff.as_ref().map_or(0.0, |cliff| {
+            cliff.high * ease(cliff.over(self.own(at)) / WIDE + 0.5)
+        });
+        self.level + up
+    }
+
+    /// The land over the cliff of a town, as an area: as wide as the town and a little more, and so far to the north that
+    /// it reaches whatever is as high there.
+    pub(crate) fn above(&self) -> Option<Vec<Spot>> {
+        const ASIDE: f64 = 300.0;
+        const NORTH: f64 = 1500.0;
+        let mut area = self.site.cliff.as_ref()?.wider(ASIDE);
+        let north = self.site.low[1] - NORTH;
+        let (west, east) = (area.first()?[0], area.last()?[0]);
+        area.extend([[east, north], [west, north]]);
+        Some(area.into_iter().map(|p| self.there(p)).collect())
     }
 
     /// The kind of ground around it that goes by its own edge: all of it right there, and less and less of it farther
@@ -310,21 +409,18 @@ impl Seat {
     /// How high the ground is around it: level at first, and then as high as it would be without the town.
     pub(crate) fn level_with(&self, at: Spot, natural: f64, relief: &Relief) -> f64 {
         let away = self.off(at);
-        let ease = |t: f64| {
-            let t = t.clamp(0.0, 1.0);
-            t * t * (3.0 - 2.0 * t)
-        };
         if away <= 0.0 {
             if self.site.closed {
                 let hills = relief.hills(at, 90.0) * 14.0;
                 return self.level + ease(-away / 120.0) * (OVER + hills);
             }
-            return self.level;
+            return self.high(at);
         }
         // The slope begins now nearer and now farther, so that nobody sees that a town's ground has corners.
         let half = self.ring / 2.0;
         let begins = half * (1.25 + 0.5 * relief.hills(at, 170.0));
-        self.level + (natural - self.level) * ease((away - begins) / (self.ring - begins))
+        let own = self.high(at);
+        own + (natural - own) * ease((away - begins) / (self.ring - begins))
     }
 }
 

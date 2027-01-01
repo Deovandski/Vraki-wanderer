@@ -88,7 +88,7 @@ pub use covers::Cover;
 pub use crossings::{BOAT, Boat, WAGONS};
 pub use dice::{Dice, Drift};
 pub use doors::{Door, DoorSide, OPEN, Way};
-pub use falls::PIECE as CLIFF_PIECE;
+pub use falls::{Cliff, PIECE as CLIFF_PIECE, TALL};
 pub use folk::{Build, Dye, Garment, Guise, Outfit, PAINTS};
 pub use furniture::{Kind as FurnitureKind, Look, Piece};
 pub use geometry::{V2, middle, over_the_edge};

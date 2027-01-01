@@ -105,18 +105,22 @@ fn a_town_turns_into_the_land_without_a_step() {
         for own in around(seat, 1.0, 10.0) {
             let there = seat.there(own);
             let high = land.height(files.scenery(), there);
-            assert!((high - seat.level).abs() < 0.01, "{}: {high}", seat.site.id);
             let inside =
                 [0, 1].map(|i| own[i].clamp(seat.site.low[i] + 1.0, seat.site.high[i] - 1.0));
+            let here = inside.map(|v| v as f32);
+            // In the town the cliff of Waterfall is a wall, and in the land a slope.
+            let steep =
+                (town.cliff.as_ref()).is_some_and(|c| (c.at(here[0]) - here[1]).abs() < 40.0);
+            let off = high - seat.level - f64::from(town.rise(here));
+            assert!(steep || off.abs() < 0.01, "{}: {off} m off", seat.site.id);
             let kinds = [
                 land.kind(files.scenery(), there),
                 town.ground.at(inside[0] as f32, inside[1] as f32),
             ];
             all += 1;
             let alike = kinds[0] == kinds[1] || kinds.into_iter().all(road);
-            // The strip of sand along its water is the town's own, and so is what one looks down on from Waterfall.
-            same +=
-                u32::from(alike || matches!(kinds[1], Kind::Shore | Kind::Air) || road(kinds[0]));
+            // The strip of sand along its water is the town's own.
+            same += u32::from(alike || matches!(kinds[1], Kind::Shore) || road(kinds[0]));
         }
         // A thread of sand between the sea and a meadow isn't told of.
         assert!(
@@ -199,9 +203,23 @@ fn a_lake_on_a_mountain_stays_there() {
             assert!((high(x + to, y - to) - level).abs() < 0.01, "at {x}, {y}");
         }
     }
-    // From the lake on top of it down to the river, by Waterfall.
-    let drop = high(2320.0, 486.0) - high(2320.0, 505.0);
-    assert!(drop > 200.0, "the cliff is only {drop} m high");
+    // The river by Waterfall comes out of the lake on top of the cliff, and falls down in the middle of the city.
+    let waterfall = land.seat("waterfall").unwrap();
+    let [x, z] = waterfall.at.map(|v| v / land::SCALE);
+    let (lake, above, below) = (
+        high(x - 20.0, 486.0),
+        high(x - 20.0, 505.0),
+        high(x, z + 90.0),
+    );
+    assert!(
+        (lake - above).abs() < 1.5,
+        "the lake is at {lake}, the river at {above}"
+    );
+    assert!(
+        lake - below > 210.0,
+        "the cliff is only {} m high",
+        lake - below
+    );
 }
 
 #[test]

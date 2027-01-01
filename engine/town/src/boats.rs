@@ -13,8 +13,9 @@ use crate::geometry::{V2, along, gap};
 use crate::ground::{Ground, Kind};
 use crate::passage::Passage;
 use crate::raise::{AT_A_TIME, Mark, Raising};
+use crate::sights::Sight;
 use crate::steps::pause;
-use crate::thing::{Stand, Thing};
+use crate::thing::{SourceId, Stand, Thing};
 use atlas::Part;
 use std::collections::BTreeMap;
 
@@ -166,7 +167,7 @@ pub(crate) async fn join(r: &mut Raising<'_>, spots: &mut [Mark]) -> Vec<Mark> {
     pause().await;
     let shores = shores(r, &parts, &wanted, spots);
     pause().await;
-    let mut ways = crossings(&r.ground, &shores).await;
+    let mut ways = crossings(&r.ground, r.cliff.as_ref(), &shores).await;
     pause().await;
     ways.sort_by(|a, b| a.0.total_cmp(&b.0));
     // The cheapest first, as long as it joins two parts that nothing has joined yet.
@@ -251,7 +252,11 @@ fn shores(r: &Raising<'_>, parts: &Parts, wanted: &[u32], spots: &[Mark]) -> Vec
 }
 
 /// The best crossing between every two parts: what it costs, and its two ends.
-async fn crossings(g: &Ground, shores: &[Shore]) -> Vec<(f32, Shore, Shore)> {
+async fn crossings(
+    g: &Ground,
+    cliff: Option<&crate::Cliff>,
+    shores: &[Shore],
+) -> Vec<(f32, Shore, Shore)> {
     /// How many of the cheapest are looked at for land in the way.
     const LOOKED_AT: usize = 48;
     /// What a way around some land costs more. It is better than none at all.
@@ -262,7 +267,9 @@ async fn crossings(g: &Ground, shores: &[Shore]) -> Vec<(f32, Shore, Shore)> {
     // The shores come sorted by their parts.
     for ones in shores.chunk_by(|a, b| a.part == b.part) {
         for others in shores.chunk_by(|a, b| a.part == b.part) {
-            if ones[0].part >= others[0].part {
+            // No boat goes over the falls.
+            let high = |s: &[Shore]| cliff.map(|c| c.rise(s[0].at));
+            if ones[0].part >= others[0].part || high(ones) != high(others) {
                 continue;
             }
             pause().await;
@@ -393,9 +400,12 @@ fn cross(r: &mut Raising<'_>, a: V2, b: V2, names: [String; 2]) -> Vec<Mark> {
     marks
 }
 
-/// The elevators that the Atlas draws as lines, as in Waterfall: a shaft with a door at each end.
+/// The elevators that the Atlas draws as lines, as in Waterfall: a shaft with a door at each end, and the cables between
+/// them. "Structures controlled by cables" (the World Lore, City.md).
 fn elevators(r: &mut Raising<'_>) -> Vec<Mark> {
     const SHAFT: f32 = 6.0;
+    /// So high that the cables pass well over the edge of the cliff.
+    const HIGH: f32 = 30.0;
     let layout = r.layout;
     let levels: Vec<(V2, String)> = layout
         .districts
@@ -421,8 +431,7 @@ fn elevators(r: &mut Raising<'_>) -> Vec<Mark> {
         };
         let source = r.item(Part::Ways, &w.id, &w.kind, w.name.as_deref(), &w.origin);
         let mut ends = vec![];
-        // From below one sees them go up into the clouds.
-        for (p, high) in [(first, 12.0), (last, crate::falls::HIGH)] {
+        for p in [first, last] {
             let at = r.settle(r.plan.ground(*p), 13.0);
             let (turn, v) = r.facing(at);
             let before = |far: f32| [at[0] + v[0] * far, at[1] + v[1] * far];
@@ -444,7 +453,7 @@ fn elevators(r: &mut Raising<'_>) -> Vec<Mark> {
                 });
             };
             let wide = 2.0 * SHAFT;
-            stand(Stand::LiftShaft, at, [wide, wide, high]);
+            stand(Stand::LiftShaft, at, [wide, wide, HIGH]);
             stand(Stand::Lift, before(SHAFT + 1.1), [6.6, 1.8, 5.2]);
             let yaw = v[0].atan2(-v[1]);
             ends.push((
@@ -455,6 +464,10 @@ fn elevators(r: &mut Raising<'_>) -> Vec<Mark> {
                 yaw,
                 before(26.0),
             ));
+        }
+        for side in [-2.2, 2.2] {
+            let ends = [ends[0].0, ends[1].0].map(|p| [p[0] + side, p[1]]);
+            cable(r, source, ends, HIGH - 2.0);
         }
         for (from, to) in [(0, 1), (1, 0)] {
             let (_, line, before, v, _, sight) = ends[from];
@@ -482,6 +495,59 @@ fn elevators(r: &mut Raising<'_>) -> Vec<Mark> {
         }
     }
     marks
+}
+
+/// Hangs a cable between two spots, this high over the ground of both, in pieces so short that one sees those that are
+/// near.
+fn cable(r: &mut Raising<'_>, source: SourceId, [from, to]: [V2; 2], high: f32) {
+    const PIECE: f32 = 30.0;
+    /// How near to the edge of the high ground a piece ends. None lies on both sides of it.
+    const NEAR: f32 = 0.05;
+    let Some(cliff) = r.cliff.clone() else { return };
+    let long = gap(from, to);
+    let on = |t: f32| along(from, to, t);
+    let over = |t: f32| {
+        let p = on(t);
+        p[1] - cliff.brink(p[0])
+    };
+    let absolute = |t: f32| {
+        let [a, b] = [from, to].map(|p| cliff.rise(p));
+        high + a + (b - a) * t
+    };
+    // Where it crosses the edge. One of its ends is above, and the other one below.
+    let (mut a, mut b) = (0.0, 1.0);
+    for _ in 0..24 {
+        let m = (a + b) / 2.0;
+        if (over(m) < 0.0) == (over(0.0) < 0.0) {
+            a = m;
+        } else {
+            b = m;
+        }
+    }
+    let near = NEAR * 2.0 / long;
+    for [first, last] in [[0.0, a - near], [b + near, 1.0]] {
+        let many = ((last - first) * long / PIECE).ceil().max(1.0) as u16;
+        for n in 0..many {
+            let [s, e] =
+                [n, n + 1].map(|n| first + (last - first) * f32::from(n) / f32::from(many));
+            let (p, q) = (on(s), on(e));
+            let m = on((s + e) / 2.0);
+            let ground = cliff.rise(m);
+            r.things.push(Thing {
+                stand: Stand::Sight(Sight::Cable {
+                    up: ((absolute(e) - absolute(s)) * 100.0).round() as i16,
+                }),
+                x: m[0],
+                z: m[1],
+                w: gap(p, q),
+                d: 0.5,
+                turn: (q[1] - p[1]).atan2(q[0] - p[0]),
+                high: absolute(s) - ground,
+                source,
+                lot: None,
+            });
+        }
+    }
 }
 
 #[cfg(test)]

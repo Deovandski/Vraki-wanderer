@@ -72,6 +72,8 @@ const HOVER: f64 = 4.0;
 const STEP_UP: f64 = 0.4;
 /// How fast it goes up beside a wall, in metres a second.
 const UP_A_WALL: f64 = 9.0;
+/// How fast it sinks where the ground lies far lower all at once, as beyond the edge of a cliff.
+const OVER_AN_EDGE: f64 = 24.0;
 /// How much the back rises and falls with the wings.
 const HEAVE: f64 = 0.09;
 /// Nobody has to wait longer than this for the ground, in seconds.
@@ -245,7 +247,9 @@ impl Walker {
         let to = f.height + f.rise * STEP;
         // Whoever gets on beside a wall has its top over them. They go up along it, and aren't on the roof at once.
         let low_now = low.min(f.height + UP_A_WALL * STEP);
-        f.height = to.clamp(low_now, most.max(low));
+        // And whoever comes over the edge of a cliff sinks to where it flies there, and doesn't fall.
+        let most_now = most.max(low).max(f.height - OVER_AN_EDGE * STEP);
+        f.height = to.clamp(low_now, most_now);
         if f.height != to {
             f.rise = 0.0;
         }
@@ -430,6 +434,45 @@ mod tests {
             last = now;
         }
         assert!(w.at[0] > 60.0 && last > 214.0, "{:?}, {last} m", w.at);
+    }
+
+    /// Between the two halves of Waterfall is a wall. Right before it one may fly as high as over its top.
+    #[test]
+    fn it_gets_up_a_wall_and_sinks_slowly_beyond_its_edge() {
+        struct Falls;
+        impl Sky for Falls {
+            fn open(&self, _: Spot) -> bool {
+                true
+            }
+            fn top(&self, at: Spot, _: f64) -> f64 {
+                if at[0] > 0.0 { 215.0 } else { 0.0 }
+            }
+            fn floor(&self, at: Spot) -> f64 {
+                if at[0] > -40.0 { 215.0 } else { 0.0 }
+            }
+            fn ground(&self, at: Spot) -> Spot {
+                at
+            }
+        }
+        let mut w = up([-50.0, 0.0], std::f64::consts::FRAC_PI_2);
+        let climbing = Intent {
+            climb: 1.0,
+            ..AHEAD
+        };
+        for _ in 0..60 * 60 {
+            w.fly(&Falls, &climbing, 1.0 / 60.0);
+        }
+        assert!(w.at[0] > 60.0 && height(&w) > 215.0, "{:?}", w.at);
+        // And back again.
+        w.yaw = -std::f64::consts::FRAC_PI_2;
+        let mut last = height(&w);
+        for _ in 0..60 * 90 {
+            w.fly(&Falls, &AHEAD, 1.0 / 60.0);
+            let now = height(&w);
+            assert!((now - last).abs() < 1.0, "it jumps from {last} to {now}");
+            last = now;
+        }
+        assert!(w.at[0] < -60.0 && last < 130.0, "{:?}, {last} m", w.at);
     }
 
     #[test]

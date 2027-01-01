@@ -569,8 +569,8 @@ impl Scene {
     pub fn rising(&self, moving: &mut Mesh, camera: &Camera, wind: [f32; 2], seconds: f64) {
         if self.shows_the_street(camera) {
             let eye = [camera.eye[0], camera.eye[2]];
-            moving.rising(&self.rising, eye, wind, seconds);
-            moving.beyond(&self.rising, eye, camera.far);
+            moving.rising(&self.rising, eye, camera.far, wind, seconds);
+            moving.beyond(&self.rising, camera.eye, camera.far);
         }
     }
 

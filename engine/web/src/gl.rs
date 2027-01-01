@@ -372,7 +372,7 @@ impl GlPainter {
         camera: &Camera,
         light: &Light,
     ) -> Result<(), JsValue> {
-        if scene.town.hills.is_empty() {
+        if scene.town.is_level() {
             return Ok(());
         }
         let gl = &self.gl;

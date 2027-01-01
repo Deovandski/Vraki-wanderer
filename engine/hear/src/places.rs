@@ -32,7 +32,7 @@ fn cue(town: &Town, thing: &Thing) -> Option<&'static str> {
         Stand::Sight(s) => match s {
             Sight::Fireplace | Sight::Campfire => "fire",
             Sight::Geyser | Sight::SkinPeeler => "fountain",
-            Sight::Falls { .. } => "falls",
+            Sight::Falls => "falls",
             _ => return None,
         },
         Stand::Shop(n) => match town.fronts.get(usize::from(n))?.0.as_str() {

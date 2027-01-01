@@ -7,11 +7,9 @@
 //! is 600 metres high.
 
 use crate::{SCALE, Spot};
-use atlas::{Heights, Scenery, is_wet};
-use town::{Dice, Kind};
+use atlas::{Heights, Scenery, Wet, is_wet};
+use town::{Dice, Kind, TALL};
 
-/// Metres here for every metre of the Atlas.
-pub(crate) const TALL: f64 = 0.1;
 /// How many cells of the scenery it takes the land to rise from the water to its full height.
 const SHORE: i64 = 5;
 /// How many times as far a water counts that is at the other end of a cliff.
@@ -63,7 +61,7 @@ fn above(high: f64, least: f64) -> f64 {
     }
 }
 
-fn ease(t: f64) -> f64 {
+pub(crate) fn ease(t: f64) -> f64 {
     let t = t.clamp(0.0, 1.0);
     t * t * (3.0 - 2.0 * t)
 }
@@ -197,6 +195,22 @@ impl Relief {
     pub fn water(&self, scenery: &Scenery, at: Spot) -> Option<f64> {
         let [x, y] = at.map(|v| (v / SCALE / CELL).floor() as i64);
         is_wet(scenery.cell(x, y)).then(|| self.surface((x, y)))
+    }
+
+    /// The same, where it is the sea or a lake.
+    pub fn lake(&self, scenery: &Scenery, at: Spot) -> Option<f64> {
+        let [x, y] = at.map(|v| (v / SCALE / CELL).floor() as i64);
+        let wet = is_wet(scenery.cell(x, y)).then(|| self.heights.water(Relief::middle((x, y))));
+        match wet? {
+            Wet::Level(high) => Some(high * TALL),
+            Wet::Stream(_) => None,
+        }
+    }
+
+    /// Raises the ground at the foot of a cliff to its top inside of an area, which is so high there, in metres.
+    pub fn lift(&mut self, area: &[Spot], high: f64) {
+        let area = area.iter().map(|p| p.map(|v| v / SCALE)).collect();
+        self.heights.lift(area, high / TALL);
     }
 
     /// How high the Atlas has a town, in metres.

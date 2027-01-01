@@ -27,5 +27,5 @@ The wind still reads `weather/ground.json`. Whether that should follow the new h
 
 ## What would change it
 
-- Waterfall gets its two heights. It lies at the foot and on top of the cliff, and the walk builds both halves at one.
+- Waterfall has two heights since [decision 26](26-one-cliff-between-the-halves-of-waterfall.md), and the cliff of the Atlas runs between them here.
 - The Atlas gets heights inside of towns. Then the two hills of [decision 24](24-a-town-is-built-level-and-then-lifted.md) come from there.

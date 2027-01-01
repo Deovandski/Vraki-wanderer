@@ -25,4 +25,5 @@ A hill is a grid of heights, one every 2 metres, and the ground is as flat betwe
 ## What would change it
 
 - The Atlas gets heights for its towns, which Deovandski asked for on the same day. They are read into the same grids, and `BATHS` in `town/src/hills.rs` goes away.
+- Waterfall lies on two levels since [decision 26](26-one-cliff-between-the-halves-of-waterfall.md): a cliff is a line, and no grid.
 - Houses on slopes: then a house needs a foot of its own, level under it.

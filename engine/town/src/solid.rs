@@ -94,6 +94,9 @@ impl Solid {
                 | Sight::LineEnd
                 | Sight::Spray
                 | Sight::Cloud
+                | Sight::Cable { .. }
+                | Sight::CliffEnd
+                | Sight::Buttress
                 | Sight::OpenGate
                 | Sight::Flag { .. }
                 | Sight::Spring

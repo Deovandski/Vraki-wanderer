@@ -96,3 +96,92 @@ fn whoever_looks_up_a_hill_sees_it_and_what_stands_on_it() {
         "over it one sees the bathhouse: {hit:?}"
     );
 }
+
+fn waterfall() -> Town {
+    let atlas = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../atlas");
+    let files = Files::open(&atlas).unwrap();
+    files.raise("waterfall").unwrap()
+}
+
+#[test]
+fn the_high_ground_of_waterfall_is_painted_up_to_the_face_of_its_cliff() {
+    let town = waterfall();
+    let cliff = town.cliff.clone().unwrap();
+    let scene = Scene::new(town.clone());
+    let [x0, z0, x1, _] = town.ground.oblong([0.0; 2]);
+    // As much as there is ground north of the face, and no more.
+    let (mut painted, mut all) = (0.0, 0.0);
+    for t in scene.hills().as_chunks::<3>().0 {
+        assert!(t[0][1] == cliff.high || t[0][1] == cliff.half(), "{t:?}");
+        if t[0][1] == cliff.high {
+            let [a, b, c] = t.map(|p| [f64::from(p[0]), f64::from(p[2])]);
+            let size = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+            painted += size.abs() / 2.0;
+        }
+    }
+    for n in 0..(x1 - x0) as u16 {
+        all += f64::from(cliff.at(x0 + f32::from(n) + 0.5) - z0);
+    }
+    assert!((painted / all - 1.0).abs() < 2e-3, "{painted} of {all}");
+}
+
+#[test]
+fn nobody_walks_over_the_edge_of_waterfall() {
+    let town = waterfall();
+    let high = f64::from(town.cliff.as_ref().unwrap().high);
+    let hotel = (town.spots.iter()).find(|s| s.id == "waterfall-above-the-clouds-hotel");
+    let mut w = Walker::new(hotel.unwrap().at.map(f64::from), 0.0);
+    for n in 0..24_u16 {
+        // To the south, now a little more to the one side and now to the other, along every wall that is in the way.
+        w.yaw = std::f64::consts::PI + f64::from(n % 5) * 0.5 - 1.0;
+        let on = Intent {
+            ahead: 1.0,
+            run: true,
+            ..Intent::default()
+        };
+        for _ in 0..600 {
+            w.go(&town, &on, 1.0 / 60.0);
+            let eyes = w.eyes(&town, false)[1];
+            assert!(eyes > high + 1.0, "{eyes} at {:?}", w.at);
+        }
+    }
+    let over = town
+        .cliff
+        .as_ref()
+        .unwrap()
+        .overlooks(w.at.map(|v| v as f32));
+    assert!(over > 0.9, "the edge is {over} near");
+}
+
+#[test]
+fn from_the_lower_city_one_sees_the_cliff_and_nothing_behind_it() {
+    let town = waterfall();
+    let ([x, z], yaw) = town.start;
+    let eye = town.rise([x, z]) + 1.65;
+    assert!(eye < 2.0, "one begins at the foot");
+    let camera = |pitch: f32| Camera {
+        eye: [x, eye, z],
+        yaw,
+        pitch,
+        shape: 1.6,
+        far: 1200.0,
+    };
+    let textures = textures();
+    let hit = pick(&town, &camera(0.2), [0.2, 0.0], &textures);
+    let Some(Hit::Thing(t, _)) = hit else {
+        panic!("{hit:?}")
+    };
+    let wall = [Sight::Face, Sight::Falls].map(Stand::Sight);
+    assert!(wall.contains(&t.stand), "{t:?}");
+}
+
+#[test]
+fn a_big_winga_flies_under_the_cables() {
+    let town = waterfall();
+    let scene = Scene::new(town.clone());
+    let cable = |t: &&Thing| matches!(t.stand, Stand::Sight(Sight::Cable { .. })) && t.high > 60.0;
+    let t = town.things.iter().find(cable).unwrap();
+    let mut roofs = look::Roofs::default();
+    roofs.measure(&scene, [t.x, t.z]);
+    assert!(roofs.top([t.x, t.z], 1.0) < 20.0, "{t:?}");
+}

@@ -1,4 +1,4 @@
-//! Hills inside a town. Everywhere else its ground is level.
+//! Hills inside a town. Everywhere else its ground is level, but for Waterfall with its cliff (`falls.rs`).
 //!
 //! "I think you're close but we could put each one in a different hill" (Deovandski, 2026-12-31, about Flatland's two
 //! bathhouses). Everything in a town is built on level ground, and [`Town::rise`] says how much higher each spot of it
@@ -163,6 +163,13 @@ impl Raising<'_> {
 impl Town {
     /// How much higher the ground is at a spot than the level ground of the town, in metres.
     pub fn rise(&self, p: V2) -> f32 {
-        self.hills.iter().map(|h| h.rise(p)).fold(0.0, f32::max)
+        let hills = self.hills.iter().map(|h| h.rise(p));
+        let cliff = self.cliff.iter().map(|c| c.rise(p));
+        hills.chain(cliff).fold(0.0, f32::max)
+    }
+
+    /// Is all of its ground equally high?
+    pub fn is_level(&self) -> bool {
+        self.hills.is_empty() && self.cliff.is_none()
     }
 }

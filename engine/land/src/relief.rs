@@ -207,12 +207,6 @@ impl Relief {
         }
     }
 
-    /// Raises the ground at the foot of a cliff to its top inside of an area, which is so high there, in metres.
-    pub fn lift(&mut self, area: &[Spot], high: f64) {
-        let area = area.iter().map(|p| p.map(|v| v / SCALE)).collect();
-        self.heights.lift(area, high / TALL);
-    }
-
     /// How high the Atlas has a town, in metres.
     pub fn place(&self, id: &str) -> Option<f64> {
         self.heights.place(id).map(|v| v * TALL)

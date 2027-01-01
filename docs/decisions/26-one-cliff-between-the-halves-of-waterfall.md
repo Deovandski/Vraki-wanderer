@@ -10,7 +10,7 @@ Both halves of Waterfall lay at one height. Between them was a strip of air, a k
 
 - The layout of the city has the upper half 2,153 metres over the lower one: 10,764 steps of 20 cm. A tenth of that is 215.3 metres.
 - The layout draws the face of the cliff between them from the front, so it is a wide strip on the map, with the Halfway Inn in the middle.
-- The heights of the whole map have a cliff too. It goes around both halves and closes 900 metres north of the town's ground, so there the upper city lies at the foot of it. A spot every 15 km can't know better.
+- The heights of the whole map have a cliff too. It went around both halves at first, so the upper city lay at the foot of it. Since the Atlas's pull request 159 (2027-01-01) it runs between them, from the corner of the plains through the Halfway Inn to their next corner.
 
 ## What was weighed
 
@@ -23,12 +23,13 @@ Both halves of Waterfall lay at one height. Between them was a strip of air, a k
 The last one. Nothing in either city moves.
 
 - `town/src/falls.rs` lays one line from west to east: along the edge of the upper city, past the back of the Halfway Inn, and along the back of the lower city. `Town::rise` is 215.3 metres north of it, half of that on the ledge of the inn, and nothing south of it. [Decision 24](24-a-town-is-built-level-and-then-lifted.md) does the rest.
-- In the land the cliff runs along the same line, and the notch that the Atlas's cliff has around the upper city is as high as the city (`Heights::lift`). The plateau, the lake and the river north of it are where they were.
+- The land beside the town has the Atlas's cliff. In the west it is the same line. In the east the wall of the town stands up to 27 pixels of the map farther south, at the back of the lower city, and the slope around the town joins the two. The picture has it before that on the left and now on the right, from the lower city to the east.
 - The upper city is as high as the Tolerideme Sea, whose water goes on in its river. So the lower one lies 1.7 metres over the sea.
 - The elevators are two stations a kilometre apart, as the Atlas draws them, with cables between them.
 - No boat goes over the falls, and nobody walks over the edge. A Big Winga gets up the wall, and sinks slowly when it comes over the edge.
 
+![The cliff east of the lower city, before and now, seen from two spots](../pictures/waterfall-cliff-east.png)
+
 ## What would change it
 
-- The Atlas leads its cliff between the two halves. Then `Heights::lift` goes away.
 - The Atlas says where the face stands on the ground, and not only how it looks from the front.

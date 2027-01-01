@@ -3,8 +3,8 @@
 
 use land::{KINDS, PIECE, Piece as LandPiece};
 use look::{
-    Beyond, Camera, Corner, Dress, Key, LAYERS, Light, Lights, MOON_SIZE, Mesh, Moving, SUN_SIZE,
-    Scene, Square, TEXELS, Vista, growth, palette, relief, sizes, textures,
+    Beyond, Camera, Corner, Dress, Key, LAYERS, Light, Lights, MOON_SIZE, Mesh, Moving, Quality,
+    SUN_SIZE, Scene, Square, TEXELS, Vista, growth, palette, relief, sizes, textures,
 };
 use std::collections::{HashMap, hash_map::Entry};
 use town::{Ground, Kind};

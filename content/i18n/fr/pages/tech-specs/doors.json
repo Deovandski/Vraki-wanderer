@@ -95,6 +95,10 @@
   "en": "The castles, the palace and the embassies are larger inside than a hole in a wall can show. Whoever opens one of their front doors stands behind it at once.",
   "t": "Les châteaux, le palais et les ambassades sont plus grands à l’intérieur que ce que peut montrer un trou dans un mur. Qui ouvre l’une de leurs portes d’entrée se retrouve aussitôt derrière."
  },
+ "da3c037487bb": {
+  "en": "The engine has one ground at every spot, and that keeps both painters fast. Stairs lead there, and nobody sees the jump.",
+  "t": "Le moteur n’a qu’un seul sol en chaque point, et cela garde les deux peintres rapides. Des escaliers y mènent, et personne ne voit le saut."
+ },
  "db16453a90aa": {
   "en": "What stands in a home is a list of facts for each town or kingdom, in the format of the Atlas. The engine builds from that list, so new furniture needs no new code.",
   "t": "Ce qui se trouve dans un foyer est une liste de faits pour chaque ville ou royaume, au format de l’Atlas. Le moteur construit à partir de cette liste : de nouveaux meubles ne demandent donc aucun nouveau code."
@@ -118,9 +122,5 @@
  "f4813c8386b8": {
   "en": "What the Atlas lacks is proposed in its own format",
   "t": "Ce qui manque à l’Atlas est proposé dans son propre format"
- },
- "fb523cfbab2b": {
-  "en": "The ground of the engine is flat, and that keeps both painters fast. Stairs lead there, and nobody sees the jump.",
-  "t": "Le sol du moteur est plat, et c’est ce qui garde les deux peintres rapides. Des escaliers y mènent, et personne ne voit le saut."
  }
 }

@@ -7,6 +7,7 @@
 use crate::folk::Build;
 use crate::geometry::{V2, along, gap};
 use crate::ground::Kind;
+use crate::hills::BATHS;
 use crate::people::{LOOKS, Person};
 use crate::raise::Raising;
 use crate::sights::{Sight, beside};
@@ -65,6 +66,9 @@ impl Raising<'_> {
         );
         let spot = |u: f32, v: f32| beside(at, turn, u * size, v * size);
         let c = if inner { INBALLS } else { OUTBALLS };
+        // "We could put each one in a different hill" (Deovandski, 2026-12-31). Before the gate there is room for the soap.
+        let reach = [c.half * size, 3.0 - FRONT * size, BACK * size + DEEP];
+        self.hill(at, turn, reach, &BATHS, source);
         let mut dice = self.dice(if inner { "inballs" } else { "outballs" });
         let wall = self.wall(&mut dice);
         let house = beside(at, turn, 0.0, BACK * size + DEEP / 2.0);

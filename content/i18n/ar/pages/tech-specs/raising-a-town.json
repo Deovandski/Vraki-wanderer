@@ -11,6 +11,10 @@
   "en": "What happens when a town opens",
   "t": "ما يحدث حين تُفتح مدينة"
  },
+ "29e2b0a4feac": {
+  "en": "A town is built level and then lifted",
+  "t": "تُبنى المدينة مستوية ثم تُرفع"
+ },
  "2ac961576e97": {
   "en": "Some buildings have a shape of their own, after the World Lore or after a model of the Atlas: Sanbi Castle, Forway’s palace, the Tastyleaf Tree and many more.",
   "t": "لبعض المباني شكل خاص بها، بحسب «عالم القصة» أو بحسب نموذج من الأطلس: قلعة سانبي وقصر فورواي وشجرة تيستي ليف وغيرها الكثير."
@@ -67,9 +71,17 @@
   "en": "Everything has a source",
   "t": "لكل شيء مصدر"
  },
+ "ab241ae6165a": {
+  "en": "Built level, and then lifted",
+  "t": "تُبنى مستوية ثم تُرفع"
+ },
  "ad18fb1c1eea": {
   "en": "The country around it",
   "t": "الأرض المحيطة بها"
+ },
+ "b0549c0dc788": {
+  "en": "A town is built on flat ground, and a grid of heights lifts all of it at the end. So no house, person or door has to know about a hill.",
+  "t": "تُبنى المدينة على أرض مستوية، وفي النهاية ترفع شبكة من الارتفاعات كل شيء. وهكذا لا يحتاج أي بيت أو شخص أو باب إلى أن يعرف شيئًا عن تل."
  },
  "b1ccd89e2074": {
   "en": "A layout, the scenery of the world map, <code translate=\"no\">models/houses.json</code> and the shops",

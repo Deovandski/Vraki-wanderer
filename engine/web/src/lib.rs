@@ -602,6 +602,8 @@ impl Wanderer {
                 street.zip_line(line, &riders, camera.eye, camera.far);
             }
             scene.rising(street, &camera, air.wind, self.lived);
+            street.on_hills(&scene.town);
+            // Whoever rides and the rain are as high as they are.
             for other in &others {
                 other.paint(street, &see);
             }
@@ -610,10 +612,15 @@ impl Wanderer {
             }
             scene.falling(street, &air, &camera, self.lived);
         }
-        scene.doors(&mut moving, &camera);
+        let mut leaves = Moving::default();
+        scene.doors(&mut leaves, &camera);
         for (people, up) in scene.beyond_the_well(camera.eye, PEOPLE_FAR, self.lived, hour) {
-            moving.rooms.higher(Mesh::of_people(&people, &see), up);
+            leaves.rooms.higher(Mesh::of_people(&people, &see), up);
         }
+        moving.rooms.corners.append(&mut leaves.rooms.corners);
+        moving.rooms.on_hills(&scene.town);
+        leaves.street.on_hills(&scene.town);
+        moving.street.corners.append(&mut leaves.street.corners);
         // On the zip line one holds on to it, over one's head.
         if self.ride.is_none() && self.drive.is_none() {
             let mine = if own {

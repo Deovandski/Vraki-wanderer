@@ -30,9 +30,9 @@ impl Wanderer {
         let open = self.open_country(scene);
         let field = open.out(self.walker.at);
         // Out on the land the ground is as high as the hills are, and what sounds there stands on it.
-        let ground = field.map_or(0.0, |f| f.height(self.walker.at) as f32);
-        let [x, z] = town.really_at(self.sees_from().map(f64::from));
         let here = self.walker.at.map(|v| v as f32);
+        let ground = field.map_or(town.rise(here), |f| f.height(self.walker.at) as f32);
+        let [x, z] = town.really_at(self.sees_from().map(f64::from));
         let room = match self.walker.flight {
             Some(_) => None,
             None => town.room_around(camera.eye),

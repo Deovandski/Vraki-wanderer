@@ -223,7 +223,7 @@ Where the Atlas marks no crossing, `town/src/boats.rs` still adds the small boat
 
 "A zip line from the mountain into the base of the Skin Peeler Geyser. Goes really fast" (the World Lore, City.md). `town/src/line.rs` hangs the Sorefaries Line between the two, and `look/src/line.rs` draws it.
 
-- **The mountain** reaches the Atlas's spot with a spur of rock, 52 metres high, because the ground of a town is flat. Its top is a room beside the town, like the gallery of a lighthouse.
+- **The mountain** reaches the Atlas's spot with a spur of rock, 52 metres high, because the ground of a town was flat when it was built. Its top is a room beside the town, like the gallery of a lighthouse.
 - **The ride** begins where one walks over the edge, under the frame. `Line::at` says where one is after so many seconds, at up to 130 km/h, and one can look around on the way. Whoever asks their device for less motion is at the bottom at once.
 - **Houses** keep away from where the line hangs low, and a test looks for anything in its way.
 - **Others** ride too, from 6 AM to 10 PM. Like the people in the streets, nobody of them is stored.
@@ -279,6 +279,10 @@ In one of those pictures two guards stand before the pipe. They do here, at ever
 Flatland's two famous bathhouses face each other, each on the Atlas's own spot for it, with a lane from gate to gate (`town/src/baths.rs`). OutBalls has "the biggest hot spring", InBalls the smaller one (City.md). One goes in under the banner and wades into the water, in every season. The screens, the houses and the banners are this engine's, and so is the way that leads there: where the map has a spot on a cliff, the findings page says so too. The table with ball-shaped soap is there because of the children who renamed the banner.
 
 ![OutBalls from its gate and by its hot spring, by day and at night, and both from above, when they still stood side by side](pictures/baths.png)
+
+"We could put each one in a different hill" (Deovandski, 2026-12-31), so each has one, with a valley between them. They are the only hills inside a town so far: a town is built on level ground and lifted at the end ([decision 24](decisions/24-a-town-is-built-level-and-then-lifted.md)). Each is 6 metres high, its slopes go 22 metres out where there is room, and OutBalls has a steep bank to the lake behind it. Those numbers are this engine's, all in `BATHS` in `town/src/hills.rs`, until the Atlas has heights.
+
+![OutBalls and InBalls on their hills from the valley, InBalls from the gate of OutBalls, and OutBalls with its bank from over the lake](pictures/bathhouse-hills.png)
 
 ## The Finger Cake Factory and the 300kg Club
 

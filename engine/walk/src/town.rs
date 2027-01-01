@@ -10,7 +10,8 @@ impl Land for Town {
 
     /// Flat, until the Atlas has heights, but for the lookouts.
     fn height(&self, at: Spot) -> f32 {
-        Town::height(self, at.map(|v| v as f32))
+        let at = at.map(|v| v as f32);
+        Town::height(self, at) + self.rise(at)
     }
 
     fn step(&self, at: Spot, from: f64) -> f64 {

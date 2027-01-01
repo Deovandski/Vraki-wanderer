@@ -95,6 +95,10 @@
   "en": "The castles, the palace and the embassies are larger inside than a hole in a wall can show. Whoever opens one of their front doors stands behind it at once.",
   "t": "Bahagian dalam istana dan kedutaan lebih luas daripada yang dapat ditunjukkan oleh lubang pada dinding. Sesiapa yang membuka pintu hadapannya terus berdiri di sebaliknya."
  },
+ "da3c037487bb": {
+  "en": "The engine has one ground at every spot, and that keeps both painters fast. Stairs lead there, and nobody sees the jump.",
+  "t": "Enjin hanya mempunyai satu permukaan tanah di setiap tempat, dan itu mengekalkan kelajuan kedua-dua pelukis. Tangga menuju ke sana, dan tiada siapa nampak lompatannya."
+ },
  "db16453a90aa": {
   "en": "What stands in a home is a list of facts for each town or kingdom, in the format of the Atlas. The engine builds from that list, so new furniture needs no new code.",
   "t": "Apa yang ada di dalam sebuah rumah ialah senarai fakta bagi setiap bandar atau kerajaan, dalam format Atlas. Enjin membina daripada senarai itu, jadi perabot baharu tidak memerlukan kod baharu."
@@ -118,9 +122,5 @@
  "f4813c8386b8": {
   "en": "What the Atlas lacks is proposed in its own format",
   "t": "Apa yang tiada pada Atlas dicadangkan dalam formatnya sendiri"
- },
- "fb523cfbab2b": {
-  "en": "The ground of the engine is flat, and that keeps both painters fast. Stairs lead there, and nobody sees the jump.",
-  "t": "Tanah enjin ini rata, dan itu menjadikan kedua-dua pelukis kekal pantas. Tangga menuju ke sana, dan tiada siapa melihat lompatannya."
  }
 }

@@ -109,6 +109,8 @@ pub struct Town {
     pub cave: bool,
     /// What one walks on.
     pub ground: Ground,
+    /// Its hills. Most towns have none.
+    pub hills: Vec<crate::Hill>,
     /// What stands on it.
     pub things: Vec<Thing>,
     /// The Atlas's models that stand in it, by the number in [`Stand::Model`].
@@ -382,6 +384,7 @@ pub(crate) struct Raising<'a> {
     pub(crate) bathes_all_year: bool,
     pub(crate) outside: Option<Outside>,
     pub(crate) line: Option<Line>,
+    pub(crate) hills: Vec<crate::Hill>,
     /// Ground that no house may take, and how far around it.
     pub(crate) kept: Vec<(V2, f32)>,
 }
@@ -496,6 +499,7 @@ pub(crate) async fn in_steps(
         bathes_all_year: false,
         outside: None,
         line: None,
+        hills: Vec::new(),
     };
     let from_map = r.rule(
         None,
@@ -2237,6 +2241,7 @@ impl Raising<'_> {
             herds: self.herds,
             bentis: vec![],
             routes: self.routes,
+            hills: self.hills,
             bathers: self.bathers,
             visitors: self.visitors,
             regulars: self.regulars,

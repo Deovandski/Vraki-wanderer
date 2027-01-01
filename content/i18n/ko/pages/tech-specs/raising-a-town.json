@@ -11,6 +11,10 @@
   "en": "What happens when a town opens",
   "t": "도시가 열릴 때 일어나는 일"
  },
+ "29e2b0a4feac": {
+  "en": "A town is built level and then lifted",
+  "t": "마을은 평평하게 지은 뒤 들어 올린다"
+ },
  "2ac961576e97": {
   "en": "Some buildings have a shape of their own, after the World Lore or after a model of the Atlas: Sanbi Castle, Forway’s palace, the Tastyleaf Tree and many more.",
   "t": "세계관이나 Atlas의 모델을 따라 자기만의 모양을 지닌 건물도 있습니다. 산비 성, 포웨이의 궁, 테이스티리프 나무, 그 밖에도 많습니다."
@@ -67,9 +71,17 @@
   "en": "Everything has a source",
   "t": "모든 것에 출처가 있다"
  },
+ "ab241ae6165a": {
+  "en": "Built level, and then lifted",
+  "t": "평평하게 짓고 나서 들어 올린다"
+ },
  "ad18fb1c1eea": {
   "en": "The country around it",
   "t": "그 둘레의 땅"
+ },
+ "b0549c0dc788": {
+  "en": "A town is built on flat ground, and a grid of heights lifts all of it at the end. So no house, person or door has to know about a hill.",
+  "t": "마을은 평평한 땅 위에 지어지고, 마지막에 높이 격자가 전체를 들어 올립니다. 그래서 집도 사람도 문도 언덕을 알 필요가 없습니다."
  },
  "b1ccd89e2074": {
   "en": "A layout, the scenery of the world map, <code translate=\"no\">models/houses.json</code> and the shops",

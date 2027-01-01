@@ -251,7 +251,7 @@ impl Ground {
     }
 
     /// The middle of a cell.
-    pub(crate) fn spot(&self, index: usize) -> V2 {
+    pub fn spot(&self, index: usize) -> V2 {
         [
             self.x0 + ((index % self.w) as f32 + 0.5) * self.cell,
             self.z0 + ((index / self.w) as f32 + 0.5) * self.cell,

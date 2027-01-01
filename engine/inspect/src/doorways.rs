@@ -15,7 +15,7 @@ fn before(town: &Town, at: V2, into: V2, back: f32, textures: &[u8]) -> Vec<Door
     let p = [0, 1].map(|i| at[i] - into[i] * back);
     let eye = town.sees_from(p.map(f64::from)).map(|v| v as f32);
     let camera = Camera {
-        eye: [eye[0], town.height(p) + 1.65, eye[1]],
+        eye: [eye[0], town.height(p) + town.rise(p) + 1.65, eye[1]],
         yaw: into[0].atan2(-into[1]),
         pitch: 0.0,
         shape: 1.6,

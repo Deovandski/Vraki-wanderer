@@ -3,8 +3,8 @@
 
 use land::{KINDS, PIECE, Piece as LandPiece};
 use look::{
-    Beyond, Camera, Dress, Key, LAYERS, LINES, Light, Lights, MOON_SIZE, Mesh, Moving, SUN_SIZE,
-    Scene, Square, TEXELS, Vista, growth, palette, relief, sizes, textures,
+    Beyond, Camera, Corner, Dress, Key, LAYERS, LINES, Light, Lights, MOON_SIZE, Mesh, Moving,
+    SUN_SIZE, Scene, Square, TEXELS, Vista, growth, palette, relief, sizes, textures,
 };
 use std::collections::{HashMap, hash_map::Entry};
 use town::{Ground, Kind};
@@ -41,6 +41,8 @@ struct Piece {
 #[derive(Default)]
 struct Town {
     kinds: Option<WebGlTexture>,
+    /// The ground of its hills, once it was in sight.
+    hills: Option<Piece>,
     pieces: HashMap<Square, Piece>,
 }
 
@@ -244,7 +246,7 @@ impl GlPainter {
 
     fn forget(&mut self, town: usize) {
         let town = std::mem::take(&mut self.towns[town]);
-        for p in town.pieces.values() {
+        for p in town.pieces.values().chain(&town.hills) {
             p.delete(&self.gl);
         }
         self.gl.delete_texture(town.kinds.as_ref());
@@ -310,6 +312,12 @@ impl GlPainter {
                 .extend((beyond.other).map(|(other, at)| other.town.ground.oblong([at[0], at[2]])));
             self.spread(land, &towns, camera, light)?;
         }
+        if seen.street.is_some() {
+            self.hills(0, scene, camera, light)?;
+        }
+        if let Some((other, at)) = beyond.other {
+            self.hills(1, other, &camera.from(at), light)?;
+        }
         let street = seen.street.unwrap_or_default();
         // Each side of a door in its own light.
         for (seen, moving, light, n) in [
@@ -354,6 +362,39 @@ impl GlPainter {
         gl.bind_texture(Gl::TEXTURE_2D, self.towns[town].kinds.as_ref());
         gl.draw_arrays(Gl::TRIANGLES, 0, 3);
         self.draws += 1;
+    }
+
+    /// The ground of the hills in one of the two towns, over its level ground.
+    fn hills(
+        &mut self,
+        town: usize,
+        scene: &Scene,
+        camera: &Camera,
+        light: &Light,
+    ) -> Result<(), JsValue> {
+        if scene.town.hills.is_empty() {
+            return Ok(());
+        }
+        let gl = &self.gl;
+        let Town { kinds, hills, .. } = &mut self.towns[town];
+        if hills.is_none() {
+            *hills = Some(Piece::relief(gl, scene.hills())?);
+        }
+        self.land.look_through(gl, camera, light);
+        let at = &self.land.at;
+        // Nothing hides a part of it.
+        let edges = [1.0f32, 1.0, -1.0, -1.0].repeat(2);
+        gl.uniform4fv_with_f32_array(at.get("towns"), &edges);
+        let field = &scene.town.ground;
+        gl.uniform4f(at.get("field"), field.x0, field.z0, field.cell, 0.0);
+        gl.active_texture(Gl::TEXTURE0);
+        gl.bind_texture(Gl::TEXTURE_2D, kinds.as_ref());
+        if let Some(hills) = hills {
+            hills.draw(gl);
+            self.triangles += hills.count as usize / 3;
+            self.draws += 1;
+        }
+        Ok(())
     }
 
     /// Squares of one of the two towns.
@@ -604,13 +645,17 @@ impl Piece {
 
     /// The ground of a piece of land.
     fn land(gl: &Gl, piece: &LandPiece, step: u8) -> Result<Piece, JsValue> {
+        Piece::relief(gl, &relief(piece, step))
+    }
+
+    /// Ground that isn't level.
+    fn relief(gl: &Gl, corners: &[Corner]) -> Result<Piece, JsValue> {
         let list = gl.create_vertex_array().ok_or("no vertex array")?;
         gl.bind_vertex_array(Some(&list));
         let buffer = gl.create_buffer().ok_or("no buffer")?;
         gl.bind_buffer(Gl::ARRAY_BUFFER, Some(&buffer));
         gl.enable_vertex_attrib_array(0);
         gl.vertex_attrib_pointer_with_i32(0, 4, Gl::FLOAT, false, LAND_CORNER, 0);
-        let corners = relief(piece, step);
         let bytes: Vec<u8> = (corners.iter().flatten())
             .flat_map(|v| v.to_le_bytes())
             .collect();

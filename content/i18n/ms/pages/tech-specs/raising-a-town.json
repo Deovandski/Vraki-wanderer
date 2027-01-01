@@ -11,6 +11,10 @@
   "en": "What happens when a town opens",
   "t": "Apa yang berlaku apabila sebuah bandar dibuka"
  },
+ "29e2b0a4feac": {
+  "en": "A town is built level and then lifted",
+  "t": "Sebuah bandar dibina rata, kemudian dinaikkan"
+ },
  "2ac961576e97": {
   "en": "Some buildings have a shape of their own, after the World Lore or after a model of the Atlas: Sanbi Castle, Forway’s palace, the Tastyleaf Tree and many more.",
   "t": "Sesetengah bangunan mempunyai bentuknya sendiri, mengikut Lore Dunia atau mengikut model Atlas: Istana Sanbi, istana Forway, Pokok Tastyleaf dan banyak lagi."
@@ -67,9 +71,17 @@
   "en": "Everything has a source",
   "t": "Semuanya ada sumber"
  },
+ "ab241ae6165a": {
+  "en": "Built level, and then lifted",
+  "t": "Dibina rata, kemudian dinaikkan"
+ },
  "ad18fb1c1eea": {
   "en": "The country around it",
   "t": "Tanah di sekelilingnya"
+ },
+ "b0549c0dc788": {
+  "en": "A town is built on flat ground, and a grid of heights lifts all of it at the end. So no house, person or door has to know about a hill.",
+  "t": "Sebuah bandar dibina di atas tanah rata, dan pada akhirnya satu grid ketinggian menaikkan semuanya. Jadi tiada rumah, orang atau pintu yang perlu tahu tentang bukit."
  },
  "b1ccd89e2074": {
   "en": "A layout, the scenery of the world map, <code translate=\"no\">models/houses.json</code> and the shops",

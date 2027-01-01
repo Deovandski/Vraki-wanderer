@@ -95,6 +95,10 @@
   "en": "The castles, the palace and the embassies are larger inside than a hole in a wall can show. Whoever opens one of their front doors stands behind it at once.",
   "t": "성과 궁과 대사관의 안은 벽에 난 구멍으로 보여 줄 수 있는 것보다 넓습니다. 그 정문을 여는 사람은 곧바로 문 안쪽에 서게 됩니다."
  },
+ "da3c037487bb": {
+  "en": "The engine has one ground at every spot, and that keeps both painters fast. Stairs lead there, and nobody sees the jump.",
+  "t": "엔진에는 어느 자리에나 땅이 하나뿐이고, 그래서 두 그리기 방식이 모두 빠릅니다. 계단이 그곳으로 이어지며, 건너뛰는 순간은 아무도 보지 못합니다."
+ },
  "db16453a90aa": {
   "en": "What stands in a home is a list of facts for each town or kingdom, in the format of the Atlas. The engine builds from that list, so new furniture needs no new code.",
   "t": "집 안에 무엇이 있는지는 마을이나 왕국마다 Atlas의 형식으로 적힌 사실 목록입니다. 엔진은 그 목록으로 집을 지으므로, 새 가구에는 새 코드가 필요 없습니다."
@@ -118,9 +122,5 @@
  "f4813c8386b8": {
   "en": "What the Atlas lacks is proposed in its own format",
   "t": "Atlas에 없는 것은 Atlas의 형식으로 제안한다"
- },
- "fb523cfbab2b": {
-  "en": "The ground of the engine is flat, and that keeps both painters fast. Stairs lead there, and nobody sees the jump.",
-  "t": "엔진의 땅은 평평하고, 덕분에 두 화가 모두 빠르게 그립니다. 위층으로는 계단이 이어지며, 건너뛰는 순간은 아무도 보지 못합니다."
  }
 }

@@ -1143,3 +1143,35 @@ fn trades_without_a_shop_sell_at_the_market() {
         }
     }
 }
+/// "We could put each one in a different hill" (Deovandski, 2026-12-31).
+#[test]
+fn each_bathhouse_has_a_hill_of_its_own() {
+    let town = town("flatland");
+    assert_eq!(town.hills.len(), 2);
+    for (n, name) in ["outballs", "inballs"].into_iter().enumerate() {
+        let baths = town.spots.iter().find(|s| s.id.contains(name)).unwrap();
+        let hill = &town.hills[n];
+        let high = hill.high;
+        for t in town.things.iter().filter(|t| t.source == baths.source) {
+            // All four corners are on the level top, so nothing leans or hangs in the air.
+            let (s, c) = t.turn.sin_cos();
+            for (u, v) in [(-0.5, -0.5), (0.5, -0.5), (-0.5, 0.5), (0.5, 0.5)] {
+                let (u, v) = (u * t.w, v * t.d);
+                let p = [t.x + u * c - v * s, t.z + u * s + v * c];
+                assert!((hill.rise(p) - high).abs() < 1e-3, "{name}: {t:?}");
+            }
+        }
+        let others = town.things.iter().filter(|t| t.source != baths.source);
+        for t in others.filter(|t| matches!(t.stand, Stand::Building(_))) {
+            let far = (t.x - hill.at[0]).hypot(t.z - hill.at[1]);
+            assert!(far > hill.reach + t.w.min(t.d) / 2.0, "{name}: {t:?}");
+        }
+    }
+    let between = [0, 1].map(|i| (town.hills[0].at[i] + town.hills[1].at[i]) / 2.0);
+    assert_eq!(town.rise(between), 0.0, "there is a valley between them");
+    let ground = &town.ground;
+    for (n, kind) in ground.kinds.iter().enumerate() {
+        let uphill = kind.wet() && *kind != Kind::Spring && town.rise(ground.spot(n)) > 0.0;
+        assert!(!uphill, "{kind:?} at {:?}", ground.spot(n));
+    }
+}

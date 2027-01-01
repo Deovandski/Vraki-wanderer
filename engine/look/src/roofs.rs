@@ -70,12 +70,13 @@ impl Roofs {
             (p[0] / SQUARE).floor() as i32,
             (p[1] / SQUARE).floor() as i32,
         );
+        let rise = scene.town.rise(p);
         let near = (-AROUND..=AROUND).flat_map(|j| (-AROUND..=AROUND).map(move |i| (i, j)));
         let squares = near.map(|(i, j)| scene.mesh((cx + i, cz + j)));
         let mut all = squares.chain(scene.models().map(|(_, mesh)| mesh));
         all.any(|mesh| {
             let mut triangles = mesh.corners.as_chunks::<3>().0.iter();
-            triangles.any(|t| over(t, p).is_some_and(|y| y > HEAD))
+            triangles.any(|t| over(t, p).is_some_and(|y| y - rise > HEAD))
         })
     }
 

@@ -173,7 +173,7 @@ pub(crate) fn open(r: &mut Raising<'_>, spots: &mut Vec<Mark>) -> Vec<Room> {
 }
 
 impl Town {
-    /// How high over the ground somebody stands, in metres.
+    /// How high over the ground somebody stands, in metres. [`Town::rise`] says how high that is.
     pub fn height(&self, p: V2) -> f32 {
         let room = self.room_at(p);
         room.and_then(|n| self.rooms[n].up).unwrap_or(0.0)
@@ -185,6 +185,7 @@ impl Town {
         /// Higher than the eyes of anybody in a room, and lower than every lookout.
         const OVER: f32 = 5.0;
         let n = self.room_at([x, z])?;
+        let y = y - self.rise([x, z]);
         // Up on the stairs one's eyes are over the next floor.
         let higher = self.rooms[n]
             .wells

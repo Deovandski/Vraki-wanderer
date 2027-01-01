@@ -1,7 +1,8 @@
 //! The WebGL 2 painter: one draw for the sky and the ground, and one for each square of the town in sight and for each
 //! piece of the land.
 
-use crate::extras::{self, After, Around, Shadows, UNIFORMS, shader};
+use crate::extras::{self, After, Around, Shadows, UNIFORMS};
+use crate::shaders::{self, Pair};
 use land::{KINDS, PIECE, Piece as LandPiece};
 use look::{
     Beyond, Camera, Corner, Dress, Extras, Key, LAYERS, Light, Lights, MOON_SIZE, Mesh, Moving,
@@ -89,7 +90,6 @@ pub struct GlPainter {
     pub draws: usize,
 }
 
-const PATTERN: &str = include_str!("shaders/pattern.glsl");
 const VIEW: [&str; 3] = ["eye", "ways", "view"];
 const LIGHT: [&str; 3] = ["haze", "sun", "quality"];
 const SKY: [&str; 7] = [
@@ -182,15 +182,7 @@ impl GlPainter {
         }
         let gl = self.gl.clone();
         let fresh = programs(&gl, &extras)?;
-        let shadows = (extras.shadows)
-            .then(|| {
-                let things = include_str!("shaders/things.vert");
-                let seen = include_str!("shaders/things.frag");
-                let [vertex, fragment] =
-                    [things, seen].map(|t| shader(&[t], &Extras::default(), &["CASTS"]));
-                Shadows::new(&gl, &vertex, &fragment)
-            })
-            .transpose();
+        let shadows = (extras.shadows).then(|| Shadows::new(&gl)).transpose();
         let after = (extras.afterwards())
             .then(|| {
                 let samples = gl.get_parameter(Gl::SAMPLES)?.as_f64().unwrap_or(0.0);
@@ -641,51 +633,22 @@ impl Patch {
 
 /// The programs for the sky and the ground of a town, for the land, and for what stands on both.
 fn programs(gl: &Gl, extras: &Extras) -> Result<[Program; 3], JsValue> {
-    let some = *extras != Extras::default();
-    let sky = include_str!("shaders/sky.glsl");
-    let more = if some {
-        include_str!("shaders/extras.glsl")
-    } else {
-        ""
-    };
-    let text = |parts: &[&str]| shader(parts, extras, &[]);
     let field = ["field", "tones", "kinds"];
     let ground = Program::new(
         gl,
-        include_str!("shaders/ground.vert"),
-        &text(&[PATTERN, sky, include_str!("shaders/ground.frag"), more]),
+        &shaders::ground(extras),
         &[&VIEW[..], &LIGHT, &field, &SKY, &UNIFORMS].concat(),
     )?;
     let land = Program::new(
         gl,
-        &text(&[include_str!("shaders/land.vert")]),
-        &text(&[
-            PATTERN,
-            if extras.water { sky } else { "" },
-            include_str!("shaders/land.frag"),
-            more,
-        ]),
+        &shaders::land(extras),
         &[&VIEW[..], &LIGHT, &field, &["towns"], &SKY, &UNIFORMS].concat(),
     )?;
-    let things = Extras {
-        water: false,
-        ..*extras
-    };
+    let skin = ["lamplight", "lamps", "textures"];
     let things = Program::new(
         gl,
-        &text(&[include_str!("shaders/things.vert")]),
-        &shader(
-            &[include_str!("shaders/things.frag"), more],
-            &things,
-            if some { &["EXTRAS"] } else { &[] },
-        ),
-        &[
-            &VIEW[..],
-            &LIGHT,
-            &["lamplight", "lamps", "textures"],
-            &UNIFORMS,
-        ]
-        .concat(),
+        &shaders::things(extras),
+        &[&VIEW[..], &LIGHT, &skin, &UNIFORMS].concat(),
     )?;
     for (program, name, at) in [
         (&ground, "kinds", 0),
@@ -762,14 +725,12 @@ impl Program {
         gl.delete_program(Some(&self.program));
     }
 
-    pub fn new(
-        gl: &Gl,
-        vertex: &str,
-        fragment: &str,
-        names: &[&'static str],
-    ) -> Result<Program, JsValue> {
+    pub fn new(gl: &Gl, pair: &Pair, names: &[&'static str]) -> Result<Program, JsValue> {
         let program = gl.create_program().ok_or("no program")?;
-        for (kind, text) in [(Gl::VERTEX_SHADER, vertex), (Gl::FRAGMENT_SHADER, fragment)] {
+        for (kind, text) in [
+            (Gl::VERTEX_SHADER, &pair.vertex),
+            (Gl::FRAGMENT_SHADER, &pair.fragment),
+        ] {
             let shader = gl.create_shader(kind).ok_or("no shader")?;
             gl.shader_source(&shader, text);
             gl.compile_shader(&shader);

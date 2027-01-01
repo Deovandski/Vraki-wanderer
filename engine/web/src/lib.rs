@@ -9,6 +9,7 @@ mod gl;
 mod heard;
 mod out;
 mod rides;
+mod shaders;
 mod trip;
 
 use atlas::{

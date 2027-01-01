@@ -2,8 +2,8 @@
 //! it is painted. Nothing of this is on the graphics card while its extras are off.
 
 use crate::gl::{Piece, Program};
-use look::{Camera, Casting, Extras, LAMP_REACHES, LAMPS, Lit};
-use town::Kind;
+use crate::shaders::{self, Pair};
+use look::{Camera, Casting, Extras, LAMPS, Lit};
 use wasm_bindgen::JsValue;
 use web_sys::{
     WebGl2RenderingContext as Gl, WebGlFramebuffer, WebGlRenderbuffer, WebGlTexture,
@@ -11,13 +11,13 @@ use web_sys::{
 };
 
 /// How far to each side of its middle the picture of the sun goes, in metres.
-const REACH: f32 = 70.0;
+pub const REACH: f32 = 70.0;
 /// How far its middle is before the eye: what is behind one needs no shadows.
 const AHEAD: f32 = 45.0;
 /// From how far outside of it something can still throw a shadow into it, toward a low sun.
 const LONG: f32 = 40.0;
 /// How far toward the sun and away from it the picture has things in it.
-const DEEP: f32 = 250.0;
+pub const DEEP: f32 = 250.0;
 /// How many dots wide it is.
 const DOTS: i32 = 2048;
 /// How many lines the small picture of the glow has, so that a finer picture glows as far.
@@ -31,34 +31,6 @@ const CORNERS_AT: u32 = 5;
 
 /// The uniforms of `extras.glsl`.
 pub const UNIFORMS: [&str; 5] = ["shadows", "casting", "lights", "lamp_colour", "seconds"];
-
-/// A shader with what these extras add to it, after the line with its version. Without any it is as it was.
-pub fn shader(parts: &[&str], extras: &Extras, more: &[&str]) -> String {
-    const VERSION: &str = "#version 300 es\n";
-    let text = parts.concat().replace(VERSION, "");
-    let wet = [Kind::Water, Kind::HotWater, Kind::Shallows, Kind::Spring];
-    let wet = wet.map(|k| format!("(k) == {}", k as u8)).join(" || ");
-    let some = *extras != Extras::default();
-    let values = format!(
-        "#define SHADOWS_REACH {REACH:?}\n#define SHADOWS_DEEP {DEEP:?}\n\
-         #define LAMP_REACHES {LAMP_REACHES:?}\n#define WET(k) ({wet})\n"
-    );
-    let lamps = format!("#define LAMPS {LAMPS}\n");
-    let named = [
-        (some, "#define EXTRAS\n"),
-        (some || !more.is_empty(), &values),
-        (extras.shadows, "#define SHADOWS\n"),
-        (extras.water, "#define WATER\n"),
-        (extras.lamps, &lamps),
-        (extras.corners, "#define CORNERS\n"),
-        (extras.glow, "#define GLOW\n"),
-        (extras.afterwards(), "#define AFTER\n"),
-    ];
-    let named = named.iter().filter(|n| n.0).map(|n| n.1);
-    let more = more.iter().map(|m| format!("#define {m}\n"));
-    let named: String = named.map(String::from).chain(more).collect();
-    [VERSION, &named, &text].concat()
-}
 
 /// What the shaders need to know of a moment, for everything in the street.
 #[derive(Default)]
@@ -103,8 +75,8 @@ pub struct Shadows {
 }
 
 impl Shadows {
-    pub fn new(gl: &Gl, vertex: &str, fragment: &str) -> Result<Shadows, JsValue> {
-        let program = Program::new(gl, vertex, fragment, &["eye", "casting", "textures"])?;
+    pub fn new(gl: &Gl) -> Result<Shadows, JsValue> {
+        let program = Program::new(gl, &shaders::casts(), &["eye", "casting", "textures"])?;
         gl.use_program(Some(&program.program));
         gl.uniform1i(program.at.get("textures"), 1);
         let depths = texture(gl, SHADOWS_AT, Gl::DEPTH_COMPONENT24, [DOTS; 2], Gl::LINEAR)?;
@@ -226,9 +198,8 @@ pub struct After {
 
 impl After {
     pub fn new(gl: &Gl, extras: Extras, samples: i32) -> Result<After, JsValue> {
-        let whole = include_str!("shaders/ground.vert");
-        let program = |text: &str, names: &[&'static str]| {
-            let program = Program::new(gl, whole, &shader(&[text], &extras, &[]), names)?;
+        let program = |pair: Pair, names: &[&'static str]| {
+            let program = Program::new(gl, &pair, names)?;
             gl.use_program(Some(&program.program));
             for (name, at) in [
                 ("picture", PICTURE_AT),
@@ -241,13 +212,10 @@ impl After {
             Ok::<Program, JsValue>(program)
         };
         Ok(After {
-            corners: program(include_str!("shaders/corners.frag"), &["view", "depths"])?,
-            blur: program(
-                include_str!("shaders/blur.frag"),
-                &["picture", "way", "small"],
-            )?,
+            corners: program(shaders::corners(&extras), &["view", "depths"])?,
+            blur: program(shaders::blur(&extras), &["picture", "way", "small"])?,
             finish: program(
-                include_str!("shaders/finish.frag"),
+                shaders::finish(&extras),
                 &["picture", "view", "depths", "corners", "glow"],
             )?,
             gl: gl.clone(),

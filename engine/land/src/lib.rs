@@ -94,19 +94,9 @@ pub struct Land {
 impl Land {
     /// Puts every town in its place, and joins them by the roads.
     pub fn new(outline: Outline, heights: &Heights, scenery: &Scenery) -> Land {
-        let mut relief = Relief::new(heights);
+        let relief = Relief::new(heights);
         let mut seats = site::seat(outline.sites);
-        // The Atlas's own cliff goes around both halves of Waterfall. Here it runs between them, as its city has it.
         for s in &mut seats {
-            if let Some(area) = s.above() {
-                s.settle(&relief, scenery);
-                relief.lift(
-                    &area,
-                    s.level + s.site.cliff.as_ref().map_or(0.0, |c| c.high),
-                );
-            }
-        }
-        for s in seats.iter_mut().filter(|s| s.site.cliff.is_none()) {
             s.settle(&relief, scenery);
         }
         let circles = ways::circles(&seats, outline.circles);

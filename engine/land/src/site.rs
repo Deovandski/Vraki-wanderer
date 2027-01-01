@@ -345,18 +345,6 @@ impl Seat {
         self.level + up
     }
 
-    /// The land over the cliff of a town, as an area: as wide as the town and a little more, and so far to the north that
-    /// it reaches whatever is as high there.
-    pub(crate) fn above(&self) -> Option<Vec<Spot>> {
-        const ASIDE: f64 = 300.0;
-        const NORTH: f64 = 1500.0;
-        let mut area = self.site.cliff.as_ref()?.wider(ASIDE);
-        let north = self.site.low[1] - NORTH;
-        let (west, east) = (area.first()?[0], area.last()?[0]);
-        area.extend([[east, north], [west, north]]);
-        Some(area.into_iter().map(|p| self.there(p)).collect())
-    }
-
     /// The kind of ground around it that goes by its own edge: all of it right there, and less and less of it farther
     /// away. `off` is how far the borders wander here.
     pub(crate) fn about(&self, at: Spot, off: Spot, drift: &Drift) -> Option<Kind> {

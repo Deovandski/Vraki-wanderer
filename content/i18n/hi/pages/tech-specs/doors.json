@@ -95,6 +95,10 @@
   "en": "The castles, the palace and the embassies are larger inside than a hole in a wall can show. Whoever opens one of their front doors stands behind it at once.",
   "t": "क़िले, महल और दूतावास अंदर से इतने बड़े हैं कि दीवार के एक छेद से नहीं दिखाए जा सकते। उनका कोई सामने का दरवाज़ा खोलते ही आप उसके अंदर खड़े होते हैं।"
  },
+ "db16453a90aa": {
+  "en": "What stands in a home is a list of facts for each town or kingdom, in the format of the Atlas. The engine builds from that list, so new furniture needs no new code.",
+  "t": "घर में क्या रखा है, यह हर शहर या राज्य के लिए तथ्यों की एक सूची है, Atlas के प्रारूप में। इंजन उसी सूची से घर बनाता है, इसलिए नए फ़र्नीचर के लिए नए कोड की ज़रूरत नहीं।"
+ },
  "e0e48e8d67d0": {
   "en": "Which houses the Atlas names, how many floors each house has, and the inside views of the great buildings",
   "t": "Atlas किन घरों को नाम देता है, हर घर में कितनी मंज़िलें हैं, और बड़ी इमारतों के अंदर के दृश्य"
@@ -110,6 +114,10 @@
  "f17772e6ab8b": {
   "en": "A real hole in the wall",
   "t": "दीवार में सचमुच का रास्ता"
+ },
+ "f4813c8386b8": {
+  "en": "What the Atlas lacks is proposed in its own format",
+  "t": "Atlas में जो नहीं है, वह उसी के प्रारूप में प्रस्तावित किया जाता है"
  },
  "fb523cfbab2b": {
   "en": "The ground of the engine is flat, and that keeps both painters fast. Stairs lead there, and nobody sees the jump.",

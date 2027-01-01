@@ -10,6 +10,7 @@ mod creatures;
 mod daylight;
 mod faces;
 mod folk;
+pub mod homes;
 mod houses;
 mod layout;
 mod life;
@@ -33,6 +34,7 @@ pub use faces::Faces;
 pub use folk::{
     Both, Colours, Duty, Figure, Folk, Guard, Hold, Holds, Home, Post, Race, Rounds, Stock, colour,
 };
+pub use homes::Homes;
 pub use houses::{Habits, Houses, Where};
 pub use layout::{Exit, Frame, Layout, Origin, Part, Roads, Shape, Space, Spot, Surface, Told};
 pub use life::{Life, Trader, dice};

@@ -95,6 +95,10 @@
   "en": "The castles, the palace and the embassies are larger inside than a hole in a wall can show. Whoever opens one of their front doors stands behind it at once.",
   "t": "城堡、宫殿和大使馆的内部，比墙上一个洞口能展示的要大。谁打开它们的正门，就会立刻站到门后。"
  },
+ "db16453a90aa": {
+  "en": "What stands in a home is a list of facts for each town or kingdom, in the format of the Atlas. The engine builds from that list, so new furniture needs no new code.",
+  "t": "家里摆着什么，是每座城镇或每个王国的一份事实清单，采用 Atlas 的格式。引擎按照这份清单来建造，因此添加新家具不需要新代码。"
+ },
  "e0e48e8d67d0": {
   "en": "Which houses the Atlas names, how many floors each house has, and the inside views of the great buildings",
   "t": "Atlas 为哪些房屋命名、每座房屋有几层，以及大型建筑的内部视图"
@@ -110,6 +114,10 @@
  "f17772e6ab8b": {
   "en": "A real hole in the wall",
   "t": "墙上真正的洞口"
+ },
+ "f4813c8386b8": {
+  "en": "What the Atlas lacks is proposed in its own format",
+  "t": "Atlas 缺少的内容，以它自己的格式提出"
  },
  "fb523cfbab2b": {
   "en": "The ground of the engine is flat, and that keeps both painters fast. Stairs lead there, and nobody sees the jump.",

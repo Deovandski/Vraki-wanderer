@@ -95,6 +95,10 @@
   "en": "The castles, the palace and the embassies are larger inside than a hole in a wall can show. Whoever opens one of their front doors stands behind it at once.",
   "t": "Các lâu đài, cung điện và đại sứ quán có bên trong rộng hơn mức một khoảng trống trên tường có thể cho thấy. Ai mở cửa chính của chúng sẽ đứng ngay phía sau cửa."
  },
+ "db16453a90aa": {
+  "en": "What stands in a home is a list of facts for each town or kingdom, in the format of the Atlas. The engine builds from that list, so new furniture needs no new code.",
+  "t": "Đồ đạc trong một ngôi nhà là một danh sách dữ kiện cho từng thị trấn hoặc vương quốc, theo định dạng của Atlas. Engine dựng nhà từ danh sách đó, nên đồ nội thất mới không cần mã mới."
+ },
  "e0e48e8d67d0": {
   "en": "Which houses the Atlas names, how many floors each house has, and the inside views of the great buildings",
   "t": "Atlas đặt tên cho những ngôi nhà nào, mỗi nhà có bao nhiêu tầng, và các góc nhìn bên trong những tòa nhà lớn"
@@ -110,6 +114,10 @@
  "f17772e6ab8b": {
   "en": "A real hole in the wall",
   "t": "Một khoảng trống thật trên tường"
+ },
+ "f4813c8386b8": {
+  "en": "What the Atlas lacks is proposed in its own format",
+  "t": "Những gì Atlas còn thiếu được đề xuất theo chính định dạng của nó"
  },
  "fb523cfbab2b": {
   "en": "The ground of the engine is flat, and that keeps both painters fast. Stairs lead there, and nobody sees the jump.",

@@ -19,7 +19,7 @@ macro_rules! kinds {
 
         impl Kind {
             /// A word that nobody here knows is a box of its size.
-            fn of(word: &str) -> Kind {
+            pub(crate) fn of(word: &str) -> Kind {
                 match word { $($word => Kind::$name,)* _ => Kind::Other }
             }
 

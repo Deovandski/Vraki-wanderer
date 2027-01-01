@@ -526,7 +526,7 @@ impl Roof {
             };
             // Whoever comes up the stairs passes there, so the line is where only those come who go up to the wall.
             let line = Flight {
-                line: on(0.42),
+                line: on(0.36),
                 into: s.way(To::Front.way()),
                 half: 0.2,
                 stand: (on(1.3), s.yaw(To::Back.way())),

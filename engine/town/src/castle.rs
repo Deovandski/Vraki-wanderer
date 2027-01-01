@@ -55,6 +55,7 @@ const HOUSE_SIZE: V2 = [340.0, 124.0];
 const CHIMNEY: V2 = [495.0, 138.0];
 const CHIMNEY_WIDE: f32 = 22.0;
 const TOWERS: [V2; 3] = [[316.0, 302.0], [190.0, 302.0], [442.0, 302.0]];
+/// How wide they are where the Atlas has no measure of them.
 const TOWER_WIDE: f32 = 68.0;
 /// The paths: west, north, east and south edge.
 const PATHS: [[f32; 4]; 8] = [
@@ -177,8 +178,14 @@ pub(crate) fn build(r: &mut Raising<'_>, at: V2, source: SourceId) -> Front {
     let high = 4.5 * storey;
     r.things
         .push(thing(Stand::Chimney, spot(CHIMNEY), wide, wide, 0.0, high));
+    // From outside to outside, by the Atlas: 10 metres (Deovandski, 2026-12-31).
+    let mut inside = r.sides.doors.iter().filter(|d| d.view == GROUNDS);
+    let wide = inside.find_map(|d| {
+        let side = r.sides.side(&d.to).filter(|s| s.side == "tower")?;
+        r.sides.across(&side.id)
+    });
+    let wide = wide.unwrap_or(TOWER_WIDE * unit);
     for t in TOWERS {
-        let wide = TOWER_WIDE * unit;
         r.things.push(thing(
             Stand::CastleTower,
             spot(t),

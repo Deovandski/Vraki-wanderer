@@ -226,6 +226,12 @@ impl Sides {
         })
     }
 
+    /// How many metres it is from one end of a view to the other, when the Atlas has measured that.
+    pub fn across(&self, view: &str) -> Option<f32> {
+        let of = self.measures.iter().find(|m| m.spans.contains_key(view))?;
+        (of.metres > 0.0).then_some(of.metres)
+    }
+
     /// How high a floor is, up to the next one.
     pub fn storey(&self, view: &str) -> Option<f32> {
         let mut all = self.measures.iter();

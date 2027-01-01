@@ -26,7 +26,7 @@ interface Options {
 const TURN = 1.9;            // radians a second, with the arrow keys
 const MOUSE = 0.0026;        // radians for a pixel of the mouse
 const THUMB = 0.0075;        // and of a thumb
-const REACH = 52;            // how far a thumb goes on the stick or a pad, in pixels
+const REACH = 52;            // how far the thumb on the picture goes, in pixels
 const PAD_TURN = 2.4;        // radians a second, with a thumb at the edge of the pad
 const PAD_NOD = 1.6;         // and half pictures a second
 const TAP = 350;             // a finger that is up again after so many milliseconds
@@ -128,14 +128,14 @@ export class Controls {
 
   private move(e: PointerEvent): void {
     if (e.pointerId === this.thumb.id) {
-      const [x, y] = within(e, [this.thumb.x, this.thumb.y]);
+      const [x, y] = within(e, [this.thumb.x, this.thumb.y], this.o.pads.walk.dataset.held === undefined ? REACH : reach(this.o.pads.walk));
       [this.thumb.ahead, this.thumb.aside] = [-y, x];
-      knob(this.o.stick, x, y);
-      knob(this.o.pads.walk, x, y);
+      knob(this.o.stick, x, y, REACH);
+      knob(this.o.pads.walk, x, y, reach(this.o.pads.walk));
     } else if (e.pointerId === this.gaze.id) {
-      const [x, y] = within(e, middle(this.o.pads.look));
+      const [x, y] = within(e, middle(this.o.pads.look), reach(this.o.pads.look));
       [this.gaze.right, this.gaze.up] = [x, -y];
-      knob(this.o.pads.look, x, y);
+      knob(this.o.pads.look, x, y, reach(this.o.pads.look));
     } else if (e.pointerId === this.drag.id && document.pointerLockElement !== this.o.stage) {
       const by = e.pointerType === 'mouse' ? MOUSE * 1.6 : THUMB;
       this.o.look((e.clientX - this.drag.x) * by, (this.drag.y - e.clientY) * by);
@@ -172,20 +172,23 @@ function middle(el: HTMLElement): [number, number] {
   return [box.left + box.width / 2, box.top + box.height / 2];
 }
 
-/** How far a thumb is from there: at most 1, on every side. */
-function within(e: PointerEvent, [left, top]: [number, number]): [number, number] {
-  const [x, y] = [(e.clientX - left) / REACH, (e.clientY - top) / REACH];
+/** How far a thumb goes on a pad, which is smaller on a narrow phone. */
+const reach = (pad: HTMLElement): number => pad.getBoundingClientRect().width * 0.38;
+
+/** How far a thumb is from there, as a share of how far it goes: at most 1, on every side. */
+function within(e: PointerEvent, [left, top]: [number, number], most: number): [number, number] {
+  const [x, y] = [(e.clientX - left) / most, (e.clientY - top) / most];
   const far = Math.max(1, Math.hypot(x, y));
   return [x / far, y / far];
 }
 
 /** Where the knob of a ring is. */
-function knob(ring: HTMLElement, x: number, y: number): void {
-  ring.style.setProperty('--x', `${x * REACH}px`);
-  ring.style.setProperty('--y', `${y * REACH}px`);
+function knob(ring: HTMLElement, x: number, y: number, most: number): void {
+  ring.style.setProperty('--x', `${x * most}px`);
+  ring.style.setProperty('--y', `${y * most}px`);
 }
 
 function free(ring: HTMLElement): void {
   delete ring.dataset.held;
-  knob(ring, 0, 0);
+  knob(ring, 0, 0, 0);
 }

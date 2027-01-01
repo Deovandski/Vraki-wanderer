@@ -11,6 +11,16 @@ const NARROWEST = 0.8;
 const NARROWEST_UPRIGHT = 0.5;
 const WIDEST = 2.6;
 
+/** The Time Keeper, the time and the purse stand between the two pads, and need this much room there. */
+export const BETWEEN = 96;
+/** From a pad to the edge of the stage. The styles have it too. */
+export const ASIDE = 10;
+
+/** How wide a pad is: as large as a thumb likes, and smaller on a narrow phone, so that the pads cover nothing. */
+export function padSize(width: number): number {
+  return Math.max(80, Math.min(134, (width - 2 * ASIDE - BETWEEN) / 2));
+}
+
 export interface Arranged {
   /** From the top of the stage to the picture. */
   above: number;

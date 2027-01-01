@@ -4,7 +4,7 @@ import { load, save } from '../saved';
 import { Controls } from './controls';
 import { DebugScreen } from './debug';
 import { KEYS, type Pressed } from './keys';
-import { arrange, BELOW } from './layout';
+import { arrange, BELOW, padSize } from './layout';
 import { Library, type Place, type Wanderer, type World } from './engine';
 import { Minimap } from './minimap';
 import { Doorways } from './doorways';
@@ -265,7 +265,7 @@ class Walk {
     const { above, high, shape, strip } = arrange(width, height, upright, !!this.debug?.on);
     stage.toggleAttribute('data-upright', upright);
     stage.toggleAttribute('data-strip', strip);
-    for (const [name, size] of [['--above', above], ['--high', high], ['--below', BELOW]] as const) stage.style.setProperty(name, `${size}px`);
+    for (const [name, size] of [['--above', above], ['--high', high], ['--below', BELOW], ['--pad', padSize(width)]] as const) stage.style.setProperty(name, `${size}px`);
     return Math.round(LINES * shape);
   }
 

@@ -1,6 +1,6 @@
 // How the picture shares the screen (src/scripts/walk/layout.ts): npm run engine:test runs it.
 import assert from 'node:assert/strict';
-import { arrange, BELOW, LINES_ABOVE } from '../src/scripts/walk/layout.ts';
+import { arrange, ASIDE, BELOW, BETWEEN, LINES_ABOVE, padSize } from '../src/scripts/walk/layout.ts';
 
 for (const [width, height] of [[360, 520], [360, 640], [390, 734], [412, 915], [430, 932], [768, 914], [820, 1180]]) {
   for (const debug of [false, true]) {
@@ -11,6 +11,12 @@ for (const [width, height] of [[360, 520], [360, 640], [390, 734], [412, 915], [
     assert.ok(!strip || (debug && above >= LINES_ABOVE - 0.01), `the lines have their room: ${of}`);
     assert.ok(debug || above < 1 || shape === 0.5, `without them nothing is left over: ${of}`);
   }
+}
+// The Time Keeper and the purse have their room between the pads, on the narrowest phone too.
+for (let width = 292; width <= 820; width++) {
+  const pad = padSize(width);
+  assert.ok(width - 2 * (pad + ASIDE) >= BETWEEN - 0.01, `nothing is covered at ${width}: ${pad}`);
+  assert.ok(pad >= 80 && pad <= 134 && pad + 12 <= BELOW - 60, `${pad}`);
 }
 assert.ok(arrange(390, 734, true, true).strip);
 assert.ok(!arrange(360, 520, true, true).strip, 'on a short screen the lines stay on the picture');

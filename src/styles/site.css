@@ -366,9 +366,11 @@ html[dir="rtl"] .walk-frames { margin-inline: 0 auto; }
   .walk-keys-here { font-size: calc(12px * var(--scale)); padding: 6px 10px; }
 }
 @media (max-width: 520px) { .walk-buttons { max-width: none; } .walk-buttons kbd { display: none; } }
+/* Some phones have their own bar over the last lines of the page, where the pads would be. */
+.page-walk .stage[data-upright]:not(:fullscreen) { height: max(420px, calc(100dvh - 146px)); }
 .stage[data-upright] .walk-pads { position: absolute; inset: auto 0 0; height: calc(var(--below) - 60px); display: flex; justify-content: space-between; align-items: center; padding: 0 10px; direction: ltr; pointer-events: none; }
 .stage[data-upright]:not([data-state="walking"]) .walk-pads { display: none; }
-.walk-pad { position: relative; width: 134px; height: 134px; border: 2px solid rgba(242, 251, 251, .5); border-radius: 50%; background: #10181a; cursor: pointer; pointer-events: auto; }
+.walk-pad { position: relative; width: var(--pad, 134px); height: var(--pad, 134px); border: 2px solid rgba(242, 251, 251, .5); border-radius: 50%; background: #10181a; cursor: pointer; pointer-events: auto; }
 .walk-pad[data-held] { border-color: #ffd23f; }
 .walk-pad::after { content: ""; position: absolute; left: 50%; top: 50%; width: 48px; height: 48px; margin: -24px; border-radius: 50%; background: rgba(242, 251, 251, .8); transform: translate(var(--x, 0), var(--y, 0)); }
 .walk-pad span { position: absolute; inset: auto 26px 12px; font-size: 12px; font-weight: 600; line-height: 1.15; text-align: center; color: #b9c8c9; pointer-events: none; }
@@ -378,8 +380,11 @@ html[dir="rtl"] .walk-frames { margin-inline: 0 auto; }
 .stage[data-upright] .walk-buttons { min-height: 60px; margin: 0; padding: 10px; flex-wrap: nowrap; justify-content: flex-start; align-items: center; overflow-x: auto; touch-action: pan-x; pointer-events: auto; scrollbar-width: none; }
 .stage[data-upright] .walk-buttons button { flex: none; }
 .stage[data-upright] .walk-watch { inset: auto auto 0 50%; height: calc(var(--below) - 60px); translate: -50% 0; align-content: center; justify-items: center; }
-.stage[data-upright] .walk-watch > span { max-width: 88px; font-size: 12px; text-align: center; white-space: normal; }
+.stage[data-upright] .walk-watch > span { max-width: 92px; padding: 0; background: none; font-size: 12px; line-height: 1.25; text-align: center; white-space: normal; }
 .stage[data-upright] .walk-debug { inset: calc(var(--above) + 82px) 8px var(--below); }
+/* On a trip the small map is larger, and the lines begin under it. */
+.stage[data-upright][data-trip]:not([data-strip]) .walk-debug { inset-block-start: calc(var(--above) + var(--map-high) + 24px); }
+.stage[data-upright][data-trip]:not([data-strip]) .walk-debug > div + div { margin-top: 0; }
 .stage[data-strip] .walk-debug { inset: calc(var(--above) - 92px) 8px auto; height: 88px; display: grid; grid-template-columns: minmax(0, 1fr) 128px; grid-template-rows: auto auto; column-gap: 8px; align-content: center; font-size: 9.5px; }
 .stage[data-strip] .walk-debug > div { max-width: none; font-size: 1em; text-align: left; }
 .stage[data-strip] .walk-debug > div + div { display: contents; }

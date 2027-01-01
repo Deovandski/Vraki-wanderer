@@ -33,13 +33,14 @@ const INBALLS: Court = Court {
     guests: 8,
 };
 /// How far a court reaches around its middle.
-const ROUND: f32 = 26.0;
+const ROUND: f32 = 26.5;
 /// Where their screens begin, on the side of the street, and where their houses do.
 const FRONT: f32 = -16.0;
 const BACK: f32 = 11.5;
 /// How wide a gate is.
 const GATE: f32 = 4.6;
-const DEEP: f32 = 9.0;
+/// How deep a house is, in every size of a court: upstairs are the rooms of the guests, and their beds need this.
+const DEEP: f32 = 10.0;
 
 impl Raising<'_> {
     /// One of the two, with its gate toward the other one: `inner` is InBalls. It says where its gate is, where one stands
@@ -66,7 +67,7 @@ impl Raising<'_> {
         let c = if inner { INBALLS } else { OUTBALLS };
         let mut dice = self.dice(if inner { "inballs" } else { "outballs" });
         let wall = self.wall(&mut dice);
-        let house = spot(0.0, BACK + DEEP / 2.0);
+        let house = beside(at, turn, 0.0, BACK * size + DEEP / 2.0);
         self.things.push(Thing {
             stand: Stand::Building(Building {
                 roof,
@@ -79,7 +80,7 @@ impl Raising<'_> {
             x: house[0],
             z: house[1],
             w: (2.0 * c.half - 1.0) * size,
-            d: DEEP * size,
+            d: DEEP,
             turn,
             high: 6.0,
             source,

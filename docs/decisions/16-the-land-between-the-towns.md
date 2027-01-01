@@ -18,7 +18,7 @@ Towns keep their own size. So a few large ones don't fit where the map has them,
 
 Pieces of 256 metres. `engine/land` makes one from the Atlas's scenery, its heights and its roads. As one goes on, one more piece is raised in every frame until all are there that one can see: 1,260 metres with a graphics card. Without one it is 420 as before, because the processor of a phone has no time for more.
 
-- **A town ends in the land without a seam.** The land around it goes by what lies at the edge of its ground and turns into the map's own farther out. It is level there, and the hills begin behind that. All water lies at one height, so a town with water at its edge lies at the sea.
+- **A town ends in the land without a seam.** The land around it goes by what lies at the edge of its ground and turns into the map's own farther out. It is level there, and the hills begin behind that. A town with water near lies as high as that.
 - **The next town is raised before one is there,** a little in every frame, and stands in the haze. The largest city takes about a second of work, and no frame has that. Halfway to it the metres begin to be counted from its middle. Nothing on the screen moves.
 - **Roads go from gate to gate,** over the Atlas's circles.
 - **Gandew and Sundeath** lie inside their mountains. The land has a mountain there. Whoever comes to its foot goes in by the gate, and they still leave by the map.
@@ -26,12 +26,12 @@ Pieces of 256 metres. `engine/land` makes one from the Atlas's scenery, its heig
 
 ## What is this engine's own
 
-- **The shape of the hills.** The Atlas has a height every 75 km. In between, each kind of ground has a height and a roughness, and the land rises from the water. Mountains are a tenth as high as on the Atlas: 6 km are 600 metres.
+- **The shape of the hills.** Mountains are a tenth as high as on the Atlas: 6 km are 600 metres. Since 2026-12-31 the Atlas has a height every 15 km, and the hills are only what is smaller ([decision 25](25-the-heights-are-the-atlass.md)).
 - How a road runs between two circles ([decision 17](17-what-stands-on-the-road.md)), what it is made of out there and how wide it is.
 - Which spot has a tree. How many there are is the Atlas's.
 - How the few towns move apart.
 
 ## What would change it
 
-- The Atlas gets heights for all of the map, the course of its roads, or its bridges and fords. Then those take the place of what is made up here.
+- The Atlas gets the course of its roads, or its bridges and fords. Then those take the place of what is made up here.
 - The boats sail, or a wagon drives: that is the next stage.

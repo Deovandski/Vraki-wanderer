@@ -15,10 +15,6 @@
   "en": "On the way from one town to the next, the small map gets larger and shows the whole trip, with a chevron where you are. You can zoom in and out.",
   "t": "En route d’une ville à la suivante, la petite carte s’agrandit et montre tout le trajet, avec un chevron là où tu es. Tu peux zoomer et dézoomer."
  },
- "2799e66d99e5": {
-  "en": "The Atlas has a height only here and there. The hills in between are this engine’s own.",
-  "t": "L’Atlas n’a une hauteur que par endroits. Les collines entre les deux sont celles de ce moteur."
- },
  "2c18fb2c3217": {
   "en": "The land between the towns is raised piece by piece",
   "t": "Les terres entre les villes sont élevées morceau par morceau"
@@ -50,6 +46,10 @@
  "582fed7c3e37": {
   "en": "a little in every picture",
   "t": "un peu à chaque image"
+ },
+ "5b1c92cf8494": {
+  "en": "How high the land is comes from the Atlas, with its lakes and its cliffs. The walk has it a tenth as high, so a mountain of 6 kilometres is 600 metres here. Hills too small for the Atlas are this engine’s own.",
+  "t": "La hauteur du terrain vient de l’Atlas, avec ses lacs et ses falaises. Dans la promenade, elle est dix fois moindre : une montagne de 6 kilomètres fait ici 600 mètres. Les collines trop petites pour l’Atlas sont propres à ce moteur."
  },
  "5e07aef8f3ad": {
   "en": "Much smaller than in the novels",
@@ -134,6 +134,10 @@
  "f25fcfbfc6b7": {
   "en": "<code translate=\"no\">land.json</code>, where each town lies and ends, at every build",
   "t": "<code translate=\"no\">land.json</code>, où chaque ville se trouve et s’arrête, à chaque construction du site"
+ },
+ "f9d621d5e9cc": {
+  "en": "The heights of the land are the Atlas's",
+  "t": "Les hauteurs du terrain sont celles de l’Atlas"
  },
  "ff3d76f919e9": {
   "en": "The land comes piece by piece",

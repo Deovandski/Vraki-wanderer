@@ -66,7 +66,8 @@ Only what the walk would otherwise make up. The Atlas decides whether, where and
 | **Street lamps of the other cities** | Sanbi has 796, 15 m apart, since pull request 109. The rest have this engine's own: one every 26 m, or a torch |
 | **Which place a thing belongs to** | A thing at an `at` in a town has no link to the house whose yard it is in. When the house moves, its barrels stay |
 | **How high the castle's wall and gate are** | About 3.7 m by the gate, measured in Vol 2, picture 2_2. The walk takes one floor for the wall, 4 m, and one and a half for the gate |
-| **How high the land is** | A height every 75 km is all there is (`weather/ground.json`). The hills in between are this engine's own |
+| **How high the small places are** | `elevation/made/elevation.json` has how high 111 places lie since 2026-12-31. 54 of the 125 that one can walk in, the small ones with no name, aren't among them, so each lies as high as the water or the land there |
+| **Two heights for Waterfall** | The city lies at the foot and on top of the cliff, and the walk builds both halves at one height. So whoever goes north from the upper half comes to the cliff of the Buhraies Plains once more |
 | **How a road runs between two circles** | And where it crosses water: on a bridge, by a ford, or not at all. The walk looks for the easiest way itself, and builds a bridge wherever that comes to water |
 | **27 km of rivers** | Boats go there (`paths.json`), and `drafts/scenery.json` has dry ground: from Minala to Fork-point, from Sweetlake to its lake, from Freeish to circle 264, and 80 more stretches. The walk digs a river of 18 m along each |
 | **Where the Shared Wagon and the Shared Boat stop,** and when | The Atlas has their roads, days and fares. Here a wagon waits at every gate and circle of theirs, and a boat at every dock, at any hour |

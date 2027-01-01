@@ -15,10 +15,6 @@
   "en": "On the way from one town to the next, the small map gets larger and shows the whole trip, with a chevron where you are. You can zoom in and out.",
   "t": "Dalam perjalanan dari satu bandar ke bandar seterusnya, peta kecil menjadi lebih besar dan menunjukkan seluruh perjalanan, dengan anak panah V di tempat anda berada. Anda boleh zum masuk dan keluar."
  },
- "2799e66d99e5": {
-  "en": "The Atlas has a height only here and there. The hills in between are this engine’s own.",
-  "t": "Atlas hanya mempunyai ketinggian di beberapa tempat. Bukit-bukit di antaranya ialah rekaan enjin ini sendiri."
- },
  "2c18fb2c3217": {
   "en": "The land between the towns is raised piece by piece",
   "t": "Tanah di antara bandar-bandar dibina sekeping demi sekeping"
@@ -50,6 +46,10 @@
  "582fed7c3e37": {
   "en": "a little in every picture",
   "t": "sedikit demi sedikit dalam setiap gambar"
+ },
+ "5b1c92cf8494": {
+  "en": "How high the land is comes from the Atlas, with its lakes and its cliffs. The walk has it a tenth as high, so a mountain of 6 kilometres is 600 metres here. Hills too small for the Atlas are this engine’s own.",
+  "t": "Ketinggian daratan datang daripada Atlas, bersama tasik dan cenuramnya. Di sini tingginya sepersepuluh, jadi gunung setinggi 6 kilometer menjadi 600 meter. Bukit yang terlalu kecil untuk Atlas dibuat oleh enjin ini sendiri."
  },
  "5e07aef8f3ad": {
   "en": "Much smaller than in the novels",
@@ -134,6 +134,10 @@
  "f25fcfbfc6b7": {
   "en": "<code translate=\"no\">land.json</code>, where each town lies and ends, at every build",
   "t": "<code translate=\"no\">land.json</code>, tempat setiap bandar terletak dan berakhir, pada setiap binaan"
+ },
+ "f9d621d5e9cc": {
+  "en": "The heights of the land are the Atlas's",
+  "t": "Ketinggian daratan datang daripada Atlas"
  },
  "ff3d76f919e9": {
   "en": "The land comes piece by piece",

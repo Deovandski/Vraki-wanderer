@@ -158,6 +158,52 @@ fn every_road_goes_on_where_a_town_ends() {
     assert!(gates > 100, "{gates} roads end at a town");
 }
 
+/// "How high the ground is" is the Atlas's, and every spot that it has a height for keeps that, where neither a town, a road
+/// nor a shore is near.
+#[test]
+fn the_land_is_as_high_as_the_atlas_says() {
+    let (files, land) = world();
+    let heights = files.heights().unwrap();
+    let ([wide, high], step) = heights.grid();
+    let (mut many, mut worst) = (0, 0.0_f64);
+    for (i, j) in (1..high - 1).flat_map(|j| (1..wide - 1).map(move |i| (i, j))) {
+        let on_map = [i, j].map(|n| n as f64 * step);
+        let at = on_map.map(|v| v * land::SCALE);
+        let round = (-6..=6).flat_map(|x| (-6..=6).map(move |y| [x, y]));
+        let mut round = round.map(|d| [0, 1].map(|n| on_map[n] + f64::from(d[n]) * 2.0));
+        let changed = heights.cliff(on_map).is_some()
+            || land.seats().iter().any(|s| s.off(at) < s.ring)
+            || (land.ways().iter().chain(land.rivers_found())).any(|w| w.near(at, 200.0))
+            || round.any(|p| Kind::of_letter(files.scenery().at(p)).wet());
+        if changed {
+            continue;
+        }
+        let off = land.height(files.scenery(), at) - heights.at(on_map) / 10.0;
+        worst = worst.max(off.abs());
+        many += 1;
+    }
+    println!("{many} spots, {worst:.2} m off at the most");
+    assert!(many > 4000, "only {many} spots");
+    // No land is as low as the sea.
+    assert!(worst < 0.8, "{worst} m off");
+}
+
+/// Every lake lies as high as the Atlas has it, and is level. A cliff is one.
+#[test]
+fn a_lake_on_a_mountain_stays_there() {
+    let (files, land) = world();
+    let high = |x: f64, y: f64| land.height(files.scenery(), [x, y].map(|v| v * land::SCALE));
+    for (x, y, level) in [(2320.0, 470.0, 217.0), (2360.0, 1400.0, 0.0)] {
+        for n in 0..20 {
+            let to = f64::from(n) * 0.1;
+            assert!((high(x + to, y - to) - level).abs() < 0.01, "at {x}, {y}");
+        }
+    }
+    // From the lake on top of it down to the river, by Waterfall.
+    let drop = high(2320.0, 486.0) - high(2320.0, 505.0);
+    assert!(drop > 200.0, "the cliff is only {drop} m high");
+}
+
 #[test]
 fn all_water_is_level() {
     let (files, land) = world();
@@ -559,13 +605,13 @@ fn a_ride_keeps_to_the_roads_and_the_water() {
 }
 /// The Atlas has boats on rivers that its picture of the ground is too coarse for.
 #[test]
-fn a_river_lies_as_low_as_the_sea() {
+fn a_river_hardly_falls() {
     let (files, land) = world();
     let long: f64 = land.rivers_found().iter().map(land::Way::long).sum();
     assert!(long > 5000.0, "only {long} m of rivers");
     let mut steep = 0.0_f64;
     for r in land.rivers_found() {
-        let mut far = 0.0;
+        let (mut far, mut before) = (0.0, None);
         while far < r.long() {
             let (at, along) = r.at(far);
             let kind = land.kind(files.scenery(), at);
@@ -579,7 +625,10 @@ fn a_river_lies_as_low_as_the_sea() {
                     [at[0] - along[1] * side, at[1] + along[0] * side],
                 )
             };
-            assert!(high(0.0) < 0.3, "{} m high at {at:?}", high(0.0));
+            // A boat goes up and down it.
+            let falls = (high(0.0) - before.unwrap_or(high(0.0))).abs() / 20.0;
+            assert!(falls < 0.06, "it falls {falls} m in one at {at:?}");
+            before = Some(high(0.0));
             for side in [-1.0, 1.0] {
                 let mut n = 10.0;
                 while n < 60.0 {
@@ -624,7 +673,7 @@ fn an_outline_brings_the_roads_along() {
     outline.laid = None;
     let anew = Land::new(
         outline,
-        &files.ground().expect("the heights"),
+        &files.heights().expect("the heights"),
         files.scenery(),
     );
     assert_eq!(anew.ways().len(), land.ways().len());

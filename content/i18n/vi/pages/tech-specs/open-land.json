@@ -15,10 +15,6 @@
   "en": "On the way from one town to the next, the small map gets larger and shows the whole trip, with a chevron where you are. You can zoom in and out.",
   "t": "Trên đường từ thành phố này đến thành phố kế tiếp, bản đồ nhỏ lớn hơn và cho thấy toàn bộ chuyến đi, với một mũi tên chữ V ở nơi bạn đang đứng. Bạn có thể phóng to và thu nhỏ."
  },
- "2799e66d99e5": {
-  "en": "The Atlas has a height only here and there. The hills in between are this engine’s own.",
-  "t": "Atlas chỉ có độ cao ở vài nơi. Những ngọn đồi ở giữa là của riêng engine này."
- },
  "2c18fb2c3217": {
   "en": "The land between the towns is raised piece by piece",
   "t": "Vùng đất giữa các thành phố được dựng từng mảnh"
@@ -50,6 +46,10 @@
  "582fed7c3e37": {
   "en": "a little in every picture",
   "t": "mỗi hình một chút"
+ },
+ "5b1c92cf8494": {
+  "en": "How high the land is comes from the Atlas, with its lakes and its cliffs. The walk has it a tenth as high, so a mountain of 6 kilometres is 600 metres here. Hills too small for the Atlas are this engine’s own.",
+  "t": "Độ cao của vùng đất lấy từ Atlas, cùng với các hồ và vách đá. Ở đây nó chỉ bằng một phần mười, nên một ngọn núi 6 kilômét còn 600 mét. Những ngọn đồi quá nhỏ đối với Atlas là do engine này tự tạo."
  },
  "5e07aef8f3ad": {
   "en": "Much smaller than in the novels",
@@ -134,6 +134,10 @@
  "f25fcfbfc6b7": {
   "en": "<code translate=\"no\">land.json</code>, where each town lies and ends, at every build",
   "t": "<code translate=\"no\">land.json</code>, cho biết mỗi thành phố nằm và kết thúc ở đâu, ở mỗi bản dựng"
+ },
+ "f9d621d5e9cc": {
+  "en": "The heights of the land are the Atlas's",
+  "t": "Độ cao của vùng đất lấy từ Atlas"
  },
  "ff3d76f919e9": {
   "en": "The land comes piece by piece",

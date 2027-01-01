@@ -23,6 +23,10 @@
   "en": "Hold to run",
   "t": "Segure para correr"
  },
+ "2d8d3ff86d1d": {
+  "en": "Sends about 2300 KB when you press it.",
+  "t": "Envia cerca de 2300 KB quando você aperta."
+ },
  "368e8081b781": {
   "en": "Turn",
   "t": "Virar"
@@ -126,10 +130,6 @@
  "9fdff9cca26f": {
   "en": "Debug screen",
   "t": "Tela de depuração"
- },
- "a4d12eebaca9": {
-  "en": "Sends about 2050 KB when you press it.",
-  "t": "Envia cerca de 2050 KB quando você aperta."
  },
  "a6aa2eb5a06b": {
   "en": "Open or shut a door, get on or off a wagon",

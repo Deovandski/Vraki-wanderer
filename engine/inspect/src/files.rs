@@ -2,9 +2,9 @@
 
 use crate::check;
 use atlas::{
-    Calendar, Creatures, Crowd, End, Faces, Folk, Ground, Homes, Houses, Index, Layout, Life,
-    Listed, Look, Looks, MapPlace, Model, Paths, Roster, Rows, Scenery, Seasons, Shops, Sides, Sky,
-    Things, TravelRules, View, Weathers, Word, WorldMap, Zones,
+    Calendar, Creatures, Crowd, End, Faces, Folk, Ground, Heights, Homes, Houses, Index, Layout,
+    Life, Listed, Look, Looks, MapPlace, Model, Paths, Roster, Rows, Scenery, Seasons, Shops,
+    Sides, Sky, Things, TravelRules, View, Weathers, Word, WorldMap, Zones,
 };
 use land::{Circle, Land, Link, Outline, Route, Site, Stop};
 use look::Bodies;
@@ -296,6 +296,13 @@ impl Files {
         Ground::read(file, &self.text(file)?).map_err(|e| e.0)
     }
 
+    /// How high the land is, for somebody who walks on it.
+    pub fn heights(&self) -> Result<Heights, String> {
+        let file = "elevation/made/elevation.json";
+        let all = Heights::read(file, &self.text(file)?, &self.zones()?);
+        all.map(Heights::without_floors).map_err(|e| e.0)
+    }
+
     pub fn weathers(&self) -> Result<Weathers, String> {
         let file = "weather/weather.json";
         Weathers::read(file, &self.text(file)?).map_err(|e| e.0)
@@ -371,9 +378,9 @@ impl Files {
             laid: None,
             routes: self.routes(&world)?,
         };
-        let land = Land::new(outline.clone(), &self.ground()?, &self.country.scenery);
+        let land = Land::new(outline.clone(), &self.heights()?, &self.country.scenery);
         outline.links = land.courses(&self.country.scenery, &outline.links);
-        let land = Land::new(outline.clone(), &self.ground()?, &self.country.scenery);
+        let land = Land::new(outline.clone(), &self.heights()?, &self.country.scenery);
         outline.laid = Some(land.laid(&self.country.scenery));
         Ok(outline)
     }
@@ -495,7 +502,7 @@ impl Files {
             }
             Err(_) => self.outline()?,
         };
-        Ok(Land::new(outline, &self.ground()?, &self.country.scenery))
+        Ok(Land::new(outline, &self.heights()?, &self.country.scenery))
     }
 
     pub fn scenery(&self) -> &Scenery {

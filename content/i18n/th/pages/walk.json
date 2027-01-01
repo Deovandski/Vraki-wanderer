@@ -23,6 +23,10 @@
   "en": "Hold to run",
   "t": "กดค้างเพื่อวิ่ง"
  },
+ "2d8d3ff86d1d": {
+  "en": "Sends about 2300 KB when you press it.",
+  "t": "ส่งข้อมูลประมาณ 2300 KB เมื่อกด"
+ },
  "368e8081b781": {
   "en": "Turn",
   "t": "หันตัว"
@@ -126,10 +130,6 @@
  "9fdff9cca26f": {
   "en": "Debug screen",
   "t": "หน้าจอดีบัก"
- },
- "a4d12eebaca9": {
-  "en": "Sends about 2050 KB when you press it.",
-  "t": "ส่งข้อมูลประมาณ 2050 KB เมื่อกด"
  },
  "a6aa2eb5a06b": {
   "en": "Open or shut a door, get on or off a wagon",

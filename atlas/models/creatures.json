@@ -5,9 +5,24 @@
   "What each looks like is a model of models/made/. The World Lore says what they are, and it wins.",
   "`models` has what it looks like while it stands and while it flies, and what a rider needs on it. Both have the same zero, so they are put down at one spot.",
   "`wings` says where a wing turns in the model that flies: every part whose id starts with `parts`, around the spot `at`.",
+  "`looks` says in words what it looks like. A creature without a model yet has only that.",
   "One fact on a line. `basis` is as in a layout: drawn, stated or proposed."
  ],
  "creatures": [
+  {
+   "id": "benti",
+   "name": "Benti",
+   "models": [],
+   "wings": [],
+   "facts": [],
+   "looks": [
+    {"id": "size", "say": "It is a small bird.", "basis": "stated", "source": "Deovandski, 2026-12-31: \"the small bird Benti\". How small, nobody has said yet"},
+    {"id": "colours", "say": "It is black and blue.", "basis": "stated", "source": "Deovandski, 2026-12-31: \"a puffy black and blue bird\". Which part has which colour, nobody has said yet"},
+    {"id": "body", "say": "It is puffy, and looks nearly perfectly round.", "basis": "stated", "source": "Deovandski, 2026-12-31: \"it looks nearly perfect round\""},
+    {"id": "beak", "say": "Its beak is small.", "basis": "stated", "source": "Deovandski, 2026-12-31: \"with a small beak\""},
+    {"id": "feathers", "say": "Its feathers are normal ones inside, and outside something like wool comes out of them.", "basis": "stated", "source": "Deovandski, 2026-12-31: \"normal feathers inside but outside it has this wool like thing coming out\""}
+   ]
+  },
   {
    "id": "big-winga",
    "name": "Big Winga",
@@ -29,6 +44,21 @@
     {"id": "climb", "about": "climb", "is": 7, "say": "It goes up and down by about 7 metres a second.", "basis": "proposed", "source": "The Wanderer's guess"},
     {"id": "climb-hurry", "about": "climb-fast", "is": 14, "say": "In a hurry it goes up and down by about 14 metres a second.", "basis": "proposed", "source": "The Wanderer's guess"},
     {"id": "highest", "about": "highest", "is": 120, "say": "With a rider it goes no higher than about 120 metres over the ground.", "basis": "proposed", "source": "The Wanderer's guess. The World Lore says that Wingas fly high, without a number"}
+   ]
+  },
+  {
+   "id": "white-roundies",
+   "name": "White Roundies",
+   "models": [],
+   "wings": [],
+   "facts": [
+    {"id": "male", "about": "tall-male", "is": 4.6, "say": "The male is about 4.6 metres, from the tips of its tail to the top of its head, upright as in its picture.", "basis": "stated", "source": "The illustration (Beasts/White Roundies.png), by Mitsukiven and Feiourm, by its ruler. Deovandski, 2026-12-31, issue #143: \"The illustration takes precedent.\""},
+    {"id": "female", "about": "tall-female", "is": 4.1, "say": "The female is about 4.1 metres, from the tips of its tail to the top of its head, upright as in its picture.", "basis": "stated", "source": "The illustration (Beasts/White Roundies.png), by Mitsukiven and Feiourm, by its ruler. Deovandski, 2026-12-31, issue #143: \"The illustration takes precedent.\""}
+   ],
+   "looks": [
+    {"id": "body", "say": "It looks like a seal, with a round dark gray head, a black nose, whiskers, a dark gray back and a pale belly.", "basis": "drawn", "source": "The illustration (Beasts/White Roundies.png), by Mitsukiven and Feiourm"},
+    {"id": "tentacles", "say": "Long tentacles, striped in dark gray and orange, hang from an orange-brown collar around its neck and along its flippers.", "basis": "drawn", "source": "The illustration (Beasts/White Roundies.png), by Mitsukiven and Feiourm"},
+    {"id": "tail", "say": "Its tail is pale and split in two long halves, like a whale's.", "basis": "drawn", "source": "The illustration (Beasts/White Roundies.png), by Mitsukiven and Feiourm"}
    ]
   }
  ]

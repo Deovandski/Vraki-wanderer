@@ -188,27 +188,28 @@ const TOWERS: [[&str; 4]; 3] = [
 /// On the middle of the winding stairs, this many degrees from the east to the north around the tower.
 fn on_the_way(degrees: f64) -> [f64; 2] {
     let (s, c) = degrees.to_radians().sin_cos();
-    [320.0 + 142.0 * c, 204.0 - 142.0 * s]
+    [320.0 + 147.0 * c, 204.0 - 147.0 * s]
 }
 
 #[test]
 fn one_walks_up_the_winding_stairs_of_every_tower_and_down_again() {
     let town = sanbi();
     for floors in TOWERS {
-        let mut w = begin(&town, floors[0], [404.0, 300.0]);
-        let mut up: Vec<(&str, [f64; 2])> = vec![(floors[0], [424.0, 304.0])];
+        let mut w = begin(&town, floors[0], [430.0, 264.0]);
+        let mut up: Vec<(&str, [f64; 2])> = vec![(floors[0], [456.0, 246.0])];
         for n in 0..3 {
-            let first = if n == 0 { -34 } else { 16 };
+            // The first step is in the east on the ground, and in the northeast on the floors over it.
+            let first = if n == 0 { -8 } else { 32 };
             if n > 0 {
-                up.extend([[300.0, 110.0], [400.0, 160.0], [432.0, 171.0]].map(|p| (floors[n], p)));
+                up.extend([[300.0, 110.0], [400.0, 150.0], [450.0, 152.0]].map(|p| (floors[n], p)));
             }
             up.extend((first / 8..12).map(|k| (floors[n], on_the_way(f64::from(k * 8)))));
-            up.push((floors[n + 1], [286.0, 66.0]));
+            up.push((floors[n + 1], [287.0, 61.0]));
         }
         walk(&town, &mut w, &up).unwrap();
         assert_eq!(w.up, 0.0, "{} at the top", floors[3]);
         up.reverse();
-        up.push((floors[0], [404.0, 300.0]));
+        up.push((floors[0], [430.0, 264.0]));
         walk(&town, &mut w, &up).unwrap();
         assert_eq!(w.up, 0.0, "{} on the ground", floors[0]);
         assert_eq!(town.pin(w.at).unwrap().view, floors[0]);
@@ -227,10 +228,10 @@ fn one_climbs_out_to_the_walk_around_a_tower_only_beside_its_window() {
             };
             town.unpin(&pin).unwrap()
         };
-        let way = town.through(spot([283.0, 60.0])).unwrap();
+        let way = town.through(spot([283.0, 54.0])).unwrap();
         assert_eq!(way.kind, "lookout");
         assert!(town.height(way.to.0) > 9.0);
-        for free in [[286.0, 66.0], [300.0, 62.0], [283.0, 90.0]] {
+        for free in [[287.0, 61.0], [300.0, 58.0], [283.0, 90.0]] {
             assert_eq!(town.through(spot(free)), None, "{free:?}");
         }
     }
@@ -243,9 +244,9 @@ fn nobody_falls_down_a_tower() {
         for view in floors.iter().skip(1) {
             // Over the railing around the hole from the landing, and beside the foot of the next flight.
             for (from, to) in [
-                ([380.0, 150.0], [430.0, 110.0]),
-                ([300.0, 110.0], [330.0, 60.0]),
-                ([400.0, 165.0], [440.0, 130.0]),
+                ([380.0, 150.0], [425.0, 100.0]),
+                ([300.0, 110.0], [340.0, 62.0]),
+                ([395.0, 145.0], [424.0, 88.0]),
             ] {
                 let mut w = begin(&town, view, from);
                 assert!(walk(&town, &mut w, &[(view, to)]).is_err(), "{view} {to:?}");

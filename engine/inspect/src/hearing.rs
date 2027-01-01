@@ -233,6 +233,14 @@ fn every_sound_is_heard_somewhere() {
             add(listen_on(&sanbi, &who, &now, 5.0, ground, &[fire]));
         }
     }
+    // Whoever works with a hammer rests now and then, so it takes a while to hear them.
+    for t in &sanbi.things {
+        let Stand::Shop(n) = t.stand else { continue };
+        let kind = sanbi.fronts[usize::from(n)].0.as_str();
+        if ["blacksmith", "wood-and-stone"].contains(&kind) {
+            add(listen(&sanbi, &standing([t.x, t.z]), &NOON, 60.0));
+        }
+    }
     // Wingas and birds take turns, so it takes a while to hear every one of them.
     add(listen(&sanbi, &standing(sanbi.start.0), &NOON, 300.0));
     // Its streets are of earth.

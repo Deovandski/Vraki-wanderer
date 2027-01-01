@@ -1423,9 +1423,9 @@ impl Raising<'_> {
                     let seen = self.old_wharf(at, source);
                     (seen.map_or(at, |s| s.0), seen)
                 }
-                Place::Baths => {
+                Place::Bath { inner } => {
                     let roof = roof.unwrap_or(self.roofs[0]);
-                    let (gate, from, seen) = self.baths(at, source, roof);
+                    let (gate, from, seen) = self.bath(at, inner, source, roof);
                     (gate, Some((from, seen)))
                 }
                 Place::Arena | Place::Stadium => {
@@ -1522,7 +1522,7 @@ impl Raising<'_> {
             | Place::EndLake
             | Place::Arena
             | Place::Stadium
-            | Place::Baths => at,
+            | Place::Bath { .. } => at,
             Place::SanbiCastle => at,
             Place::Market => {
                 const STALLS: [V2; 5] = [
@@ -2305,8 +2305,10 @@ enum Place {
     EndLake,
     /// Lonida Stadium.
     Stadium,
-    /// OutBalls and InBalls.
-    Baths,
+    /// OutBalls, or InBalls.
+    Bath {
+        inner: bool,
+    },
     Nothing,
     Market,
     Round {
@@ -2480,7 +2482,10 @@ impl Place {
                     high: 7.0,
                 },
                 "gate" => Place::Nothing,
-                "bathhouses" => Place::Baths,
+                // The Atlas draws InBalls from behind.
+                "bathhouse" | "bathhouse-behind" => Place::Bath {
+                    inner: id.contains("inballs"),
+                },
                 _ => return None,
             })
         };
@@ -2507,7 +2512,8 @@ impl Place {
                     ("mining", "mine"),
                     ("mine", "mine"),
                     ("stadium", "stadium"),
-                    ("bathhouses", "bathhouses"),
+                    ("outballs", "bathhouse"),
+                    ("inballs", "bathhouse"),
                     ("factory", "factory"),
                     ("extract", "factory"),
                     ("processing", "factory"),

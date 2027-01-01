@@ -748,13 +748,21 @@ fn a_crowd_comes_to_the_arenas_by_day_and_one_can_walk_in() {
 #[test]
 fn one_walks_into_outballs_and_inballs_and_sits_in_hot_water_all_year() {
     let town = town("flatland");
-    let baths = town.spots.iter().find(|s| s.id.ends_with("bathhouses"));
-    let baths = baths.unwrap();
     let all = sights(&town);
-    for (inner, least) in [(false, 11), (true, 8)] {
+    let gate = |inner| {
         let gate = all.iter().find(|s| s.0 == Sight::BathGate { inner });
-        let gate = gate.unwrap().1;
+        gate.unwrap().1
+    };
+    for (inner, name, least) in [(false, "outballs", 11), (true, "inballs", 8)] {
+        let baths = town.spots.iter().find(|s| s.id.contains(name)).unwrap();
+        let (gate, across) = (gate(inner), gate(!inner));
         assert_eq!(gate.source, baths.source);
+        // Each looks at the other one, with a lane between them.
+        let to = [across.x - gate.x, across.z - gate.z];
+        let far = to[0].hypot(to[1]);
+        assert!((40.0..170.0).contains(&far), "{far} metres apart");
+        let ahead = (to[0] * gate.turn.sin() - to[1] * gate.turn.cos()) / far;
+        assert!(ahead > 0.95, "{name} looks past the other: {ahead}");
         // From three metres before the gate up to the water nothing is in the way.
         let (s, c) = gate.turn.sin_cos();
         let on = |v: f32| [gate.x - v * s, gate.z + v * c];
@@ -771,9 +779,9 @@ fn one_walks_into_outballs_and_inballs_and_sits_in_hot_water_all_year() {
                 assert_eq!(town.ground.at(p.at[0], p.at[1]), Kind::Spring, "{p:?}");
             }
         }
+        let (start, _) = town.start;
+        assert!((start[0] - baths.at[0]).hypot(start[1] - baths.at[1]) > 60.0);
     }
-    let (start, _) = town.start;
-    assert!((start[0] - baths.at[0]).hypot(start[1] - baths.at[1]) > 60.0);
 }
 
 #[test]
@@ -1047,7 +1055,10 @@ fn schools_factories_and_trades_have_their_names_over_the_door() {
         ),
         (
             "flatland",
-            &[("bathhouses", &[Words::OutBalls, Words::InBalls])],
+            &[
+                ("outballs-spring-resort", &[Words::OutBalls]),
+                ("inballs-spring-resort", &[Words::InBalls]),
+            ],
         ),
         ("sweetlake", &[("black-gold-trading", &[Words::BlackGold])]),
         ("ganyrami", &[("bunas-fishery", &[Words::Fishery])]),
@@ -1088,9 +1099,10 @@ fn schools_factories_and_trades_have_their_names_over_the_door() {
 fn trades_without_a_shop_sell_at_the_market() {
     for (id, count) in [
         ("waterfall", 12),
-        ("gandew", 8),
-        ("deltacross", 6),
-        ("tolerideme", 6),
+        ("gandew", 16),
+        ("tolerideme", 9),
+        // It has no market: each shop is by itself, and a few trades sell at home.
+        ("deltacross", 0),
         ("sanbi", 0),
     ] {
         let town = town(id);

@@ -254,3 +254,63 @@ fn nobody_falls_down_a_tower() {
         }
     }
 }
+
+/// "Unable to move after getting to the top of the stairs" (issue 126). Somebody goes here and there on every floor, up and
+/// down, and wherever they stop they can go on.
+#[test]
+fn nobody_gets_stuck_in_a_tower() {
+    let town = sanbi();
+    let ahead = Intent {
+        ahead: 1.0,
+        ..Intent::default()
+    };
+    let mut dice = town::Dice::new("stuck");
+    for view in TOWERS.iter().flat_map(|floors| &floors[1..]) {
+        for turn in 0..12 {
+            let mut w = begin(&town, view, [300.0, 110.0]);
+            w.yaw = f64::from(turn);
+            for _ in 0..60 {
+                w.yaw += f64::from(dice.between(-1.0, 1.0));
+                for _ in 0..(dice.between(5.0, 90.0) as u32) {
+                    w.go(&town, &ahead, walk::STEP);
+                }
+                let gets_away = (0..12).any(|way| {
+                    let mut on = w;
+                    on.yaw = f64::from(way) * 30f64.to_radians();
+                    for _ in 0..100 {
+                        on.go(&town, &ahead, walk::STEP);
+                    }
+                    gap(on.at, w.at) > 0.35
+                });
+                let (at, up) = (town.pin(w.at).unwrap(), w.up);
+                assert!(gets_away, "{view}: stuck at {at:?}, {up} m up");
+            }
+        }
+    }
+}
+
+/// Whoever presses on against a shut door stands still before it.
+#[test]
+fn nobody_slips_along_a_shut_door() {
+    let folder = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../atlas");
+    let town = Files::open(&folder)
+        .unwrap()
+        .raise("cocona-island")
+        .unwrap();
+    let inn = town.spots.iter().find(|s| s.kind == "inn").unwrap();
+    let (at, yaw) = town.visit(&inn.id).unwrap();
+    let mut w = Walker::new(at.map(f64::from), yaw.into());
+    let ahead = Intent {
+        ahead: 1.0,
+        ..Intent::default()
+    };
+    let mut go = |seconds: f64| {
+        for _ in 0..(seconds / walk::STEP) as u32 {
+            w.go(&town, &ahead, walk::STEP);
+        }
+        w.at
+    };
+    let (there, later) = (go(8.0), go(10.0));
+    assert!(gap(there, at.map(f64::from)) > 5.0, "it walks to the door");
+    assert!(gap(there, later) < 0.01, "{there:?} to {later:?}");
+}

@@ -579,7 +579,6 @@ mod tests {
             pitch: 0.0,
             shape: 1.6,
             far: 400.0,
-            quality: crate::Quality::USUAL,
         };
         let guise = Guise {
             body: 0,

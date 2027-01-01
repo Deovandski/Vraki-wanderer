@@ -326,6 +326,9 @@ impl Wanderer {
         canvas.set_width(self.width as u32);
         canvas.set_height(self.quality.lines as u32);
         self.painter = painter(canvas, webgl)?;
+        if let Painter::Gl(gl) = &mut self.painter {
+            gl.quality = self.quality;
+        }
         self.resize(self.width);
         (self.dress, self.dressed_at) = (None, None);
         if let (Painter::Gl(gl), Some(scene)) = (&mut self.painter, &self.scene) {
@@ -342,7 +345,7 @@ impl Wanderer {
     pub fn resize(&mut self, width: usize) {
         self.width = width;
         if let Painter::Soft(soft, _) = &mut self.painter {
-            **soft = Soft::sized(width, self.quality.lines);
+            **soft = Soft::of(width, self.quality);
             (self.dress, self.dressed_at) = (None, None);
         }
     }
@@ -359,6 +362,10 @@ impl Wanderer {
             detail: detail.clamp(0.25, 4.0),
             taps: taps.clamp(1, 16),
         };
+        if let Painter::Gl(gl) = &mut self.painter {
+            gl.quality = self.quality;
+        }
+        self.resize(self.width);
     }
 
     /// Turns the head: radians clockwise, and half pictures up.
@@ -605,6 +612,10 @@ impl Wanderer {
             return Ok(());
         };
         scene.dark = dark;
+        scene.detail = self.quality.detail;
+        if let Some(next) = &mut self.next {
+            next.scene.detail = self.quality.detail;
+        }
         let see = Watching {
             camera: &camera,
             bodies: &scene.bodies,
@@ -1332,7 +1343,6 @@ impl Wanderer {
             pitch: self.walker.pitch as f32,
             shape: self.width as f32 / self.quality.lines as f32,
             far: self.sees_as_far_as(eye),
-            quality: self.quality,
         }
     }
 

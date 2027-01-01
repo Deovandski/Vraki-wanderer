@@ -71,6 +71,8 @@ pub struct GlPainter {
     first: bool,
     /// What moves in the rooms, and in the street: filled anew for every picture.
     moving: [Piece; 2],
+    /// How fine the picture is.
+    pub quality: Quality,
     /// How many triangles the last picture had in sight.
     pub triangles: usize,
     /// How many draws it took.
@@ -139,6 +141,7 @@ impl GlPainter {
             patches: HashMap::new(),
             first: true,
             moving,
+            quality: Quality::USUAL,
             triangles: 0,
             draws: 0,
         }
@@ -267,12 +270,7 @@ impl GlPainter {
             Some(_) => (&lights.street, *beyond),
             None => (&lights.rooms, Beyond::default()),
         };
-        gl.viewport(
-            0,
-            0,
-            self.canvas.width() as i32,
-            camera.quality.lines as i32,
-        );
+        gl.viewport(0, 0, self.canvas.width() as i32, self.quality.lines as i32);
         gl.clear_depth(1.0);
         gl.enable(Gl::DEPTH_TEST);
         gl.clear(Gl::DEPTH_BUFFER_BIT);
@@ -280,7 +278,7 @@ impl GlPainter {
 
         // The sky goes over all of the picture, and puts down how deep the ground is.
         gl.depth_func(Gl::ALWAYS);
-        self.ground.look_through(&gl, camera, light);
+        self.ground.look_through(&gl, camera, light, &self.quality);
         let at = &self.ground.at;
         let (sun_at, moon_at) = (light.sun_at, light.moon_at);
         for (name, [x, y, z]) in SKY
@@ -385,7 +383,7 @@ impl GlPainter {
         if hills.is_none() {
             *hills = Some(Piece::relief(gl, scene.hills())?);
         }
-        self.land.look_through(gl, camera, light);
+        self.land.look_through(gl, camera, light, &self.quality);
         let at = &self.land.at;
         // Nothing hides a part of it.
         let edges = [1.0f32, 1.0, -1.0, -1.0].repeat(2);
@@ -413,7 +411,7 @@ impl GlPainter {
         may_make: &mut usize,
     ) -> Result<(), JsValue> {
         let gl = &self.gl;
-        self.things.look_through(gl, camera, light);
+        self.things.look_through(gl, camera, light, &self.quality);
         gl.uniform2f(self.things.at.get("lamps"), light.lamps, light.wet);
         let pieces = &mut self.towns[town].pieces;
         if pieces.len() + seen.len() > KEPT.max(seen.len() * 3) {
@@ -489,7 +487,7 @@ impl GlPainter {
                 _ => {}
             }
         }
-        self.land.look_through(gl, camera, light);
+        self.land.look_through(gl, camera, light, &self.quality);
         let at = &self.land.at;
         let mut edges = [1.0f32, 1.0, -1.0, -1.0].repeat(2);
         for (edge, town) in edges.as_chunks_mut::<4>().0.iter_mut().zip(towns) {
@@ -516,7 +514,7 @@ impl GlPainter {
             self.triangles += patch.ground.1.count as usize / 3;
             self.draws += 1;
         }
-        self.things.look_through(gl, camera, light);
+        self.things.look_through(gl, camera, light, &self.quality);
         gl.uniform2f(self.things.at.get("lamps"), light.lamps, light.wet);
         for p in &seen {
             let Some(patch) = self.patches.get(&p.key).filter(|p| p.trees.count > 0) else {
@@ -610,13 +608,13 @@ impl Program {
         Ok(Program { program, at })
     }
 
-    fn look_through(&self, gl: &Gl, c: &Camera, light: &Light) {
+    fn look_through(&self, gl: &Gl, c: &Camera, light: &Light, quality: &Quality) {
         gl.use_program(Some(&self.program));
         let (ahead, right) = c.ways();
         gl.uniform3f(self.at.get("eye"), c.eye[0], c.eye[1], c.eye[2]);
         gl.uniform4f(self.at.get("ways"), ahead[0], ahead[1], right[0], right[1]);
         gl.uniform4f(self.at.get("view"), Camera::HALF, c.shape, c.pitch, c.far);
-        let (lines, taps) = (c.quality.lines as f32, f32::from(c.quality.taps));
+        let (lines, taps) = (quality.lines as f32, f32::from(quality.taps));
         gl.uniform2f(self.at.get("quality"), lines, taps);
         let [r, g, b] = light.haze;
         gl.uniform3f(self.at.get("haze"), r, g, b);

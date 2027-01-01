@@ -24,7 +24,6 @@ fn no_bands_crawl_over_a_roof_as_one_turns() {
             pitch: 0.0,
             shape: 1.6,
             far: 420.0,
-            quality: look::Quality::USUAL,
         };
         soft.paint(
             &scene,
@@ -79,7 +78,6 @@ fn no_bands_crawl_over_the_land_either() {
             pitch: 0.0,
             shape: 1.6,
             far: 420.0,
-            quality: look::Quality::USUAL,
         };
         let beyond = Beyond::new(&land, &around, seat, None);
         soft.paint(&scene, &Moving::default(), &camera, &lights, &beyond);

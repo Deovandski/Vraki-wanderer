@@ -331,6 +331,10 @@
   "en": "All In Inn",
   "t": "올인 여관"
  },
+ "3af2e1dd0752": {
+  "en": "Each of them makes the picture finer and takes more work. Until you choose some yourself, the walk turns off those that your device is too slow for.",
+  "t": "하나하나가 화면을 더 섬세하게 만들고 작업량을 늘립니다. 직접 고르기 전까지는 기기가 감당하기에 너무 느린 것을 산책이 알아서 끕니다."
+ },
  "3b7782ff05e2": {
   "en": "Extras",
   "t": "추가 효과"
@@ -1562,10 +1566,6 @@
  "f8a9289d923c": {
   "en": "Tanner",
   "t": "무두장이"
- },
- "f9561b65aef2": {
-  "en": "Each of them makes the picture finer and takes more work, on every level.",
-  "t": "하나하나가 화면을 더 섬세하게 만들고, 어느 단계에서든 작업량이 늘어납니다."
  },
  "f99d8be996c9": {
   "en": "Pier",

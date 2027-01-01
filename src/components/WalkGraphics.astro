@@ -50,7 +50,7 @@ const metres = (list: readonly number[]) => list.map((v) => ({ value: v, says: `
   <fieldset>
     <legend>Extras</legend>
     {extras.map((e) => <label><input type="checkbox" name="extras" value={e.is}>{e.says}</label>)}
-    <p class="walk-note">Each of them makes the picture finer and takes more work, on every level.</p>
+    <p class="walk-note">Each of them makes the picture finer and takes more work. Until you choose some yourself, the walk turns off those that your device is too slow for.</p>
     <p class="walk-note" data-walk="graphics-unable" hidden>They need a graphics card that this browser can use.</p>
   </fieldset>
 </dialog>

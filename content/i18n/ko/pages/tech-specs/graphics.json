@@ -55,6 +55,10 @@
   "en": "It is the look, not a way to save work. Whoever wants a sharper picture can choose it.",
   "t": "그것이 이 산책의 모습이지, 일을 줄이려는 방법이 아닙니다. 더 선명한 그림을 원하면 고를 수 있습니다."
  },
+ "74472e0e9c0e": {
+  "en": "Everybody has all five. A device that is too slow for them first loses the shadows and the light of the lamps, then it sees less far, and at last it has none. Whoever picks their own extras keeps them.",
+  "t": "누구나 다섯 가지를 모두 씁니다. 너무 느린 기기에서는 먼저 그림자와 등불의 빛이 사라지고, 그다음 보이는 거리가 짧아지며, 마지막에는 모두 꺼집니다. 직접 고른 추가 효과는 그대로 유지됩니다."
+ },
  "778eb8ebf6e6": {
   "en": "Who picks the level",
   "t": "누가 단계를 고르는가"
@@ -66,10 +70,6 @@
  "7e16965601cf": {
   "en": "<code translate=\"no\">tools/graphics-test.ts</code> walks on pretended devices, from an old phone to a fast computer",
   "t": "<code translate=\"no\">tools/graphics-test.ts</code>가 오래된 휴대전화부터 빠른 컴퓨터까지 가상의 기기에서 걸어 본다"
- },
- "87270b72eb0c": {
-  "en": "What makes the picture finer is an extra, and off",
-  "t": "화면을 더 섬세하게 만드는 것은 추가 효과이며 꺼져 있다"
  },
  "931b57b75b39": {
   "en": "Settings, and a level that is found",
@@ -83,9 +83,9 @@
   "en": "A level lower",
   "t": "한 단계 낮게"
  },
- "a474167cd40d": {
-  "en": "Extras that are off until somebody wants them",
-  "t": "누군가 원할 때까지 꺼져 있는 추가 효과"
+ "a5362b7e6027": {
+  "en": "Five extras make the picture finer, for everybody whose device can",
+  "t": "다섯 가지 추가 효과가 화면을 더 섬세하게 만든다, 기기가 감당하는 모든 사람에게"
  },
  "aadc175e2cfc": {
   "en": "How every device gets a picture that it can paint in time, and what a visitor can change.",
@@ -107,6 +107,10 @@
   "en": "Do they come in time?",
   "t": "제때 나오는가?"
  },
+ "db8fdaf56df1": {
+  "en": "Deovandski, 2027-01-01: “if there's additional shaders or something else that can improve the graphics, also offer that too”, and then, asked which of them everyone should see: “All five”.",
+  "t": "Deovandski, 2027-01-01: “그래픽을 개선할 수 있는 셰이더나 다른 것이 더 있다면 그것도 제안해 줘”, 그리고 모두에게 무엇을 보여 줄지 묻자: “다섯 가지 모두”."
+ },
  "df3defb8221a": {
   "en": "A level sets four things: how far one sees, how far away one sees people and animals, how soon things far away become simpler, and how smooth the ground is there.",
   "t": "단계는 네 가지를 정합니다. 얼마나 멀리 보이는지, 사람과 동물이 얼마나 멀리서 보이는지, 먼 것이 얼마나 빨리 단순해지는지, 그리고 먼 땅이 얼마나 매끄러운지입니다."
@@ -119,13 +123,13 @@
   "en": "The walk, with Graphics in its menu",
   "t": "산책, 메뉴에 ‘그래픽’이 있음"
  },
- "f39998a9b1af": {
-  "en": "Deovandski, 2027-01-01: “if there's additional shaders or something else that can improve the graphics, also offer that too”. Which of them are on for everybody is his to say.",
-  "t": "Deovandski, 2027-01-01: “그래픽을 개선할 수 있는 셰이더나 다른 것이 더 있다면 그것도 제안해 줘”. 어떤 것을 모두에게 켤지는 Deovandski가 정합니다."
- },
  "f9c04970f6f3": {
   "en": "A browser tells little about its device, and some tell nothing. How long a picture takes is always true.",
   "t": "브라우저는 기기에 대해 조금만 알려 주고, 어떤 것은 아무것도 알려 주지 않습니다. 그림 한 장에 걸리는 시간은 언제나 사실입니다."
+ },
+ "fbbda6edca70": {
+  "en": "Everybody gets all five extras",
+  "t": "누구나 다섯 가지 추가 효과를 모두 쓴다"
  },
  "fcf159a9813e": {
   "en": "by the graphics card, the memory and the processor",

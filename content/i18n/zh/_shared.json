@@ -331,6 +331,10 @@
   "en": "All In Inn",
   "t": "全押旅馆"
  },
+ "3af2e1dd0752": {
+  "en": "Each of them makes the picture finer and takes more work. Until you choose some yourself, the walk turns off those that your device is too slow for.",
+  "t": "每一项都会让画面更精细，也会增加运算量。在你自己选择之前，漫步会关闭你的设备跑不动的那些。"
+ },
  "3b7782ff05e2": {
   "en": "Extras",
   "t": "附加效果"
@@ -1562,10 +1566,6 @@
  "f8a9289d923c": {
   "en": "Tanner",
   "t": "制革坊"
- },
- "f9561b65aef2": {
-  "en": "Each of them makes the picture finer and takes more work, on every level.",
-  "t": "每一项都会让画面更精细，也会增加运算量，在任何档位都一样。"
  },
  "f99d8be996c9": {
   "en": "Pier",

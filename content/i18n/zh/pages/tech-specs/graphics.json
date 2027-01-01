@@ -55,6 +55,10 @@
   "en": "It is the look, not a way to save work. Whoever wants a sharper picture can choose it.",
   "t": "这是它的风格，不是省力的办法。想要更清晰的画面，可以自己选。"
  },
+ "74472e0e9c0e": {
+  "en": "Everybody has all five. A device that is too slow for them first loses the shadows and the light of the lamps, then it sees less far, and at last it has none. Whoever picks their own extras keeps them.",
+  "t": "所有人都有全部五个。设备太慢时，先去掉阴影和灯光照明，再缩短可视距离，最后全部关闭。自己选择了附加效果的人会一直保留它们。"
+ },
  "778eb8ebf6e6": {
   "en": "Who picks the level",
   "t": "谁来选档位"
@@ -66,10 +70,6 @@
  "7e16965601cf": {
   "en": "<code translate=\"no\">tools/graphics-test.ts</code> walks on pretended devices, from an old phone to a fast computer",
   "t": "<code translate=\"no\">tools/graphics-test.ts</code> 在假想的设备上漫步，从旧手机到高速电脑"
- },
- "87270b72eb0c": {
-  "en": "What makes the picture finer is an extra, and off",
-  "t": "让画面更精细的都是附加效果，默认关闭"
  },
  "931b57b75b39": {
   "en": "Settings, and a level that is found",
@@ -83,9 +83,9 @@
   "en": "A level lower",
   "t": "降一档"
  },
- "a474167cd40d": {
-  "en": "Extras that are off until somebody wants them",
-  "t": "附加效果默认关闭，直到有人想用"
+ "a5362b7e6027": {
+  "en": "Five extras make the picture finer, for everybody whose device can",
+  "t": "五个附加效果让画面更精细，适用于所有带得动的设备"
  },
  "aadc175e2cfc": {
   "en": "How every device gets a picture that it can paint in time, and what a visitor can change.",
@@ -107,6 +107,10 @@
   "en": "Do they come in time?",
   "t": "画面来得及吗？"
  },
+ "db8fdaf56df1": {
+  "en": "Deovandski, 2027-01-01: “if there's additional shaders or something else that can improve the graphics, also offer that too”, and then, asked which of them everyone should see: “All five”.",
+  "t": "Deovandski，2027-01-01：“如果还有别的着色器或其他能改善画面的东西，也一并提供”，随后在被问到所有人应该看到哪些时回答：“全部五个”。"
+ },
  "df3defb8221a": {
   "en": "A level sets four things: how far one sees, how far away one sees people and animals, how soon things far away become simpler, and how smooth the ground is there.",
   "t": "一个档位决定四件事：能看多远，多远还能看见人和动物，远处的东西多早变得简单，以及远处的地面有多平滑。"
@@ -119,13 +123,13 @@
   "en": "The walk, with Graphics in its menu",
   "t": "漫步，菜单里有“画面”"
  },
- "f39998a9b1af": {
-  "en": "Deovandski, 2027-01-01: “if there's additional shaders or something else that can improve the graphics, also offer that too”. Which of them are on for everybody is his to say.",
-  "t": "Deovandski，2027-01-01：“如果还有别的着色器或其他能改善画面的东西，也一并提供”。哪些对所有人开启，由 Deovandski 决定。"
- },
  "f9c04970f6f3": {
   "en": "A browser tells little about its device, and some tell nothing. How long a picture takes is always true.",
   "t": "浏览器对设备说得很少，有些什么都不说。而画一幅画面要多久，永远是真的。"
+ },
+ "fbbda6edca70": {
+  "en": "Everybody gets all five extras",
+  "t": "所有人都有全部五个附加效果"
  },
  "fcf159a9813e": {
   "en": "by the graphics card, the memory and the processor",

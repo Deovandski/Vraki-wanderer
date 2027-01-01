@@ -1,6 +1,6 @@
-# 28. What makes the picture finer is an extra, and off
+# 28. Five extras make the picture finer, for everybody whose device can
 
-**Decided by Deovandski, 2027-01-01,** in the large: "if there's additional shaders or something else that can improve the graphics, also offer that too". Which ones there are and how they work is Claude's choice. Which of them are on for everybody is his, and until he says so none is.
+**Decided by Deovandski, 2027-01-01,** in the large: "if there's additional shaders or something else that can improve the graphics, also offer that too". Asked the same day which of them everyone should see, he chose "All five". Which ones there are, how they work, and what a slow device gets is Claude's choice.
 
 ## The extras
 
@@ -17,9 +17,25 @@ The times are from a processor that stood in for a graphics card, at the fountai
 ## How they are kept apart
 
 - **Off means as before.** Each extra is a `#define` in the shaders, and without one the shaders have none of its lines. Turning one on or off makes the programs anew, which takes one slow picture.
-- **They don't belong to a level.** Low, medium and high ([decision 27](27-three-levels-and-a-watch.md)) set how much there is to paint, and an extra how it is painted. While the level is Automatic, the watch times the picture with its extras, so a device that they are too much for goes a level down.
+- **Whoever picks their own keeps them,** on every level. Low, medium and high ([decision 27](27-three-levels-and-a-watch.md)) set how much there is to paint, and an extra how it is painted. Choosing Automatic again gives both back to the walk.
 - **Only with a graphics card.** The software painter has none of them. It is there to check the pictures of CI, and for whoever has no graphics card, who has no time to spare either. So the rule that both painters paint the same holds for everything but the extras, and the **C** key compares best without them.
 - **A card that can't do one** leaves the picture as it was. The window says so, and the debug screen says why.
+
+## What a slow device gets
+
+While nobody chose, the watch of decision 27 goes up and down a ladder of five steps, and no longer of three levels:
+
+| Step | Level | Extras | Who begins there |
+|---|---|---|---|
+| Highest | high | all five | Cards for games, and the best phones since about 2022 |
+| | medium | all five | Everybody else |
+| | medium | corners, water and glow | |
+| | low | corners, water and glow | Old and cheap cards, and devices with little memory |
+| Lowest | low | none | |
+
+- **Shadows and the light of lamps go first,** because they take the most time, and one sees as far as before.
+- **A screen hides small steps.** With 60 pictures a second, one that takes 23 ms is shown as late as one that takes 33. So when a step down is no faster, the watch looks at the lowest right away. If that is in time, it climbs as far as it can. If not, something else is slow, and the first step comes back.
+- **No graphics card, no extras.**
 
 ## What was weighed
 
@@ -30,5 +46,4 @@ The times are from a processor that stood in for a graphics card, at the fountai
 
 ## What would change it
 
-- Deovandski picks the ones that are on for everybody.
-- Real numbers of real phones.
+- Real numbers of real phones: then the steps, and where a device begins, follow.

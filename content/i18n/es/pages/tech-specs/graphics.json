@@ -55,6 +55,10 @@
   "en": "It is the look, not a way to save work. Whoever wants a sharper picture can choose it.",
   "t": "Es el estilo, no una forma de ahorrar trabajo. Quien quiera una imagen más nítida puede elegirla."
  },
+ "74472e0e9c0e": {
+  "en": "Everybody has all five. A device that is too slow for them first loses the shadows and the light of the lamps, then it sees less far, and at last it has none. Whoever picks their own extras keeps them.",
+  "t": "Todos tienen los cinco. Un dispositivo demasiado lento pierde primero las sombras y la luz de las lámparas, luego ve menos lejos y al final no tiene ninguno. Quien elige sus propios extras los conserva."
+ },
  "778eb8ebf6e6": {
   "en": "Who picks the level",
   "t": "Quién elige el nivel"
@@ -66,10 +70,6 @@
  "7e16965601cf": {
   "en": "<code translate=\"no\">tools/graphics-test.ts</code> walks on pretended devices, from an old phone to a fast computer",
   "t": "<code translate=\"no\">tools/graphics-test.ts</code> pasea por dispositivos fingidos, desde un móvil viejo hasta un ordenador rápido"
- },
- "87270b72eb0c": {
-  "en": "What makes the picture finer is an extra, and off",
-  "t": "Lo que hace la imagen más fina es un extra, y está apagado"
  },
  "931b57b75b39": {
   "en": "Settings, and a level that is found",
@@ -83,9 +83,9 @@
   "en": "A level lower",
   "t": "Un nivel menos"
  },
- "a474167cd40d": {
-  "en": "Extras that are off until somebody wants them",
-  "t": "Extras apagados hasta que alguien los quiera"
+ "a5362b7e6027": {
+  "en": "Five extras make the picture finer, for everybody whose device can",
+  "t": "Cinco extras hacen la imagen más fina, para todos los dispositivos que puedan"
  },
  "aadc175e2cfc": {
   "en": "How every device gets a picture that it can paint in time, and what a visitor can change.",
@@ -107,6 +107,10 @@
   "en": "Do they come in time?",
   "t": "¿Llegan a tiempo?"
  },
+ "db8fdaf56df1": {
+  "en": "Deovandski, 2027-01-01: “if there's additional shaders or something else that can improve the graphics, also offer that too”, and then, asked which of them everyone should see: “All five”.",
+  "t": "Deovandski, 2027-01-01: «si hay más shaders u otra cosa que pueda mejorar los gráficos, ofrécelo también», y después, a la pregunta de cuáles debería ver todo el mundo: «Los cinco»."
+ },
  "df3defb8221a": {
   "en": "A level sets four things: how far one sees, how far away one sees people and animals, how soon things far away become simpler, and how smooth the ground is there.",
   "t": "Un nivel fija cuatro cosas: hasta dónde se ve, hasta dónde se ven personas y animales, lo pronto que se simplifican las cosas lejanas y lo suave que es allí el suelo."
@@ -119,13 +123,13 @@
   "en": "The walk, with Graphics in its menu",
   "t": "El paseo, con Gráficos en su menú"
  },
- "f39998a9b1af": {
-  "en": "Deovandski, 2027-01-01: “if there's additional shaders or something else that can improve the graphics, also offer that too”. Which of them are on for everybody is his to say.",
-  "t": "Deovandski, 2027-01-01: «si hay más shaders u otra cosa que pueda mejorar los gráficos, ofrécelo también». A Deovandski le toca decir cuáles están encendidos para todos."
- },
  "f9c04970f6f3": {
   "en": "A browser tells little about its device, and some tell nothing. How long a picture takes is always true.",
   "t": "Un navegador cuenta poco de su dispositivo, y algunos no cuentan nada. Lo que tarda una imagen siempre es verdad."
+ },
+ "fbbda6edca70": {
+  "en": "Everybody gets all five extras",
+  "t": "Todos tienen los cinco extras"
  },
  "fcf159a9813e": {
   "en": "by the graphics card, the memory and the processor",

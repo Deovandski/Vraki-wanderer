@@ -608,7 +608,7 @@ The menu of the walk has a Graphics window: a level, what the level sets, the re
 
 ## The extras of the picture
 
-The same window has five extras, all off until somebody wants them: shadows, darker corners, moving water, the light of lamps, and a glow ([decision 28](decisions/28-finer-pictures-are-extras.md)). `Wanderer::extras` takes one bit for each, in the order of `look::Extras` and of `EXTRAS` in `levels.ts`. Only the WebGL painter has them.
+The same window has five extras: shadows, darker corners, moving water, the light of lamps, and a glow ([decision 28](decisions/28-finer-pictures-are-extras.md)). `Wanderer::extras` takes one bit for each, in the order of `look::Extras` and of `EXTRAS` in `levels.ts`. Only the WebGL painter has them. Everybody begins with all five, or with the three light ones on an old or cheap card. `STEPS` in `levels.ts` is the ladder that the watch goes up and down, until somebody picks their own.
 
 - **The shaders** get a `#define` for each, and `extras.glsl` at their end (`engine/web/src/shaders.rs`). With none, they have none of its lines. `sky.glsl` is the sky of `ground.frag`, which the water of the land needs too.
 - **Shadows:** `Light::casts` says whether the sun or the moon throws them and how dark they are. `Shadows` paints what stands within 70 metres of a spot before the eye as the sun sees it, 2048 dots wide, and `lit_at` looks there whether something is nearer to the sun. `Scene::casters` also finds what stands behind the eye.

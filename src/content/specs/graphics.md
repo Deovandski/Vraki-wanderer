@@ -22,7 +22,7 @@ why:
   - { what: "Settings, and a level that is found", because: "Deovandski, 2027-01-01: “propose a cluster of settings that allows the user to change, such as drawing distance, resolution, etc. And develop an auto-detection algorithm that has a low, medium, high range.”" }
   - { what: "The walk measures itself", because: "A browser tells little about its device, and some tell nothing. How long a picture takes is always true." }
   - { what: "The same pixel art on every level", because: "It is the look, not a way to save work. Whoever wants a sharper picture can choose it." }
-  - { what: "Extras that are off until somebody wants them", because: "Deovandski, 2027-01-01: “if there's additional shaders or something else that can improve the graphics, also offer that too”. Which of them are on for everybody is his to say." }
+  - { what: "Everybody gets all five extras", because: "Deovandski, 2027-01-01: “if there's additional shaders or something else that can improve the graphics, also offer that too”, and then, asked which of them everyone should see: “All five”." }
 decisions: [27, 28]
 see: { page: "walk/", name: "The walk, with Graphics in its menu" }
 ---
@@ -36,3 +36,5 @@ It never tries a level again that was too slow, so it doesn’t go up and down a
 The debug screen says which level it is and why.
 
 Five extras make the picture finer on any level: shadows, darker corners, moving water, lamps that light the street, and a glow. They need a graphics card.
+
+Everybody has all five. A device that is too slow for them first loses the shadows and the light of the lamps, then it sees less far, and at last it has none. Whoever picks their own extras keeps them.

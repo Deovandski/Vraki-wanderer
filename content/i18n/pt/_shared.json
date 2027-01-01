@@ -331,6 +331,10 @@
   "en": "All In Inn",
   "t": "Pousada Tudo ou Nada"
  },
+ "3af2e1dd0752": {
+  "en": "Each of them makes the picture finer and takes more work. Until you choose some yourself, the walk turns off those that your device is too slow for.",
+  "t": "Cada um deixa a imagem mais refinada e dá mais trabalho. Enquanto você não escolher, o passeio desliga aqueles para os quais seu dispositivo é lento demais."
+ },
  "3b7782ff05e2": {
   "en": "Extras",
   "t": "Extras"
@@ -1562,10 +1566,6 @@
  "f8a9289d923c": {
   "en": "Tanner",
   "t": "Curtume"
- },
- "f9561b65aef2": {
-  "en": "Each of them makes the picture finer and takes more work, on every level.",
-  "t": "Cada um deixa a imagem mais refinada e dá mais trabalho, em todos os níveis."
  },
  "f99d8be996c9": {
   "en": "Pier",

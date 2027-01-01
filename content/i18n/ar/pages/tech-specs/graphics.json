@@ -55,6 +55,10 @@
   "en": "It is the look, not a way to save work. Whoever wants a sharper picture can choose it.",
   "t": "هذا هو الشكل المقصود، لا وسيلة لتوفير الجهد. ومن أراد صورة أوضح فله أن يختارها."
  },
+ "74472e0e9c0e": {
+  "en": "Everybody has all five. A device that is too slow for them first loses the shadows and the light of the lamps, then it sees less far, and at last it has none. Whoever picks their own extras keeps them.",
+  "t": "لدى الجميع الإضافات الخمس كلها. والجهاز البطيء جدًا يفقد أولًا الظلال وضوء المصابيح، ثم يقصر مدى الرؤية، وفي النهاية لا تبقى أي إضافة. ومن يختر إضافاته بنفسه يحتفظ بها."
+ },
  "778eb8ebf6e6": {
   "en": "Who picks the level",
   "t": "من يختار المستوى"
@@ -66,10 +70,6 @@
  "7e16965601cf": {
   "en": "<code translate=\"no\">tools/graphics-test.ts</code> walks on pretended devices, from an old phone to a fast computer",
   "t": "يتجوّل <code translate=\"no\">tools/graphics-test.ts</code> على أجهزة افتراضية، من هاتف قديم إلى حاسوب سريع"
- },
- "87270b72eb0c": {
-  "en": "What makes the picture finer is an extra, and off",
-  "t": "ما يجعل الصورة أدق إضافة، وهو متوقف"
  },
  "931b57b75b39": {
   "en": "Settings, and a level that is found",
@@ -83,9 +83,9 @@
   "en": "A level lower",
   "t": "مستوى أدنى"
  },
- "a474167cd40d": {
-  "en": "Extras that are off until somebody wants them",
-  "t": "إضافات متوقفة إلى أن يريدها أحد"
+ "a5362b7e6027": {
+  "en": "Five extras make the picture finer, for everybody whose device can",
+  "t": "خمس إضافات تجعل الصورة أدق، لكل من يقدر جهازه على ذلك"
  },
  "aadc175e2cfc": {
   "en": "How every device gets a picture that it can paint in time, and what a visitor can change.",
@@ -107,6 +107,10 @@
   "en": "Do they come in time?",
   "t": "هل تصل في وقتها؟"
  },
+ "db8fdaf56df1": {
+  "en": "Deovandski, 2027-01-01: “if there's additional shaders or something else that can improve the graphics, also offer that too”, and then, asked which of them everyone should see: “All five”.",
+  "t": "Deovandski، 2027-01-01: «إذا كانت هناك مظلّلات إضافية أو أي شيء آخر يمكن أن يحسّن الرسومات، فاعرضه أيضًا»، ثم عند السؤال عن أيّها ينبغي أن يراه الجميع: «الخمس كلها»."
+ },
  "df3defb8221a": {
   "en": "A level sets four things: how far one sees, how far away one sees people and animals, how soon things far away become simpler, and how smooth the ground is there.",
   "t": "يحدد المستوى أربعة أشياء: إلى أي مدى ترى، وإلى أي مدى ترى الناس والحيوانات، ومتى تصبح الأشياء البعيدة أبسط، ومدى نعومة الأرض هناك."
@@ -119,13 +123,13 @@
   "en": "The walk, with Graphics in its menu",
   "t": "الجولة، وفي قائمتها «الرسوميات»"
  },
- "f39998a9b1af": {
-  "en": "Deovandski, 2027-01-01: “if there's additional shaders or something else that can improve the graphics, also offer that too”. Which of them are on for everybody is his to say.",
-  "t": "Deovandski، 2027-01-01: «إذا كانت هناك مظلّلات إضافية أو أي شيء آخر يمكن أن يحسّن الرسومات، فاعرضه أيضًا». والقرار في أيّها يعمل للجميع يعود إلى Deovandski."
- },
  "f9c04970f6f3": {
   "en": "A browser tells little about its device, and some tell nothing. How long a picture takes is always true.",
   "t": "لا يخبر المتصفح إلا بالقليل عن جهازه، وبعضها لا يخبر بشيء. أما الزمن الذي تستغرقه الصورة فصحيح دائمًا."
+ },
+ "fbbda6edca70": {
+  "en": "Everybody gets all five extras",
+  "t": "يحصل الجميع على الإضافات الخمس كلها"
  },
  "fcf159a9813e": {
   "en": "by the graphics card, the memory and the processor",

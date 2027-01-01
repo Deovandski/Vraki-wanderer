@@ -34,13 +34,31 @@ export const CHOICES = {
   limit: [0, 30, 60],
 } as const;
 
-/** What makes the picture finer, in the order of `Extras` in the engine's look crate. All of them are off until somebody wants
- * them, on every level. */
+/** What makes the picture finer, in the order of `Extras` in the engine's look crate. Everybody has all of them, unless their
+ * device is too slow or they turn some off. */
 export const EXTRAS = ['shadows', 'corners', 'water', 'lamps', 'glow'] as const;
 export type Extra = (typeof EXTRAS)[number];
 
 /** The same as the engine takes it: one bit for each. */
 export const bits = (extras: readonly Extra[]): number => extras.reduce((all, e) => all | (1 << EXTRAS.indexOf(e)), 0);
+
+/** The ones that take little time. */
+export const LIGHT: readonly Extra[] = ['corners', 'water', 'glow'];
+
+/** What the walk tries by itself, from the least work to the most: the level, and the extras. Shadows and the light of lamps
+ * go before the drawing distance does, because they take the most time of the extras. */
+export const STEPS = {
+  lowest: { level: 'low', extras: [], says: 'low without extras' },
+  low: { level: 'low', extras: LIGHT, says: 'low with the light extras' },
+  middle: { level: 'medium', extras: LIGHT, says: 'medium with the light extras' },
+  medium: { level: 'medium', extras: EXTRAS, says: 'medium' },
+  high: { level: 'high', extras: EXTRAS, says: 'high' },
+} as const satisfies Record<string, { level: Level; extras: readonly Extra[]; says: string }>;
+export type Step = keyof typeof STEPS;
+export const LADDER = Object.keys(STEPS) as Step[];
+
+/** The extras of somebody who chose a level and no extras. */
+export const extrasOf = (level: Level | 'own'): readonly Extra[] => STEPS[level === 'own' ? 'medium' : level].extras;
 
 /** How many lines high the picture is until somebody chooses: the Atlas's pixel art, on every level. */
 export const LINES = 200;
@@ -53,9 +71,10 @@ export interface Choice {
   lines?: number;
   /** The most pictures a second, or 0. */
   limit?: number;
+  /** The extras that somebody picked. */
   extras?: Extra[];
-  /** The level that the walk found for this device. */
-  found?: Level;
+  /** The step that the walk found for this device. */
+  found?: Step;
 }
 
 /** A choice as it may be: whatever a browser kept from an older version, or somebody wrote there, is left out. */
@@ -72,7 +91,7 @@ export function valid(c: unknown): Choice {
     lines: of<number>(CHOICES.lines, from.lines),
     limit: of<number>(CHOICES.limit, from.limit),
     extras: Array.isArray(from.extras) ? EXTRAS.filter((e) => from.extras!.includes(e)) : undefined,
-    found: of<Level>(ORDER, from.found),
+    found: of<Step>(LADDER, from.found),
   };
 }
 

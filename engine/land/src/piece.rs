@@ -216,7 +216,7 @@ impl Land {
             near.cells[((y - near.first.1) * near.across + x - near.first.0) as usize]
         });
         let seat = nearest(&near.seats, at);
-        let high = seat.map_or(natural, |s| s.level_with(at, natural, &self.relief));
+        let high = seat.map_or(natural.all, |s| s.level_with(at, natural, &self.relief));
         self.valley(high, rivers, at)
     }
 
@@ -317,10 +317,13 @@ impl Land {
     }
 }
 
-/// Nothing grows on a slope that is too steep, and nobody climbs it: it is bare rock. A river falls down there.
+/// Nothing grows on a slope that is too steep, and nobody climbs it: it is bare rock. A river falls down there. Snow
+/// holds on steeper ones: the rock is brown, and "the \"snow\" area has an intrusion from a \"brow\" area which should not
+/// happen" (Deovandski, 2027-01-01).
 fn bare(kinds: &mut [Kind], heights: &[f32]) {
     /// How many metres it rises in one.
     const STEEP: f64 = 1.3;
+    const SNOW: f64 = 2.0;
     let across = GRID + 1;
     // How steep it is at every corner of the grid, as far as this piece knows.
     let slope = |n: usize| {
@@ -349,7 +352,8 @@ fn bare(kinds: &mut [Kind], heights: &[f32]) {
             a + (b - a) * u
         };
         let steep = row(j) + (row(j + 1) - row(j)) * v;
-        if steep > STEEP && k.country() && !k.wet() {
+        let most = if *k == Kind::Snow { SNOW } else { STEEP };
+        if steep > most && k.country() && !k.wet() {
             *k = Kind::Cliff;
         }
     }

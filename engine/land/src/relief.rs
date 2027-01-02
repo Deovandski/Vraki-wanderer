@@ -6,6 +6,7 @@
 //! keeps it. "Heights at about one to ten" (Deovandski, 2026-12-31, by his yes to that proposal), so a mountain of 6 km
 //! is 600 metres high.
 
+use crate::crags::crags;
 use crate::{SCALE, Spot};
 use atlas::{Heights, Scenery, Wet, is_wet};
 use town::{Dice, Kind, TALL};
@@ -29,6 +30,10 @@ pub(crate) struct Relief {
     seed: i64,
     /// What the hills would add at every spot of the Atlas's grid, so that it can be taken away again.
     own: Vec<Vec<f32>>,
+    /// How much the ground rises in one metre at each of those spots, to the east and to the south.
+    rise: Vec<Vec<[f32; 2]>>,
+    /// The same as `own` for the ridges and gullies of rugged mountains.
+    crags: Vec<Vec<f32>>,
 }
 
 /// What the height goes by in one cell of the scenery.
@@ -40,6 +45,15 @@ pub(crate) struct Cell {
     rough: f64,
     /// How high the water here or beside it stands, in metres, where there is any.
     water: Option<f64>,
+}
+
+/// How high the ground is somewhere, in metres.
+#[derive(Debug, Clone, Copy)]
+pub(crate) struct High {
+    /// With everything.
+    pub all: f64,
+    /// How much of that the ridges and gullies are.
+    pub crags: f64,
 }
 
 /// How hilly a kind of ground is beside what its zone is. A beach is flat.
@@ -72,21 +86,49 @@ impl Relief {
             heights: heights.clone(),
             seed: (Dice::new("land/hills").roll() * 1e6) as i64,
             own: vec![],
+            rise: vec![],
+            crags: vec![],
         };
         let ([wide, high], step) = heights.grid();
         let at = |i: usize, j: usize| [i, j].map(|n| n as f64 * step * SCALE);
         relief.own = (0..high)
             .map(|j| (0..wide).map(|i| relief.rolls(at(i, j)) as f32).collect())
             .collect();
+        let metre = TALL / step / SCALE;
+        let rise = |i: usize, j: usize| heights.rise(i, j).map(|v| (v * metre) as f32);
+        relief.rise = (0..high)
+            .map(|j| (0..wide).map(|i| rise(i, j)).collect())
+            .collect();
+        let crags = |i: usize, j: usize| {
+            let rugged = heights.rugged([i, j].map(|n| n as f64 * step)) > 0.0;
+            if rugged {
+                relief.cut(at(i, j)) as f32
+            } else {
+                0.0
+            }
+        };
+        relief.crags = (0..high)
+            .map(|j| (0..wide).map(|i| crags(i, j)).collect())
+            .collect();
         relief
     }
 
     /// Chance at a corner of a grid, from 0 to 1. The same mix as `chance` in the look crate, with more bits of it.
     fn corner(&self, x: i64, y: i64) -> f64 {
+        f64::from(self.mixed(x, y) & 0xffff) / 65_535.0
+    }
+
+    /// The same for two at once.
+    fn corners(&self, x: i64, y: i64) -> [f64; 2] {
+        let h = self.mixed(x, y);
+        [h & 0xffff, h >> 16].map(|v| f64::from(v) / 65_535.0)
+    }
+
+    fn mixed(&self, x: i64, y: i64) -> u32 {
         let mut h = (x.wrapping_mul(374_761_393) ^ self.seed)
             .wrapping_add(y.wrapping_mul(668_265_263)) as u32;
         h = (h ^ (h >> 13)).wrapping_mul(1_274_126_177);
-        f64::from((h ^ (h >> 16)) & 0xffff) / 65_535.0
+        h ^ (h >> 16)
     }
 
     /// Soft hills between -1 and 1.
@@ -120,21 +162,50 @@ impl Relief {
         all.iter().sum()
     }
 
-    /// The same, but nothing at every spot that the Atlas gives a height.
-    fn between(&self, at: Spot) -> f64 {
+    /// The square of the Atlas's grid that a spot is in, and where in it.
+    fn square(&self, at: Spot) -> ([usize; 2], [f64; 2]) {
         let ([wide, high], step) = self.heights.grid();
         let on = [0, 1].map(|n| {
             let most = [wide, high][n] - 1;
             (at[n] / SCALE / step).clamp(0.0, most as f64 - 1e-6)
         });
-        let [i, j] = on.map(|v| v as usize);
-        let [u, v] = [on[0] - i as f64, on[1] - j as f64];
+        let cell = on.map(|v| v as usize);
+        (cell, [0, 1].map(|n| on[n] - cell[n] as f64))
+    }
+
+    /// The same, but nothing at every spot that the Atlas gives a height.
+    fn between(&self, at: Spot) -> f64 {
+        let ([i, j], [u, v]) = self.square(at);
         let row = |j: usize| {
             let [a, b] = [i, i + 1].map(|i| f64::from(self.own[j][i]));
             a + (b - a) * u
         };
         let (a, b) = (row(j), row(j + 1));
         self.rolls(at) - (a + (b - a) * v)
+    }
+
+    /// The ridges and gullies at a spot, between -1 and 1.
+    fn cut(&self, at: Spot) -> f64 {
+        let ([i, j], [u, v]) = self.square(at);
+        let rise = [0, 1].map(|n| {
+            let on = |i: usize, j: usize| f64::from(self.rise[j][i][n]);
+            let row = |j: usize| on(i, j) + (on(i + 1, j) - on(i, j)) * u;
+            row(j) + (row(j + 1) - row(j)) * v
+        });
+        let deep = self.heights.hilly(at.map(|v| v / SCALE)) * TALL;
+        crags(at, rise, deep, |x, y| self.corners(x, y))
+    }
+
+    /// The same, but nothing at every spot that the Atlas gives a height.
+    fn cut_between(&self, at: Spot) -> f64 {
+        let ([i, j], [u, v]) = self.square(at);
+        let (u, v) = (ease(u), ease(v));
+        let row = |j: usize| {
+            let [a, b] = [i, i + 1].map(|i| f64::from(self.crags[j][i]));
+            a + (b - a) * u
+        };
+        let (a, b) = (row(j), row(j + 1));
+        self.cut(at) - (a + (b - a) * v)
     }
 
     /// The middle of a cell, in pixels of the map.
@@ -218,12 +289,12 @@ impl Relief {
     }
 
     /// How high the ground is where no town is near. In water it is as high as that.
-    pub fn at(&self, scenery: &Scenery, at: Spot) -> f64 {
+    pub fn at(&self, scenery: &Scenery, at: Spot) -> High {
         self.high(at, |cell| self.cell(scenery, cell))
     }
 
     /// The same for somebody who has worked out the cells already.
-    pub fn high(&self, at: Spot, cell: impl Fn((i64, i64)) -> Cell) -> f64 {
+    pub fn high(&self, at: Spot, cell: impl Fn((i64, i64)) -> Cell) -> High {
         let (mut shore, mut rough, mut water, mut wet) = (0.0, 0.0, 0.0, 0.0);
         for (c, part) in Relief::four(at) {
             let own = cell(c);
@@ -236,7 +307,10 @@ impl Relief {
         }
         let water = if wet > 0.0 { water / wet } else { 0.0 };
         if shore <= 0.0 {
-            return water;
+            return High {
+                all: water,
+                crags: 0.0,
+            };
         }
         let on_map = at.map(|v| v / SCALE);
         let ground = match self.heights.cliff(on_map) {
@@ -246,11 +320,22 @@ impl Relief {
             }
             None => self.heights.smooth(on_map),
         };
-        let hills = self.between(at) * self.heights.hilly(on_map) * rough;
+        let rugged = self.heights.rugged(on_map);
+        let hilly = self.heights.hilly(on_map) * rough;
+        let (mut hills, mut crags) = (0.0, 0.0);
+        if rugged < 1.0 {
+            hills = self.between(at) * (1.0 - rugged) * hilly;
+        }
+        if rugged > 0.0 {
+            crags = self.cut_between(at) / 2.0 * rugged * hilly;
+        }
         // All land is over the sea, and that at a shore over its water.
-        let high = above((ground + hills) * TALL, LEAST);
+        let high = above((ground + hills + crags) * TALL, LEAST);
         let up = ease(shore / SHORE as f64);
         let beside = above(high, water + LEAST);
-        water + (beside + (high - beside) * up - water) * up
+        High {
+            all: water + (beside + (high - beside) * up - water) * up,
+            crags: crags * TALL * up,
+        }
     }
 }

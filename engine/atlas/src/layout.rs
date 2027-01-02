@@ -272,7 +272,8 @@ impl Layout {
         Ok(())
     }
 
-    fn items(&self) -> impl Iterator<Item = (Part, &str, &[Point])> {
+    /// Everything in it that has a place: which part it is of, its id, and its points.
+    pub fn items(&self) -> impl Iterator<Item = (Part, &str, &[Point])> {
         let shapes = [
             (Part::Ground, &self.ground),
             (Part::Ways, &self.ways),

@@ -28,6 +28,7 @@ fn town(id: &str) -> Town {
         creatures: Creatures::read("creatures", &text("models/creatures.json")).unwrap(),
         things: HashMap::new(),
         models: HashMap::new(),
+        steep: Default::default(),
     };
     let layout = Layout::read(id, &text(&format!("drafts/layouts/{id}.json"))).unwrap();
     let view = read(&format!("views/{id}.json")).map(|v| View::read(id, &v).unwrap());

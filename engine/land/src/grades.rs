@@ -188,7 +188,7 @@ impl Land {
                 let n = first + k;
                 // A bridge is as high as its water, and a town is as high as it is.
                 natural[n] = bridges[k].unwrap_or_else(|| self.unpaved(scenery, *at));
-                let near = || self.about(*at, 0.0).any(|s| s.off(*at) < OFF);
+                let near = || self.about(*at, 0.0).any(|s| s.beside(*at) < OFF);
                 if bridge || k == 0 && gate(0) || k == last && gate(1) || near() {
                     fixed.push((n, natural[n]));
                 }
@@ -271,7 +271,7 @@ impl Land {
         }
         let road = sum / parts;
         // The ground of a town stays as it is.
-        let gate = self.about(at, 0.0).map(|s| (s.off(at) - 2.0) / OFF);
+        let gate = self.about(at, 0.0).map(|s| (s.beside(at) - 2.0) / OFF);
         let part = gate.fold(1.0, f64::min).clamp(0.0, 1.0);
         high + (road - high) * part * (1.0 - free * free * (3.0 - 2.0 * free))
     }

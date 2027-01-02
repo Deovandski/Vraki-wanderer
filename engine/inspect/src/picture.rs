@@ -134,7 +134,10 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
     let seat = seat.filter(|s| !s.site.sealed());
     let there = seat.map(|s| s.there([x, z].map(f64::from)));
     let outside = seat.zip(there).filter(|(s, at)| s.off(*at) > 0.0);
-    let outside = outside.filter(|_| !town.under_the_mountain([x, z]));
+    // Nobody flies inside a mountain, so whoever does is over it.
+    let flies = std::env::var("WINGA").is_ok();
+    let inside = town.ground.index(x, z).is_some() && town.under_the_mountain([x, z]);
+    let outside = outside.filter(|_| flies || !inside);
     // On a step, whoever comes from as high as UP says.
     let up = match (&land, outside) {
         (Some(land), Some((seat, at))) => (land.height(files.scenery(), at) - seat.level) as f32,
@@ -142,7 +145,7 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
     };
     let looks_down =
         outside.is_none() && town.height([x, z]) + town.step([x, z], env("UP", 0.0)) > 0.0;
-    town.out = outside.is_some();
+    town.out = outside.is_some() || town.cave && town.before_the_mountain([x, z]);
     let here = [x, z];
     let [x, z] = town.sees_from([x, z].map(f64::from)).map(|v| v as f32);
     let mut camera = Camera {

@@ -587,6 +587,65 @@ assert.equal(w.winga(), 'no sky', 'nobody flies inside a mountain');
   }
   console.log('gandew: flew out of its three steps on four sides, and back');
 }
+// Out of Sundeath's mountain by its main door, over the edge of the desert before it on foot and in the air, over the
+// mountain, and back in by one of its two holes.
+{
+  const w = make(false);
+  w.spread(world('land.json'), world('heights.json'));
+  bring(w, 'sundeath');
+  const open = (): void => { w.open(world('drafts/layouts/sundeath.json'), world('views/sundeath.json'), undefined, () => performance.now()); };
+  open();
+  const near = (): string => w.near().split('\t')[2];
+  const inside = (): boolean => w.on_picture().length > 0;
+  const walks = (seconds: number, until: () => boolean): void => { for (let i = 0; i < 60 * seconds && !until(); i++) w.go(1 / 60, 1, 0, 0, true); };
+  assert.ok(inside() && !w.outside() && w.on_land().length === 0, 'one begins inside, where there is no land');
+  assert.equal(w.winga(), 'no sky', 'no Big Winga inside');
+  // Out by the door: it is right before whoever stands a few steps to the north of it.
+  w.stand(89.5, 860, Math.PI);
+  assert.equal(near(), 'outside');
+  walks(10, () => !inside());
+  assert.ok(!inside() && !w.outside(), 'one is in the desert before the mountain');
+  const door = w.at();
+  // On foot over its edge, to the south, the east and the west.
+  for (const [x, z, way] of [[150, 1230, Math.PI], [-300, 1230, Math.PI], [1200, 1100, Math.PI / 2], [-1200, 1100, -Math.PI / 2]]) {
+    w.stand(x, z, way);
+    walks(20, () => false);
+    assert.ok(w.outside() && Math.hypot(w.at()[0] - x, w.at()[1] - z) > 60, `on foot from ${x}, ${z}: ${w.at()}`);
+    w.paint();
+    w.look(Math.PI, 0);
+    walks(30, () => !w.outside());
+    assert.ok(!w.outside() && !inside(), 'and back into the desert');
+  }
+  // Nobody walks through the front of the mountain.
+  w.stand(600, 960, 0);
+  walks(20, () => false);
+  assert.ok(w.at()[1] > 900, `the mountain holds: ${w.at()}`);
+  // In the air to all four sides, over the mountain too.
+  for (const degrees of [0, 90, 180, 270]) {
+    w.stand(300, 1150, (degrees * Math.PI) / 180);
+    assert.equal(w.winga(), 'rides');
+    for (let i = 0; i < 60 * 14; i++) w.go(1 / 60, 0, 0, 0, true, 1);
+    const from = w.at();
+    for (let i = 0; i < 60 * 130 && Math.hypot(w.at()[0] - from[0], w.at()[1] - from[1]) < 2600 && w.place() === 'sundeath'; i++) {
+      const before = w.at();
+      w.go(1 / 60, 1, 0, 0, true, degrees ? 0 : 1);
+      assert.ok(Math.hypot(w.at()[0] - before[0], w.at()[1] - before[1]) < 1, `nothing jumps at ${w.at()}`);
+      assert.ok(!inside(), `one never gets into the cavern from above: ${w.at()}`);
+      if (i % 1200 === 600) w.paint();
+    }
+    assert.ok(w.outside() && Math.hypot(w.at()[0] - from[0], w.at()[1] - from[1]) > 1500, `${degrees} degrees: one flies on, ${w.at()}`);
+    if (w.place() !== 'sundeath') open();
+  }
+  // And in again on foot.
+  w.stand(door[0], door[1] + 90, 0);
+  w.stand(56, 955, 0);
+  walks(20, inside);
+  assert.ok(inside() && !w.outside() && w.on_land().length === 0, 'through a hole one is inside again');
+  assert.equal(w.winga(), 'no sky');
+  w.paint();
+  assert.ok(colours() > 20);
+  console.log('sundeath: went out of its desert on foot and in the air, over its mountain, and in again');
+}
 // From the end of a landing stage a boat goes to the other side.
 w.open(world('drafts/layouts/deltacross.json'), world('views/deltacross.json'), undefined, () => 0);
 const landing = w.spots().split('\n').map((l) => l.split('\t')).find((l) => l[2] === 'ferry')!;

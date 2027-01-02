@@ -685,9 +685,7 @@ impl Town {
     /// The same for somebody who can go on over the edge.
     pub fn under_the_sky(&self, p: V2) -> bool {
         let g = &self.ground;
-        g.at(p[0], p[1]) != crate::Kind::Air
-            && !(self.cave && !self.before_the_mountain(p))
-            && !self.in_a_hall(p)
+        g.at(p[0], p[1]) != crate::Kind::Air && !self.under_the_mountain(p)
     }
 
     /// Is this spot in one of the halls inside a mountain with steps? They lie in its middle, and whoever is out on the
@@ -717,6 +715,6 @@ impl Town {
 
     /// Does this spot lie inside a mountain, also when a house stands around it?
     pub fn under_the_mountain(&self, p: V2) -> bool {
-        (self.cave && !self.before_the_mountain(p)) || self.in_a_hall(p)
+        (self.cave && !self.out && !self.before_the_mountain(p)) || self.in_a_hall(p)
     }
 }

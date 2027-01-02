@@ -56,7 +56,7 @@ impl Land {
                 let (at, along) = lane.at(far);
                 let seats: Vec<&Seat> = self.about(at, 0.0).collect();
                 // A town has its own water.
-                if seats.iter().any(|s| s.off(at) <= 0.0) {
+                if seats.iter().any(|s| s.beside(at) <= 0.0) {
                     continue;
                 }
                 // A boat is some metres wide.
@@ -125,7 +125,7 @@ impl Land {
             let at = river.line[k];
             let about: Vec<&Seat> = self.about(at, 0.0).collect();
             // Right beside a town it is as high as the town's own water.
-            if let Some(town) = about.iter().find(|s| s.off(at) <= BESIDE) {
+            if let Some(town) = about.iter().find(|s| s.beside(at) <= BESIDE) {
                 return Some((river.far[k], town.high(at)));
             }
             let known = self.relief.water(scenery, at).is_some();

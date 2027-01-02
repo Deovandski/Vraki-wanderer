@@ -1,6 +1,6 @@
 # 13. Sundeath lies under its mountain
 
-Claude's choice, 2026-12-28.
+Claude's choice, 2026-12-28. Changed on 2027-01-01: "Yes" (Deovandski, to opening the edge of the desert before its door, on foot and flying).
 
 ## What was asked for
 
@@ -18,6 +18,12 @@ The Atlas's cavern. `cave` in `drafts/pixel.json` says which town has one, so a 
 
 Since 2026-12-29 that door leads out, to the front of the mountain in the desert, as the Atlas draws it from the outside. The roads to other places end there.
 
+## Since 2027-01-01 the desert goes on into the land
+
+At first one was stopped about 120 metres from the door, on foot and in the air, with nothing there to see. Now only the desert before the mountain is the town's open ground (`Site::front`), and the land begins at its edge. The mountain over the cavern is the land's too (`land/src/front.rs`): it begins under the front that the town has, lies over every house and the roof of the cavern, and comes down on the other three sides. So one walks and flies out on every side, also over the mountain, and comes back in by the two holes. Whoever comes by a road walks up to the door, and isn't put inside any more.
+
+Inside it is as before. Whether one is in the cavern or over it goes by where one came from, `Town::out`, as in Gandew's halls.
+
 ## What is this engine's own
 
 - How high the roof is: 52 to 68 metres. The pyramid is 29 metres high.
@@ -25,8 +31,8 @@ Since 2026-12-29 that door leads out, to the front of the mountain in the desert
 - The size of the main door, 30 metres wide and 25 high.
 - That it is as light at noon as at midnight, by lamps alone.
 - That everybody may walk everywhere. Non-citizens may only use the Pathway in the World Lore.
-- How high the mountain is: 250 metres over the door, and 90 at least. How large the holes, the wall and the beasts are, and how far one can go into the desert.
-- That one still begins inside, although whoever comes by a road comes to the desert first.
+- How high the mountain is: 250 metres over the door, about 110 behind that, and how it comes down on the other sides. How large the holes, the wall and the beasts are.
+- That one still begins inside, for whoever comes by the map.
 - How the Trial Center looks: an arena with five rows of seats. The Atlas draws it as a round one, too.
 
 ## What would change it

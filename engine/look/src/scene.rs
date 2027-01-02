@@ -553,10 +553,16 @@ impl Scene {
     /// Nothing for a town on the steps of a mountain, because the mountain is between them.
     pub fn instead(&self, at: [f32; 2]) -> [f32; 4] {
         if self.town.plan.on_steps() {
-            [1.0, 1.0, -1.0, -1.0]
-        } else {
-            self.town.ground.oblong(at)
+            return [1.0, 1.0, -1.0, -1.0];
         }
+        let mut open = self.town.ground.oblong(at);
+        // The mountain of the land lies over the town inside of it.
+        if let Some([door, into]) = self.town.main_door() {
+            let k = usize::from(into[1] != 0.0);
+            let foot = door[k] + at[k] - into[k] * town::FOOT;
+            open[if into[k] < 0.0 { k } else { k + 2 }] = foot;
+        }
+        open
     }
 
     /// Who is on the floors that one sees through holes from this one, as they are seen from here, and how much higher they

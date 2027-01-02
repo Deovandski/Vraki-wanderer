@@ -14,6 +14,7 @@
 mod around;
 mod course;
 mod crags;
+mod front;
 mod grades;
 mod journeys;
 mod piece;
@@ -27,6 +28,7 @@ mod trips;
 mod ways;
 
 pub use around::Around;
+pub use front::Front;
 pub use grades::Laid;
 pub use journeys::Journey;
 pub use piece::{GRID, KINDS, PIECE, Piece};
@@ -185,7 +187,9 @@ impl Land {
 
     /// The towns whose surroundings this spot belongs to.
     fn about(&self, at: Spot, more: f64) -> impl Iterator<Item = &Seat> {
-        self.seats.iter().filter(move |s| s.off(at) < s.ring + more)
+        self.seats
+            .iter()
+            .filter(move |s| s.beside(at) < s.ring + more)
     }
 
     /// What one walks on at a spot, without the roads.
@@ -206,7 +210,9 @@ impl Land {
         const BENDS: f32 = 51.0;
         let [u, v] = self.edges.at(at[0] as f32, at[1] as f32, BENDS);
         let off = [u, v].map(|n| (f64::from(n) - 0.5) * FAR);
-        let seat = about.iter().min_by(|a, b| a.off(at).total_cmp(&b.off(at)));
+        let seat = about
+            .iter()
+            .min_by(|a, b| a.beside(at).total_cmp(&b.beside(at)));
         if let Some(seat) = seat
             && let Some(kind) = seat.about(at, off, &self.edges)
         {
@@ -310,7 +316,9 @@ impl Land {
 
     fn uncut(&self, scenery: &Scenery, about: &[&Seat], at: Spot) -> f64 {
         let natural = self.relief.at(scenery, at);
-        let seat = about.iter().min_by(|a, b| a.off(at).total_cmp(&b.off(at)));
+        let seat = about
+            .iter()
+            .min_by(|a, b| a.beside(at).total_cmp(&b.beside(at)));
         let high = seat.map_or(natural.all, |s| s.level_with(at, natural, &self.relief));
         self.valley(high, &Near::new(&self.rivers, at, rivers::REACH), at)
     }

@@ -3,6 +3,7 @@
 //! Towns are as large as the Atlas measured them, and the land between them is smaller than its map says. Most have room
 //! enough. Those few that would lie on each other move apart, which is this engine's own rule.
 
+use crate::front::Front;
 use crate::relief::{High, Relief, ease};
 use crate::steps::{self, Tier};
 use crate::{SCALE, Spot};
@@ -21,8 +22,6 @@ const GENTLE: [f64; 2] = [25.0, 70.0];
 /// How far from the ground of such a town its slope begins, and how far on that has all of its ridges, in metres.
 const FIRST: f64 = 12.0;
 const CUT: f64 = 130.0;
-/// How high the mountain over a town that lies inside of one is.
-const OVER: f64 = 110.0;
 
 /// Where a road leaves a town.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -153,8 +152,11 @@ pub struct Site {
     /// The cliff that it lies above and below.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub cliff: Option<Step>,
-    /// It lies inside a mountain, or on its steps, so nobody walks over its edge: one goes in by its gate.
+    /// It lies on the steps of a mountain, so nobody walks over its edge: one goes in by its gate.
     pub closed: bool,
+    /// The front of the mountain that it lies inside of. Only the ground before that is open.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub front: Option<Front>,
     /// The steps of a town that is cut into a mountain, the lowest first. One flies over their edges.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub steps: Vec<Tier>,
@@ -167,7 +169,8 @@ impl Site {
         let low = [g.x0, g.z0].map(f64::from);
         let size = [g.w, g.h].map(|n| n as f64 * f64::from(g.cell));
         let high = [low[0] + size[0], low[1] + size[1]];
-        let closed = town.cave || town.plan.on_steps();
+        let front = Front::of(town);
+        let closed = town.plan.on_steps() || town.cave && front.is_none();
         let steps: Vec<Tier> = town.plan.ledges().iter().map(Tier::of).collect();
         let half = f64::from(g.cell) / 2.0;
         // Clockwise, and always half a cell inside.
@@ -191,6 +194,8 @@ impl Site {
                         Kind::Planks => last,
                         Kind::Shallows | Kind::Sewage | Kind::Spring => Some(Kind::Water),
                         Kind::Air => Some(Kind::Mountain),
+                        // The foot of the mountain around a cavern lies in the same sand as its front.
+                        Kind::Cliff if front.is_some() => Some(Kind::Desert),
                         _ if k.country() => Some(k),
                         _ => last,
                     };
@@ -224,8 +229,15 @@ impl Site {
             docks: gates(true),
             cliff: town.cliff.as_ref().map(Step::of),
             closed,
+            front,
             steps,
         }
+    }
+
+    /// The part of its ground that lies under the sky: all of it, but for a town inside a mountain.
+    pub fn open(&self) -> [Spot; 2] {
+        let all = [self.low, self.high];
+        self.front.map_or(all, |f| f.open(all))
     }
 
     /// Is there nothing but rock around it, so that one doesn't even fly out?
@@ -300,13 +312,23 @@ pub struct Seat {
 }
 
 impl Seat {
-    /// How far a spot of the land is from the town's ground, in metres: less than nothing inside of it.
+    /// How far a spot of the land is from the town's ground, in metres: less than nothing inside of it. Of a town inside
+    /// a mountain only the ground before that counts.
     pub fn off(&self, at: Spot) -> f64 {
+        self.from(self.site.open(), at)
+    }
+
+    /// The same with the mountain that it lies inside of.
+    pub fn beside(&self, at: Spot) -> f64 {
+        self.from([self.site.low, self.site.high], at)
+    }
+
+    fn from(&self, [low, high]: [Spot; 2], at: Spot) -> f64 {
         let own = self.own(at);
         if !self.site.steps.is_empty() {
             return steps::off(&self.site.steps, own);
         }
-        let out = [0, 1].map(|i| (self.site.low[i] - own[i]).max(own[i] - self.site.high[i]));
+        let out = [0, 1].map(|i| (low[i] - own[i]).max(own[i] - high[i]));
         if out[0] > 0.0 && out[1] > 0.0 {
             out[0].hypot(out[1])
         } else {
@@ -344,7 +366,7 @@ impl Seat {
         let mut nearest = (self.ring, None);
         for (i, j) in (0..=steps[1]).flat_map(|j| (0..=steps[0]).map(move |i| (i, j))) {
             let at = [from[0] + i as f64 * EVERY, from[1] + j as f64 * EVERY];
-            let off = self.off(at).max(0.0);
+            let off = self.beside(at).max(0.0);
             if off < nearest.0
                 && let Some(water) = relief.water(scenery, at).filter(fits)
             {
@@ -356,7 +378,7 @@ impl Seat {
             let mut nearest = (self.ring, None);
             for (i, j) in (0..=steps[1]).flat_map(|j| (0..=steps[0]).map(move |i| (i, j))) {
                 let at = [from[0] + i as f64 * EVERY, from[1] + j as f64 * EVERY];
-                let off = self.off(at).max(0.0);
+                let off = self.beside(at).max(0.0);
                 if off < nearest.0
                     && cliff.over(self.own(at)) > 0.0
                     && let Some(lake) = relief.lake(scenery, at)
@@ -370,9 +392,9 @@ impl Seat {
         self.level = level.unwrap_or_else(|| relief.at(scenery, self.at).all);
     }
 
-    /// Is a step of its mountain this near to a spot?
+    /// Is a step of its mountain this near to a spot, or the front of it?
     pub(crate) fn has_a_step_near(&self, at: Spot, reach: f64) -> bool {
-        !self.site.steps.is_empty() && self.off(at) < reach + 30.0
+        (!self.site.steps.is_empty() || self.site.front.is_some()) && self.off(at) < reach + 30.0
     }
 
     /// Is a spot before the foot of its mountain, and not up on it?
@@ -394,10 +416,13 @@ impl Seat {
     /// away. `off` is how far the borders wander here.
     pub(crate) fn about(&self, at: Spot, off: Spot, drift: &Drift) -> Option<Kind> {
         const PATCHES: f32 = 130.0;
-        let away = self.off(at);
+        let away = self.beside(at);
         let rock = steps::kind(&self.site.steps, self.own(at));
         if rock.is_some() {
             return rock;
+        }
+        if let Some(front) = self.site.front.filter(|_| away <= 0.0) {
+            return Some(front.kind(self.own(at)));
         }
         if away <= 0.0 && self.site.closed {
             return Some(if away < -30.0 {
@@ -449,11 +474,12 @@ impl Seat {
             let natural = natural.all - self.level;
             return self.level + steps::height(&self.site.steps, self.own(at), at, natural, relief);
         }
-        let away = self.off(at);
+        let away = self.beside(at);
         if away <= 0.0 {
-            if self.site.closed {
-                let hills = relief.hills(at, 90.0) * 14.0;
-                return self.level + ease(-away / 120.0) * (OVER + hills);
+            if let Some(front) = self.site.front.filter(|_| self.off(at) > 0.0) {
+                let ground = [self.site.low, self.site.high];
+                let hills = relief.hills(at, 90.0);
+                return self.level + front.height(self.own(at), ground, hills);
             }
             return self.high(at);
         }

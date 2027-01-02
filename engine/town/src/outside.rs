@@ -16,13 +16,18 @@ use crate::thing::{Sprite, Stand, Thing};
 use atlas::Part;
 
 /// How far before the main door the foot of the mountain is, in metres. What is between them is rock.
-const FOOT: f32 = 52.0;
+pub const FOOT: f32 = 52.0;
 /// How far before it the wall stands.
 const WALL: f32 = 108.0;
 /// How much farther than elsewhere the ground reaches there.
 pub(crate) const FARTHER: f32 = 140.0;
 /// How wide one piece of the mountain's front is.
 pub const SLOPE: f32 = 24.0;
+/// How many pieces there are to each side of the door, at most, and how far from its two ends it gets lower.
+const PIECES: i8 = 44;
+const LOWER: f32 = 240.0;
+/// How far back the front leans, for every metre up.
+pub const LEAN: f32 = 0.36;
 /// How many metres one step of the Atlas's picture is: its door is 52 steps wide.
 const STEP: f32 = DOOR[0] / 52.0;
 /// How deep a hole reaches out of the mountain.
@@ -33,6 +38,18 @@ const LINE: f32 = 0.7;
 const ROAD: f32 = 4.0;
 /// How long the way through the rock takes, in hours.
 const THROUGH: f32 = 0.02;
+
+/// How high the front of the mountain is, so far to the left of the door. The Atlas has its peak a little to the right,
+/// and the slopes steepest there. It is higher than the roof of the cavern behind it, and runs out at its two ends.
+pub fn ridge(u: f32) -> f32 {
+    let far = ((u + 13.0) / 430.0).abs().min(1.0);
+    let high = 92.0
+        + 165.0 * (1.0 - far).powf(1.35)
+        + 7.0 * (u / 37.0).sin()
+        + 4.0 * (u / 13.0 + 1.0).sin();
+    let t = ((f32::from(PIECES) * SLOPE - u.abs()) / LOWER).clamp(0.0, 1.0);
+    high * t * t * (3.0 - 2.0 * t)
+}
 
 /// The open country before a town in a mountain.
 #[derive(Debug, Clone)]
@@ -61,7 +78,12 @@ impl Outside {
 }
 
 impl Town {
-    /// Is one before the mountain that the town lies in?
+    /// The main door of a town inside a mountain, and which way it leads in.
+    pub fn main_door(&self) -> Option<[V2; 2]> {
+        self.outside.as_ref().map(|o| [o.gate, o.into])
+    }
+
+    /// Is this spot on the town's own ground before the mountain that it lies in?
     pub fn before_the_mountain(&self, p: V2) -> bool {
         self.outside.as_ref().is_some_and(|o| o.holds(p))
     }
@@ -76,7 +98,7 @@ impl Town {
     /// from whoever is before it, and the other way round.
     pub fn hides(&self, eye: V2, m: V2, far: f32) -> bool {
         self.outside.as_ref().is_some_and(|o| {
-            if o.holds(eye) {
+            if self.out || o.holds(eye) {
                 o.deep(m) - far > 0.0
             } else {
                 o.deep(m) + far < 0.0
@@ -124,7 +146,7 @@ pub(crate) fn lay(r: &mut Raising<'_>, spots: &mut Vec<Mark>, gate: V2, door: V2
         "the Atlas draws it from the front; how high and how wide it is, is this engine's",
     );
     let side = r.item_of_side(&view, "the front of the mountain, as the Atlas draws it");
-    let pieces = (wide.max(long) / 2.0 / SLOPE) as i8;
+    let pieces = ((wide.max(long) / 2.0 / SLOPE) as i8).min(PIECES);
     for n in -pieces..pieces {
         let m = beside(gate, turn, (f32::from(n) + 0.5) * SLOPE, -FOOT);
         r.sight(Sight::Slope { n }, m, [SLOPE, 3.0, 90.0], turn, rock);

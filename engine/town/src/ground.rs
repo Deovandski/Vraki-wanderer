@@ -244,7 +244,7 @@ impl Ground {
     }
 
     /// The cell a spot is in, or nothing past the edge.
-    pub(crate) fn index(&self, x: f32, z: f32) -> Option<usize> {
+    pub fn index(&self, x: f32, z: f32) -> Option<usize> {
         let (i, j) = ((x - self.x0) / self.cell, (z - self.z0) / self.cell);
         (i >= 0.0 && j >= 0.0 && (i as usize) < self.w && (j as usize) < self.h)
             .then(|| j as usize * self.w + i as usize)

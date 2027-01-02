@@ -138,6 +138,7 @@ pub fn pack(atlas: &Path, to: &Path) -> Result<(), String> {
         "creatures": files.creatures(),
         "folk": files.folk(),
         "faces": files.faces(),
+        "steep": files.steep(),
         "metres_per_pixel": world.metres_per_pixel(),
     });
     write(to, "country.json", &country)?;

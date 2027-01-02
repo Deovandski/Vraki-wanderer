@@ -18,7 +18,7 @@ The last one.
 
 - `atlas::Heights` reads `elevation/made/elevation.json` and leaves out what lies past a cliff, as the Atlas's own reader does. A test holds it to the Atlas's examples.
 - Everything is a tenth as high, as before ([decision 16](16-the-land-between-the-towns.md)).
-- The hills in between are as high as the Atlas's `relief` says for the zone. They are nothing where the grid has a spot, and a test over the whole map holds every such spot to the Atlas.
+- The hills in between are as high as the Atlas's `relief` says for the zone. Since [decision 29](29-each-range-has-its-own-shape.md) they are ridges and gullies in a rugged range. They are nothing where the grid has a spot, and a test over the whole map holds every such spot to the Atlas.
 - Each water stands at its own height. A lake is level. A river that the walk digs falls evenly from one end to the other, and a bridge lies on the water under it.
 - A town lies as high as the nearest water, because its own water goes on in that, and else where the Atlas has it.
 - A cliff is about 30 metres wide, and nobody climbs it on foot. A road that the Atlas's line leads over the edge of one and back is laid anew on top of it.

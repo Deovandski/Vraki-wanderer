@@ -31,7 +31,7 @@ use atlas::{
     Creatures, Crowd, Folk, Front, Homes, Houses, Layout, Look, Looks, Origin, Part, Refused,
     Roster, Rows, Scenery, Shops, Sides, Surface, Things, View,
 };
-use std::collections::HashMap;
+use std::collections::{BTreeSet, HashMap};
 use std::sync::Arc;
 
 /// What the Atlas says about the whole world, which every town is raised in.
@@ -65,6 +65,8 @@ pub struct Country {
     pub roster: Roster,
     /// The models that are loaded, by their ids.
     pub models: HashMap<String, Arc<Shape>>,
+    /// The towns on the side of a mountain, by their ids. Their level ground ends right behind what is built.
+    pub steep: BTreeSet<String>,
 }
 
 /// A way out of a town, or a named spot in it.
@@ -411,6 +413,8 @@ const PALACE_YARD: f32 = 54.0;
 /// How far around its layout a town's ground is laid.
 const AROUND_VILLAGE: f32 = 130.0;
 const AROUND_CITY: f32 = 260.0;
+/// How far around what is built in a town on the side of a mountain. Whatever is level there juts out of the slope.
+const AROUND_ON_A_SLOPE: f32 = 60.0;
 /// No side of a ground raster is longer: a texture of 4096 is the most every phone can hold.
 const MOST_CELLS: f32 = 4096.0;
 /// A large city has larger cells, so that it takes little memory and a phone raises it quickly. They grow until its ground
@@ -442,6 +446,19 @@ pub(crate) async fn in_steps(
     let around = if village { AROUND_VILLAGE } else { AROUND_CITY };
     let mut low = [low[0] - around, low[1] - around];
     let mut high = [high[0] + around, high[1] + around];
+    if country.steep.contains(&layout.id) {
+        let mut built = layout.items().flat_map(|i| i.2).map(|p| plan.ground(*p));
+        if let Some(first) = built.next() {
+            let (least, most) = built.fold((first, first), |(a, b), p| {
+                (
+                    [0, 1].map(|i| a[i].min(p[i])),
+                    [0, 1].map(|i| b[i].max(p[i])),
+                )
+            });
+            low = [0, 1].map(|i| low[i].max(least[i] - AROUND_ON_A_SLOPE));
+            high = [0, 1].map(|i| high[i].min(most[i] + AROUND_ON_A_SLOPE));
+        }
+    }
     if let Some(t) = &plan.terraces {
         let far = t.reach() + 12.0;
         (low, high) = ([-far, -far], [far, far]);

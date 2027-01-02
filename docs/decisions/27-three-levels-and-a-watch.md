@@ -1,6 +1,6 @@
 # 27. Three levels, a first guess and a watch
 
-**Decided by Deovandski, 2027-01-01,** in the large: "propose a cluster of settings that allows the user to change, such as drawing distance, resolution, etc. And develop an auto-detection algorithm that has a low, medium, high range." Which settings there are, their numbers and how the walk picks a level is Claude's choice.
+**Decided by Deovandski, 2027-01-01,** in the large: "propose a cluster of settings that allows the user to change, such as drawing distance, resolution, etc. And develop an auto-detection algorithm that has a low, medium, high range." Which settings there are, their numbers and how the walk picks a level is Claude's choice. Since [decision 30](30-ultra-shows-the-mountains.md) there is a fourth level above these.
 
 ## The settings
 

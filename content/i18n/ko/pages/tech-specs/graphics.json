@@ -3,6 +3,10 @@
   "en": "The walk times its own pictures",
   "t": "산책이 자기 그림의 시간을 잰다"
  },
+ "04d8d036ec76": {
+  "en": "Ultra shows the mountains ten kilometres away",
+  "t": "울트라는 10킬로미터 떨어진 산을 보여 준다"
+ },
  "0b64d6840518": {
   "en": "A first guess",
   "t": "첫 짐작"
@@ -39,10 +43,6 @@
   "en": "Five extras make the picture finer on any level: shadows, darker corners, moving water, lamps that light the street, and a glow. They need a graphics card.",
   "t": "다섯 가지 추가 효과가 어느 단계에서든 화면을 더 섬세하게 만듭니다. 그림자, 더 어두운 구석, 움직이는 물, 거리를 비추는 등불, 그리고 빛 번짐입니다. 그래픽 카드가 필요합니다."
  },
- "42a6d50f060f": {
-  "en": "Low, medium or high",
-  "t": "낮음, 중간 또는 높음"
- },
  "4dcd110b5b27": {
   "en": "What the visitor chose, and the level that was found, in the browser",
   "t": "방문자가 고른 것과 찾아낸 단계를 브라우저에"
@@ -62,6 +62,10 @@
  "778eb8ebf6e6": {
   "en": "Who picks the level",
   "t": "누가 단계를 고르는가"
+ },
+ "7ccb4ac426a7": {
+  "en": "Ultra, for strong graphics cards",
+  "t": "강력한 그래픽 카드를 위한 울트라"
  },
  "7d1754764e53": {
   "en": "A level higher",
@@ -83,6 +87,10 @@
   "en": "A level lower",
   "t": "한 단계 낮게"
  },
+ "a1b3d40dcf4e": {
+  "en": "Ultra is the highest level. It shows mountains ten kilometres away, in wide and simple pieces of land, and finer shadows. The walk only tries it by itself on a computer with a strong graphics card, and goes back to high when the pictures come clearly slower.",
+  "t": "울트라는 가장 높은 단계입니다. 10킬로미터 떨어진 산을 크고 단순한 땅 조각으로 보여 주고, 그림자도 더 곱습니다. 산책은 강력한 그래픽 카드가 있는 컴퓨터에서만 스스로 이 단계를 시험하고, 그림이 눈에 띄게 느려지면 높음으로 돌아갑니다."
+ },
  "a5362b7e6027": {
   "en": "Five extras make the picture finer, for everybody whose device can",
   "t": "다섯 가지 추가 효과가 화면을 더 섬세하게 만든다, 기기가 감당하는 모든 사람에게"
@@ -98,6 +106,10 @@
  "c5834d3aed7e": {
   "en": "With time to spare",
   "t": "시간이 남는다"
+ },
+ "cff69cb776cb": {
+  "en": "Deovandski, 2027-01-01: “I think we can crank up graphs more. […] Maybe add a Ultra option and more rendering distance etc?”",
+  "t": "Deovandski, 2027-01-01: “그래픽을 더 끌어올릴 수 있을 것 같아요. […] 울트라 옵션과 더 긴 그리기 거리 같은 것을 추가하면 어떨까요?”"
  },
  "cff6b2a1c9ff": {
   "en": "It never tries a level again that was too slow, so it doesn’t go up and down all the time. On the next visit it begins with what it found.",
@@ -122,6 +134,10 @@
  "e9540e29cca6": {
   "en": "The walk, with Graphics in its menu",
   "t": "산책, 메뉴에 ‘그래픽’이 있음"
+ },
+ "f71abf8120b9": {
+  "en": "Low, medium, high or Ultra",
+  "t": "낮음, 중간, 높음 또는 울트라"
  },
  "f9c04970f6f3": {
   "en": "A browser tells little about its device, and some tell nothing. How long a picture takes is always true.",

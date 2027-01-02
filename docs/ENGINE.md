@@ -112,7 +112,8 @@ Metres. x to the east, z to the south, y up. A turn of 0 looks north and goes cl
 
 One walks or flies out of a town, over the land and into the next one: [decision 16](decisions/16-the-land-between-the-towns.md). A pixel of the world map is 26.9 metres there (`land::SCALE`).
 
-- **A `Piece`** is a square of 256 metres: 33 by 33 heights, 128 by 128 kinds of ground, and its trees. `Land::piece` makes it from its place on the map alone, in about a millisecond. `Around` keeps those near the walker: a new one in each frame, the nearest first, and those behind are forgotten.
+- **A `Piece`** is a square of 256 metres: 33 by 33 heights, 128 by 128 kinds of ground, and its trees. `Land::piece` makes it from its place on the map alone, in about a millisecond. `Around` keeps those near the walker, the nearest first, and those behind are forgotten. While one walks it raises them in strips, as many in a frame as fit in two milliseconds (`engine/web/src/clock.rs`).
+- **A `Tile`** is a wide square for the land farther away than 2520 metres, which only Ultra shows ([decision 30](decisions/30-ultra-shows-the-mountains.md)): as many heights as a piece has on 1024 or 4096 metres, and no trees or roads. `Distance` keeps them, and `land.frag` leaves out the parts of a tile that are there as pieces or smaller tiles.
 - **Heights** are the Atlas's (`elevation/made/elevation.json`, read by `atlas::Heights`), a tenth as high: one every 10 pixels of the map, the surface of every lake, and the edges of its cliffs ([decision 25](decisions/25-the-heights-are-the-atlass.md)). `relief.rs` puts hills in between, as high as the Atlas says for the zone, and nothing at the spots that have a height. In a rugged zone those are ridges and gullies that run down the slope (`crags.rs`, [decision 29](decisions/29-each-range-has-its-own-shape.md)). The land rises from the water within five cells of the Atlas's scenery. `inspect pack` writes `heights.json` without the floors of the seas (467 KB, 68 KB as it is sent).
 - **A slope steeper than 1.3 metres in one** is bare rock that nobody climbs on foot, and snow holds up to 2 (`bare` in `piece.rs`), so nobody falls off a cliff either. A Big Winga gets up there.
 - **Towns** are in `site.rs`. `inspect pack` raises each once to measure it, and writes where its ground ends, what lies at its edge and where its gates are to `land.json` (190 KB, 45 KB as it is sent), with the roads, how high each lies, the inns and where each road leads. So the land around a town is right long before the town is raised. Where two would lie on each other, `seat` moves them apart, the smaller one farther. The ground of a city on the side of a mountain (`Country::steep`) ends right behind its houses, and the land climbs up to it.
@@ -605,20 +606,22 @@ The kept spots stay in the browser. "Copy the spots for the Atlas" gives them as
 
 The menu of the walk has a Graphics window: a level, what the level sets, the resolution and a frame rate limit ([decision 27](decisions/27-three-levels-and-a-watch.md)). `Wanderer::graphics` takes the numbers, and `look::Quality` carries those that a painter needs: the lines of the picture, how much farther than usual things keep their full shape, and how many spots a dot takes the mean of. Both painters go by it.
 
-- **The choices and the three levels** are in `src/scripts/walk/levels.ts`, once. The window (`src/components/WalkGraphics.astro`) is made from the same list.
+- **The choices and the four levels** are in `src/scripts/walk/levels.ts`, once. Ultra is the highest ([decision 30](decisions/30-ultra-shows-the-mountains.md)), and only the names in `STRONG` get there by themselves. The window (`src/components/WalkGraphics.astro`) is made from the same list.
 - **The level that a device gets** is a first guess by its graphics card, memory and processor, and then what `watch.ts` measures while somebody walks. The line "graphics" on the debug screen says both.
 - **To try one,** choose it in the window. To have the walk look again, choose Automatic again.
 - **The tests** pretend to be all kinds of devices: `tools/graphics-test.ts`.
 
 ![Above, Sanbi from a Big Winga on low, medium and high. Below, its fountain in 200, 400 and 800 lines](pictures/graphics-levels.png)
 
+![Old Fuhrair and Sanbi from a Big Winga, left on high and right on Ultra](pictures/graphics-ultra.png)
+
 ## The extras of the picture
 
-The same window has five extras: shadows, darker corners, moving water, the light of lamps, and a glow ([decision 28](decisions/28-finer-pictures-are-extras.md)). `Wanderer::extras` takes one bit for each, in the order of `look::Extras` and of `EXTRAS` in `levels.ts`. Only the WebGL painter has them. Everybody begins with all five, or with the three light ones on an old or cheap card. `STEPS` in `levels.ts` is the ladder that the watch goes up and down, until somebody picks their own.
+The same window has the extras: shadows, darker corners, moving water, the light of lamps, and a glow ([decision 28](decisions/28-finer-pictures-are-extras.md)). `Wanderer::extras` takes one bit for each, in the order of `look::Extras` and of `EXTRAS` in `levels.ts`. Only the WebGL painter has them. A sixth, `farther`, comes with Ultra: finer shadows and more lamps, farther away too. Everybody begins with the other five, or with the three light ones on an old or cheap card. `STEPS` in `levels.ts` is the ladder that the watch goes up and down, until somebody picks their own.
 
 - **The shaders** get a `#define` for each, and `extras.glsl` at their end (`engine/web/src/shaders.rs`). With none, they have none of its lines. `sky.glsl` is the sky of `ground.frag`, which the water of the land needs too.
-- **Shadows:** `Light::casts` says whether the sun or the moon throws them and how dark they are. `Shadows` paints what stands within 70 metres of a spot before the eye as the sun sees it, 2048 dots wide, and `lit_at` looks there whether something is nearer to the sun. `Scene::casters` also finds what stands behind the eye.
-- **Lamps:** `Scene::lamps` has the 16 nearest in sight, from the models that glow and the lamps beside doors. The last ones fade out.
+- **Shadows:** `Light::casts` says whether the sun or the moon throws them and how dark they are. `Shadows` paints what stands within 70 metres of a spot before the eye as the sun sees it, 2048 dots wide, and `lit_at` looks there whether something is nearer to the sun. `Scene::casters` also finds what stands behind the eye. With `farther` there is a second such picture of 420 metres around a spot farther out, which is painted anew only every eighth time.
+- **Lamps:** `Scene::lamps` has the 16 nearest in sight, or 48, from the models that glow and the lamps beside doors. The last ones fade out.
 - **Water:** `watered` turns the way one looks back at the waves and asks the sky for its colour there.
 - **Corners and glow** need the whole picture, so it is painted beside the page first (`After`): `corners.frag` counts for each dot how much around it is behind something, `blur.frag` spreads what shines, and `finish.frag` puts all of it on the page. What shines has less than 1 as its alpha there.
 - **Seen from the eye:** all of this counts in metres from the eye and not from a town's middle, because the land, its pieces and the towns each have metres of their own.

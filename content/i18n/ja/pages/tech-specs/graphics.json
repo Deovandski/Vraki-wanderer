@@ -3,6 +3,10 @@
   "en": "The walk times its own pictures",
   "t": "散歩が自分の絵の時間を計る"
  },
+ "04d8d036ec76": {
+  "en": "Ultra shows the mountains ten kilometres away",
+  "t": "ウルトラは 10 キロメートル先の山を見せる"
+ },
  "0b64d6840518": {
   "en": "A first guess",
   "t": "最初の見当"
@@ -39,10 +43,6 @@
   "en": "Five extras make the picture finer on any level: shadows, darker corners, moving water, lamps that light the street, and a glow. They need a graphics card.",
   "t": "5つの追加効果が、どのレベルでも画面をよりきれいにします。影、暗めの隅、動く水、通りを照らすランプ、そして光のにじみです。グラフィックカードが必要です。"
  },
- "42a6d50f060f": {
-  "en": "Low, medium or high",
-  "t": "低、中、または高"
- },
  "4dcd110b5b27": {
   "en": "What the visitor chose, and the level that was found, in the browser",
   "t": "訪れた人が選んだものと、見つかったレベルを、ブラウザの中に"
@@ -62,6 +62,10 @@
  "778eb8ebf6e6": {
   "en": "Who picks the level",
   "t": "誰がレベルを選ぶか"
+ },
+ "7ccb4ac426a7": {
+  "en": "Ultra, for strong graphics cards",
+  "t": "高性能なグラフィックカードのためのウルトラ"
  },
  "7d1754764e53": {
   "en": "A level higher",
@@ -83,6 +87,10 @@
   "en": "A level lower",
   "t": "ひとつ下のレベル"
  },
+ "a1b3d40dcf4e": {
+  "en": "Ultra is the highest level. It shows mountains ten kilometres away, in wide and simple pieces of land, and finer shadows. The walk only tries it by itself on a computer with a strong graphics card, and goes back to high when the pictures come clearly slower.",
+  "t": "ウルトラはいちばん上のレベルです。10 キロメートル先の山を大きく簡単な地面の区画で見せ、影もより細かくなります。散歩が自分で試すのは、高性能なグラフィックカードのあるコンピューターだけです。絵がはっきり遅くなると、高に戻ります。"
+ },
  "a5362b7e6027": {
   "en": "Five extras make the picture finer, for everybody whose device can",
   "t": "5つの追加効果が画面をよりきれいにする、動かせる端末を持つすべての人に"
@@ -98,6 +106,10 @@
  "c5834d3aed7e": {
   "en": "With time to spare",
   "t": "余裕がある"
+ },
+ "cff69cb776cb": {
+  "en": "Deovandski, 2027-01-01: “I think we can crank up graphs more. […] Maybe add a Ultra option and more rendering distance etc?”",
+  "t": "Deovandski, 2027-01-01: 「グラフィックはもっと上げられると思う。[…] ウルトラの選択肢と、もっと長い描画距離などを加えてはどうだろう？」"
  },
  "cff6b2a1c9ff": {
   "en": "It never tries a level again that was too slow, so it doesn’t go up and down all the time. On the next visit it begins with what it found.",
@@ -122,6 +134,10 @@
  "e9540e29cca6": {
   "en": "The walk, with Graphics in its menu",
   "t": "散歩。メニューに「グラフィック」があります"
+ },
+ "f71abf8120b9": {
+  "en": "Low, medium, high or Ultra",
+  "t": "低、中、高、またはウルトラ"
  },
  "f9c04970f6f3": {
   "en": "A browser tells little about its device, and some tell nothing. How long a picture takes is always true.",

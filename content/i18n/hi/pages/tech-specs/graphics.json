@@ -3,6 +3,10 @@
   "en": "The walk times its own pictures",
   "t": "सैर अपनी ही तस्वीरों का समय नापती है"
  },
+ "04d8d036ec76": {
+  "en": "Ultra shows the mountains ten kilometres away",
+  "t": "अल्ट्रा दस किलोमीटर दूर के पहाड़ दिखाता है"
+ },
  "0b64d6840518": {
   "en": "A first guess",
   "t": "पहला अंदाज़ा"
@@ -39,10 +43,6 @@
   "en": "Five extras make the picture finer on any level: shadows, darker corners, moving water, lamps that light the street, and a glow. They need a graphics card.",
   "t": "पाँच अतिरिक्त प्रभाव हर स्तर पर तस्वीर को और बारीक बनाते हैं: परछाइयाँ, ज़्यादा गहरे कोने, हिलता पानी, सड़क को रोशन करते लैंप और एक चमक। इनके लिए ग्राफ़िक्स कार्ड चाहिए।"
  },
- "42a6d50f060f": {
-  "en": "Low, medium or high",
-  "t": "कम, मध्यम या ज़्यादा"
- },
  "4dcd110b5b27": {
   "en": "What the visitor chose, and the level that was found, in the browser",
   "t": "देखने वाले ने क्या चुना और कौन सा स्तर मिला, ब्राउज़र में"
@@ -62,6 +62,10 @@
  "778eb8ebf6e6": {
   "en": "Who picks the level",
   "t": "स्तर कौन चुनता है"
+ },
+ "7ccb4ac426a7": {
+  "en": "Ultra, for strong graphics cards",
+  "t": "अल्ट्रा, ताकतवर ग्राफ़िक्स कार्ड के लिए"
  },
  "7d1754764e53": {
   "en": "A level higher",
@@ -83,6 +87,10 @@
   "en": "A level lower",
   "t": "एक स्तर नीचे"
  },
+ "a1b3d40dcf4e": {
+  "en": "Ultra is the highest level. It shows mountains ten kilometres away, in wide and simple pieces of land, and finer shadows. The walk only tries it by itself on a computer with a strong graphics card, and goes back to high when the pictures come clearly slower.",
+  "t": "अल्ट्रा सबसे ऊँचा स्तर है। यह दस किलोमीटर दूर के पहाड़ ज़मीन के बड़े और सरल टुकड़ों में दिखाता है, और परछाइयाँ भी ज़्यादा बारीक होती हैं। सैर इसे अपने आप सिर्फ़ उस कंप्यूटर पर आज़माती है जिसमें ताकतवर ग्राफ़िक्स कार्ड हो, और जब तस्वीरें साफ़ तौर पर धीमी आने लगें तो ज़्यादा स्तर पर लौट आती है।"
+ },
  "a5362b7e6027": {
   "en": "Five extras make the picture finer, for everybody whose device can",
   "t": "पाँच अतिरिक्त प्रभाव तस्वीर को और बारीक बनाते हैं, उन सबके लिए जिनका डिवाइस चला सके"
@@ -98,6 +106,10 @@
  "c5834d3aed7e": {
   "en": "With time to spare",
   "t": "समय बचाकर"
+ },
+ "cff69cb776cb": {
+  "en": "Deovandski, 2027-01-01: “I think we can crank up graphs more. […] Maybe add a Ultra option and more rendering distance etc?”",
+  "t": "Deovandski, 2027-01-01: “मुझे लगता है कि हम ग्राफ़िक्स को और बढ़ा सकते हैं। […] शायद एक अल्ट्रा विकल्प और दिखने की ज़्यादा दूरी वगैरह जोड़ें?”"
  },
  "cff6b2a1c9ff": {
   "en": "It never tries a level again that was too slow, so it doesn’t go up and down all the time. On the next visit it begins with what it found.",
@@ -122,6 +134,10 @@
  "e9540e29cca6": {
   "en": "The walk, with Graphics in its menu",
   "t": "सैर, जिसके मेन्यू में ग्राफ़िक्स है"
+ },
+ "f71abf8120b9": {
+  "en": "Low, medium, high or Ultra",
+  "t": "कम, मध्यम, ज़्यादा या अल्ट्रा"
  },
  "f9c04970f6f3": {
   "en": "A browser tells little about its device, and some tell nothing. How long a picture takes is always true.",

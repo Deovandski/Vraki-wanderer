@@ -16,7 +16,7 @@ Towns keep their own size. So a few large ones don't fit where the map has them,
 
 ## What was chosen
 
-Pieces of 256 metres. `engine/land` makes one from the Atlas's scenery, its heights and its roads. As one goes on, one more piece is raised in every frame until all are there that one can see: 1,260 metres with a graphics card, or what the level of the graphics says ([decision 27](27-three-levels-and-a-watch.md)). Without one it is 420 as before, because the processor of a phone has no time for more.
+Pieces of 256 metres. `engine/land` makes one from the Atlas's scenery, its heights and its roads. As one goes on, more of them are raised in every frame until all are there that one can see: 1,260 metres with a graphics card, or what the level of the graphics says ([decision 27](27-three-levels-and-a-watch.md)). Without one it is 420 as before, because the processor of a phone has no time for more.
 
 - **A town ends in the land without a seam.** The land around it goes by what lies at the edge of its ground and turns into the map's own farther out. It is level there, and the hills begin behind that. A town with water near lies as high as that.
 - **The next town is raised before one is there,** a little in every frame, and stands in the haze. The largest city takes about a second of work, and no frame has that. Halfway to it the metres begin to be counted from its middle. Nothing on the screen moves.

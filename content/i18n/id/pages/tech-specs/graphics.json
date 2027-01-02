@@ -3,6 +3,10 @@
   "en": "The walk times its own pictures",
   "t": "Jalan-jalan mengukur waktu gambarnya sendiri"
  },
+ "04d8d036ec76": {
+  "en": "Ultra shows the mountains ten kilometres away",
+  "t": "Ultra menampilkan gunung sejauh sepuluh kilometer"
+ },
  "0b64d6840518": {
   "en": "A first guess",
   "t": "Tebakan pertama"
@@ -39,10 +43,6 @@
   "en": "Five extras make the picture finer on any level: shadows, darker corners, moving water, lamps that light the street, and a glow. They need a graphics card.",
   "t": "Lima ekstra membuat gambar lebih halus di tingkat mana pun: bayangan, sudut yang lebih gelap, air yang bergerak, lampu yang menerangi jalan, dan pendar cahaya. Semuanya memerlukan kartu grafis."
  },
- "42a6d50f060f": {
-  "en": "Low, medium or high",
-  "t": "Rendah, sedang, atau tinggi"
- },
  "4dcd110b5b27": {
   "en": "What the visitor chose, and the level that was found, in the browser",
   "t": "Apa yang dipilih pengunjung, dan tingkat yang ditemukan, di peramban"
@@ -62,6 +62,10 @@
  "778eb8ebf6e6": {
   "en": "Who picks the level",
   "t": "Siapa yang memilih tingkat"
+ },
+ "7ccb4ac426a7": {
+  "en": "Ultra, for strong graphics cards",
+  "t": "Ultra, untuk kartu grafis yang kuat"
  },
  "7d1754764e53": {
   "en": "A level higher",
@@ -83,6 +87,10 @@
   "en": "A level lower",
   "t": "Satu tingkat lebih rendah"
  },
+ "a1b3d40dcf4e": {
+  "en": "Ultra is the highest level. It shows mountains ten kilometres away, in wide and simple pieces of land, and finer shadows. The walk only tries it by itself on a computer with a strong graphics card, and goes back to high when the pictures come clearly slower.",
+  "t": "Ultra adalah tingkat tertinggi. Tingkat ini menampilkan gunung sejauh sepuluh kilometer, dalam potongan daratan yang besar dan sederhana, serta bayangan yang lebih halus. Jalan-jalan hanya mencobanya sendiri di komputer dengan kartu grafis yang kuat, dan kembali ke tingkat tinggi bila gambar datang jauh lebih lambat."
+ },
  "a5362b7e6027": {
   "en": "Five extras make the picture finer, for everybody whose device can",
   "t": "Lima ekstra membuat gambar lebih halus, untuk semua yang perangkatnya sanggup"
@@ -98,6 +106,10 @@
  "c5834d3aed7e": {
   "en": "With time to spare",
   "t": "Masih ada waktu"
+ },
+ "cff69cb776cb": {
+  "en": "Deovandski, 2027-01-01: “I think we can crank up graphs more. […] Maybe add a Ultra option and more rendering distance etc?”",
+  "t": "Deovandski, 2027-01-01: “Saya rasa grafisnya bisa kita naikkan lagi. […] Mungkin tambahkan opsi Ultra dan jarak gambar yang lebih jauh, dll.?”"
  },
  "cff6b2a1c9ff": {
   "en": "It never tries a level again that was too slow, so it doesn’t go up and down all the time. On the next visit it begins with what it found.",
@@ -122,6 +134,10 @@
  "e9540e29cca6": {
   "en": "The walk, with Graphics in its menu",
   "t": "Jalan-jalan, dengan Grafis di menunya"
+ },
+ "f71abf8120b9": {
+  "en": "Low, medium, high or Ultra",
+  "t": "Rendah, sedang, tinggi, atau ultra"
  },
  "f9c04970f6f3": {
   "en": "A browser tells little about its device, and some tell nothing. How long a picture takes is always true.",

@@ -1,6 +1,6 @@
 // How much work the walk's picture is: what somebody can choose, the four levels, and the first guess of which one a
 // device can do. It knows nothing of a page, so tools/graphics-test.ts can call it. What every choice costs, and where the
-// limits come from: docs/decisions/27-three-levels-and-a-watch.md, and docs/decisions/29-ultra.md for the highest.
+// limits come from: docs/decisions/27-three-levels-and-a-watch.md, and docs/decisions/30-ultra-shows-the-mountains.md for the highest.
 
 export type Level = 'low' | 'medium' | 'high' | 'ultra';
 export const ORDER: Level[] = ['low', 'medium', 'high', 'ultra'];

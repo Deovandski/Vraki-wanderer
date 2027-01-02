@@ -47,6 +47,10 @@
   "en": "and the finished engine walks in it",
   "t": "et le moteur terminé s’y promène"
  },
+ "4a750dac9d7d": {
+  "en": "<strong>After each merge</strong>, the engine’s tests run once more and count which of its lines they use. The two badges on the project’s page on GitHub show the result.",
+  "t": "<strong>Après chaque fusion</strong>, les tests du moteur s’exécutent une fois de plus et comptent lesquelles de ses lignes ils utilisent. Les deux badges sur la page GitHub du projet montrent le résultat."
+ },
  "602c96b70232": {
   "en": "Checking and publishing",
   "t": "Vérifier et publier"

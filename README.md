@@ -1,5 +1,7 @@
 # Vraki Wanderer
 
+[![Tests](https://raw.githubusercontent.com/Deovandski/Vraki-wanderer/badges/tests.svg)](https://github.com/Deovandski/Vraki-wanderer/actions/workflows/ci.yml) [![Engine coverage](https://raw.githubusercontent.com/Deovandski/Vraki-wanderer/badges/coverage.svg)](https://github.com/Deovandski/Vraki-wanderer/actions/workflows/ci.yml)
+
 Walk through the towns of Vraki, the world of [#HusbandOutWorld](https://husbandoutworld.com/), in first person, in a browser. It is a small 3D engine of its own, written in Rust, in the spirit of *The Elder Scrolls II: Daggerfall*.
 
 It draws nothing of its own invention. Every street, house and shore is raised from [Vraki Atlas](https://github.com/Deovandski/vraki-atlas), the home of the world's map, so when a town changes there, it changes here. That makes it a second way to look at the Atlas, and a good way to find what is wrong in it.

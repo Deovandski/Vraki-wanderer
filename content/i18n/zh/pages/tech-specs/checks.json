@@ -47,6 +47,10 @@
   "en": "and the finished engine walks in it",
   "t": "再用成品引擎在里面走一走"
  },
+ "4a750dac9d7d": {
+  "en": "<strong>After each merge</strong>, the engine’s tests run once more and count which of its lines they use. The two badges on the project’s page on GitHub show the result.",
+  "t": "<strong>每次合并之后</strong>，引擎的测试会再运行一次，并统计用到了哪些代码行。项目 GitHub 页面上的两个徽章会显示结果。"
+ },
  "602c96b70232": {
   "en": "Checking and publishing",
   "t": "检查与发布"

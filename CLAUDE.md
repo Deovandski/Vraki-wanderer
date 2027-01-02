@@ -25,6 +25,7 @@ Read [docs/ENGINE.md](docs/ENGINE.md) before touching `engine/`, and [docs/decis
 - **`unsafe` is forbidden,** and every public item has a line that says what it is.
 - **Both painters draw the same.** A change to the ground's pattern, the haze or the light goes in `soft` and in the shader in the same pull request.
 - **Before a pull request that touches it:** `cargo fmt`, `cargo clippy --all-targets` and `cargo test` in `engine/`, then `npm run engine` and `npm run engine:test`, which walks through a few towns with the built engine. WebGL needs a real browser: open `/walk/` after `npm run preview`. When a picture changes, put `inspect picture` of before and after in the pull request.
+- **The README's two badges** come from `npm run engine:coverage`, which CI runs only after a merge, because counting makes the tests many times as slow. A new module that is only tests needs `#[cfg(test)]` right above its `mod` line, or its lines count as the engine's own.
 - **A fact about Vraki belongs on the Atlas** (Deovandski, 2026-12-30: "anything factual is stored on the Atlas, not on other places"). What is still only here is listed in [docs/PIPELINE.md](docs/PIPELINE.md). Add no new one without a line there, and never change the Atlas from here: the HusbandOutWorld project does that.
 - **A choice that shapes the engine** is a file in `docs/decisions/`, in the same pull request. "Decided" by Deovandski needs his words.
 

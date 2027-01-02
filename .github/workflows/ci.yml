@@ -91,6 +91,55 @@ jobs:
           path: engine/pictures
           retention-days: 14
 
+  # Both only run after a merge, so a pull request never waits for them. Counting takes about ten minutes.
+  count:
+    name: What the engine's tests run
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      # The counting tools are Rust's own, and only this job needs them.
+      - run: rustup component add llvm-tools
+        working-directory: engine
+      - run: node tools/engine-coverage.ts
+      # Also when a test failed: then the badge says so.
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: test-results
+          path: |
+            coverage/tests.txt
+            coverage/engine.lcov
+          retention-days: 5
+
+  badges:
+    name: Badges for the README
+    needs: count
+    if: ${{ !cancelled() && github.event_name == 'push' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: badges
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: test-results
+          path: coverage
+      - id: tests
+        run: echo "count=$(cat coverage/tests.txt)" >> "$GITHUB_OUTPUT"
+      - uses: Deovandski/Repo-Badges@main
+        with:
+          tests: ${{ steps.tests.outputs.count }}
+          coverage: coverage/engine.lcov
+          coverage-label: engine coverage
+
   translations:
     name: Translations (reports only, never blocks)
     runs-on: ubuntu-latest

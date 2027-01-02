@@ -47,6 +47,10 @@
   "en": "and the finished engine walks in it",
   "t": "và engine hoàn chỉnh dạo bước trong đó"
  },
+ "4a750dac9d7d": {
+  "en": "<strong>After each merge</strong>, the engine’s tests run once more and count which of its lines they use. The two badges on the project’s page on GitHub show the result.",
+  "t": "<strong>Sau mỗi lần hợp nhất</strong>, các bài kiểm thử của engine chạy thêm một lần nữa và đếm xem chúng dùng những dòng mã nào. Hai huy hiệu trên trang GitHub của dự án cho thấy kết quả."
+ },
  "602c96b70232": {
   "en": "Checking and publishing",
   "t": "Kiểm tra và xuất bản"

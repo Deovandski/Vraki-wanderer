@@ -47,6 +47,10 @@
   "en": "and the finished engine walks in it",
   "t": "ويتجوّل فيه المحرّك الجاهز"
  },
+ "4a750dac9d7d": {
+  "en": "<strong>After each merge</strong>, the engine’s tests run once more and count which of its lines they use. The two badges on the project’s page on GitHub show the result.",
+  "t": "<strong>بعد كل دمج</strong>، تعمل اختبارات المحرك مرة أخرى وتحصي أي أسطره تستخدم. وتعرض الشارتان في صفحة المشروع على GitHub النتيجة."
+ },
  "602c96b70232": {
   "en": "Checking and publishing",
   "t": "الفحص والنشر"

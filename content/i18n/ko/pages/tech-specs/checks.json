@@ -47,6 +47,10 @@
   "en": "and the finished engine walks in it",
   "t": "완성된 엔진이 그 안을 걷는다"
  },
+ "4a750dac9d7d": {
+  "en": "<strong>After each merge</strong>, the engine’s tests run once more and count which of its lines they use. The two badges on the project’s page on GitHub show the result.",
+  "t": "<strong>병합할 때마다</strong> 엔진의 테스트가 한 번 더 실행되어 코드의 어느 줄을 사용하는지 셉니다. GitHub 프로젝트 페이지의 배지 두 개가 그 결과를 보여 줍니다."
+ },
  "602c96b70232": {
   "en": "Checking and publishing",
   "t": "확인과 공개"

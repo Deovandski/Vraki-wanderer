@@ -3,23 +3,44 @@
 
 use crate::gl::{Piece, Program};
 use crate::shaders::{self, Pair};
-use look::{Camera, Casting, Extras, LAMPS, Lit};
+use look::{Camera, Casting, Extras, Lit};
 use wasm_bindgen::JsValue;
 use web_sys::{
     WebGl2RenderingContext as Gl, WebGlFramebuffer, WebGlRenderbuffer, WebGlTexture,
     WebGlVertexArrayObject,
 };
 
-/// How far to each side of its middle the picture of the sun goes, in metres.
-pub const REACH: f32 = 70.0;
-/// How far its middle is before the eye: what is behind one needs no shadows.
-const AHEAD: f32 = 45.0;
-/// From how far outside of it something can still throw a shadow into it, toward a low sun.
-const LONG: f32 = 40.0;
-/// How far toward the sun and away from it the picture has things in it.
-pub const DEEP: f32 = 250.0;
-/// How many dots wide it is.
-const DOTS: i32 = 2048;
+/// What a picture of the sun has in it, in metres.
+pub struct Sees {
+    /// How far to each side of its middle it goes.
+    pub reach: f32,
+    /// How far its middle is before the eye: what is behind one needs no shadows.
+    ahead: f32,
+    /// From how far outside of it something can still throw a shadow into it, toward a low sun.
+    long: f32,
+    /// How far toward the sun and away from it there is something in it.
+    pub deep: f32,
+}
+
+/// The one of what is near, and with [`Extras::farther`] the one of what is farther away.
+pub const SEES: [Sees; 2] = [
+    Sees {
+        reach: 70.0,
+        ahead: 45.0,
+        long: 40.0,
+        deep: 250.0,
+    },
+    Sees {
+        reach: 420.0,
+        ahead: 320.0,
+        long: 80.0,
+        deep: 1200.0,
+    },
+];
+/// How many dots wide a picture of the sun is: usually, and with [`Extras::farther`].
+const DOTS: [i32; 2] = [2048, 4096];
+/// The far one is painted anew after so many pictures, or when the eye is so many metres from where it was.
+const KEEPS: (u32, f32) = (8, 6.0);
 /// How many lines the small picture of the glow has, so that a finer picture glows as far.
 const GLOW_LINES: i32 = 100;
 
@@ -28,15 +49,33 @@ pub const SHADOWS_AT: u32 = 2;
 const PICTURE_AT: u32 = 3;
 const DEPTHS_AT: u32 = 4;
 const CORNERS_AT: u32 = 5;
+/// The glow has 6.
+pub const FAR_SHADOWS_AT: u32 = 7;
 
 /// The uniforms of `extras.glsl`.
-pub const UNIFORMS: [&str; 5] = ["shadows", "casting", "lights", "lamp_colour", "seconds"];
+pub const UNIFORMS: [&str; 7] = [
+    "shadows",
+    "casting",
+    "far_shadows",
+    "far_casting",
+    "lights",
+    "lamp_colour",
+    "seconds",
+];
+
+/// The ways to the right, up and toward the sun for whoever looks from there, and after each of them how far along it the
+/// middle of the picture is from the eye.
+pub type Cast = [f32; 12];
 
 /// What the shaders need to know of a moment, for everything in the street.
 #[derive(Default)]
 pub struct Around {
     pub casting: Option<(Casting, [f32; 2])>,
+    /// The same for the far picture of the sun, which may be from a moment ago.
+    pub far: Option<Cast>,
     pub lamps: Vec<Lit>,
+    /// How many of them the programs have room for.
+    pub room: usize,
     pub seconds: f32,
 }
 
@@ -54,8 +93,12 @@ impl Around {
             });
             gl.uniform4fv_with_f32_array(Some(at), &all);
         }
+        if let Some(at) = program.at.get("far_casting") {
+            let all = self.far.filter(|_| street).unwrap_or_default();
+            gl.uniform4fv_with_f32_array(Some(at), &all);
+        }
         if let Some(at) = program.at.get("lights") {
-            let mut all = [0.0; LAMPS * 4];
+            let mut all = vec![0.0; self.room * 4];
             if street {
                 let lamps = self.lamps.iter().flatten();
                 all.iter_mut().zip(lamps).for_each(|(a, l)| *a = *l);
@@ -69,23 +112,38 @@ impl Around {
 /// The picture that the sun sees.
 pub struct Shadows {
     gl: Gl,
+    sees: &'static Sees,
+    dots: i32,
+    /// Where its texture is bound.
+    at: u32,
+    /// Where the eye was when it was painted, how the sun stood, and how many pictures ago that was.
+    painted: Option<([f32; 3], Cast, u32)>,
     frame: WebGlFramebuffer,
     depths: WebGlTexture,
     program: Program,
 }
 
 impl Shadows {
-    pub fn new(gl: &Gl) -> Result<Shadows, JsValue> {
-        let program = Program::new(gl, &shaders::casts(), &["eye", "casting", "textures"])?;
+    /// The near one, or the far one.
+    pub fn new(gl: &Gl, far: bool, farther: bool) -> Result<Shadows, JsValue> {
+        let sees = &SEES[usize::from(far)];
+        let dots = DOTS[usize::from(farther)];
+        let at = if far { FAR_SHADOWS_AT } else { SHADOWS_AT };
+        let names = ["eye", "casting", "textures"];
+        let program = Program::new(gl, &shaders::casts(sees), &names)?;
         gl.use_program(Some(&program.program));
         gl.uniform1i(program.at.get("textures"), 1);
-        let depths = texture(gl, SHADOWS_AT, Gl::DEPTH_COMPONENT24, [DOTS; 2], Gl::LINEAR)?;
+        let depths = texture(gl, at, Gl::DEPTH_COMPONENT24, [dots; 2], Gl::LINEAR)?;
         let compares = Gl::COMPARE_REF_TO_TEXTURE as i32;
         gl.tex_parameteri(Gl::TEXTURE_2D, Gl::TEXTURE_COMPARE_MODE, compares);
         gl.tex_parameteri(Gl::TEXTURE_2D, Gl::TEXTURE_COMPARE_FUNC, Gl::LEQUAL as i32);
         let frame = frame(gl, None, Some(&depths))?;
         Ok(Shadows {
             gl: gl.clone(),
+            sees,
+            dots,
+            at,
+            painted: None,
             frame,
             depths,
             program,
@@ -93,33 +151,67 @@ impl Shadows {
     }
 
     /// Which spot of the town the middle of the picture is over, and how near to it something can throw a shadow.
-    pub fn around(camera: &Camera) -> ([f32; 2], f32) {
+    pub fn around(&self, camera: &Camera) -> ([f32; 2], f32) {
         let (ahead, _) = camera.ways();
         let at = [
-            camera.eye[0] + ahead[0] * AHEAD,
-            camera.eye[2] + ahead[1] * AHEAD,
+            camera.eye[0] + ahead[0] * self.sees.ahead,
+            camera.eye[2] + ahead[1] * self.sees.ahead,
         ];
-        (at, REACH * 1.2 + LONG)
+        (at, self.sees.reach * 1.2 + self.sees.long)
     }
 
     /// The middle of the picture from the eye, to the right and up of whoever looks from the sun. It moves in whole dots, or
     /// the edges of the shadows would swim as one walks.
-    pub fn middle(camera: &Camera, casting: &Casting) -> [f32; 2] {
-        const WIDE: f32 = 2.0 * REACH / DOTS as f32;
+    pub fn middle(&self, camera: &Camera, casting: &Casting) -> [f32; 2] {
+        let (wide, out) = (2.0 * self.sees.reach / self.dots as f32, self.sees.ahead);
         let (ahead, _) = camera.ways();
-        let middle = [ahead[0] * AHEAD, -camera.eye[1], ahead[1] * AHEAD];
+        let middle = [ahead[0] * out, -camera.eye[1], ahead[1] * out];
         let along = |a: [f32; 3], b: [f32; 3]| a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
         [casting.right, casting.up].map(|way| {
             let eye = along(camera.eye, way);
-            ((along(middle, way) + eye) / WIDE).round() * WIDE - eye
+            ((along(middle, way) + eye) / wide).round() * wide - eye
         })
+    }
+
+    /// Is the picture of a moment ago still good enough? Then the programs take it, from where the eye is now.
+    pub fn lasts(&mut self, eye: [f32; 3]) -> Option<Cast> {
+        let (then, cast, ago) = self.painted.as_mut()?;
+        let gone = [0, 1, 2].map(|i| eye[i] - then[i]);
+        *ago += 1;
+        if *ago > KEEPS.0 || gone[0].hypot(gone[1]).hypot(gone[2]) > KEEPS.1 {
+            return None;
+        }
+        let mut now = *cast;
+        for way in now.as_chunks_mut::<4>().0 {
+            way[3] -= way[0] * gone[0] + way[1] * gone[1] + way[2] * gone[2];
+        }
+        Some(now)
+    }
+
+    /// It was painted from here.
+    pub fn is_painted(&mut self, eye: [f32; 3], casting: &Casting, middle: [f32; 2]) -> Cast {
+        let mut cast = [0.0; 12];
+        let ways = [casting.right, casting.up, casting.toward];
+        for ((to, way), off) in (cast.as_chunks_mut::<4>().0.iter_mut())
+            .zip(ways)
+            .zip([middle[0], middle[1], 0.0])
+        {
+            *to = [way[0], way[1], way[2], off];
+        }
+        self.painted = Some((eye, cast, 0));
+        cast
+    }
+
+    /// Everything is counted from another spot now.
+    pub fn forget(&mut self) {
+        self.painted = None;
     }
 
     /// From here on, [`Shadows::eye`] and [`Piece::draw`] paint into the picture of the sun.
     pub fn begin(&self, around: &Around) {
         let gl = &self.gl;
         gl.bind_framebuffer(Gl::FRAMEBUFFER, Some(&self.frame));
-        gl.viewport(0, 0, DOTS, DOTS);
+        gl.viewport(0, 0, self.dots, self.dots);
         gl.clear_depth(1.0);
         gl.enable(Gl::DEPTH_TEST);
         gl.depth_func(Gl::LESS);
@@ -138,7 +230,7 @@ impl Shadows {
     pub fn end(&self) {
         self.gl.disable(Gl::POLYGON_OFFSET_FILL);
         self.gl.bind_framebuffer(Gl::FRAMEBUFFER, None);
-        self.gl.active_texture(Gl::TEXTURE0 + SHADOWS_AT);
+        self.gl.active_texture(Gl::TEXTURE0 + self.at);
         self.gl.bind_texture(Gl::TEXTURE_2D, Some(&self.depths));
     }
 }

@@ -2,7 +2,7 @@
 // itself, and the engine told of both.
 import { load, save } from '../saved';
 import type { Wanderer } from './engine';
-import { bits, CHOICES, EXTRAS, extrasOf, guess, LADDER, LEVELS, LINES, ORDER, STEPS, valid } from './levels';
+import { bits, CHOICES, EXTRAS, extrasOf, guess, ladder, LEVELS, LINES, ORDER, STEPS, valid } from './levels';
 import type { Choice, Device, Extra, Level, Reach, Step } from './levels';
 import { Pace, Watch } from './watch';
 
@@ -26,7 +26,7 @@ export class Graphics {
   /** The picture has other lines now. */
   private resize: () => void;
   private choice: Choice;
-  private first: { level: Level; why: string };
+  private first: { level: Level; why: string; strong: boolean };
   private watch: Watch;
   private painted = LINES;
   /** Can the painter do the extras? Only a graphics card can, and not every one. */
@@ -50,7 +50,7 @@ export class Graphics {
   /** How many lines high somebody wants the picture. */
   get lines(): number { return this.choice.lines ?? LINES; }
 
-  private watches(from: Step): Watch { return new Watch(from, this.choice.extras ? ORDER : LADDER); }
+  private watches(from: Step): Watch { return new Watch(from, ladder(this.first.strong, this.choice.extras !== undefined)); }
   private begins(): Step {
     // The processor of a phone that lost its card can't do what the card could.
     return this.first.why === 'no graphics card' ? 'low' : (this.choice.found ?? this.first.level);

@@ -1,8 +1,9 @@
 //! Out of the town: the land around it, and the way to the next one.
 
+use crate::clock::FOR_THE_LAND;
 use crate::{FAR, Painter, Wanderer, words};
 use atlas::{Climate, View};
-use land::{Around, Land, Outline, PIECE};
+use land::{Land, Outline, PIECE, PIECES_TO};
 use look::{Roofs, Scene};
 use town::{Kind, Town};
 use walk::{Field, NEAR_THE_EDGE, Open, Sky, Spot};
@@ -13,6 +14,10 @@ use wasm_bindgen::prelude::*;
 pub(crate) const FAR_OUT: f32 = 3.0 * FAR;
 /// A town is raised when its ground is this much farther away than one sees, in metres.
 const BEFORE: f64 = 260.0;
+/// The farthest that a house is raised from, however far one sees: from here it is smaller than a dot of the picture.
+const TOWNS_TO: f64 = 3780.0;
+/// The most strips of land that are raised in one frame, near and far away.
+const STRIPS_A_FRAME: usize = 400;
 /// So much nearer another town has to be than the one that is raised already.
 const NEARER: f64 = 150.0;
 /// How near one comes to a circle on the way, on foot and in the air, in metres.
@@ -100,7 +105,7 @@ impl Wanderer {
         let have = self.coming.as_ref().map(|c| c.id.as_str()).or(raised);
         let here = self.place();
         let off = |id: &str| land.seat(id).map(|s| s.off(there));
-        let reach = f64::from(self.sees_as_far_as(0.0)) + BEFORE;
+        let reach = f64::from(self.sees_as_far_as(0.0)).min(TOWNS_TO) + BEFORE;
         let others = land.seats().iter().filter(|s| {
             !s.site.closed
                 && s.site.id != here
@@ -212,11 +217,11 @@ impl Wanderer {
         }
     }
 
-    /// Raises the land around the walker: a piece in every frame, or at once all that is near.
+    /// Raises the land around the walker: as much in every frame as it has time for, or at once all that is near.
     pub(crate) fn spread_out(&mut self, at_once: bool) {
         let far = f64::from(self.sees_as_far_as(0.0));
         let Some((land, there)) = self.land.as_ref().zip(self.on_the_land()) else {
-            self.around = Around::default();
+            (self.around, self.distance) = Default::default();
             return;
         };
         let scenery = &self.country.scenery;
@@ -224,7 +229,16 @@ impl Wanderer {
             let near = far.min(f64::from(FAR));
             self.around.keep(land, scenery, there, near, usize::MAX);
         }
-        self.around.keep(land, scenery, there, far, 1);
+        self.spare.begin(FOR_THE_LAND);
+        let near = far.min(PIECES_TO);
+        // First what is near, and with the time that is left what is far away.
+        let mut done = 0;
+        while self.spare.allows(done, STRIPS_A_FRAME)
+            && (self.around.go_on(land, scenery, there, near)
+                || self.distance.keep(land, scenery, there, far))
+        {
+            done += 1;
+        }
     }
 
     /// What comes of having gone on: more land, a day for every circle, and the next town.
@@ -350,6 +364,8 @@ impl Wanderer {
         let vista = look::Vista {
             around: &self.around,
             seat: field.seat,
+            distance: None,
+            finer: 1.0,
         };
         look::read_beside_the_road(&vista, &self.camera()).unwrap_or_default()
     }
@@ -388,8 +404,9 @@ impl Wanderer {
             (
                 "land",
                 format!(
-                    "square {i}, {j}, {} raised, {high:.0} m over the sea",
-                    self.around.len()
+                    "square {i}, {j}, {} raised, {} wide ones far away, {high:.0} m over the sea",
+                    self.around.len(),
+                    self.distance.tiles().count()
                 ),
             ),
             ("on the road", self.company.words(land, there)),

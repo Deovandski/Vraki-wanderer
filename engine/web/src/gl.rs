@@ -1,12 +1,14 @@
 //! The WebGL 2 painter: one draw for the sky and the ground, and one for each square of the town in sight and for each
 //! piece of the land.
 
+use crate::clock::{FOR_THE_CARD, Spare};
 use crate::extras::{self, After, Around, Shadows, UNIFORMS};
 use crate::shaders::{self, Pair};
-use land::{KINDS, PIECE, Piece as LandPiece};
+use land::{GROUND, KINDS, PIECE, Piece as LandPiece, Wide, parts};
 use look::{
-    Beyond, Camera, Corner, Dress, Extras, Key, LAYERS, Light, Lights, MOON_SIZE, Mesh, Moving,
-    Quality, SUN_SIZE, Scene, Square, TEXELS, Vista, growth, palette, relief, sizes, textures,
+    Beyond, Camera, Corner, Dress, Extras, Key, LAMPS, LAYERS, Light, Lights, MOON_SIZE, Mesh,
+    Moving, Quality, SUN_SIZE, Scene, Square, TEXELS, Vista, afar, growth, palette, relief, sizes,
+    textures,
 };
 use std::collections::{HashMap, hash_map::Entry};
 use town::{Ground, Kind};
@@ -22,9 +24,9 @@ const CORNER: i32 = 28;
 const LAND_CORNER: i32 = 16;
 /// The most squares kept on the graphics card, and how many are made in one frame while walking.
 const KEPT: usize = 2400;
-const MADE_A_FRAME: usize = 6;
+const MADE_A_FRAME: usize = 12;
 /// How many pieces of land are put on the graphics card in one frame: the ground of one is some thousand triangles.
-const LAID_A_FRAME: usize = 2;
+const LAID_A_FRAME: usize = 4;
 /// The first picture of a town waits for everything this near, in metres.
 const AT_ONCE: f32 = 420.0;
 
@@ -56,6 +58,12 @@ struct Patch {
     kinds: WebGlTexture,
 }
 
+/// Some squares of a town that a picture puts on the graphics card, and how much time it has for them.
+struct Making<'a> {
+    made: usize,
+    spare: &'a mut Spare,
+}
+
 pub struct GlPainter {
     gl: Gl,
     canvas: HtmlCanvasElement,
@@ -69,6 +77,8 @@ pub struct GlPainter {
     /// The ground of a town on its way, row by row: [`GlPainter::lay_rows`].
     laying: Option<WebGlTexture>,
     patches: HashMap<Key, Patch>,
+    /// The wide tiles far away: the ground of each, and its kinds.
+    tiles: HashMap<Wide, (Piece, WebGlTexture)>,
     /// Nothing was painted since the town was opened.
     first: bool,
     /// What moves in the rooms, and in the street: filled anew for every picture.
@@ -78,6 +88,8 @@ pub struct GlPainter {
     /// What makes it finer still: [`GlPainter::wants`].
     extras: Extras,
     shadows: Option<Shadows>,
+    /// With [`Extras::farther`], those farther away.
+    far_shadows: Option<Shadows>,
     after: Option<After>,
     around: Around,
     /// How long the walk has been going on, in seconds: the waves go by it.
@@ -118,11 +130,13 @@ impl GlPainter {
             towns: Default::default(),
             laying: None,
             patches: HashMap::new(),
+            tiles: HashMap::new(),
             first: true,
             moving,
             quality: Quality::USUAL,
             extras: Extras::default(),
             shadows: None,
+            far_shadows: None,
             after: None,
             around: Around::default(),
             seconds: 0.0,
@@ -182,7 +196,13 @@ impl GlPainter {
         }
         let gl = self.gl.clone();
         let fresh = programs(&gl, &extras)?;
-        let shadows = (extras.shadows).then(|| Shadows::new(&gl)).transpose();
+        let shadows = (extras.shadows)
+            .then(|| {
+                let far = || Shadows::new(&gl, true, true);
+                let far = extras.farther.then(far).transpose()?;
+                Ok::<_, JsValue>((Shadows::new(&gl, false, extras.farther)?, far))
+            })
+            .transpose();
         let after = (extras.afterwards())
             .then(|| {
                 let samples = gl.get_parameter(Gl::SAMPLES)?.as_f64().unwrap_or(0.0);
@@ -208,7 +228,9 @@ impl GlPainter {
         ] {
             std::mem::replace(old, new).delete(&gl);
         }
-        (self.shadows, self.after, self.extras) = (shadows, after, extras);
+        let (near, far) = shadows.unzip();
+        (self.shadows, self.far_shadows) = (near, far.flatten());
+        (self.after, self.extras) = (after, extras);
         self.tone();
         Ok(())
     }
@@ -231,6 +253,9 @@ impl GlPainter {
         self.forget(1);
         for (_, p) in self.patches.drain() {
             p.delete(&self.gl);
+        }
+        for (_, tile) in self.tiles.drain() {
+            forget_tile(&self.gl, &tile);
         }
         self.first = true;
         self.lay(0, scene)
@@ -266,6 +291,7 @@ impl GlPainter {
     /// The other town is the one that one is at now, and the other way round.
     pub fn cross(&mut self) {
         self.towns.swap(0, 1);
+        self.far_shadows.iter_mut().for_each(Shadows::forget);
     }
 
     fn lay(&mut self, town: usize, scene: &Scene) -> Result<(), JsValue> {
@@ -290,6 +316,7 @@ impl GlPainter {
         camera: &Camera,
         lights: &Lights,
         beyond: &Beyond,
+        spare: &mut Spare,
     ) -> Result<(), JsValue> {
         let gl = self.gl.clone();
         let seen = scene.in_sight(camera);
@@ -305,12 +332,13 @@ impl GlPainter {
         }
         // The first picture of a town waits for what is near. After that a few new squares a frame are enough, near ones
         // first, and the far ones come out of the haze anyway.
-        let mut may_make = MADE_A_FRAME;
+        spare.begin(FOR_THE_CARD);
+        let mut making = Making { made: 0, spare };
         (self.triangles, self.draws) = (0, 1);
         let outside = seen.street.is_some();
         if self.extras != Extras::default() {
             let moves = !moving.street.corners.is_empty();
-            self.look_around(scene, camera, light, outside, &beyond, moves, &mut may_make)?;
+            self.look_around(scene, camera, light, outside, &beyond, moves, &mut making)?;
         }
         let size = [self.canvas.width() as i32, self.quality.lines as i32];
         if let Some(after) = &mut self.after {
@@ -342,7 +370,7 @@ impl GlPainter {
             let mut towns = vec![scene.town.ground.oblong([0.0; 2])];
             towns
                 .extend((beyond.other).map(|(other, at)| other.town.ground.oblong([at[0], at[2]])));
-            self.spread(land, &towns, camera, light)?;
+            self.spread(land, &towns, camera, light, making.spare)?;
         }
         if seen.street.is_some() {
             self.hills(0, scene, camera, light)?;
@@ -356,7 +384,7 @@ impl GlPainter {
             (seen.rooms, &moving.rooms, &lights.rooms, 0),
             (street, &moving.street, &lights.street, 1),
         ] {
-            self.squares((0, n == 1), scene, seen, camera, light, &mut may_make)?;
+            self.squares((0, n == 1), scene, seen, camera, light, &mut making)?;
             if !moving.corners.is_empty() {
                 self.moving[n].draw(&gl);
                 self.triangles += moving.triangles();
@@ -372,7 +400,7 @@ impl GlPainter {
                 street,
                 &camera,
                 &lights.street,
-                &mut may_make,
+                &mut making,
             )?;
         }
         if let Some(after) = &self.after {
@@ -400,13 +428,17 @@ impl GlPainter {
         outside: bool,
         beyond: &Beyond,
         moves: bool,
-        may_make: &mut usize,
+        making: &mut Making,
     ) -> Result<(), JsValue> {
         let casting = light.casts().filter(|_| outside && self.extras.shadows);
         self.around = Around {
-            casting: casting.map(|c| (c, Shadows::middle(camera, &c))),
+            casting: casting
+                .zip(self.shadows.as_ref())
+                .map(|(c, s)| (c, s.middle(camera, &c))),
+            far: None,
+            room: LAMPS[usize::from(self.extras.farther)],
             lamps: if outside && self.extras.lamps && light.lamps > 0.0 {
-                scene.lamps(camera)
+                scene.lamps(camera, self.extras.farther)
             } else {
                 vec![]
             },
@@ -419,11 +451,11 @@ impl GlPainter {
         let gl = &self.gl;
         gl.active_texture(Gl::TEXTURE1);
         gl.bind_texture(Gl::TEXTURE_2D_ARRAY, Some(&self.textures));
-        let (spot, reach) = Shadows::around(camera);
+        let (spot, reach) = shadows.around(camera);
         let squares = scene.casters(spot, reach);
         for s in &squares {
             let waits = !Scene::small(*s) && !self.first;
-            made(gl, &mut self.towns[0].pieces, scene, *s, waits, may_make)?;
+            made(gl, &mut self.towns[0].pieces, scene, *s, waits, making)?;
         }
         shadows.begin(&self.around);
         shadows.eye(camera.eye);
@@ -436,6 +468,30 @@ impl GlPainter {
             all.push(extras::cast(gl, trees.into_iter()));
         }
         shadows.end();
+        if let (Some(far), Some(casting)) = (&mut self.far_shadows, casting) {
+            self.around.far = far.lasts(camera.eye);
+            if self.around.far.is_none() {
+                let middle = far.middle(camera, &casting);
+                let (spot, reach) = far.around(camera);
+                let now = Around {
+                    casting: Some((casting, middle)),
+                    ..Around::default()
+                };
+                far.begin(&now);
+                far.eye(camera.eye);
+                // Only what is there already: nothing is made for a shadow that nobody would miss.
+                let squares = scene.casters(spot, reach);
+                let pieces = squares.iter().filter_map(|s| self.towns[0].pieces.get(s));
+                all.push(extras::cast(gl, pieces));
+                for p in beyond.land.iter().flat_map(|land| land.near(spot, reach)) {
+                    far.eye(camera.from(p.at).eye);
+                    let trees = self.patches.get(&p.key).map(|p| &p.trees);
+                    all.push(extras::cast(gl, trees.into_iter()));
+                }
+                far.end();
+                self.around.far = Some(far.is_painted(camera.eye, &casting, middle));
+            }
+        }
         for (triangles, draws) in all {
             self.triangles += triangles;
             self.draws += draws;
@@ -506,7 +562,7 @@ impl GlPainter {
         seen: Vec<Square>,
         camera: &Camera,
         light: &Light,
-        may_make: &mut usize,
+        making: &mut Making,
     ) -> Result<(), JsValue> {
         self.look(&self.things, camera, light, street);
         let gl = &self.gl;
@@ -523,7 +579,7 @@ impl GlPainter {
         }
         for s in seen {
             let waits = !Scene::small(s) && !(self.first && scene.away(s, camera) < AT_ONCE);
-            let Some(piece) = made(gl, pieces, scene, s, waits, may_make)? else {
+            let Some(piece) = made(gl, pieces, scene, s, waits, making)? else {
                 continue;
             };
             piece.draw(gl);
@@ -540,6 +596,7 @@ impl GlPainter {
         towns: &[[f32; 4]],
         camera: &Camera,
         light: &Light,
+        spare: &mut Spare,
     ) -> Result<(), JsValue> {
         let gl = &self.gl;
         let around = land.around;
@@ -550,15 +607,19 @@ impl GlPainter {
             }
             there
         });
-        let mut may_lay = if self.first { usize::MAX } else { LAID_A_FRAME };
+        let (first, mut laid) = (self.first, 0);
+        let mut may_lay = || {
+            let may = first || spare.allows(laid, LAID_A_FRAME);
+            laid += usize::from(may);
+            may
+        };
         let seen = land.in_sight(camera);
         for p in &seen {
             let Some(piece) = around.piece(p.key) else {
                 continue;
             };
             match self.patches.entry(p.key) {
-                Entry::Vacant(place) if may_lay > 0 => {
-                    may_lay -= 1;
+                Entry::Vacant(place) if may_lay() => {
                     let kinds: Vec<u8> = piece.kinds.iter().map(|k| *k as u8).collect();
                     place.insert(Patch {
                         ground: (p.step, Piece::land(gl, piece, p.step)?),
@@ -566,13 +627,31 @@ impl GlPainter {
                         kinds: raster(gl, KINDS, KINDS, &kinds)?,
                     });
                 }
-                Entry::Occupied(mut patch) if patch.get().ground.0 != p.step && may_lay > 0 => {
-                    may_lay -= 1;
+                Entry::Occupied(mut patch) if patch.get().ground.0 != p.step && may_lay() => {
                     let ground = (p.step, Piece::land(gl, piece, p.step)?);
                     let old = std::mem::replace(&mut patch.get_mut().ground, ground);
                     old.1.delete(gl);
                 }
                 _ => {}
+            }
+        }
+        self.tiles.retain(|key, tile| {
+            let there = land.distance.is_some_and(|d| d.tile(*key).is_some());
+            if !there {
+                forget_tile(gl, tile);
+            }
+            there
+        });
+        let far = land.afar(camera);
+        for t in &far {
+            if let (Entry::Vacant(place), Some(tile)) = (
+                self.tiles.entry(t.which),
+                land.distance.and_then(|d| d.tile(t.which)),
+            ) && may_lay()
+            {
+                let kinds: Vec<u8> = tile.kinds.iter().map(|k| *k as u8).collect();
+                let kinds = raster(gl, GROUND, GROUND, &kinds)?;
+                place.insert((Piece::relief(gl, &afar(tile))?, kinds));
             }
         }
         self.look(&self.land, camera, light, true);
@@ -602,6 +681,28 @@ impl GlPainter {
             self.triangles += patch.ground.1.count as usize / 3;
             self.draws += 1;
         }
+        // What is farther away lies under what is nearer, and leaves out the parts of it that are there in a finer way.
+        for t in &far {
+            let Some((ground, kinds)) = self.tiles.get(&t.which) else {
+                continue;
+            };
+            let finer = parts(t.which).filter(|(_, (wide, key))| match wide {
+                1 => self.patches.contains_key(key) && land.has_its_place(*key, camera),
+                _ => self.tiles.contains_key(&(*wide, *key)),
+            });
+            let finer = finer.fold(0u32, |all, (n, _)| all | 1 << n);
+            if finer == u32::from(u16::MAX) {
+                continue;
+            }
+            let [x, y, z] = camera.from(t.at).eye;
+            gl.uniform3f(at.get("eye"), x, y, z);
+            let cell = f64::from(t.which.0) * PIECE / GROUND as f64;
+            gl.uniform4f(at.get("field"), 0.0, 0.0, cell as f32, finer as f32);
+            gl.bind_texture(Gl::TEXTURE_2D, Some(kinds));
+            ground.draw(gl);
+            self.triangles += ground.count as usize / 3;
+            self.draws += 1;
+        }
         self.look(&self.things, camera, light, true);
         gl.uniform2f(self.things.at.get("lamps"), light.lamps, light.wet);
         for p in &seen {
@@ -617,10 +718,16 @@ impl GlPainter {
         Ok(())
     }
 
-    /// How many squares are on the graphics card, and pieces of land.
+    /// How many squares are on the graphics card, and pieces and wide tiles of land.
     pub fn kept(&self) -> usize {
-        self.towns.iter().map(|t| t.pieces.len()).sum::<usize>() + self.patches.len()
+        let squares = self.towns.iter().map(|t| t.pieces.len()).sum::<usize>();
+        squares + self.patches.len() + self.tiles.len()
     }
+}
+
+fn forget_tile(gl: &Gl, (ground, kinds): &(Piece, WebGlTexture)) {
+    ground.delete(gl);
+    gl.delete_texture(Some(kinds));
 }
 
 impl Patch {
@@ -658,6 +765,8 @@ fn programs(gl: &Gl, extras: &Extras) -> Result<[Program; 3], JsValue> {
         gl.use_program(Some(&program.program));
         gl.uniform1i(program.at.get(name), at);
         gl.uniform1i(program.at.get("shadows"), extras::SHADOWS_AT as i32);
+        let far = program.at.get("far_shadows");
+        gl.uniform1i(far, extras::FAR_SHADOWS_AT as i32);
         let [r, g, b] = palette::rgb(palette::LAMPLIGHT);
         for name in ["lamplight", "lamp_colour"] {
             gl.uniform3f(program.at.get(name), r, g, b);
@@ -673,14 +782,14 @@ fn made<'a>(
     scene: &Scene,
     square: Square,
     waits: bool,
-    may_make: &mut usize,
+    making: &mut Making,
 ) -> Result<Option<&'a Piece>, JsValue> {
     Ok(match pieces.entry(square) {
         Entry::Occupied(p) => Some(p.into_mut()),
-        Entry::Vacant(_) if waits && *may_make == 0 => None,
+        Entry::Vacant(_) if waits && !making.spare.allows(making.made, MADE_A_FRAME) => None,
         Entry::Vacant(place) => {
             if waits {
-                *may_make -= 1;
+                making.made += 1;
             }
             Some(place.insert(Piece::new(gl, &scene.mesh(square))?))
         }

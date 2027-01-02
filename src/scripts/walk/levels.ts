@@ -1,9 +1,9 @@
-// How much work the walk's picture is: what somebody can choose, the three levels, and the first guess of which one a
+// How much work the walk's picture is: what somebody can choose, the four levels, and the first guess of which one a
 // device can do. It knows nothing of a page, so tools/graphics-test.ts can call it. What every choice costs, and where the
-// limits come from: docs/decisions/27-three-levels-and-a-watch.md.
+// limits come from: docs/decisions/27-three-levels-and-a-watch.md, and docs/decisions/29-ultra.md for the highest.
 
-export type Level = 'low' | 'medium' | 'high';
-export const ORDER: Level[] = ['low', 'medium', 'high'];
+export type Level = 'low' | 'medium' | 'high' | 'ultra';
+export const ORDER: Level[] = ['low', 'medium', 'high', 'ultra'];
 
 /** What a level sets. */
 export interface Reach {
@@ -17,30 +17,36 @@ export interface Reach {
   smooth: number;
 }
 
-/** Medium is how the walk was before there were levels. */
+/** Medium is how the walk was before there were levels. Ultra shows the mountains ten kilometres away: farther out than 2520
+ * metres the land comes in wide tiles, without trees and roads, which would be smaller than a dot there. */
 export const LEVELS: Record<Level, Reach> = {
   low: { sight: 630, people: 80, detail: 0.5, smooth: 2 },
   medium: { sight: 1260, people: 160, detail: 1, smooth: 8 },
   high: { sight: 1890, people: 240, detail: 2, smooth: 8 },
+  ultra: { sight: 10080, people: 400, detail: 4, smooth: 16 },
 };
 
 /** What the lists offer. */
 export const CHOICES = {
-  sight: [420, 630, 840, 1260, 1890, 2520],
-  people: [80, 160, 240, 320],
-  detail: [0.5, 1, 2],
-  smooth: [2, 8],
+  sight: [420, 630, 840, 1260, 1890, 2520, 5040, 10080],
+  people: [80, 160, 240, 320, 400],
+  detail: [0.5, 1, 2, 4],
+  smooth: [2, 8, 16],
   lines: [150, 200, 300, 400, 600, 800],
   limit: [0, 30, 60],
 } as const;
 
-/** What makes the picture finer, in the order of `Extras` in the engine's look crate. Everybody has all of them, unless their
- * device is too slow or they turn some off. */
-export const EXTRAS = ['shadows', 'corners', 'water', 'lamps', 'glow'] as const;
+/** What makes the picture finer, in the order of `Extras` in the engine's look crate. Everybody has all of them but
+ * the last, unless their device is too slow or they turn some off. The last one makes shadows and the light of lamps finer, and
+ * shows them farther away: it comes with ultra. */
+export const EXTRAS = ['shadows', 'corners', 'water', 'lamps', 'glow', 'farther'] as const;
 export type Extra = (typeof EXTRAS)[number];
 
 /** The same as the engine takes it: one bit for each. */
 export const bits = (extras: readonly Extra[]): number => extras.reduce((all, e) => all | (1 << EXTRAS.indexOf(e)), 0);
+
+/** The ones of everybody whose device can do them. */
+export const USUAL: readonly Extra[] = EXTRAS.slice(0, 5);
 
 /** The ones that take little time. */
 export const LIGHT: readonly Extra[] = ['corners', 'water', 'glow'];
@@ -51,11 +57,15 @@ export const STEPS = {
   lowest: { level: 'low', extras: [], says: 'low without extras' },
   low: { level: 'low', extras: LIGHT, says: 'low with the light extras' },
   middle: { level: 'medium', extras: LIGHT, says: 'medium with the light extras' },
-  medium: { level: 'medium', extras: EXTRAS, says: 'medium' },
-  high: { level: 'high', extras: EXTRAS, says: 'high' },
+  medium: { level: 'medium', extras: USUAL, says: 'medium' },
+  high: { level: 'high', extras: USUAL, says: 'high' },
+  ultra: { level: 'ultra', extras: EXTRAS, says: 'ultra' },
 } as const satisfies Record<string, { level: Level; extras: readonly Extra[]; says: string }>;
 export type Step = keyof typeof STEPS;
 export const LADDER = Object.keys(STEPS) as Step[];
+
+/** The steps of a device: only a strong one ever gets to ultra by itself, and who picked their extras only changes levels. */
+export const ladder = (strong: boolean, picked: boolean): readonly Step[] => (picked ? ORDER : LADDER).filter((s) => strong || s !== 'ultra');
 
 /** The extras of somebody who chose a level and no extras. */
 export const extrasOf = (level: Level | 'own'): readonly Extra[] => STEPS[level === 'own' ? 'medium' : level].extras;
@@ -111,8 +121,18 @@ const SLOW = /mali-(4\d\d|t\d+|g31|g51|g52|g57)\b|adreno(?: \(tm\))? ([1-5]\d\d|
 /** Cards for games, and those of the best phones since about 2022. */
 const FAST = /apple m\d|immortalis|mali-g(7[1-9]\d|9\d\d)|adreno(?: \(tm\))? (7[3-9]\d|8\d\d)\b|xclipse 9\d\d|rtx|gtx 1[06]\d0|radeon(?:\(tm\))? (?:rx|pro)|\barc\b/i;
 
-/** Which level to begin with, and why. What the walk then measures counts for more. */
-export function guess({ card, memory, cores }: Device): { level: Level; why: string } {
+/** The ones with a lot to spare: of a computer, since about 2020. No phone and no tablet has a name like these, and neither has
+ * an iPad, whose browser only says `Apple GPU`. */
+const STRONG = /geforce rtx (?:30[6-9]0|[45]0[5-9]0)\b|radeon(?:\(tm\)| \(tm\))? rx (?:6[7-9]\d0|7\d00|90\d0)|apple m(?:[12] (?:pro|max|ultra)|[3-9]|\d\d)|\barc(?:\(tm\)| \(tm\))? (?:a7[57]0|b5[78]0)\b/i;
+
+/** Which level to begin with, and why, and whether the walk may try ultra later. What it then measures counts for more. */
+export function guess(device: Device): { level: Level; why: string; strong: boolean } {
+  const { card = '', memory, cores } = device;
+  const { level, why } = first(device);
+  return { level, why, strong: level === 'high' && STRONG.test(card) && (memory ?? 8) >= 8 && (cores ?? 8) >= 8 };
+}
+
+function first({ card, memory, cores }: Device): { level: Level; why: string } {
   if (card === undefined) return { level: 'low', why: 'no graphics card' };
   // `ANGLE (Qualcomm, Adreno (TM) 740, OpenGL ES 3.2)` and `Adreno (TM) 740, or similar` are about the same card.
   const name = /^ANGLE \((?:[^,]*, )?(.*?)(?: Direct3D.*| \(0x.*|, .*)?\)$/.exec(card)?.[1] ?? card;

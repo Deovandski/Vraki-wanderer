@@ -296,11 +296,17 @@ impl Scene {
             (camera.eye[0] / SQUARE).floor() as i32,
             (camera.eye[2] / SQUARE).floor() as i32,
         );
-        let mut seen: Vec<(i32, Square)> = (cz - reach..=cz + reach)
-            .flat_map(|j| (cx - reach..=cx + reach).map(move |i| (i, j)))
-            .filter(|s| self.squares.contains_key(s))
+        // Whoever sees farther than the town is wide goes through its squares, and not through those around it.
+        let mut seen: Vec<(i32, Square)> = (self.squares)
+            .range((cx - reach, i32::MIN)..=(cx + reach, i32::MAX))
+            .map(|(s, _)| *s)
+            .filter(|(_, j)| (cz - reach..=cz + reach).contains(j))
             .filter(|(i, j)| {
                 let middle = |n: i32| (n as f32 + 0.5) * SQUARE;
+                // The quickest question first: a city has thousands of squares.
+                if !camera.sees(middle(*i), middle(*j), REACH) {
+                    return false;
+                }
                 let here = [camera.eye[0], camera.eye[2]];
                 // No square has things from two parts of a town in it, so its first one speaks for all.
                 let first = self.squares[&(*i, *j)].first();
@@ -309,9 +315,7 @@ impl Scene {
                     let t = &self.town.things[*n as usize];
                     [t.x, t.z]
                 });
-                self.town.plan.in_reach(here, at)
-                    && !self.town.hides(here, mid, SQUARE / 2.0)
-                    && camera.sees(middle(*i), middle(*j), REACH)
+                self.town.plan.in_reach(here, at) && !self.town.hides(here, mid, SQUARE / 2.0)
             })
             .map(|s| ((s.0 - cx).pow(2) + (s.1 - cz).pow(2), s))
             .collect();
@@ -321,9 +325,9 @@ impl Scene {
             let away = (t.x - here[0]).hypot(t.z - here[1]);
             let reach = t.w.hypot(t.d) / 2.0;
             let sees = away < camera.far + reach
+                && camera.sees(t.x, t.z, reach)
                 && self.town.plan.in_reach(here, [t.x, t.z])
-                && !self.town.hides(here, [t.x, t.z], reach)
-                && camera.sees(t.x, t.z, reach);
+                && !self.town.hides(here, [t.x, t.z], reach);
             if sees {
                 let light = away > LIGHT_FROM * self.detail
                     && self.shape(t).is_some_and(|s| s.light.is_some());
@@ -337,9 +341,9 @@ impl Scene {
             let t = &self.town.things[things[0] as usize];
             const REACH: f32 = SQUARE * 0.71 + 2.0;
             let sees = (mid[0] - here[0]).hypot(mid[1] - here[1]) < camera.far + REACH
+                && camera.sees(mid[0], mid[1], REACH)
                 && self.town.plan.in_reach(here, [t.x, t.z])
-                && !self.town.hides(here, mid, SQUARE / 2.0)
-                && camera.sees(mid[0], mid[1], REACH);
+                && !self.town.hides(here, mid, SQUARE / 2.0);
             if !sees {
                 continue;
             }

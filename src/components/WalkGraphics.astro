@@ -8,6 +8,7 @@ const extras: { is: Extra; says: string }[] = [
   { is: 'water', says: 'Moving water with the sky in it' },
   { is: 'lamps', says: 'Lamps light the street at night' },
   { is: 'glow', says: 'A glow around lamps and the sun' },
+  { is: 'farther', says: 'Finer shadows and lamp light, farther away too' },
 ];
 const metres = (list: readonly number[]) => list.map((v) => ({ value: v, says: `${v} m` }));
 ---
@@ -19,13 +20,16 @@ const metres = (list: readonly number[]) => list.map((v) => ({ value: v, says: `
       <option value="low">Low</option>
       <option value="medium">Medium</option>
       <option value="high">High</option>
+      <option value="ultra">Ultra</option>
       <option value="own">My own</option>
     </select>
   </label>
   <p class="walk-note" data-found="low" hidden>For this device the walk picked low.</p>
   <p class="walk-note" data-found="medium" hidden>For this device the walk picked medium.</p>
   <p class="walk-note" data-found="high" hidden>For this device the walk picked high.</p>
+  <p class="walk-note" data-found="ultra" hidden>For this device the walk picked Ultra.</p>
   <p class="walk-note" data-walk="graphics-says" translate="no" lang="en" dir="ltr"></p>
+  <p class="walk-note">Ultra is for strong graphics cards: it shows mountains up to 10 km away.</p>
   <label>Drawing distance
     <select name="sight" translate="no">{metres(CHOICES.sight).map((o) => <option value={o.value}>{o.says}</option>)}</select>
   </label>
@@ -33,10 +37,10 @@ const metres = (list: readonly number[]) => list.map((v) => ({ value: v, says: `
     <select name="people" translate="no">{metres(CHOICES.people).map((o) => <option value={o.value}>{o.says}</option>)}</select>
   </label>
   <label>Detail of things far away
-    <select name="detail"><option value="0.5">Less</option><option value="1">Normal</option><option value="2">More</option></select>
+    <select name="detail"><option value="0.5">Less</option><option value="1">Normal</option><option value="2">More</option><option value="4">Most</option></select>
   </label>
   <label>Smoothing of what is far away
-    <select name="smooth"><option value="2">Less</option><option value="8">Normal</option></select>
+    <select name="smooth"><option value="2">Less</option><option value="8">Normal</option><option value="16">More</option></select>
   </label>
   <p class="walk-note">A level sets the four lists above. Fog, rain and snow still shorten how far you see.</p>
   <label>Resolution, in lines

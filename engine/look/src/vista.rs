@@ -4,7 +4,7 @@
 //! ground has (`Soft::ground` and `web/src/shaders/pattern.glsl`), so nobody sees where a town ends.
 
 use crate::{Camera, Mesh, Scene};
-use land::{Around, GRID, Land, PIECE, Piece, Seat};
+use land::{Around, CORNERS, Distance, GRID, Land, PIECE, PIECES_TO, Piece, Seat, Tile, Wide};
 
 /// A corner of the ground of a piece: east, up and south of the piece's north west corner, and the light on it.
 pub type Corner = [f32; 4];
@@ -30,6 +30,19 @@ pub struct Vista<'a> {
     pub around: &'a Around,
     /// The town that one is at. All metres of a picture are counted from it.
     pub seat: &'a Seat,
+    /// The land farther away than any piece. Nothing for somebody who doesn't see that far.
+    pub distance: Option<&'a Distance>,
+    /// How much farther than usual a piece keeps all of its triangles, at least 1.
+    pub finer: f32,
+}
+
+/// A wide tile in sight.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Afar {
+    /// Which one.
+    pub which: Wide,
+    /// Where its north west corner is, in the metres of the town that one is at.
+    pub at: [f32; 3],
 }
 
 /// What one sees of the world besides the town that one is at.
@@ -66,7 +79,12 @@ impl<'a> Beyond<'a> {
             Some((scene, [off[0] as f32, up as f32, off[1] as f32]))
         });
         Beyond {
-            land: Some(Vista { around, seat }),
+            land: Some(Vista {
+                around,
+                seat,
+                distance: None,
+                finer: 1.0,
+            }),
             other,
         }
     }
@@ -83,9 +101,9 @@ impl Vista<'_> {
                 let at = [own[0] as f32, -self.seat.level as f32, own[1] as f32];
                 let middle = [at[0] + HALF, at[2] + HALF];
                 let away = (middle[0] - eye[0]).hypot(middle[1] - eye[1]);
-                let sees =
-                    away < camera.far + HALF * 1.5 && camera.sees(middle[0], middle[1], HALF * 1.5);
-                let step = match away {
+                let sees = away < Self::pieces_to(camera) + HALF * 1.5
+                    && camera.sees(middle[0], middle[1], HALF * 1.5);
+                let step = match away / self.finer {
                     _ if flat(p) => GRID as u8,
                     v if v < 380.0 => 1,
                     v if v < 800.0 => 2,
@@ -94,6 +112,40 @@ impl Vista<'_> {
                 };
                 let key = p.key;
                 sees.then_some((away, Patch { key, step, at }))
+            })
+            .collect();
+        seen.sort_by(|a, b| a.0.total_cmp(&b.0));
+        seen.into_iter().map(|s| s.1).collect()
+    }
+
+    /// How far away one sees pieces, and tiles beyond.
+    fn pieces_to(camera: &Camera) -> f32 {
+        camera.far.min(PIECES_TO as f32)
+    }
+
+    /// Is a piece among those that one sees here if one looks its way? Where it is, a tile leaves it its place.
+    pub fn has_its_place(&self, key: Key, camera: &Camera) -> bool {
+        const HALF: f32 = PIECE as f32 / 2.0;
+        let own = self
+            .seat
+            .own([key.0, key.1].map(|n| (f64::from(n) + 0.5) * PIECE));
+        let off = (own[0] as f32 - camera.eye[0]).hypot(own[1] as f32 - camera.eye[2]);
+        off < Self::pieces_to(camera) + HALF * 1.5
+    }
+
+    /// The tiles that the eye could see, near ones first.
+    pub fn afar(&self, camera: &Camera) -> Vec<Afar> {
+        let mut seen: Vec<(f32, Afar)> = (self.distance.iter())
+            .flat_map(|d| d.tiles())
+            .filter_map(|t| {
+                let half = t.wide as f32 * PIECE as f32 / 2.0;
+                let own = self.seat.own(t.corner());
+                let at = [own[0] as f32, -self.seat.level as f32, own[1] as f32];
+                let middle = [at[0] + half, at[2] + half];
+                let away = (middle[0] - camera.eye[0]).hypot(middle[1] - camera.eye[2]);
+                let which = (t.wide, t.key);
+                (camera.sees(middle[0], middle[1], half * 1.5))
+                    .then_some((away, Afar { which, at }))
             })
             .collect();
         seen.sort_by(|a, b| a.0.total_cmp(&b.0));
@@ -110,10 +162,29 @@ fn flat(p: &Piece) -> bool {
 /// piece with other steps.
 pub fn relief(piece: &Piece, step: u8) -> Vec<Corner> {
     let step = usize::from(step).clamp(1, GRID);
-    let n = GRID / step;
-    let long = PIECE as f32 / n as f32;
+    let deep = 3.0 * step as f32;
+    let border = (step < GRID).then_some(deep);
+    triangles(&piece.heights, GRID, step, PIECE as f32, border)
+}
+
+/// The ground of a tile, in the same way.
+pub fn afar(tile: &Tile) -> Vec<Corner> {
+    let wide = tile.wide as f32 * PIECE as f32;
+    triangles(&tile.heights, CORNERS, 1, wide, Some(wide / 60.0))
+}
+
+/// The triangles of a square with so many parts on each side, `step` of them in one, and how deep its border hangs down.
+fn triangles(
+    heights: &[f32],
+    grid: usize,
+    step: usize,
+    wide: f32,
+    border: Option<f32>,
+) -> Vec<Corner> {
+    let n = grid / step;
+    let long = wide / n as f32;
     let at = |i: usize, j: usize| {
-        let high = piece.heights[j * step * (GRID + 1) + i * step];
+        let high = heights[j * step * (grid + 1) + i * step];
         [i as f32 * long, high, j as f32 * long]
     };
     let mut corners = Vec::with_capacity(n * n * 6 + n * 24);
@@ -131,8 +202,7 @@ pub fn relief(piece: &Piece, step: u8) -> Vec<Corner> {
             triangle([b, d, c], light);
         }
     }
-    let deep = 3.0 * step as f32;
-    if step < GRID {
+    if let Some(deep) = border {
         for k in 0..n {
             for (a, b) in [
                 (at(k, 0), at(k + 1, 0)),

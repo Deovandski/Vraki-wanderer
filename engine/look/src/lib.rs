@@ -70,7 +70,7 @@ pub use seasons::Dress;
 pub use sights::Stuff;
 pub use sizes::{Cover, SIZES, TAPS, sizes};
 pub use textures::{GLOWS, HALO, LAYERS, Layer, RAINLIT, TEXELS, textures};
-pub use vista::{Beyond, Corner, Key, Patch, Vista, growth, relief};
+pub use vista::{Afar, Beyond, Corner, Key, Patch, Vista, afar, growth, relief};
 pub use ways::read_beside_the_road;
 
 /// How many lines high a picture is, unless somebody wants another ([`Quality`]). The page enlarges it with hard pixels.

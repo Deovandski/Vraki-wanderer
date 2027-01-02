@@ -18,10 +18,13 @@ pub struct Extras {
     pub lamps: bool,
     /// What shines has a glow around it.
     pub glow: bool,
+    /// Shadows and the light of lamps are finer, and there are some far away too.
+    pub farther: bool,
 }
 
 impl Extras {
-    /// From one bit each, in the order of the fields. The page has the same order in `src/scripts/walk/levels.ts`.
+    /// From one bit each, in the order of the fields. The page has the same order in `src/scripts/walk/levels.ts`. The last
+    /// of them is nothing without the shadows or the lamps.
     pub fn of(bits: u32) -> Extras {
         let on = |n: u32| bits >> n & 1 == 1;
         Extras {
@@ -30,6 +33,7 @@ impl Extras {
             water: on(2),
             lamps: on(3),
             glow: on(4),
+            farther: on(5) && (on(0) || on(3)),
         }
     }
 
@@ -92,22 +96,26 @@ pub type Lit = [f32; 4];
 
 /// How far the light of a lamp reaches, in metres.
 pub const LAMP_REACHES: f32 = 9.0;
-/// The most lamps that light a picture, the nearest ones.
-pub const LAMPS: usize = 16;
-/// From how far away one sees the light around a lamp.
-const LAMPS_FROM: f32 = 90.0;
+/// The most lamps that light a picture, the nearest ones: usually, and with [`Extras::farther`].
+pub const LAMPS: [usize; 2] = [16, 48];
+/// From how far away one sees the light around a lamp, in metres.
+const LAMPS_FROM: [f32; 2] = [90.0, 260.0];
 
 impl Scene {
     /// The lamps that light what the eye sees. The last ones of them fade out, so that none goes on all of a sudden.
-    pub fn lamps(&self, camera: &Camera) -> Vec<Lit> {
+    pub fn lamps(&self, camera: &Camera, farther: bool) -> Vec<Lit> {
+        let (most, from) = (
+            LAMPS[usize::from(farther)],
+            LAMPS_FROM[usize::from(farther)],
+        );
         let [x, y, z] = camera.eye;
         let mut near: Vec<(f32, [f32; 3])> = (self.glowing.iter())
             .map(|at| ((at[0] - x).hypot(at[2] - z), *at))
-            .filter(|(away, at)| *away < LAMPS_FROM && camera.sees(at[0], at[2], LAMP_REACHES))
+            .filter(|(away, at)| *away < from && camera.sees(at[0], at[2], LAMP_REACHES))
             .collect();
         near.sort_by(|a, b| a.0.total_cmp(&b.0));
-        let end = near.get(LAMPS).map_or(LAMPS_FROM, |n| n.0);
-        near.truncate(LAMPS);
+        let end = near.get(most).map_or(from, |n| n.0);
+        near.truncate(most);
         near.iter()
             .map(|(away, at)| {
                 let gives = ((end - away) / 10.0).clamp(0.0, 1.0);
@@ -168,6 +176,8 @@ mod tests {
             all.map(|e| e.afterwards()),
             [false, true, false, false, true]
         );
+        assert!(Extras::of(33).farther && Extras::of(40).farther);
+        assert_eq!(Extras::of(32), Extras::default());
     }
 
     #[test]

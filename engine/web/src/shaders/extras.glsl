@@ -7,12 +7,31 @@ uniform highp sampler2DShadow shadows;
 // up of the eye, and how dark a shadow is.
 uniform vec4 casting[3];
 
+#ifdef FAR_SHADOWS_REACH
+// The same of what is farther away. Toward the sun it has its own middle, since it may be from a moment ago.
+uniform highp sampler2DShadow far_shadows;
+uniform vec4 far_casting[3];
+
+float in_far_shadow(vec3 off) {
+  vec3 p = vec3(dot(off, far_casting[0].xyz), dot(off, far_casting[1].xyz), dot(off, far_casting[2].xyz));
+  p -= vec3(far_casting[0].w, far_casting[1].w, far_casting[2].w);
+  float edge = max(abs(p.x), abs(p.y)) / FAR_SHADOWS_REACH;
+  if (edge >= 1.0 || far_casting[2].xyz == vec3(0.0)) return 0.0;
+  // Its dots are larger, so a skin is farther from its own shadow.
+  float deep = 0.5 - 0.5 * (p.z + 0.35) / FAR_SHADOWS_DEEP;
+  return (1.0 - texture(far_shadows, vec3(p.xy / FAR_SHADOWS_REACH * 0.5 + 0.5, deep))) * (1.0 - smoothstep(0.8, 1.0, edge));
+}
+#else
+float in_far_shadow(vec3 off) { return 0.0; }
+#endif
+
 float in_shadow(vec3 off) {
   vec2 p = vec2(dot(off, casting[0].xyz) - casting[0].w, dot(off, casting[1].xyz) - casting[1].w) / SHADOWS_REACH;
   float edge = max(abs(p.x), abs(p.y));
-  if (edge >= 1.0) return 0.0;
+  if (edge >= 1.0) return in_far_shadow(off);
   float deep = 0.5 - 0.5 * dot(off, casting[2].xyz) / SHADOWS_DEEP;
-  return (1.0 - texture(shadows, vec3(p * 0.5 + 0.5, deep))) * (1.0 - smoothstep(0.8, 1.0, edge));
+  float near = 1.0 - texture(shadows, vec3(p * 0.5 + 0.5, deep)), goes = smoothstep(0.8, 1.0, edge);
+  return goes == 0.0 ? near : mix(near, in_far_shadow(off), goes);
 }
 #endif
 

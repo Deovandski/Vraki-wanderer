@@ -20,7 +20,7 @@ Since 2026-12-29 that door leads out, to the front of the mountain in the desert
 
 ## Since 2027-01-01 the desert goes on into the land
 
-At first one was stopped about 120 metres from the door, on foot and in the air, with nothing there to see. Now only the desert before the mountain is the town's open ground (`Site::front`), and the land begins at its edge. The mountain over the cavern is the land's too (`land/src/front.rs`): it begins under the front that the town has, lies over every house and the roof of the cavern, and comes down on the other three sides. So one walks and flies out on every side, also over the mountain, and comes back in by the two holes. Whoever comes by a road walks up to the door, and isn't put inside any more.
+At first one was stopped about 120 metres from the door, on foot and in the air, with nothing there to see. Now only the desert before the mountain is the town's open ground (`Site::front`), and the land begins at its edge. The mountain over the cavern is the land's too (`land/src/mountain.rs`): it begins under the front that the town has, lies over every house and the roof of the cavern, and comes down on the other three sides. So one walks and flies out on every side, also over the mountain, and comes back in by the two holes. Whoever comes by a road walks up to the door, and isn't put inside any more.
 
 Inside it is as before. Whether one is in the cavern or over it goes by where one came from, `Town::out`, as in Gandew's halls.
 

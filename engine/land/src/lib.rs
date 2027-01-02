@@ -14,9 +14,9 @@
 mod around;
 mod course;
 mod crags;
-mod front;
 mod grades;
 mod journeys;
+mod mountain;
 mod piece;
 mod relief;
 mod rivers;
@@ -28,9 +28,9 @@ mod trips;
 mod ways;
 
 pub use around::Around;
-pub use front::Front;
 pub use grades::Laid;
 pub use journeys::Journey;
+pub use mountain::Front;
 pub use piece::{GRID, KINDS, PIECE, Piece};
 pub use rivers::River;
 pub use site::{Edge, Gate, Seat, Site};

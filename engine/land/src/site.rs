@@ -3,7 +3,7 @@
 //! Towns are as large as the Atlas measured them, and the land between them is smaller than its map says. Most have room
 //! enough. Those few that would lie on each other move apart, which is this engine's own rule.
 
-use crate::front::Front;
+use crate::mountain::Front;
 use crate::relief::{High, Relief, ease};
 use crate::steps::{self, Tier};
 use crate::{SCALE, Spot};

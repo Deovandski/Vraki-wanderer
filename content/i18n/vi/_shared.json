@@ -15,6 +15,10 @@
   "en": "Share this page",
   "t": "Chia sẻ trang này"
  },
+ "02651364264a": {
+  "en": "Drawing distance<select name=\"sight\" translate=\"no\"><option value=\"420\">420 m</option><option value=\"630\">630 m</option><option value=\"840\">840 m</option><option value=\"1260\">1260 m</option><option value=\"1890\">1890 m</option><option value=\"2520\">2520 m</option><option value=\"5040\">5040 m</option><option value=\"10080\">10080 m</option></select>",
+  "t": "Khoảng cách vẽ<select name=\"sight\" translate=\"no\"><option value=\"420\">420 m</option><option value=\"630\">630 m</option><option value=\"840\">840 m</option><option value=\"1260\">1260 m</option><option value=\"1890\">1890 m</option><option value=\"2520\">2520 m</option><option value=\"5040\">5040 m</option><option value=\"10080\">10080 m</option></select>"
+ },
  "02a7917f9a9b": {
   "en": "Sound <kbd class=\"with-keys\">L</kbd>",
   "t": "Âm thanh <kbd class=\"with-keys\">L</kbd>"
@@ -34,10 +38,6 @@
  "049901e0b612": {
   "en": "vengeful",
   "t": "thù dai"
- },
- "0547300ec7cb": {
-  "en": "Drawing distance<select name=\"sight\" translate=\"no\"><option value=\"420\">420 m</option><option value=\"630\">630 m</option><option value=\"840\">840 m</option><option value=\"1260\">1260 m</option><option value=\"1890\">1890 m</option><option value=\"2520\">2520 m</option></select>",
-  "t": "Khoảng cách vẽ<select name=\"sight\" translate=\"no\"><option value=\"420\">420 m</option><option value=\"630\">630 m</option><option value=\"840\">840 m</option><option value=\"1260\">1260 m</option><option value=\"1890\">1890 m</option><option value=\"2520\">2520 m</option></select>"
  },
  "055b9a4cd714": {
   "en": "humble",
@@ -231,10 +231,6 @@
   "en": "hardworking",
   "t": "chăm chỉ"
  },
- "226c6e1d012a": {
-  "en": "Level<select name=\"level\"><option value=\"auto\">Automatic</option><option value=\"low\">Low</option><option value=\"medium\">Medium</option><option value=\"high\">High</option><option value=\"own\">My own</option></select>",
-  "t": "Mức<select name=\"level\"><option value=\"auto\">Tự động</option><option value=\"low\">Thấp</option><option value=\"medium\">Trung bình</option><option value=\"high\">Cao</option><option value=\"own\">Tự chọn</option></select>"
- },
  "22fb76e46f64": {
   "en": "Travel",
   "t": "Đi xa"
@@ -427,10 +423,6 @@
   "en": "They need a graphics card that this browser can use.",
   "t": "Chúng cần một card đồ họa mà trình duyệt này dùng được."
  },
- "4ffd7dabf417": {
-  "en": "Detail of things far away<select name=\"detail\"><option value=\"0.5\">Less</option><option value=\"1\">Normal</option><option value=\"2\">More</option></select>",
-  "t": "Chi tiết của những thứ ở xa<select name=\"detail\"><option value=\"0.5\">Ít hơn</option><option value=\"1\">Bình thường</option><option value=\"2\">Nhiều hơn</option></select>"
- },
  "50b918557025": {
   "en": "Embassy",
   "t": "Đại sứ quán"
@@ -574,6 +566,10 @@
  "68ad5b4ed0bd": {
   "en": "loyal",
   "t": "trung thành"
+ },
+ "68cb6078f90e": {
+  "en": "Ultra is for strong graphics cards: it shows mountains up to 10 km away.",
+  "t": "Mức siêu cao dành cho card đồ họa mạnh: thấy được núi ở xa đến 10 km."
  },
  "68e2f22fd3a9": {
   "en": "Tech Specs",
@@ -971,6 +967,10 @@
   "en": "clever",
   "t": "thông minh"
  },
+ "a3262dd97091": {
+  "en": "Detail of things far away<select name=\"detail\"><option value=\"0.5\">Less</option><option value=\"1\">Normal</option><option value=\"2\">More</option><option value=\"4\">Most</option></select>",
+  "t": "Chi tiết của những thứ ở xa<select name=\"detail\"><option value=\"0.5\">Ít hơn</option><option value=\"1\">Bình thường</option><option value=\"2\">Nhiều hơn</option><option value=\"4\">Nhiều nhất</option></select>"
+ },
  "a32b206dcfe6": {
   "en": "The signs in the walk are written in the Vraki typeface, © 2024 Deovandski Skibinski Junior.",
   "t": "Các tấm biển trong chuyến dạo bộ được viết bằng kiểu chữ Vraki, © 2024 Deovandski Skibinski Junior."
@@ -978,6 +978,10 @@
  "a3ae0cc20090": {
   "en": "Half-Cruros",
   "t": "Half-Cruros"
+ },
+ "a3cf665bf973": {
+  "en": "Smoothing of what is far away<select name=\"smooth\"><option value=\"2\">Less</option><option value=\"8\">Normal</option><option value=\"16\">More</option></select>",
+  "t": "Làm mịn những gì ở xa<select name=\"smooth\"><option value=\"2\">Ít hơn</option><option value=\"8\">Bình thường</option><option value=\"16\">Nhiều hơn</option></select>"
  },
  "a3e9d1b2e1bb": {
   "en": "Quarryman",
@@ -1091,10 +1095,6 @@
   "en": "Inn",
   "t": "Quán trọ"
  },
- "b13fada718f9": {
-  "en": "People and animals<select name=\"people\" translate=\"no\"><option value=\"80\">80 m</option><option value=\"160\">160 m</option><option value=\"240\">240 m</option><option value=\"320\">320 m</option></select>",
-  "t": "Người và động vật<select name=\"people\" translate=\"no\"><option value=\"80\">80 m</option><option value=\"160\">160 m</option><option value=\"240\">240 m</option><option value=\"320\">320 m</option></select>"
- },
  "b1b0b8de8a62": {
   "en": "patient",
   "t": "kiên nhẫn"
@@ -1158,6 +1158,10 @@
  "b9b7a907a7da": {
   "en": "The world, with a dot for every place. The list below has them all.",
   "t": "Thế giới, với một chấm cho mỗi nơi. Danh sách bên dưới có đủ tất cả."
+ },
+ "b9d37ec7baea": {
+  "en": "People and animals<select name=\"people\" translate=\"no\"><option value=\"80\">80 m</option><option value=\"160\">160 m</option><option value=\"240\">240 m</option><option value=\"320\">320 m</option><option value=\"400\">400 m</option></select>",
+  "t": "Người và động vật<select name=\"people\" translate=\"no\"><option value=\"80\">80 m</option><option value=\"160\">160 m</option><option value=\"240\">240 m</option><option value=\"320\">320 m</option><option value=\"400\">400 m</option></select>"
  },
  "b9e2dd27765b": {
   "en": "It could not be fetched. Is there a connection?",
@@ -1327,6 +1331,10 @@
   "en": "To install it, open this page in Chrome, Edge or Samsung Internet. On iPhone or iPad: Share, then Add to Home Screen.",
   "t": "Để cài đặt, hãy mở trang này bằng Chrome, Edge hoặc Samsung Internet. Trên iPhone hoặc iPad: Chia sẻ → Thêm vào MH chính."
  },
+ "ce131de5936e": {
+  "en": "Level<select name=\"level\"><option value=\"auto\">Automatic</option><option value=\"low\">Low</option><option value=\"medium\">Medium</option><option value=\"high\">High</option><option value=\"ultra\">Ultra</option><option value=\"own\">My own</option></select>",
+  "t": "Mức<select name=\"level\"><option value=\"auto\">Tự động</option><option value=\"low\">Thấp</option><option value=\"medium\">Trung bình</option><option value=\"high\">Cao</option><option value=\"ultra\">Siêu cao</option><option value=\"own\">Tự chọn</option></select>"
+ },
  "ce3d012dd1d4": {
   "en": "Who is that?",
   "t": "Đó là ai?"
@@ -1491,6 +1499,10 @@
   "en": "This place could not be opened. Try again, or go to another one.",
   "t": "Không mở được nơi này. Hãy thử lại, hoặc đến nơi khác."
  },
+ "e76504a33f27": {
+  "en": "<input type=\"checkbox\" name=\"extras\" value=\"farther\">Finer shadows and lamp light, farther away too",
+  "t": "<input type=\"checkbox\" name=\"extras\" value=\"farther\">Bóng và ánh đèn mịn hơn, cả ở xa hơn"
+ },
  "e86b4785d14f": {
   "en": "cheerful",
   "t": "vui vẻ"
@@ -1559,9 +1571,9 @@
   "en": "Boat to the other side",
   "t": "Thuyền sang bờ bên kia"
  },
- "f782dfd462fa": {
-  "en": "Smoothing of what is far away<select name=\"smooth\"><option value=\"2\">Less</option><option value=\"8\">Normal</option></select>",
-  "t": "Làm mịn những gì ở xa<select name=\"smooth\"><option value=\"2\">Ít hơn</option><option value=\"8\">Bình thường</option></select>"
+ "f80210589f88": {
+  "en": "For this device the walk picked Ultra.",
+  "t": "Với thiết bị này, chuyến đi đã chọn mức siêu cao."
  },
  "f8a9289d923c": {
   "en": "Tanner",

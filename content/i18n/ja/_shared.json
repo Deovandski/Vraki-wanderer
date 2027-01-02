@@ -15,6 +15,10 @@
   "en": "Share this page",
   "t": "このページを共有"
  },
+ "02651364264a": {
+  "en": "Drawing distance<select name=\"sight\" translate=\"no\"><option value=\"420\">420 m</option><option value=\"630\">630 m</option><option value=\"840\">840 m</option><option value=\"1260\">1260 m</option><option value=\"1890\">1890 m</option><option value=\"2520\">2520 m</option><option value=\"5040\">5040 m</option><option value=\"10080\">10080 m</option></select>",
+  "t": "描画距離<select name=\"sight\" translate=\"no\"><option value=\"420\">420 m</option><option value=\"630\">630 m</option><option value=\"840\">840 m</option><option value=\"1260\">1260 m</option><option value=\"1890\">1890 m</option><option value=\"2520\">2520 m</option><option value=\"5040\">5040 m</option><option value=\"10080\">10080 m</option></select>"
+ },
  "02a7917f9a9b": {
   "en": "Sound <kbd class=\"with-keys\">L</kbd>",
   "t": "音 <kbd class=\"with-keys\">L</kbd>"
@@ -34,10 +38,6 @@
  "049901e0b612": {
   "en": "vengeful",
   "t": "執念深い"
- },
- "0547300ec7cb": {
-  "en": "Drawing distance<select name=\"sight\" translate=\"no\"><option value=\"420\">420 m</option><option value=\"630\">630 m</option><option value=\"840\">840 m</option><option value=\"1260\">1260 m</option><option value=\"1890\">1890 m</option><option value=\"2520\">2520 m</option></select>",
-  "t": "描画距離<select name=\"sight\" translate=\"no\"><option value=\"420\">420 m</option><option value=\"630\">630 m</option><option value=\"840\">840 m</option><option value=\"1260\">1260 m</option><option value=\"1890\">1890 m</option><option value=\"2520\">2520 m</option></select>"
  },
  "055b9a4cd714": {
   "en": "humble",
@@ -231,10 +231,6 @@
   "en": "hardworking",
   "t": "働き者"
  },
- "226c6e1d012a": {
-  "en": "Level<select name=\"level\"><option value=\"auto\">Automatic</option><option value=\"low\">Low</option><option value=\"medium\">Medium</option><option value=\"high\">High</option><option value=\"own\">My own</option></select>",
-  "t": "レベル<select name=\"level\"><option value=\"auto\">自動</option><option value=\"low\">低</option><option value=\"medium\">中</option><option value=\"high\">高</option><option value=\"own\">自分の設定</option></select>"
- },
  "22fb76e46f64": {
   "en": "Travel",
   "t": "旅をする"
@@ -427,10 +423,6 @@
   "en": "They need a graphics card that this browser can use.",
   "t": "このブラウザで使えるグラフィックカードが必要です。"
  },
- "4ffd7dabf417": {
-  "en": "Detail of things far away<select name=\"detail\"><option value=\"0.5\">Less</option><option value=\"1\">Normal</option><option value=\"2\">More</option></select>",
-  "t": "遠くのものの細かさ<select name=\"detail\"><option value=\"0.5\">少なめ</option><option value=\"1\">ふつう</option><option value=\"2\">多め</option></select>"
- },
  "50b918557025": {
   "en": "Embassy",
   "t": "大使館"
@@ -574,6 +566,10 @@
  "68ad5b4ed0bd": {
   "en": "loyal",
   "t": "忠実"
+ },
+ "68cb6078f90e": {
+  "en": "Ultra is for strong graphics cards: it shows mountains up to 10 km away.",
+  "t": "ウルトラは高性能なグラフィックカード向けです。10 km 先の山まで見えます。"
  },
  "68e2f22fd3a9": {
   "en": "Tech Specs",
@@ -971,6 +967,10 @@
   "en": "clever",
   "t": "利口"
  },
+ "a3262dd97091": {
+  "en": "Detail of things far away<select name=\"detail\"><option value=\"0.5\">Less</option><option value=\"1\">Normal</option><option value=\"2\">More</option><option value=\"4\">Most</option></select>",
+  "t": "遠くのものの細かさ<select name=\"detail\"><option value=\"0.5\">少なめ</option><option value=\"1\">ふつう</option><option value=\"2\">多め</option><option value=\"4\">最大</option></select>"
+ },
  "a32b206dcfe6": {
   "en": "The signs in the walk are written in the Vraki typeface, © 2024 Deovandski Skibinski Junior.",
   "t": "散策に出てくる看板は Vraki 書体で書かれています。© 2024 Deovandski Skibinski Junior"
@@ -978,6 +978,10 @@
  "a3ae0cc20090": {
   "en": "Half-Cruros",
   "t": "ハーフ・クルロ"
+ },
+ "a3cf665bf973": {
+  "en": "Smoothing of what is far away<select name=\"smooth\"><option value=\"2\">Less</option><option value=\"8\">Normal</option><option value=\"16\">More</option></select>",
+  "t": "遠くのなめらかさ<select name=\"smooth\"><option value=\"2\">少なめ</option><option value=\"8\">ふつう</option><option value=\"16\">多め</option></select>"
  },
  "a3e9d1b2e1bb": {
   "en": "Quarryman",
@@ -1091,10 +1095,6 @@
   "en": "Inn",
   "t": "宿屋"
  },
- "b13fada718f9": {
-  "en": "People and animals<select name=\"people\" translate=\"no\"><option value=\"80\">80 m</option><option value=\"160\">160 m</option><option value=\"240\">240 m</option><option value=\"320\">320 m</option></select>",
-  "t": "人と動物<select name=\"people\" translate=\"no\"><option value=\"80\">80 m</option><option value=\"160\">160 m</option><option value=\"240\">240 m</option><option value=\"320\">320 m</option></select>"
- },
  "b1b0b8de8a62": {
   "en": "patient",
   "t": "忍耐強い"
@@ -1158,6 +1158,10 @@
  "b9b7a907a7da": {
   "en": "The world, with a dot for every place. The list below has them all.",
   "t": "世界の地図です。点はそれぞれの場所を示します。下の一覧にすべてあります。"
+ },
+ "b9d37ec7baea": {
+  "en": "People and animals<select name=\"people\" translate=\"no\"><option value=\"80\">80 m</option><option value=\"160\">160 m</option><option value=\"240\">240 m</option><option value=\"320\">320 m</option><option value=\"400\">400 m</option></select>",
+  "t": "人と動物<select name=\"people\" translate=\"no\"><option value=\"80\">80 m</option><option value=\"160\">160 m</option><option value=\"240\">240 m</option><option value=\"320\">320 m</option><option value=\"400\">400 m</option></select>"
  },
  "b9e2dd27765b": {
   "en": "It could not be fetched. Is there a connection?",
@@ -1327,6 +1331,10 @@
   "en": "To install it, open this page in Chrome, Edge or Samsung Internet. On iPhone or iPad: Share, then Add to Home Screen.",
   "t": "インストールするには、このページを Chrome、Edge、Samsung Internet で開いてください。iPhone・iPad では：共有 → ホーム画面に追加。"
  },
+ "ce131de5936e": {
+  "en": "Level<select name=\"level\"><option value=\"auto\">Automatic</option><option value=\"low\">Low</option><option value=\"medium\">Medium</option><option value=\"high\">High</option><option value=\"ultra\">Ultra</option><option value=\"own\">My own</option></select>",
+  "t": "レベル<select name=\"level\"><option value=\"auto\">自動</option><option value=\"low\">低</option><option value=\"medium\">中</option><option value=\"high\">高</option><option value=\"ultra\">ウルトラ</option><option value=\"own\">自分の設定</option></select>"
+ },
  "ce3d012dd1d4": {
   "en": "Who is that?",
   "t": "あれは誰？"
@@ -1491,6 +1499,10 @@
   "en": "This place could not be opened. Try again, or go to another one.",
   "t": "この場所を開けませんでした。もう一度試すか、別の場所へ行ってください。"
  },
+ "e76504a33f27": {
+  "en": "<input type=\"checkbox\" name=\"extras\" value=\"farther\">Finer shadows and lamp light, farther away too",
+  "t": "<input type=\"checkbox\" name=\"extras\" value=\"farther\">より細かな影とランプの光、より遠くまで"
+ },
  "e86b4785d14f": {
   "en": "cheerful",
   "t": "陽気"
@@ -1559,9 +1571,9 @@
   "en": "Boat to the other side",
   "t": "向こう岸への船"
  },
- "f782dfd462fa": {
-  "en": "Smoothing of what is far away<select name=\"smooth\"><option value=\"2\">Less</option><option value=\"8\">Normal</option></select>",
-  "t": "遠くのなめらかさ<select name=\"smooth\"><option value=\"2\">少なめ</option><option value=\"8\">ふつう</option></select>"
+ "f80210589f88": {
+  "en": "For this device the walk picked Ultra.",
+  "t": "この端末には、散歩がウルトラを選びました。"
  },
  "f8a9289d923c": {
   "en": "Tanner",

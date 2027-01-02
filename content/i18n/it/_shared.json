@@ -15,6 +15,10 @@
   "en": "Share this page",
   "t": "Condividi questa pagina"
  },
+ "02651364264a": {
+  "en": "Drawing distance<select name=\"sight\" translate=\"no\"><option value=\"420\">420 m</option><option value=\"630\">630 m</option><option value=\"840\">840 m</option><option value=\"1260\">1260 m</option><option value=\"1890\">1890 m</option><option value=\"2520\">2520 m</option><option value=\"5040\">5040 m</option><option value=\"10080\">10080 m</option></select>",
+  "t": "Distanza di disegno<select name=\"sight\" translate=\"no\"><option value=\"420\">420 m</option><option value=\"630\">630 m</option><option value=\"840\">840 m</option><option value=\"1260\">1260 m</option><option value=\"1890\">1890 m</option><option value=\"2520\">2520 m</option><option value=\"5040\">5040 m</option><option value=\"10080\">10080 m</option></select>"
+ },
  "02a7917f9a9b": {
   "en": "Sound <kbd class=\"with-keys\">L</kbd>",
   "t": "Suono <kbd class=\"with-keys\">L</kbd>"
@@ -34,10 +38,6 @@
  "049901e0b612": {
   "en": "vengeful",
   "t": "rancore"
- },
- "0547300ec7cb": {
-  "en": "Drawing distance<select name=\"sight\" translate=\"no\"><option value=\"420\">420 m</option><option value=\"630\">630 m</option><option value=\"840\">840 m</option><option value=\"1260\">1260 m</option><option value=\"1890\">1890 m</option><option value=\"2520\">2520 m</option></select>",
-  "t": "Distanza di disegno<select name=\"sight\" translate=\"no\"><option value=\"420\">420 m</option><option value=\"630\">630 m</option><option value=\"840\">840 m</option><option value=\"1260\">1260 m</option><option value=\"1890\">1890 m</option><option value=\"2520\">2520 m</option></select>"
  },
  "055b9a4cd714": {
   "en": "humble",
@@ -231,10 +231,6 @@
   "en": "hardworking",
   "t": "operosità"
  },
- "226c6e1d012a": {
-  "en": "Level<select name=\"level\"><option value=\"auto\">Automatic</option><option value=\"low\">Low</option><option value=\"medium\">Medium</option><option value=\"high\">High</option><option value=\"own\">My own</option></select>",
-  "t": "Livello<select name=\"level\"><option value=\"auto\">Automatico</option><option value=\"low\">Basso</option><option value=\"medium\">Medio</option><option value=\"high\">Alto</option><option value=\"own\">Il mio</option></select>"
- },
  "22fb76e46f64": {
   "en": "Travel",
   "t": "Viaggia"
@@ -427,10 +423,6 @@
   "en": "They need a graphics card that this browser can use.",
   "t": "Hanno bisogno di una scheda grafica che questo browser possa usare."
  },
- "4ffd7dabf417": {
-  "en": "Detail of things far away<select name=\"detail\"><option value=\"0.5\">Less</option><option value=\"1\">Normal</option><option value=\"2\">More</option></select>",
-  "t": "Dettaglio delle cose lontane<select name=\"detail\"><option value=\"0.5\">Meno</option><option value=\"1\">Normale</option><option value=\"2\">Di più</option></select>"
- },
  "50b918557025": {
   "en": "Embassy",
   "t": "Ambasciata"
@@ -574,6 +566,10 @@
  "68ad5b4ed0bd": {
   "en": "loyal",
   "t": "lealtà"
+ },
+ "68cb6078f90e": {
+  "en": "Ultra is for strong graphics cards: it shows mountains up to 10 km away.",
+  "t": "Ultra è per schede grafiche potenti: mostra le montagne fino a 10 km di distanza."
  },
  "68e2f22fd3a9": {
   "en": "Tech Specs",
@@ -971,6 +967,10 @@
   "en": "clever",
   "t": "intelligenza"
  },
+ "a3262dd97091": {
+  "en": "Detail of things far away<select name=\"detail\"><option value=\"0.5\">Less</option><option value=\"1\">Normal</option><option value=\"2\">More</option><option value=\"4\">Most</option></select>",
+  "t": "Dettaglio delle cose lontane<select name=\"detail\"><option value=\"0.5\">Meno</option><option value=\"1\">Normale</option><option value=\"2\">Di più</option><option value=\"4\">Massimo</option></select>"
+ },
  "a32b206dcfe6": {
   "en": "The signs in the walk are written in the Vraki typeface, © 2024 Deovandski Skibinski Junior.",
   "t": "Le insegne della passeggiata sono scritte con il carattere Vraki, © 2024 Deovandski Skibinski Junior."
@@ -978,6 +978,10 @@
  "a3ae0cc20090": {
   "en": "Half-Cruros",
   "t": "Half-Cruros"
+ },
+ "a3cf665bf973": {
+  "en": "Smoothing of what is far away<select name=\"smooth\"><option value=\"2\">Less</option><option value=\"8\">Normal</option><option value=\"16\">More</option></select>",
+  "t": "Levigatura di ciò che è lontano<select name=\"smooth\"><option value=\"2\">Meno</option><option value=\"8\">Normale</option><option value=\"16\">Di più</option></select>"
  },
  "a3e9d1b2e1bb": {
   "en": "Quarryman",
@@ -1091,10 +1095,6 @@
   "en": "Inn",
   "t": "Locanda"
  },
- "b13fada718f9": {
-  "en": "People and animals<select name=\"people\" translate=\"no\"><option value=\"80\">80 m</option><option value=\"160\">160 m</option><option value=\"240\">240 m</option><option value=\"320\">320 m</option></select>",
-  "t": "Persone e animali<select name=\"people\" translate=\"no\"><option value=\"80\">80 m</option><option value=\"160\">160 m</option><option value=\"240\">240 m</option><option value=\"320\">320 m</option></select>"
- },
  "b1b0b8de8a62": {
   "en": "patient",
   "t": "pazienza"
@@ -1158,6 +1158,10 @@
  "b9b7a907a7da": {
   "en": "The world, with a dot for every place. The list below has them all.",
   "t": "Il mondo, con un punto per ogni luogo. L'elenco qui sotto li ha tutti."
+ },
+ "b9d37ec7baea": {
+  "en": "People and animals<select name=\"people\" translate=\"no\"><option value=\"80\">80 m</option><option value=\"160\">160 m</option><option value=\"240\">240 m</option><option value=\"320\">320 m</option><option value=\"400\">400 m</option></select>",
+  "t": "Persone e animali<select name=\"people\" translate=\"no\"><option value=\"80\">80 m</option><option value=\"160\">160 m</option><option value=\"240\">240 m</option><option value=\"320\">320 m</option><option value=\"400\">400 m</option></select>"
  },
  "b9e2dd27765b": {
   "en": "It could not be fetched. Is there a connection?",
@@ -1327,6 +1331,10 @@
   "en": "To install it, open this page in Chrome, Edge or Samsung Internet. On iPhone or iPad: Share, then Add to Home Screen.",
   "t": "Per installarla, apri questa pagina in Chrome, Edge o Samsung Internet. Su iPhone o iPad: Condividi → Aggiungi alla schermata Home."
  },
+ "ce131de5936e": {
+  "en": "Level<select name=\"level\"><option value=\"auto\">Automatic</option><option value=\"low\">Low</option><option value=\"medium\">Medium</option><option value=\"high\">High</option><option value=\"ultra\">Ultra</option><option value=\"own\">My own</option></select>",
+  "t": "Livello<select name=\"level\"><option value=\"auto\">Automatico</option><option value=\"low\">Basso</option><option value=\"medium\">Medio</option><option value=\"high\">Alto</option><option value=\"ultra\">Ultra</option><option value=\"own\">Il mio</option></select>"
+ },
  "ce3d012dd1d4": {
   "en": "Who is that?",
   "t": "Chi è?"
@@ -1491,6 +1499,10 @@
   "en": "This place could not be opened. Try again, or go to another one.",
   "t": "Non è stato possibile aprire questo luogo. Riprova, o vai in un altro."
  },
+ "e76504a33f27": {
+  "en": "<input type=\"checkbox\" name=\"extras\" value=\"farther\">Finer shadows and lamp light, farther away too",
+  "t": "<input type=\"checkbox\" name=\"extras\" value=\"farther\">Ombre e luce delle lampade più fini, anche più lontano"
+ },
  "e86b4785d14f": {
   "en": "cheerful",
   "t": "allegria"
@@ -1559,9 +1571,9 @@
   "en": "Boat to the other side",
   "t": "Barca per l'altra riva"
  },
- "f782dfd462fa": {
-  "en": "Smoothing of what is far away<select name=\"smooth\"><option value=\"2\">Less</option><option value=\"8\">Normal</option></select>",
-  "t": "Levigatura di ciò che è lontano<select name=\"smooth\"><option value=\"2\">Meno</option><option value=\"8\">Normale</option></select>"
+ "f80210589f88": {
+  "en": "For this device the walk picked Ultra.",
+  "t": "Per questo dispositivo la passeggiata ha scelto il livello ultra."
  },
  "f8a9289d923c": {
   "en": "Tanner",

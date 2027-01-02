@@ -567,6 +567,9 @@ pub(crate) async fn in_steps(
     } else {
         wood = Some(plants::plant(&mut r, &spots).await);
     }
+    if let Some(t) = &plan.terraces {
+        terraces::crown(&mut r, t);
+    }
     pause().await;
     let mut town = r.finish(spots, from_map).await;
     town.wood = wood;

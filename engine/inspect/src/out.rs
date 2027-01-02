@@ -18,7 +18,7 @@ fn world() -> &'static (Files, Land) {
 }
 
 fn open(land: &Land) -> impl Iterator<Item = &Seat> {
-    land.seats().iter().filter(|s| !s.site.closed)
+    land.seats().iter().filter(|s| !s.site.sealed())
 }
 
 /// Spots all around the ground of a town, so many metres outside of it, in its own metres.
@@ -99,7 +99,7 @@ fn there_is_no_step_between_two_pieces() {
 #[test]
 fn a_town_turns_into_the_land_without_a_step() {
     let (files, land) = world();
-    for seat in open(land) {
+    for seat in open(land).filter(|s| !s.site.closed) {
         let town = files.raise(&seat.site.id).unwrap();
         let (mut same, mut all) = (0, 0);
         for own in around(seat, 1.0, 10.0) {
@@ -327,7 +327,7 @@ fn one_walks_out_of_every_town_by_its_roads() {
         ..Intent::default()
     };
     let (mut out, mut all, mut lost) = (0, 0, 0);
-    for seat in open(land) {
+    for seat in open(land).filter(|s| !s.site.closed) {
         let town = files.raise(&seat.site.id).unwrap();
         for gate in &seat.site.gates {
             let there = seat.there(gate.at);
@@ -911,4 +911,66 @@ fn every_road_leads_from_one_town_to_the_next() {
         }
     }
     assert!(count > 100 && ends < count / 10, "{count}, {ends}");
+}
+
+/// Gandew's steps lie in their mountain: no rock comes through the ground of one, as near or as far as it is painted, and
+/// under each edge it falls away.
+#[test]
+fn the_mountain_fits_the_steps_of_gandew() {
+    let (files, land) = world();
+    let town = files.raise("gandew").unwrap();
+    let seat = land.seat("gandew").unwrap();
+    assert_eq!(seat.site.steps.len(), 3);
+    let high = |own: [f64; 2]| land.height(files.scenery(), seat.there(own)) - seat.level;
+    for way in (0..72).map(|n| f64::from(n) * std::f64::consts::TAU / 72.0) {
+        let spot = |far: f64| [way.sin() * far, -way.cos() * far];
+        for step in &seat.site.steps {
+            let wall = f64::from(town::WALL);
+            for far in [step.wall + 1.0, step.wall + 50.0, step.edge - 1.0] {
+                let own = spot(far);
+                assert!(seat.off(seat.there(own)) < 0.0, "{far} m is on a step");
+                let rise = f64::from(town.rise(own.map(|v| v as f32)));
+                assert!((rise - step.up).abs() < 0.01, "{rise} at {far} m");
+            }
+            // The land goes on as high as the top of the wall is.
+            let behind = high(spot(step.shoulder - 1.0));
+            assert!((behind - step.up - wall).abs() < 0.5, "{behind}");
+            let foot = high(spot(step.edge + 1.0));
+            assert!(foot < step.up - f64::from(town::BRINK) + 1.0, "{foot}");
+        }
+    }
+    // The pieces around one side, painted from near and from farther away.
+    let from = seat.there([300.0, 300.0]);
+    let keys = from.map(|v| (v / PIECE) as i32);
+    for (i, j) in (0..7).flat_map(|i| (0..7).map(move |j| (i, j))) {
+        let piece = land.piece(files.scenery(), (keys[0] + i, keys[1] + j));
+        let corner = seat.own(piece.corner());
+        for step in [1, 2] {
+            for t in look::relief(&piece, step).as_chunks::<3>().0 {
+                // As dense as the town's own ground is checked: seven spots of every triangle.
+                for (a, b) in [
+                    (0.0, 0.0),
+                    (0.5, 0.0),
+                    (0.0, 0.5),
+                    (0.5, 0.5),
+                    (0.3, 0.3),
+                    (1.0, 0.0),
+                    (0.0, 1.0),
+                ] {
+                    let at = |k: usize| {
+                        f64::from(t[0][k] + (t[1][k] - t[0][k]) * a + (t[2][k] - t[0][k]) * b)
+                    };
+                    let own = [corner[0] + at(0), corner[1] + at(2)];
+                    let off = seat.off(seat.there(own));
+                    let far = own[0].hypot(own[1]);
+                    let on = seat.site.steps.iter().any(|s| far > s.wall && far < s.edge);
+                    if off < 0.0 && on {
+                        let rise = f64::from(town.rise(own.map(|v| v as f32)));
+                        let rock = at(1) - seat.level;
+                        assert!(rock < rise - 0.5, "{rock} m of rock on {rise} at {own:?}");
+                    }
+                }
+            }
+        }
+    }
 }

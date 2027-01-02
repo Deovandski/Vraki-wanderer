@@ -24,7 +24,7 @@ const HIGH: f32 = 42.0;
 /// How thick the shaft of the elevators is, from its middle.
 const SHAFT: f32 = 6.0;
 /// Where the halls are. Each fills the middle of one square of the scene, which is 64 metres wide.
-const MIDDLES: [V2; 3] = [[32.0, 288.0], [288.0, -160.0], [-224.0, -160.0]];
+const MIDDLES: [V2; 3] = [[32.0, 160.0], [160.0, -96.0], [-96.0, -96.0]];
 /// Where the elevators are, in degrees around the shaft.
 const LIFTS: [f32; 4] = [0.0, 90.0, 180.0, -90.0];
 /// Where the stairs up are, and those down: the ones that belong together have the same number.

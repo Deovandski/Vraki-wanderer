@@ -15,6 +15,10 @@
   "en": "On the way from one town to the next, the small map gets larger and shows the whole trip, with a chevron where you are. You can zoom in and out.",
   "t": "ระหว่างทางจากเมืองหนึ่งไปยังเมืองถัดไป แผนที่เล็กจะใหญ่ขึ้นและแสดงการเดินทางทั้งหมด พร้อมเครื่องหมายลูกศรตรงที่คุณอยู่ คุณซูมเข้าและออกได้"
  },
+ "21800bae4b1d": {
+  "en": "Gandew and Sundeath lie in their mountains. Whoever comes to the foot of the mountain goes in by its gate. Gandew’s three steps are open to the sky, so a Big Winga can fly out over their edges and land on them again.",
+  "t": "แกนดิวและซันเดธอยู่ในภูเขาของเมือง ใครที่มาถึงเชิงเขาจะเข้าไปทางประตูเมือง ขั้นทั้งสามของแกนดิวอยู่กลางแจ้ง บิ๊กวิงกาจึงบินข้ามขอบออกไปและกลับมาลงจอดบนนั้นได้อีก"
+ },
  "2c18fb2c3217": {
   "en": "The land between the towns is raised piece by piece",
   "t": "ผืนดินระหว่างเมืองถูกสร้างขึ้นทีละชิ้น"
@@ -118,10 +122,6 @@
  "c96471cf548f": {
   "en": "Deovandski, 2026-12-30: “make this truly open world and we allow people to travel between places”.",
   "t": "Deovandski, 2026-12-30: “ทำให้เป็นโลกเปิดจริง ๆ และให้ผู้คนเดินทางระหว่างสถานที่ได้”"
- },
- "caa70aec71ad": {
-  "en": "Gandew and Sundeath lie inside their mountains. Whoever comes to the foot of the mountain goes in by its gate.",
-  "t": "แกนดิวและซันเดธอยู่ภายในภูเขาของเมือง ใครที่มาถึงเชิงเขาจะเข้าไปทางประตูเมือง"
  },
  "d38ddde885db": {
   "en": "On the way to the next town",

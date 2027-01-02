@@ -682,7 +682,10 @@ impl Wanderer {
             mine.myself(&me, steed.as_ref(), &camera);
         }
         let seat = self.land.as_ref().and_then(|l| l.seat(&scene.town.id));
-        let beyond = match (&self.land, seat.filter(|s| !s.site.closed)) {
+        // In the halls of a mountain one sees none of what is around it.
+        let hall = (scene.town).under_the_mountain([camera.eye[0], camera.eye[2]]);
+        let seat = seat.filter(|s| !s.site.sealed() && !hall);
+        let beyond = match (&self.land, seat) {
             (Some(land), Some(seat)) => Beyond::new(
                 land,
                 &self.around,

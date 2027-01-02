@@ -15,6 +15,10 @@
   "en": "On the way from one town to the next, the small map gets larger and shows the whole trip, with a chevron where you are. You can zoom in and out.",
   "t": "ある町から次の町へ向かうあいだ、小さな地図は大きくなって旅の全体を映し、あなたのいる場所に山形の印が出ます。拡大も縮小もできます。"
  },
+ "21800bae4b1d": {
+  "en": "Gandew and Sundeath lie in their mountains. Whoever comes to the foot of the mountain goes in by its gate. Gandew’s three steps are open to the sky, so a Big Winga can fly out over their edges and land on them again.",
+  "t": "ガンデューとサンデスは、それぞれの山にあります。ふもとまで来た人は、山の門から入ります。ガンデューの三つの段は空に開けているので、ビッグウィンガは段の縁を越えて飛び立ち、また段に降りることができます。"
+ },
  "2c18fb2c3217": {
   "en": "The land between the towns is raised piece by piece",
   "t": "町と町の間の土地は、ひとかけらずつ作られる"
@@ -118,10 +122,6 @@
  "c96471cf548f": {
   "en": "Deovandski, 2026-12-30: “make this truly open world and we allow people to travel between places”.",
   "t": "Deovandski、2026-12-30：「これを本当のオープンワールドにして、場所から場所へ旅ができるようにしよう」"
- },
- "caa70aec71ad": {
-  "en": "Gandew and Sundeath lie inside their mountains. Whoever comes to the foot of the mountain goes in by its gate.",
-  "t": "ガンデューとサンデスは、それぞれの山の中にあります。ふもとまで来た人は、山の門から入ります。"
  },
  "d38ddde885db": {
   "en": "On the way to the next town",

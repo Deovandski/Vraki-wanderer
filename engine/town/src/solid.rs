@@ -58,6 +58,8 @@ impl Solid {
             Stand::Storey(_) | Stand::Steps { .. } | Stand::Railing { .. } => None,
             // The bodies of a fitting are its room's: `told::stand`.
             Stand::Face(_) | Stand::Fitting { .. } => None,
+            // The low wall over it is in the way.
+            Stand::Brink { .. } => None,
             Stand::Panel(_, Bay::Lintel) | Stand::Furniture(Furniture::Rug) => None,
             Stand::Piece(p) if !p.blocks() => None,
             Stand::Furniture(Furniture::Barrel) => round(t.w / 2.0),

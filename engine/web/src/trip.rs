@@ -90,7 +90,7 @@ impl Wanderer {
         let next = self.next.as_ref().map(|n| &n.scene.town);
         let raised = [Some(&scene.town), next].into_iter().flatten();
         let raised: Vec<_> = raised
-            .filter_map(|t| Some((t, land.seat(&t.id).filter(|s| !s.site.closed)?)))
+            .filter_map(|t| Some((t, land.seat(&t.id).filter(|s| !s.site.sealed())?)))
             .collect();
         let mut kinds: Vec<Kind> = Vec::with_capacity(wide * high);
         for j in 0..high {

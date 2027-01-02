@@ -1,7 +1,7 @@
 //! From an Atlas layout's own units to metres on the ground, and back to the world map.
 
 use crate::geometry::V2;
-use crate::terraces::Terraces;
+use crate::terraces::{Ledge, Terraces};
 use atlas::{Layout, Point, Refused, Space, View};
 
 /// How one town's coordinates become metres. It is the only place in the engine where a scale lives.
@@ -172,11 +172,17 @@ impl Plan {
         self.terraces.is_some() && crate::halls::hall_at(p).is_some()
     }
 
-    /// Could somebody at one spot see the other at all? Not from one step of a mountain to another, nor into it.
-    pub fn in_reach(&self, a: V2, b: V2) -> bool {
-        self.terraces
-            .as_ref()
-            .is_none_or(|t| t.part(a) == t.part(b))
+    /// Do two spots of a mountain lie on the same step, or in the same hall behind one?
+    pub fn on_one_step(&self, a: V2, b: V2) -> bool {
+        let hall = |p| self.terraces.and_then(|_| crate::halls::hall_at(p));
+        let level = |p| self.terraces.as_ref().map(|t| t.level(p));
+        hall(a) == hall(b) && (hall(a).is_some() || level(a) == level(b))
+    }
+
+    /// The steps that are cut into the mountain, the lowest first.
+    pub fn ledges(&self) -> Vec<Ledge> {
+        let steps = self.terraces.iter().flat_map(|t| t.ledges());
+        steps.collect()
     }
 
     /// Is the layout measured in metres already? True for every village.

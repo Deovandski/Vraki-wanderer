@@ -165,11 +165,12 @@ impl Town {
     pub fn rise(&self, p: V2) -> f32 {
         let hills = self.hills.iter().map(|h| h.rise(p));
         let cliff = self.cliff.iter().map(|c| c.rise(p));
-        hills.chain(cliff).fold(0.0, f32::max)
+        let steps = self.plan.terraces.iter().map(|t| t.rise(p));
+        hills.chain(cliff).chain(steps).fold(0.0, f32::max)
     }
 
     /// Is all of its ground equally high?
     pub fn is_level(&self) -> bool {
-        self.hills.is_empty() && self.cliff.is_none()
+        self.hills.is_empty() && self.cliff.is_none() && !self.plan.on_steps()
     }
 }

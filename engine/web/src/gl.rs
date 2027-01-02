@@ -367,9 +367,8 @@ impl GlPainter {
         gl.active_texture(Gl::TEXTURE1);
         gl.bind_texture(Gl::TEXTURE_2D_ARRAY, Some(&self.textures));
         if let Some(land) = &beyond.land {
-            let mut towns = vec![scene.town.ground.oblong([0.0; 2])];
-            towns
-                .extend((beyond.other).map(|(other, at)| other.town.ground.oblong([at[0], at[2]])));
+            let mut towns = vec![scene.instead([0.0; 2])];
+            towns.extend((beyond.other).map(|(other, at)| other.instead([at[0], at[2]])));
             self.spread(land, &towns, camera, light, making.spare)?;
         }
         if seen.street.is_some() {

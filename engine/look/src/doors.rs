@@ -137,7 +137,7 @@ impl Scene {
                     let far = (at[0] - eye[0]).hypot(at[1] - eye[1]);
                     let half = d.sides[0].half;
                     let sees = far < camera.far
-                        && (own || self.town.plan.in_reach(eye, at))
+                        && (own || self.town.in_reach(eye, at))
                         && camera.sees(at[0], at[1], 2.0 * half);
                     let Stand::Building(b) = house.stand else {
                         continue;

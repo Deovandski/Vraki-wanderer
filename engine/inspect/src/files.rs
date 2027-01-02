@@ -347,9 +347,7 @@ impl Files {
     /// How high the land is, for somebody who walks on it.
     pub fn heights(&self) -> Result<Heights, String> {
         let file = "elevation/made/elevation.json";
-        // How rugged a zone is, is proposed to the Atlas, and used until its own file says it.
-        let proposal = include_str!("../../../proposals/elevation/rugged.json");
-        let all = Heights::read(file, &self.text(file)?, &self.zones()?, proposal);
+        let all = Heights::read(file, &self.text(file)?, &self.zones()?);
         all.map(Heights::without_floors).map_err(|e| e.0)
     }
 

@@ -106,6 +106,7 @@ impl Vista<'_> {
                 let step = match away / self.finer {
                     _ if flat(p) => GRID as u8,
                     v if v < 380.0 => 1,
+                    _ if p.stepped => 2,
                     v if v < 800.0 => 2,
                     v if v < 1600.0 => 4,
                     _ => 8,
@@ -257,6 +258,7 @@ mod tests {
             things: vec![],
             built: vec![],
             rails: vec![],
+            stepped: false,
         }
     }
 

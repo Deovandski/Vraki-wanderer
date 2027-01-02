@@ -131,9 +131,10 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
         Err(_) => None,
     };
     let seat = land.as_ref().and_then(|l| l.seat(id));
-    let seat = seat.filter(|s| !s.site.closed);
+    let seat = seat.filter(|s| !s.site.sealed());
     let there = seat.map(|s| s.there([x, z].map(f64::from)));
     let outside = seat.zip(there).filter(|(s, at)| s.off(*at) > 0.0);
+    let outside = outside.filter(|_| !town.under_the_mountain([x, z]));
     // On a step, whoever comes from as high as UP says.
     let up = match (&land, outside) {
         (Some(land), Some((seat, at))) => (land.height(files.scenery(), at) - seat.level) as f32,
@@ -141,6 +142,7 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
     };
     let looks_down =
         outside.is_none() && town.height([x, z]) + town.step([x, z], env("UP", 0.0)) > 0.0;
+    town.out = outside.is_some();
     let here = [x, z];
     let [x, z] = town.sees_from([x, z].map(f64::from)).map(|v| v as f32);
     let mut camera = Camera {
@@ -289,13 +291,14 @@ pub fn paint(folder: &Path, id: &str, file: &str, from: From) -> Result<(), Stri
             started.elapsed().as_secs_f32() * 1000.0
         );
         let next = land.seats().iter().filter(|s| s.site.id != id);
-        let next = next.filter(|s| !s.site.closed && s.off(at) < far);
+        let next = next.filter(|s| !s.site.sealed() && s.off(at) < far);
         let next = next.min_by(|a, b| a.off(at).total_cmp(&b.off(at)));
         other = next
             .map(|s| files.raise(&s.site.id))
             .transpose()?
             .map(Scene::new);
     }
+    let seat = seat.filter(|_| !scene.town.under_the_mountain(here));
     let beyond = match (&land, seat) {
         (Some(land), Some(seat)) => Beyond::new(land, &around, seat, other.as_ref()),
         _ => Beyond::default(),

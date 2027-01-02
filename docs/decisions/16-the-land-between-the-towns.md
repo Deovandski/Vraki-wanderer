@@ -21,7 +21,7 @@ Pieces of 256 metres. `engine/land` makes one from the Atlas's scenery, its heig
 - **A town ends in the land without a seam.** The land around it goes by what lies at the edge of its ground and turns into the map's own farther out. It is level there, and the hills begin behind that. A town with water near lies as high as that.
 - **The next town is raised before one is there,** a little in every frame, and stands in the haze. The largest city takes about a second of work, and no frame has that. Halfway to it the metres begin to be counted from its middle. Nothing on the screen moves.
 - **Roads go from gate to gate,** over the Atlas's circles.
-- **Gandew and Sundeath** lie inside their mountains. The land has a mountain there. Whoever comes to its foot goes in by the gate, and they still leave by the map.
+- **Gandew and Sundeath** have a mountain of the land around them. Whoever comes to its foot goes in by the gate. Gandew's steps are open to the sky, so one flies out of them and back in ([decision 10](10-gandew-is-three-rings.md)). Sundeath lies inside, and from the desert before its door one still leaves by the map.
 - **Boats** aren't there yet. Islands can be reached on a Big Winga or by the map.
 
 ## What is this engine's own

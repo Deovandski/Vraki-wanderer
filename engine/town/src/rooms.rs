@@ -687,7 +687,26 @@ impl Town {
         let g = &self.ground;
         g.at(p[0], p[1]) != crate::Kind::Air
             && !(self.cave && !self.before_the_mountain(p))
-            && !self.plan.indoors(p)
+            && !self.in_a_hall(p)
+    }
+
+    /// Is this spot in one of the halls inside a mountain with steps? They lie in its middle, and whoever is out on the
+    /// mountain is over them.
+    fn in_a_hall(&self, p: V2) -> bool {
+        !self.out && self.plan.indoors(p)
+    }
+
+    /// Could somebody at one spot see the other at all? Not into the mountain, nor out of it or from one of its halls into
+    /// another.
+    pub fn in_reach(&self, from: V2, to: V2) -> bool {
+        let hall = |p: V2| {
+            self.plan
+                .on_steps()
+                .then(|| crate::halls::hall_at(p))
+                .flatten()
+        };
+        let here = hall(from).filter(|_| !self.out);
+        here == hall(to)
     }
 
     /// Is there neither sky nor weather here?
@@ -698,6 +717,6 @@ impl Town {
 
     /// Does this spot lie inside a mountain, also when a house stands around it?
     pub fn under_the_mountain(&self, p: V2) -> bool {
-        (self.cave && !self.before_the_mountain(p)) || self.plan.indoors(p)
+        (self.cave && !self.before_the_mountain(p)) || self.in_a_hall(p)
     }
 }

@@ -19,16 +19,16 @@
 The last one.
 
 - `land/src/crags.rs` has three sizes of gullies, 250, 118 and 56 metres apart. Each runs down the slope that the larger ones have made, so they branch. A ridge between two of them is sharp, and the bottom of a gully is round. On level ground there are none.
-- How rugged a zone is, from 0 to 1, is a fact about Vraki, so it belongs on the Atlas. Until it is there, [`proposals/elevation/rugged.json`](../../proposals/README.md) has it: 1 for both zones of the Fuhrair Mountains, and 0 for the Nari Mountains. Every other zone is 0 too and looks as before.
-- Every spot that the Atlas has a height for keeps that height, in Fuhrair too. The ridges and gullies are as high as the Atlas's `relief` of the zone.
+- How rugged a zone is, from 0 to 1, is a fact about Vraki, so the Atlas says it: `rugged`, beside `metres` in the `relief` of `elevation.json`, since its pull request 164 (2027-01-01). It is 1 for both zones of the Fuhrair Mountains, 0.2 for the Nari Mountains, and 0 for every other one, which looks as before. In between, both kinds of hills are mixed by that share.
+- The same pull request of the Atlas made its grid steep there, with spurs and ravines, and closed the gap in the snow. Every spot that the Atlas has a height for keeps that height, and the walk adds only what is smaller. The ridges and gullies are as high as the Atlas's `relief` of the zone.
 - The ground of a city on the side of a mountain ends 60 metres behind what is built there, and the land follows the mountain from there on. Those are Fuhrair, Old Fuhrair and Blood: the ones that were more than 50 metres higher or lower than the land at their edge. A city with a lake or a cliff of its own isn't one of them, and neither is a village.
 - Snow holds on slopes of up to 2 metres in one, so no brown rock shows in it.
 
-![Three spots before and after: the crest of the Fuhrair Mountains, the slope west of Old Fuhrair, and the Nari Mountains, which stay as they were](../pictures/ridges.png)
+![Three spots before and after: the crest of the Fuhrair Mountains, the slope west of Old Fuhrair, and the Nari Mountains, which stay round](../pictures/ridges.png)
 
 A piece of Fuhrair takes about a millisecond to raise, and one elsewhere a third of that.
 
 ## What would change it
 
-- The Atlas says how rugged each zone is, in a number `rugged` beside `metres` in the `relief` of `elevation.json`. The walk reads it there as soon as one zone has it, and the proposal goes.
+- The Atlas changes how rugged a zone is. Nothing has to change here for that.
 - Houses on slopes. Then a town on a mountain needs no level ground at all.

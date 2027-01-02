@@ -252,21 +252,12 @@ fn hardly_any_snow_is_bare_rock() {
 #[test]
 fn the_land_climbs_up_to_a_town_on_a_mountain() {
     let (files, land) = world();
-    let heights = files.heights().unwrap();
     let town = land.seat("old-fuhrair").unwrap();
     assert!((town.level - 500.0).abs() < 1.0);
     let high = |x: f64| land.height(files.scenery(), [x, 648.3].map(|v| v * land::SCALE));
     let (desert, his, above) = (high(1265.0), high(1281.5), high(1292.0));
     println!("{desert:.0} m, {his:.0} m, {above:.0} m");
     assert!(desert < 300.0 && desert + 30.0 < his && his + 30.0 < above && above < 490.0);
-    // Where the ground around a town ends, the land is the Atlas's again, and no town takes more of it than it needs.
-    for id in files.steep() {
-        let seat = land.seat(id).unwrap();
-        let wide = [0, 1].map(|i| seat.site.high[i] - seat.site.low[i]);
-        let at = seat.there([seat.site.low[0] - seat.ring, 0.0]);
-        let map = at.map(|v| v / land::SCALE);
-        println!("{id}: {wide:?}, {:.0} m", heights.at(map) / 10.0);
-    }
     assert!(files.steep().contains("fuhrair") && !files.steep().contains("sanbi"));
 }
 

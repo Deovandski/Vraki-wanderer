@@ -1,186 +1,20 @@
 name: CI
 
+# Only on this branch, for one try: does the build job's "pages: read" do for configure-pages?
 on:
-  push:
-    branches: [main]
-  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  site:
-    name: Site checks and builds
+  address:
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: "22"
-          cache: npm
-      - run: npm ci
-      # Astro keeps every resized picture in node_modules/.astro/assets/; npm ci wipes node_modules, so without this
-      # every run re-encodes every picture (on the Deovandski site: about 5.5 minutes down to 36 seconds). Restored after
-      # npm ci. A new cache is saved per commit, and the prefix brings back the latest, so only new pictures get encoded.
-      - name: Restore resized pictures from the last build
-        uses: actions/cache@v6
-        with:
-          path: node_modules/.astro
-          key: astro-${{ runner.os }}-${{ github.sha }}
-          restore-keys: astro-${{ runner.os }}-
-      # Compiled crates, so only this repository's own code is compiled again. A new cache per commit; the latest comes back.
-      - name: Restore compiled crates
-        uses: actions/cache@v6
-        with:
-          path: |
-            ~/.cargo/registry
-            engine/target
-          key: site-engine-${{ runner.os }}-${{ hashFiles('engine/Cargo.lock', 'engine/rust-toolchain.toml') }}-${{ github.sha }}
-          restore-keys: site-engine-${{ runner.os }}-${{ hashFiles('engine/Cargo.lock', 'engine/rust-toolchain.toml') }}-
-      - name: Type check (TypeScript, .astro files, content schemas)
-        run: npm run check
-      - name: Build the engine, then the site in every language
-        run: npm run build
-      - name: Walk through a few towns with what was built
-        run: npm run engine:test
-      # What each page costs a visitor (perf-budget.json; CLAUDE.md › Performance). It only reports: over budget warns.
-      - name: Performance budget
-        run: node tools/perf-budget.ts --markdown >> "$GITHUB_STEP_SUMMARY" || echo "::warning::A page is over its performance budget. See the run summary and perf-budget.json."
-
-  engine:
-    name: The engine is tested, and raises every town
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: engine
-    steps:
-      - uses: actions/checkout@v7
-      # Compiled crates, so only this repository's own code is compiled again. A new cache per commit; the latest comes back.
-      - name: Restore compiled crates
-        uses: actions/cache@v6
-        with:
-          path: |
-            ~/.cargo/registry
-            engine/target
-          key: engine-${{ runner.os }}-${{ hashFiles('engine/Cargo.lock', 'engine/rust-toolchain.toml') }}-${{ github.sha }}
-          restore-keys: engine-${{ runner.os }}-${{ hashFiles('engine/Cargo.lock', 'engine/rust-toolchain.toml') }}-
-      - run: cargo fmt --check
-      - run: cargo clippy --locked --workspace --all-targets -- -D warnings
-      - run: cargo test --locked --workspace
-      # No browser runs here, so this is what tells that the graphics card's half can be compiled at all.
-      - name: The shaders compile, and fit together
-        run: |
-          sudo apt-get update -qq && sudo apt-get install -yqq glslang-tools
-          # The painter puts them together from several files, and anew for each choice of extras (`web/src/shaders.rs`).
-          mkdir "$RUNNER_TEMP/shaders" && SHADERS="$RUNNER_TEMP/shaders" cargo test --locked -q -p web every_shader
-          for pair in "$RUNNER_TEMP"/shaders/*.vert; do glslangValidator -l "$pair" "${pair%.vert}.frag"; done
-      - name: Raise and check every town of the Atlas
-        run: |
-          cargo build --locked --release -p inspect
-          target/release/inspect check ../atlas > "$RUNNER_TEMP/towns.txt"
-          { echo '```'; tail -n 1 "$RUNNER_TEMP/towns.txt"; grep -A 3 '^not ready' "$RUNNER_TEMP/towns.txt" || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-      # Somebody who changes how a town looks can see it here without building anything.
-      - name: Paint a few towns
-        run: |
-          mkdir pictures
-          for town in cocona-island cliffbay sanbi forway tolerideme tastyleaf; do target/release/inspect picture ../atlas "$town" "pictures/$town.png"; done
-      - uses: actions/upload-artifact@v7
-        with:
-          name: pictures
-          path: engine/pictures
-          retention-days: 14
-
-  # Both only run after a merge, so a pull request never waits for them. Counting takes about ten minutes.
-  count:
-    name: What the engine's tests run
-    if: github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: "22"
-      # The counting tools are Rust's own, and only this job needs them.
-      - run: rustup component add llvm-tools
-        working-directory: engine
-      - run: node tools/engine-coverage.ts
-      # Also when a test failed: then the badge says so.
-      - uses: actions/upload-artifact@v7
-        if: ${{ !cancelled() }}
-        with:
-          name: test-results
-          path: |
-            coverage/tests.txt
-            coverage/engine.lcov
-          retention-days: 5
-
-  badges:
-    name: Badges for the README
-    needs: count
-    if: ${{ !cancelled() && github.event_name == 'push' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    concurrency:
-      group: badges
     permissions:
-      contents: write
+      contents: read
+      pages: read
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v8
-        with:
-          name: test-results
-          path: coverage
-      - id: tests
-        run: echo "count=$(cat coverage/tests.txt)" >> "$GITHUB_OUTPUT"
-      - uses: Deovandski/Repo-Badges@main
-        with:
-          tests: ${{ steps.tests.outputs.count }}
-          coverage: coverage/engine.lcov
-          coverage-label: engine coverage
-
-  translations:
-    name: Translations (reports only, never blocks)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: "22"
-          cache: npm
-      - name: How much of the site is translated
-        run: |
-          npm ci
-          npx astro build
-          node tools/i18n.ts status | tee -a "$GITHUB_STEP_SUMMARY"
-
-  # Phones save where a photo was taken inside the picture, and git keeps it even after the file is fixed (#48).
-  photos:
-    name: No photo carries a location
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: "22"
-      - name: Look for GPS locations in every picture
-        run: |
-          node tools/strip-gps.ts --check || {
-            echo "::error::A picture carries a location (listed above). Run 'npm run photos:strip-gps' and commit. The branch still holds the old copy: see 'Photos carry no location' in CLAUDE.md before merging."
-            exit 1
-          }
-
-  secrets:
-    name: No secrets or signing keys
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - shell: bash
-        run: |
-          bad=$(git ls-files | grep -Ei '(^|/)\.env(\.|$)|\.(pfx|cer|pem|key|p12)$' || true)
-          if [ -n "$bad" ]; then
-            echo "::error::These files must not be committed:"
-            echo "$bad"
-            exit 1
-          fi
+      - uses: actions/configure-pages@v6
+        id: address
+      - run: echo "${{ steps.address.outputs.origin }}${{ steps.address.outputs.base_path }}/"

@@ -28,6 +28,7 @@ fn country() -> Country {
         crowd: atlas::Life::read("life", &read("life/life.json"))
             .unwrap()
             .town,
+        steep: Default::default(),
         houses: Houses::read("houses", &read("models/houses.json")).unwrap(),
         homes: atlas::Homes::default(),
         shops: Shops::read("shops", &read("shops/shops.json")).unwrap(),

@@ -71,6 +71,7 @@ fn raise_all() -> Vec<Town> {
         crowd: atlas::Life::read("life", &text("life/life.json"))
             .unwrap()
             .town,
+        steep: Default::default(),
         houses: Houses::read("houses", &text("models/houses.json")).unwrap(),
         homes: atlas::Homes::default(),
         shops: Shops::read("shops", &text("shops/shops.json")).unwrap(),

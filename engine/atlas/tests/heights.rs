@@ -15,8 +15,11 @@ fn zones() -> Zones {
     Zones::read("zones.json", &file("world/zones.json")).unwrap()
 }
 
+/// How rugged each zone is, as long as the Atlas doesn't say it.
+const PROPOSAL: &str = include_str!("../../../proposals/elevation/rugged.json");
+
 fn heights() -> Heights {
-    Heights::read(FILE, &file(FILE), &zones()).unwrap()
+    Heights::read(FILE, &file(FILE), &zones(), PROPOSAL).unwrap()
 }
 
 #[test]
@@ -87,6 +90,29 @@ fn a_cliff_stays_a_cliff_and_a_lake_level() {
 #[test]
 fn a_file_of_another_format_is_refused() {
     let text = file(FILE).replacen("\"format\": 1", "\"format\": 2", 1);
-    let said = Heights::read(FILE, &text, &zones()).unwrap_err().0;
+    let said = Heights::read(FILE, &text, &zones(), PROPOSAL)
+        .unwrap_err()
+        .0;
     assert!(said.contains("its format is 2"), "{said}");
+}
+
+/// Every zone is one that the map has, and whoever writes one wrong hears of it.
+#[test]
+fn how_rugged_a_zone_is_comes_from_the_proposal_until_the_atlas_says_it() {
+    let heights = heights();
+    let fuhrair = [1083.0, 1007.0];
+    let nari = [700.0, 1560.0];
+    assert!(heights.rugged(fuhrair) > 0.9);
+    assert_eq!(heights.rugged(nari), 0.0);
+    let text = file(FILE);
+    let said = text.replacen("\"metres\":850", "\"rugged\":0.5,\"metres\":850", 1);
+    assert_ne!(said, text);
+    let said = Heights::read(FILE, &said, &zones(), PROPOSAL).unwrap();
+    assert!(
+        (said.rugged(fuhrair) - 0.5).abs() < 0.01,
+        "the Atlas's own counts"
+    );
+    let wrong = PROPOSAL.replacen("\"rugged\": 1", "\"rugged\": 3", 1);
+    let wrong = Heights::read(FILE, &text, &zones(), &wrong).unwrap_err().0;
+    assert!(wrong.contains("3 rugged"), "{wrong}");
 }

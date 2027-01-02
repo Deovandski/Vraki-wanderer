@@ -1,0 +1,7 @@
+{
+  "format": 1,
+  "relief": [
+    {"zone": "fuhrair-mountains-north", "rugged": 1},
+    {"zone": "fuhrair-mountains-south", "rugged": 1}
+  ]
+}

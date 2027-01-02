@@ -24,6 +24,8 @@ pub struct Heights {
     places: BTreeMap<String, f64>,
     /// How many metres there are between a valley and a hilltop near a spot.
     hilly: Vec<Vec<i32>>,
+    /// How rugged the hills near a spot are, in hundredths: nothing where they are round.
+    rugged: Vec<Vec<i32>>,
     /// Which squares of the grid a cliff runs through or near.
     broken: Vec<Vec<bool>>,
     /// Which spots of the grid are on top of one.
@@ -91,6 +93,19 @@ struct Lies {
 struct Hilly {
     zone: String,
     metres: i32,
+    rugged: Option<f64>,
+}
+
+/// The proposal for what the Atlas doesn't have yet: how rugged each zone is.
+#[derive(Deserialize)]
+struct Proposed {
+    relief: Vec<Rugged>,
+}
+
+#[derive(Deserialize)]
+struct Rugged {
+    zone: String,
+    rugged: f64,
 }
 
 /// The same for the website: each number of a row is how much it differs from the one before it, which takes half the
@@ -104,6 +119,8 @@ struct Packed {
     cliffs: Vec<Vec<Point>>,
     places: BTreeMap<String, f64>,
     hilly: Vec<Vec<i32>>,
+    /// A row without anything rugged is empty.
+    rugged: Vec<Vec<i32>>,
 }
 
 /// Each number less the one before it.
@@ -133,12 +150,22 @@ impl From<Heights> for Packed {
             cliffs: h.cliffs,
             places: h.places,
             hilly: h.hilly.iter().map(|r| steps(r)).collect(),
+            rugged: (h.rugged.iter())
+                .map(|r| {
+                    if r.iter().any(|v| *v != 0) {
+                        steps(r)
+                    } else {
+                        vec![]
+                    }
+                })
+                .collect(),
         }
     }
 }
 
 impl From<Packed> for Heights {
     fn from(p: Packed) -> Heights {
+        let wide = p.ground.first().map_or(0, Vec::len);
         let mut heights = Heights {
             step: p.step,
             ground: p.ground.iter().map(|r| sums(r)).collect(),
@@ -147,6 +174,9 @@ impl From<Packed> for Heights {
             cliffs: p.cliffs,
             places: p.places,
             hilly: p.hilly.iter().map(|r| sums(r)).collect(),
+            rugged: (p.rugged.iter())
+                .map(|r| if r.is_empty() { vec![0; wide] } else { sums(r) })
+                .collect(),
             broken: vec![],
             top: vec![],
         };
@@ -178,8 +208,9 @@ fn inside_by(rings: &[Vec<Point>], at: Point) -> f64 {
 }
 
 impl Heights {
-    /// Reads `elevation/made/elevation.json`.
-    pub fn read(file: &str, text: &str, zones: &Zones) -> Result<Heights, Refused> {
+    /// Reads `elevation/made/elevation.json`. How rugged a zone is comes from a proposal as long as that file doesn't say
+    /// it of any.
+    pub fn read(file: &str, text: &str, zones: &Zones, proposal: &str) -> Result<Heights, Refused> {
         let f: File = serde_json::from_str(text).map_err(|e| Refused(format!("{file}: {e}")))?;
         if f.format != 1 {
             return refuse(format!(
@@ -202,19 +233,41 @@ impl Heights {
         if let Some(b) = all.into_iter().find(|b| !b".sr".contains(b) && !lake(*b)) {
             return refuse(format!("{file}: no water is called '{}'", char::from(b)));
         }
-        let metres = |at: Point| {
-            let zone = zones.at(at);
+        let shares: Vec<Rugged> = if f.relief.iter().any(|r| r.rugged.is_some()) {
+            let own = |r: &Hilly| Rugged {
+                zone: r.zone.clone(),
+                rugged: r.rugged.unwrap_or(0.0),
+            };
+            f.relief.iter().map(own).collect()
+        } else {
+            let proposed: Proposed = serde_json::from_str(proposal)
+                .map_err(|e| Refused(format!("the proposal for {file}: {e}")))?;
+            proposed.relief
+        };
+        if let Some(r) = shares.iter().find(|r| !(0.0..=1.0).contains(&r.rugged)) {
+            return refuse(format!(
+                "{file}: {} is {} rugged, and not 0 to 1",
+                r.zone, r.rugged
+            ));
+        }
+        let all = |of: &dyn Fn(&str) -> i32| -> Vec<Vec<i32>> {
+            let at = |i: usize, j: usize| of(zones.at([i, j].map(|n| n as f64 * f.step)));
+            (0..f.ground.len())
+                .map(|j| (0..wide).map(|i| at(i, j)).collect())
+                .collect()
+        };
+        let hilly = all(&|zone| {
             let found = f.relief.iter().find(|r| r.zone == zone);
             found.map_or(0, |r| r.metres)
-        };
-        let row = |j: usize| -> Vec<i32> {
-            let at = |i: usize| metres([i, j].map(|n| n as f64 * f.step));
-            (0..wide).map(at).collect()
-        };
-        let hilly = (0..f.ground.len()).map(row).collect();
+        });
+        let rugged = all(&|zone| {
+            let found = shares.iter().find(|r| r.zone == zone);
+            found.map_or(0, |r| (r.rugged * 100.0).round() as i32)
+        });
         let mut heights = Heights {
             step: f.step,
             hilly,
+            rugged,
             ground: f.ground,
             water: f.water.into_iter().map(String::into_bytes).collect(),
             lakes: f.waters.iter().map(|w| w.level).collect(),
@@ -353,6 +406,28 @@ impl Heights {
     pub fn hilly(&self, at: Point) -> f64 {
         let on = |([i, j], part): ([usize; 2], f64)| part * f64::from(self.hilly[j][i]);
         self.four(at).into_iter().map(on).sum()
+    }
+
+    /// How rugged the hills near a spot are: 0 where they are round, and 1 where they are ridges, faces and gullies.
+    pub fn rugged(&self, at: Point) -> f64 {
+        let on = |([i, j], part): ([usize; 2], f64)| part * f64::from(self.rugged[j][i]);
+        self.four(at).into_iter().map(on).sum::<f64>() / 100.0
+    }
+
+    /// How steep the ground is around a spot of the grid: how many metres it rises to the east and to the south over one
+    /// step of the grid. Nothing beside a cliff, where it breaks off instead.
+    pub fn rise(&self, i: usize, j: usize) -> Point {
+        let most = [self.ground[0].len() - 1, self.ground.len() - 1];
+        let near = |n: usize, most: usize| (n.saturating_sub(1), (n + 1).min(most));
+        let ((w, e), (n, s)) = (near(i, most[0]), near(j, most[1]));
+        if (w..e).any(|i| (n..s).any(|j| self.broken[j][i])) {
+            return [0.0; 2];
+        }
+        let by = |a: i32, b: i32, far: usize| f64::from(b - a) / far.max(1) as f64;
+        [
+            by(self.ground[j][w], self.ground[j][e], e - w),
+            by(self.ground[n][i], self.ground[s][i], s - n),
+        ]
     }
 
     /// How high a town lies, by its id.

@@ -8,7 +8,7 @@ use atlas::{
 };
 use land::{Circle, Land, Link, Outline, Route, Site, Stop};
 use look::Bodies;
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
@@ -141,13 +141,57 @@ impl Files {
                 folk,
                 roster,
                 models,
+                steep: BTreeSet::new(),
             },
             folder: folder.into(),
         };
         if folder.join("world/paths.json").exists() {
             files.country.folk.roads = files.guards_around(&map)?;
         }
+        if folder.join("elevation/made/elevation.json").exists() {
+            files.country.steep = files.on_slopes()?;
+        }
         Ok(files)
+    }
+
+    /// The towns whose level ground would jut far out of a mountain, if it went as far around them as elsewhere.
+    fn on_slopes(&self) -> Result<BTreeSet<String>, String> {
+        /// How many metres it may be higher or lower than the land there.
+        const MOST: f64 = 50.0;
+        /// How far beyond the picture of a town that is looked at, in metres.
+        const BEYOND: f64 = 200.0;
+        let heights = self.heights()?;
+        let mut all = BTreeSet::new();
+        for id in self.ids()? {
+            let layout = self.layout(&id)?;
+            // One with a lake of its own is as level as that.
+            if layout.ground.iter().any(|g| g.kind == "water") {
+                continue;
+            }
+            let frame = layout.frame;
+            let Some(metres) = frame.metres_per_unit else {
+                continue;
+            };
+            let [x0, y0, x1, y1] = frame.bounds;
+            let middle = frame.at.unwrap_or([(x0 + x1) / 2.0, (y0 + y1) / 2.0]);
+            let half = [x1 - x0, y1 - y0].map(|v| (v / 2.0 * metres + BEYOND) / land::SCALE);
+            let level = heights.place(&id).unwrap_or_else(|| heights.at(middle));
+            let round = (-2..=2).flat_map(|i| (-2..=2).map(move |j| [i, j].map(f64::from)));
+            let mut round = round.map(|v| [0, 1].map(|n| middle[n] + half[n] * v[n] / 2.0));
+            let off = |at| (heights.smooth(at) - level).abs() * town::TALL;
+            // A town by a cliff is at two heights anyway, and those inside of a mountain have their own ground.
+            let inside = frame.view != "top" || self.look(&id).cave;
+            let cliff = round.clone().any(|at| heights.cliff(at).is_some());
+            if !cliff && !inside && round.any(|at| off(at) > MOST) {
+                all.insert(id);
+            }
+        }
+        Ok(all)
+    }
+
+    /// The towns on the side of a mountain.
+    pub fn steep(&self) -> &BTreeSet<String> {
+        &self.country.steep
     }
 
     fn guards_around(&self, map: &WorldMap) -> Result<BTreeMap<String, Vec<String>>, String> {
@@ -299,7 +343,9 @@ impl Files {
     /// How high the land is, for somebody who walks on it.
     pub fn heights(&self) -> Result<Heights, String> {
         let file = "elevation/made/elevation.json";
-        let all = Heights::read(file, &self.text(file)?, &self.zones()?);
+        // How rugged a zone is, is proposed to the Atlas, and used until its own file says it.
+        let proposal = include_str!("../../../proposals/elevation/rugged.json");
+        let all = Heights::read(file, &self.text(file)?, &self.zones()?, proposal);
         all.map(Heights::without_floors).map_err(|e| e.0)
     }
 

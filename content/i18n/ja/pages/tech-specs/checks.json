@@ -47,6 +47,10 @@
   "en": "and the finished engine walks in it",
   "t": "完成したエンジンがその中を歩く"
  },
+ "4a750dac9d7d": {
+  "en": "<strong>After each merge</strong>, the engine’s tests run once more and count which of its lines they use. The two badges on the project’s page on GitHub show the result.",
+  "t": "<strong>マージのたびに</strong>、エンジンのテストがもう一度実行され、コードのどの行が使われたかを数えます。結果は、GitHubのプロジェクトページにある2つのバッジに表示されます。"
+ },
  "602c96b70232": {
   "en": "Checking and publishing",
   "t": "確認と公開"

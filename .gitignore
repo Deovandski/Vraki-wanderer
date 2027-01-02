@@ -27,3 +27,6 @@ engine/target/
 public/engine/
 public/world/
 public/time-keeper/
+
+# What npm run engine:coverage counts
+coverage/

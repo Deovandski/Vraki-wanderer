@@ -169,11 +169,15 @@ impl Files {
                 continue;
             }
             let frame = layout.frame;
+            // A village is a dot on the map, and the ponds and woods drawn around it are its own.
+            if frame.at.is_some() {
+                continue;
+            }
             let Some(metres) = frame.metres_per_unit else {
                 continue;
             };
             let [x0, y0, x1, y1] = frame.bounds;
-            let middle = frame.at.unwrap_or([(x0 + x1) / 2.0, (y0 + y1) / 2.0]);
+            let middle = [(x0 + x1) / 2.0, (y0 + y1) / 2.0];
             let half = [x1 - x0, y1 - y0].map(|v| (v / 2.0 * metres + BEYOND) / land::SCALE);
             let level = heights.place(&id).unwrap_or_else(|| heights.at(middle));
             let round = (-2..=2).flat_map(|i| (-2..=2).map(move |j| [i, j].map(f64::from)));

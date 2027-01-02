@@ -276,6 +276,8 @@ pub struct Seat {
     pub level: f64,
     /// How far around it the land goes by it, in metres.
     pub ring: f64,
+    /// Is there water at its edge? That goes on into the land, and has to be level there.
+    pub(crate) wet: bool,
 }
 
 impl Seat {
@@ -415,7 +417,8 @@ impl Seat {
         let own = self.high(at);
         // Where the mountain falls away or goes up behind the town, the land follows it from the first steps on.
         let plain = natural.all - natural.crags;
-        let steep = ease(((plain - own).abs() - GENTLE[0]) / (GENTLE[1] - GENTLE[0]));
+        let dry = if self.wet { 0.0 } else { 1.0 };
+        let steep = dry * ease(((plain - own).abs() - GENTLE[0]) / (GENTLE[1] - GENTLE[0]));
         let begins = level + (FIRST - level) * steep;
         let sloped = own + (plain - own) * ease((away - begins) / (self.ring - begins));
         // That slope has its ridges and gullies soon.
@@ -432,6 +435,7 @@ pub(crate) fn seat(sites: Vec<Site>) -> Vec<Seat> {
             at: site.at.map(|v| v * SCALE),
             level: 0.0,
             ring: RING,
+            wet: site.edge.0.iter().flatten().any(|k| k.wet()),
             site,
         })
         .collect();

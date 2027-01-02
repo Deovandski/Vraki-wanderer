@@ -91,7 +91,7 @@ jobs:
           path: engine/pictures
           retention-days: 14
 
-  # Both only run after a merge, so a pull request never waits for them. They take a quarter of an hour or more.
+  # Both only run after a merge, so a pull request never waits for them. Counting takes about ten minutes.
   count:
     name: What the engine's tests run
     if: github.event_name != 'pull_request'

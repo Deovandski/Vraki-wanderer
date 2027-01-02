@@ -1,6 +1,6 @@
 // Runs the engine's tests and counts what they run, for the two badges on the README (.github/workflows/ci.yml › badges).
 // `npm run engine:coverage` writes coverage/tests.txt, such as 290/290, and coverage/engine.lcov. It needs Rust's own
-// counting tools (`rustup component add llvm-tools`) and nothing else, and it takes a quarter of an hour or more.
+// counting tools (`rustup component add llvm-tools`) and nothing else, and it takes about ten minutes on GitHub.
 //
 // It is that slow because every step of the engine counts itself. Threads that count at the same time wait for each other,
 // so each processor core gets a program of its own here. The tests of one module share the towns that they raise, so a

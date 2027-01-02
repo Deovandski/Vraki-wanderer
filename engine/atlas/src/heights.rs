@@ -93,18 +93,8 @@ struct Lies {
 struct Hilly {
     zone: String,
     metres: i32,
-    rugged: Option<f64>,
-}
-
-/// The proposal for what the Atlas doesn't have yet: how rugged each zone is.
-#[derive(Deserialize)]
-struct Proposed {
-    relief: Vec<Rugged>,
-}
-
-#[derive(Deserialize)]
-struct Rugged {
-    zone: String,
+    /// A copy from before the Atlas had this one is still read.
+    #[serde(default)]
     rugged: f64,
 }
 
@@ -208,9 +198,8 @@ fn inside_by(rings: &[Vec<Point>], at: Point) -> f64 {
 }
 
 impl Heights {
-    /// Reads `elevation/made/elevation.json`. How rugged a zone is comes from a proposal as long as that file doesn't say
-    /// it of any.
-    pub fn read(file: &str, text: &str, zones: &Zones, proposal: &str) -> Result<Heights, Refused> {
+    /// Reads `elevation/made/elevation.json`.
+    pub fn read(file: &str, text: &str, zones: &Zones) -> Result<Heights, Refused> {
         let f: File = serde_json::from_str(text).map_err(|e| Refused(format!("{file}: {e}")))?;
         if f.format != 1 {
             return refuse(format!(
@@ -233,18 +222,7 @@ impl Heights {
         if let Some(b) = all.into_iter().find(|b| !b".sr".contains(b) && !lake(*b)) {
             return refuse(format!("{file}: no water is called '{}'", char::from(b)));
         }
-        let shares: Vec<Rugged> = if f.relief.iter().any(|r| r.rugged.is_some()) {
-            let own = |r: &Hilly| Rugged {
-                zone: r.zone.clone(),
-                rugged: r.rugged.unwrap_or(0.0),
-            };
-            f.relief.iter().map(own).collect()
-        } else {
-            let proposed: Proposed = serde_json::from_str(proposal)
-                .map_err(|e| Refused(format!("the proposal for {file}: {e}")))?;
-            proposed.relief
-        };
-        if let Some(r) = shares.iter().find(|r| !(0.0..=1.0).contains(&r.rugged)) {
+        if let Some(r) = (f.relief.iter()).find(|r| !(0.0..=1.0).contains(&r.rugged)) {
             return refuse(format!(
                 "{file}: {} is {} rugged, and not 0 to 1",
                 r.zone, r.rugged
@@ -261,7 +239,7 @@ impl Heights {
             found.map_or(0, |r| r.metres)
         });
         let rugged = all(&|zone| {
-            let found = shares.iter().find(|r| r.zone == zone);
+            let found = f.relief.iter().find(|r| r.zone == zone);
             found.map_or(0, |r| (r.rugged * 100.0).round() as i32)
         });
         let mut heights = Heights {

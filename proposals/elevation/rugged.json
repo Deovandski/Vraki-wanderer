@@ -1,8 +1,0 @@
-{
-  "format": 1,
-  "relief": [
-    {"zone": "fuhrair-mountains-north", "rugged": 1, "basis": "stated", "source": "Deovandski, 2027-01-01: \"maybe we need to make the mountains a bit more hilly/steepy\", \"even more so at Fuhrair\""},
-    {"zone": "fuhrair-mountains-south", "rugged": 1, "basis": "stated", "source": "The same, about a spot in this zone"},
-    {"zone": "nari-mountains", "rugged": 0, "basis": "stated", "source": "The same: round slopes are what \"I would expect\" \"of the nari mountains\""}
-  ]
-}

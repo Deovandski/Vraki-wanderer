@@ -130,6 +130,8 @@ struct Heavens {
     folk: Folk,
     /// What the light models of its people lack.
     faces: Faces,
+    /// The towns on the side of a mountain.
+    steep: std::collections::BTreeSet<String>,
     metres_per_pixel: f64,
     weathers: Weathers,
     ground: Ground,
@@ -202,6 +204,7 @@ impl Wanderer {
                 folk: std::mem::take(&mut heavens.folk),
                 roster: Roster::default(),
                 models: HashMap::new(),
+                steep: std::mem::take(&mut heavens.steep),
             }),
             bodies: Bodies::new(std::mem::take(&mut heavens.faces)),
             heavens,

@@ -7,6 +7,11 @@ The Atlas's maintainers decide what they take over, and change it as they like. 
 | File | What it says |
 |---|---|
 | [`models/homes.json`](models/homes.json) | What is inside of a house that has no name. Asked for by Deovandski, 2026-12-31, on [issue 105](https://github.com/Deovandski/Vraki-wanderer/issues/105): "let use a modular system where the facts are stored on atlas and you raise the towns from those facts" |
+| [`elevation/rugged.json`](elevation/rugged.json) | How rugged each zone of the land is. Asked for by Deovandski, 2027-01-01: "maybe we need to make the mountains a bit more hilly/steepy", and round slopes are what he expects "of the nari mountains" ([decision 29](../docs/decisions/29-each-range-has-its-own-shape.md)) |
+
+## `elevation/rugged.json`, format 1
+
+**`relief`** is the list of that name in the Atlas's `elevation/made/elevation.json`, with one more number in a line: `rugged`, from 0 to 1. At 0 the hills of the zone are round, and at 1 they are sharp ridges, steep faces and gullies. It changes their shape and not how high they are, which `metres` says. A zone without the number is round. This is the one proposal that is a part of a file and not a file of its own: the engine reads the number in `elevation.json` as soon as any zone there has it.
 
 ## `models/homes.json`, format 1
 

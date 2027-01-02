@@ -13,6 +13,7 @@
 
 mod around;
 mod course;
+mod crags;
 mod distant;
 mod grades;
 mod journeys;
@@ -310,7 +311,7 @@ impl Land {
     fn uncut(&self, scenery: &Scenery, about: &[&Seat], at: Spot) -> f64 {
         let natural = self.relief.at(scenery, at);
         let seat = about.iter().min_by(|a, b| a.off(at).total_cmp(&b.off(at)));
-        let high = seat.map_or(natural, |s| s.level_with(at, natural, &self.relief));
+        let high = seat.map_or(natural.all, |s| s.level_with(at, natural, &self.relief));
         self.valley(high, &Near::new(&self.rivers, at, rivers::REACH), at)
     }
 }

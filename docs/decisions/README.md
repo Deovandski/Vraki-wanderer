@@ -32,3 +32,4 @@ One file for each choice that shapes the engine: what was asked, what was weighe
 | [26](26-one-cliff-between-the-halves-of-waterfall.md) | One cliff between the two halves of Waterfall | Deovandski |
 | [27](27-three-levels-and-a-watch.md) | Three levels, a first guess and a watch | Deovandski |
 | [28](28-finer-pictures-are-extras.md) | Five extras make the picture finer, for everybody whose device can | Deovandski |
+| [29](29-each-range-has-its-own-shape.md) | Each range has its own shape | Deovandski |

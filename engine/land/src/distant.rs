@@ -84,7 +84,7 @@ impl Growing {
                         .or_insert_with(|| land.relief.cell(scenery, c))
                 });
                 let seat = nearest(&seats, at);
-                let high = seat.map_or(natural, |s| s.level_with(at, natural, &land.relief));
+                let high = seat.map_or(natural.all, |s| s.level_with(at, natural, &land.relief));
                 self.tile.heights.push(high as f32);
             }
             return false;

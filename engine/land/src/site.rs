@@ -3,7 +3,7 @@
 //! Towns are as large as the Atlas measured them, and the land between them is smaller than its map says. Most have room
 //! enough. Those few that would lie on each other move apart, which is this engine's own rule.
 
-use crate::relief::{Relief, ease};
+use crate::relief::{High, Relief, ease};
 use crate::{SCALE, Spot};
 use atlas::Scenery;
 use serde::{Deserialize, Serialize};
@@ -15,6 +15,11 @@ const APART: f64 = 300.0;
 const RING: f64 = 700.0;
 /// How far apart two spots of an [`Edge`] are, in metres.
 const STEP: f64 = 2.0;
+/// How many metres higher or lower the land is where a town begins to lie on the side of a mountain, and where it does.
+const GENTLE: [f64; 2] = [25.0, 70.0];
+/// How far from the ground of such a town its slope begins, and how far on that has all of its ridges, in metres.
+const FIRST: f64 = 12.0;
+const CUT: f64 = 130.0;
 /// How high the mountain over a town that lies inside of one is.
 const OVER: f64 = 110.0;
 
@@ -271,6 +276,8 @@ pub struct Seat {
     pub level: f64,
     /// How far around it the land goes by it, in metres.
     pub ring: f64,
+    /// Is there water at its edge? That goes on into the land, and has to be level there.
+    pub(crate) wet: bool,
 }
 
 impl Seat {
@@ -332,7 +339,7 @@ impl Seat {
             nearest.1
         });
         let level = lake.or(nearest.1).or(place);
-        self.level = level.unwrap_or_else(|| relief.at(scenery, self.at));
+        self.level = level.unwrap_or_else(|| relief.at(scenery, self.at).all);
     }
 
     /// How high the ground of the town is that lies nearest to a spot of the land.
@@ -395,7 +402,7 @@ impl Seat {
     }
 
     /// How high the ground is around it: level at first, and then as high as it would be without the town.
-    pub(crate) fn level_with(&self, at: Spot, natural: f64, relief: &Relief) -> f64 {
+    pub(crate) fn level_with(&self, at: Spot, natural: High, relief: &Relief) -> f64 {
         let away = self.off(at);
         if away <= 0.0 {
             if self.site.closed {
@@ -406,9 +413,17 @@ impl Seat {
         }
         // The slope begins now nearer and now farther, so that nobody sees that a town's ground has corners.
         let half = self.ring / 2.0;
-        let begins = half * (1.25 + 0.5 * relief.hills(at, 170.0));
+        let level = half * (1.25 + 0.5 * relief.hills(at, 170.0));
         let own = self.high(at);
-        own + (natural - own) * ease((away - begins) / (self.ring - begins))
+        // Where the mountain falls away or goes up behind the town, the land follows it from the first steps on.
+        let plain = natural.all - natural.crags;
+        let dry = if self.wet { 0.0 } else { 1.0 };
+        let steep = dry * ease(((plain - own).abs() - GENTLE[0]) / (GENTLE[1] - GENTLE[0]));
+        let begins = level + (FIRST - level) * steep;
+        let sloped = own + (plain - own) * ease((away - begins) / (self.ring - begins));
+        // That slope has its ridges and gullies soon.
+        let cut = ease((away - begins) / (CUT + (self.ring - begins - CUT) * (1.0 - steep)));
+        sloped + natural.crags * cut
     }
 }
 
@@ -420,6 +435,7 @@ pub(crate) fn seat(sites: Vec<Site>) -> Vec<Seat> {
             at: site.at.map(|v| v * SCALE),
             level: 0.0,
             ring: RING,
+            wet: site.edge.0.iter().flatten().any(|k| k.wet()),
             site,
         })
         .collect();

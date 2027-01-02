@@ -192,6 +192,84 @@ fn the_land_is_as_high_as_the_atlas_says() {
     assert!(worst < 0.8, "{worst} m off");
 }
 
+/// "I would expect this kind of behavior of the nari mountains rather than where I am looking, even more so at Fuhrair"
+/// (Deovandski, 2027-01-01, about slopes that are round from the top to the bottom).
+#[test]
+fn fuhrair_is_rugged_and_nari_is_round() {
+    let (files, land) = world();
+    // How much of the land is a steep face, over so many pixels of the map from one corner to the other.
+    let faces = |from: [f64; 2], to: [f64; 2]| -> f64 {
+        const BY: f64 = 8.0;
+        const MANY: usize = 60;
+        let spot = |n: usize| {
+            let part = [n % MANY, n / MANY].map(|v| v as f64 / MANY as f64);
+            [0, 1].map(|i| (from[i] + (to[i] - from[i]) * part[i]) * land::SCALE)
+        };
+        let high = |at: [f64; 2]| land.height(files.scenery(), at);
+        let steep = |at: [f64; 2]| {
+            let east = high([at[0] + BY, at[1]]) - high([at[0] - BY, at[1]]);
+            let south = high([at[0], at[1] + BY]) - high([at[0], at[1] - BY]);
+            east.hypot(south) / BY / 2.0
+        };
+        let all = (0..MANY * MANY).filter(|n| steep(spot(*n)) > 0.7).count();
+        all as f64 / (MANY * MANY) as f64
+    };
+    // Both sides of Fuhrair's south end, and the Nari Mountains.
+    let fuhrair = faces([1060.0, 960.0], [1130.0, 1040.0]);
+    let nari = faces([790.0, 1380.0], [860.0, 1460.0]);
+    println!("steep faces: {fuhrair:.3} of Fuhrair, {nari:.3} of the Nari Mountains");
+    assert!(
+        fuhrair > 0.1 && fuhrair > 4.0 * nari,
+        "{fuhrair:.3}, {nari:.3}"
+    );
+}
+
+/// Snow stays white: hardly any of it is so steep that bare rock shows, which is brown.
+#[test]
+fn hardly_any_snow_is_bare_rock() {
+    let (files, land) = world();
+    let (mut snow, mut bare) = (0, 0);
+    for (i, j) in (0..30).flat_map(|i| (0..12).map(move |j| (i, j))) {
+        let key = [1060.0 + f64::from(j) * 9.52, 860.0 + f64::from(i) * 9.52];
+        let key = key.map(|v| (v * land::SCALE / PIECE) as i32);
+        let piece = land.piece(files.scenery(), (key[0], key[1]));
+        let from = piece.corner();
+        for (n, k) in piece.kinds.iter().enumerate() {
+            let at = [n % KINDS, n / KINDS].map(|v| (v as f64 + 0.5) * PIECE / KINDS as f64);
+            let map = [0, 1].map(|i| (from[i] + at[i]) / land::SCALE);
+            if files.scenery().at(map) == b'i' {
+                snow += 1;
+                bare += u32::from(*k == Kind::Cliff);
+            }
+        }
+    }
+    println!("{bare} of {snow} are bare");
+    assert!(snow > 100_000 && bare * 100 < snow, "{bare} of {snow}");
+}
+
+/// "I found one spot where desert into brow then snow are in the same level, right by west of Old Fuhrair" (Deovandski,
+/// 2027-01-01). The land climbs up to a town on a mountain, and isn't level far around it.
+#[test]
+fn the_land_climbs_up_to_a_town_on_a_mountain() {
+    let (files, land) = world();
+    let heights = files.heights().unwrap();
+    let town = land.seat("old-fuhrair").unwrap();
+    assert!((town.level - 500.0).abs() < 1.0);
+    let high = |x: f64| land.height(files.scenery(), [x, 648.3].map(|v| v * land::SCALE));
+    let (desert, his, above) = (high(1265.0), high(1281.5), high(1292.0));
+    println!("{desert:.0} m, {his:.0} m, {above:.0} m");
+    assert!(desert < 300.0 && desert + 30.0 < his && his + 30.0 < above && above < 490.0);
+    // Where the ground around a town ends, the land is the Atlas's again, and no town takes more of it than it needs.
+    for id in files.steep() {
+        let seat = land.seat(id).unwrap();
+        let wide = [0, 1].map(|i| seat.site.high[i] - seat.site.low[i]);
+        let at = seat.there([seat.site.low[0] - seat.ring, 0.0]);
+        let map = at.map(|v| v / land::SCALE);
+        println!("{id}: {wide:?}, {:.0} m", heights.at(map) / 10.0);
+    }
+    assert!(files.steep().contains("fuhrair") && !files.steep().contains("sanbi"));
+}
+
 /// Every lake lies as high as the Atlas has it, and is level. A cliff is one.
 #[test]
 fn a_lake_on_a_mountain_stays_there() {

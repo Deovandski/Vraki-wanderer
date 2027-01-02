@@ -4,7 +4,7 @@ use crate::files::Files;
 use land::{Around, GRID, KINDS, Land, PIECE, Seat, Station};
 use std::path::Path;
 use std::sync::OnceLock;
-use town::Kind;
+use town::{Kind, Stand};
 use walk::{Field, Intent, Open, Walker};
 
 /// To measure all towns takes some seconds, so it is done once.
@@ -23,7 +23,7 @@ fn open(land: &Land) -> impl Iterator<Item = &Seat> {
 
 /// Spots all around the ground of a town, so many metres outside of it, in its own metres.
 fn around(seat: &Seat, out: f64, every: f64) -> Vec<[f64; 2]> {
-    let ([x0, z0], [x1, z1]) = (seat.site.low, seat.site.high);
+    let [[x0, z0], [x1, z1]] = seat.site.open();
     let steps = |a: f64, b: f64| (1..((b - a) / every) as usize).map(move |n| a + n as f64 * every);
     let sides = steps(x0, x1).flat_map(|x| [[x, z0 - out], [x, z1 + out]]);
     sides
@@ -102,11 +102,15 @@ fn a_town_turns_into_the_land_without_a_step() {
     for seat in open(land).filter(|s| !s.site.closed) {
         let town = files.raise(&seat.site.id).unwrap();
         let (mut same, mut all) = (0, 0);
+        let [low, edge] = seat.site.open();
         for own in around(seat, 1.0, 10.0) {
             let there = seat.there(own);
+            // There a mountain begins.
+            if seat.site.front.is_some() && own[1] < low[1] {
+                continue;
+            }
             let high = land.height(files.scenery(), there);
-            let inside =
-                [0, 1].map(|i| own[i].clamp(seat.site.low[i] + 1.0, seat.site.high[i] - 1.0));
+            let inside = [0, 1].map(|i| own[i].clamp(low[i] + 1.0, edge[i] - 1.0));
             let here = inside.map(|v| v as f32);
             // In the town the cliff of Waterfall is a wall, and in the land a slope.
             let steep =
@@ -176,7 +180,7 @@ fn the_land_is_as_high_as_the_atlas_says() {
         let round = (-6..=6).flat_map(|x| (-6..=6).map(move |y| [x, y]));
         let mut round = round.map(|d| [0, 1].map(|n| on_map[n] + f64::from(d[n]) * 2.0));
         let changed = heights.cliff(on_map).is_some()
-            || land.seats().iter().any(|s| s.off(at) < s.ring)
+            || land.seats().iter().any(|s| s.beside(at) < s.ring)
             || (land.ways().iter().chain(land.rivers_found())).any(|w| w.near(at, 200.0))
             || round.any(|p| Kind::of_letter(files.scenery().at(p)).wet());
         if changed {
@@ -403,8 +407,9 @@ fn the_land_and_the_rooms_beside_a_town_keep_apart() {
     for seat in open(land) {
         let mut town = files.raise(&seat.site.id).unwrap();
         let spots: Vec<_> = (town.rooms.iter())
-            .map(|r| [r.house().x, r.house().z].map(f64::from))
-            .filter(|at| seat.off(seat.there(*at)) > 0.0)
+            .map(|r| [r.house().x, r.house().z])
+            .filter(|at| town.ground.index(at[0], at[1]).is_none())
+            .map(|at| at.map(f64::from))
             .collect();
         beside += spots.len();
         for at in spots {
@@ -973,4 +978,52 @@ fn the_mountain_fits_the_steps_of_gandew() {
             }
         }
     }
+}
+
+/// Sundeath lies inside of its mountain, and that is the land's: nothing of the cavern comes out of it, and it begins
+/// under the front that the town has.
+#[test]
+fn the_mountain_lies_over_all_of_sundeath() {
+    /// How high the folds of the cavern's roof are at most.
+    const HIGHEST: f32 = 52.0 + town::CAVE_RISE;
+    let (files, land) = world();
+    let seat = land.seat("sundeath").unwrap();
+    let town = files.raise("sundeath").unwrap();
+    assert!(!seat.site.closed && seat.site.front.is_some());
+    let high = |own: [f64; 2]| land.height(files.scenery(), seat.there(own)) - seat.level;
+    let inside = (town.things.iter()).filter(|t| !town.before_the_mountain([t.x, t.z]));
+    let mut many = 0;
+    for t in inside {
+        let top = match t.stand {
+            Stand::CaveRoof | Stand::CaveWall => HIGHEST,
+            Stand::CaveSpike => continue,
+            _ => t.high,
+        };
+        let over = high([t.x, t.z].map(f64::from));
+        assert!(over > f64::from(top) + 3.0, "{t:?} under {over:.0} m");
+        many += 1;
+    }
+    assert!(many > 1000, "only {many}");
+    // Under the front, from its foot to its top, and never through it.
+    let [door, into] = town.main_door().unwrap();
+    let mut seen = 0;
+    for u in (-1050..=1050).step_by(7) {
+        let high_there = f64::from(town::ridge(u as f32));
+        for far in (0..200).step_by(2) {
+            let far = f64::from(far);
+            let front = (far / f64::from(town::LEAN)).min(high_there);
+            let own = [
+                f64::from(door[0]) + f64::from(u) * f64::from(into[1]),
+                f64::from(door[1]) + f64::from(town::FOOT) - far,
+            ];
+            let on = far < high_there * f64::from(town::LEAN);
+            let over = high(own) - front;
+            assert!(
+                !on || over < 0.5,
+                "{u} m aside, {far} m in: {over:.1} m over the front"
+            );
+            seen += u32::from(on);
+        }
+    }
+    assert!(seen > 4000, "only {seen}");
 }

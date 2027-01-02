@@ -373,7 +373,7 @@ fn bent(course: &Course, drift: &Drift) -> Vec<Spot> {
 /// Puts a spot beside the towns that it would be in: a circle that the map has right at a large city.
 pub(crate) fn beside(seats: &[Seat], mut at: Spot) -> Spot {
     for s in seats {
-        if s.off(at) >= OFF {
+        if s.beside(at) >= OFF {
             continue;
         }
         let own = s.own(at);

@@ -586,6 +586,7 @@ impl Wanderer {
                 self.walker.look(0.0, LOOK_DOWN);
             }
             self.clock.pass(f64::from(way.hours));
+            self.is_put(self.walker.at);
         }
         self.clock.go_on(seconds.min(1.0));
         self.get_on();
@@ -793,10 +794,8 @@ impl Wanderer {
         let (Some(scene), Some(view)) = (&self.scene, &self.view) else {
             return vec![];
         };
-        if scene
-            .town
-            .before_the_mountain(self.walker.at.map(|v| v as f32))
-        {
+        let here = self.walker.at.map(|v| v as f32);
+        if scene.town.cave && (scene.town.out || scene.town.before_the_mountain(here)) {
             return vec![];
         }
         let [x, z] = scene.town.really_at(self.walker.at);
@@ -1189,7 +1188,9 @@ impl Wanderer {
         }
         self.dressed_at = Some(now);
         let (turn, snow) = self.season();
-        let dress = Dress::of(turn, snow, &self.country.looks.of(&scene.town.id));
+        let mut look = self.country.looks.of(&scene.town.id);
+        look.cave &= !scene.town.out;
+        let dress = Dress::of(turn, snow, &look);
         if self.dress == Some(dress) {
             return Ok(());
         }

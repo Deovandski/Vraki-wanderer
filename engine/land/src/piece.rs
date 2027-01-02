@@ -419,7 +419,7 @@ fn bare(kinds: &mut [Kind], heights: &[f32]) {
 }
 
 pub(crate) fn nearest<'a>(seats: &[&'a Seat], at: Spot) -> Option<&'a Seat> {
-    let all = seats.iter().map(|s| (*s, s.off(at)));
+    let all = seats.iter().map(|s| (*s, s.beside(at)));
     let near = all.min_by(|a, b| a.1.total_cmp(&b.1))?;
     (near.1 < near.0.ring).then_some(near.0)
 }

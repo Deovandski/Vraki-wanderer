@@ -114,7 +114,7 @@ impl Land {
                 let at = spot(c);
                 let about: Vec<_> = self.about(at, 0.0).collect();
                 // A town is no thoroughfare.
-                let town = about.iter().any(|s| s.off(at) < 60.0);
+                let town = about.iter().any(|s| s.beside(at) < 60.0);
                 hard(self.wild(scenery, &about, at), water) + if town { 200 } else { 0 }
             })
         };

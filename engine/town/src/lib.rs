@@ -101,7 +101,7 @@ pub use line::{Line, Rider, SPUR};
 pub use lookouts::{GALLERY, LAMP, SIDES as LIGHTHOUSE_SIDES};
 pub use models::{Shape, Standing, turned};
 pub use named::Named;
-pub use outside::SLOPE;
+pub use outside::{FOOT, LEAN, SLOPE, ridge};
 pub use passage::Passage;
 pub use people::{LOOKS, Person};
 pub use plan::Plan;

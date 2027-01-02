@@ -231,7 +231,7 @@ impl Land {
             });
             let cost = |p: &Spot| slope(*p) * WORTH + gap(*p, at);
             let dry = rings.filter(|p| !wet(*p));
-            let dry = dry.filter(|p| self.about(*p, 0.0).all(|s| s.off(*p) > 30.0));
+            let dry = dry.filter(|p| self.about(*p, 0.0).all(|s| s.beside(*p) > 30.0));
             let best = (!wet(at)).then_some(at).into_iter().chain(dry);
             let best = best.min_by(|a, b| cost(a).total_cmp(&cost(b)));
             Stop {
@@ -329,7 +329,7 @@ impl Land {
                 off > room
                     && kind.walkable()
                     && !kind.wet()
-                    && !about.iter().any(|s| s.off(at) < 4.0)
+                    && !about.iter().any(|s| s.beside(at) < 4.0)
             };
             let ring = |r: f64| {
                 (0..24).map(move |n| {

@@ -7,14 +7,12 @@ use crate::{
     textures::{Draw, Page},
 };
 use std::f32::consts::PI;
-use town::{SLOPE, Thing};
+use town::{LEAN, SLOPE, Thing, ridge};
 
 const ROCK: Layer = Layer::Sight(Stuff::SandRock);
 const MUD: Layer = Layer::Sight(Stuff::Mud);
 /// How many metres of rock one repeat of its texture shows.
 const BAY: f32 = 17.0;
-/// How far back the front leans, for every metre up.
-const LEAN: f32 = 0.36;
 
 /// Something between 0 and 1 that belongs to a pair of numbers.
 fn own(a: i32, b: i32) -> f32 {
@@ -22,25 +20,20 @@ fn own(a: i32, b: i32) -> f32 {
     n - n.floor()
 }
 
-/// How high the mountain is, so far to the left of its door. The Atlas has its peak a little to the right, and the slopes
-/// steepest there. It is higher than the roof of the cavern everywhere.
-fn top(u: f32) -> f32 {
-    let far = ((u + 13.0) / 430.0).abs().min(1.0);
-    92.0 + 165.0 * (1.0 - far).powf(1.35) + 7.0 * (u / 37.0).sin() + 4.0 * (u / 13.0 + 1.0).sin()
-}
-
 impl Mesh {
     /// A piece of its front, in columns and rows that go on in the next piece.
     pub(crate) fn slope(&mut self, t: &Thing, n: i8) {
         const COLUMNS: i32 = 2;
         const ROWS: [f32; 8] = [0.0, 0.05, 0.14, 0.27, 0.43, 0.61, 0.8, 1.0];
+        /// How far behind its edge its top reaches, and how much higher than that it is there.
+        const TOP: [[f32; 2]; 2] = [[28.0, 0.5], [36.0, -5.0]];
         let me = Own::of(t);
         let first = i32::from(n) * COLUMNS;
         let step = SLOPE / COLUMNS as f32;
         // The front stands `t.d` before its middle.
         let spot = |i: i32, j: usize| {
             let u = (first + i) as f32 * step;
-            let y = ROWS[j] * top(u);
+            let y = ROWS[j] * ridge(u);
             // Ribs that run down from the peak, and are widest at the foot.
             let rib = 5.0 * (u / 23.0).sin() + 3.0 * (u / 9.0 + 2.0).sin();
             let rough = rib * (1.0 - ROWS[j]) * ROWS[j] * 2.6 + 4.0 * own(first + i, j as i32);
@@ -56,6 +49,24 @@ impl Mesh {
                 let shade = 0.9 + 0.35 * turned + 0.12 * own(first + i + 91, j as i32 + 17);
                 let q = q.map(|(at, uv, _)| (at, uv));
                 self.quad(q, ROCK, shade.clamp(0.6, 1.1));
+            }
+            // Its top goes on over the steep part of the land behind it, and down into that.
+            let behind = |i: i32, [far, up]: [f32; 2]| {
+                let u = (first + i) as f32 * step;
+                let at = [i as f32 * step - SLOPE / 2.0, ridge(u) + up];
+                let back = LEAN * ridge(u) + far;
+                (me.spot(at[0], at[1], back), [u / BAY, -back / BAY])
+            };
+            let edge = |i: i32, k: usize| match k {
+                0 => {
+                    let (at, uv, _) = spot(i, ROWS.len() - 1);
+                    (at, uv)
+                }
+                _ => behind(i, TOP[k - 1]),
+            };
+            for k in 0..TOP.len() {
+                let q = [(i, k), (i + 1, k), (i + 1, k + 1), (i, k + 1)];
+                self.quad(q.map(|(i, k)| edge(i, k)), ROCK, 1.05);
             }
         }
     }

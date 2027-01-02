@@ -164,11 +164,12 @@ impl Wanderer {
         })
     }
 
-    /// A town with the land around it. A town inside a mountain has none.
+    /// A town with the land around it. Inside a mountain there is none.
     pub(crate) fn open_country<'a>(&'a self, scene: &'a Scene) -> Open<'a> {
         let land = self.land.as_ref();
         let seat = land.and_then(|l| l.seat(&scene.town.id));
-        let field = land.zip(seat.filter(|s| !s.site.sealed()));
+        let inside = scene.town.cave && !scene.town.out;
+        let field = land.zip(seat.filter(|s| !s.site.sealed() && !inside));
         Open {
             town: &scene.town,
             field: field.map(|(land, seat)| Field {
@@ -267,18 +268,26 @@ impl Wanderer {
         let off = field.map_or(0.0, |f| f.off(self.walker.at));
         // Farther out nobody comes from one to the other on their feet.
         if off < NEAR_THE_EDGE {
-            self.set_out(off > 0.0);
+            // In a mountain there is no land, and before it one can go on over it.
+            let before = field.is_some() && scene.town.cave;
+            self.set_out(off > 0.0 || before);
         }
     }
 
     /// The same for somebody who is put at a spot.
     pub(crate) fn is_put(&mut self, at: Spot) {
         self.set_out(false);
-        let Some(scene) = &self.scene else { return };
-        let off = self.open_country(scene).field.map_or(0.0, |f| f.off(at));
+        let Some((scene, land)) = self.scene.as_ref().zip(self.land.as_ref()) else {
+            return;
+        };
+        let town = &scene.town;
+        let seat = land.seat(&town.id).filter(|s| !s.site.sealed());
+        let off = seat.map_or(0.0, |s| s.off(s.there(at)));
         let here = at.map(|v| v as f32);
-        let inside = scene.town.room_at(here).is_some() || scene.town.under_the_mountain(here);
-        self.set_out(off > 0.0 && !inside);
+        let on_it = town.ground.index(here[0], here[1]).is_some();
+        let inside = town.room_at(here).is_some() || on_it && town.under_the_mountain(here);
+        let before = seat.is_some() && town.cave && off <= 0.0;
+        self.set_out((off > 0.0 || before) && !inside);
     }
 
     /// Takes somebody to a spot of the town. Out on the land its rooms have to be found too.
@@ -295,8 +304,14 @@ impl Wanderer {
 
     /// Changes whether one is out there, and says what it was.
     pub(crate) fn set_out(&mut self, out: bool) -> bool {
-        let town = self.scene.as_mut().map(|s| &mut s.town.out);
-        town.is_some_and(|before| std::mem::replace(before, out))
+        let Some(town) = self.scene.as_mut().map(|s| &mut s.town) else {
+            return false;
+        };
+        if town.cave && town.out != out {
+            // Inside there are no seasons.
+            self.dressed_at = None;
+        }
+        std::mem::replace(&mut town.out, out)
     }
 
     fn count_circles(&mut self) {

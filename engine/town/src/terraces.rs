@@ -6,9 +6,9 @@
 //! the mountain. How wide it is drawn is how wide the ring is, and where something stands from left to right says how far
 //! around the ring it stands. The front looks south.
 //!
-//! The steps lie hundreds of metres above each other. Nobody sees one from another, so all of them lie at the same height
-//! here, each with the mountain on its inner side and nothing but air beyond its edge. The way from one to another leads
-//! through the halls inside the mountain (`halls.rs`).
+//! Each step is built on level ground like any other town, and [`Terraces::rise`] says how much higher it really lies. The
+//! mountain between the steps and around them is the land's (`land/src/steps.rs`), which reads [`Ledge`] for it. On foot
+//! the way from one step to another leads through the halls inside the mountain (`halls.rs`).
 
 use crate::geometry::V2;
 use crate::ground::Kind;
@@ -21,7 +21,13 @@ use std::f32::consts::TAU;
 /// How deep a step is cut into the mountain, in metres. The drawing leaves it open.
 const DEEP: f32 = 112.0;
 /// How high the wall behind a step is, before the mountain leans back.
-const WALL: f32 = 42.0;
+pub const WALL: f32 = 42.0;
+/// How far the level top of that wall goes back into the mountain.
+const SHOULDER: f32 = 50.0;
+/// How far the rock falls away at least under the edge of a step.
+pub const BRINK: f32 = 12.0;
+/// The Atlas's heights are a tenth as high here, as all of the land is.
+const TENTH: f64 = 0.1;
 /// Where the ways into the mountain are, in degrees around from the front.
 pub(crate) const DOORS: [f32; 4] = [0.0, 65.0, 180.0, -65.0];
 /// The most steps a mountain has here.
@@ -37,6 +43,24 @@ pub(crate) struct Ring {
     /// How high in the drawing its edge is at the front and at the sides.
     front: f64,
     side: f64,
+    /// How high it lies, as the Atlas has it.
+    height: f64,
+    /// How much higher it lies here than the lowest one, in metres.
+    up: f32,
+}
+
+/// What of a step the mountain around it has to know: how far its parts are from the middle of the mountain, and how much
+/// higher it lies than the lowest one. All in metres.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Ledge {
+    /// Where the level top of the wall behind it begins.
+    pub shoulder: f32,
+    /// Where that wall stands.
+    pub wall: f32,
+    /// Where it ends.
+    pub edge: f32,
+    /// How high it lies.
+    pub up: f32,
 }
 
 /// The steps of a mountain, the lowest first, and how to get from the drawing to them and back.
@@ -81,6 +105,8 @@ impl Terraces {
                     middle: (left[0] + right[0]) / 2.0,
                     front: d.points.iter().map(|p| p[1]).fold(f64::MIN, f64::max),
                     side: (left[1] + right[1]) / 2.0,
+                    height: d.height.unwrap_or(0.0),
+                    up: 0.0,
                 }
             })
             .filter(|r| r.inner() > DEEP)
@@ -89,6 +115,11 @@ impl Terraces {
         found.truncate(MOST);
         if found.is_empty() {
             return None;
+        }
+        // As much higher as the Atlas says, and never so little that the wall behind the step below has no room.
+        for n in 1..found.len() {
+            let told = (found[n].height - found[0].height) * TENTH;
+            found[n].up = (told as f32).max(found[n - 1].up + WALL + BRINK);
         }
         let mut rings = [Ring::default(); MOST];
         rings[..found.len()].copy_from_slice(&found);
@@ -117,9 +148,26 @@ impl Terraces {
             .unwrap_or(0)
     }
 
-    /// Which part of the town a spot is in, of those that can't see each other: a step, or the hall behind one.
-    pub fn part(&self, p: V2) -> usize {
-        halls::hall_at(p).map_or_else(|| self.level(p), |hall| MOST + hall)
+    /// Every step, the lowest first, as the mountain around them needs it.
+    pub fn ledges(&self) -> impl Iterator<Item = Ledge> {
+        self.all().iter().map(|r| Ledge {
+            shoulder: r.inner() - SHOULDER,
+            wall: r.inner(),
+            edge: r.r,
+            up: r.up,
+        })
+    }
+
+    /// How much higher the ground is here than on the lowest step. The halls lie as low as that.
+    pub fn rise(&self, p: V2) -> f32 {
+        // The wall itself stands on its step.
+        const THICK: f32 = 3.0;
+        if halls::hall_at(p).is_some() {
+            return 0.0;
+        }
+        let ring = &self.rings[self.level(p)];
+        let behind = p[0].hypot(p[1]) < ring.inner() - THICK;
+        ring.up + if behind { WALL } else { 0.0 }
     }
 
     /// How far one step lies above another, in metres.
@@ -206,11 +254,6 @@ pub(crate) fn cut(r: &mut Raising<'_>, t: &Terraces) -> Vec<Mark> {
         };
         let name = level.name.as_deref();
         let source = r.item(Part::Districts, &level.id, "level", name, &level.origin);
-        let circle = |far: f32| -> Vec<V2> {
-            (0..=180)
-                .map(|k| around(far, k as f32 / 180.0 * TAU))
-                .collect()
-        };
         // Snow lies on the highest step alone.
         let cold = n + 1 == t.count && t.count > 1;
         let floor = if cold { Kind::Snow } else { Kind::RedStone };
@@ -256,6 +299,76 @@ pub(crate) fn cut(r: &mut Raising<'_>, t: &Terraces) -> Vec<Mark> {
     marks
 }
 
+/// All around the mountain, so far from its middle.
+fn circle(far: f32) -> Vec<V2> {
+    let turn = |k: i32| k as f32 / 180.0 * TAU;
+    (0..=180).map(|k| around(far, turn(k))).collect()
+}
+
+/// The level top of the wall behind every step, and the sheer rock under its edge. They come last, so that no house is
+/// built up there. The top and the steps go on
+/// a little beyond where the land begins, so that no cell of air is between the two.
+pub(crate) fn crown(r: &mut Raising<'_>, t: &Terraces) {
+    for (n, ring) in t.all().iter().enumerate() {
+        let cold = n + 1 == t.count && t.count > 1;
+        let (rock, floor) = if cold {
+            (Kind::Snow, Kind::Snow)
+        } else {
+            (Kind::Mountain, Kind::RedStone)
+        };
+        let what = "the level top of the wall behind a step, and the sheer rock under its edge";
+        let source = r.rule(None, "mountain", "the mountain", what);
+        let half = SHOULDER / 2.0 + 1.0;
+        let top = circle(ring.inner() + 1.0 - half);
+        r.lay_line(source, &top, half, rock, &|k| k == Kind::Air);
+        r.lay_line(source, &circle(ring.r), 2.5, floor, &|k| k == Kind::Air);
+        let size = [20.0, 0.0, DEEPEST];
+        all_around(r, Stand::Brink { cold }, ring.r - 0.6, size, source);
+    }
+}
+
+/// Stands something up that looks away from the mountain.
+fn stand(
+    r: &mut Raising<'_>,
+    what: Stand,
+    [x, z]: V2,
+    turn: f32,
+    size: [f32; 3],
+    source: SourceId,
+) {
+    r.things.push(Thing {
+        stand: what,
+        x,
+        z,
+        w: size[0],
+        d: size[1],
+        turn: turn.sin().atan2(-turn.cos()),
+        high: size[2],
+        source,
+        lot: None,
+    });
+}
+
+/// A ring of pieces about so wide, and so deep and so high.
+fn all_around(
+    r: &mut Raising<'_>,
+    what: Stand,
+    far: f32,
+    [wide, deep, high]: [f32; 3],
+    source: SourceId,
+) {
+    let n = (TAU * far / wide).ceil();
+    let w = 2.0 * far * (TAU / 2.0 / n).tan() + 0.4;
+    for k in 0..n as u32 {
+        // Half a piece aside, so that the front has the middle of one.
+        let turn = k as f32 / n * TAU;
+        stand(r, what, around(far, turn), turn, [w, deep, high], source);
+    }
+}
+
+/// How far down the rock under an edge goes, in metres: deeper than any land there.
+const DEEPEST: f32 = 190.0;
+
 /// The mountain behind a step, the ways into it, and the low wall at the edge.
 fn wall_in(r: &mut Raising<'_>, ring: &Ring, source: SourceId, cold: bool) {
     let label = &r.source_of(source).label;
@@ -263,7 +376,7 @@ fn wall_in(r: &mut Raising<'_>, ring: &Ring, source: SourceId, cold: bool) {
         None,
         label,
         "the mountain",
-        "a wall behind the whole step, 42 metres high, and the slope above it",
+        "a wall behind the whole step, 42 metres high",
     );
     let edge = r.rule(
         None,
@@ -271,34 +384,19 @@ fn wall_in(r: &mut Raising<'_>, ring: &Ring, source: SourceId, cold: bool) {
         "a low wall",
         "all along the edge of the step, so that nobody falls",
     );
-    let mut stand = |stand: Stand, far: f32, turn: f32, size: [f32; 3], source: SourceId| {
-        let [x, z] = around(far, turn);
-        r.things.push(Thing {
-            stand,
-            x,
-            z,
-            w: size[0],
-            d: size[1],
-            // Its front looks away from the mountain.
-            turn: turn.sin().atan2(-turn.cos()),
-            high: size[2],
-            source,
-            lot: None,
-        });
-    };
-    let mut all_around = |what: Stand, far: f32, wide: f32, deep: f32, high: f32, source| {
-        let n = (TAU * far / wide).ceil();
-        let w = 2.0 * far * (TAU / 2.0 / n).tan() + 0.4;
-        for k in 0..n as u32 {
-            // Half a piece aside, so that the front has the middle of one.
-            stand(what, far, k as f32 / n * TAU, [w, deep, high], source);
-        }
-    };
     let crag = Stand::Crag { cold };
-    all_around(crag, ring.inner() - 2.0, 20.0, 4.0, WALL, rock);
-    all_around(Stand::Rampart, ring.r - 1.0, 12.0, 0.8, 1.1, edge);
+    // It stands a little over the rock behind it, so that nobody up there falls down.
+    all_around(r, crag, ring.inner() - 2.0, [20.0, 4.0, WALL + 1.1], rock);
+    all_around(r, Stand::Rampart, ring.r - 1.0, [12.0, 0.8, 1.1], edge);
     for turn in DOORS.map(f32::to_radians) {
         let size = [10.0, 2.4, 8.4];
-        stand(Stand::MountainDoor, ring.inner() + 1.2, turn, size, source);
+        stand(
+            r,
+            Stand::MountainDoor,
+            around(ring.inner() + 1.2, turn),
+            turn,
+            size,
+            source,
+        );
     }
 }

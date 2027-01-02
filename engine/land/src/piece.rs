@@ -35,6 +35,8 @@ pub struct Piece {
     pub built: Vec<(Thing, f32, Vec<Board>)>,
     /// The rails of its bridges: two ends of each, east, up and south.
     pub rails: Vec<[[f32; 3]; 2]>,
+    /// Do the steps of a mountain lie in it? Then it is painted finely from afar too, or its rock would come through them.
+    pub stepped: bool,
 }
 
 impl Piece {
@@ -198,6 +200,7 @@ impl Land {
             things: vec![],
             built: vec![],
             rails: vec![],
+            stepped: near.seats.iter().any(|s| s.has_a_step_near(middle, HALF)),
         };
         piece.things = self.wood(&near, &piece);
         piece.built = near.standing(&piece);

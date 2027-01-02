@@ -102,7 +102,7 @@ impl Wanderer {
         let off = |id: &str| land.seat(id).map(|s| s.off(there));
         let reach = f64::from(self.sees_as_far_as(0.0)) + BEFORE;
         let others = land.seats().iter().filter(|s| {
-            !s.site.closed
+            !s.site.sealed()
                 && s.site.id != here
                 && Some(s.site.id.as_str()) != have
                 && Some(s.site.id.as_str()) != raised
@@ -124,9 +124,12 @@ impl Wanderer {
         let Some((land, there)) = self.land.as_ref().zip(self.on_the_land()) else {
             return String::new();
         };
+        if !self.outside() && self.on_steps() {
+            return String::new();
+        }
         let mut closed = land.seats().iter().filter(|s| s.site.closed);
         closed
-            .find(|s| s.off(there) < REACH)
+            .find(|s| s.off(there) < REACH && s.at_the_foot(there))
             .map_or_else(String::new, |s| s.site.id.clone())
     }
 
@@ -160,7 +163,7 @@ impl Wanderer {
     pub(crate) fn open_country<'a>(&'a self, scene: &'a Scene) -> Open<'a> {
         let land = self.land.as_ref();
         let seat = land.and_then(|l| l.seat(&scene.town.id));
-        let field = land.zip(seat.filter(|s| !s.site.closed));
+        let field = land.zip(seat.filter(|s| !s.site.sealed()));
         Open {
             town: &scene.town,
             field: field.map(|(land, seat)| Field {
@@ -171,6 +174,11 @@ impl Wanderer {
                 out: scene.town.out,
             }),
         }
+    }
+
+    /// Is the town one on the steps of a mountain?
+    fn on_steps(&self) -> bool {
+        (self.scene.as_ref()).is_some_and(|s| s.town.plan.on_steps())
     }
 
     /// Where one is on the land. Nothing inside a mountain.
@@ -254,8 +262,9 @@ impl Wanderer {
         self.set_out(false);
         let Some(scene) = &self.scene else { return };
         let off = self.open_country(scene).field.map_or(0.0, |f| f.off(at));
-        let room = scene.town.room_at(at.map(|v| v as f32));
-        self.set_out(off > 0.0 && room.is_none());
+        let here = at.map(|v| v as f32);
+        let inside = scene.town.room_at(here).is_some() || scene.town.under_the_mountain(here);
+        self.set_out(off > 0.0 && !inside);
     }
 
     /// Takes somebody to a spot of the town. Out on the land its rooms have to be found too.

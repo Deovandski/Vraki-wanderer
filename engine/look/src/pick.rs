@@ -33,7 +33,7 @@ pub fn pick(town: &Town, camera: &Camera, [x, y]: [f32; 2], textures: &[u8]) -> 
     let things = here_things.iter().chain(beyond);
     for t in things.filter(|t| Some(*t) != house) {
         let d = [t.x - ray.from[0], t.z - ray.from[2]];
-        if !town.plan.in_reach(here, [t.x, t.z]) {
+        if !town.in_reach(here, [t.x, t.z]) {
             continue;
         }
         let size = t.w.hypot(t.d) / 2.0 + 1.0;
@@ -286,6 +286,7 @@ impl Ray {
             | Stand::Arch
             | Stand::MillWheel
             | Stand::Crag { .. }
+            | Stand::Brink { .. }
             | Stand::MountainDoor
             | Stand::GreatDoor
             | Stand::CaveWall

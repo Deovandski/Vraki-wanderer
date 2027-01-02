@@ -292,7 +292,8 @@ impl Mesh {
             }
             Stand::Castle(roof) => self.castle(t, roof),
             Stand::GrandHall => self.grand_hall(t),
-            Stand::Crag { cold } => self.crag(t, cold),
+            Stand::Crag { cold } => self.crag(t, [0.0, t.high], cold),
+            Stand::Brink { cold } => self.crag(t, [-t.high, 0.0], cold),
             Stand::MountainDoor => self.way_in(t, Layer::BlackDoor),
             Stand::GreatDoor => self.great_door(t),
             Stand::CaveWall => self.cave_wall(t),
@@ -967,44 +968,14 @@ impl Mesh {
         self.wall(a, b, [0.0, 6.8], Layer::BlackDoor, [1.0, 1.0], 1.0);
     }
 
-    /// A piece of the mountain: a sheer wall, and the slope above it, which gets narrower on its way in.
-    fn crag(&mut self, t: &Thing, cold: bool) {
+    /// A piece of the mountain: a sheer wall, from so low to so high.
+    fn crag(&mut self, t: &Thing, up: [f32; 2], cold: bool) {
         let own = Own::of(t);
         let layer = if cold { Layer::ColdCrag } else { Layer::Crag };
         let front = -t.d / 2.0;
         let (a, b) = (own.at(-t.w / 2.0, front), own.at(t.w / 2.0, front));
-        let times = [(t.w / 14.0).round().max(1.0), t.high / 14.0];
-        self.wall(a, b, [0.0, t.high], layer, times, 0.86);
-        // How far it is to the middle of the mountain, all around which the pieces stand.
-        let middle = t.x.hypot(t.z).max(200.0);
-        let (deep, rise) = if cold {
-            (middle * 0.96, middle * 0.62)
-        } else {
-            (190.0, 120.0)
-        };
-        let far = own.at(0.0, front + deep);
-        let narrow = 1.0 - deep / middle;
-        let (c, d) = (
-            [
-                far[0] + (b[0] - t.x) * narrow,
-                far[1] + (b[1] - t.z) * narrow,
-            ],
-            [
-                far[0] + (a[0] - t.x) * narrow,
-                far[1] + (a[1] - t.z) * narrow,
-            ],
-        );
-        let up = deep / 24.0;
-        self.quad(
-            [
-                ([a[0], t.high, a[1]], [0.0, up]),
-                ([b[0], t.high, b[1]], [times[0], up]),
-                ([c[0], t.high + rise, c[1]], [times[0], 0.0]),
-                ([d[0], t.high + rise, d[1]], [0.0, 0.0]),
-            ],
-            layer,
-            1.0,
-        );
+        let times = [(t.w / 14.0).round().max(1.0), (up[1] - up[0]) / 14.0];
+        self.wall(a, b, up, layer, times, 0.86);
     }
 
     /// The galleries of the hall inside the mountain, one over the other around the opening in the middle, and its roof.

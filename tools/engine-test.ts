@@ -536,6 +536,57 @@ w.paint();
 console.log(`sanbi: flew ${Math.round(flown)} m on a Big Winga, ${slowest.toFixed(1)} ms at most to look out for roofs`);
 w.open(world('drafts/layouts/sundeath.json'), world('views/sundeath.json'), undefined, () => 0);
 assert.equal(w.winga(), 'no sky', 'nobody flies inside a mountain');
+// Out of Gandew over the edge of each of its steps, down to the land, and up to the step again. On foot the edge holds.
+{
+  const w = make(false);
+  w.spread(world('land.json'), world('heights.json'));
+  bring(w, 'gandew');
+  w.open(world('drafts/layouts/gandew.json'), world('views/gandew.json'), undefined, () => performance.now());
+  const { steps } = (JSON.parse(world('land.json')) as { sites: { id: string; steps?: { wall: number; edge: number; up: number }[] }[] }).sites.find((s) => s.id === 'gandew')!;
+  assert.equal(steps!.length, 3);
+  const far = (): number => Math.hypot(w.at()[0], w.at()[1]);
+  const up = (): number => Number(/\tposition\t.*, (-?\d+) up\n/.exec(w.debug())?.[1] ?? 0);
+  for (const [n, step] of steps!.entries()) {
+    for (const degrees of [20, 110, 200, 290]) {
+      const way = (degrees * Math.PI) / 180;
+      const spot = (r: number): [number, number] => [Math.sin(way) * r, -Math.cos(way) * r];
+      const name = `step ${n + 1}, ${degrees} degrees`;
+      w.stand(...spot(step.edge - 5), way);
+      assert.ok(Math.abs(far() - step.edge + 5) < 3 && !w.outside(), `one stands on ${name}`);
+      for (let i = 0; i < 60 * 10; i++) w.go(1 / 60, 1, 0, 0, true);
+      assert.ok(far() < step.edge && !w.outside(), `${name}: on foot one stops at the low wall`);
+      assert.equal(w.winga(), 'rides', name);
+      const rises = (seconds: number, ahead: number, climb: number): void => {
+        for (let i = 0; i < 60 * seconds; i++) {
+          const before = [...w.at(), up()];
+          w.go(1 / 60, ahead, 0, 0, true, climb);
+          assert.ok(Math.hypot(w.at()[0] - before[0], w.at()[1] - before[1]) < 1 && Math.abs(up() - before[3]) < 3, `${name}: nothing jumps at ${w.at()}`);
+        }
+      };
+      rises(3, 0, 1);
+      const from = far();
+      rises(10, 1, 0);
+      assert.ok(far() > from + 250, `${name}: one flies out, ${Math.round(far() - from)} m`);
+      // From the highest step one may be over the next one by now.
+      for (let n = 0; n < 20 && !w.outside(); n++) rises(1, 1, 0);
+      assert.ok(w.outside() && w.on_land().length === 3, `${name}: and is out on the land`);
+      w.paint();
+      assert.equal(w.winga(), 'lands');
+      for (let i = 0; i < 60 * 30 && w.flies(); i++) w.go(1 / 60, 0, 0, 0, false);
+      assert.ok(!w.flies(), `${name}: one gets off out there`);
+      // And back: up as high as one gets, and towards the mountain until the step is under one.
+      assert.equal(w.winga(), 'rides', `${name}: and on again`);
+      w.look(way + Math.PI - w.at()[2], 0);
+      rises(14, 0, 1);
+      for (let i = 0; i < 60 * 60 && far() > step.edge - 30; i++) w.go(1 / 60, 1, 0, 0, true, 1);
+      assert.ok(far() < step.edge && far() > step.wall, `${name}: one is over it again: ${far()}`);
+      w.winga();
+      for (let i = 0; i < 60 * 30 && w.flies(); i++) w.go(1 / 60, 0, 0, 0, false);
+      assert.ok(!w.flies() && !w.outside() && Math.abs(up() - step.up) < 2, `${name}: and gets off on it, ${up()} up`);
+    }
+  }
+  console.log('gandew: flew out of its three steps on four sides, and back');
+}
 // From the end of a landing stage a boat goes to the other side.
 w.open(world('drafts/layouts/deltacross.json'), world('views/deltacross.json'), undefined, () => 0);
 const landing = w.spots().split('\n').map((l) => l.split('\t')).find((l) => l[2] === 'ferry')!;

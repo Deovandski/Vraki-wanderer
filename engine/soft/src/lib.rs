@@ -149,12 +149,8 @@ impl Soft {
             self.squares(1, other, street, &camera, &lights.street);
         }
         if let Some(land) = beyond.land {
-            let mut own = vec![scene.town.ground.oblong([0.0; 2])];
-            own.extend(
-                beyond
-                    .other
-                    .map(|(o, at)| o.town.ground.oblong([at[0], at[2]])),
-            );
+            let mut own = vec![scene.instead([0.0; 2])];
+            own.extend(beyond.other.map(|(o, at)| o.instead([at[0], at[2]])));
             for patch in land.in_sight(camera) {
                 if let Some(piece) = land.around.piece(patch.key) {
                     self.patch(piece, &patch, &own, camera, &lights.street);

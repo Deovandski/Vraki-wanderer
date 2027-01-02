@@ -4,6 +4,7 @@
 //! enough. Those few that would lie on each other move apart, which is this engine's own rule.
 
 use crate::relief::{Relief, ease};
+use crate::steps::{self, Tier};
 use crate::{SCALE, Spot};
 use atlas::Scenery;
 use serde::{Deserialize, Serialize};
@@ -147,8 +148,11 @@ pub struct Site {
     /// The cliff that it lies above and below.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub cliff: Option<Step>,
-    /// It lies inside a mountain, so nobody walks over its edge: one goes in by its gate.
+    /// It lies inside a mountain, or on its steps, so nobody walks over its edge: one goes in by its gate.
     pub closed: bool,
+    /// The steps of a town that is cut into a mountain, the lowest first. One flies over their edges.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub steps: Vec<Tier>,
 }
 
 impl Site {
@@ -159,6 +163,7 @@ impl Site {
         let size = [g.w, g.h].map(|n| n as f64 * f64::from(g.cell));
         let high = [low[0] + size[0], low[1] + size[1]];
         let closed = town.cave || town.plan.on_steps();
+        let steps: Vec<Tier> = town.plan.ledges().iter().map(Tier::of).collect();
         let half = f64::from(g.cell) / 2.0;
         // Clockwise, and always half a cell inside.
         let side = |n: usize| -> Vec<Kind> {
@@ -197,7 +202,7 @@ impl Site {
         let gates = |boat: bool| -> Vec<Gate> {
             let ways = town.exits.iter().filter(|e| (e.kind == "boat") == boat);
             ways.map(|e| Gate {
-                at: town.gate(e).map(f64::from),
+                at: at_the_foot(&steps, town.gate(e).map(f64::from)),
                 leads: e.leads.clone(),
                 trail: e.kind == "trail" || e.kind == "lane",
                 pier: boat.then(|| pier(town, e)).flatten(),
@@ -214,12 +219,26 @@ impl Site {
             docks: gates(true),
             cliff: town.cliff.as_ref().map(Step::of),
             closed,
+            steps,
         }
+    }
+
+    /// Is there nothing but rock around it, so that one doesn't even fly out?
+    pub fn sealed(&self) -> bool {
+        self.closed && self.steps.is_empty()
     }
 
     fn middle(&self) -> Spot {
         [0, 1].map(|i| (self.low[i] + self.high[i]) / 2.0)
     }
+}
+
+/// The same way out, but where the foot of a mountain with steps is. The drawing of one has its gates farther out.
+fn at_the_foot(steps: &[Tier], at: Spot) -> Spot {
+    let far = at[0].hypot(at[1]).max(1e-6);
+    steps
+        .first()
+        .map_or(at, |t| at.map(|v| v / far * (t.edge + 1.0)))
 }
 
 /// Where a boat lies in a town, when it can go straight from there to the edge.
@@ -277,6 +296,9 @@ impl Seat {
     /// How far a spot of the land is from the town's ground, in metres: less than nothing inside of it.
     pub fn off(&self, at: Spot) -> f64 {
         let own = self.own(at);
+        if !self.site.steps.is_empty() {
+            return steps::off(&self.site.steps, own);
+        }
         let out = [0, 1].map(|i| (self.site.low[i] - own[i]).max(own[i] - self.site.high[i]));
         if out[0] > 0.0 && out[1] > 0.0 {
             out[0].hypot(out[1])
@@ -300,6 +322,12 @@ impl Seat {
     pub(crate) fn settle(&mut self, relief: &Relief, scenery: &Scenery) {
         const EVERY: f64 = 40.0;
         const CLIFF: f64 = 30.0;
+        if !self.site.steps.is_empty()
+            && let Some(place) = relief.place(&self.site.id)
+        {
+            self.level = place;
+            return;
+        }
         let from = self.there([0, 1].map(|i| self.site.low[i] - self.ring));
         let size = [0, 1].map(|i| self.site.high[i] - self.site.low[i] + self.ring * 2.0);
         let steps = size.map(|v| (v / EVERY) as usize);
@@ -335,6 +363,16 @@ impl Seat {
         self.level = level.unwrap_or_else(|| relief.at(scenery, self.at));
     }
 
+    /// Is a step of its mountain this near to a spot?
+    pub(crate) fn has_a_step_near(&self, at: Spot, reach: f64) -> bool {
+        !self.site.steps.is_empty() && self.off(at) < reach + 30.0
+    }
+
+    /// Is a spot before the foot of its mountain, and not up on it?
+    pub fn at_the_foot(&self, at: Spot) -> bool {
+        !steps::on_the_mountain(&self.site.steps, self.own(at))
+    }
+
     /// How high the ground of the town is that lies nearest to a spot of the land.
     pub(crate) fn high(&self, at: Spot) -> f64 {
         /// How many metres a cliff is wide, as in the land around it.
@@ -350,6 +388,10 @@ impl Seat {
     pub(crate) fn about(&self, at: Spot, off: Spot, drift: &Drift) -> Option<Kind> {
         const PATCHES: f32 = 130.0;
         let away = self.off(at);
+        let rock = steps::kind(&self.site.steps, self.own(at));
+        if rock.is_some() {
+            return rock;
+        }
         if away <= 0.0 && self.site.closed {
             return Some(if away < -30.0 {
                 Kind::Mountain
@@ -396,6 +438,10 @@ impl Seat {
 
     /// How high the ground is around it: level at first, and then as high as it would be without the town.
     pub(crate) fn level_with(&self, at: Spot, natural: f64, relief: &Relief) -> f64 {
+        if !self.site.steps.is_empty() {
+            let natural = natural - self.level;
+            return self.level + steps::height(&self.site.steps, self.own(at), at, natural, relief);
+        }
         let away = self.off(at);
         if away <= 0.0 {
             if self.site.closed {

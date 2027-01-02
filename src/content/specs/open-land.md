@@ -42,4 +42,4 @@ Some boats of the Atlas go where its map shows dry ground. The walk has a river 
 
 How far one sees depends on the painter: three times as far with a graphics card as without one.
 
-Gandew and Sundeath lie inside their mountains. Whoever comes to the foot of the mountain goes in by its gate.
+Gandew and Sundeath lie in their mountains. Whoever comes to the foot of the mountain goes in by its gate. Gandew’s three steps are open to the sky, so a Big Winga can fly out over their edges and land on them again.

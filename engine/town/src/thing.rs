@@ -339,6 +339,11 @@ pub enum Stand {
         /// Is it the highest step's?
         cold: bool,
     },
+    /// The sheer rock under the edge of such a step. `high` is how far down it goes.
+    Brink {
+        /// Is it the highest step's?
+        cold: bool,
+    },
     /// A way into the mountain.
     MountainDoor,
     /// A piece of the rock around a town that is inside a mountain. Its front looks at the town.

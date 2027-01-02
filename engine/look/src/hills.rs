@@ -40,5 +40,27 @@ pub(crate) fn ground(town: &Town) -> Vec<Corner> {
         let [a, b, c, d] = spots.map(|[x, z]| [x, high, z, light([0.0; 2], 1.0)]);
         corners.extend([a, b, d, b, c, d]);
     }
+    // The steps of a mountain, and the level tops of the walls behind them.
+    for ledge in town.plan.ledges() {
+        // A little over the land there, which is as high.
+        let high = ledge.up + town::WALL + 0.12;
+        // The low wall stands on the last metre.
+        ring(&mut corners, [ledge.shoulder, ledge.wall], high);
+        ring(&mut corners, [ledge.wall - 1.0, ledge.edge - 0.6], ledge.up);
+    }
     corners
+}
+
+/// A level ring around the middle of a town, from so far to so far.
+fn ring(corners: &mut Vec<Corner>, far: [f32; 2], high: f32) {
+    const SIDES: u16 = 180;
+    let light = light([0.0; 2], 1.0);
+    let spot = |n: u16, far: f32| {
+        let (s, c) = (f32::from(n) / f32::from(SIDES) * std::f32::consts::TAU).sin_cos();
+        [far * s, high, far * c, light]
+    };
+    for n in 0..SIDES {
+        let [a, b] = [n, n + 1].map(|n| far.map(|far| spot(n, far)));
+        corners.extend([a[0], a[1], b[1], a[0], b[1], b[0]]);
+    }
 }

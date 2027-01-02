@@ -261,7 +261,7 @@ impl Scene {
     /// The squares of the street with something this near a spot, wherever the eye looks.
     pub(crate) fn around_a_spot(&self, at: V2, reach: f32) -> Vec<Square> {
         let near = |p: V2, more: f32| {
-            (p[0] - at[0]).hypot(p[1] - at[1]) < reach + more && self.town.plan.in_reach(at, p)
+            (p[0] - at[0]).hypot(p[1] - at[1]) < reach + more && self.town.in_reach(at, p)
         };
         let middle = |(i, j): Square| [i, j].map(|n| (n as f32 + 0.5) * SQUARE);
         let [low, high] = [-1.0, 1.0].map(|s| {
@@ -309,7 +309,7 @@ impl Scene {
                     let t = &self.town.things[*n as usize];
                     [t.x, t.z]
                 });
-                self.town.plan.in_reach(here, at)
+                self.town.in_reach(here, at)
                     && !self.town.hides(here, mid, SQUARE / 2.0)
                     && camera.sees(middle(*i), middle(*j), REACH)
             })
@@ -321,7 +321,7 @@ impl Scene {
             let away = (t.x - here[0]).hypot(t.z - here[1]);
             let reach = t.w.hypot(t.d) / 2.0;
             let sees = away < camera.far + reach
-                && self.town.plan.in_reach(here, [t.x, t.z])
+                && self.town.in_reach(here, [t.x, t.z])
                 && !self.town.hides(here, [t.x, t.z], reach)
                 && camera.sees(t.x, t.z, reach);
             if sees {
@@ -337,7 +337,7 @@ impl Scene {
             let t = &self.town.things[things[0] as usize];
             const REACH: f32 = SQUARE * 0.71 + 2.0;
             let sees = (mid[0] - here[0]).hypot(mid[1] - here[1]) < camera.far + REACH
-                && self.town.plan.in_reach(here, [t.x, t.z])
+                && self.town.in_reach(here, [t.x, t.z])
                 && !self.town.hides(here, mid, SQUARE / 2.0)
                 && camera.sees(mid[0], mid[1], REACH);
             if !sees {
@@ -536,12 +536,27 @@ impl Scene {
 
     /// How high the ground lies for this eye, in metres: over a hole in the floor it is one floor lower.
     pub fn ground(&self, camera: &Camera) -> f32 {
+        // A mountain with steps has no level ground between them. Each step is painted as a hill is.
+        let here = [camera.eye[0], camera.eye[2]];
+        if self.town.plan.on_steps() && !self.town.under_the_mountain(here) {
+            return camera.eye[1] + 1.0;
+        }
         let room = self.town.room_around(camera.eye);
         let shaft = room.map_or(vec![], |n| self.shaft(n));
         let low = shaft.iter().map(|w| w.rise).fold(0.0, f32::min);
         // The level ground of the town lies lower than a house on a hill.
         let up = self.town.rise([camera.eye[0], camera.eye[2]]);
         if low < 0.0 { (low + up).min(0.0) } else { 0.0 }
+    }
+
+    /// The part of the land that the ground of the town takes the place of: west, north, east and south, seen from `at`.
+    /// Nothing for a town on the steps of a mountain, because the mountain is between them.
+    pub fn instead(&self, at: [f32; 2]) -> [f32; 4] {
+        if self.town.plan.on_steps() {
+            [1.0, 1.0, -1.0, -1.0]
+        } else {
+            self.town.ground.oblong(at)
+        }
     }
 
     /// Who is on the floors that one sees through holes from this one, as they are seen from here, and how much higher they

@@ -116,6 +116,7 @@ pub use solid::{Solid, Solids, TREE_FOOT};
 pub use steed::{BIG_WINGA, Steed};
 pub use steps::Rising;
 pub use stings::Sting;
+pub use terraces::{BRINK, Ledge, WALL};
 pub use thing::{
     Bay, Building, Finish, Furniture, Gothic, Lot, Roof, Source, SourceId, Sprite, Stand, Thing,
     Wall,

@@ -166,7 +166,7 @@ fn gandew_has_three_steps_around_its_mountain() {
     // Everything stands on the step that the Atlas draws it on.
     let on = |id: &str| {
         let spot = town.spots.iter().find(|s| s.id == id).unwrap();
-        let same = |l: &&&town::Mark| town.plan.in_reach(l.at, spot.at);
+        let same = |l: &&&town::Mark| town.plan.on_one_step(l.at, spot.at);
         levels.iter().find(same).unwrap().name.as_str()
     };
     assert_eq!(on("gandew-grand-hall"), "High Gandew");
@@ -200,10 +200,9 @@ fn one_gets_from_step_to_step_inside_the_mountain() {
         assert!(town.solids.clear(p.to.0, 0.35), "{} to {}", p.kind, p.name);
         assert!(town.through(p.to.0).is_none(), "{} to {}", p.kind, p.name);
         // Every way has a way back to where it began.
-        let back = town
-            .passages
-            .iter()
-            .any(|q| town.plan.in_reach(q.at, p.to.0) && town.plan.in_reach(q.to.0, on(-0.5)));
+        let back = town.passages.iter().any(|q| {
+            town.plan.on_one_step(q.at, p.to.0) && town.plan.on_one_step(q.to.0, on(-0.5))
+        });
         assert!(back, "{} to {}", p.kind, p.name);
         assert_eq!(town.plan.indoors(p.to.0), p.kind != "out");
     }

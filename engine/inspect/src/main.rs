@@ -22,6 +22,8 @@ mod bands;
 mod check;
 mod copy;
 #[cfg(test)]
+mod distance;
+#[cfg(test)]
 mod doorways;
 mod facts;
 mod files;

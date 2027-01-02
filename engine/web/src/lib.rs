@@ -1,6 +1,7 @@
 //! The engine in a browser. The page makes one [`Wanderer`], gives it the Atlas's files, and asks it for a picture every
 //! frame. The page owns the keys, the thumbs and the words; everything about the world is in here.
 
+mod clock;
 mod coming;
 mod company;
 mod debug;
@@ -19,7 +20,7 @@ use atlas::{
 };
 use coming::Coming;
 use gl::GlPainter;
-use land::{Around, Land};
+use land::{Around, Distance, Land};
 use look::{
     Air, Beyond, Bodies, Camera, Dress, Light, Mesh, Moving, Myself, Quality, Ridden, Roofs, Scene,
     Watching, textures,
@@ -51,6 +52,10 @@ pub struct Wanderer {
     land: Option<Land>,
     /// Its pieces around the walker.
     around: Around,
+    /// The land beyond them, in wide tiles.
+    distance: Distance,
+    /// The time that a frame has for what isn't there yet.
+    spare: clock::Spare,
     /// The town that one comes to, raised before one is there. After that it is the one that one left.
     next: Option<Next>,
     /// The one after that, as far as it is raised.
@@ -141,7 +146,7 @@ struct Heavens {
 /// How far one sees, in metres.
 const FAR: f32 = 420.0;
 /// The farthest that anybody can ask for.
-const MOST_SIGHT: f32 = 2520.0;
+const MOST_SIGHT: f32 = 10080.0;
 /// How far away one stands from somebody whom an address names.
 const NEAR: f32 = 1.6;
 /// How far below a zip line the eyes of its rider are.
@@ -206,6 +211,8 @@ impl Wanderer {
             scene: None,
             land: None,
             around: Around::default(),
+            distance: Distance::default(),
+            spare: clock::Spare::default(),
             next: None,
             coming: None,
             stage: (None, 0.0),
@@ -685,7 +692,7 @@ impl Wanderer {
         // In the halls of a mountain one sees none of what is around it.
         let hall = (scene.town).under_the_mountain([camera.eye[0], camera.eye[2]]);
         let seat = seat.filter(|s| !s.site.sealed() && !hall);
-        let beyond = match (&self.land, seat) {
+        let mut beyond = match (&self.land, seat) {
             (Some(land), Some(seat)) => Beyond::new(
                 land,
                 &self.around,
@@ -694,6 +701,10 @@ impl Wanderer {
             ),
             _ => Beyond::default(),
         };
+        if let Some(vista) = &mut beyond.land {
+            vista.distance = Some(&self.distance);
+            vista.finer = (self.quality.detail / 2.0).max(1.0);
+        }
         if let Some((vista, land)) = beyond
             .land
             .zip(self.land.as_ref())
@@ -705,7 +716,7 @@ impl Wanderer {
         match &mut self.painter {
             Painter::Gl(gl) => {
                 gl.seconds = self.lived;
-                gl.paint(scene, &moving, &camera, &lights, &beyond)
+                gl.paint(scene, &moving, &camera, &lights, &beyond, &mut self.spare)
             }
             Painter::Soft(soft, canvas) => {
                 soft.paint(scene, &moving, &camera, &lights, &beyond);

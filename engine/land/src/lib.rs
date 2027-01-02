@@ -14,6 +14,7 @@
 mod around;
 mod course;
 mod crags;
+mod distant;
 mod grades;
 mod journeys;
 mod piece;
@@ -27,6 +28,7 @@ mod trips;
 mod ways;
 
 pub use around::Around;
+pub use distant::{CORNERS, Distance, GROUND, PARTS, PIECES_TO, Tile, Wide, parts};
 pub use grades::Laid;
 pub use journeys::Journey;
 pub use piece::{GRID, KINDS, PIECE, Piece};

@@ -3,6 +3,10 @@
   "en": "The walk times its own pictures",
   "t": "การเดินชมจับเวลาภาพของตัวเอง"
  },
+ "04d8d036ec76": {
+  "en": "Ultra shows the mountains ten kilometres away",
+  "t": "อัลตราแสดงภูเขาที่อยู่ไกลสิบกิโลเมตร"
+ },
  "0b64d6840518": {
   "en": "A first guess",
   "t": "การเดาครั้งแรก"
@@ -39,10 +43,6 @@
   "en": "Five extras make the picture finer on any level: shadows, darker corners, moving water, lamps that light the street, and a glow. They need a graphics card.",
   "t": "ส่วนเสริมห้าอย่างทำให้ภาพละเอียดขึ้นในทุกระดับ ได้แก่ เงา มุมที่มืดลง น้ำที่เคลื่อนไหว โคมไฟที่ส่องถนน และแสงเรือง ส่วนเสริมเหล่านี้ต้องใช้การ์ดจอ"
  },
- "42a6d50f060f": {
-  "en": "Low, medium or high",
-  "t": "ต่ำ กลาง หรือสูง"
- },
  "4dcd110b5b27": {
   "en": "What the visitor chose, and the level that was found, in the browser",
   "t": "สิ่งที่ผู้มาเยือนเลือกและระดับที่พบ เก็บไว้ในเบราว์เซอร์"
@@ -62,6 +62,10 @@
  "778eb8ebf6e6": {
   "en": "Who picks the level",
   "t": "ใครเป็นคนเลือกระดับ"
+ },
+ "7ccb4ac426a7": {
+  "en": "Ultra, for strong graphics cards",
+  "t": "อัลตรา สำหรับการ์ดจอที่แรง"
  },
  "7d1754764e53": {
   "en": "A level higher",
@@ -83,6 +87,10 @@
   "en": "A level lower",
   "t": "ลดลงหนึ่งระดับ"
  },
+ "a1b3d40dcf4e": {
+  "en": "Ultra is the highest level. It shows mountains ten kilometres away, in wide and simple pieces of land, and finer shadows. The walk only tries it by itself on a computer with a strong graphics card, and goes back to high when the pictures come clearly slower.",
+  "t": "อัลตราคือระดับสูงสุด แสดงภูเขาที่อยู่ไกลสิบกิโลเมตรด้วยผืนดินชิ้นใหญ่แบบเรียบง่าย และมีเงาที่ละเอียดขึ้น การเดินชมจะลองระดับนี้เองเฉพาะบนคอมพิวเตอร์ที่มีการ์ดจอแรง และจะกลับไประดับสูงเมื่อภาพมาช้าลงอย่างชัดเจน"
+ },
  "a5362b7e6027": {
   "en": "Five extras make the picture finer, for everybody whose device can",
   "t": "ส่วนเสริมห้าอย่างทำให้ภาพละเอียดขึ้น สำหรับทุกคนที่อุปกรณ์ไหว"
@@ -98,6 +106,10 @@
  "c5834d3aed7e": {
   "en": "With time to spare",
   "t": "มีเวลาเหลือ"
+ },
+ "cff69cb776cb": {
+  "en": "Deovandski, 2027-01-01: “I think we can crank up graphs more. […] Maybe add a Ultra option and more rendering distance etc?”",
+  "t": "Deovandski, 2027-01-01: “ผมคิดว่าเราเร่งกราฟิกได้อีก […] อาจเพิ่มตัวเลือกอัลตราและระยะการวาดที่ไกลขึ้น ฯลฯ ดีไหม”"
  },
  "cff6b2a1c9ff": {
   "en": "It never tries a level again that was too slow, so it doesn’t go up and down all the time. On the next visit it begins with what it found.",
@@ -122,6 +134,10 @@
  "e9540e29cca6": {
   "en": "The walk, with Graphics in its menu",
   "t": "การเดินชม ที่มี “กราฟิก” ในเมนู"
+ },
+ "f71abf8120b9": {
+  "en": "Low, medium, high or Ultra",
+  "t": "ต่ำ กลาง สูง หรืออัลตรา"
  },
  "f9c04970f6f3": {
   "en": "A browser tells little about its device, and some tell nothing. How long a picture takes is always true.",

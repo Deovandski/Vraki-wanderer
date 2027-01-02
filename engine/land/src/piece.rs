@@ -83,7 +83,17 @@ struct Around<'a> {
     built: Vec<&'a Built>,
     first: (i64, i64),
     across: i64,
+    cells: &'a [Cell],
+}
+
+/// A piece that is raised a strip at a time, for whoever has little time in a frame: [`Land::go_on`]. One with a river or many
+/// roads takes some milliseconds.
+#[derive(Debug, Clone)]
+pub(crate) struct Started {
+    key: (i32, i32),
     cells: Vec<Cell>,
+    heights: Vec<f32>,
+    kinds: Vec<Kind>,
 }
 
 impl Around<'_> {
@@ -147,16 +157,38 @@ impl Around<'_> {
 impl Land {
     /// Raises one piece.
     pub fn piece(&self, scenery: &Scenery, key: (i32, i32)) -> Piece {
+        let mut started = self.start(scenery, key);
+        loop {
+            if let Some(piece) = self.go_on(scenery, &mut started) {
+                return piece;
+            }
+        }
+    }
+
+    /// Begins to raise one.
+    pub(crate) fn start(&self, scenery: &Scenery, key: (i32, i32)) -> Started {
+        let from = corner(key);
+        let [first, last] = Relief::cells(from, from.map(|v| v + PIECE));
+        let cells = (first.1..=last.1)
+            .flat_map(|y| (first.0..=last.0).map(move |x| (x, y)))
+            .map(|c| self.relief.cell(scenery, c));
+        Started {
+            key,
+            cells: cells.collect(),
+            heights: Vec::with_capacity((GRID + 1) * (GRID + 1)),
+            kinds: Vec::with_capacity(KINDS * KINDS),
+        }
+    }
+
+    /// Goes on with it: one strip of its heights, or after those one of its ground, and at last all that stands on it.
+    pub(crate) fn go_on(&self, scenery: &Scenery, started: &mut Started) -> Option<Piece> {
+        let key = started.key;
         let from = corner(key);
         let to = from.map(|v| v + PIECE);
         let middle = from.map(|v| v + PIECE / 2.0);
         const HALF: f64 = PIECE * 0.708;
         let [first, last] = Relief::cells(from, to);
         let across = last.0 - first.0 + 1;
-        let cells = (first.1..=last.1)
-            .flat_map(|y| (first.0..=last.0).map(move |x| (x, y)))
-            .map(|c| self.relief.cell(scenery, c))
-            .collect();
         let near = Around {
             seats: self.about(middle, HALF).collect(),
             ways: Near::new(&self.ways, middle, HALF + 8.0),
@@ -165,33 +197,22 @@ impl Land {
             built: self.built(middle, HALF + Built::REACH).collect(),
             first,
             across,
-            cells,
+            cells: &started.cells,
         };
-        let step = PIECE / GRID as f64;
-        // Most of it has no road and no river near.
-        const BLOCK: usize = 8;
-        let across = GRID / BLOCK + 1;
-        let half = BLOCK as f64 * step / 2.0;
-        let cuts: Vec<[Near; 2]> = (0..across * across)
-            .map(|n| {
-                let mid = [n % across, n / across].map(|k| (k * 2 + 1) as f64 * half);
-                let mid = [from[0] + mid[0], from[1] + mid[1]];
-                let reach = |far: f64| far + half * 1.42;
-                [
-                    near.grades.within(mid, reach(grades::REACH)),
-                    near.rivers.within(mid, reach(rivers::REACH)),
-                ]
-            })
-            .collect();
-        let mut heights = Vec::with_capacity((GRID + 1) * (GRID + 1));
-        for j in 0..=GRID {
-            for i in 0..=GRID {
-                let at = [from[0] + i as f64 * step, from[1] + j as f64 * step];
-                let cuts = &cuts[j / BLOCK * across + i / BLOCK];
-                heights.push(self.raised(&near, cuts, at) as f32);
-            }
+        let row = started.heights.len() / (GRID + 1);
+        if row <= GRID {
+            self.strip_of_heights(&near, from, row, &mut started.heights);
+            return None;
         }
-        let mut kinds = self.kinds(scenery, &near, from);
+        let row = started.kinds.len() / KINDS;
+        if row < KINDS {
+            self.strip_of_kinds(scenery, &near, from, row, &mut started.kinds);
+            return None;
+        }
+        let (heights, mut kinds) = (
+            std::mem::take(&mut started.heights),
+            std::mem::take(&mut started.kinds),
+        );
         bare(&mut kinds, &heights);
         let mut piece = Piece {
             key,
@@ -205,7 +226,35 @@ impl Land {
         piece.things = self.wood(&near, &piece);
         piece.built = near.standing(&piece);
         piece.rails = near.rails(&piece);
-        piece
+        Some(piece)
+    }
+
+    /// The heights of its corners from a row on, as far as one strip goes.
+    fn strip_of_heights(&self, near: &Around, from: Spot, row: usize, heights: &mut Vec<f32>) {
+        let step = PIECE / GRID as f64;
+        // Most of it has no road and no river near.
+        const BLOCK: usize = 8;
+        let across = GRID / BLOCK + 1;
+        let half = BLOCK as f64 * step / 2.0;
+        let strip = row / BLOCK;
+        let cuts: Vec<[Near; 2]> = (0..across)
+            .map(|n| {
+                let mid = [n, strip].map(|k| (k * 2 + 1) as f64 * half);
+                let mid = [from[0] + mid[0], from[1] + mid[1]];
+                let reach = |far: f64| far + half * 1.42;
+                [
+                    near.grades.within(mid, reach(grades::REACH)),
+                    near.rivers.within(mid, reach(rivers::REACH)),
+                ]
+            })
+            .collect();
+        for j in row..(row + BLOCK).min(GRID + 1) {
+            for i in 0..=GRID {
+                let at = [from[0] + i as f64 * step, from[1] + j as f64 * step];
+                let cuts = &cuts[i / BLOCK];
+                heights.push(self.raised(near, cuts, at) as f32);
+            }
+        }
     }
 
     fn raised(&self, near: &Around, [grades, rivers]: &[Near; 2], at: Spot) -> f64 {
@@ -223,7 +272,15 @@ impl Land {
         self.valley(high, rivers, at)
     }
 
-    fn kinds(&self, scenery: &Scenery, near: &Around, from: Spot) -> Vec<Kind> {
+    /// Its ground from a row on, as far as one strip goes.
+    fn strip_of_kinds(
+        &self,
+        scenery: &Scenery,
+        near: &Around,
+        from: Spot,
+        row: usize,
+        kinds: &mut Vec<Kind>,
+    ) {
         let cell = PIECE / KINDS as f64;
         let at = |i: usize, j: usize| [i, j].map(|n| (n as f64 + 0.5) * cell);
         let wild = |i: usize, j: usize| {
@@ -233,16 +290,17 @@ impl Land {
         // Most of the land is the same for many metres. Only a block whose corners differ is looked at spot by spot.
         const BLOCK: usize = 8;
         let across = KINDS / BLOCK + 1;
-        let corners: Vec<Kind> = (0..across * across)
-            .map(|n| wild(n % across * BLOCK, n / across * BLOCK))
+        let strip = row / BLOCK;
+        let corners: Vec<Kind> = (0..across * 2)
+            .map(|n| wild(n % across * BLOCK, (strip + n / across) * BLOCK))
             .collect();
         // The same for what is built: most blocks have no road.
         let blocks = KINDS / BLOCK;
         let (ways, near_rivers) = (&near.ways, &near.rivers);
-        let built: Vec<(Near, [Near; 2], Vec<&Built>)> = (0..blocks * blocks)
+        let built: Vec<(Near, [Near; 2], Vec<&Built>)> = (0..blocks)
             .map(|n| {
                 let half = BLOCK as f64 / 2.0;
-                let mid = [n % blocks, n / blocks].map(|k| (k * BLOCK) as f64 + half);
+                let mid = [n, strip].map(|k| (k * BLOCK) as f64 + half);
                 let mid = [from[0] + mid[0] * cell, from[1] + mid[1] * cell];
                 // To its corners, and half of the widest road with its verge.
                 let reach = half * cell * 1.42 + 5.0;
@@ -257,24 +315,22 @@ impl Land {
                 )
             })
             .collect();
-        let mut kinds = Vec::with_capacity(KINDS * KINDS);
-        for j in 0..KINDS {
+        for j in row..row + BLOCK {
             for i in 0..KINDS {
-                let n = j / BLOCK * across + i / BLOCK;
+                let n = i / BLOCK;
                 let k = corners[n];
                 let four = [n + 1, n + across, n + across + 1];
                 let same = four.iter().all(|m| corners[*m] == k);
                 let k = if same { k } else { wild(i, j) };
                 let [x, z] = at(i, j);
                 let there = [from[0] + x, from[1] + z];
-                let (ways, [rivers, grades], built) = &built[j / BLOCK * blocks + i / BLOCK];
+                let (ways, [rivers, grades], built) = &built[i / BLOCK];
                 let k = self.watered(k, rivers, there);
                 let k = self.heaped(k, grades, there, || self.unbuilt(near, rivers, there));
                 let k = built.iter().fold(k, |k, b| trodden(b, there, k));
                 kinds.push(self.paved(k, ways, there).0);
             }
         }
-        kinds
     }
 
     /// The trees of a piece, by the shares that the Atlas has for each kind of ground. Which spot has one is chance.

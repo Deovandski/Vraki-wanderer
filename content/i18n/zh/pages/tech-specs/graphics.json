@@ -3,6 +3,10 @@
   "en": "The walk times its own pictures",
   "t": "漫步给自己的画面计时"
  },
+ "04d8d036ec76": {
+  "en": "Ultra shows the mountains ten kilometres away",
+  "t": "超高档显示十公里外的山"
+ },
  "0b64d6840518": {
   "en": "A first guess",
   "t": "先猜一次"
@@ -39,10 +43,6 @@
   "en": "Five extras make the picture finer on any level: shadows, darker corners, moving water, lamps that light the street, and a glow. They need a graphics card.",
   "t": "五个附加效果能让任何档位的画面更精细：阴影、更暗的角落、流动的水、照亮街道的灯，以及光晕。它们需要显卡。"
  },
- "42a6d50f060f": {
-  "en": "Low, medium or high",
-  "t": "低、中或高"
- },
  "4dcd110b5b27": {
   "en": "What the visitor chose, and the level that was found, in the browser",
   "t": "访客选了什么，以及找到的档位，都留在浏览器里"
@@ -62,6 +62,10 @@
  "778eb8ebf6e6": {
   "en": "Who picks the level",
   "t": "谁来选档位"
+ },
+ "7ccb4ac426a7": {
+  "en": "Ultra, for strong graphics cards",
+  "t": "超高档，给性能强的显卡"
  },
  "7d1754764e53": {
   "en": "A level higher",
@@ -83,6 +87,10 @@
   "en": "A level lower",
   "t": "降一档"
  },
+ "a1b3d40dcf4e": {
+  "en": "Ultra is the highest level. It shows mountains ten kilometres away, in wide and simple pieces of land, and finer shadows. The walk only tries it by itself on a computer with a strong graphics card, and goes back to high when the pictures come clearly slower.",
+  "t": "超高是最高的一档。它用大而简单的地块显示十公里外的山，影子也更精细。漫步只会在显卡性能强的电脑上自动尝试这一档，画面明显变慢时就退回高档。"
+ },
  "a5362b7e6027": {
   "en": "Five extras make the picture finer, for everybody whose device can",
   "t": "五个附加效果让画面更精细，适用于所有带得动的设备"
@@ -98,6 +106,10 @@
  "c5834d3aed7e": {
   "en": "With time to spare",
   "t": "还有余裕"
+ },
+ "cff69cb776cb": {
+  "en": "Deovandski, 2027-01-01: “I think we can crank up graphs more. […] Maybe add a Ultra option and more rendering distance etc?”",
+  "t": "Deovandski, 2027-01-01: “我觉得画面还可以再往上调。[……]也许加一个超高选项，再加大绘制距离等等？”"
  },
  "cff6b2a1c9ff": {
   "en": "It never tries a level again that was too slow, so it doesn’t go up and down all the time. On the next visit it begins with what it found.",
@@ -122,6 +134,10 @@
  "e9540e29cca6": {
   "en": "The walk, with Graphics in its menu",
   "t": "漫步，菜单里有“画面”"
+ },
+ "f71abf8120b9": {
+  "en": "Low, medium, high or Ultra",
+  "t": "低、中、高或超高"
  },
  "f9c04970f6f3": {
   "en": "A browser tells little about its device, and some tell nothing. How long a picture takes is always true.",

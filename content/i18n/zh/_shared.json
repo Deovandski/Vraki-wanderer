@@ -15,6 +15,10 @@
   "en": "Share this page",
   "t": "分享此页面"
  },
+ "02651364264a": {
+  "en": "Drawing distance<select name=\"sight\" translate=\"no\"><option value=\"420\">420 m</option><option value=\"630\">630 m</option><option value=\"840\">840 m</option><option value=\"1260\">1260 m</option><option value=\"1890\">1890 m</option><option value=\"2520\">2520 m</option><option value=\"5040\">5040 m</option><option value=\"10080\">10080 m</option></select>",
+  "t": "绘制距离<select name=\"sight\" translate=\"no\"><option value=\"420\">420 m</option><option value=\"630\">630 m</option><option value=\"840\">840 m</option><option value=\"1260\">1260 m</option><option value=\"1890\">1890 m</option><option value=\"2520\">2520 m</option><option value=\"5040\">5040 m</option><option value=\"10080\">10080 m</option></select>"
+ },
  "02a7917f9a9b": {
   "en": "Sound <kbd class=\"with-keys\">L</kbd>",
   "t": "声音 <kbd class=\"with-keys\">L</kbd>"
@@ -34,10 +38,6 @@
  "049901e0b612": {
   "en": "vengeful",
   "t": "记仇"
- },
- "0547300ec7cb": {
-  "en": "Drawing distance<select name=\"sight\" translate=\"no\"><option value=\"420\">420 m</option><option value=\"630\">630 m</option><option value=\"840\">840 m</option><option value=\"1260\">1260 m</option><option value=\"1890\">1890 m</option><option value=\"2520\">2520 m</option></select>",
-  "t": "绘制距离<select name=\"sight\" translate=\"no\"><option value=\"420\">420 m</option><option value=\"630\">630 m</option><option value=\"840\">840 m</option><option value=\"1260\">1260 m</option><option value=\"1890\">1890 m</option><option value=\"2520\">2520 m</option></select>"
  },
  "055b9a4cd714": {
   "en": "humble",
@@ -231,10 +231,6 @@
   "en": "hardworking",
   "t": "勤劳"
  },
- "226c6e1d012a": {
-  "en": "Level<select name=\"level\"><option value=\"auto\">Automatic</option><option value=\"low\">Low</option><option value=\"medium\">Medium</option><option value=\"high\">High</option><option value=\"own\">My own</option></select>",
-  "t": "档位<select name=\"level\"><option value=\"auto\">自动</option><option value=\"low\">低</option><option value=\"medium\">中</option><option value=\"high\">高</option><option value=\"own\">自定义</option></select>"
- },
  "22fb76e46f64": {
   "en": "Travel",
   "t": "旅行"
@@ -427,10 +423,6 @@
   "en": "They need a graphics card that this browser can use.",
   "t": "它们需要此浏览器能够使用的显卡。"
  },
- "4ffd7dabf417": {
-  "en": "Detail of things far away<select name=\"detail\"><option value=\"0.5\">Less</option><option value=\"1\">Normal</option><option value=\"2\">More</option></select>",
-  "t": "远处东西的细节<select name=\"detail\"><option value=\"0.5\">较少</option><option value=\"1\">普通</option><option value=\"2\">较多</option></select>"
- },
  "50b918557025": {
   "en": "Embassy",
   "t": "大使馆"
@@ -574,6 +566,10 @@
  "68ad5b4ed0bd": {
   "en": "loyal",
   "t": "忠诚"
+ },
+ "68cb6078f90e": {
+  "en": "Ultra is for strong graphics cards: it shows mountains up to 10 km away.",
+  "t": "超高档适合性能强的显卡：能看到远至 10 公里外的山。"
  },
  "68e2f22fd3a9": {
   "en": "Tech Specs",
@@ -971,6 +967,10 @@
   "en": "clever",
   "t": "聪明"
  },
+ "a3262dd97091": {
+  "en": "Detail of things far away<select name=\"detail\"><option value=\"0.5\">Less</option><option value=\"1\">Normal</option><option value=\"2\">More</option><option value=\"4\">Most</option></select>",
+  "t": "远处东西的细节<select name=\"detail\"><option value=\"0.5\">较少</option><option value=\"1\">普通</option><option value=\"2\">较多</option><option value=\"4\">最多</option></select>"
+ },
  "a32b206dcfe6": {
   "en": "The signs in the walk are written in the Vraki typeface, © 2024 Deovandski Skibinski Junior.",
   "t": "漫步中的招牌使用 Vraki 字体书写，© 2024 Deovandski Skibinski Junior。"
@@ -978,6 +978,10 @@
  "a3ae0cc20090": {
   "en": "Half-Cruros",
   "t": "半克鲁罗"
+ },
+ "a3cf665bf973": {
+  "en": "Smoothing of what is far away<select name=\"smooth\"><option value=\"2\">Less</option><option value=\"8\">Normal</option><option value=\"16\">More</option></select>",
+  "t": "远处的平滑程度<select name=\"smooth\"><option value=\"2\">较少</option><option value=\"8\">普通</option><option value=\"16\">较多</option></select>"
  },
  "a3e9d1b2e1bb": {
   "en": "Quarryman",
@@ -1091,10 +1095,6 @@
   "en": "Inn",
   "t": "旅店"
  },
- "b13fada718f9": {
-  "en": "People and animals<select name=\"people\" translate=\"no\"><option value=\"80\">80 m</option><option value=\"160\">160 m</option><option value=\"240\">240 m</option><option value=\"320\">320 m</option></select>",
-  "t": "人和动物<select name=\"people\" translate=\"no\"><option value=\"80\">80 m</option><option value=\"160\">160 m</option><option value=\"240\">240 m</option><option value=\"320\">320 m</option></select>"
- },
  "b1b0b8de8a62": {
   "en": "patient",
   "t": "有耐心"
@@ -1158,6 +1158,10 @@
  "b9b7a907a7da": {
   "en": "The world, with a dot for every place. The list below has them all.",
   "t": "世界地图，每个地方有一个圆点。下面的列表包含所有地方。"
+ },
+ "b9d37ec7baea": {
+  "en": "People and animals<select name=\"people\" translate=\"no\"><option value=\"80\">80 m</option><option value=\"160\">160 m</option><option value=\"240\">240 m</option><option value=\"320\">320 m</option><option value=\"400\">400 m</option></select>",
+  "t": "人和动物<select name=\"people\" translate=\"no\"><option value=\"80\">80 m</option><option value=\"160\">160 m</option><option value=\"240\">240 m</option><option value=\"320\">320 m</option><option value=\"400\">400 m</option></select>"
  },
  "b9e2dd27765b": {
   "en": "It could not be fetched. Is there a connection?",
@@ -1327,6 +1331,10 @@
   "en": "To install it, open this page in Chrome, Edge or Samsung Internet. On iPhone or iPad: Share, then Add to Home Screen.",
   "t": "要安装，请用 Chrome、Edge 或 Samsung Internet 打开此页面。在 iPhone 或 iPad 上：共享 → 添加到主屏幕。"
  },
+ "ce131de5936e": {
+  "en": "Level<select name=\"level\"><option value=\"auto\">Automatic</option><option value=\"low\">Low</option><option value=\"medium\">Medium</option><option value=\"high\">High</option><option value=\"ultra\">Ultra</option><option value=\"own\">My own</option></select>",
+  "t": "档位<select name=\"level\"><option value=\"auto\">自动</option><option value=\"low\">低</option><option value=\"medium\">中</option><option value=\"high\">高</option><option value=\"ultra\">超高</option><option value=\"own\">自定义</option></select>"
+ },
  "ce3d012dd1d4": {
   "en": "Who is that?",
   "t": "那是谁？"
@@ -1491,6 +1499,10 @@
   "en": "This place could not be opened. Try again, or go to another one.",
   "t": "无法打开这个地方。请重试，或前往另一个地方。"
  },
+ "e76504a33f27": {
+  "en": "<input type=\"checkbox\" name=\"extras\" value=\"farther\">Finer shadows and lamp light, farther away too",
+  "t": "<input type=\"checkbox\" name=\"extras\" value=\"farther\">更精细的影子和灯光，更远处也有"
+ },
  "e86b4785d14f": {
   "en": "cheerful",
   "t": "开朗"
@@ -1559,9 +1571,9 @@
   "en": "Boat to the other side",
   "t": "乘船到对岸"
  },
- "f782dfd462fa": {
-  "en": "Smoothing of what is far away<select name=\"smooth\"><option value=\"2\">Less</option><option value=\"8\">Normal</option></select>",
-  "t": "远处的平滑程度<select name=\"smooth\"><option value=\"2\">较少</option><option value=\"8\">普通</option></select>"
+ "f80210589f88": {
+  "en": "For this device the walk picked Ultra.",
+  "t": "漫步为这台设备选了超高档。"
  },
  "f8a9289d923c": {
   "en": "Tanner",

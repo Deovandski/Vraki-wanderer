@@ -33,3 +33,4 @@ One file for each choice that shapes the engine: what was asked, what was weighe
 | [27](27-three-levels-and-a-watch.md) | Three levels, a first guess and a watch | Deovandski |
 | [28](28-finer-pictures-are-extras.md) | Five extras make the picture finer, for everybody whose device can | Deovandski |
 | [29](29-each-range-has-its-own-shape.md) | Each range has its own shape | Deovandski |
+| [30](30-ultra-shows-the-mountains.md) | Ultra shows the mountains ten kilometres away | Deovandski |

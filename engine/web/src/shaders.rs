@@ -1,7 +1,7 @@
 //! The texts of the shaders, put together from the files in `shaders/`. Nothing here needs a graphics card, so CI can write all
 //! of them down and compile them.
 
-use crate::extras::{DEEP, REACH};
+use crate::extras::{SEES, Sees};
 use look::{Extras, LAMP_REACHES, LAMPS};
 use town::Kind;
 
@@ -21,20 +21,32 @@ const THINGS: [&str; 2] = [
 
 /// A shader with what these extras add to it, after the line with its version. Without any it is as it was.
 fn shader(parts: &[&str], extras: &Extras, more: &[&str]) -> String {
+    seen(parts, extras, more, &SEES[0])
+}
+
+/// The same for another picture of the sun than the near one.
+fn seen(parts: &[&str], extras: &Extras, more: &[&str], sees: &Sees) -> String {
     const VERSION: &str = "#version 300 es\n";
     let text = parts.concat().replace(VERSION, "");
     let wet = [Kind::Water, Kind::HotWater, Kind::Shallows, Kind::Spring];
     let wet = wet.map(|k| format!("(k) == {}", k as u8)).join(" || ");
     let some = *extras != Extras::default();
     let values = format!(
-        "#define SHADOWS_REACH {REACH:?}\n#define SHADOWS_DEEP {DEEP:?}\n\
-         #define LAMP_REACHES {LAMP_REACHES:?}\n#define WET(k) ({wet})\n"
+        "#define SHADOWS_REACH {:?}\n#define SHADOWS_DEEP {:?}\n\
+         #define LAMP_REACHES {LAMP_REACHES:?}\n#define WET(k) ({wet})\n",
+        sees.reach, sees.deep,
     );
-    let lamps = format!("#define LAMPS {LAMPS}\n");
+    let lamps = format!("#define LAMPS {}\n", LAMPS[usize::from(extras.farther)]);
+    let [_, far] = &SEES;
+    let farther = format!(
+        "#define FAR_SHADOWS_REACH {:?}\n#define FAR_SHADOWS_DEEP {:?}\n",
+        far.reach, far.deep
+    );
     let named = [
         (some, "#define EXTRAS\n"),
         (some || !more.is_empty(), &values),
         (extras.shadows, "#define SHADOWS\n"),
+        (extras.shadows && extras.farther, &farther),
         (extras.water, "#define WATER\n"),
         (extras.lamps, &lamps),
         (extras.corners, "#define CORNERS\n"),
@@ -90,8 +102,8 @@ pub fn things(extras: &Extras) -> Pair {
 }
 
 /// The same as the sun sees it.
-pub fn casts() -> Pair {
-    let [vertex, fragment] = THINGS.map(|t| shader(&[t], &Extras::default(), &["CASTS"]));
+pub fn casts(sees: &Sees) -> Pair {
+    let [vertex, fragment] = THINGS.map(|t| seen(&[t], &Extras::default(), &["CASTS"], sees));
     Pair { vertex, fragment }
 }
 
@@ -125,8 +137,11 @@ mod tests {
     #[test]
     fn every_shader_is_put_together() {
         let to = std::env::var_os("SHADERS").map(std::path::PathBuf::from);
-        let mut all = vec![("casts".to_string(), casts())];
-        for bits in 0..32 {
+        let mut all = vec![
+            ("casts".to_string(), casts(&SEES[0])),
+            ("casts-far".to_string(), casts(&SEES[1])),
+        ];
+        for bits in 0..64 {
             let e = Extras::of(bits);
             let named = |name: &str| format!("{name}-{bits}");
             all.extend([

@@ -3,6 +3,10 @@
   "en": "The walk times its own pictures",
   "t": "La passeggiata cronometra le proprie immagini"
  },
+ "04d8d036ec76": {
+  "en": "Ultra shows the mountains ten kilometres away",
+  "t": "Ultra mostra le montagne a dieci chilometri"
+ },
  "0b64d6840518": {
   "en": "A first guess",
   "t": "Una prima ipotesi"
@@ -39,10 +43,6 @@
   "en": "Five extras make the picture finer on any level: shadows, darker corners, moving water, lamps that light the street, and a glow. They need a graphics card.",
   "t": "Cinque extra rendono l’immagine più curata a ogni livello: ombre, angoli più scuri, acqua in movimento, lampade che illuminano la strada e un bagliore. Hanno bisogno di una scheda grafica."
  },
- "42a6d50f060f": {
-  "en": "Low, medium or high",
-  "t": "Basso, medio o alto"
- },
  "4dcd110b5b27": {
   "en": "What the visitor chose, and the level that was found, in the browser",
   "t": "Che cosa ha scelto chi visita, e il livello trovato, nel browser"
@@ -62,6 +62,10 @@
  "778eb8ebf6e6": {
   "en": "Who picks the level",
   "t": "Chi sceglie il livello"
+ },
+ "7ccb4ac426a7": {
+  "en": "Ultra, for strong graphics cards",
+  "t": "Ultra, per schede grafiche potenti"
  },
  "7d1754764e53": {
   "en": "A level higher",
@@ -83,6 +87,10 @@
   "en": "A level lower",
   "t": "Un livello più in basso"
  },
+ "a1b3d40dcf4e": {
+  "en": "Ultra is the highest level. It shows mountains ten kilometres away, in wide and simple pieces of land, and finer shadows. The walk only tries it by itself on a computer with a strong graphics card, and goes back to high when the pictures come clearly slower.",
+  "t": "Ultra è il livello più alto. Mostra montagne a dieci chilometri, in pezzi di terreno grandi e semplici, e ombre più fini. La passeggiata lo prova da sola soltanto su un computer con una scheda grafica potente, e torna al livello alto quando le immagini arrivano chiaramente più lente."
+ },
  "a5362b7e6027": {
   "en": "Five extras make the picture finer, for everybody whose device can",
   "t": "Cinque extra rendono l’immagine più curata, per tutti i dispositivi che ce la fanno"
@@ -98,6 +106,10 @@
  "c5834d3aed7e": {
   "en": "With time to spare",
   "t": "Con tempo d'avanzo"
+ },
+ "cff69cb776cb": {
+  "en": "Deovandski, 2027-01-01: “I think we can crank up graphs more. […] Maybe add a Ultra option and more rendering distance etc?”",
+  "t": "Deovandski, 2027-01-01: «Penso che possiamo spingere di più la grafica. […] Magari aggiungere un’opzione Ultra e più distanza di disegno ecc.?»"
  },
  "cff6b2a1c9ff": {
   "en": "It never tries a level again that was too slow, so it doesn’t go up and down all the time. On the next visit it begins with what it found.",
@@ -122,6 +134,10 @@
  "e9540e29cca6": {
   "en": "The walk, with Graphics in its menu",
   "t": "La passeggiata, con Grafica nel menu"
+ },
+ "f71abf8120b9": {
+  "en": "Low, medium, high or Ultra",
+  "t": "Basso, medio, alto o ultra"
  },
  "f9c04970f6f3": {
   "en": "A browser tells little about its device, and some tell nothing. How long a picture takes is always true.",

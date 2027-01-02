@@ -15,6 +15,10 @@
   "en": "Share this page",
   "t": "이 페이지 공유"
  },
+ "02651364264a": {
+  "en": "Drawing distance<select name=\"sight\" translate=\"no\"><option value=\"420\">420 m</option><option value=\"630\">630 m</option><option value=\"840\">840 m</option><option value=\"1260\">1260 m</option><option value=\"1890\">1890 m</option><option value=\"2520\">2520 m</option><option value=\"5040\">5040 m</option><option value=\"10080\">10080 m</option></select>",
+  "t": "그리기 거리<select name=\"sight\" translate=\"no\"><option value=\"420\">420 m</option><option value=\"630\">630 m</option><option value=\"840\">840 m</option><option value=\"1260\">1260 m</option><option value=\"1890\">1890 m</option><option value=\"2520\">2520 m</option><option value=\"5040\">5040 m</option><option value=\"10080\">10080 m</option></select>"
+ },
  "02a7917f9a9b": {
   "en": "Sound <kbd class=\"with-keys\">L</kbd>",
   "t": "소리 <kbd class=\"with-keys\">L</kbd>"
@@ -34,10 +38,6 @@
  "049901e0b612": {
   "en": "vengeful",
   "t": "뒤끝이 있음"
- },
- "0547300ec7cb": {
-  "en": "Drawing distance<select name=\"sight\" translate=\"no\"><option value=\"420\">420 m</option><option value=\"630\">630 m</option><option value=\"840\">840 m</option><option value=\"1260\">1260 m</option><option value=\"1890\">1890 m</option><option value=\"2520\">2520 m</option></select>",
-  "t": "그리기 거리<select name=\"sight\" translate=\"no\"><option value=\"420\">420 m</option><option value=\"630\">630 m</option><option value=\"840\">840 m</option><option value=\"1260\">1260 m</option><option value=\"1890\">1890 m</option><option value=\"2520\">2520 m</option></select>"
  },
  "055b9a4cd714": {
   "en": "humble",
@@ -231,10 +231,6 @@
   "en": "hardworking",
   "t": "부지런함"
  },
- "226c6e1d012a": {
-  "en": "Level<select name=\"level\"><option value=\"auto\">Automatic</option><option value=\"low\">Low</option><option value=\"medium\">Medium</option><option value=\"high\">High</option><option value=\"own\">My own</option></select>",
-  "t": "단계<select name=\"level\"><option value=\"auto\">자동</option><option value=\"low\">낮음</option><option value=\"medium\">중간</option><option value=\"high\">높음</option><option value=\"own\">직접 설정</option></select>"
- },
  "22fb76e46f64": {
   "en": "Travel",
   "t": "여행"
@@ -427,10 +423,6 @@
   "en": "They need a graphics card that this browser can use.",
   "t": "이 브라우저가 쓸 수 있는 그래픽 카드가 필요합니다."
  },
- "4ffd7dabf417": {
-  "en": "Detail of things far away<select name=\"detail\"><option value=\"0.5\">Less</option><option value=\"1\">Normal</option><option value=\"2\">More</option></select>",
-  "t": "먼 것의 세부<select name=\"detail\"><option value=\"0.5\">적게</option><option value=\"1\">보통</option><option value=\"2\">많이</option></select>"
- },
  "50b918557025": {
   "en": "Embassy",
   "t": "대사관"
@@ -574,6 +566,10 @@
  "68ad5b4ed0bd": {
   "en": "loyal",
   "t": "충직함"
+ },
+ "68cb6078f90e": {
+  "en": "Ultra is for strong graphics cards: it shows mountains up to 10 km away.",
+  "t": "울트라는 강력한 그래픽 카드를 위한 단계입니다. 10 km 떨어진 산까지 보입니다."
  },
  "68e2f22fd3a9": {
   "en": "Tech Specs",
@@ -971,6 +967,10 @@
   "en": "clever",
   "t": "영리함"
  },
+ "a3262dd97091": {
+  "en": "Detail of things far away<select name=\"detail\"><option value=\"0.5\">Less</option><option value=\"1\">Normal</option><option value=\"2\">More</option><option value=\"4\">Most</option></select>",
+  "t": "먼 것의 세부<select name=\"detail\"><option value=\"0.5\">적게</option><option value=\"1\">보통</option><option value=\"2\">많이</option><option value=\"4\">가장 많이</option></select>"
+ },
  "a32b206dcfe6": {
   "en": "The signs in the walk are written in the Vraki typeface, © 2024 Deovandski Skibinski Junior.",
   "t": "산책에 나오는 간판은 Vraki 서체로 쓰여 있습니다. © 2024 Deovandski Skibinski Junior"
@@ -978,6 +978,10 @@
  "a3ae0cc20090": {
   "en": "Half-Cruros",
   "t": "하프 크루로"
+ },
+ "a3cf665bf973": {
+  "en": "Smoothing of what is far away<select name=\"smooth\"><option value=\"2\">Less</option><option value=\"8\">Normal</option><option value=\"16\">More</option></select>",
+  "t": "먼 곳을 매끄럽게<select name=\"smooth\"><option value=\"2\">적게</option><option value=\"8\">보통</option><option value=\"16\">많이</option></select>"
  },
  "a3e9d1b2e1bb": {
   "en": "Quarryman",
@@ -1091,10 +1095,6 @@
   "en": "Inn",
   "t": "여관"
  },
- "b13fada718f9": {
-  "en": "People and animals<select name=\"people\" translate=\"no\"><option value=\"80\">80 m</option><option value=\"160\">160 m</option><option value=\"240\">240 m</option><option value=\"320\">320 m</option></select>",
-  "t": "사람과 동물<select name=\"people\" translate=\"no\"><option value=\"80\">80 m</option><option value=\"160\">160 m</option><option value=\"240\">240 m</option><option value=\"320\">320 m</option></select>"
- },
  "b1b0b8de8a62": {
   "en": "patient",
   "t": "참을성 있음"
@@ -1158,6 +1158,10 @@
  "b9b7a907a7da": {
   "en": "The world, with a dot for every place. The list below has them all.",
   "t": "세계 지도입니다. 점은 각 장소입니다. 아래 목록에 모두 있습니다."
+ },
+ "b9d37ec7baea": {
+  "en": "People and animals<select name=\"people\" translate=\"no\"><option value=\"80\">80 m</option><option value=\"160\">160 m</option><option value=\"240\">240 m</option><option value=\"320\">320 m</option><option value=\"400\">400 m</option></select>",
+  "t": "사람과 동물<select name=\"people\" translate=\"no\"><option value=\"80\">80 m</option><option value=\"160\">160 m</option><option value=\"240\">240 m</option><option value=\"320\">320 m</option><option value=\"400\">400 m</option></select>"
  },
  "b9e2dd27765b": {
   "en": "It could not be fetched. Is there a connection?",
@@ -1327,6 +1331,10 @@
   "en": "To install it, open this page in Chrome, Edge or Samsung Internet. On iPhone or iPad: Share, then Add to Home Screen.",
   "t": "설치하려면 이 페이지를 Chrome, Edge 또는 Samsung Internet에서 여세요. iPhone이나 iPad에서는: 공유 → 홈 화면에 추가."
  },
+ "ce131de5936e": {
+  "en": "Level<select name=\"level\"><option value=\"auto\">Automatic</option><option value=\"low\">Low</option><option value=\"medium\">Medium</option><option value=\"high\">High</option><option value=\"ultra\">Ultra</option><option value=\"own\">My own</option></select>",
+  "t": "단계<select name=\"level\"><option value=\"auto\">자동</option><option value=\"low\">낮음</option><option value=\"medium\">중간</option><option value=\"high\">높음</option><option value=\"ultra\">울트라</option><option value=\"own\">직접 설정</option></select>"
+ },
  "ce3d012dd1d4": {
   "en": "Who is that?",
   "t": "저 사람은 누구?"
@@ -1491,6 +1499,10 @@
   "en": "This place could not be opened. Try again, or go to another one.",
   "t": "이곳을 열 수 없습니다. 다시 시도하거나 다른 곳으로 가 보세요."
  },
+ "e76504a33f27": {
+  "en": "<input type=\"checkbox\" name=\"extras\" value=\"farther\">Finer shadows and lamp light, farther away too",
+  "t": "<input type=\"checkbox\" name=\"extras\" value=\"farther\">더 고운 그림자와 등불 빛, 더 먼 곳까지"
+ },
  "e86b4785d14f": {
   "en": "cheerful",
   "t": "쾌활함"
@@ -1559,9 +1571,9 @@
   "en": "Boat to the other side",
   "t": "건너편으로 가는 배"
  },
- "f782dfd462fa": {
-  "en": "Smoothing of what is far away<select name=\"smooth\"><option value=\"2\">Less</option><option value=\"8\">Normal</option></select>",
-  "t": "먼 곳을 매끄럽게<select name=\"smooth\"><option value=\"2\">적게</option><option value=\"8\">보통</option></select>"
+ "f80210589f88": {
+  "en": "For this device the walk picked Ultra.",
+  "t": "산책이 이 기기에 울트라를 골랐습니다."
  },
  "f8a9289d923c": {
   "en": "Tanner",

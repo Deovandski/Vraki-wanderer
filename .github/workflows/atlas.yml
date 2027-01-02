@@ -14,9 +14,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write        # push the branch below
-  pull-requests: write
-  actions: write         # start the checks: a pull request opened by a workflow doesn't start them by itself
+  contents: read
 
 concurrency:
   group: atlas
@@ -31,6 +29,10 @@ jobs:
     if: github.repository == 'Deovandski/Vraki-wanderer'
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: write        # push the branch below
+      pull-requests: write
+      actions: write         # start the checks: a pull request opened by a workflow doesn't start them by itself
     steps:
       - uses: actions/checkout@v7
       - name: Restore compiled crates

@@ -132,7 +132,10 @@ const waiting = programs.flatMap(partsOf).sort((a, b) => long(b) - long(a));
 const total = waiting.reduce((sum, part) => sum + part.tests.length, 0);
 let passed = 0;
 await Promise.all(Array.from({ length: os.availableParallelism() }, async (_, core) => {
-  for (let part = waiting.shift(); part; part = waiting.shift()) passed += await run(part, core);
+  for (let part = waiting.shift(); part; part = waiting.shift()) {
+    const here = await run(part, core);
+    passed += here;
+  }
 }));
 fs.writeFileSync(path.join(OUT, 'tests.txt'), `${passed}/${total}\n`);
 const lcov = report(programs);
